@@ -265,7 +265,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, a string, a non-negative integer, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces use, so the module's imports follow from what it names. Task 14 extends it with the forms the factory modules need.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -349,7 +349,7 @@ The value that spells the same kind as a kind discriminant type: the member of t
 
 ### `packages/codegen/src/emitters/value-expression.ts::printObjectKey`
 
-An object key as source: bare when an identifier, else quoted.
+An object key as source: bare when an identifier or an integer, else quoted.
 
 ### `packages/codegen/src/emitters/value-expression.ts::printValueExpression`
 
@@ -369,7 +369,7 @@ What the pinned value renderer reads a verbatim value's text through.
 
 ### `packages/codegen/src/emitters/pinned/value-expression.ts::valueNodeOf`
 
-A value expression as pinned builder nodes: a name, a member, a call, a string or a number, an object with spreads and the `as const` assertion, or a verbatim value read from its text.
+A value expression as pinned builder nodes: a name, a member, a subscript, a call, a construction, an array, an arrow function, a string, a number or `null`, an object with spreads and the `as const` assertion, or a verbatim value read from its text.
 
 ### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
 
@@ -8849,7 +8849,7 @@ The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keywo
 
 ### `packages/codegen/src/emitters/shared.ts::fixedTextEntryOf`
 
-Exported so an alias over a keyword resolves its content the same way. The text → discriminant row for one fixed-text value — a reference to a fixed-text leaf, or a literal terminal — or `undefined` for any other value or one with no catalog kind. A leaf reference resolves its wire identity through `keywordRefWireIdentity`; a literal resolves through its stamped `resolvedKindId`, falling back to the catalog row for its text.
+Exported so an alias over a keyword resolves its content the same way. The text → discriminant row for one fixed-text value — a reference to a fixed-text leaf, or a literal terminal — or `undefined` for any other value or one with no catalog kind. The result carries the catalog row (`row`) its text was made from. A leaf reference resolves its wire identity through `keywordRefWireIdentity`; a literal resolves through its stamped `resolvedKindId`, falling back to the catalog row for its text.
 
 ### `packages/codegen/src/emitters/shared.ts::isKeywordKindIn`
 
@@ -12794,14 +12794,6 @@ A `TypeText` as a type expression: an expression is itself, and text a helper wr
 
 The type `RefuseUndeclared<typeParam>`, with the declared input as its second argument when the caller passes one: a loose builder does, and a strict builder whose whole config is generic (`refusingSlots`), so the value's keys are checked against that input and a value typed as all of it is admitted unwalked.
 
-### `packages/codegen/src/emitters/shared.ts::TypeParameter`
-
-One type parameter of an emitted signature, held as data: name, `const` marker, constraint and default, each text or a type expression.
-
-### `packages/codegen/src/emitters/shared.ts::typeParameterListText`
-
-A type parameter list with its angle brackets; an empty list is empty text.
-
 ### `packages/codegen/src/emitters/shared.ts::RefusingParams`
 
 A refusing overload's type parameter list (`TypeParameter`) and parameter list (`Parameter`): the two parts of a declaration that change when a parameter refuses an untyped node. The implementation keeps its plain parameters.
@@ -13867,10 +13859,6 @@ The ids `KIND_OWN_TEXT` goes on: every id the read admits a kind holding its own
 
 The sides on which the grammar root meets its neighbours tight (its entry in `tightSides`): on those sides its edges are flanks only, written at a render's start or end and nothing where a node of the root kind sits inside another node, since a space there would change the parse. It is the plan's `rootFlanks`, which `kindEdgeWriterOf` reads for the root's own edges; no other kind's tight sides reach it.
 
-### `packages/codegen/src/emitters/emit.ts::EmitAllResult::builderNamespaceFiles`
-
-The builder namespace and builder module files the emit run wrote, by path.
-
 ### `packages/codegen/src/emitters/ir.ts::builderNamespaceOf`
 
 The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
@@ -13897,15 +13885,11 @@ The path of the IR module for a builder surface.
 
 ### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles`
 
-The generated builder namespace and builder modules of one grammar: the files they produce and the row each entry takes.
+The generated builder namespace and builder modules of one grammar: the emit inputs they are written from and the row each entry takes.
 
 ### `packages/codegen/src/emitters/overlays/builder-namespace.ts::OverlayModulePath`
 
 The overlay modules written as emit inputs: the routes, the groups, the builder namespace, the loose and strict builder modules and the two `ir` entry files. The seated builder bodies of the loose and strict modules stay one named text field.
-
-### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::files`
-
-The files still written as text, by path: the loose and strict builder modules and the two `ir` entry files.
 
 ### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::modules`
 
@@ -13946,10 +13930,6 @@ The name of the emitted interface that holds every group namespace, `Groups<Buil
 ### `packages/codegen/src/emitters/overlays/module.ts::groupTypeOf`
 
 The type expression of a group namespace entry, `Overlay.Group<Builders, key>`.
-
-### `packages/codegen/src/emitters/overlays/module.ts::propertyKey`
-
-A key as a property name, quoted when it is not an identifier.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::irModuleOf`
 
@@ -14455,7 +14435,7 @@ The printed text of a `TypeText`.
 
 ### `packages/codegen/src/emitters/shared.ts::Signature`
 
-One signature of an emitted function: type parameters (`TypeParameter`), parameters (`Parameter`) and return type (text), without the name.
+One signature of an emitted function: type parameters (the item model's), parameters (`Parameter`) and return type (text or a type expression), without the name.
 
 ### `packages/codegen/src/emitters/shared.ts::signatureText`
 
@@ -14479,15 +14459,11 @@ One parameter of an emitted signature, held as data: label, optional marker, res
 
 ### `packages/codegen/src/emitters/shared.ts::parameterListText`
 
-The text of a parameter list, without the parentheses. An empty list is empty text.
+The text of a parameter list, without the parentheses. An empty list is empty text. Each parameter prints as the item model's (`printParameter`), with its default after it.
 
 ### `packages/codegen/src/emitters/shared.ts::isParameterTuple`
 
 Whether a parameter's type is the list of a tuple's members. A type is otherwise text or a type expression.
-
-### `packages/codegen/src/emitters/shared.ts::parameterTypeText`
-
-The text of a parameter's type: a tuple of parameters is printed as one, and a refusal is intersected with it.
 
 ### `packages/codegen/src/emitters/shared.ts::declaredParameters`
 
@@ -15084,4 +15060,28 @@ One labelled member of a tuple type, named for the grammar's `tuple_parameter`: 
 ### `packages/codegen/src/emitters/type-references.ts::typeParameterTypes`
 
 The types a declaration's type parameter list names: each parameter's constraint and default. Functions, interfaces and aliases share it, both for the import scan and for the pinned renderer's reading of verbatim text ahead of printing.
+
+### `packages/codegen/src/emitters/type-references.ts::itemTypes`
+
+Every type expression an item holds, a namespace's members included. The import scan and the pinned renderer's reading of verbatim text both take an item's types from here, so neither can miss a position the other sees.
+
+### `packages/codegen/src/emitters/type-references.ts::itemValues`
+
+Every value expression an item holds, shared by the import scan and the pinned renderer as `itemTypes` is.
+
+### `packages/codegen/src/emitters/shared.ts::signatureInput`
+
+A helper signature as the item model's signature, which `type-items.ts` prints and the pinned renderer builds. A refusal is intersected with its parameter's type and a rest tuple becomes labelled tuple members. A parameter with a default throws: an item signature has no place for one.
+
+### `packages/codegen/src/emitters/type-items.ts::printSignatureLine`
+
+One function signature as text, under the head the caller gives (`export function name`, `function name`): the type parameter list, the parameter list and the return type. The one place that lays a signature line out, for item functions and for the signatures a text module still writes.
+
+### `packages/codegen/src/emitters/type-items.ts::printTypeParameters`
+
+A type parameter list as text, empty when there are none.
+
+### `packages/codegen/src/emitters/type-items.ts::printParameter`
+
+One parameter as text: rest marker, name, optional marker and type.
 

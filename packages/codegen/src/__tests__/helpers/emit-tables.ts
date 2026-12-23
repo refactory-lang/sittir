@@ -16,8 +16,8 @@ export interface EmittedBuilderNamespace {
 }
 
 export function emitBuilderNamespace(nodeMap: NodeMap): EmittedBuilderNamespace {
-	const { files: textFiles, modules } = builderNamespaceFiles({ nodeMap, wires: collectPolymorphWires(nodeMap) });
-	const files: Record<string, string> = { ...textFiles, ...Object.fromEntries(Object.entries(modules).map(([path, input]) => [path, printTypesInput(input)])) };
+	const { modules } = builderNamespaceFiles({ nodeMap, wires: collectPolymorphWires(nodeMap) });
+	const files: Record<string, string> = Object.fromEntries(Object.entries(modules).map(([path, input]) => [path, printTypesInput(input)]));
 	return {
 		wiring: ['routes', 'groups', 'ir'].map((name) => files[`factories/overlays/${name}.ts`]!).join('\n'),
 		combinators: files['factories/overlays/routes.ts']!,

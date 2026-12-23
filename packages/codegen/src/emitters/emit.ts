@@ -64,7 +64,6 @@ export interface EmitAllResult {
 	factories: string;
 	factoriesRecords: string;
 	factoriesDispatch: string;
-	builderNamespaceFiles: Readonly<Record<string, string>>;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: TypesEmitInput;
 	wrap: string;
@@ -249,7 +248,6 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factories,
 		factoriesRecords,
 		factoriesDispatch,
-		builderNamespaceFiles: namespaceFiles.files,
 		overlayModules: namespaceFiles.modules,
 		from,
 		wrap,

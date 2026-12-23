@@ -36,7 +36,6 @@ interface BuilderNamespaceConfig {
 export type OverlayModulePath = 'factories/overlays/routes.ts' | 'factories/overlays/groups.ts' | 'factories/overlays/ir.ts' | 'factories/loose.ts' | 'factories/strict.ts' | 'ir.ts' | 'ir-strict.ts';
 
 export interface BuilderNamespaceFiles {
-	readonly files: Readonly<Record<string, string>>;
 	readonly modules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	readonly entryRows: ReadonlyMap<string, string>;
 }
@@ -59,7 +58,7 @@ function reached(byName: ReadonlyMap<string, WiringChunk>, roots: readonly strin
 	return kept;
 }
 
-function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<BuilderNamespaceFiles, 'files' | 'modules'> {
+function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<BuilderNamespaceFiles, 'modules'> {
 	const { nodeMap, wires, refined } = config;
 	const emitted = new Set(config.chunks.map((chunk) => chunk.name));
 	const refinedOnly: WiringChunk[] = [...refined]
@@ -162,7 +161,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			namedOf([ANY_BUILDERS_TYPE], './routes.js')
 		],
 		[
-			{ kind: 'interface', name: IR_TYPE, exported: true, typeParameters: [builderParameter()], members: namespace.type.members.map((member) => ({ ...member })) },
+			{ kind: 'interface', name: IR_TYPE, exported: true, typeParameters: [builderParameter()], members: namespace.type.members },
 			{ kind: 'builderNamespace', name: 'builderNamespace', interface: IR_TYPE, decls: decls.map((decl) => ({ name: decl.name, type: localRef(decl.name).type, value: decl.value })), returns: namespace.value }
 		]
 	);
@@ -178,7 +177,6 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	};
 
 	return {
-		files: {},
 		modules: {
 			'factories/overlays/routes.ts': routes,
 			'factories/overlays/groups.ts': groupsFile,

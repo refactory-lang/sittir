@@ -1,14 +1,13 @@
 import type { BuilderNamespaceItem, EnumItem, ConstantItem, ExportFromItem, ExportStarItem, ExportTypesItem, FunctionItem, ImportItem, ImportSpecifierInput, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, SignatureInput, SignatureParameter, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
-import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
 import type { PinnedKinds, PinnedRead } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
-import { genericType, keyofType, literalType, lookupType, objectType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
+import { genericType, keyofType, literalType, lookupType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
 import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 import { valueNodeOf } from './value-expression.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
-import { signatureTypes, typeParameterTypes } from '../type-references.ts';
+import { itemTypes, itemValues } from '../type-references.ts';
 import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from '../overlays/module.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
@@ -16,24 +15,6 @@ type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds: PinnedKinds, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const pending = new Map<string, unknown[]>();
-	const typesOf = (item: TypesItem | NamespaceMember): readonly TypeExpression[] => {
-		switch (item.kind) {
-			case 'typeAlias':
-				return [item.type, ...typeParameterTypes(item.typeParameters)];
-			case 'interface':
-				return [objectType(item.members), ...typeParameterTypes(item.typeParameters), ...(item.extends ?? [])];
-			case 'namespace':
-				return item.members.flatMap(typesOf);
-			case 'builderNamespace':
-				return item.decls.map((decl) => decl.type);
-			case 'constant':
-				return [item.type];
-			case 'function':
-				return [...item.overloads, item.implementation].flatMap(signatureTypes);
-			default:
-				return [];
-		}
-	};
 	const interfacesOf = (item: TypesItem | NamespaceMember): readonly InterfaceItem[] => (item.kind === 'interface' ? [item] : item.kind === 'namespace' ? item.members.flatMap(interfacesOf) : []);
 	const surfaces = new Map<InterfaceItem, readonly unknown[]>();
 	for (const item of input.items.flatMap(interfacesOf)) {
@@ -43,14 +24,12 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		if (members.length === 0) throw new Error(`interface ${item.name}: its member text parsed to no member`);
 		surfaces.set(item, members);
 	}
-	const texts = input.items.flatMap((item) => typesOf(item).flatMap(verbatimTypeTexts));
+	const texts = input.items.flatMap(itemTypes).flatMap(verbatimTypeTexts);
 	if (texts.length > 0) {
 		const declared = read(texts.map((text, index) => `type _${index} = ${text};`).join('\n')) as readonly { value(): unknown }[];
 		texts.forEach((text, index) => pending.set(text, [...(pending.get(text) ?? []), declared[index]!.value()]));
 	}
-	const valueTextsOf = (item: TypesItem): readonly string[] =>
-		item.kind === 'builderNamespace' ? [...item.decls.flatMap((decl) => verbatimValueTexts(decl.value)), ...verbatimValueTexts(item.returns)] : item.kind === 'constant' ? verbatimValueTexts(item.value) : [];
-	const valueTexts = input.items.flatMap(valueTextsOf);
+	const valueTexts = input.items.flatMap(itemValues).flatMap(verbatimValueTexts);
 	const pendingValues = new Map<string, unknown[]>();
 	if (valueTexts.length > 0) {
 		const declared = read(valueTexts.map((text, index) => `const _${index} = ${text};`).join('\n')) as readonly { declarators(): readonly { value(): unknown }[] }[];
@@ -65,6 +44,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		read: (text) => pending.get(text)!.shift() as ReturnType<VerbatimTypes['read']>,
 		groups: (node, position) => typeof node !== 'string' && groupedKinds[position].has(node.$type)
 	};
+	const values = { read: (text: string) => pendingValues.get(text)!.shift() as never };
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
 	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
 		const [first, ...rest] = parameters.map((parameter) =>
@@ -130,11 +110,10 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const namespace = (item: NamespaceItem): unknown => exportedWhen(item.exported, t.internalModule({ name: item.name, body: t.statementBlock(...(item.members.map(member) as never[])) }));
 	const importSpecifierOf = (spec: ImportSpecifierInput) => (spec.local === undefined ? (spec.typeOnly === true ? typeSpecifier : specifier)(spec.name) : renamed(spec.name, spec.local, spec.typeOnly));
 	const exportFromOf = (item: ExportFromItem) => {
-		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier(spec.local === undefined ? { name: spec.name } : { name: spec.name, alias: spec.local }));
+		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier({ ...(spec.typeOnly === true ? { typeKeyword: 'type' as const } : {}), name: spec.name, ...(spec.local === undefined ? {} : { alias: spec.local }) }));
 		return t.exportStatementDefaultFrom.clauseFrom({ exportClause: t.exportClause(head!, ...others), source: str(item.source) });
 	};
 	const constantOf = (item: ConstantItem) => {
-		const values = { read: (text: string) => pendingValues.get(text)!.shift() as never };
 		const declaration = t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: item.name, type: t.typeAnnotation(typeNodeOf(t, item.type, verbatim) as never), value: valueNodeOf(t, item.value, values) as never })] });
 		return exportedWhen(item.exported, declaration);
 	};
@@ -153,7 +132,6 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const exportStarOf = (item: ExportStarItem) => t.exportStatementDefaultFrom.starFrom({ typeOnly: true, content: str(item.source) });
 	const namespaceFunction = (item: BuilderNamespaceItem) => {
 		const builders = typeIdentifier(BUILDERS_TYPE);
-		const values = { read: (text: string) => pendingValues.get(text)!.shift() as never };
 		const accessor = t.arrowFunction.callSignature({
 			typeParameters: t.typeParameters(t.typeParameter({ name: 'K', constraint: t.constraint(typeNodeOf(t, keyofType(builders), verbatim) as never) })),
 			parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'key', type: t.typeAnnotation('K') }))),

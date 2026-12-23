@@ -2,6 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import type { ArrowParameter, ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { wordsOf } from './type-expression.ts';
+import { quoteKey } from './shared.ts';
 
 export const nameValue = (name: string): ValueExpression => ({ kind: 'nameValue', name });
 
@@ -41,9 +42,7 @@ export const valueOfKindType = (type: TypeExpression): ValueExpression => {
 	throw new Error(`a kind discriminant is a member, a string or a number, not a ${type.kind}`);
 };
 
-const IDENTIFIER_KEY = /^[A-Za-z_$][\w$]*$/;
-
-export const printObjectKey = (key: string): string => (IDENTIFIER_KEY.test(key) || /^\d+$/.test(key) ? key : asciiJson(key));
+export const printObjectKey = (key: string): string => (/^\d+$/.test(key) ? key : quoteKey(key));
 
 export function verbatimValueTexts(value: ValueExpression): string[] {
 	switch (value.kind) {

@@ -1,7 +1,7 @@
 import type { ModuleImport, NamespaceMember, SignatureInput, TypeParameter, TypesItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { kindRefType } from './kind-discriminant.ts';
-import { qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
+import { objectType, qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
 import { referencedValueNames } from './value-expression.ts';
 import { ANY_BUILDERS_TYPE } from './overlays/module.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
@@ -21,19 +21,45 @@ export function signatureTypes({ typeParameters, parameters, returnType }: Signa
 	return [...typeParameterTypes(typeParameters), ...parameters.map((parameter) => parameter.type), returnType];
 }
 
+export function itemTypes(item: TypesItem | NamespaceMember): readonly TypeExpression[] {
+	switch (item.kind) {
+		case 'typeAlias':
+			return [item.type, ...typeParameterTypes(item.typeParameters)];
+		case 'interface':
+			return [objectType(item.members), ...typeParameterTypes(item.typeParameters), ...(item.extends ?? [])];
+		case 'namespace':
+			return item.members.flatMap(itemTypes);
+		case 'kindNameReader':
+			return item.cases.map((entry) => kindRefType(entry.ref));
+		case 'function':
+			return [...item.overloads, item.implementation].flatMap(signatureTypes);
+		case 'builderNamespace':
+			return item.decls.map((decl) => decl.type);
+		case 'constant':
+			return [item.type];
+		default:
+			return [];
+	}
+}
+
+export function itemValues(item: TypesItem | NamespaceMember): readonly ValueExpression[] {
+	switch (item.kind) {
+		case 'builderNamespace':
+			return [...item.decls.map((decl) => decl.value), item.returns];
+		case 'constant':
+			return [item.value];
+		default:
+			return [];
+	}
+}
+
 export function referencesOf(items: readonly Declared[]): References {
-	const types: TypeExpression[] = [];
 	const members: string[] = [];
 	const code: string[] = [];
-	const values: ValueExpression[] = [];
 	const names = new Set<string>();
 	const visit = (item: Declared): void => {
 		switch (item.kind) {
-			case 'typeAlias':
-				types.push(item.type, ...typeParameterTypes(item.typeParameters));
-				return;
 			case 'interface':
-				types.push(...typeParameterTypes(item.typeParameters), ...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
 				members.push(...(item.verbatimMembers ?? []));
 				return;
 			case 'namespace':
@@ -41,31 +67,27 @@ export function referencesOf(items: readonly Declared[]): References {
 				return;
 			case 'kindNameReader':
 				names.add('TSKindId');
-				types.push(...item.cases.map((entry) => kindRefType(entry.ref)));
 				return;
 			case 'function':
-				types.push(...[...item.overloads, item.implementation].flatMap(signatureTypes));
 				code.push(...item.body);
 				return;
 			case 'builderNamespace':
 				names.add(item.interface);
 				names.add(ANY_BUILDERS_TYPE);
-				types.push(...item.decls.map((decl) => decl.type));
-				values.push(...item.decls.map((decl) => decl.value), item.returns);
 				return;
 			case 'text':
 				code.push(item.text);
 				return;
+			case 'typeAlias':
 			case 'constant':
-				types.push(item.type);
-				values.push(item.value);
-				return;
 			case 'enum':
 			case 'lookupTable':
 				return;
 		}
 	};
 	items.forEach(visit);
+	const types = items.flatMap(itemTypes);
+	const values = items.flatMap(itemValues);
 	const valueUses = [...values.flatMap(referencedValueNames), ...code.flatMap(wordsOf)];
 	for (const name of [...types.flatMap(referencedTypeNames), ...members.flatMap(wordsOf), ...valueUses]) names.add(name);
 	return { names, qualifiers: new Set([...types.flatMap(referencedQualifiers), ...members.flatMap(qualifiersOf), ...valueUses]) };

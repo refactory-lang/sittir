@@ -100,8 +100,7 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.indexTypeQuery(operandOf(t, type.type, 'element', verbatim));
 		case 'typeofType':
 			return t.typeQuery({ expression: codeKit(t).queried(type.name.split('.')) });
-		case 'objectType':
-			{
+		case 'objectType': {
 			const index =
 				type.index === undefined
 					? []

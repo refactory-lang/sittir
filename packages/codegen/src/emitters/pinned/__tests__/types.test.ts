@@ -337,6 +337,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		expect(text).toMatch(/type Shape as LocalShape/);
 	});
 
+	it('keeps the type marker on a specifier exported from another module', async () => {
+		const text = await written('src/types.ts', { items: [{ kind: 'exportFrom', source: './a.js', specifiers: [{ name: 'Value' }, { name: 'Shape', local: 'LocalShape', typeOnly: true }] }] });
+		expect(text).toMatch(/type Shape as LocalShape/);
+	});
+
 	it('reads verbatim text in a type parameter bound or default', async () => {
 		const text = await written('src/types.ts', { items: [{ kind: 'typeAlias', name: 'Box', exported: true, typeParameters: [{ name: 'T', default: verbatimType('A | B') }], type: typeIdentifier('T') }] });
 		expect(text).toContain('type Box<T = A | B> = T;');

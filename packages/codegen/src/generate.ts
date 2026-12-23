@@ -317,7 +317,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesDispatch: emitted.factoriesDispatch,
-			builderNamespaceFiles: { ...emitted.builderNamespaceFiles, ...Object.fromEntries(overlayModules) },
+			builderNamespaceFiles: Object.fromEntries(overlayModules),
 			wrap: emitted.wrap,
 			utils,
 			reparseHosts,

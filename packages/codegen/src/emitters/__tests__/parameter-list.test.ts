@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { declaredParameters, parameterListText, type Parameter } from '../shared.ts';
+import { typeIdentifier, unionType } from '../type-expression.ts';
 
 const config: Parameter = { label: 'config', type: 'Partial<T.X.Config>', initializer: '{}' };
 const options: Parameter = { label: 'options', optional: true, type: 'T.X.Options' };
@@ -23,5 +24,12 @@ describe('declaredParameters', () => {
 
 	it('leaves a parameter without an initializer as it is', () => {
 		expect(declaredParameters([options])).toEqual([options]);
+	});
+});
+
+describe('a refused parameter', () => {
+	it('groups a union type before intersecting the refusal', () => {
+		const type = unionType([typeIdentifier('A'), typeIdentifier('B')]);
+		expect(parameterListText([{ label: 'x', type, refusal: typeIdentifier('R') }])).toBe('x: (A | B) & R');
 	});
 });

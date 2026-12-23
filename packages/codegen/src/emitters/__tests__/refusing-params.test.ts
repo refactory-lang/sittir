@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { predefinedType, qualifiedIdentifier, typeIdentifier } from '../type-expression.ts';
 import { declaredOverload, functionText, optionalRefusing, plainParams, refusingParam, signatureText, withTrailingParam, type Parameter, type RefusingParams } from '../shared.ts';
 
 const options: Parameter = { label: 'options', optional: true, type: 'T.X.Options' };
@@ -58,7 +59,7 @@ describe('functionText', () => {
 	it('prints the overloads, the implementation and its body', () => {
 		const declaration = {
 			name: 'f',
-			overloads: [{ typeParams: [{ name: 'V', constraint: 'T.X' }, { name: 'W', const: true, constraint: 'V', default: 'undefined' }], params: [{ label: 'value', type: 'V' }], returnType: 'R' }],
+			overloads: [{ typeParams: [{ name: 'V', constraint: qualifiedIdentifier('T', 'X') }, { name: 'W', const: true, constraint: typeIdentifier('V'), default: predefinedType('undefined') }], params: [{ label: 'value', type: 'V' }], returnType: 'R' }],
 			implementation: { typeParams: [], params: [{ label: 'value', type: 'unknown' }], returnType: 'R' },
 			body: ['  return value as R;']
 		};

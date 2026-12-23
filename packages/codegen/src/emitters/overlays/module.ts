@@ -1,4 +1,3 @@
-import { asciiJson } from '../../util/generated-source.ts';
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from '../inputs/value-expression.ts';
 import { genericType, intersectionType, literalType, lookupType, objectType, propertyName, typeIdentifier, typeofType } from '../type-expression.ts';
@@ -69,10 +68,6 @@ export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: read
 	const [head, ...rest] = steps as [string, ...string[]];
 	const next = ref.members?.get(head) ?? ref.spreads?.map((spread) => memberAt(locals, spread, [head])).find((found) => found !== undefined);
 	return next === undefined ? undefined : memberAt(locals, next, rest);
-}
-
-export function propertyKey(key: string): string {
-	return /^[A-Za-z_$][\w$]*$/.test(key) ? key : asciiJson(key);
 }
 
 const allOf = (types: readonly TypeExpression[]): TypeExpression => {

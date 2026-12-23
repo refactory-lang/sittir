@@ -1,10 +1,10 @@
 import { referencesOf, usedImports } from './type-references.ts';
 import type { DeclaredItem } from './type-items.ts';
-import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBlockItem, TypesEmitInput } from './inputs/types.ts';
+import type { TypeParameter, ConstantItem, FunctionItem, ModuleImport, TextBlockItem, TypesEmitInput } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, intersectionType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, literalType, lookupType, propertyName, qualifiedIdentifier, readonlyType, stringUnionType, tupleParameter, tupleType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, functionType, genericType, intersectionType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, literalType, lookupType, propertyName, qualifiedIdentifier, readonlyType, stringUnionType, tupleType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -31,7 +31,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterListText, typeParameterListText, isParameterTuple, type Parameter, type TypeParameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeExpressionOf, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -205,10 +205,10 @@ function emitFromMapDeclaration(
 ): void {
 	const rows = [...nodeMap.nodes].flatMap(([kind, node]) =>
 		classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' && node.fromFunctionName && hasCatalogEntry(kindEntries, kind)
-			? [[asciiJson(kind), node.fromFunctionName] as const]
+			? [[kind, node.fromFunctionName] as const]
 			: []
 	);
-	const names = rows.map(([key, fn]) => ({ kind: JSON.parse(key) as string, fn }));
+	const names = rows.map(([kind, fn]) => ({ kind, fn }));
 	lines.push(
 		marks.mark([
 			{ kind: 'interface', name: '_FromMap', exported: true, members: names.map(({ kind, fn }) => ({ name: propertyName(kind), readonly: true, type: typeofType(fn) })) },
@@ -216,11 +216,11 @@ function emitFromMapDeclaration(
 		])
 	);
 	lines.push('');
-	const optioned = rows.flatMap(([key, fn]) => {
-		const form = coercerOptionsForm(JSON.parse(key) as string, nodeMap, kindEntries);
-		return form === undefined ? [] : [[key, fn, form] as const];
+	const optioned = rows.flatMap(([kind, fn]) => {
+		const form = coercerOptionsForm(kind, nodeMap, kindEntries);
+		return form === undefined ? [] : [[kind, fn, form] as const];
 	});
-	const coercerKinds = new Set(rows.map(([key]) => JSON.parse(key) as string));
+	const coercerKinds = new Set(rows.map(([kind]) => kind));
 	const builtOptioned = [...nodeMap.nodes].flatMap(([kind, node]) => {
 		const factory = node.rawFactoryName;
 		const nodeStorage = storageNodeOf(node);
@@ -229,19 +229,18 @@ function emitFromMapDeclaration(
 		if (registered.size === 0) return [];
 		const valueSlots = nodeStorage.slots.filter((slot) => !registered.has(slot));
 		const takesConfig = valueSlots.length > 1 || classifyFactoryShape(node, nodeMap) === 'config';
-		return [[asciiJson(kind), `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, spellingKeysOf(nodeStorage)] as const];
+		return [[kind, `F.${factory}`, takesConfig ? ('config' as const) : valueSlots[0]?.propertyName, spellingKeysOf(nodeStorage)] as const];
 	});
 	const optionedRows: ObjectValueMember[] = [
-		...optioned.map(([key, fn, form]) => ({
-			key: JSON.parse(key) as string,
+		...optioned.map(([kind, fn, form]) => ({
+			key: kind,
 			value: verbatimValue(
 				form === 'leading'
 					? `(rest, options) => ${fn}(options as never, ...((Object.keys(rest as object).length === 0 ? [] : [rest]) as never[]))`
 					: `(rest, options) => ${fn}(rest as never, options as never)`
 			)
 		})),
-		...builtOptioned.map(([key, factory, valueKey, keys]) => {
-			const kind = JSON.parse(key) as string;
+		...builtOptioned.map(([kind, factory, valueKey, keys]) => {
 			const value =
 				valueKey === 'config'
 					? "(typeof rest === 'object' && rest !== null ? rest : {}) as never"
@@ -253,10 +252,10 @@ function emitFromMapDeclaration(
 		})
 	];
 	const bare = (value: ValueExpression) => callValue(dottedValue('Object', 'assign'), callValue(dottedValue('Object', 'create'), nullValue), value);
-	const slotKeys = [...rows.map(([key]) => key), ...builtOptioned.map(([key]) => key)].flatMap((key) => {
-		const node = nodeMap.nodes.get(JSON.parse(key) as string)!;
+	const slotKeys = [...rows.map(([kind]) => kind), ...builtOptioned.map(([kind]) => kind)].flatMap((kind) => {
+		const node = nodeMap.nodes.get(kind)!;
 		const keys = [...new Set([...configKeysOf(node), ...spellingKeysOf(storageNodeOf(node) as never)])];
-		return keys.length === 0 ? [] : [{ key: JSON.parse(key) as string, value: stringList(keys) }];
+		return keys.length === 0 ? [] : [{ key: kind, value: stringList(keys) }];
 	});
 	const restFunction = functionType(predefinedType('unknown'), [{ name: 'rest', type: predefinedType('unknown') }, { name: 'options', type: predefinedType('object') }]);
 	const optionedType = indexedObjectType({ name: 'kind', indexType: predefinedType('string'), type: restFunction, readonly: true });
@@ -359,30 +358,6 @@ function internedKindTables(tables: InternedKindTables): ConstantItem[] {
 }
 
 type CoercerBlock = string | FunctionItem;
-
-function signatureInput({ typeParams, params, returnType }: Signature): SignatureInput {
-	const typeOfParameter = (parameter: Parameter): TypeExpression => {
-		const typed = isParameterTuple(parameter.type)
-			? tupleType(parameter.type.map((member) => tupleParameter(member.label, typeOfParameter(member), member)))
-			: typeExpressionOf(parameter.type);
-		return parameter.refusal === undefined ? typed : intersectionType(typed, parameter.refusal);
-	};
-	return {
-		typeParameters: typeParams.map((parameter) => ({
-			name: parameter.name,
-			...(parameter.const ? { const: true } : {}),
-			constraint: typeExpressionOf(parameter.constraint),
-			...(parameter.default === undefined ? {} : { default: typeExpressionOf(parameter.default) })
-		})),
-		parameters: params.map((parameter) => ({
-			name: parameter.label,
-			...(parameter.optional ? { optional: true } : {}),
-			...(parameter.rest ? { rest: true } : {}),
-			type: typeOfParameter(parameter)
-		})),
-		returnType: typeExpressionOf(returnType)
-	};
-}
 
 function functionItem(writer: string, { name, overloads, implementation, body }: FunctionDeclaration): FunctionItem {
 	return { kind: 'function', name, writer, overloads: overloads.map(signatureInput), implementation: signatureInput(implementation), body };
@@ -680,12 +655,10 @@ function emitBranchFrom(
 				]
 			: [{ typeParams: [inputGeneric], params: inputParams(refused(refusal, numericRefusal), optionsParams), returnType: foldBuilt === undefined ? widest : verbatimType(foldBuilt) }];
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParams.length === 0 ? refusingParam('input', looseType(node.typeName), { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
-	const head = `export function ${fn}`;
 	const declareWith = (leading: readonly Signature[], implementation: Signature, body: readonly string[]): CoercerBlock => {
 		const overloads = [...leading, ...publicOverloads];
-		return foldBuilt === undefined
-			? functionItem('branch', { name: fn, overloads, implementation, body })
-			: [...overloads.map((overload) => signatureText(head, overload)), `${head}${typeParameterListText(implementation.typeParams)}(${parameterListText(implementation.params)}): ${typeText(implementation.returnType)} {`, ...body, '}'].join('\n');
+		const declaration = { name: fn, overloads, implementation, body };
+		return foldBuilt === undefined ? functionItem('branch', declaration) : functionText(declaration);
 	};
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
@@ -893,7 +866,6 @@ function emitRestParamFromResolver(
 	const admit = admitStatement(kind, nodeMap, kindEntries, 'input');
 	const returnType = factoryReturnTypeExpr(factory);
 	const looseArgs = qualifiedIdentifier(tName, 'LooseArgs');
-	const inputType = printTypeExpression(looseArgs);
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
 	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
@@ -906,13 +878,15 @@ function emitRestParamFromResolver(
 	const seat = (body: readonly string[]): CoercerBlock =>
 		foldBuilt === undefined
 			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
-			: [
-					...emptyOverloads(ctx, kind).map((empty) => signatureText(`export function ${fn}`, empty)),
-					`export function ${fn}<const A extends ${inputType}>(...input: A & ${typeText(refuseUndeclared('A', inputType, looseRefusal(nodeMap)))}): ${foldBuilt};`,
-					`export function ${fn}(...input: ${inputType}): ${returnType} {`,
-					...body,
-					'}'
-				].join('\n');
+			: functionText({
+					name: fn,
+					overloads: [
+						...emptyOverloads(ctx, kind),
+						{ typeParams: [{ name: 'A', const: true, constraint: looseArgs }], params: [{ label: 'input', rest: true, type: typeIdentifier('A'), refusal: refuseUndeclared('A', looseArgs, looseRefusal(nodeMap)) }], returnType: foldBuilt }
+					],
+					implementation: { typeParams: [], params: [{ label: 'input', rest: true, type: looseArgs }], returnType },
+					body
+				});
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
 		return seat([...admit, ...split, items, `  return ${buildCallExpr('_elems')};`]);
 	}
@@ -1888,13 +1862,11 @@ function emitResolverHelpers(
 	for (const { kind } of tables.keywordBranches) {
 		const node = nodeMap.nodes.get(kind)!;
 		const aliased = keywordAliasContent(node, nodeMap);
-		const content = aliased === undefined ? undefined : fixedTextEntryOf(aliased.ref, nodeMap, kindEntries)?.discriminant;
-		if (aliased !== undefined && content === undefined) {
+		const row = aliased === undefined ? undefined : fixedTextEntryOf(aliased.ref, nodeMap, kindEntries)?.row;
+		if (aliased !== undefined && row === undefined) {
 			throw new Error(`from: alias '${kind}' over keyword '${aliased.text}' has no kind catalog row to build it from`);
 		}
-		const entry = content === undefined ? undefined : kindEntries.find((candidate) => kindIdRef(candidate) === content);
-		if (content !== undefined && entry === undefined) throw new Error(`from: keyword '${kind}' has no kind catalog row for ${content}`);
-		const discriminant = entry === undefined ? undefined : valueOfKindType(kindIdType(entry));
+		const discriminant = row === undefined ? undefined : valueOfKindType(kindIdType(row));
 		buildByKind.push([kind, callValue(dottedValue('F', node.rawFactoryName!), ...(discriminant === undefined ? [] : [discriminant]))]);
 		if (discriminant !== undefined) byKeywordKindId.push([discriminant, kind]);
 	}

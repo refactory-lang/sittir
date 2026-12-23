@@ -50,6 +50,7 @@ export const tupleType = (elements: readonly TypeExpression[]): TypeExpression =
 export const restType = (type: TypeExpression): TypeExpression => ({ kind: 'restType', type });
 
 export const tupleParameter = (name: string, type: TypeExpression, marks: { readonly optional?: boolean; readonly rest?: boolean } = {}): TypeExpression => ({ kind: 'tupleParameter', name, type, ...(marks.optional === true ? { optional: true } : {}), ...(marks.rest === true ? { rest: true } : {}) });
+
 export function readonlyType(type: TypeExpression): TypeExpression {
 	if (type.kind !== 'arrayType' && type.kind !== 'tupleType') throw new Error(`a readonly type holds an array or a tuple, not a ${type.kind}`);
 	return { kind: 'readonlyType', type };

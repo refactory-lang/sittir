@@ -1,5 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
-import type { PropertySignature } from './inputs/type-expression.ts';
+import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { BuilderNamespaceItem, FunctionItem, ImportItem, ImportSpecifierInput, InterfaceItem, KindNameReaderItem, ModuleImport, TextBlockItem, LookupTableItem, NamespaceItem, NamespaceMember, SignatureInput, SignatureParameter, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
@@ -10,7 +10,7 @@ export type DeclaredItem = Exclude<TypesItem, ModuleImport | TextBlockItem>;
 
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
-function printTypeParameters(parameters: readonly TypeParameter[] | undefined): string {
+export function printTypeParameters(parameters: readonly TypeParameter[] | undefined): string {
 	if (parameters === undefined || parameters.length === 0) return '';
 	return `<${parameters.map(printTypeParameter).join(', ')}>`;
 }
@@ -21,9 +21,13 @@ function printTypeParameter(parameter: TypeParameter): string {
 	return `${parameter.const === true ? 'const ' : ''}${parameter.name}${constraint}${fallback}`;
 }
 
-const printParameter = (parameter: SignatureParameter): string => `${parameter.rest === true ? '...' : ''}${parameter.name}${parameter.optional === true ? '?' : ''}: ${printTypeExpression(parameter.type)}`;
+export const printParameter = (parameter: SignatureParameter): string => `${parameter.rest === true ? '...' : ''}${parameter.name}${parameter.optional === true ? '?' : ''}: ${printTypeExpression(parameter.type)}`;
 
-const printSignature = (name: string, signature: SignatureInput): string => `export function ${name}${printTypeParameters(signature.typeParameters)}(${signature.parameters.map(printParameter).join(', ')}): ${printTypeExpression(signature.returnType)}`;
+export const printSignatureLine = (head: string, typeParameters: readonly TypeParameter[] | undefined, parameters: string, returnType: TypeExpression): string =>
+	`${head}${printTypeParameters(typeParameters)}(${parameters}): ${printTypeExpression(returnType)}`;
+
+const printSignature = (name: string, signature: SignatureInput): string =>
+	printSignatureLine(`export function ${name}`, signature.typeParameters, signature.parameters.map(printParameter).join(', '), signature.returnType);
 
 function printFunction(item: FunctionItem): string {
 	return [...item.overloads.map((signature) => `${printSignature(item.name, signature)};`), `${printSignature(item.name, item.implementation)} {`, ...item.body, '}'].join('\n');
