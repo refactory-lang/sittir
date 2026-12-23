@@ -1103,20 +1103,32 @@ impl<'a> Walk<'a> {
     /// where a listing of its children places it. A record that keeps no run
     /// lists no child after its last unit, so that unit stands at the end of
     /// `placed` (`edge_kid`), as its first does at `holder`'s start; one that
-    /// keeps its run is listed, as `edge_kid` lists it, and a unit with a row
-    /// of its own there, which has a place, is none.
+    /// keeps its run is listed up to the unit, as `edge_kid` lists it, no
+    /// child before it met, and a unit with a row of its own there, which has
+    /// a place, is none.
     fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Result<Option<Kid>, ArenaError> {
         let Some(NodeSite::Record(at)) = self.site(holder.index) else { return Ok(None) };
         let Some((kind, Some(site))) = self.edge_written(holder, side, &|_| None)? else { return Ok(None) };
         let (shape_of, named) = self.shape;
         let cell = shape_of(self.arena.header_kind(at)?).and_then(|shape| shape.cells.iter().copied().find(|cell| cell.word == site.word)).ok_or(malformed("body slot cell", at))?;
         let unit = Listed::unit(at, cell, site.item, kind, named);
-        if self.side(at)?.run.is_some() {
-            let kids = self.kids_of(holder.index)?;
-            return Ok(kids.iter().copied().find(|kid| matches!(unit, Listed::Unit { site, .. } if self.site(kid.index) == Some(site))));
+        if self.side(at)?.run.is_none() {
+            let start = placed.filter(|_| side == Side::After).map_or(holder.start, |before| before.end);
+            return self.listed_kid(holder.index, unit, start).map(Some);
         }
-        let start = placed.filter(|_| side == Side::After).map_or(holder.start, |before| before.end);
-        self.listed_kid(holder.index, unit, start).map(Some)
+        let arena = self.arena;
+        let (mut end, mut found) = (holder.start, None);
+        self.listed_into(at, &mut |one| {
+            if let (Listed::Unit { site: here, .. }, Listed::Unit { site: wanted, .. }) = (one, unit) {
+                if here == wanted {
+                    found = Some(end);
+                    return Ok(false);
+                }
+            }
+            end = Self::listed_end(arena, one, end)?;
+            Ok(true)
+        })?;
+        found.map(|start| self.listed_kid(holder.index, unit, start)).transpose()
     }
 
     /// What `slot` of the record at `at` holds at its edge on `side`: a

@@ -251,6 +251,33 @@ fn the_unit_at_a_list_s_edge_reads_the_arena_alike_at_any_list_length() {
     }
 }
 
+/// How many nodes a navigation that asks only for the unit on `side` of a
+/// list of `n` types with a comment among them has met: the list's record
+/// keeps its run.
+fn nodes_met_for_an_edge_unit(n: usize, side: Side) -> u32 {
+    let source = format!("let x: A<{}, /* c */ T, {}>;\n", vec!["number"; n].join(", "), vec!["number"; n].join(", "));
+    let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
+    let root = engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let built = engine.written().built();
+    let (listing, asked) = (RunTable::default(), RunTable::default());
+    let shape = <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape();
+    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &listing, shape).expect("its root");
+    let types = met(&mut nodes).into_iter().find(|&index| nodes.kid(index).grammar == sittir_typescript::render::kind_ids::TYPES).and_then(|index| nodes.site(index)).expect("the type arguments");
+    let NodeSite::Record(at) = types else { panic!("{types:?} is a record") };
+    let mut alone = RunNodes::holding(&*built, source.as_bytes(), root, &asked, shape).expect("its root");
+    let list = alone.index_of(at).expect("the list");
+    let holder = alone.kid(list);
+    let placed = alone.edge(list, side);
+    alone.edge_unit(&holder, side, placed).expect("a unit at the edge").index.0
+}
+
+#[test]
+fn the_unit_at_the_edge_of_a_list_with_a_comment_inside_is_met_alone() {
+    for side in [Side::Before, Side::After] {
+        assert_eq!(nodes_met_for_an_edge_unit(200, side), nodes_met_for_an_edge_unit(100, side), "{side:?}");
+    }
+}
+
 #[test]
 fn the_first_and_last_child_of_a_record_with_no_run_read_the_arena_alike_at_any_list_length() {
     for side in [Side::Before, Side::After] {
