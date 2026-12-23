@@ -224,7 +224,9 @@ function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 1183, keyword: 0, 'leaf text': 63, 'rest param': 183 };
+const PLAIN_TYPE_TEXT = /^(_?[A-Z]|undefined|unknown\[\]|T\.\w+\.Loose(Args)?)$/;
+
+const COERCER_VERBATIM_LEAVES = { branch: 383, keyword: 0, 'leaf text': 21, 'rest param': 61 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(
@@ -244,6 +246,11 @@ describe('the coercer module input', async () => {
 			found.forEach((site) => all.add(site));
 		}
 		expect([...all].sort()).toEqual([...COERCE_TEXT_SITES].sort());
+	});
+
+	it('holds no type that needs no helper as text', () => {
+		const texts = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'function' ? [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts) : [])));
+		expect([...new Set(texts.filter((text) => PLAIN_TYPE_TEXT.test(text)))].slice(0, 8)).toEqual([]);
 	});
 
 	it('holds each coercer signature as an item, with the type texts each helper still writes only falling', () => {

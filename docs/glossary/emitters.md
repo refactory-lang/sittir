@@ -12778,7 +12778,7 @@ Whether a key can be written bare, as an object key or after a dot. `quoteKey` a
 
 ### `packages/codegen/src/emitters/shared.ts::TypeParameter`
 
-One type parameter of an emitted signature, held as data: name, `const` marker, constraint text and default text.
+One type parameter of an emitted signature, held as data: name, `const` marker, constraint and default, each text or a type expression.
 
 ### `packages/codegen/src/emitters/shared.ts::typeParameterListText`
 
@@ -14453,11 +14453,15 @@ A coercer declared by its seats, as a `FunctionDeclaration`: the zero-argument o
 
 ### `packages/codegen/src/emitters/shared.ts::Parameter`
 
-One parameter of an emitted signature, held as data: label, optional marker, rest marker, type, refusal and default. The type is text, or a list of parameters for a rest tuple (`...child: [child?: V]`). `refusal` is what the parameter is intersected with so that an untyped node is refused. `optional` means the `?` is printed, so a parameter with an `initializer` does not set it. Factory surfaces hold lists of these, and a change to a list (a trailing `options`, leading options, an optional first parameter) edits an entry instead of rewriting text.
+One parameter of an emitted signature, held as data: label, optional marker, rest marker, type, refusal and default. The type is text or a type expression, or a list of parameters for a rest tuple (`...child: [child?: V]`). `refusal` is what the parameter is intersected with so that an untyped node is refused. `optional` means the `?` is printed, so a parameter with an `initializer` does not set it. Factory surfaces hold lists of these, and a change to a list (a trailing `options`, leading options, an optional first parameter) edits an entry instead of rewriting text.
 
 ### `packages/codegen/src/emitters/shared.ts::parameterListText`
 
 The text of a parameter list, without the parentheses. An empty list is empty text.
+
+### `packages/codegen/src/emitters/shared.ts::isParameterTuple`
+
+Whether a parameter's type is the list of a tuple's members. A type is otherwise text or a type expression.
 
 ### `packages/codegen/src/emitters/shared.ts::parameterTypeText`
 

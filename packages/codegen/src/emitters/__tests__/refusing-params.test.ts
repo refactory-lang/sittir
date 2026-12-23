@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { declaredOverload, functionText, optionalRefusing, plainParams, refusingParam, signatureText, withTrailingParam, type Parameter, type RefusingParams } from '../shared.ts';
+import { predefinedType } from '../type-expression.ts';
 
 const options: Parameter = { label: 'options', optional: true, type: 'T.X.Options' };
 const printed = (refusing: RefusingParams): string => declaredOverload(refusing, 'R').map((signature) => signatureText('f', signature)).join('\n');
@@ -52,7 +53,7 @@ describe('declaredOverload', () => {
 		const seat = refusingParam('input', 'T.X.Loose', { optional: true, loose: { signed: false } });
 		expect(declaredOverload(seat, 'R')).toEqual([
 			{ typeParams: [{ name: 'I', const: true, constraint: 'T.X.Loose | undefined' }], params: [{ label: 'input', type: 'RefusingInput<I, T.X.Loose>' }], returnType: 'R' },
-			{ typeParams: [], params: [{ label: 'input', optional: true, type: 'undefined' }], returnType: 'R' }
+			{ typeParams: [], params: [{ label: 'input', optional: true, type: predefinedType('undefined') }], returnType: 'R' }
 		]);
 	});
 });

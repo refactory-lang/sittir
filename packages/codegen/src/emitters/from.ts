@@ -4,7 +4,7 @@ import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBloc
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, functionType, genericType, intersectionType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -31,7 +31,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, signatureText, parameterTypeText, isParameterTuple, type Parameter, type TypeText, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -365,20 +365,26 @@ function internedKindTables(tables: InternedKindTables): ConstantItem[] {
 type CoercerBlock = string | FunctionItem;
 
 function signatureInput({ typeParams, params, returnType }: Signature): SignatureInput {
+	const asType = (type: TypeText): TypeExpression => (typeof type === 'string' ? verbatimType(type) : type);
+	const typeOfParameter = (parameter: Parameter): TypeExpression => {
+		if (isParameterTuple(parameter.type)) return verbatimType(parameterTypeText(parameter));
+		const typed = asType(parameter.type);
+		return parameter.refusal === undefined ? typed : intersectionType(typed, verbatimType(parameter.refusal));
+	};
 	return {
 		typeParameters: typeParams.map((parameter) => ({
 			name: parameter.name,
 			...(parameter.const ? { const: true } : {}),
-			constraint: verbatimType(parameter.constraint),
-			...(parameter.default === undefined ? {} : { default: verbatimType(parameter.default) })
+			constraint: asType(parameter.constraint),
+			...(parameter.default === undefined ? {} : { default: asType(parameter.default) })
 		})),
 		parameters: params.map((parameter) => ({
 			name: parameter.label,
 			...(parameter.optional ? { optional: true } : {}),
 			...(parameter.rest ? { rest: true } : {}),
-			type: verbatimType(parameterTypeText(parameter))
+			type: typeOfParameter(parameter)
 		})),
-		returnType: typeof returnType === 'string' ? verbatimType(returnType) : returnType
+		returnType: asType(returnType)
 	};
 }
 
@@ -433,10 +439,12 @@ function buildBranchSignatureParts(
 	_factory: string,
 	opt: string
 ): { inputType: string; inputOptional: boolean } {
-	const inputType = `T.${node.typeName}.Loose`;
+	const inputType = printTypeExpression(looseType(node.typeName));
 	const inputOptional = opt === '?';
 	return { inputType, inputOptional };
 }
+
+const looseType = (typeName: string, name: 'Loose' | 'LooseArgs' = 'Loose'): TypeExpression => qualifiedIdentifier(`T.${typeName}`, name);
 
 const factoryReturnType = (factory: string): TypeExpression => genericType('ReturnType', typeofType(factory));
 
@@ -659,12 +667,12 @@ function emitBranchFrom(
 					spelledOverload(suppliedGeneric, ', options?: O', false, possiblyOmittedType)
 				]
 			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
-	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
+	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', looseType(node.typeName), { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
 			? [...emptyOverloads(ctx, node.kind).map((empty) => signatureText(head, empty)), ...publicOverloads, signature, ...body, '}'].join('\n')
-			: functionItem('branch', seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: inputType }], returnType: factoryReturnType(factory), body }));
+			: functionItem('branch', seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: looseType(node.typeName) }], returnType: factoryReturnType(factory), body }));
 	if (spreadTarget !== null) {
 		if (spelledType !== undefined || refusal !== undefined) {
 			throw emitShapeFailure({
@@ -674,7 +682,7 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const row = refusingParam('input', looseType(spreadNode.typeName, 'LooseArgs'), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
 			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
@@ -691,7 +699,7 @@ function emitBranchFrom(
 					].join('\n')
 				: (body) =>
 						functionItem('branch', seatFunction(ctx, node.kind, fn, [row, config], {
-							params: [{ label: 'args', rest: true, type: 'unknown[]' }],
+							params: [{ label: 'args', rest: true, type: arrayType(predefinedType('unknown')) }],
 							returnType: factoryReturnType(factory),
 							body: [...prelude, ...body]
 						}));
@@ -872,11 +880,12 @@ function emitRestParamFromResolver(
 	const items = `  const _elems = restItems(${source}${unwrapConfigKey === undefined ? '' : `, ${asciiJson(unwrapConfigKey)}`});`;
 	const admit = admitStatement(kind, nodeMap, kindEntries, 'input');
 	const returnType = factoryReturnTypeExpr(factory);
-	const inputType = `${tName}.LooseArgs`;
+	const looseArgs = qualifiedIdentifier(tName, 'LooseArgs');
+	const inputType = printTypeExpression(looseArgs);
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
 	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
-	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
+	const refusing = refusingParam('input', looseArgs, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
 	const canonical = listStorage instanceof AssembledList && listStorage.slots.length === 1 ? canonicalSeparatedListField(listStorage) : undefined;
 	const foldBuilt =
 		node === undefined || canonical === undefined
@@ -884,7 +893,7 @@ function emitRestParamFromResolver(
 			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
 	const seat = (body: readonly string[]): CoercerBlock =>
 		foldBuilt === undefined
-			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: inputType }], returnType: factoryReturnType(factory), body }))
+			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
 			: [
 					...emptyOverloads(ctx, kind).map((empty) => signatureText(`export function ${fn}`, empty)),
 					`export function ${fn}<const A extends ${inputType}>(...input: A & ${refuseUndeclared('A', inputType, looseRefusal(nodeMap))}): ${foldBuilt};`,
@@ -1113,7 +1122,7 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 	const { nodeMap } = ctx;
 	const factory = `F.${node.rawFactoryName!}`;
 	const returnType = factoryReturnTypeExpr(factory);
-	const input = `T.${node.typeName}.Loose`;
+	const input = looseType(node.typeName);
 	return functionItem('leaf text', seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
