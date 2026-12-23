@@ -108,8 +108,6 @@ export const buildParenthesizedPatternWithDesignation = dispatched(
 	() => backend().buildParenthesizedPatternWithDesignation
 );
 export const buildConstantPattern = dispatched(() => backend().buildConstantPattern);
-export const buildNameInvocationPattern = dispatched(() => backend().buildNameInvocationPattern);
-export const buildComplexInvocationExpression = dispatched(() => backend().buildComplexInvocationExpression);
 export const buildDiscard = O.buildDiscard;
 export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildVarPattern = dispatched(() => backend().buildVarPattern);
@@ -278,6 +276,7 @@ export const buildQueryBodyGroup = dispatched(() => backend().buildQueryBodyGrou
 export const buildAnonymousObjectMemberDeclaratorArm = dispatched(
 	() => backend().buildAnonymousObjectMemberDeclaratorArm
 );
+export const buildSlicePattern = dispatched(() => backend().buildSlicePattern);
 export const buildRefReadonly = O.buildRefReadonly;
 export const buildOrdering = dispatched(() => backend().buildOrdering);
 export const buildSwitchStatementParenthesized = dispatched(() => backend().buildSwitchStatementParenthesized);
@@ -418,8 +417,6 @@ export const _factoryMap = {
 	local_function_statement: buildLocalFunctionStatement,
 	parenthesized_pattern_with_designation: buildParenthesizedPatternWithDesignation,
 	constant_pattern: buildConstantPattern,
-	name_invocation_pattern: buildNameInvocationPattern,
-	complex_invocation_expression: buildComplexInvocationExpression,
 	discard: buildDiscard,
 	parenthesized_pattern: buildParenthesizedPattern,
 	var_pattern: buildVarPattern,
@@ -575,6 +572,7 @@ export const _factoryMap = {
 	subpattern_arm: buildSubpatternArm,
 	query_body_group: buildQueryBodyGroup,
 	anonymous_object_member_declarator_arm: buildAnonymousObjectMemberDeclaratorArm,
+	slice_pattern: buildSlicePattern,
 	ref_readonly: buildRefReadonly,
 	ordering: buildOrdering,
 	switch_statement_parenthesized: buildSwitchStatementParenthesized,

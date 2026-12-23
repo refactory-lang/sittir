@@ -27,11 +27,32 @@ import type {
 	WhereClause,
 	GroupClause,
 	SelectClause,
+	ConditionalAccessExpression,
+	CheckedExpression,
 	InvocationExpression,
 	AwaitExpression,
+	ElementAccessExpression,
+	InterpolatedStringExpression,
 	Interpolation,
+	MemberAccessExpression,
 	ObjectCreationExpression,
 	ParenthesizedExpression,
+	ParenthesizedLvalueExpression,
+	ArrayCreationExpression,
+	AnonymousMethodExpression,
+	AnonymousObjectCreationExpression,
+	ImplicitArrayCreationExpression,
+	ImplicitObjectCreationExpression,
+	ImplicitStackallocExpression,
+	CollectionExpression,
+	DefaultExpression,
+	SizeofExpression,
+	TypeofExpression,
+	MakerefExpression,
+	ReftypeExpression,
+	RefvalueExpression,
+	StackallocExpression,
+	TupleExpression,
 	CharacterLiteral,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
@@ -44,8 +65,11 @@ import type {
 	BooleanLiteral,
 	Identifier,
 	StringContent,
+	ThisKeyword,
+	BaseKeyword,
 	TypeDeclaration,
 	Expression,
+	Literal,
 	IntegerLiteral,
 	EscapeSequence,
 	TSKindId
@@ -137,6 +161,40 @@ export type PreprocExpression =
 	| PreprocBinaryExpression
 	| PreprocParenthesizedExpression;
 
+export type SimpleNameExpression = Identifier | GenericName;
+
+export type PrimaryExpression =
+	| BaseKeyword
+	| ThisKeyword
+	| Identifier
+	| GenericName
+	| Literal
+	| InterpolatedStringExpression
+	| ParenthesizedExpression
+	| ParenthesizedLvalueExpression
+	| TupleExpression
+	| MemberAccessExpression
+	| ConditionalAccessExpression
+	| InvocationExpression
+	| ElementAccessExpression
+	| PostfixUnaryExpression
+	| ObjectCreationExpression
+	| ImplicitObjectCreationExpression
+	| AnonymousObjectCreationExpression
+	| ArrayCreationExpression
+	| ImplicitArrayCreationExpression
+	| StackallocExpression
+	| ImplicitStackallocExpression
+	| CollectionExpression
+	| AnonymousMethodExpression
+	| CheckedExpression
+	| DefaultExpression
+	| SizeofExpression
+	| TypeofExpression
+	| MakerefExpression
+	| ReftypeExpression
+	| RefvalueExpression;
+
 export namespace TopLevelItem {
 	export type Kind = '_top_level_item';
 }
@@ -203,6 +261,14 @@ export namespace AnonymousObjectMemberDeclarator {
 
 export namespace PreprocExpression {
 	export type Kind = '_preproc_expression';
+}
+
+export namespace SimpleNameExpression {
+	export type Kind = '_simple_name_expression';
+}
+
+export namespace PrimaryExpression {
+	export type Kind = '_primary_expression';
 }
 
 export interface SubBuilderRowKind {

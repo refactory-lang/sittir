@@ -292,9 +292,7 @@ export const records = {
 		body: { word: 9 }
 	},
 	ParenthesizedPatternWithDesignationNode: { words: 4, pattern: { word: 2 }, variable_designation: { word: 3 } },
-	ConstantPatternNode: { words: 3, content: { word: 2 } },
-	NameInvocationPatternNode: { words: 4, function: { word: 2 }, arguments: { word: 3 } },
-	ComplexInvocationExpressionNode: { words: 4, function: { word: 2 }, arguments: { word: 3 } },
+	ConstantPatternNode: { words: 3, expression: { word: 2 } },
 	ParenthesizedPatternNode: { words: 3, pattern: { word: 2 } },
 	VarPatternNode: { words: 3, variable_designation: { word: 2 } },
 	TypePatternNode: { words: 3, type_: { word: 2 } },
@@ -317,10 +315,10 @@ export const records = {
 	VariableDesignationNode: { words: 3, content: { word: 2 } },
 	ParenthesizedVariableDesignationNode: { words: 3, variable_designation: { word: 2, run: true } },
 	AssignmentExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
-	BinaryExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
+	BinaryExpressionNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
 	PostfixUnaryExpressionNode: { words: 4, expression: { word: 2 }, operator: { word: 3 } },
 	PrefixUnaryExpressionNode: { words: 4, operator: { word: 2 }, expression: { word: 3 } },
-	PointerIndirectionExpressionNode: { words: 3, lvalue_expression: { word: 2 } },
+	PointerIndirectionExpressionNode: { words: 3, expression: { word: 2 } },
 	QueryExpressionNode: {
 		words: 6,
 		from_clause: { word: 2 },
@@ -607,6 +605,7 @@ export const records = {
 		select_or_group_clause: { word: 4 }
 	},
 	AnonymousObjectMemberDeclaratorArmNode: { words: 4, name: { word: 2 }, value: { word: 3 } },
+	SlicePatternNode: { words: 3, pattern: { word: 2 } },
 	OrderingNode: { words: 4, expression: { word: 2 }, direction: { word: 3 } },
 	SwitchStatementParenthesizedNode: { words: 4, value: { word: 2 }, body: { word: 3 } },
 	SwitchStatementTupleNode: { words: 4, value: { word: 2 }, body: { word: 3 } },

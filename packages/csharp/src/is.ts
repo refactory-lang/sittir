@@ -175,7 +175,6 @@ export interface KindMembers {
 		| TSKindId.InitializerExpression
 		| TSKindId.QueryExpression
 		| TSKindId.PreprocIfInExpression
-		| TSKindId.ElementBindingExpression
 		| TSKindId.ThisKeyword
 		| TSKindId.MemberAccessExpression
 		| TSKindId.TupleExpression
@@ -240,7 +239,6 @@ export interface KindMembers {
 		| TSKindId.QueryExpression
 		| TSKindId.PreprocIfInExpression;
 	[TSKindId.LvalueExpression]:
-		| TSKindId.ElementBindingExpression
 		| TSKindId.ThisKeyword
 		| TSKindId.MemberAccessExpression
 		| TSKindId.TupleExpression
@@ -1903,142 +1901,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ParenthesizedPatternWithDesignation;
 	};
-	readonly constantPattern: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		binaryExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		defaultExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		interpolatedStringExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		parenthesizedExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		postfixUnaryExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		prefixUnaryExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		sizeofExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		tupleExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		typeofExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		memberAccessExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		nameInvocationPattern<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		complexInvocationExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-		castExpression<
-			T extends {
-				readonly $type: number;
-			}
-		>(
-			v: T
-		): v is T & {
-			readonly $type: TSKindId.ConstantPattern;
-		};
-	};
-	nameInvocationPattern<
+	constantPattern<
 		T extends
 			| {
 					readonly $type: number;
@@ -2052,23 +1915,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.NameInvocationPattern;
-	};
-	complexInvocationExpression<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ComplexInvocationExpression;
+		readonly $type: TSKindId.ConstantPattern;
 	};
 	parenthesizedPattern<
 		T extends
@@ -4400,6 +4247,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.AnonymousObjectMemberDeclaratorArm;
 	};
+	slicePattern<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.SlicePattern;
+	};
 	ordering<
 		T extends
 			| {
@@ -5708,140 +5571,21 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.Pattern]>;
-		readonly constant: {
-			<
-				T extends
-					| {
-							readonly $type: number;
-					  }
-					| number
-			>(
-				v: T
-			): v is Extract<
-				T,
-				{
-					readonly $type: number;
-				}
-			> & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			binaryExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			defaultExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			interpolatedStringExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			parenthesizedExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			postfixUnaryExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			prefixUnaryExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			sizeofExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			tupleExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			typeofExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			memberAccessExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			nameInvocationPattern<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			complexInvocationExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
-			castExpression<
-				T extends {
-					readonly $type: number;
-				}
-			>(
-				v: T
-			): v is T & {
-				readonly $type: TSKindId.ConstantPattern;
-			};
+		constant<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ConstantPattern;
 		};
 		declaration<
 			T extends
@@ -6870,37 +6614,37 @@ export interface IsGuards {
 	};
 }
 
-const _supertype_typeDeclaration_ids = new Set<number>([267, 269, 550, 551, 275, 277, 279]);
-const _supertype_enumDeclaration_ids = new Set<number>([550, 551]);
-const _supertype_recordBase_ids = new Set<number>([556, 557]);
-const _supertype_declarationListBody_ids = new Set<number>([552, 553]);
-const _supertype_typeParameterConstraint_ids = new Set<number>([545, 546, 547, 548, 549]);
+const _supertype_typeDeclaration_ids = new Set<number>([267, 269, 551, 552, 275, 277, 279]);
+const _supertype_enumDeclaration_ids = new Set<number>([551, 552]);
+const _supertype_recordBase_ids = new Set<number>([557, 558]);
+const _supertype_declarationListBody_ids = new Set<number>([553, 554]);
+const _supertype_typeParameterConstraint_ids = new Set<number>([546, 547, 548, 549, 550]);
 const _supertype_declaration_ids = new Set<number>([
-	267, 269, 550, 551, 277, 295, 299, 300, 301, 279, 296, 298, 304, 275, 264, 291, 292, 306, 256, 487
+	267, 269, 551, 552, 277, 295, 299, 300, 301, 279, 296, 298, 304, 275, 264, 291, 292, 306, 256, 485
 ]);
-const _supertype_typeArgumentList_ids = new Set<number>([554, 555]);
+const _supertype_typeArgumentList_ids = new Set<number>([555, 556]);
 const _supertype_type_ids = new Set<number>([
 	330, 331, 324, 326, 1, 327, 334, 335, 337, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
 	345, 341, 343
 ]);
 const _supertype_statement_ids = new Set<number>([
-	315, 348, 349, 350, 351, 352, 353, 354, 355, 357, 358, 359, 543, 544, 363, 364, 369, 370, 371, 373, 374, 375, 376,
-	377, 378, 490
+	315, 348, 349, 350, 351, 352, 353, 354, 355, 357, 358, 359, 544, 545, 363, 364, 369, 370, 371, 373, 374, 375, 376,
+	377, 378, 488
 ]);
-const _supertype_switchStatement_ids = new Set<number>([543, 544]);
-const _supertype_pattern_ids = new Set<number>([382, 397, 113, 389, 386, 394, 381, 385, 393, 396, 395, 388, 387]);
+const _supertype_switchStatement_ids = new Set<number>([544, 545]);
+const _supertype_pattern_ids = new Set<number>([382, 395, 113, 387, 384, 392, 381, 383, 391, 394, 393, 386, 385]);
 const _supertype_expression_ids = new Set<number>([
-	69, 405, 438, 423, 424, 162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
-	447, 448, 426, 427, 425, 428, 429, 460, 431, 436, 466, 450, 467, 470, 471, 472, 473, 474, 475, 476, 477, 453, 454,
-	455, 457, 458, 459, 464, 409, 493, 610, 64, 445, 478, 1, 327, 437, 408, 449
+	69, 403, 436, 421, 422, 162, 478, 196, 197, 198, 199, 200, 201, 202, 171, 172, 481, 169, 483, 402, 428, 404, 405, 433,
+	445, 446, 424, 425, 423, 426, 427, 458, 429, 434, 464, 448, 465, 468, 469, 470, 471, 472, 473, 474, 475, 451, 452,
+	453, 455, 456, 457, 462, 407, 491, 64, 443, 476, 1, 327, 435, 406, 447
 ]);
 const _supertype_nonLvalueExpression_ids = new Set<number>([
-	69, 405, 438, 423, 424, 162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485, 404, 430, 406, 407, 435,
-	447, 448, 426, 427, 425, 428, 429, 460, 431, 436, 466, 450, 467, 470, 471, 472, 473, 474, 475, 476, 477, 453, 454,
-	455, 457, 458, 459, 464, 409, 493
+	69, 403, 436, 421, 422, 162, 478, 196, 197, 198, 199, 200, 201, 202, 171, 172, 481, 169, 483, 402, 428, 404, 405, 433,
+	445, 446, 424, 425, 423, 426, 427, 458, 429, 434, 464, 448, 465, 468, 469, 470, 471, 472, 473, 474, 475, 451, 452,
+	453, 455, 456, 457, 462, 407, 491
 ]);
-const _supertype_lvalueExpression_ids = new Set<number>([610, 64, 445, 478, 1, 327, 437, 408, 449]);
-const _supertype_literal_ids = new Set<number>([162, 480, 196, 197, 198, 199, 200, 201, 202, 171, 172, 483, 169, 485]);
+const _supertype_lvalueExpression_ids = new Set<number>([64, 443, 476, 1, 327, 435, 406, 447]);
+const _supertype_literal_ids = new Set<number>([162, 478, 196, 197, 198, 199, 200, 201, 202, 171, 172, 481, 169, 483]);
 const _supertype_integerLiteral_ids = new Set<number>([196, 197, 198]);
 const _supertype_realLiteral_ids = new Set<number>([199, 200, 201, 202]);
 const _supertype_escapeSequence_ids = new Set<number>([203, 204, 205, 206]);
@@ -7047,20 +6791,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_PreprocIfInTopLevel_guard = _g(TSKindId.PreprocIfInTopLevel);
 	const _kind_SwitchStatementParenthesized_guard = _g(TSKindId.SwitchStatementParenthesized);
 	const _kind_SwitchStatementTuple_guard = _g(TSKindId.SwitchStatementTuple);
-	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
 	const _kind_ConstantPattern_guard = _g(TSKindId.ConstantPattern);
-	const _kind_DefaultExpression_guard = _g(TSKindId.DefaultExpression);
-	const _kind_InterpolatedStringExpression_guard = _g(TSKindId.InterpolatedStringExpression);
-	const _kind_ParenthesizedExpression_guard = _g(TSKindId.ParenthesizedExpression);
-	const _kind_PostfixUnaryExpression_guard = _g(TSKindId.PostfixUnaryExpression);
-	const _kind_PrefixUnaryExpression_guard = _g(TSKindId.PrefixUnaryExpression);
-	const _kind_SizeofExpression_guard = _g(TSKindId.SizeofExpression);
-	const _kind_TupleExpression_guard = _g(TSKindId.TupleExpression);
-	const _kind_TypeofExpression_guard = _g(TSKindId.TypeofExpression);
-	const _kind_MemberAccessExpression_guard = _g(TSKindId.MemberAccessExpression);
-	const _kind_NameInvocationPattern_guard = _g(TSKindId.NameInvocationPattern);
-	const _kind_ComplexInvocationExpression_guard = _g(TSKindId.ComplexInvocationExpression);
-	const _kind_CastExpression_guard = _g(TSKindId.CastExpression);
 	const _kind_DeclarationPattern_guard = _g(TSKindId.DeclarationPattern);
 	const _kind_Discard_guard = _mg(TSKindId.Discard);
 	const _kind_RecursivePattern_guard = _g(TSKindId.RecursivePattern);
@@ -7152,6 +6883,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_VariableDesignation_guard = _g(TSKindId.VariableDesignation);
 	const _kind_ParenthesizedVariableDesignation_guard = _g(TSKindId.ParenthesizedVariableDesignation);
 	const _kind_AssignmentExpression_guard = _g(TSKindId.AssignmentExpression);
+	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
+	const _kind_PostfixUnaryExpression_guard = _g(TSKindId.PostfixUnaryExpression);
+	const _kind_PrefixUnaryExpression_guard = _g(TSKindId.PrefixUnaryExpression);
 	const _kind_PointerIndirectionExpression_guard = _g(TSKindId.PointerIndirectionExpression);
 	const _kind_QueryExpression_guard = _g(TSKindId.QueryExpression);
 	const _kind_FromClause_guard = _g(TSKindId.FromClause);
@@ -7169,6 +6903,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AsExpression_guard = _g(TSKindId.AsExpression);
 	const _kind_IsExpression_guard = _g(TSKindId.IsExpression);
 	const _kind_IsPatternExpression_guard = _g(TSKindId.IsPatternExpression);
+	const _kind_CastExpression_guard = _g(TSKindId.CastExpression);
 	const _kind_CheckedExpression_guard = _g(TSKindId.CheckedExpression);
 	const _kind_InvocationExpression_guard = _g(TSKindId.InvocationExpression);
 	const _kind_SwitchExpression_guard = _g(TSKindId.SwitchExpression);
@@ -7177,9 +6912,12 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AwaitExpression_guard = _g(TSKindId.AwaitExpression);
 	const _kind_ThrowExpression_guard = _g(TSKindId.ThrowExpression);
 	const _kind_ElementAccessExpression_guard = _g(TSKindId.ElementAccessExpression);
+	const _kind_InterpolatedStringExpression_guard = _g(TSKindId.InterpolatedStringExpression);
 	const _kind_Interpolation_guard = _g(TSKindId.Interpolation);
 	const _kind_InterpolationAlignmentClause_guard = _g(TSKindId.InterpolationAlignmentClause);
+	const _kind_MemberAccessExpression_guard = _g(TSKindId.MemberAccessExpression);
 	const _kind_ObjectCreationExpression_guard = _g(TSKindId.ObjectCreationExpression);
+	const _kind_ParenthesizedExpression_guard = _g(TSKindId.ParenthesizedExpression);
 	const _kind_ParenthesizedLvalueExpression_guard = _g(TSKindId.ParenthesizedLvalueExpression);
 	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
 	const _kind_ArrayCreationExpression_guard = _g(TSKindId.ArrayCreationExpression);
@@ -7193,14 +6931,18 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_CollectionElement_guard = _g(TSKindId.CollectionElement);
 	const _kind_SpreadElement_guard = _g(TSKindId.SpreadElement);
 	const _kind_InitializerExpression_guard = _g(TSKindId.InitializerExpression);
+	const _kind_DefaultExpression_guard = _g(TSKindId.DefaultExpression);
 	const _kind_WithExpression_guard = _g(TSKindId.WithExpression);
 	const _kind_WithInitializer_guard = _g(TSKindId.WithInitializer);
+	const _kind_SizeofExpression_guard = _g(TSKindId.SizeofExpression);
+	const _kind_TypeofExpression_guard = _g(TSKindId.TypeofExpression);
 	const _kind_MakerefExpression_guard = _g(TSKindId.MakerefExpression);
 	const _kind_RefExpression_guard = _g(TSKindId.RefExpression);
 	const _kind_ReftypeExpression_guard = _g(TSKindId.ReftypeExpression);
 	const _kind_RefvalueExpression_guard = _g(TSKindId.RefvalueExpression);
 	const _kind_StackallocExpression_guard = _g(TSKindId.StackallocExpression);
 	const _kind_RangeExpression_guard = _g(TSKindId.RangeExpression);
+	const _kind_TupleExpression_guard = _g(TSKindId.TupleExpression);
 	const _kind_CharacterLiteralContent_guard = _g(TSKindId.CharacterLiteralContent);
 	const _kind_CharacterLiteral_guard = _g(TSKindId.CharacterLiteral);
 	const _kind_StringLiteral_guard = _g(TSKindId.StringLiteral);
@@ -7249,6 +6991,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_WithInitializers_guard = _g(TSKindId.WithInitializers);
 	const _kind_QueryBodyGroup_guard = _g(TSKindId.QueryBodyGroup);
 	const _kind_AnonymousObjectMemberDeclaratorArm_guard = _g(TSKindId.AnonymousObjectMemberDeclaratorArm);
+	const _kind_SlicePattern_guard = _g(TSKindId.SlicePattern);
 	const _kind_Ordering_guard = _g(TSKindId.Ordering);
 	const _kind_TypeParameterConstraintDefault_guard = _g(TSKindId.TypeParameterConstraintDefault);
 	const _kind_AttributeTargetSpecifier_guard = _g(TSKindId.AttributeTargetSpecifier);
@@ -7288,21 +7031,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _form_ForeachStatement_guard = _vg(_g(TSKindId.ForeachStatement), {
 		initializerArm: _at(_kind_ForeachStatement_guard, 'content', _kind_ForeachStatementInitializerArm_guard)
-	});
-	const _form_ConstantPattern_guard = _vg(_g(TSKindId.ConstantPattern), {
-		binaryExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_BinaryExpression_guard),
-		defaultExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_DefaultExpression_guard),
-		interpolatedStringExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_InterpolatedStringExpression_guard),
-		parenthesizedExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_ParenthesizedExpression_guard),
-		postfixUnaryExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_PostfixUnaryExpression_guard),
-		prefixUnaryExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_PrefixUnaryExpression_guard),
-		sizeofExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_SizeofExpression_guard),
-		tupleExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_TupleExpression_guard),
-		typeofExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_TypeofExpression_guard),
-		memberAccessExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_MemberAccessExpression_guard),
-		nameInvocationPattern: _at(_kind_ConstantPattern_guard, 'content', _kind_NameInvocationPattern_guard),
-		complexInvocationExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_ComplexInvocationExpression_guard),
-		castExpression: _at(_kind_ConstantPattern_guard, 'content', _kind_CastExpression_guard)
 	});
 	const _form_AttributeArgument_guard = _vg(_g(TSKindId.AttributeArgument), {
 		arm: _at(_kind_AttributeArgument_guard, 'attributeArgumentArm', _kind_AttributeArgumentArm_guard)
@@ -7412,7 +7140,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		tuple: _kind_SwitchStatementTuple_guard
 	});
 	const _supertype_pattern_guard = _vg(_mg(380), {
-		constant: _form_ConstantPattern_guard,
+		constant: _kind_ConstantPattern_guard,
 		declaration: _kind_DeclarationPattern_guard,
 		discard: _kind_Discard_guard,
 		recursive: _kind_RecursivePattern_guard,
@@ -7426,18 +7154,18 @@ export function guardsWith(test: KindTest): IsGuards {
 		list: _kind_ListPattern_guard,
 		type: _kind_TypePattern_guard
 	});
-	const _supertype_integerLiteral_guard = _vg(_mg(481), {
+	const _supertype_integerLiteral_guard = _vg(_mg(479), {
 		arm1: _kind_IntegerLiteralArm1_guard,
 		arm2: _kind_IntegerLiteralArm2_guard,
 		arm3: _kind_IntegerLiteralArm3_guard
 	});
-	const _supertype_realLiteral_guard = _vg(_mg(482), {
+	const _supertype_realLiteral_guard = _vg(_mg(480), {
 		arm1: _kind_RealLiteralArm1_guard,
 		arm2: _kind_RealLiteralArm2_guard,
 		arm3: _kind_RealLiteralArm3_guard,
 		arm4: _kind_RealLiteralArm4_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(484), {
+	const _supertype_escapeSequence_guard = _vg(_mg(482), {
 		arm1: _kind_EscapeSequenceArm1_guard,
 		arm2: _kind_EscapeSequenceArm2_guard,
 		arm3: _kind_EscapeSequenceArm3_guard,
@@ -7447,7 +7175,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _kind_CommentArm1_guard,
 		arm2: _kind_CommentArm2_guard
 	});
-	const _supertype_tuplePatternElement_guard = _vg(_mg(517), {
+	const _supertype_tuplePatternElement_guard = _vg(_mg(515), {
 		identifier: _kind_Identifier_guard,
 		discard: _kind_Discard_guard,
 		tuplePattern: _kind_TuplePattern_guard
@@ -7580,9 +7308,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		localDeclarationStatement: _kind_LocalDeclarationStatement_guard,
 		localFunctionStatement: _kind_LocalFunctionStatement_guard,
 		parenthesizedPatternWithDesignation: _kind_ParenthesizedPatternWithDesignation_guard,
-		constantPattern: _form_ConstantPattern_guard,
-		nameInvocationPattern: _kind_NameInvocationPattern_guard,
-		complexInvocationExpression: _kind_ComplexInvocationExpression_guard,
+		constantPattern: _kind_ConstantPattern_guard,
 		parenthesizedPattern: _kind_ParenthesizedPattern_guard,
 		varPattern: _kind_VarPattern_guard,
 		typePattern: _kind_TypePattern_guard,
@@ -7721,6 +7447,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		subpatternArm: _kind_SubpatternArm_guard,
 		queryBodyGroup: _kind_QueryBodyGroup_guard,
 		anonymousObjectMemberDeclaratorArm: _kind_AnonymousObjectMemberDeclaratorArm_guard,
+		slicePattern: _kind_SlicePattern_guard,
 		ordering: _kind_Ordering_guard,
 		switchStatementParenthesized: _kind_SwitchStatementParenthesized_guard,
 		switchStatementTuple: _kind_SwitchStatementTuple_guard,
@@ -7751,10 +7478,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		statement: _supertype_statement_guard,
 		switchStatement: _supertype_switchStatement_guard,
 		pattern: _supertype_pattern_guard,
-		expression: _mg(400),
-		nonLvalueExpression: _mg(401),
-		lvalueExpression: _mg(402),
-		literal: _mg(479),
+		expression: _mg(398),
+		nonLvalueExpression: _mg(399),
+		lvalueExpression: _mg(400),
+		literal: _mg(477),
 		integerLiteral: _supertype_integerLiteral_guard,
 		realLiteral: _supertype_realLiteral_guard,
 		escapeSequence: _supertype_escapeSequence_guard,

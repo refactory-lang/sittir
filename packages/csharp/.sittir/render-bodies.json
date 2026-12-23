@@ -630,7 +630,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
+			"name": "left",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -638,7 +642,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -887,18 +895,6 @@
 		{
 			"kind": "slot",
 			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_before"
-		},
-		{
-			"kind": "slot",
-			"name": "operator"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_after"
 		},
 		{
 			"kind": "slot",
@@ -1491,24 +1487,6 @@
 			"field": "compilation_unit_after"
 		}
 	],
-	"complex_invocation_expression": [
-		{
-			"kind": "seam",
-			"field": "complex_invocation_expression_before"
-		},
-		{
-			"kind": "slot",
-			"name": "function"
-		},
-		{
-			"kind": "slot",
-			"name": "arguments"
-		},
-		{
-			"kind": "seam",
-			"field": "complex_invocation_expression_after"
-		}
-	],
 	"conditional_access_expression": [
 		{
 			"kind": "seam",
@@ -1612,7 +1590,7 @@
 	"constant_pattern": [
 		{
 			"kind": "slot",
-			"name": "content"
+			"name": "expression"
 		}
 	],
 	"constructor_declaration": [
@@ -4960,24 +4938,6 @@
 			"field": "method_declaration_after"
 		}
 	],
-	"name_invocation_pattern": [
-		{
-			"kind": "seam",
-			"field": "name_invocation_pattern_before"
-		},
-		{
-			"kind": "slot",
-			"name": "function"
-		},
-		{
-			"kind": "slot",
-			"name": "arguments"
-		},
-		{
-			"kind": "seam",
-			"field": "name_invocation_pattern_after"
-		}
-	],
 	"namespace_declaration": [
 		{
 			"kind": "seam",
@@ -5619,11 +5579,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "lvalue_expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "lvalue_expression"
 		},
 		{
 			"kind": "seam",
@@ -5759,7 +5715,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "lvalue_expression",
+			"name": "expression",
 			"join": {
 				"previous": false,
 				"next": true
@@ -8120,6 +8076,32 @@
 		{
 			"kind": "seam",
 			"field": "sizeof_expression_after"
+		}
+	],
+	"slice_pattern": [
+		{
+			"kind": "seam",
+			"field": "slice_pattern_before"
+		},
+		{
+			"kind": "text",
+			"text": ".."
+		},
+		{
+			"kind": "seam",
+			"field": "dot_dot_after"
+		},
+		{
+			"kind": "slot",
+			"name": "pattern",
+			"join": {
+				"previous": false,
+				"next": true
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "slice_pattern_after"
 		}
 	],
 	"spread_element": [

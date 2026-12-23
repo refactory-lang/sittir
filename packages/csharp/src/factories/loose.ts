@@ -104,8 +104,6 @@ export {
 	coerceToLocalFunctionStatement as buildLocalFunctionStatement,
 	coerceToParenthesizedPatternWithDesignation as buildParenthesizedPatternWithDesignation,
 	coerceToConstantPattern as buildConstantPattern,
-	coerceToNameInvocationPattern as buildNameInvocationPattern,
-	coerceToComplexInvocationExpression as buildComplexInvocationExpression,
 	coerceToDiscard as buildDiscard,
 	coerceToParenthesizedPattern as buildParenthesizedPattern,
 	coerceToVarPattern as buildVarPattern,
@@ -261,6 +259,7 @@ export {
 	coerceToSubpatternArm as buildSubpatternArm,
 	coerceToQueryBodyGroup as buildQueryBodyGroup,
 	coerceToAnonymousObjectMemberDeclaratorArm as buildAnonymousObjectMemberDeclaratorArm,
+	coerceToSlicePattern as buildSlicePattern,
 	coerceToRefReadonly as buildRefReadonly,
 	coerceToOrdering as buildOrdering,
 	coerceToSwitchStatementParenthesized as buildSwitchStatementParenthesized,
@@ -372,11 +371,6 @@ export const indexerDeclaration$seated: Seat<
 	ReturnType<typeof C.coerceToIndexerDeclaration>
 > = K.indexerDeclaration$branch(C.coerceToIndexerDeclaration);
 
-export const interpolatedStringExpression$seated: Seat<
-	T.InterpolatedStringExpression.LooseArgs,
-	ReturnType<typeof C.coerceToInterpolatedStringExpression>
-> = K.interpolatedStringExpression$branch(C.coerceToInterpolatedStringExpression);
-
 export const recursivePattern$seated: Seat<
 	T.RecursivePattern.LooseArgs,
 	ReturnType<typeof C.coerceToRecursivePattern>
@@ -401,6 +395,11 @@ export const switchExpression$seated: Seat<
 	T.SwitchExpression.LooseArgs,
 	ReturnType<typeof C.coerceToSwitchExpression>
 > = K.switchExpression$switchExpressionArms(C.coerceToSwitchExpression, C.coerceToSwitchExpressionArms);
+
+export const interpolatedStringExpression$seated: Seat<
+	T.InterpolatedStringExpression.LooseArgs,
+	ReturnType<typeof C.coerceToInterpolatedStringExpression>
+> = K.interpolatedStringExpression$branch(C.coerceToInterpolatedStringExpression);
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.LooseArgs,

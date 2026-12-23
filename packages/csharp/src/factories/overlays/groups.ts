@@ -24,7 +24,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly conditional: Builders['buildConditionalExpression'];
 		readonly conditionalAccess: Overlay.Routes<Builders>['conditionalAccessExpression'];
 		readonly assignment: Builders['buildAssignmentExpression'];
-		readonly invocation: Builders['buildInvocationExpression'];
+		readonly invocation: Overlay.Routes<Builders>['invocationExpression'];
 		readonly postfixUnary: Overlay.Routes<Builders>['postfixUnaryExpression'];
 		readonly prefixUnary: Overlay.Routes<Builders>['prefixUnaryExpression'];
 		readonly await: Builders['buildAwaitExpression'];
@@ -64,8 +64,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly tuple: Builders['buildTupleExpression'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly genericName: Builders['buildGenericName'];
-		readonly elementAccess: Builders['buildElementAccessExpression'];
-		readonly elementBinding: Builders['buildElementBindingExpression'];
+		readonly elementAccess: Overlay.Routes<Builders>['elementAccessExpression'];
 		readonly pointerIndirection: Builders['buildPointerIndirectionExpression'];
 		readonly parenthesized: Builders['buildParenthesizedLvalueExpression'];
 	};
