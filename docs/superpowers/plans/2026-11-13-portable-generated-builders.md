@@ -268,7 +268,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 6: The portable engine and the removals
 
-**Status:** not started. Executor: sittir-engine-api, as its own PR once Task 5 has merged and the generated build leaves no path out. On `master` on 2026-12-14 it leaves out 414 (`portable-emit-unfit-slot` rows: python 46, rust 133, typescript 74, go 95, java 66). 112 of them, in Go and Java, are claims on a slot the vocabulary doesn't declare: sittir-design settles those with the Go and Java claim coverage. sittir-engine-api closes the other 302 in one PR, after the second vocabulary tooling PR.
+**Status:** started on 2026-12-23. Executor: sittir-tooling, at the front of its queue (the user, 2026-12-23: "The portable build is supposed to use a concrete build function at that path - not a path parameter - and there isn't supposed to be a runtime build table", and to the order: "Yes, tooling starts now"). It was sittir-engine-api's. The generated build must leave no path out first. On `master` on 2026-12-23 it leaves out 409 (`portable-emit-unfit-slot` rows: python 43, rust 132, typescript 73, go 95, java 66; 414 on 2026-12-14), and no package exports the generated functions. First a census of the 409 by cause, on the vocabulary branch, whose paths differ; sittir-brainstorm reads it before any code. 112 of the 414, in Go and Java, were claims on a slot the vocabulary doesn't declare, which sittir-design settles with the Go and Java claim coverage.
 
 **Files:**
 - Modify: `packages/common/src/create-engine.ts` (`api: 'portable'`), the generated descriptor's portable entry
@@ -285,7 +285,7 @@ Until Task 6 lands, `portable/table.ts` is still shipped and still walked at run
 
 ### Task 7: Gates and ratchets
 
-**Status:** not started. Executor: sittir-engine-api, in Task 6's PR.
+**Status:** not started. Executor: sittir-tooling, in Task 6's PR.
 
 - [ ] **Step 1: Retire the conformance mirror** (`tool portable-conformance` and its ceilings). The generated modules' type-check replaces it.
   - The mirror is today the only check of `packages/<lang>/tests/*.portable.test-d.ts`, which each package's `tsconfig.json` excludes. Those files move into a type-check lane the workspace type-check runs, and that lane fails if any of them is excluded from it, so retiring the mirror leaves no type test unchecked.
@@ -400,6 +400,22 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 - [ ] **Step 4: A modifier narrows a slot in every language, test first** (the vocabulary plan's O2; the bindings spec §3.3: "Where the narrowing holds in every language, the modifier's feature declares it: an abstract member has no value."). The vocabulary has no form for that declaration yet, so this step designs one and brings it to brainstorm before code. `abstract-classes` declares it for its members, the chain types apply it as they apply an `exclusions:` group's slot atom, and the guards apply it too. Expected: `build.declaration.member.field.abstract({ name: 'x', value: … })` fails to compile in every grammar that has abstract fields; `abstract x: T` still reads and builds. Not checked: whether the declaration then replaces typescript's TS1267 group in `exclusions:`, which states the same fact for the low-level builder.
 - [ ] **Step 5: Three-way verification:** Steps 2 to 4's probes; `pnpm run validate:history` compared with numbers, where no row should move; the full suite, with any new failure isolated; `pnpm run type-check:tests` and the workspace `pnpm run type-check`; and a glossary entry for each new export.
 - [ ] **Step 6: Open the PR** with `Owner: sittir-design` and these API rows: `build.<kind path>` and `is.<kind path>` gain a step per modifier, given in any order; the vocabulary's `ModifierOf` marker; and the chain types `@sittir/types` exports, with their names for the user.
+
+### Task 11: An expression that can't stand bare in its place
+
+**Status:** not started. It follows Task 6, which leaves one portable build. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
+
+**Files:**
+- Create: the oracle beside `packages/codegen/src/compiler/model/join-seams/`, on that module's instances and parse oracle, and its record in `.sittir/` with the parser's stamp
+- Modify: the direct builders and setters (`packages/codegen/src/emitters/factories.ts`, `from.ts`), the generated portable build (`emitters/pinned/portable-build.ts`)
+- Test: the oracle's own, one per grammar on the built parser, and the portable and direct build tests
+
+- [ ] **Step 1: The verdicts, test first.** Expected: `a + b` doesn't stand bare left of `*`, `a * b` does left of `+`; `a - b` does left of `-` and doesn't right of it; typescript's `{ }` doesn't as an arrow function's body; rust's struct literal doesn't in an `if`'s condition and does in a `let`; a pair whose trees differ by an automatic semicolon alone stands bare; a pair with no parenthesized form is recorded as one.
+- [ ] **Step 2: The language's compiler as the second judge,** a `sittir tool` command made from the scripts under `sittir-evidence/parentheses/2026-12-23/`. Each pair where it differs from our parser is a grammar patch with its witness, or a row for the user.
+- [ ] **Step 3: The open end, test first.** Expected: rust's `&|| x` is refused left of `*` though each neighbouring pair stands bare, and `f(|| x)` is not.
+- [ ] **Step 4: Both layers, test first.** Expected: the direct builder and its `$with` setter throw, naming the slot and the value; the portable build writes `(a + b) * c` and reads it back with `expression.parenthesized` in the slot. The time per operand slot is measured in both storages and reported before the PR opens.
+- [ ] **Step 5: The corpus.** Every node of every grammar rebuilt from its own parts is refused nowhere and gains no parentheses.
+- [ ] **Step 6: Open the PR** with the behaviour rows and the cost for the user.
 
 ## Follow-ups
 
