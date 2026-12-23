@@ -154,7 +154,8 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		});
 	}
 	stampSlotFactoryFacts(nodeMap, factory);
-	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+	const slots = new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots));
+	for (const slot of slots) {
 		for (const value of slot.values) {
 			if (!isNodeRef(value)) continue;
 			const name = storageKindOfValue(value);
@@ -162,9 +163,11 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		}
 	}
 	writeOnce(nodeMap, { relaxedKeywords: relaxedKeywordsOf(nodeMap) });
-	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+	const chainSlots: AssembledNonterminal[] = [];
+	for (const slot of slots) {
 		const chain = wrapperChainOfSlot(nodeMap, slot);
+		chainSlots.push(...(chain?.slots ?? []));
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
 	}
-	stampBareRoutes(nodeMap, kindEntries);
+	stampBareRoutes(new Set([...slots, ...chainSlots]), nodeMap, kindEntries);
 }
