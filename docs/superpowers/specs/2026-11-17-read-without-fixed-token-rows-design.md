@@ -200,8 +200,9 @@ Every reader takes a fixed token's offsets through navigation's `Kid`, which `Ru
 - **Today.** The re-indent in `SpacingWriter` must not indent a line that starts inside a token. Two cases:
   - a line break inside a token's span: a variable-text leaf such as a template string or a block comment. Those spans are kept;
   - a token ending in a line break, with the next token starting at that offset, such as a string's content followed by its closing quote. Here the next token is often a fixed token.
-- **After.** The second case is a fact the parse knows. For a leaf ending in a line break, the hydration walk asks the tree for the next token, because a record's side is written before the walk meets that token. The answer is stamped as one bit on the leaf's facts, `NodeFacts::abuts_next`: "the next token starts where this one ends".
-  - Testing the source byte after the leaf is not used: it would re-derive with a character class what the parse knew (working standard 3).
+- **After.** The second case is a fact the parse knows. For a leaf ending in a line break, the hydration walk asks the tree for the next token, because a record's side is written before the walk meets that token. The answer is stamped as one bit on the leaf's facts, `NodeFacts::abuts_next`: "the text goes on after the line break it ends in, and the next token starts right there". Which line breaks are text is the trivia table spec's rule ("Indentation of copied text").
+  - A token with no row has no facts to stamp. Where a fixed token's line break is text, as the one that opens a java text block, its holder's side record keeps the offset (`SideRecord::starts`), one word for each such token and nothing for any other.
+  - The source byte after a leaf never decides alone: it would re-derive with a character class what the parse knew (working standard 3). A leaf its cell states has no row, and there a reader does ask that byte (`NodeFacts::abuts_next_in`). The hydration leaves such a row out only where the byte's answer is the parse's own, and keeps it where the two differ.
   - The census did not count these leaves; the first step counts them.
 - **Proof.** A parity test compares the line starts of every parsed node on every fixture.
 

@@ -93,6 +93,19 @@ impl Kid {
         Span { start: self.start, end: self.end }
     }
 
+    /// Whether the node is a line break the grammar, `table` its whitespace
+    /// table, reads as a token (`WhitespaceTable::is_line_break`).
+    pub(crate) fn is_line_break(&self, source: &[u8], table: &crate::render::WhitespaceTable) -> bool {
+        table.is_line_break(source, self.span(), self.grammar) || table.is_line_break(source, self.span(), self.display)
+    }
+
+    /// Whether the node's text goes on after a line break of `source` it ends
+    /// in, so what the next line starts with is text and no indentation: an
+    /// extra's does not, nor a line break's own (`Kid::is_line_break`).
+    pub(crate) fn breaks_inside_text(&self, source: &[u8], table: &crate::render::WhitespaceTable) -> bool {
+        self.span().ends_line(source) && !self.extra && !self.is_line_break(source, table)
+    }
+
     /// How many bytes the node spans.
     #[must_use]
     pub fn width(&self) -> u32 {

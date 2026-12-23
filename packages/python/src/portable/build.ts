@@ -79778,7 +79778,7 @@ type expression_interpolation_format$258_elements$Item =
 	| PythonMap['nodes']['expression.interpolation'];
 const expression_interpolation_format$258_elements = (value: expression_interpolation_format$Slots['elements']) => {
 	if (typeof value === 'string') {
-		if (/^(?:(?:[^{}\n]+))$/u.test(value)) return b.formatSpecifierText(value);
+		if (/^(?:(?:[^{}]+))$/u.test(value)) return b.formatSpecifierText(value);
 		return b.formatSpecifierText(value);
 	}
 	if (typeof value === 'number') {

@@ -133,7 +133,10 @@ pub fn with_errors(name: &str) -> &'static str {
         "rust" => "fn f( {\n    let x = ;\n    g(1\n}\n",
         "scm" => "(a !)\n(a field: )\n",
         "typescript" => "if (a { b(); }\nlet x = ;\n",
-        _ => unreachable!("one of the five grammars"),
+        "csharp" => "class C {\n    void M( {\n        int x = ;\n    }\n}\n",
+        "go" => "package p\n\nfunc f( {\n\tx := \n\tg(1\n}\n",
+        "java" => "class C {\n    void m( {\n        int x = ;\n    }\n}\n",
+        _ => unreachable!("one of the eight grammars"),
     }
 }
 
@@ -157,6 +160,9 @@ fn non_ascii(name: &str) -> Option<&'static str> {
         "typescript" => Some("const π = \"ünïcödé\";\nlet 变量 = `${π} ✓`; // комментарий\n"),
         "regex" => Some("ü+[à-ÿ]✓"),
         "scm" => Some("((identifier) @名前 (#eq? @名前 \"ñ ✓\"))\n"),
+        "csharp" => Some("class Größe {\n    // ✓ комментарий\n    string π = \"ñ ✓\";\n}\n"),
+        "go" => Some("package p\n\n// ✓ комментарий\nvar größe = \"ñ ✓\"\n"),
+        "java" => Some("class Größe {\n    // ✓ комментарий\n    String π = \"ñ ✓\";\n}\n"),
         _ => None,
     }
 }
