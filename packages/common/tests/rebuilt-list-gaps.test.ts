@@ -89,7 +89,13 @@ describe.each(['object', 'arena'] as const)('a list given its own items back (%s
 		};
 		const rebuild = (node: any, items: unknown[]): string => (spread ? node.$with[slot](...items) : node.$with[slot](items)).$render();
 		const between = (text: string) => contentOf(text.slice(text.indexOf(first) + first.length, text.lastIndexOf(second)), comments);
-		const commentsOf = (text: string) => contentOf(text, comments).map((content) => content.replace(/^⏎+/, '')).filter(Boolean).sort();
+		const commentsOf = (...texts: string[]) => String(texts.flatMap((text) => text.match(comments.mark) ?? []).sort());
+		const reads = (text: string, ...expected: string[]) => {
+			const { errors, items } = parse(text);
+			const bare = text.replace(comments.mark, '');
+			const found = [first, second].filter((item) => bare.includes(item)).sort((one, other) => bare.indexOf(one) - bare.indexOf(other));
+			return errors === 0 && items.length === expected.length && String(found) === String(expected);
+		};
 		const wrong: string[] = [];
 		let checked = 0;
 		for (const gap of gapsOf(list)) {
@@ -99,12 +105,11 @@ describe.each(['object', 'arena'] as const)('a list given its own items back (%s
 			checked++;
 			const same = rebuild(node, items);
 			const again = parse(same);
-			if (again.errors || again.items.length !== 2 || String(between(same)) !== String(between(text)) || rebuild(again.node, again.items) !== same) wrong.push(`${JSON.stringify(gap)} came back as ${JSON.stringify(same)}`);
+			if (!reads(same, first, second) || String(between(same)) !== String(between(text)) || rebuild(again.node, again.items) !== same) wrong.push(`${JSON.stringify(gap)} came back as ${JSON.stringify(same)}`);
 			const turned = rebuild(node, [items[1], items[0]]);
-			const turnedAgain = parse(turned);
-			if (turnedAgain.errors || turnedAgain.items.length !== 2 || String(commentsOf(turned)) !== String(commentsOf(text))) wrong.push(`${JSON.stringify(gap)} came back in reverse order as ${JSON.stringify(turned)}`);
-			const alone = rebuild(node, [items[0]]);
-			if (parse(alone).errors) wrong.push(`${JSON.stringify(gap)} came back with its first item alone as ${JSON.stringify(alone)}`);
+			if (!reads(turned, second, first) || commentsOf(turned) !== commentsOf(text)) wrong.push(`${JSON.stringify(gap)} came back in reverse order as ${JSON.stringify(turned)}`);
+			const alone = items.map((item) => rebuild(node, [item])) as [string, string];
+			if (!reads(alone[0], first) || !reads(alone[1], second) || commentsOf(...alone) !== commentsOf(text)) wrong.push(`${JSON.stringify(gap)} came back one item at a time as ${JSON.stringify(alone)}`);
 		}
 		expect(checked).toBeGreaterThan(10);
 		expect(wrong).toEqual([]);
