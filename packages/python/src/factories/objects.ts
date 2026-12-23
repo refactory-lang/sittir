@@ -30,6 +30,8 @@ import {
 	listElementsHop,
 	wrapHoisted,
 	wrapHoistedEach,
+	isNodeOfKind,
+	wholeOr,
 	listSlotWith,
 	LIST_METHODS,
 	listIterator,
@@ -2658,7 +2660,11 @@ export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeParams(
+						isNodeOfKind(v, TSKindId.TypeParamsItems)
+							? (v as never)
+							: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeParams
 	);
 	const _parameters = orDefault(
@@ -2667,7 +2673,11 @@ export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildParameters(
+							isNodeOfKind(v, TSKindId.ParametersElements)
+								? (v as never)
+								: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Parameters
 		),
 		() => buildParameters()
@@ -2763,9 +2773,11 @@ function buildFunctionDefinition$with(node: Held, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeParams(
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -2796,8 +2808,10 @@ function buildFunctionDefinition$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? buildParameters()
 							: buildParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -3444,7 +3458,11 @@ export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeParams(
+						isNodeOfKind(v, TSKindId.TypeParamsItems)
+							? (v as never)
+							: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeParams
 	);
 	const _value = wrapHoisted(config.value, (v: never) => buildType(v), TSKindId.Type);
@@ -3517,9 +3535,11 @@ function buildTypeAliasStatement$with(node: Held, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeParams(
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -3585,7 +3605,11 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeParams(
+						isNodeOfKind(v, TSKindId.TypeParamsItems)
+							? (v as never)
+							: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeParams
 	);
 	const _bases = config.bases;
@@ -3667,9 +3691,11 @@ function buildClassDefinition$with(node: Held, setter: string, args: readonly un
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeParams(
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -7129,9 +7155,11 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 		config.typeParameter,
 		(v: readonly never[]) =>
 			buildTypeParameter(
-				(buildTypes as unknown as (...items: never[]) => never)(
-					...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
-				)
+				isNodeOfKind(v, TSKindId.Types)
+					? (v as never)
+					: (buildTypes as unknown as (...items: never[]) => never)(
+							...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
+						)
 			),
 		TSKindId.TypeParameter
 	);
@@ -7192,10 +7220,12 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						buildTypeParameter(
-							(buildTypes as unknown as (...items: never[]) => never)(
-								...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
-							)
-						))(args)
+							isNodeOfKind(v, TSKindId.Types)
+								? (v as never)
+								: (buildTypes as unknown as (...items: never[]) => never)(
+										...(v.map((item) => wrapHoisted(item, buildType, TSKindId.Type)) as never[])
+									)
+						))(wholeOr(args, [TSKindId.Types]))
 				],
 				TSKindId.TypeParameter
 			);
@@ -11629,81 +11659,6 @@ export function objectTupleElements$with$delimiter(this: WithMembers, ...args: u
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildExceptClauseExceptionAs<
-	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
-	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
->(
-	config: RefusingConfig<
-		T.ExceptClauseExceptionAs.Config,
-		{ value: ValueSlot; alias: AliasSlot },
-		T.ExceptClauseExceptionAs
-	>
-): T.ExceptClauseExceptionAs.Bound;
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
-	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
-		_value,
-		_alias,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		value: objectExceptClauseExceptionAs$value,
-		alias: objectExceptClauseExceptionAs$alias,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildExceptClauseExceptionAs$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		value: objectExceptClauseExceptionAs$with$value,
-		alias: objectExceptClauseExceptionAs$with$alias,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Bound;
-}
-
-function buildExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExceptClauseExceptionAs.Config;
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, value: value }))
-			);
-		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, alias: value }))
-			);
-	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
-}
-export function objectExceptClauseExceptionAs$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectExceptClauseExceptionAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
-}
-export function objectExceptClauseExceptionAs$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-export function objectExceptClauseExceptionAs$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
-}
-
 export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -14452,6 +14407,81 @@ export function objectSimplePatternNegative$with$value(this: WithMembers, ...arg
 	return callSetter(this, 'value', args);
 }
 
+export function buildExceptClauseExceptionAs<
+	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
+	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
+>(
+	config: RefusingConfig<
+		T.ExceptClauseExceptionAs.Config,
+		{ value: ValueSlot; alias: AliasSlot },
+		T.ExceptClauseExceptionAs
+	>
+): T.ExceptClauseExceptionAs.Bound;
+export function buildExceptClauseExceptionAs(
+	config: T.ExceptClauseExceptionAs.Config
+): T.ExceptClauseExceptionAs.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	const node = {
+		$type: TSKindId.ExceptClauseExceptionAs as const,
+		_value,
+		_alias,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		value: objectExceptClauseExceptionAs$value,
+		alias: objectExceptClauseExceptionAs$alias,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildExceptClauseExceptionAs$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		value: objectExceptClauseExceptionAs$with$value,
+		alias: objectExceptClauseExceptionAs$with$alias,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExceptClauseExceptionAs.Bound;
+}
+
+function buildExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExceptClauseExceptionAs.Config;
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, value: value }))
+			);
+		case 'alias':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, alias: value }))
+			);
+	}
+	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+}
+export function objectExceptClauseExceptionAs$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_value');
+}
+export function objectExceptClauseExceptionAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_alias');
+}
+export function objectExceptClauseExceptionAs$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
+}
+export function objectExceptClauseExceptionAs$with$alias(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'alias', args);
+}
+
 export function buildExceptClauseExceptionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ExceptClauseExceptionList, 'values'>>
 ): T.ExceptClauseExceptionList.Bound;
@@ -16305,7 +16335,11 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeParams(
+						isNodeOfKind(v, TSKindId.TypeParamsItems)
+							? (v as never)
+							: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeParams
 	);
 	const _parameters = orDefault(
@@ -16314,7 +16348,11 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildParameters(
+							isNodeOfKind(v, TSKindId.ParametersElements)
+								? (v as never)
+								: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Parameters
 		),
 		() => buildParameters()
@@ -16402,9 +16440,11 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeParams(
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -16435,8 +16475,10 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 						v.length === 0
 							? buildParameters()
 							: buildParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -17321,7 +17363,9 @@ export function buildLambdaExpression(config: T.LambdaExpression.Config): T.Lamb
 			v.length === 0
 				? undefined
 				: buildLambdaParameters(
-						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						isNodeOfKind(v, TSKindId.ParametersElements)
+							? (v as never)
+							: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
 					),
 		TSKindId.LambdaParameters
 	);
@@ -17388,8 +17432,10 @@ function buildLambdaExpression$with(node: Held, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: buildLambdaParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.LambdaParameters
 			);
@@ -17556,7 +17602,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildTypeParams(
+						isNodeOfKind(v, TSKindId.TypeParamsItems)
+							? (v as never)
+							: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.TypeParams
 	);
 	const _parameters = orDefault(
@@ -17565,7 +17615,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildParameters()
-					: buildParameters((buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
+					: buildParameters(
+							isNodeOfKind(v, TSKindId.ParametersElements)
+								? (v as never)
+								: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Parameters
 		),
 		() => buildParameters()
@@ -17661,9 +17715,11 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: buildTypeParams((buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+							: buildTypeParams(
+									isNodeOfKind(v, TSKindId.TypeParamsItems)
+										? (v as never)
+										: (buildTypeParamsItems as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParamsItems]))
 				],
 				TSKindId.TypeParams
 			);
@@ -17694,8 +17750,10 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? buildParameters()
 							: buildParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.ParametersElements]))
 				],
 				TSKindId.Parameters
 			);
@@ -17898,7 +17956,6 @@ export type FluentKindMap = {
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	tuple_elements: T.TupleElements.Bound;
-	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	case_tuple_pattern: T.CaseTuplePattern.Bound;
 	case_list_pattern: T.CaseListPattern.Bound;
 	print_arguments: T.PrintArguments.Bound;
@@ -17930,6 +17987,7 @@ export type FluentKindMap = {
 	escape_sequence_named: T.EscapeSequenceNamed.Bound;
 	line_continuation_newline: T.LineContinuationNewline;
 	simple_pattern_negative: T.SimplePatternNegative.Bound;
+	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
@@ -18107,7 +18165,6 @@ export const _factoryMap = {
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_list_pattern: buildCaseListPattern,
 	print_arguments: buildPrintArguments,
@@ -18139,6 +18196,7 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
+	except_clause_exception_as: buildExceptClauseExceptionAs,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,

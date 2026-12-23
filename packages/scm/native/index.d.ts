@@ -508,11 +508,13 @@ export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | 
 
 /**
  * r" The bytes of a built arena entry, optionally limited to a
- * r" UTF-8 span. Only the requested text crosses to JavaScript.
+ * r" UTF-8 span. For a sequence of nearby reads, `limit` lets the
+ * r" returned span extend to the last character boundary at or
+ * r" before that byte, without relaxing either requested bound.
  * r" Refuses an engine already disposed and an address naming no
  * r" entry the arena holds.
  */
-export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null): string
+export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null, limit?: number | undefined | null): string
 
 /**
  * r" The bytes of the unit the key `node` names, a site of a

@@ -1,0 +1,15 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "Shape, declared", "text": "Shape", "at": [6, 11], "declares": "Shape" },
+				{ "label": "made, declared", "text": "made", "at": [21, 25], "declares": "made" },
+				{ "label": "Shape, in the annotation", "text": "Shape", "at": [27, 32], "uses": "Shape", "namespaces": ["type"] },
+				{ "label": "Shape, constructed", "text": "Shape", "at": [39, 44], "uses": "Shape", "namespaces": ["value"] },
+				{ "label": "Shape, exported", "text": "Shape", "at": [57, 62], "uses": "Shape" }
+			]
+		}
+	]
+}

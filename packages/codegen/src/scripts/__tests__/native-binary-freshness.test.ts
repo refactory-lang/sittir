@@ -207,6 +207,11 @@ describe('what only a rebuild cares about', () => {
 });
 
 describe('binaries for other targets', () => {
+	it('stays fresh when only the number of build jobs changes', () => {
+		expect(nativeBuildFreshness(root, 'rust', 'gate', { ...current, env: { ...BUILD_ENV, CARGO_BUILD_JOBS: '2' } }).fresh).toBe(true);
+		expect(nativeBuildConfig(root, 'rust', { ...BUILD_ENV, CARGO_BUILD_JOBS: '2' })).toEqual(nativeBuildConfig(root, 'rust', BUILD_ENV));
+	});
+
 	it('judges only the binary the host loads', () => {
 		write('packages/rust/native/sittir-rust.some-other-target.node', 'foreign');
 		expect(hostBinaryFreshnessFor(root, 'rust')).toEqual([expect.objectContaining({ rel: `packages/rust/native/${BINARY}`, stale: false })]);

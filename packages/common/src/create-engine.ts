@@ -33,7 +33,6 @@ import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
 import type { TreeHandle } from './read.ts';
-import { ParseErrors } from './parse-errors.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
@@ -299,35 +298,25 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const writeText: TextWriter = (path, text, create) => native.writeText(path, text, create);
 	type Source = string | ReturnType<NonNullable<typeof native.readSource>>;
 	const readAndBind = (source: Source, parseOptions?: ParseOptions) => {
-		const read = typeof source === 'string' ? native.parseAndRead(source, parseOptions) : source.parseAndRead(parseOptions);
+		const read =
+			typeof source === 'string' ? native.parseAndRead(source, parseOptions) : source.parseAndRead(parseOptions);
 		bindTree(read.tree, handle);
 		return read;
 	};
 	const parse = (source: Source, parseOptions?: ParseOptions): API['root'] => {
+		const file: { text?: string } | undefined = typeof source === 'string' ? undefined : {};
 		const run = (): API['root'] => {
-			if (handle.arena !== undefined) {
-				const parsed = handle.arena.parse(typeof source === 'string' ? source : source.handle, parseOptions) as API['root'];
-				if (parseOptions?.errors === 'throw' && parsed.$errors.length > 0) {
-					const error = new ParseErrors(parsed.$errors);
-					handle.arena.releaseHandle(parsed);
-					throw error;
-				}
-				return parsed;
-			}
+			if (handle.arena !== undefined)
+				return handle.arena.parse(
+					typeof source === 'string' ? source : source.handle,
+					parseOptions,
+					file
+				) as API['root'];
 			const { root, tree } = readAndBind(source, parseOptions);
-			if (parseOptions?.errors === 'throw' && root.$errors.length > 0) throw new ParseErrors(root.$errors);
 			return hooks.wrap(root, tree) as API['root'];
 		};
 		if (parseChain === undefined) return run();
-		if (typeof source === 'string') return parseChain({ source }, run);
-		return parseChain(
-			{
-				get source() {
-					return source.text();
-				}
-			},
-			run
-		);
+		return parseChain({ source: () => (typeof source === 'string' ? source : (file!.text ??= source.text())) }, run);
 	};
 	const inLanguage = inLanguageOf(language);
 	const kindNameOf = (kind: number): string => hooks.trivia.kindName(kind as API['kindId']) ?? String(kind);

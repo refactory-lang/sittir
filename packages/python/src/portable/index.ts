@@ -5383,10 +5383,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 		}
 	},
 	[TSKindId.PrintStatementChevron]: {
-		trailingComma: { op: 'child', slots: { '288': 1 }, of: { op: 'delimiter', delimiter: 2 } }
+		trailingComma: { op: 'child', slots: { '287': 1 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.PrintStatementPlain]: {
-		trailingComma: { op: 'child', slots: { '289': 0 }, of: { op: 'delimiter', delimiter: 2 } }
+		trailingComma: { op: 'child', slots: { '288': 0 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.Subjects]: {
 		trailingComma: {
@@ -5413,7 +5413,7 @@ export const rows: PortableRows = Object.freeze({ table, querySlots, flags: quer
 
 export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	133: { statements: { async: { types: [], kinds: [162, 167, 170] } } },
-	144: { content: { trailingComma: { types: [], kinds: [288, 289] } } },
+	144: { content: { trailingComma: { types: [], kinds: [287, 288] } } },
 	145: { expression: { privateName: { types: [], kinds: [226] } } },
 	146: {
 		condition: { privateName: { types: [], kinds: [226] } },
@@ -5499,10 +5499,10 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	274: { expression: { privateName: { types: [], kinds: [226] } } },
 	280: { items: { privateName: { types: [], kinds: [226] } } },
 	282: { items: { privateName: { types: [], kinds: [226] } } },
-	283: { value: { privateName: { types: [], kinds: [226] } }, alias: { privateName: { types: [], kinds: [226] } } },
+	285: { items: { privateName: { types: [], kinds: [226] } } },
 	286: { items: { privateName: { types: [], kinds: [226] } } },
-	287: { items: { privateName: { types: [], kinds: [226] } } },
-	291: { contents: { async: { types: [], kinds: [249] }, trailingComma: { types: [], kinds: [249] } } },
+	290: { contents: { async: { types: [], kinds: [249] }, trailingComma: { types: [], kinds: [249] } } },
+	297: { value: { privateName: { types: [], kinds: [226] } }, alias: { privateName: { types: [], kinds: [226] } } },
 	298: { values: { privateName: { types: [], kinds: [226] } } },
 	303: {
 		name: { privateName: { types: [], kinds: [226] } },
@@ -5797,9 +5797,6 @@ declare module '../types.js' {
 	interface TupleElements {
 		readonly __slotFlags__?: { readonly items: 'privateName' };
 	}
-	interface ExceptClauseExceptionAs {
-		readonly __slotFlags__?: { readonly value: 'privateName'; readonly alias: 'privateName' };
-	}
 	interface PrintArguments {
 		readonly __slotFlags__?: { readonly items: 'privateName' };
 	}
@@ -5808,6 +5805,9 @@ declare module '../types.js' {
 	}
 	interface ComprehensionClauses {
 		readonly __slotFlags__?: { readonly contents: 'async' | 'trailingComma' };
+	}
+	interface ExceptClauseExceptionAs {
+		readonly __slotFlags__?: { readonly value: 'privateName'; readonly alias: 'privateName' };
 	}
 	interface ExceptClauseExceptionList {
 		readonly __slotFlags__?: { readonly values: 'privateName' };

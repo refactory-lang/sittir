@@ -32,7 +32,7 @@ export function builderNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) =
 	return { ref, groups };
 }
 
-export function emitIrModule(surface: BuilderSurface): string {
+export function emitIrModule(surface: BuilderSurface, asksSurface: boolean): string {
 	return [
 		GENERATED_HEADER,
 		'//',
@@ -45,7 +45,7 @@ export function emitIrModule(surface: BuilderSurface): string {
 		`import { builderNamespace, type ${IR_TYPE} } from './factories/overlays/ir.js';`,
 		`import * as builders from './factories/${surface}.js';`,
 		'',
-		`export const ir: ${IR_TYPE}<typeof builders> = builderNamespace(builders);`,
+		`export const ir: ${IR_TYPE}<typeof builders> = builderNamespace(builders${asksSurface ? `, ${surface === 'loose'}` : ''});`,
 		''
 	].join('\n');
 }

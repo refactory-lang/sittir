@@ -51,7 +51,13 @@ fn deliver(
 ) -> Result<()> {
     let ascii = text.is_ascii();
     let text = match text {
-        Cow::Owned(bytes) if ascii && bytes.len() >= MIN_EXTERNAL_BYTES => {
+        Cow::Owned(mut bytes) if ascii && bytes.len() >= MIN_EXTERNAL_BYTES => {
+            // A worker can unload its addon before the host releases the string.
+            #[cfg(not(target_family = "wasm"))]
+            napi::bindgen_prelude::retain_current_module_for_unload_safety();
+            if bytes.capacity() - bytes.len() >= bytes.len() / 4 {
+                bytes.shrink_to_fit();
+            }
             let data = bytes.as_ptr();
             let hint = Box::into_raw(Box::new(bytes));
             let status = external(data, hint.cast());
@@ -140,6 +146,28 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn a_handover_pins_the_addon_and_releases_spare_capacity() {
+        let mut bytes = Vec::with_capacity(MIN_EXTERNAL_BYTES * 2);
+        bytes.resize(MIN_EXTERNAL_BYTES, b'x');
+        let before = napi::bindgen_prelude::module_retention_requests();
+        deliver(
+            Cow::Owned(bytes),
+            |data, hint| {
+                // SAFETY: the simulated host owns the live allocation until release.
+                let capacity = unsafe { (*hint.cast::<Vec<u8>>()).capacity() };
+                // SAFETY: the simulated host returns the original pointer and hint once.
+                unsafe { release(ptr::null_mut(), data.cast_mut().cast(), hint) };
+                assert_eq!(capacity, MIN_EXTERNAL_BYTES);
+                assert!(napi::bindgen_prelude::module_retention_requests() > before);
+                napi_ok
+            },
+            |_, _| panic!("unexpected copy"),
+        )
+        .unwrap();
     }
 
     #[test]

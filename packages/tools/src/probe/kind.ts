@@ -114,6 +114,7 @@ import { load } from '../codegen-surface.ts';
 import type { AnyUntypedNode, NodeCoordinate } from '@sittir/types';
 import { sourceSpans, type ByteSpan, type SourceSpans } from '@sittir/common';
 import { coordinateOf, spanOf, readNode as readUntyped, PLAIN_KINDS, toNodeData, type TreeHandle } from '@sittir/common/utils';
+import { readStdin } from '../read-stdin.ts';
 // ---------------------------------------------------------------------------
 // CLI
 // ---------------------------------------------------------------------------
@@ -1071,12 +1072,6 @@ function plainData(value: unknown): unknown {
 		if (plain !== undefined) out[key] = plain;
 	}
 	return out;
-}
-
-async function readStdin(): Promise<string> {
-	const chunks: Buffer[] = [];
-	for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
-	return Buffer.concat(chunks).toString('utf-8');
 }
 
 

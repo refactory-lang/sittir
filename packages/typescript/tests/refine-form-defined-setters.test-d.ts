@@ -13,6 +13,7 @@ const strict = await createEngine(typescript, { api: 'strict' });
 const object = loose.build.identifier('a');
 const property = loose.build.identifier('b');
 const members = [loose.build.propertySignature({ name: 'x' })];
+const strictMember = strict.build.propertySignature({ name: strict.build.identifier('x') });
 const declarators = [loose.build.variableDeclaratorPlain({ name: loose.build.identifier('x'), value: loose.build.identifier('y') })] as [
 	ReturnType<typeof loose.build.variableDeclaratorPlain>
 ];
@@ -32,10 +33,10 @@ export function removedSettersAreErrors(): unknown[] {
 		// @ts-expect-error the pair is chosen by the form builder
 		loose.build.interfaceBody({ members }).$with.closing,
 		// @ts-expect-error the pair is chosen by the form builder
-		strict.build.objectType({ members: strict.build.objectType({}).members() }).$with.opening
+		strict.build.objectType(strictMember).$with.opening
 	];
 }
 
 export function otherSettersRemain(): unknown[] {
-	return [loose.build.objectType({ members }).$with.members, loose.build.memberExpression({ object, property }).$with.object];
+	return [strict.build.objectType(strictMember).$with.members, loose.build.objectType({ members }).$with.members, loose.build.memberExpression({ object, property }).$with.object];
 }

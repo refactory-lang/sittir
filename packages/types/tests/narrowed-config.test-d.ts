@@ -1,0 +1,144 @@
+/**
+ * Type-level tests for the loose config of a kind where a slot holds it only as a narrowing. A key the narrowing names
+ * takes what the narrowing reads there, its text included, and every other key takes what the kind's own config takes.
+ * A text that would build a kind the narrowing leaves out is refused as a literal.
+ *
+ * Run with: pnpm --filter @sittir/types type-check
+ */
+
+import type { HoldsSource, KindEnum, LooseValue, NodeNs, RefuseUndeclared } from '../src/index.ts';
+
+declare enum Kind {
+	Path = 1,
+	Word = 2,
+	Up = 3,
+	Here = 4,
+	HereWord = 5,
+	Items = 6,
+	Call = 7
+}
+
+interface Word {
+	readonly $type: Kind.Word;
+	$text(): string;
+}
+interface Call {
+	readonly $type: Kind.Call;
+	readonly _callee: Word;
+	readonly __slotNames__?: { readonly _callee: 'callee' };
+	readonly callee: () => Word;
+}
+interface Items {
+	readonly $type: Kind.Items;
+	readonly _elements: readonly (Word | Call)[];
+	readonly __slotNames__?: { readonly _elements: 'elements' };
+	readonly elements: () => readonly (Word | Call)[];
+}
+interface Path {
+	readonly $type: Kind.Path;
+	readonly _start?: Word | Kind.Here | Kind.Up;
+	readonly _name: Word | Kind.Up | Call;
+	readonly _items: Items;
+	readonly __slotNames__?: { readonly _start: 'start'; readonly _name: 'name'; readonly _items: 'items' };
+	readonly __inputHints__?: {
+		readonly start?: KindEnum<'here' | 'up', Kind.Here | Kind.HereWord | Kind.Up> | Word;
+		readonly name: KindEnum<'up', Kind.Up> | Word | Call;
+		readonly items: readonly (Word | Call)[];
+	};
+	readonly __wrapperHints__?: { readonly items: Items };
+	readonly start: () => Word | Kind.Here | Kind.Up | undefined;
+	readonly name: () => Word | Kind.Up | Call;
+	readonly items: () => readonly (Word | Call)[];
+}
+
+/** A path whose name is a word, whose items are words, and which starts at no kind above it. */
+type WordPath = {
+	readonly $type: Kind.Path;
+	readonly start: () => Word | Kind.Here | undefined;
+	readonly name: () => Word;
+	readonly items: () => readonly Word[];
+};
+
+/** A path that always starts somewhere. */
+type StartedPath = {
+	readonly $type: Kind.Path;
+	readonly start: () => Word | Kind.Here | Kind.Up;
+};
+
+interface Texts {
+	readonly [Kind.Up]: 'up';
+	readonly [Kind.Here]: 'here';
+	readonly [Kind.HereWord]: 'here';
+}
+interface PathNs extends NodeNs<Path, {}, Texts, Rows, Path, never, Kind.Path> {}
+interface CallNs extends NodeNs<Call, {}, Texts, Rows, Call, never, Kind.Call> {}
+interface ItemsNs extends NodeNs<Items, {}, Texts, Rows, Items, never, Kind.Items> {}
+interface Rows {
+	readonly [Kind.Path]: PathNs;
+	readonly [Kind.Call]: CallNs;
+	readonly [Kind.Items]: ItemsNs;
+}
+
+type Wide = LooseValue<Path, {}, Texts, Rows>;
+type Narrow = LooseValue<WordPath, {}, Texts, Rows>;
+type Started = LooseValue<StartedPath, {}, Texts, Rows>;
+declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>): void;
+declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
+declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
+declare const word: Word & HoldsSource;
+declare const call: Call & HoldsSource;
+declare const items: Items & HoldsSource;
+
+export function aNamedKeyTakesWhatTheNarrowingReads(text: string): void {
+	narrow({ name: 'a', items: ['a'] });
+	narrow({ $type: Kind.Path, name: word, items: [word, 'b'] });
+	narrow({ name: text, items: [] });
+	wide({ name: call, items: [] });
+	// @ts-expect-error the name of a word path is no call
+	narrow({ name: call, items: [] });
+	wide({ name: { $type: Kind.Call, callee: 'f' }, items: [] });
+	// @ts-expect-error the name of a word path is no call
+	narrow({ name: { $type: Kind.Call, callee: 'f' }, items: [] });
+	wide({ name: 'a', items: [call] });
+	// @ts-expect-error an item of a word path is no call
+	narrow({ name: 'a', items: [call] });
+	// @ts-expect-error a word path has a name
+	narrow({ items: [] });
+}
+
+export function aTextOfAKindLeftOutIsRefused(): void {
+	wide({ name: Kind.Up, items: [] });
+	// @ts-expect-error the name is no `up`
+	narrow({ name: Kind.Up, items: [] });
+	wide({ name: 'up', items: [] });
+	// @ts-expect-error the text builds the kind left out
+	narrow({ name: 'up', items: [] });
+	narrow({ start: 'here', name: 'a', items: [] });
+	narrow({ start: Kind.Here, name: 'a', items: [] });
+	// @ts-expect-error the text builds the kind left out
+	narrow({ start: 'up', name: 'a', items: [] });
+}
+
+export function aKindIdTheNarrowingNeverReadsIsRefused(): void {
+	wide({ start: Kind.HereWord, name: 'a', items: [] });
+	// @ts-expect-error no path reads this id as its start
+	narrow({ start: Kind.HereWord, name: 'a', items: [] });
+}
+
+export function aKeyTheNarrowingAlwaysReadsIsRequired(): void {
+	wide({ name: 'a', items: [] });
+	narrow({ name: 'a', items: [] });
+	narrow({ start: undefined, name: 'a', items: [] });
+	started({ start: 'up', name: 'a', items: [] });
+	started({ start: 'x', name: call, items: [call] });
+	// @ts-expect-error a started path has a start
+	started({ name: 'a', items: [] });
+	// @ts-expect-error a started path has a start
+	started({ start: undefined, name: 'a', items: [] });
+}
+
+export function aWrapperIsTakenAsTheKindTakesIt(): void {
+	wide({ name: 'a', items });
+	narrow({ name: 'a', items });
+	narrow({ name: 'a', items: { $type: Kind.Items, elements: ['a'] } });
+}

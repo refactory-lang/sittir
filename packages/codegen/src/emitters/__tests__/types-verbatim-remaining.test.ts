@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import type { TypeExpression } from '../inputs/type-expression.ts';
-import type { NamespaceMember, TypesItem } from '../inputs/types.ts';
+import type { PropertyName, TypeExpression } from '../inputs/type-expression.ts';
+import type { InterfaceItem, NamespaceMember, TypesItem } from '../inputs/types.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType } from '../type-expression.ts';
 
-const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor/blank-arm'];
+const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm'];
 
 const SURFACE_MAIN_TYPE_SITES = [
 	'$type/member',
@@ -66,14 +66,20 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 	}
 }
 
-const topOf = (name: string): string => (name.startsWith('__') || name.startsWith('$') ? name : 'accessor');
+const topOf = (name: string, owner: InterfaceItem): string => {
+	if (name.startsWith('__') || name.startsWith('$')) return name;
+	return owner.members.some((member) => member.name === '$type') ? 'accessor of node' : `accessor of ${owner.name}`;
+};
+
+const namingAccessor = (site: string, name: PropertyName): string =>
+	site === 'accessor of node/blank-arm' && typeof name === 'string' ? `accessor of node.${name}/blank-arm` : site;
 
 function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 0): string[] {
 	const at = depth === 0 ? '' : `[${depth}]`;
 	return items.flatMap((item) => {
 		if (item.kind === 'interface')
 			return [
-				...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name) : 'accessor', 'member')),
+				...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name, item) : `accessor of ${item.name}`, 'member').map((site) => namingAccessor(site, member.name))),
 				...(item.extends ?? []).flatMap((type) => locations(type, `extends${at} ${item.name}`, 'alias')),
 				...((item.verbatimMembers ?? []).length > 0 ? [`member text${at} of ${item.name}`] : [])
 			];
@@ -86,6 +92,8 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 		return [];
 	});
 }
+
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader']);
 
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
@@ -109,12 +117,11 @@ describe('the types module input', async () => {
 		expect([...all].sort()).toEqual([...FACTORY_TEXT_SITES].sort());
 	});
 
-	it('carries every interface and supertype union as an item of its own', () => {
+	it('carries every module as items that each name a declaration, an import or an export', () => {
 		for (const { modules } of emitted) {
 			expect(modules[0]!.items.filter((item) => item.kind === 'interface').length).toBeGreaterThan(0);
-			const texts = modules.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'verbatim' ? [item.text] : [])));
-			expect(texts.filter((text) => /^export interface \w+ \{\s*readonly \$type: TSKindId\./m.test(text))).toEqual([]);
-			expect(texts.filter((text) => /^export type \w+ =\s*\n\s*\|/m.test(text))).toEqual([]);
+			expect(modules.flatMap(({ items }) => items.filter((item) => !ITEM_KINDS.has(item.kind)))).toEqual([]);
+			expect(modules.map(({ items }) => items[0]!.kind)).toEqual(['import', 'import']);
 		}
 	});
 }, FULL_PIPELINE_TIMEOUT);
@@ -126,6 +133,20 @@ describe('the verbatim type walker', () => {
 		const alias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: unionType([typeIdentifier('A'), verbatimType('B')]) };
 		const namespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: verbatimType('K') }] };
 		expect(verbatimSites([alias, namespace])).toEqual(['alias Choice/alias', 'namespace[1] Kind/alias']);
+	});
+
+	it('names the owner of an accessor, so a blank-arm read on an unrelated interface is not a permitted site', () => {
+		const blank = functionType(unionType([verbatimType('X'), predefinedType('undefined')]));
+		const node: TypesItem = { kind: 'interface', name: 'Node', exported: true, members: [{ name: '$type', readonly: true, type: typeIdentifier('K') }, { name: 'trailingComma', readonly: true, type: blank }] };
+		const unrelated: TypesItem = { kind: 'interface', name: 'Unrelated', exported: true, members: [{ name: 'a', readonly: true, type: blank }] };
+		expect(verbatimSites([node]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual([]);
+		expect(verbatimSites([unrelated]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor of Unrelated/blank-arm']);
+	});
+
+	it('permits a blank-arm read only on an accessor of a blank-armed slot', () => {
+		const blank = functionType(unionType([verbatimType('X'), predefinedType('undefined')]));
+		const node: TypesItem = { kind: 'interface', name: 'Node', exported: true, members: [{ name: '$type', readonly: true, type: typeIdentifier('K') }, { name: 'unrelated', readonly: true, type: blank }] };
+		expect(verbatimSites([node]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor of node.unrelated/blank-arm']);
 	});
 
 	it('tells a nested namespace from the kind namespace, and sees heritage arguments, constraints and keyof operands', () => {
@@ -143,8 +164,8 @@ describe('the verbatim type walker', () => {
 		const inAlias: TypesItem = { kind: 'typeAlias', name: 'Choice', exported: true, type: blank };
 		const inNamespace: TypesItem = { kind: 'namespace', name: 'Node', exported: true, members: [{ kind: 'typeAlias', name: 'Kind', exported: true, type: blank }] };
 		expect(verbatimSites([inAlias, inNamespace]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['alias Choice/blank-arm', 'namespace[1] Kind/blank-arm']);
-		expect(verbatimSites([interfaceOf([{ name: 'a', type: blank }])]).every((site) => FACTORY_TEXT_SITES.has(site))).toBe(true);
-		expect(verbatimSites([interfaceOf([{ name: 'a', type: other }])]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor/function']);
+		expect(verbatimSites([interfaceOf([{ name: '$type', type: typeIdentifier('K') }, { name: 'trailingComma', type: blank }])]).every((site) => FACTORY_TEXT_SITES.has(site))).toBe(true);
+		expect(verbatimSites([interfaceOf([{ name: '$type', type: typeIdentifier('K') }, { name: 'a', type: other }])]).filter((site) => !FACTORY_TEXT_SITES.has(site))).toEqual(['accessor of node/function']);
 		expect(verbatimSites([interfaceOf([{ name: '__slotHints__', type: objectType([{ name: 'a', type: genericType('SlotHint', arrayType(verbatimType('X'))) }]) }])])).toEqual(['__slotHints__/SlotHint#0']);
 	});
 });

@@ -267,8 +267,8 @@ export interface StructureRow {
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
 	/** `[storageKey, label, fold, held]`: a node of the fold `fold` that the slot stores fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). A copy shown as its source has no name of its own, so it is named by what it holds: `a pointer_type whose type is identifier / qualified_type / generic_type`. */
 	readonly folds?: readonly (readonly [storageKey: string, label: string, fold: number, held: readonly string[]])[];
-	/** On a fold's row, `[name, reads]` for each grammar kind under it that narrows it: a node of the fold fits that grammar kind when every `[accessor, kinds, required, folds]` read is a node or kind id of one of `kinds` (membership), is absent only when not `required`, and, for each `[fold, held]` of `folds`, holds only nodes of the fold `fold` that fit one of the grammar kinds `held` names, as that fold's row reads them. */
-	readonly narrowings?: readonly (readonly [name: string, reads: readonly (readonly [accessor: string, kinds: readonly number[], required: boolean, folds?: readonly (readonly [fold: number, held: readonly string[]])[]])[]])[];
+	/** On a fold's row, `[name, reads]` for each grammar kind under it that narrows it: a node of the fold fits that grammar kind when every `[accessor, kinds, required, folds, items]` read is a node or kind id of one of `kinds` (membership), is absent only when not `required`, for each `[fold, held]` of `folds`, holds only nodes of the fold `fold` that fit one of the grammar kinds `held` names, as that fold's row reads them, and, where `items` is given, is a list of at most that many items. */
+	readonly narrowings?: readonly (readonly [name: string, reads: readonly (readonly [accessor: string, kinds: readonly number[], required: boolean, folds?: readonly (readonly [fold: number, held: readonly string[]])[], items?: number])[]])[];
 	/** The config keys the kind declares; only a kind whose builder takes a config first has it. */
 	readonly config?: readonly string[];
 	/** `[propertyName, holes, arrival]`: a list the builder takes as input. `holes` lists admit absent items; `arrival` is `'key'` for a config key, or the index the items start at in the builder's arguments (1 after a leading options argument). */
@@ -309,7 +309,10 @@ export interface NativeLanguageEngine<API extends LanguageAPI> {
 	parseTree: EngineDiagnostics<AnyUntypedNode>['parseTree'];
 	parseAndRead: EngineDiagnostics<AnyUntypedNode>['parseAndRead'];
 	/** One validated native snapshot. Only a parse interceptor needs to retain it beyond the parse and ask for its text. */
-	readSource?(path: string, retain: boolean): {
+	readSource?(
+		path: string,
+		retain: boolean
+	): {
 		readonly handle: object;
 		text(): string;
 		parseAndRead(options?: ParseOptions): ParsedRead<AnyUntypedNode & ParsedRoot>;
@@ -492,7 +495,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	/**
 	 * Reads a regular UTF-8 file in native code and parses it with the same options and hooks as `parse`.
 	 * Reading and parsing run synchronously. The returned promise rejects on file or parse failure.
-	 * A parse interceptor can request the complete source through `call.source`.
+	 * A parse interceptor can request the complete source through `call.source()`.
 	 */
 	readonly read: (path: string, options?: ParseOptions) => Promise<API['root']>;
 	/**
@@ -663,7 +666,11 @@ export interface EngineSettings<API extends LanguageAPI> {
 
 export interface Interceptor<API extends LanguageAPI> {
 	render?(call: { readonly node: RenderInput<API>; readonly options: API['options'] }, next: () => string): string;
-	parse?(call: { readonly source: string }, next: () => API['root']): API['root'];
+	/**
+	 * Intercepts both `parse` and `read`. Call `source()` before or after `next()` to get the
+	 * original input. For a file, the first call loads the snapshot into a string and later calls reuse it.
+	 */
+	parse?(call: { source(): string }, next: () => API['root']): API['root'];
 	/**
 	 * Runs before a `write` or `create` commits; `next` runs the next file interceptor, or the write, once. An
 	 * interceptor that never calls it skips the write. The pending settles once everything a `next` started, at any

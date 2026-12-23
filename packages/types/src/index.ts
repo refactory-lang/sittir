@@ -67,6 +67,7 @@ export type {
 	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
+import type { NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -306,7 +307,7 @@ type MutableRest<A extends readonly unknown[]> = A extends readonly (infer E)[]
  * no second parameter and to that parameter's own type (options or
  * options-and-beyond) when F does.
  */
-export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? Opt : undefined;
+export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? (unknown extends Opt ? undefined : Opt) : undefined;
 
 /**
  * ElementsOf<F> — the union of every positional argument type a factory
@@ -326,6 +327,32 @@ export type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> 
  * node are dropped.
  */
 export type ConfigObject<C> = C extends { readonly $type: number } ? never : C extends object ? C : never;
+/**
+ * What a form that leaves one slot takes: the slot's value. `C` is the form's config and `K` that slot. A builder of
+ * loose input takes the config too, as it does for a kind with one slot; its configs carry an optional `$type`.
+ */
+export type FormValue<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O ? (O extends unknown ? (K extends keyof O ? O[K] | FormWhole<O> : never) : never) : never;
+/**
+ * The arguments of a form that leaves one slot holding one kind: the slot's value, which may be left out when
+ * `Omittable`, or `Held`, the arguments of that kind's own builder.
+ */
+export type FormArgs<C, K extends PropertyKey, Held extends readonly unknown[], Omittable extends boolean> = C extends unknown
+	? (Omittable extends true ? [value?: FormValue<C, K>] : [value: FormValue<C, K>]) | Held
+	: never;
+/**
+ * The arguments of a form that leaves one list slot: its items, one array of them, and from a builder of loose input
+ * the config that holds them.
+ */
+export type FormItems<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O
+		? O extends unknown
+			? K extends keyof O
+				? Extract<O[K], readonly unknown[]> | [items: Extract<O[K], readonly unknown[]> | FormWhole<O>]
+				: never
+			: never
+		: never;
+type FormWhole<O> = '$type' extends keyof O ? O : never;
 /**
  * OmitLeadingOption<Args, K> — a positional builder's argument tuples with `K`
  * taken out of the options object a tuple leads with. A tuple whose options keep
@@ -528,6 +555,10 @@ type FieldInputType<T, K extends keyof FieldsOf<T>> = K extends keyof InputHints
  *  never reach it. */
 type LooseHintsOf<T> = T extends { readonly __looseHints__?: infer H } ? H : {};
 
+type WrapperLooseValue<T, K extends keyof FieldsOf<T>, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> =
+	| WrapperInput<T, K>
+	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never);
+
 /** @internal — from()-side field input: a from-hint ADDS accepted shapes to
  *  the config surface, it never removes them. The loose surface is a
  *  superset of the strict one by construction, so a hint that mentions only
@@ -548,8 +579,7 @@ type WidenLooseFieldValue<
 	NsMap,
 	Visited extends number[]
 > =
-	| WrapperInput<T, K>
-	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never)
+	| WrapperLooseValue<T, K, Scalars, Strings, Depth, NsMap, Visited>
 	| (K extends keyof LooseHintsOf<T>
 			?
 					| WidenSlotValue<LooseHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>
@@ -962,9 +992,9 @@ type TagEachArm<
 			? [Name] extends [never]
 				? Admit<U>
 				:
-						| ({ $type: Name } & ([LooseProjection<U, NsMap>] extends [never]
+						| ({ $type: Name } & ([LooseProjection<U, Scalars, Strings, NsMap>] extends [never]
 								? LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Visited>
-								: LooseProjection<U, NsMap>))
+								: LooseProjection<U, Scalars, Strings, NsMap>))
 						| Admit<U>
 			: Admit<U>
 		: U extends { readonly $type: infer K extends number }
@@ -990,13 +1020,42 @@ type TagEachArm<
  * widening is the point (arrays, leaves, the tag emission) distribute.
  */
 
-type LooseProjection<T, NsMap> = T extends {
+type LooseProjection<T, Scalars, Strings, NsMap> = T extends {
 	readonly $type: infer K extends keyof NsMap;
 }
-	? NsMap[K] extends { LooseConfig: infer C }
-		? C
+	? NsMap[K] extends { LooseConfig: infer C; Node: infer N }
+		? [NarrowedKeys<T>] extends [never]
+			? C
+			: {
+					[P in keyof C as P extends AlwaysReadKeys<T> ? never : P]: P extends NarrowedKeys<T>
+						? NarrowedLooseValue<N, P, FieldAt<N, P>, ReadAt<N, P>, ReadAt<T, P>, Scalars, Strings, NsMap> | Extract<C[P], undefined>
+						: C[P];
+				} & {
+					[P in keyof C as P extends AlwaysReadKeys<T> ? P : never]-?: NarrowedLooseValue<N, P, FieldAt<N, P>, ReadAt<N, P>, ReadAt<T, P>, Scalars, Strings, NsMap>;
+				}
 		: never
 	: never;
+
+type AlwaysReadKeys<T> = RequiredKeys<{ [P in NarrowedKeys<T> as undefined extends ReadAt<T, P> ? never : P]: ReadAt<T, P> }>;
+
+type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
+	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
+	| WithRefusedWords<
+			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
+			{
+				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
+				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
+			},
+			P
+	  >;
+
+type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
+
+type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
+
+type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
+
+type NarrowedOutTexts<Wide, Read, Strings> = Exclude<WidenStringKindId<Exclude<BareKindId<Wide>, Read>, Strings>, WidenStringKindId<BareKindId<Read>, Strings>>;
 
 /**
  * @internal — "if NsMap has a Loose projection for T, use `T | L`; else
@@ -1019,9 +1078,9 @@ type LooseOrConfigBag<
 	Depth extends number[],
 	NsMap,
 	Visited extends number[] = []
-> = [LooseProjection<T, NsMap>] extends [never]
+> = [LooseProjection<T, Scalars, Strings, NsMap>] extends [never]
 	? LooseConfigOf<T, Scalars, Strings, [...Depth, 0], NsMap, Visited> | Admit<T>
-	: LooseProjection<T, NsMap> | Admit<T>;
+	: LooseProjection<T, Scalars, Strings, NsMap> | Admit<T>;
 
 type WidenValue<
 	T,

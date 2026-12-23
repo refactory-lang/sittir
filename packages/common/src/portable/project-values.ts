@@ -1,7 +1,6 @@
 import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
-import { treeOfNode } from '../record-view.ts';
 import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
@@ -9,6 +8,7 @@ import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
 import { treeOf } from '../tree-token.ts';
 import { hasKind } from './classify.ts';
+import { engineSlotsOf, treeOfNode } from '../record-view.ts';
 import { spelledMember } from '../spelled.ts';
 
 export interface ReadNode {
@@ -127,7 +127,23 @@ export type PortableCarried = (node: { readonly $type: number }, carry: Portable
 
 export const kept = <T extends { readonly $type: number }>(node: T, carry: PortableCarry, carried: PortableCarried | undefined): T => {
 	carried?.(node, carry);
-	return node;
+	return handed(node);
+};
+
+export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown])[]>(
+	container: T,
+	element: unknown,
+	held: H,
+	carried: PortableCarried | undefined,
+	read: (carried: PortableCarried | undefined, held: H) => unknown
+): unknown => {
+	if (held.every(([, value]) => value === undefined)) return read(carried, held);
+	let why: PortableCarry | undefined;
+	const result = read((node, carry) => {
+		if (node === element) why = carry;
+		else carried?.(node, carry);
+	}, held);
+	return why === undefined || result !== element ? result : kept(container, why, carried);
 };
 
 const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
@@ -155,20 +171,40 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
 };
 
-let erredTouch = false;
+let handedOn = new Set<string>();
 
-export const markErred = <T>(held: T): T => {
-	erredTouch = true;
-	return held;
+export const withRead = <T>(read: () => T): T => {
+	const outer = handedOn;
+	handedOn = new Set();
+	try {
+		return read();
+	} finally {
+		handedOn = outer;
+	}
 };
 
-export const takeErred = (): boolean => {
-	const held = erredTouch;
-	erredTouch = false;
-	return held;
+export const handed = <T extends { readonly $type: number }>(node: T): T => {
+	const span = spanOf(node);
+	if (span !== undefined) handedOn.add(holderKey(node.$type, span));
+	return node;
 };
 
-export const erredIn = (touched: readonly unknown[]): boolean => touched.some((item) => (Array.isArray(item) ? erredIn(item) : hasKind(item) && erred(item)));
+const wasHanded = (node: { readonly $type: number }): boolean => {
+	const span = spanOf(node);
+	return span !== undefined && handedOn.has(holderKey(node.$type, span));
+};
+
+type ReadThrough = Readonly<Record<number, readonly string[]>>;
+
+const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough): boolean =>
+	engineSlotsOf(node)(node.$type).some(([accessor, , keyword, storage, , blank, spellings]) => {
+		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+		const through = items.length === 1 && readThrough[node.$type]?.includes(accessor) === true;
+		return items.some((item) => hasKind(item) && (through || !wasHanded(item)) && (erred(item) || usedUpErred(item, readThrough)));
+	});
+
+export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough: ReadThrough): unknown =>
+	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
 
 export const withHeld = (
 	structure: Readonly<Record<string, unknown>>,
@@ -178,7 +214,7 @@ export const withHeld = (
 ): Readonly<Record<string, unknown>> => {
 	if (held === undefined) return structure;
 	const added = held.flatMap(([name, value]) =>
-		name in structure || value === undefined ? [] : [[name, asList(value).filter((_, position) => taken?.[name]?.includes(position) !== true).map(read)] as const]
+		name in structure || value === undefined ? [] : [[name, Array.isArray(value) ? value.filter((_, position) => taken?.[name]?.includes(position) !== true).map(read) : read(value)] as const]
 	);
 	return added.length === 0 ? structure : { ...structure, ...Object.fromEntries(added) };
 };

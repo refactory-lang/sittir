@@ -11,7 +11,7 @@ interface Agreement {
 	readonly uncovered: readonly string[];
 }
 
-const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none/;
+const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none|is an enum member, given by its kind id/;
 
 async function agreementOf(grammar: string): Promise<Agreement> {
 	const nodeMap = await buildNodeMap(grammar);

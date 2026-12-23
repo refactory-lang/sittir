@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Diagnostic } from '@sittir/model/diagnostics';
+import { stableGrammars } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 
 const { printRecordLines } = await load('recordLines');
@@ -285,15 +286,18 @@ export function ceilingAdvice({ grammar, code, count }: CodeCeilingCount): strin
  * fix the source, never raise the ceiling. A count below a non-zero ceiling is
  * paid-down debt, and the ceiling moves down with it. Only `grammars` are
  * judged, so a single-grammar run never judges a grammar it did not measure.
+ * A grammar outside the stable ones has rows and no ceiling: only its fatal codes are judged.
  */
 export function checkCodeCeilings(report: ValidationReport, ceilings: CodeCeilings, grammars: readonly string[]): CodeCeilingVerdict {
 	const counts = countCodeEntries(report);
 	const fatal = countCodeRows(report, (severity) => severity === 'fail');
+	const ratcheted = new Set<string>(stableGrammars());
 	const violations: CodeCeilingCount[] = [];
 	const improvements: CodeCeilingCount[] = [];
 	for (const grammar of [...grammars].sort()) {
 		const codes = [...new Set([...Object.keys(counts[grammar] ?? {}), ...Object.keys(ceilings[grammar] ?? {})])].sort();
 		for (const code of codes) {
+			if (!ratcheted.has(grammar) && fatal[grammar]?.[code] === undefined) continue;
 			const count = counts[grammar]?.[code] ?? 0;
 			const ceiling = fatal[grammar]?.[code] === undefined ? (ceilings[grammar]?.[code] ?? 0) : 0;
 			if (count > ceiling) violations.push({ grammar, code, count, ceiling });

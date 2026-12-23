@@ -1,4 +1,5 @@
 import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
+import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -216,6 +217,32 @@ const unclaimedIn = (table: PortableBuildTable, structural: (kind: number) => st
 		return { code: 'portable-kind-unclaimed', path, kinds: [kind], holder: kind, slot, slots: seated.map(([at, name]) => `${at}.${name}`) };
 	});
 };
+
+export const wrapperSeatsDiffering = (table: PortableBuildTable, kindName: (kind: number) => string = String): PickDiagnostic[] =>
+	Object.entries(table.paths).flatMap(([path, row]) => {
+		const differing = new Set<string>();
+		const report = (slot: string, kind: number): void => void differing.add(JSON.stringify([slot, kind]));
+		for (const arm of row.arms) {
+			for (const route of arm.slots) {
+				const chains = new Map<number, string>();
+				for (const seat of wrapperSeats(route.seats)) {
+					const [kind, chain] = [seat.kinds[0]!, JSON.stringify(seat.within)];
+					if ((chains.get(kind) ?? chain) !== chain) report(route.name, kind);
+					chains.set(kind, chain);
+				}
+			}
+			for (const test of arm.when) {
+				if (!('kinds' in test)) continue;
+				const seats = arm.slots.filter((route) => route.name === test.slot).flatMap((route) => route.seats);
+				const refused = seats.filter((seat) => seat.kinds.some((kind) => !test.kinds.includes(kind)));
+				for (const seat of wrapperSeats(refused)) if (kindsWithWrappers(seats, test.kinds).includes(seat.kinds[0]!)) report(test.slot, seat.kinds[0]!);
+			}
+		}
+		return [...differing].map((key): PickDiagnostic => {
+			const [slot, kind] = JSON.parse(key) as [string, number];
+			return { code: 'portable-wrapper-seats-differ', path, slot, kinds: [kindName(kind)] };
+		});
+	});
 
 function conflicts(a: PortableSlotRoute, b: PortableSlotRoute): boolean {
 	if (takesFirstItem(a, b) || takesFirstItem(b, a)) return false;
@@ -965,14 +992,23 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const next = site.path[1]?.owner ?? site.enters;
 		return next !== undefined && forms.includes(storageName(next)) ? storageName(next) : null;
 	};
-	const bareFormSlotsOf = (kind: string, claimed: readonly Site[]): { readonly slot: string; readonly forms: readonly string[]; readonly bare: readonly string[] }[] => {
+	const bareFormSlotsOf = (kind: string, claimed: readonly Site[], routed: readonly { readonly site: Site; readonly seats: readonly Seat[] }[]): { readonly slot: string; readonly forms: readonly string[]; readonly bare: readonly string[] }[] => {
 		const unfilled = unfilledOf(kind);
 		return (modelNode(model, kind)?.slots ?? []).flatMap((slot) => {
 			if (slot.mounts === undefined || !unfilled.includes(slot.name)) return [];
 			const forms = Object.keys(slot.mounts).map(storageName);
 			if (claimed.some((site) => formAt(site, kind, slot.name, forms) !== undefined)) return [];
 			const at = [{ owner: kind, slot: slot.name }];
-			const bare = forms.filter((form) => fillersOf({ prefix: at, owner: form }, [], claimed) !== undefined);
+			const requiredThrough = (form: string, steps: readonly { readonly owner: string; readonly slot: string | undefined }[]): boolean =>
+				steps.length > 0 && storageName(steps[0]!.owner) === form && steps.every(({ owner, slot }) => slot !== undefined && requiredSlot(owner, slot));
+			const givenBy = (form: string): boolean =>
+				routed.some(({ site, seats }) => {
+					if (!samePath(site.path.slice(0, 1), at)) return false;
+					const below = site.path.slice(1);
+					if (below.length > 0) return requiredThrough(form, below);
+					return seats.some(({ entered }) => requiredThrough(form, entered.map((owner) => ({ owner, slot: routes.containers.get(owner)?.slot }))));
+				});
+			const bare = forms.filter((form) => !givenBy(form) && fillersOf({ prefix: at, owner: form }, [], claimed) !== undefined);
 			return bare.length === 0 ? [] : [{ slot: slot.name, forms, bare }];
 		});
 	};
@@ -1254,7 +1290,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const builtId = id;
 		const seated = builder === undefined && !fixedText.has(node.kind) ? node.factoryShape : undefined;
 		const shape = kindNumberShape(node.kind, node);
-		const combos = product(bareFormSlotsOf(kind, claimed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
+		const combos = product(bareFormSlotsOf(kind, claimed, routed).map(({ slot, forms, bare }) => [...bare, null].map((choice) => ({ slot, forms, bare, choice }))));
 		if (combos.length > FORM_PRODUCT_LIMIT) formDiagnostics.push({ code: 'portable-form-product', path: entry.vocab, kinds: [kind], arms: combos.length });
 		const spelledHere = [...(routes.readEntries.get(kind) ?? [])]
 			.sort((a, b) => a.index - b.index)
@@ -1917,7 +1953,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	}
 	return {
 		table,
-		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id))],
+		diagnostics: [...diagnostics, ...unclaimedIn(table, (id) => structuralKinds.get(id)), ...wrapperSeatsDiffering(table, (id) => kindEntries.find((entry) => entry.id === id)?.kind ?? String(id))],
 		presetCarried,
 		totalIntegerReads,
 		freeTextClosedBy,

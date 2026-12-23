@@ -1,4 +1,13 @@
-import type { ByteSpan, CommitScope, EngineIdentity, NodeCoordinate, ParseOptions, UnitSidesWire, WireNode } from '@sittir/types';
+import type {
+	ByteSpan,
+	CommitScope,
+	EngineIdentity,
+	ErrorRegion,
+	NodeCoordinate,
+	ParseOptions,
+	UnitSidesWire,
+	WireNode
+} from '@sittir/types';
 import { bindTree, engineOf, isLive, sameLanguage, treeArena, type TreeEngineHandle } from './engine-scope.ts';
 import { asReadOutput, coordinateIndex, coordinateOf, holdParsedCoordinate, holdParsedTree, isParsed, type KindView, keyName, type ReadOutput, refuseReleasedCoordinate } from './node-data.ts';
 import { decodeTree, isCoordinate } from './read.ts';
@@ -79,7 +88,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	cross(): void;
 	onFreed(freed: (chunks: readonly number[]) => void): void;
 	read(chunk: number): ParsedChunk | undefined;
-	entryText(entry: number, start?: number, end?: number): string;
+	entryText(entry: number, start?: number, end?: number, limit?: number): string;
 	parse(source: string | object, options?: ParseOptions): ParsedRecords;
 	unitSpan(key: number): ByteSpan;
 	readonly query: TreeQuery;
@@ -106,11 +115,13 @@ export interface ParsedRecords {
 	readonly source: number;
 	readonly length: number;
 	readonly read: number;
-	readonly errors: readonly unknown[];
+	readonly errors: readonly ErrorRegion[];
 }
 
 const STRINGS_WRITTEN_WORD = 1;
 const SHORTEST_SLICED_STRING = 13;
+const EXACT_SPAN_READS = 3;
+const READ_AHEAD_BYTES = 4096;
 const DEFERRED_PRUNE = 256;
 
 interface CommitMark {
@@ -499,6 +510,7 @@ export class Arena {
 			this.#heads[chunk] = undefined;
 			this.#textRefAt[chunk] = undefined;
 			for (const text of this.#sourceTexts[chunk]?.values() ?? []) {
+				text.native = undefined;
 				text.raw = null;
 				text.text = null;
 				text.table = null;
@@ -1959,22 +1971,41 @@ export class Arena {
 	}
 
 	spanText(source: SourceText, node: number, span: { readonly start: number; readonly end: number }): string {
-		const { start, end } = span;
-		if (source.native) {
-			this.#entryChunk(chunkOf(source.at, this.format), node);
-			return this.#entryText(source.at, start, end);
+		let { start, end } = span;
+		let text = source.text;
+		let table: ByteIndexTable | null;
+		const native = source.native;
+		if (text == null && native !== undefined && native.file.text === undefined) {
+			if (!(0 <= start && start <= end && end <= source.length))
+				throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
+			let window = native.window;
+			if (window === undefined || start < window.start || end > window.end) {
+				this.#entryChunk(chunkOf(source.at, this.format), node);
+				const limit = Math.min(source.length, start + Math.min(READ_AHEAD_BYTES, Math.floor(source.length / 4)));
+				if (++native.reads <= EXACT_SPAN_READS || end >= limit) return this.#entryText(source.at, start, end);
+				text = this.#entryText(source.at, start, end, limit);
+				table = text.length === limit - start ? null : byteIndexTable(text);
+				window = native.window = { start, end: start + text.length + (table?.deltas.at(-1) ?? 0), text, table };
+			}
+			start -= window.start;
+			end -= window.start;
+			text = window.text;
+			table = window.table;
+		} else {
+			text ??= this.#wholeText(source, node);
+			if (!(start <= end && end <= source.length))
+				throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
+			table = source.table === undefined ? (source.table = byteIndexTable(text)) : source.table;
 		}
-		const text = source.text ?? this.#wholeText(source, node);
-		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
-		const table = source.table === undefined ? (source.table = byteIndexTable(text)) : source.table;
 		const slice = table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
 		return slice.length < SHORTEST_SLICED_STRING ? slice : (' ' + slice).slice(1);
 	}
 
 	#wholeText(source: SourceText, node: number): string {
 		const built = this.#entryChunk(chunkOf(source.at, this.format), node);
-		const raw = source.raw;
+		const raw = source.raw ?? source.native?.file.text;
 		const text = typeof raw === 'string' ? raw.toWellFormed() : this.#entryText(source.at);
+		source.native = undefined;
 		source.raw = null;
 		source.text = text;
 		if (built !== undefined) source.length = byteWord(built, wordOf(source.at, this.format));
@@ -2052,7 +2083,7 @@ export class Arena {
 	}
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
-	parse(source: string | object, options?: ParseOptions): object {
+	parse(source: string | object, options?: ParseOptions, file?: { readonly text?: string }): object {
 		const { root, errors, source: entry, length, read } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
 		this.#roots.set(root, read);
@@ -2060,7 +2091,7 @@ export class Arena {
 		this.#sweepIfFreed(sources);
 		(this.#sourceTexts[sources] ??= new Map()).set(entry, {
 			at: entry,
-			native: typeof source !== 'string',
+			native: file === undefined ? undefined : { reads: 0, file },
 			raw: typeof source === 'string' ? source : undefined,
 			text: undefined,
 			table: undefined,
@@ -2290,7 +2321,13 @@ function recordRefOf(entry: unknown): ArenaRecordRef | undefined {
 }
 
 export interface SourceText {
-	readonly native?: boolean;
+	native?:
+		| {
+				readonly file: { readonly text?: string };
+				reads: number;
+				window?: { start: number; end: number; text: string; table: ByteIndexTable | null };
+		  }
+		| undefined;
 	readonly at: number;
 	raw: string | null | undefined;
 	text: string | null | undefined;

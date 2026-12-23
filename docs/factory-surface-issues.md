@@ -200,8 +200,22 @@ type level and at run time. A slot holding keyword or punctuation tokens that
 are not enum members, an operator slot for instance, keeps taking the token's
 spelling (the user, 2026-12-22: "Enum members only", and for operators "Keep both
 forms": the text or the kind id). In a slot that holds enum members beside a
-node, run time refuses the texts the slot's type refuses, naming the slot; it
-never turns one into an identifier. Numbering below is kept
+node, the types alone refuse a member's spelling, as a literal, and that costs
+nothing at run time. A spelling that reaches run time anyway, held in a variable
+typed `string` or given by untyped code, goes through rule 1 like any other
+text: it becomes the leaf its pattern matches, which renders as the same text.
+An engine built with `verifyStructure: 'runtime'` refuses it, naming the slot.
+A spelling that no leaf of the slot matches is refused in either mode, and the
+error names the slot and the member's kind id. A text that is a member of an
+enum and also a keyword the slot holds in its own right (rust's `bool`,
+typescript's `any`) is that keyword, so its spelling stays accepted. Run time
+looks no kind id up: a number that is not a kind id the slot holds is a number.
+Where the slot takes one it builds the literal, so typescript's `arguments(75)`
+is `(75)`, although 75 is also a kind id of the text `super`. There only the types
+can refuse a kind id: an enum's own, the other id of a member's text (python's
+`Underscore` beside `WildcardPattern`), or an unrelated one (`TSKindId.Plus`).
+Where the slot takes no number, the node fails when it renders, or at the
+builder call under `verifyStructure: 'runtime'`. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The

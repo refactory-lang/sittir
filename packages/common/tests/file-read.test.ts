@@ -44,6 +44,7 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 
 	it('reads once, giving the hook the same source even when it asks after next', async () => {
 		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		using spans = vi.spyOn(addon(), 'readEntryText');
 		let seen: string | undefined;
 		using engine = await createEngine(rust, {
 			nodeStorage,
@@ -53,8 +54,8 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 						rmSync(path);
 						const root = next();
 						expect(whole).not.toHaveBeenCalled();
-						seen = call.source;
-						expect(call.source).toBe(seen);
+						seen = call.source();
+						expect(call.source()).toBe(seen);
 						return root;
 					}
 				}
@@ -63,8 +64,37 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 		writeFileSync(path, text);
 		const root = await engine.read(path);
 		expect(seen).toBe(text);
+		const fn = root.statements()[0]!;
+		if (!engine.is.functionItem(fn)) throw new Error('expected a function item');
+		const name = fn.name();
+		if (!engine.is.identifier(name)) throw new Error('expected an identifier');
+		expect(name.$text()).toBe('café');
+		expect(spans).not.toHaveBeenCalled();
 		expect(whole).toHaveBeenCalledTimes(1);
 		expect(engine.render(root).toString()).toContain('fn café');
+	});
+
+	it('loads the file once on demand before next and keeps that source afterward', async () => {
+		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		using engine = await createEngine(rust, {
+			nodeStorage,
+			intercept: [
+				{
+					parse({ source }, next) {
+						expect(whole).not.toHaveBeenCalled();
+						expect(source()).toBe(text);
+						writeFileSync(path, 'fn other() {}');
+						const result = next();
+						expect(source()).toBe(text);
+						return result;
+					}
+				}
+			]
+		});
+		writeFileSync(path, text);
+		const root = await engine.read(path);
+		expect(engine.render(root).toString()).toContain('fn café');
+		expect(whole).toHaveBeenCalledTimes(1);
 	});
 
 	it('reports parse errors and releases the failed read when asked to throw', async () => {
@@ -74,6 +104,9 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 		expect(root.$errors).toEqual(engine.parse('fn {').$errors);
 		const before = engine.diagnostics.arenaMemory?.()?.live;
 		const trees = addon().liveTreeCount();
+		expect(() => engine.parse('fn {', { errors: 'throw' })).toThrow(ParseErrors);
+		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(before);
+		expect(addon().liveTreeCount()).toBe(trees);
 		await expect(engine.read(path, { errors: 'throw' })).rejects.toBeInstanceOf(ParseErrors);
 		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(before);
 		expect(addon().liveTreeCount()).toBe(trees);
@@ -155,6 +188,25 @@ it('requests only the identifier span when a hook ignores the source and the roo
 	expect(spans.mock.calls.map((args) => args.slice(2))).toEqual([[start, start + Buffer.byteLength('café')]]);
 });
 
+it('shares bounded UTF-8 reads across nearby identifiers without loading the file', async () => {
+	using spans = vi.spyOn(addon(), 'readEntryText');
+	using engine = await createEngine(rust, { nodeStorage: 'arena' });
+	const names = Array.from({ length: 500 }, (_, i) => 'café_' + i);
+	writeFileSync(path, names.map((name) => 'fn ' + name + '() {} // 🦀\n').join(''));
+	const root = await engine.read(path);
+	const seen = Array.from(root.statements(), (fn) => {
+		if (!engine.is.functionItem(fn)) throw new Error('expected a function item');
+		const name = fn.name();
+		if (!engine.is.identifier(name)) throw new Error('expected an identifier');
+		return name.$text();
+	});
+	expect(seen).toEqual(names);
+	expect(spans.mock.calls.length).toBeLessThan(16);
+	for (const [, , start, end, limit] of spans.mock.calls) {
+		expect((limit ?? end)! - start!).toBeLessThanOrEqual(4096);
+	}
+});
+
 it('checks both byte boundaries before returning a native span', () => {
 	const native = addon();
 	const engine = new native.SittirEngine();
@@ -164,7 +216,11 @@ it('checks both byte boundaries before returning a native span', () => {
 		const { source } = JSON.parse(native.parseRecords!(engine.handle, input));
 		expect(() => engine.sourceText!(input)).toThrow('consumed');
 		expect(() => native.parseRecords!(engine.handle, input)).toThrow('consumed');
-		const read = (start: number, end: number) => native.readEntryText!(engine.handle, source, start, end);
+		const read = (start: number, end: number, limit?: number) =>
+			native.readEntryText!(engine.handle, source, start, end, limit);
+		expect(read(0, 2, 6)).toBe('// ');
+		expect(read(0, 2, 7)).toBe('// 🦀');
+		expect(() => read(0, 4, 10)).toThrow();
 		expect(read(3, 7)).toBe('🦀');
 		expect(read(7, 7)).toBe('');
 		for (const [start, end] of [

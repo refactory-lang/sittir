@@ -158,7 +158,7 @@ A language engine: the only value surface of a language. It carries its `EngineI
 
 ### `packages/types/src/engine-api.ts::Engine::read`
 
-Reads and validates a regular UTF-8 file in native code and parses it on the calling thread. The promise resolves to the same root as `parse` of the text, with the same options, or rejects with the read or parse error. Only a parse hook asking for `call.source` needs the complete JavaScript string.
+Reads and validates a regular UTF-8 file in native code and parses it on the calling thread. The promise resolves to the same root as `parse` of the text, with the same options, or rejects with the read or parse error. Only a parse hook calling `call.source()` needs the complete JavaScript string.
 
 ### `packages/types/src/engine-api.ts::NativeLanguageEngine::readSource`
 
@@ -188,6 +188,14 @@ A grammar-independent engine (`Engine<LanguageAPI>`) declares the options every 
 
 When `R` is exactly the language's declared options type, the check is `unknown`: such a value has no undeclared key and its indent unit is the declared one, so there is nothing to add. That identity is what lets a caller generic over the language forward options typed as `API['options']`, where the full check would stay deferred and reject the very type its parameter declares. It also leaves a value with only undeclared keys to the options type's own weak-type check, which the full check's intersection would defeat. An explicit `API` type argument disables inference, so `R` takes its default, the declared options type, and the check is skipped.
 
+### `packages/types/src/type-utils.ts::NarrowedKeys`
+
+The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors. `Markers` names the keys a node may carry besides its accessors. A kind's own interface has storage keys, so it gives none. Both the node surface (`Resolve`) and the loose config (`LooseProjection`) ask it. The package does not re-export its module, so it is not public.
+
+### `packages/types/src/type-utils.ts::ReadAt`
+
+What accessor `P` of a node type reads; `never` where the type has no such accessor. The setters read the declared type of a slot with it, and the loose config of a narrowed slot reads both the kind's type and the narrowing's (`LooseProjection`).
+
 ### `packages/types/src/type-utils.ts::IsExactly`
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
@@ -198,7 +206,7 @@ An engine's options, grouped by concern: the API selection (`ApiSelection`, whic
 
 ### `packages/types/src/engine-api.ts::Interceptor`
 
-Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain; it may observe, change the result, or refuse by throwing. `createEngine` activates build, parse and render hooks in registration order, with the first outermost. Build includes nested variants and strict/coerce flavours inside engine scope; parse includes wrapping and error handling. Render hooks run lazily on first text materialization, see merged engine/per-call options, and their transformed text is shared by `toString`, `print` and `save`. Diagnostic reads bypass parse middleware. File verbs remain unimplemented, so the `file` hook is reserved for their future write pipeline; it does not run today.
+Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain. The first registered hook is outermost. A parse hook wraps both `parse` and `read`, including wrapping the result and handling errors. Its `call.source()` method returns the original input before or after `next()`. For a file the first call loads the snapshot into a string and later calls reuse it. Diagnostic reads bypass parse middleware. Render hooks can transform the rendered text. File hooks run before a pending write or creation commits and can request a diff.
 
 ### `packages/types/src/engine-api.ts::Project`
 
@@ -227,6 +235,18 @@ The render options every language shares, under the `layout` group (`indent` and
 ### `packages/types/src/index.ts::ArgsOf`
 
 The union of a function's argument tuples over every declared overload, up to eight (a list builder declares its items and its one array, each with and without the options, and a forwarding wrapper adds its own), a rest signature as much as a fixed one; a bare rest array reads as its element type's mutable array. Each `infer` is bounded by `readonly unknown[]`, because an unbounded rest `infer` carries a mutable `unknown[]` bound that a generated coercer's `readonly` rest parameter fails, and one failed signature fails the whole match. A forwarding wrapper declares its own surface first and its target's overloads after, and `infer P` against a plain call signature would keep only the last of them, so a seat typed through the wrapper would refuse the prebuilt node and the optional own-surface the wrapper accepts at runtime. The overlay wire types and any future consumer use this, never bare `Parameters`, for factory references. For a generic numeric call (`<const N extends …>(value: N & NumericLiteral<N, …>)`) the row is the widened call: each type parameter resolves at its constraint, where the refusal is the identity, so the row keeps the plain `string | number | bigint` and the comparison with the entry holds.
+
+### `packages/types/src/index.ts::FormValue`
+
+The slot's type is read off the config the surface's own builder takes, so a form takes loose input on the loose surface and nodes on the strict one with no second list of types. A loose config carries an optional `$type`, which is what tells the two surfaces apart: the loose one takes the config beside the value, as its one-slot kinds do, and the strict one takes the value only.
+
+### `packages/types/src/index.ts::FormArgs`
+
+It distributes over the config so that the argument union is worked out where a call is checked. Written out at the route, the union of a slot's whole input beside another builder's arguments is too large for TypeScript to represent on a kind that holds many others.
+
+### `packages/types/src/index.ts::FormItems`
+
+The rest type of a form that leaves a list slot, taken from the array the slot's config key holds, so a non-empty list still asks for its first item.
 
 ### `packages/types/src/node-surface.ts::SlotHint`
 
@@ -1054,6 +1074,26 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 
 `Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
 
+### `packages/types/src/node-surface.ts::Narrowed`
+
+The surface of a kind where something narrower than the kind is known. A slot that holds a copy shown as its source reads as this, built or parsed, and so does what a fold's builder returns, since both go through `Resolve`. The `$with` of its own comes first in the intersection: its overloads then win, and the node stays assignable to the whole kind, whose `$with` is still a member. It is exported because declaration output has to name it, and with it the unique symbol `NarrowingMember`, wherever a program exports such a node.
+
+A node typed as its whole kind is not one of these. Setting a slot on it gives the whole kind back, whatever the value.
+
+### `packages/types/src/node-surface.ts::NarrowedSetters`
+
+The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
+
+### `packages/types/src/node-surface.ts::SetNarrowed`
+
+What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given (`GivenRead`) and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.
+
+The slot that was set starts from what the kind's own setter declares it to read as, never from the slot's read before the edit. A child put into a parsed node was not parsed, so it reads as a built one, while the children left alone still read as parsed.
+
+### `packages/types/src/node-surface.ts::GivenRead`
+
+What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). It is the same list whether its items are given apart or in one array, and whether or not options lead them (`RowItems`). A list node given alone is not one item, and its type doesn't say how many it holds, so the slot reads as declared. Anything else does too.
+
 ### `packages/types/src/node-surface.ts::NarrowingMember`
 
 `Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
@@ -1107,10 +1147,6 @@ A declared type with the members that hold only `RefusesWords`' key removed. `Co
 ### `packages/types/src/node-surface.ts::WordsOnly`
 
 What `ItemOf` gives a list's items when the list's declared type is not a list: the words it carries, alone, or `never`. A rest or list setter and a list builder therefore hand their refusal one `RefusedWordsAt`, with no list-shaped variant, and each item is checked for the slot's words.
-
-### `packages/types/src/node-surface.ts::NarrowedKeys`
-
-The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors.
 
 ### `packages/types/src/node-surface.ts::ListItems`
 
@@ -3237,3 +3273,29 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 ### `packages/types/src/vocabulary/features/resource-management/disposable-declarations/declaration.ts::Declaration::Variable`
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
+
+### `packages/types/src/index.ts::LooseProjection`
+
+The loose config a slot takes for one of the kinds it holds. For a kind's own interface it is the kind's `LooseConfig`, read from its namespace row. For a fold's narrowing (`NarrowedKeys`) it is that config with each key the narrowing names replaced by the loose form of what the narrowing reads there (`NarrowedLooseValue`). So a config is refused where a node with the same slots is: rust's field type takes `{ $type, qualifier: 'x', name: 'Y' }` and refuses `name: 'super'`.
+
+A key the narrowing always reads (`AlwaysReadKeys`) is required, where the kind's config may leave it out.
+
+The mapped type is written in place and not as an alias. A narrowing written inline is a new type at each position, and the checker compares two instantiations of one alias by the variance of its parameters. That comparison instantiates the whole widening with marker types and goes past the depth limit. It showed on go's embedded pointer, whose narrowing is written inline.
+
+### `packages/types/src/index.ts::AlwaysReadKeys`
+
+The keys of a narrowing its config must give: those whose read is never `undefined`, less the ones a config may leave out of any kind (`RequiredKeys`), a list that may be empty and a presence flag. A narrowing can hold a slot its kind makes optional, so the kind's own config does not tell.
+
+### `packages/types/src/index.ts::NarrowedLooseValue`
+
+The loose form of one key of a narrowing: what the narrowing reads there (`Read`), widened as a slot's stored type is, with the words the kind refuses at that key. The widening starts at the depth a row's own config starts at, so a narrowing that holds itself, as a path holds a path, nests as deep as the kind does.
+
+A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
+
+### `packages/types/src/index.ts::NarrowedOutTexts`
+
+The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
+
+### `packages/types/src/index.ts::WrapperLooseValue`
+
+What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.

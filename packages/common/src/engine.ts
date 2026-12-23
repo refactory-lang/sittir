@@ -221,8 +221,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	parseRecords?(source: string | object, options?: ParseOptions): string;
 	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `refs` for a TextRef chunk, and the meta alone for a chunk of its sources, whose text crosses through `readEntryText`; null for a chunk no read wrote. Present when the addon carries the record codec. */
 	readWords?(chunk: number): ParsedChunk | null;
-	/** All of an entry or just the UTF-8 byte span [start, end). */
-	readEntryText?(entry: number, start?: number, end?: number): string;
+	/** All of an entry or the UTF-8 byte span [start, end), optionally extended to a character boundary at or before `limit`. */
+	readEntryText?(entry: number, start?: number, end?: number, limit?: number): string;
 	/** `renderAt` for the node a read left in the built arena that the key `node` names, from the arena alone. Present when the addon carries the record codec. */
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
@@ -631,6 +631,19 @@ export type CreateNativeEngineResult<
 	| { readonly engine: SittirEngine<TRoot, O, IndentChar>; readonly reason?: undefined }
 	| { readonly engine: null; readonly reason: string };
 
+function parseResult<T extends NativeParseResult | ParsedRecords>(
+	json: string,
+	options: ParseOptions | undefined,
+	discard: (parsed: T) => void
+): T {
+	const parsed = JSON.parse(json) as T;
+	if (options?.errors === 'throw' && parsed.errors.length > 0) {
+		discard(parsed);
+		throw new ParseErrors(Object.freeze(parsed.errors));
+	}
+	return parsed;
+}
+
 export function createNativeEngine<
 	TRoot extends AnyUntypedNode = AnyUntypedNode,
 	O extends object = RenderOptionValues,
@@ -662,12 +675,9 @@ export function createNativeEngine<
 			isWrapper: (kindId) => config.rebuildWrappers.has(kindId)
 		};
 
+		const discardTree = (parsed: NativeParseResult) => status.native.disposeTree(parsed.treeId);
 		const parseTree = (source: string | object, parseOptions?: ParseOptions): TreeHandle => {
-			const parsed = JSON.parse(engine.parse(source, parseOptions)) as NativeParseResult;
-			if (typeof source !== 'string' && parseOptions?.errors === 'throw' && parsed.errors.length > 0) {
-				status.native.disposeTree(parsed.treeId);
-				throw new ParseErrors(parsed.errors);
-			}
+			const parsed = parseResult(engine.parse(source, parseOptions), parseOptions, discardTree);
 			const liveToken = mintTreeToken(parsed.treeId);
 			treeDisposalRegistry.register(liveToken, {
 				release: status.native.disposeTree,
@@ -794,12 +804,9 @@ export function createNativeEngine<
 					const { readSource, sourceText } = engine;
 					if (!readSource || !sourceText) throw new Error('engine.read needs an addon built with native file input');
 					const handle = readSource(path, retain);
-					let text: string | undefined;
 					return {
 						handle,
-						text() {
-							return (text ??= sourceText(handle));
-						},
+						text: () => sourceText(handle),
 						parseAndRead: (options) => parseAndRead(handle, options)
 					};
 				},
@@ -878,6 +885,11 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaIsEmpty === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
+	const discardRead = ({ root }: ParsedRecords) => {
+		if (root === null) return;
+		arenaRelease.call(engine, root, format.held.record);
+		crossReleases.call(engine);
+	};
 	return grantBuilderBytes(
 		{
 			format,
@@ -890,8 +902,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			cross: () => crossReleases.call(engine),
 			onFreed: (freed) => onFreed.call(engine, freed),
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
-			entryText: (entry, start, end) => readEntryText.call(engine, entry, start, end),
-			parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
+			entryText: readEntryText.bind(engine),
+			parse: (source, options) => parseResult(parseRecords.call(engine, source, options), options, discardRead),
 			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
 			unitSpan: (node) => readUnitSpan.call(engine, node),
 			snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),

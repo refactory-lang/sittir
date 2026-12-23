@@ -73,7 +73,8 @@ export const PICK_DIAGNOSTIC_CODES = [
 	'portable-integer-partial',
 	'portable-presence-unflagged',
 	'portable-preset-stepless',
-	'portable-narrowing-intersected'
+	'portable-narrowing-intersected',
+	'portable-wrapper-seats-differ'
 ] as const;
 
 export type PickDiagnosticCode = (typeof PICK_DIAGNOSTIC_CODES)[number];

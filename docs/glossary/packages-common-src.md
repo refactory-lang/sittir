@@ -8,15 +8,11 @@ Loads a language's hooks once per descriptor object: later engines for the same 
 
 The one mapping from an engine's options to its native engine's: `format` passes through, and `render` becomes the native `options`. Absent keys stay absent.
 
-### `packages/common/src/create-engine.ts::unimplementedVerb`
-
-The error a file verb (`read`, `create`, `write`) raises while file changes are not implemented.
-
 ### `packages/common/src/create-engine.ts::assembleEngine`
 
 Builds one engine from a language's descriptor and loaded hooks: it creates the native engine from the mapped options, an `EngineIdentity` (carrying the language's portable rows when its grammar has bindings, so a guard reaches them through the node's engine) and the handle that shares it with every node the engine stamps, and exposes the language's guards (`guardsOf`: the descriptor's own `is` when it was composed for that descriptor) and kind ids (`language.kinds`), the same objects on every engine of the language, and a scoped `build`. The node guards (`isNode`, `isParsedNode`, `isFactoryNode`, `isErrorNode`, `isEmptyNode`) are each their free counterpart in `@sittir/common/utils` and a same-language check on the node's stamp: a node of another engine of the language passes, a node of another language does not even when the kind id is valid in both, and a value with no stamp never does. They read only the stamp's language, so they still accept the nodes of a disposed engine. `isEmptyNode` also requires a kind with an inner side and no content, and narrows through the language's `empty` map. `parse` reads through the native engine, binds the tree to the handle so lazily expanded children are stamped too, and wraps the root, which carries the parse's ERROR and MISSING regions as `$errors` (the native read reports them and the boundary stamps them on the read root); under `errors: 'throw'` it throws `ParseErrors` with that list in place of wrapping a root that has any; `diagnostics.parseAndRead` is the same read and bind without the wrapper, next to the native build's profile. `render` takes a node, or a callback that receives the scoped builders, and renders it through this engine, with this engine's options under the call's. A node stamped with another language is refused, naming both; that is one check on the node, not a walk. A node may hold parts parsed by any engines of the language, alive or disposed: a parsed part crosses as a coordinate that names its tree, and the language's addon holds every live tree, so the render does not depend on which engine parsed what. `admit` is chosen once at assembly alongside `settle` (`admitterOf`, which reads the verify mode and the structure table); `dispose` swaps the handle's engine for the identity and counts a release on the handle's arena (`Arena::engineDisposed`) before releasing the native engine; it releases no tree, since a tree lives as long as a parsed object names it. `types` is type-only and has no run-time value.
 
-The `intercept` option activates build, parse and render middleware. Parse hooks surround the existing read/bind/error/wrap operation, while raw `diagnostics.parseAndRead` remains a direct diagnostic path. Render checks language ownership before invoking its chain, including when a hook short-circuits. File verbs are still unimplemented, so the reserved file hook has no write pipeline to run around.
+The `intercept` option activates parse, render and file middleware. The same parse chain surrounds `parse` and `read`. The first call to `call.source()` makes a string from the file snapshot. Raw `diagnostics.parseAndRead` bypasses the chain. Render checks language ownership before invoking its chain, including when a hook short-circuits. File hooks run before a pending write or creation commits.
 
 The engine object and its `EngineIdentity` are frozen, so no member can be reassigned; the identity holds the caller's `options` as given, and that object stays the caller's.
 
@@ -68,7 +64,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -445,7 +441,7 @@ Binds the runtime to a grammar's type map. `isNode` is the shared implementation
 
 ### `packages/common/src/runtime.ts::rejectBareText`
 
-`rejectBareText(value, where, expected)` is the bare-text refusal a `'runtime'` engine's structure verifier makes for a node-only slot (no builder calls it): a string or a bigint throws `<where>: a strict factory takes a built node, not a string; expected <expected>, or use .coerce` (naming which it was). Arrays are checked element-wise and every other value passes through unchanged. A number passes, because a slot that also holds fixed-text kinds stores their kind ids as numbers and the guard cannot tell a kind id from a scalar; where the slot holds no such kind, the native render refuses the number, naming the slot (`renders from a node, not a kind id`). A bigint is never a kind id, and the native node would drop it without a word, so it is refused here. The loose surface (`.coerce`) is where text becomes a node. A slot that stores only kind ids (a kind enum with no node value) takes no guard: its strict input is one of its declared fixed values, not a leaf's text, so `coerceKindEnumStorage` maps a matching string to its id.
+`rejectBareText(value, where, expected)` is the bare-text refusal a `'runtime'` engine's structure verifier makes for a node-only slot (no builder calls it): a string or a bigint throws `<where>: a strict factory takes a built node, not a string; expected <expected>, or use .coerce` (naming which it was). Arrays are checked element-wise, the message naming the index of the item that fails (`not a string at index 1`), and every other value passes through unchanged. A number passes, because a slot that also holds fixed-text kinds stores their kind ids as numbers and the guard cannot tell a kind id from a scalar; where the slot holds no such kind, the native render refuses the number, naming the slot (`renders from a node, not a kind id`). A bigint is never a kind id, and the native node would drop it without a word, so it is refused here. The loose surface (`.coerce`) is where text becomes a node. A slot that stores only kind ids (a kind enum with no node value) takes no guard: its strict input is one of its declared fixed values, not a leaf's text, so `coerceKindEnumStorage` maps a matching string to its id.
 
 ### `packages/common/src/verify-structure.ts::NamedMembership`
 
@@ -490,6 +486,18 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
 Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
+
+### `packages/common/src/utils.ts::isFormConfig`
+
+Whether what a form that leaves one slot was given is the config holding that slot, and not the slot's value. It is the test a kind with one slot applies (`isWrapperConfig`), with one case more: a config tagged with the form's own kind that also gives a slot the form sets is a whole node of that kind, so it is the value (`bang({ $type: PrefixUnaryExpression, operator: '-', expression: 'x' })` builds `! - x`). An untagged one is still read as the config, so the structure check can refuse the slot by name.
+
+### `packages/common/src/utils.ts::formConfig`
+
+The config a form was given, after the engine's check has seen it: a slot the form sets is refused as a key the kind does not declare there, under `'runtime'` only. The key list is built only when an engine checks. Returns the config itself.
+
+### `packages/common/src/utils.ts::formArgument`
+
+The value a form whose one slot holds one kind was given: a node of that kind, or nothing, as it is; anything else is that kind's own arguments, so its builder is called with them. A form that takes a config there has told it apart first (`isFormConfig`).
 
 ### `packages/common/src/utils.ts::configFieldOr`
 
@@ -1104,6 +1112,10 @@ The unit a cell naming a chunk-0 address holds: the address's word is the unit's
 
 The one read of a node's provenance, public through `@sittir/common`: the stamp the node holds, or `undefined` for anything that is no node. It answers for every node sittir hands out, read, built or rebuilt, and for a spread copy of one, because it reads the stamp member itself rather than a member set per object. `isNode`, `verifyStructure` and `carrySourceStamp` read the stamp through it. It is distinct from `placeOf`, which says where in its source text a node sits.
 
+### `packages/common/src/record-view.ts::engineSlotsOf`
+
+The query slot rows of each kind, from the slot table of the engine that parsed a node; none for a node with no tree.
+
 ### `packages/common/src/record-view.ts::recordSlot`
 
 Reads a one-cell slot at its emitted literal word, the same word in a parsed and a built record. The cell's word goes to the shared decoder; no runtime layout descriptor is read. The resulting coordinate, leaf, unit or child is mapped to the same read data as the object path.
@@ -1247,7 +1259,7 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
-Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte span into a JavaScript string. Without bounds it returns the complete entry. An invalid address, missing bound, reversed range, out-of-range byte or split character is refused.
+Bound as `ArenaRecords.entryText`. The addon copies the requested UTF-8 byte span into a JavaScript string. An optional limit extends the result up to the last UTF-8 boundary within the limit. Without bounds it returns the complete entry. An invalid address, missing bound, reversed range, out-of-range byte or split character is refused.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readSource`
 
@@ -1255,7 +1267,11 @@ Opens a regular file, validates UTF-8 and returns an opaque handle. Both native 
 
 ### `packages/common/src/engine.ts::NativeEngineLike::sourceText`
 
-Makes a JavaScript string from the snapshot retained for an interceptor. The hook's first read of `call.source` asks for the string and subsequent reads reuse it.
+Makes a JavaScript string from the snapshot retained for an interceptor. The first call to `call.source()` asks for the string. Later calls and arena slices reuse it.
+
+### `packages/common/src/engine.ts::parseResult`
+
+Decodes a native parse result for either storage mode. If the caller requested `errors: 'throw'`, a result with errors releases its tree or record before `ParseErrors` reaches the caller.
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 
@@ -1441,7 +1457,7 @@ Writes a count into its word of a built record that an edit is patching. A count
 
 ### `packages/common/src/built-arena.ts::SourceText`
 
-The arena keeps one of these per source entry, with its byte length. A file read marks the entry as `native` and stores no source string or file handle. A parse of a JavaScript string keeps the caller’s string in `raw`. Its first text read normalizes unpaired surrogates as the UTF-8 conversion did. An ASCII string needs no byte index table. Other strings get a table when first sliced. Freeing the source chunk clears the cache.
+The arena keeps one of these per source entry, with its byte length. For a file, `native` holds the read count, at most one small window and a cache shared with the parse hook. The cache starts empty and holds no file handle. A parse of a JavaScript string keeps the caller’s string in `raw`. Its first text read normalizes unpaired surrogates as the UTF-8 conversion did. An ASCII string needs no byte index table. Other strings get a table when first sliced. Freeing the source chunk clears the cache.
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
@@ -1453,7 +1469,7 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
-Returns the UTF-8 byte span a leaf requested. For file input it checks that the chunk is live and calls `entryText` with both offsets, so the full file stays native. For caller-supplied strings it slices the cached well-formed string, using a byte index table for non-ASCII text. It copies longer slices to limit retention of the original source on V8. Both `readText` and `parsedLeaf` check that their holder is live before requesting the span.
+Returns the UTF-8 byte span a leaf requested. It first uses an available string, including one requested by a parse hook. Otherwise the first three reads from a file request exact spans. Subsequent reads share a window of at most 4 KiB or a quarter of the file, whichever is smaller. For caller-supplied strings it slices the cached well-formed string, using a byte index table for non-ASCII text. It copies longer slices to limit retention of the original source on V8. Both `readText` and `parsedLeaf` check that their holder is live before requesting the span.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 
@@ -1517,7 +1533,7 @@ Gives `records` the writable view of a builder's string chunk (`arenaBytes`), ke
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::entryText`
 
-Asks the addon for the complete entry or a specified UTF-8 byte span. The arena passes both bounds for a file-backed leaf and requests the whole entry for a whole built text.
+Asks the addon for the complete entry or a specified UTF-8 byte span. For a file-backed leaf, both bounds are required and an optional limit allows read-ahead. A whole built text requests the whole entry.
 
 ### `packages/common/src/built-arena.ts::holdsTextRefs`
 
@@ -1573,7 +1589,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; every single-valued one, a registered option such as a terminator included, has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1702,6 +1718,10 @@ Returns the portable builder for a structure, built from the build context. Give
 ### `packages/common/src/portable/build.ts::seatTakes`
 
 Whether `seat` takes `item` as it is: a number on a count seat. The interpreter passes a bare number through to a slot only where some seat takes it, and places it on the first such seat.
+
+### `packages/common/src/portable/build.ts::respelled`
+
+The input a build reads once the flags that spell a slot's text are applied, in the one reading both builds share. For each flag with a template (python's `privateName`, `__${string}` on the name): where the structure sets it, the slot is spelled from the template's holes, which are dropped, and the spelled text must match the template's `match`; where it does not set it, a slot text that already matches is refused, since it would read back with the flag. It returns a copy and leaves the structure alone.
 
 ### `packages/common/src/portable/build.ts::noFormBuildsError`
 
@@ -2001,6 +2021,10 @@ The hop that ends a hoisted read at a list view: the list's stored elements, raw
 
 `wrap(value)` for a hoisted slot's value, `undefined` when the slot was left out, and the value itself when it already is a node of the wrapper kind.
 
+### `packages/common/src/utils.ts::wholeOr`
+
+A list setter's arguments, or the one argument itself where it is a node of one of `kinds`: the list the items go in, or a wrapper between it and the slot. The chain's wrap (`chainWrapExpr`) then takes that node as it is instead of making it an item.
+
 ### `packages/common/src/utils.ts::wrapHoistedEach`
 
 `wrapHoisted` over each item of a list slot's value; one item is a one-item list.
@@ -2095,15 +2119,21 @@ The run-time half of a fold position: why a node of the fold `[fold, held]` name
 
 ### `packages/common/src/verify-structure.ts::readMisfit`
 
-Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, a list of more items than the read's fifth element gives is refused, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
-### `packages/common/src/verify-structure.ts::checkArms`
+### `packages/common/src/arm-check.ts::checkArms`
 
 A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
 
-### `packages/common/src/verify-structure.ts::fillsSlot`
+### `packages/common/src/arm-check.ts::fillsSlot`
 
-Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
+
+### `packages/common/src/arm-check.ts::refuseLostArm`
+
+Refuses to set a slot where that takes a node from an arm of its choice to no arm, with `checkArms`' message. `fills` says whether the given value fills the slot (`fillsSlot`). It decides before the rebuild, from the slots the node fills and what setting the slot makes of them (`armsAfter`), so a refused edit builds nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A node no engine built has no structure table to read and is not checked.
+
+A generated setter calls it in every `verifyStructure` mode, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. `setAcrossArms` writes the call only in the setters that can lose the arm, on the path that can lose it.
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 
@@ -2289,13 +2319,13 @@ One stored value as an accessor returns it: a coordinate read `depth` levels dow
 
 Whether a parsed node is an error or holds one: its own kind is the error kind, a side of its trivia holds an error node, or the parse recorded a missing node at its span.
 
-### `packages/common/src/portable/project-values.ts::erredIn`
-
-Whether any of the nodes a read touched, lists flattened, is erred. A read that touched one keeps the node it was reading as an error, as the interpreting read does for the nodes it accessed.
-
 ### `packages/common/src/portable/project-values.ts::kept`
 
 A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
+
+### `packages/common/src/portable/project-values.ts::keptWhole`
+
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it.
 
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
@@ -2333,9 +2363,21 @@ A seated value spelled item by item. An erred node is left as it is, so the read
 
 A structure with the holes of a flag's template filled from the text a slot holds, matched against the template's pattern; text that spells no such flag throws.
 
+### `packages/common/src/portable/project-values.ts::withRead`
+
+Runs one `project` call with its own record of handed-on nodes, and restores the caller's after, so a `project` made from a carry callback leaves the outer read's record as it was. `project` answers for the node it is given as an owner would: a node erred by itself is kept, a wrapper too, and otherwise the result is `settled`.
+
+### `packages/common/src/portable/project-values.ts::handed`
+
+Records a node handed to a reader, by kind id and span, and returns it: the reader that takes it answers for its parse errors. `kept` records the node it keeps. A wrapper kind (one with no arm of its own) is never recorded, since its owner opens it, so its owner looks through it.
+
+### `packages/common/src/portable/project-values.ts::settled`
+
+The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` names, for each kind, the slots an arm reads inside (a preset's or a flag's child step); a slot of it holding one value is checked even when that value was also handed on, since its contents went into `$flags` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
+
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
-A structure with the slots a container holds for its element added: each held list read item by item, the positions a placed fact took left out.
+A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
 
 ### `packages/common/src/portable/project-values.ts::ReadOnlyToken`
 
@@ -2348,14 +2390,6 @@ Why a node cannot be read at all: it, or a token it holds, carries verbatim text
 ### `packages/common/src/portable/project-values.ts::closerTexts`
 
 The texts of the content tokens among a node's items, in order, as spelled by each token kind's content facet; empty text is left out and a token with no readable facet gives `undefined`.
-
-### `packages/common/src/portable/project-values.ts::markErred`
-
-Records that a read touched an erred node, and returns the value it was given. The flag lives until `takeErred` reads it, which an arm does right after its route reads and before it reads any child.
-
-### `packages/common/src/portable/project-values.ts::takeErred`
-
-Whether a node was marked erred since the last take; the flag is cleared.
 
 ### `packages/common/src/portable/project-values.ts::lostIn`
 
@@ -2380,3 +2414,11 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/project-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/portable/facts.ts::statedTextOf`
+
+The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
+
+### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
+
+Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.

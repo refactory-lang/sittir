@@ -6,12 +6,14 @@ import type { PinnedBuilders, PinnedKinds, PinnedRead, PinnedRustBuilders, Pinne
 import { emitApi, emitBackend, emitRenderEngine } from './engine-modules.ts';
 import { emitConsts } from './consts.ts';
 import { emitKinds } from './kinds.ts';
+import { emitUtils } from './utils.ts';
 import { emitTypes } from './types.ts';
 import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 import { emitPortableProjection } from './portable-project.ts';
+import { emitGrammarShape } from './grammar-shape.ts';
 
 export interface EmitBuilt {
 	readonly root: object;
@@ -34,8 +36,10 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/options.ts': emitOptions,
 	'src/is.ts': emitIs,
 	'src/kinds.ts': emitKinds,
+	'src/utils.ts': emitUtils,
 	'src/types.ts': emitTypes,
-	'src/types-internal.ts': emitTypes
+	'src/types-internal.ts': emitTypes,
+	'grammar-shape.ts': emitGrammarShape
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

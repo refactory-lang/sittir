@@ -23,6 +23,7 @@ import {
 	spellings,
 	preference,
 	reauthored,
+	refine,
 	replace,
 	edit,
 	copy,
@@ -135,6 +136,12 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break -1; } }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
 	{ text: 'fn f() { loop { break |x| x; } }\n', form: [{ symbol: 'closure_parameters' }, { symbol: 'identifier' }], kind: 'closure_expression', read: 'binary_expression' },
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
+] as const;
+
+const RANGE_END_MISREAD = [
+	{ text: 'fn f() { a[..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' }
 ] as const;
 
 const FUNCTION_QUALIFIERS_PRODUCTION =
@@ -592,8 +599,8 @@ export default grammar(enrich(base), wire({
 
 		// range_expression is a flattened parent of four variant kinds. The
 		// bare-'..' arm (RangeFull, e.g. `let x = ..;`) is a lone literal, so
-		// the first set aliases it into a named node (`_range_expression_unbounded`
-		// in `rules:`), which `variant('unbounded')` then hoists as its own kind
+		// the first set aliases it into a named node (`_range_expression_unbounded`),
+		// which `variant('unbounded')` then hoists as its own kind
 		// like the three sequence arms. The arm carries no field: a field on
 		// it would be kept by the variant and route beside the union arms.
 		range_expression: [
@@ -614,6 +621,7 @@ export default grammar(enrich(base), wire({
 				'3': variant('unbounded')
 			}
 		],
+		range_expression_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' }, legacy: { 'operator:': '...' } }, { default: 'exclusive' }) },
 
 		self_parameter: {
 			0: field('reference'),
@@ -713,6 +721,8 @@ export default grammar(enrich(base), wire({
 				'1': variant('upper_bounded')
 			}
 		],
+		range_pattern_bounded: { '.': refine({ exclusive: { 1: '..' }, inclusive: { 1: '..=' }, legacy: { 1: '...' } }, { default: 'exclusive' }) },
+		range_pattern_upper_bounded: { '.': refine({ exclusive: { 0: '..' }, inclusive: { 0: '..=' } }, { default: 'exclusive' }) },
 
 		struct_item: { '4/0': variant('brace'), '4/1': variant('tuple'), '4/2': variant('unit') },
 
@@ -871,7 +881,14 @@ export default grammar(enrich(base), wire({
 
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
-		_range_expression_unbounded: vocabulary(($) => '..'),
+		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) =>
+			choice(
+				prec.left(1, seq($._expression, choice('..', '...', '..='), $._expression)),
+				prec.left(1, seq($._expression, '..')),
+				prec.left(1, seq('..', $._expression)),
+				'..'
+			)
+		),
 
 		attributed_element: vocabulary(($) => seq(repeat1($.attribute_item), field('expression', $._expression))),
 

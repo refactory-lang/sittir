@@ -1210,6 +1210,29 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('member_expression sub-factories', () => {
+		it('dot builds the parent', () => {
+			const node = ir.memberExpression.dot({
+				object: TSKindId.Import as never,
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MemberExpression);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Dot);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('optional builds the parent', () => {
+			const node = ir.memberExpression.optional({
+				object: TSKindId.Import as never,
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MemberExpression);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.OptionalChain);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('subscript_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.subscriptExpression({ object: TSKindId.Undefined as never, index: TSKindId.Undefined as never });
@@ -2093,10 +2116,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('module builds the ambient_declaration_module form', () => {
-			const node = ir.ambientDeclaration.module({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
+			const node = ir.ambientDeclaration
+				.module({
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					type: { $type: TSKindId.Identifier, text: 'test' } as never
+				})
+				.$with.terminator(TSKindId.AutomaticSemicolon);
 			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -2996,6 +3021,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('object_type sub-factories', () => {
+		it('curly builds the parent', () => {
+			const node = ir.objectType.curly();
+			expect(node.$type).toBe(TSKindId.ObjectType);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('flow builds the parent', () => {
+			const node = ir.objectType.flow();
+			expect(node.$type).toBe(TSKindId.ObjectType);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('call_signature', () => {
 		it('factory produces correct type', () => {
 			const node = ir.callSignature({
@@ -3373,46 +3419,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.tupleTypeMembers(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('ambient_declaration_global', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationGlobal);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('ambient_declaration_module', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationModule);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				type: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -5059,7 +5065,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('defaultKw.value.automaticSemicolon builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.value.automaticSemicolon({
-				content: [{ value: TSKindId.Undefined as never }]
+				content: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
@@ -5067,7 +5073,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('defaultKw.value.semi builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.value.semi({
-				content: [{ value: TSKindId.Undefined as never }]
+				content: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
@@ -5633,6 +5639,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.interfaceBody({ opening: '{', closing: '}' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('interface_body sub-factories', () => {
+		it('curly builds the parent', () => {
+			const node = ir.interfaceBody.curly();
+			expect(node.$type).toBe(TSKindId.InterfaceBody);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('flow builds the parent', () => {
+			const node = ir.interfaceBody.flow();
+			expect(node.$type).toBe(TSKindId.InterfaceBody);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

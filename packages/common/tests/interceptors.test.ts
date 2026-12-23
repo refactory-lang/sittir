@@ -51,7 +51,7 @@ describe('engine middleware', () => {
 			intercept: [
 				{
 					parse(call, next) {
-						sources.push(call.source);
+						sources.push(call.source());
 						return next();
 					}
 				}

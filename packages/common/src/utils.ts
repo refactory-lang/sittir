@@ -20,6 +20,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, typ
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
+export { fillsSlot, refuseLostArm } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
@@ -844,7 +845,7 @@ export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
 }
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
-	return isNodeValue(v) && v.$type === kind;
+	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
 }
 
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
@@ -896,6 +897,20 @@ export function configFieldOr(
 	options?: readonly string[]
 ): unknown {
 	return isWrapperConfig(input, key, own, options) ? input[key] : orElse();
+}
+
+export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): input is Record<string, unknown> {
+	return isWrapperConfig(input, sole, own, beside) && !('$type' in input && Object.keys(pins).some((key) => key in input));
+}
+
+export function formConfig(config: unknown, own: number, pins: Readonly<Record<string, unknown>>): Record<string, unknown> {
+	currentHandle()?.admit?.(own, [config], Object.keys(config ?? {}).filter((key) => !Object.hasOwn(pins, key)), true);
+	return config as Record<string, unknown>;
+}
+
+export function formArgument(args: readonly unknown[], held: number, build: (...args: readonly unknown[]) => unknown): unknown {
+	const [head] = args;
+	return args.length <= 1 && (head === undefined || isNodeOfKind(head, held)) ? head : build(...args);
 }
 
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */
@@ -991,6 +1006,10 @@ function hoistedWithUnchecked(
 
 export function wrapHoisted<R>(value: unknown, wrap: (value: never) => R, kind: number): R | undefined {
 	return value === undefined ? undefined : isNodeOfKind(value, kind) ? (value as R) : wrap(value as never);
+}
+
+export function wholeOr(args: readonly never[], kinds: readonly number[]): readonly never[] {
+	return args.length === 1 && kinds.some((kind) => isNodeOfKind(args[0], kind)) ? args[0]! : args;
 }
 
 export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, kind: number): R[] | undefined {

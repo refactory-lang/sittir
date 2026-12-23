@@ -1190,14 +1190,16 @@ macro_rules! napi_engine {
             }
 
             /// The bytes of a built arena entry, optionally limited to a
-            /// UTF-8 span. Only the requested text crosses to JavaScript.
+            /// UTF-8 span. For a sequence of nearby reads, `limit` lets the
+            /// returned span extend to the last character boundary at or
+            /// before that byte, without relaxing either requested bound.
             /// Refuses an engine already disposed and an address naming no
             /// entry the arena holds.
             #[::napi_derive::napi(ts_return_type = "string")]
-            pub fn read_entry_text(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, entry: f64, start: Option<f64>, end: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn read_entry_text(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, entry: f64, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let entry = $crate::arena::Address($crate::napi_engine::checked_whole(entry, "entry")?);
-                $crate::napi_engine::entry_text(&env, engine.written(), entry, start, end)
+                $crate::napi_engine::entry_text(&env, engine.written(), entry, start, end, limit)
             }
 
             /// Parse `source` with `engine` and keep no tree: the read
@@ -2359,19 +2361,27 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
 /// An address naming no entry the arena holds, and what making the string
 /// refuses.
 #[cfg(feature = "arena")]
-pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, entry: crate::arena::Address, start: Option<f64>, end: Option<f64>) -> napi::Result<Made> {
+pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, entry: crate::arena::Address, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> napi::Result<Made> {
     let chunks = store.built();
     let built = chunks.readable().map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let text = crate::arena::ArenaRead::entry_text(built, entry).map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let text = match (start, end) {
-        (None, None) => text,
+        (None, None) if limit.is_none() => text,
         (Some(start), Some(end)) => {
             let start: usize = checked_whole(start, "start")?;
             let end: usize = checked_whole(end, "end")?;
-            let bytes = text.get(start..end).filter(|_| {
-                [start, end].iter().all(|&at| text.get(at).is_none_or(|b| b & 0xc0 != 0x80))
-            });
-            bytes.ok_or_else(|| napi::Error::from_reason(format!("{start}..{end} is not a UTF-8 span of the entry")))?
+            let boundary = |at| text.get(at).is_none_or(|b: &u8| b & 0xc0 != 0x80);
+            if start > end || end > text.len() || !boundary(start) || !boundary(end) {
+                return Err(napi::Error::from_reason(format!("{start}..{end} is not a UTF-8 span of the entry")));
+            }
+            let mut past = match limit {
+                None => end,
+                Some(limit) => checked_whole::<usize>(limit, "limit")?.clamp(end, text.len()),
+            };
+            while !boundary(past) {
+                past -= 1;
+            }
+            &text[start..past]
         }
         _ => return Err(napi::Error::from_reason("a span needs both start and end")),
     };

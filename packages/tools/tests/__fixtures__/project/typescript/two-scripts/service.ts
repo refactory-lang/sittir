@@ -1,0 +1,1 @@
+class Service extends Model {}

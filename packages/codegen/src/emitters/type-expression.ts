@@ -81,36 +81,69 @@ const unionMember = (type: TypeExpression): string => (type.kind === 'functionTy
 
 const operand = (type: TypeExpression): string => (type.kind === 'unionType' || type.kind === 'functionType' ? `(${printTypeExpression(type)})` : printTypeExpression(type));
 
-export function verbatimTypeTexts(type: TypeExpression): string[] {
+export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 	switch (type.kind) {
-		case 'verbatimType':
-			return [type.text];
 		case 'genericType':
-			return type.typeArguments.flatMap(verbatimTypeTexts);
+			return type.typeArguments;
 		case 'arrayType':
-			return verbatimTypeTexts(type.element);
+			return [type.element];
 		case 'tupleType':
-			return type.elements.flatMap(verbatimTypeTexts);
+			return type.elements;
 		case 'restType':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
-			return verbatimTypeTexts(type.type);
+			return [type.type];
 		case 'functionType':
-			return verbatimTypeTexts(type.returnType);
+			return [type.returnType];
 		case 'lookupType':
-			return [type.type, type.indexType].flatMap(verbatimTypeTexts);
+			return [type.type, type.indexType];
 		case 'unionType':
 		case 'intersectionType':
-			return type.members.flatMap(verbatimTypeTexts);
+			return type.members;
 		case 'objectType':
-			return type.members.flatMap((member) => verbatimTypeTexts(member.type));
+			return type.members.flatMap((member) => (typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key, member.type] : [member.type]));
 		case 'predefinedType':
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
 		case 'literalType':
+		case 'verbatimType':
 			return [];
 	}
+}
+
+export function verbatimTypeTexts(type: TypeExpression): string[] {
+	return type.kind === 'verbatimType' ? [type.text] : childTypes(type).flatMap(verbatimTypeTexts);
+}
+
+const WORD = /(?<![.\w$])[A-Za-z_$][\w$]*/g;
+
+export const wordsOf = (text: string): string[] => text.replaceAll('...', ' ').match(WORD) ?? [];
+
+const QUALIFIER = /(?<![.\w$])[A-Za-z_$][\w$]*(?=\.)/g;
+
+export const qualifiersOf = (text: string): string[] => text.replaceAll('...', ' ').match(QUALIFIER) ?? [];
+
+export function referencedQualifiers(type: TypeExpression): string[] {
+	const own = type.kind === 'qualifiedIdentifier' ? [type.qualifier.split('.')[0]!] : type.kind === 'verbatimType' ? qualifiersOf(type.text) : [];
+	return [...own, ...childTypes(type).flatMap(referencedQualifiers)];
+}
+
+export function referencedTypeNames(type: TypeExpression): string[] {
+	const own = ((): string[] => {
+		switch (type.kind) {
+			case 'typeIdentifier':
+			case 'genericType':
+				return [type.name];
+			case 'qualifiedIdentifier':
+				return [type.qualifier.split('.')[0]!];
+			case 'verbatimType':
+				return wordsOf(type.text);
+			default:
+				return [];
+		}
+	})();
+	return [...own, ...childTypes(type).flatMap(referencedTypeNames)];
 }
 
 export function printTypeExpression(type: TypeExpression): string {

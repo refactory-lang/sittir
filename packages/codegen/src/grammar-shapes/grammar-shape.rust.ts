@@ -1,185 +1,73 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const rustGrammarShape = {
 	name: 'rust',
 	rules: {
 		source_file: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'shebang'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_statement'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'shebang' }, { type: 'BLANK' }] },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_statement' } }
 			]
 		},
 		_statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'expression_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_declaration_statement'
-				}
+				{ type: 'SYMBOL', name: 'expression_statement' },
+				{ type: 'SYMBOL', name: '_declaration_statement' }
 			]
 		},
-		empty_statement: {
-			type: 'STRING',
-			value: ';'
-		},
+		empty_statement: { type: 'STRING', value: ';' },
 		expression_statement: {
 			type: 'CHOICE',
 			members: [
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_expression'
-						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'SYMBOL', name: '_expression' },
+						{ type: 'STRING', value: ';' }
 					]
 				},
-				{
-					type: 'PREC',
-					value: 1,
-					content: {
-						type: 'SYMBOL',
-						name: '_expression_ending_with_block'
-					}
-				}
+				{ type: 'PREC', value: 1, content: { type: 'SYMBOL', name: '_expression_ending_with_block' } }
 			]
 		},
 		_declaration_statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'const_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'macro_invocation'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'macro_definition'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'empty_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'attribute_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'inner_attribute_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'mod_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'foreign_mod_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'struct_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'union_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'enum_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_signature_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'impl_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'trait_item'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'associated_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'let_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'use_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'extern_crate_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'static_item'
-				}
+				{ type: 'SYMBOL', name: 'const_item' },
+				{ type: 'SYMBOL', name: 'macro_invocation' },
+				{ type: 'SYMBOL', name: 'macro_definition' },
+				{ type: 'SYMBOL', name: 'empty_statement' },
+				{ type: 'SYMBOL', name: 'attribute_item' },
+				{ type: 'SYMBOL', name: 'inner_attribute_item' },
+				{ type: 'SYMBOL', name: 'mod_item' },
+				{ type: 'SYMBOL', name: 'foreign_mod_item' },
+				{ type: 'SYMBOL', name: 'struct_item' },
+				{ type: 'SYMBOL', name: 'union_item' },
+				{ type: 'SYMBOL', name: 'enum_item' },
+				{ type: 'SYMBOL', name: 'type_item' },
+				{ type: 'SYMBOL', name: 'function_item' },
+				{ type: 'SYMBOL', name: 'function_signature_item' },
+				{ type: 'SYMBOL', name: 'impl_item' },
+				{ type: 'SYMBOL', name: 'trait_item' },
+				{ type: 'SYMBOL', name: 'associated_type' },
+				{ type: 'SYMBOL', name: 'let_declaration' },
+				{ type: 'SYMBOL', name: 'use_declaration' },
+				{ type: 'SYMBOL', name: 'extern_crate_declaration' },
+				{ type: 'SYMBOL', name: 'static_item' }
 			]
 		},
 		macro_definition: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'macro_rules!'
-				},
+				{ type: 'STRING', value: 'macro_rules!' },
 				{
 					type: 'FIELD',
 					name: 'name',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
@@ -189,10 +77,7 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '('
-								},
+								{ type: 'STRING', value: '(' },
 								{
 									type: 'SEQ',
 									members: [
@@ -201,48 +86,22 @@ export const rustGrammarShape = {
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'macro_rule'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													}
+													{ type: 'SYMBOL', name: 'macro_rule' },
+													{ type: 'STRING', value: ';' }
 												]
 											}
 										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'macro_rule'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'macro_rule' }, { type: 'BLANK' }] }
 									]
 								},
-								{
-									type: 'STRING',
-									value: ')'
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'STRING', value: ')' },
+								{ type: 'STRING', value: ';' }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '['
-								},
+								{ type: 'STRING', value: '[' },
 								{
 									type: 'SEQ',
 									members: [
@@ -251,48 +110,22 @@ export const rustGrammarShape = {
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'macro_rule'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													}
+													{ type: 'SYMBOL', name: 'macro_rule' },
+													{ type: 'STRING', value: ';' }
 												]
 											}
 										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'macro_rule'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'macro_rule' }, { type: 'BLANK' }] }
 									]
 								},
-								{
-									type: 'STRING',
-									value: ']'
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'STRING', value: ']' },
+								{ type: 'STRING', value: ';' }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '{'
-								},
+								{ type: 'STRING', value: '{' },
 								{
 									type: 'SEQ',
 									members: [
@@ -301,35 +134,15 @@ export const rustGrammarShape = {
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'macro_rule'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													}
+													{ type: 'SYMBOL', name: 'macro_rule' },
+													{ type: 'STRING', value: ';' }
 												]
 											}
 										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'macro_rule'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'macro_rule' }, { type: 'BLANK' }] }
 									]
 								},
-								{
-									type: 'STRING',
-									value: '}'
-								}
+								{ type: 'STRING', value: '}' }
 							]
 						}
 					]
@@ -339,51 +152,19 @@ export const rustGrammarShape = {
 		macro_rule: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: 'token_tree_pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '=>'
-				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: 'token_tree'
-					}
-				}
+				{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'token_tree_pattern' } },
+				{ type: 'STRING', value: '=>' },
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'token_tree' } }
 			]
 		},
 		_token_pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'token_tree_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'token_repetition_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'token_binding_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'metavariable'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_non_special_token'
-				}
+				{ type: 'SYMBOL', name: 'token_tree_pattern' },
+				{ type: 'SYMBOL', name: 'token_repetition_pattern' },
+				{ type: 'SYMBOL', name: 'token_binding_pattern' },
+				{ type: 'SYMBOL', name: 'metavariable' },
+				{ type: 'SYMBOL', name: '_non_special_token' }
 			]
 		},
 		token_tree_pattern: {
@@ -392,61 +173,25 @@ export const rustGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '('
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_token_pattern'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ')'
-						}
+						{ type: 'STRING', value: '(' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_token_pattern' } },
+						{ type: 'STRING', value: ')' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '['
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_token_pattern'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ']'
-						}
+						{ type: 'STRING', value: '[' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_token_pattern' } },
+						{ type: 'STRING', value: ']' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '{'
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_token_pattern'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '}'
-						}
+						{ type: 'STRING', value: '{' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_token_pattern' } },
+						{ type: 'STRING', value: '}' }
 					]
 				}
 			]
@@ -457,78 +202,26 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: 'metavariable'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ':'
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: 'fragment_specifier'
-						}
-					}
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'metavariable' } },
+					{ type: 'STRING', value: ':' },
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'fragment_specifier' } }
 				]
 			}
 		},
 		token_repetition_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '$'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_token_pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: '$' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_token_pattern' } },
+				{ type: 'STRING', value: ')' },
+				{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[^+*?]+' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'PATTERN',
-							value: '[^+*?]+'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '+'
-						},
-						{
-							type: 'STRING',
-							value: '*'
-						},
-						{
-							type: 'STRING',
-							value: '?'
-						}
+						{ type: 'STRING', value: '+' },
+						{ type: 'STRING', value: '*' },
+						{ type: 'STRING', value: '?' }
 					]
 				}
 			]
@@ -536,87 +229,30 @@ export const rustGrammarShape = {
 		fragment_specifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'block'
-				},
-				{
-					type: 'STRING',
-					value: 'expr'
-				},
-				{
-					type: 'STRING',
-					value: 'expr_2021'
-				},
-				{
-					type: 'STRING',
-					value: 'ident'
-				},
-				{
-					type: 'STRING',
-					value: 'item'
-				},
-				{
-					type: 'STRING',
-					value: 'lifetime'
-				},
-				{
-					type: 'STRING',
-					value: 'literal'
-				},
-				{
-					type: 'STRING',
-					value: 'meta'
-				},
-				{
-					type: 'STRING',
-					value: 'pat'
-				},
-				{
-					type: 'STRING',
-					value: 'pat_param'
-				},
-				{
-					type: 'STRING',
-					value: 'path'
-				},
-				{
-					type: 'STRING',
-					value: 'stmt'
-				},
-				{
-					type: 'STRING',
-					value: 'tt'
-				},
-				{
-					type: 'STRING',
-					value: 'ty'
-				},
-				{
-					type: 'STRING',
-					value: 'vis'
-				}
+				{ type: 'STRING', value: 'block' },
+				{ type: 'STRING', value: 'expr' },
+				{ type: 'STRING', value: 'expr_2021' },
+				{ type: 'STRING', value: 'ident' },
+				{ type: 'STRING', value: 'item' },
+				{ type: 'STRING', value: 'lifetime' },
+				{ type: 'STRING', value: 'literal' },
+				{ type: 'STRING', value: 'meta' },
+				{ type: 'STRING', value: 'pat' },
+				{ type: 'STRING', value: 'pat_param' },
+				{ type: 'STRING', value: 'path' },
+				{ type: 'STRING', value: 'stmt' },
+				{ type: 'STRING', value: 'tt' },
+				{ type: 'STRING', value: 'ty' },
+				{ type: 'STRING', value: 'vis' }
 			]
 		},
 		_tokens: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'token_tree'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'token_repetition'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'metavariable'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_non_special_token'
-				}
+				{ type: 'SYMBOL', name: 'token_tree' },
+				{ type: 'SYMBOL', name: 'token_repetition' },
+				{ type: 'SYMBOL', name: 'metavariable' },
+				{ type: 'SYMBOL', name: '_non_special_token' }
 			]
 		},
 		token_tree: {
@@ -625,61 +261,25 @@ export const rustGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '('
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ')'
-						}
+						{ type: 'STRING', value: '(' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_tokens' } },
+						{ type: 'STRING', value: ')' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '['
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ']'
-						}
+						{ type: 'STRING', value: '[' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_tokens' } },
+						{ type: 'STRING', value: ']' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '{'
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '}'
-						}
+						{ type: 'STRING', value: '{' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_tokens' } },
+						{ type: 'STRING', value: '}' }
 					]
 				}
 			]
@@ -687,52 +287,17 @@ export const rustGrammarShape = {
 		token_repetition: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '$'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_tokens'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: '$' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_tokens' } },
+				{ type: 'STRING', value: ')' },
+				{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[^+*?]+' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'PATTERN',
-							value: '[^+*?]+'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '+'
-						},
-						{
-							type: 'STRING',
-							value: '*'
-						},
-						{
-							type: 'STRING',
-							value: '?'
-						}
+						{ type: 'STRING', value: '+' },
+						{ type: 'STRING', value: '*' },
+						{ type: 'STRING', value: '?' }
 					]
 				}
 			]
@@ -740,103 +305,34 @@ export const rustGrammarShape = {
 		_non_special_token: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'mutable_specifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'self'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'super'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'crate'
-				},
+				{ type: 'SYMBOL', name: '_literal' },
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: 'mutable_specifier' },
+				{ type: 'SYMBOL', name: 'self' },
+				{ type: 'SYMBOL', name: 'super' },
+				{ type: 'SYMBOL', name: 'crate' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'u8'
-							},
-							{
-								type: 'STRING',
-								value: 'i8'
-							},
-							{
-								type: 'STRING',
-								value: 'u16'
-							},
-							{
-								type: 'STRING',
-								value: 'i16'
-							},
-							{
-								type: 'STRING',
-								value: 'u32'
-							},
-							{
-								type: 'STRING',
-								value: 'i32'
-							},
-							{
-								type: 'STRING',
-								value: 'u64'
-							},
-							{
-								type: 'STRING',
-								value: 'i64'
-							},
-							{
-								type: 'STRING',
-								value: 'u128'
-							},
-							{
-								type: 'STRING',
-								value: 'i128'
-							},
-							{
-								type: 'STRING',
-								value: 'isize'
-							},
-							{
-								type: 'STRING',
-								value: 'usize'
-							},
-							{
-								type: 'STRING',
-								value: 'f32'
-							},
-							{
-								type: 'STRING',
-								value: 'f64'
-							},
-							{
-								type: 'STRING',
-								value: 'bool'
-							},
-							{
-								type: 'STRING',
-								value: 'str'
-							},
-							{
-								type: 'STRING',
-								value: 'char'
-							}
+							{ type: 'STRING', value: 'u8' },
+							{ type: 'STRING', value: 'i8' },
+							{ type: 'STRING', value: 'u16' },
+							{ type: 'STRING', value: 'i16' },
+							{ type: 'STRING', value: 'u32' },
+							{ type: 'STRING', value: 'i32' },
+							{ type: 'STRING', value: 'u64' },
+							{ type: 'STRING', value: 'i64' },
+							{ type: 'STRING', value: 'u128' },
+							{ type: 'STRING', value: 'i128' },
+							{ type: 'STRING', value: 'isize' },
+							{ type: 'STRING', value: 'usize' },
+							{ type: 'STRING', value: 'f32' },
+							{ type: 'STRING', value: 'f64' },
+							{ type: 'STRING', value: 'bool' },
+							{ type: 'STRING', value: 'str' },
+							{ type: 'STRING', value: 'char' }
 						]
 					},
 					named: true,
@@ -850,357 +346,108 @@ export const rustGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '+'
-								},
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'STRING',
-									value: '*'
-								},
-								{
-									type: 'STRING',
-									value: '/'
-								},
-								{
-									type: 'STRING',
-									value: '%'
-								},
-								{
-									type: 'STRING',
-									value: '^'
-								},
-								{
-									type: 'STRING',
-									value: '!'
-								},
-								{
-									type: 'STRING',
-									value: '&'
-								},
-								{
-									type: 'STRING',
-									value: '|'
-								},
-								{
-									type: 'STRING',
-									value: '&&'
-								},
-								{
-									type: 'STRING',
-									value: '||'
-								},
-								{
-									type: 'STRING',
-									value: '<<'
-								},
-								{
-									type: 'STRING',
-									value: '>>'
-								},
-								{
-									type: 'STRING',
-									value: '+='
-								},
-								{
-									type: 'STRING',
-									value: '-='
-								},
-								{
-									type: 'STRING',
-									value: '*='
-								},
-								{
-									type: 'STRING',
-									value: '/='
-								},
-								{
-									type: 'STRING',
-									value: '%='
-								},
-								{
-									type: 'STRING',
-									value: '^='
-								},
-								{
-									type: 'STRING',
-									value: '&='
-								},
-								{
-									type: 'STRING',
-									value: '|='
-								},
-								{
-									type: 'STRING',
-									value: '<<='
-								},
-								{
-									type: 'STRING',
-									value: '>>='
-								},
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'STRING',
-									value: '=='
-								},
-								{
-									type: 'STRING',
-									value: '!='
-								},
-								{
-									type: 'STRING',
-									value: '>'
-								},
-								{
-									type: 'STRING',
-									value: '<'
-								},
-								{
-									type: 'STRING',
-									value: '>='
-								},
-								{
-									type: 'STRING',
-									value: '<='
-								},
-								{
-									type: 'STRING',
-									value: '@'
-								},
-								{
-									type: 'STRING',
-									value: '_'
-								},
-								{
-									type: 'STRING',
-									value: '.'
-								},
-								{
-									type: 'STRING',
-									value: '..'
-								},
-								{
-									type: 'STRING',
-									value: '...'
-								},
-								{
-									type: 'STRING',
-									value: '..='
-								},
-								{
-									type: 'STRING',
-									value: ','
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'STRING',
-									value: '::'
-								},
-								{
-									type: 'STRING',
-									value: '->'
-								},
-								{
-									type: 'STRING',
-									value: '=>'
-								},
-								{
-									type: 'STRING',
-									value: '#'
-								},
-								{
-									type: 'STRING',
-									value: '?'
-								}
+								{ type: 'STRING', value: '+' },
+								{ type: 'STRING', value: '-' },
+								{ type: 'STRING', value: '*' },
+								{ type: 'STRING', value: '/' },
+								{ type: 'STRING', value: '%' },
+								{ type: 'STRING', value: '^' },
+								{ type: 'STRING', value: '!' },
+								{ type: 'STRING', value: '&' },
+								{ type: 'STRING', value: '|' },
+								{ type: 'STRING', value: '&&' },
+								{ type: 'STRING', value: '||' },
+								{ type: 'STRING', value: '<<' },
+								{ type: 'STRING', value: '>>' },
+								{ type: 'STRING', value: '+=' },
+								{ type: 'STRING', value: '-=' },
+								{ type: 'STRING', value: '*=' },
+								{ type: 'STRING', value: '/=' },
+								{ type: 'STRING', value: '%=' },
+								{ type: 'STRING', value: '^=' },
+								{ type: 'STRING', value: '&=' },
+								{ type: 'STRING', value: '|=' },
+								{ type: 'STRING', value: '<<=' },
+								{ type: 'STRING', value: '>>=' },
+								{ type: 'STRING', value: '=' },
+								{ type: 'STRING', value: '==' },
+								{ type: 'STRING', value: '!=' },
+								{ type: 'STRING', value: '>' },
+								{ type: 'STRING', value: '<' },
+								{ type: 'STRING', value: '>=' },
+								{ type: 'STRING', value: '<=' },
+								{ type: 'STRING', value: '@' },
+								{ type: 'STRING', value: '_' },
+								{ type: 'STRING', value: '.' },
+								{ type: 'STRING', value: '..' },
+								{ type: 'STRING', value: '...' },
+								{ type: 'STRING', value: '..=' },
+								{ type: 'STRING', value: ',' },
+								{ type: 'STRING', value: ';' },
+								{ type: 'STRING', value: ':' },
+								{ type: 'STRING', value: '::' },
+								{ type: 'STRING', value: '->' },
+								{ type: 'STRING', value: '=>' },
+								{ type: 'STRING', value: '#' },
+								{ type: 'STRING', value: '?' }
 							]
 						}
 					}
 				},
-				{
-					type: 'STRING',
-					value: "'"
-				},
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'STRING',
-					value: 'async'
-				},
-				{
-					type: 'STRING',
-					value: 'await'
-				},
-				{
-					type: 'STRING',
-					value: 'break'
-				},
-				{
-					type: 'STRING',
-					value: 'const'
-				},
-				{
-					type: 'STRING',
-					value: 'continue'
-				},
-				{
-					type: 'STRING',
-					value: 'default'
-				},
-				{
-					type: 'STRING',
-					value: 'enum'
-				},
-				{
-					type: 'STRING',
-					value: 'fn'
-				},
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'STRING',
-					value: 'gen'
-				},
-				{
-					type: 'STRING',
-					value: 'if'
-				},
-				{
-					type: 'STRING',
-					value: 'impl'
-				},
-				{
-					type: 'STRING',
-					value: 'let'
-				},
-				{
-					type: 'STRING',
-					value: 'loop'
-				},
-				{
-					type: 'STRING',
-					value: 'match'
-				},
-				{
-					type: 'STRING',
-					value: 'mod'
-				},
-				{
-					type: 'STRING',
-					value: 'pub'
-				},
-				{
-					type: 'STRING',
-					value: 'return'
-				},
-				{
-					type: 'STRING',
-					value: 'static'
-				},
-				{
-					type: 'STRING',
-					value: 'struct'
-				},
-				{
-					type: 'STRING',
-					value: 'trait'
-				},
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'STRING',
-					value: 'union'
-				},
-				{
-					type: 'STRING',
-					value: 'unsafe'
-				},
-				{
-					type: 'STRING',
-					value: 'use'
-				},
-				{
-					type: 'STRING',
-					value: 'where'
-				},
-				{
-					type: 'STRING',
-					value: 'while'
-				}
+				{ type: 'STRING', value: "'" },
+				{ type: 'STRING', value: 'as' },
+				{ type: 'STRING', value: 'async' },
+				{ type: 'STRING', value: 'await' },
+				{ type: 'STRING', value: 'break' },
+				{ type: 'STRING', value: 'const' },
+				{ type: 'STRING', value: 'continue' },
+				{ type: 'STRING', value: 'default' },
+				{ type: 'STRING', value: 'enum' },
+				{ type: 'STRING', value: 'fn' },
+				{ type: 'STRING', value: 'for' },
+				{ type: 'STRING', value: 'gen' },
+				{ type: 'STRING', value: 'if' },
+				{ type: 'STRING', value: 'impl' },
+				{ type: 'STRING', value: 'let' },
+				{ type: 'STRING', value: 'loop' },
+				{ type: 'STRING', value: 'match' },
+				{ type: 'STRING', value: 'mod' },
+				{ type: 'STRING', value: 'pub' },
+				{ type: 'STRING', value: 'return' },
+				{ type: 'STRING', value: 'static' },
+				{ type: 'STRING', value: 'struct' },
+				{ type: 'STRING', value: 'trait' },
+				{ type: 'STRING', value: 'type' },
+				{ type: 'STRING', value: 'union' },
+				{ type: 'STRING', value: 'unsafe' },
+				{ type: 'STRING', value: 'use' },
+				{ type: 'STRING', value: 'where' },
+				{ type: 'STRING', value: 'while' }
 			]
 		},
 		attribute_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '#'
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'SYMBOL',
-					name: 'attribute'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: '#' },
+				{ type: 'STRING', value: '[' },
+				{ type: 'SYMBOL', name: 'attribute' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		inner_attribute_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '#'
-				},
-				{
-					type: 'STRING',
-					value: '!'
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'SYMBOL',
-					name: 'attribute'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: '#' },
+				{ type: 'STRING', value: '!' },
+				{ type: 'STRING', value: '[' },
+				{ type: 'SYMBOL', name: 'attribute' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		attribute: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_path'
-				},
+				{ type: 'SYMBOL', name: '_path' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1210,18 +457,8 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: '='
-										},
-										{
-											type: 'FIELD',
-											name: 'value',
-											content: {
-												type: 'SYMBOL',
-												name: '_expression'
-											}
-										}
+										{ type: 'STRING', value: '=' },
+										{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 									]
 								},
 								{
@@ -1229,19 +466,14 @@ export const rustGrammarShape = {
 									name: 'arguments',
 									content: {
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'delim_token_tree'
-										},
+										content: { type: 'SYMBOL', name: 'delim_token_tree' },
 										named: true,
 										value: 'token_tree'
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -1249,45 +481,14 @@ export const rustGrammarShape = {
 		mod_item: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'mod' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'mod'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ';'
-						},
-						{
-							type: 'FIELD',
-							name: 'body',
-							content: {
-								type: 'SYMBOL',
-								name: 'declaration_list'
-							}
-						}
+						{ type: 'STRING', value: ';' },
+						{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'declaration_list' } }
 					]
 				}
 			]
@@ -1295,37 +496,13 @@ export const rustGrammarShape = {
 		foreign_mod_item: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'unsafe' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: 'extern_modifier' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'unsafe'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: 'extern_modifier'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ';'
-						},
-						{
-							type: 'FIELD',
-							name: 'body',
-							content: {
-								type: 'SYMBOL',
-								name: 'declaration_list'
-							}
-						}
+						{ type: 'STRING', value: ';' },
+						{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'declaration_list' } }
 					]
 				}
 			]
@@ -1333,65 +510,21 @@ export const rustGrammarShape = {
 		declaration_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_declaration_statement'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_declaration_statement' } },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		struct_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'struct'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'struct' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'CHOICE',
@@ -1399,61 +532,19 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'where_clause'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'FIELD',
-									name: 'body',
-									content: {
-										type: 'SYMBOL',
-										name: 'field_declaration_list'
-									}
-								}
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+								{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'field_declaration_list' } }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'body',
-									content: {
-										type: 'SYMBOL',
-										name: 'ordered_field_declaration_list'
-									}
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'where_clause'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'ordered_field_declaration_list' } },
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+								{ type: 'STRING', value: ';' }
 							]
 						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'STRING', value: ';' }
 					]
 				}
 			]
@@ -1461,140 +552,37 @@ export const rustGrammarShape = {
 		union_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'union'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'union' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'field_declaration_list'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'field_declaration_list' } }
 			]
 		},
 		enum_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'enum'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'enum' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'enum_variant_list'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'enum_variant_list' } }
 			]
 		},
 		enum_variant_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1604,17 +592,8 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SYMBOL',
-												name: 'attribute_item'
-											}
-										},
-										{
-											type: 'SYMBOL',
-											name: 'enum_variant'
-										}
+										{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+										{ type: 'SYMBOL', name: 'enum_variant' }
 									]
 								},
 								{
@@ -1622,24 +601,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SYMBOL',
-															name: 'attribute_item'
-														}
-													},
-													{
-														type: 'SYMBOL',
-														name: 'enum_variant'
-													}
+													{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+													{ type: 'SYMBOL', name: 'enum_variant' }
 												]
 											}
 										]
@@ -1647,52 +614,18 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		enum_variant: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'FIELD',
 					name: 'body',
@@ -1702,19 +635,11 @@ export const rustGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'field_declaration_list'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'ordered_field_declaration_list'
-									}
+									{ type: 'SYMBOL', name: 'field_declaration_list' },
+									{ type: 'SYMBOL', name: 'ordered_field_declaration_list' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
@@ -1724,23 +649,11 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -1748,10 +661,7 @@ export const rustGrammarShape = {
 		field_declaration_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1761,17 +671,8 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SYMBOL',
-												name: 'attribute_item'
-											}
-										},
-										{
-											type: 'SYMBOL',
-											name: 'field_declaration'
-										}
+										{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+										{ type: 'SYMBOL', name: 'field_declaration' }
 									]
 								},
 								{
@@ -1779,24 +680,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SYMBOL',
-															name: 'attribute_item'
-														}
-													},
-													{
-														type: 'SYMBOL',
-														name: 'field_declaration'
-													}
+													{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+													{ type: 'SYMBOL', name: 'field_declaration' }
 												]
 											}
 										]
@@ -1804,73 +693,26 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		field_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_field_identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		ordered_field_declaration_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1880,33 +722,9 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SYMBOL',
-												name: 'attribute_item'
-											}
-										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'visibility_modifier'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'FIELD',
-											name: 'type',
-											content: {
-												type: 'SYMBOL',
-												name: '_type'
-											}
-										}
+										{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+										{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 									]
 								},
 								{
@@ -1914,40 +732,16 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SYMBOL',
-															name: 'attribute_item'
-														}
-													},
+													{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 													{
 														type: 'CHOICE',
-														members: [
-															{
-																type: 'SYMBOL',
-																name: 'visibility_modifier'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
+														members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }]
 													},
-													{
-														type: 'FIELD',
-														name: 'type',
-														content: {
-															type: 'SYMBOL',
-															name: '_type'
-														}
-													}
+													{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 												]
 											}
 										]
@@ -1955,572 +749,182 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		extern_crate_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'extern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'crate'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'extern' },
+				{ type: 'SYMBOL', name: 'crate' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'as'
-								},
-								{
-									type: 'FIELD',
-									name: 'alias',
-									content: {
-										type: 'SYMBOL',
-										name: 'identifier'
-									}
-								}
+								{ type: 'STRING', value: 'as' },
+								{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: 'identifier' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		const_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'const'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'const' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		static_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'static'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'ref'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'static' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'ref' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		type_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'type' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		function_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'function_modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'fn'
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'function_modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'fn' },
 				{
 					type: 'FIELD',
 					name: 'name',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'metavariable'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'metavariable' }
 						]
 					}
 				},
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'parameters'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameters' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '->'
-								},
-								{
-									type: 'FIELD',
-									name: 'return_type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'STRING', value: '->' },
+								{ type: 'FIELD', name: 'return_type', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		function_signature_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'function_modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'fn'
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'function_modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'fn' },
 				{
 					type: 'FIELD',
 					name: 'name',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'metavariable'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'metavariable' }
 						]
 					}
 				},
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'parameters'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameters' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '->'
-								},
-								{
-									type: 'FIELD',
-									name: 'return_type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'STRING', value: '->' },
+								{ type: 'FIELD', name: 'return_type', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		function_modifiers: {
@@ -2528,26 +932,11 @@ export const rustGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'STRING',
-						value: 'async'
-					},
-					{
-						type: 'STRING',
-						value: 'default'
-					},
-					{
-						type: 'STRING',
-						value: 'const'
-					},
-					{
-						type: 'STRING',
-						value: 'unsafe'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'extern_modifier'
-					}
+					{ type: 'STRING', value: 'async' },
+					{ type: 'STRING', value: 'default' },
+					{ type: 'STRING', value: 'const' },
+					{ type: 'STRING', value: 'unsafe' },
+					{ type: 'SYMBOL', name: 'extern_modifier' }
 				]
 			}
 		},
@@ -2557,10 +946,7 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'where'
-					},
+					{ type: 'STRING', value: 'where' },
 					{
 						type: 'CHOICE',
 						members: [
@@ -2570,45 +956,23 @@ export const rustGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'where_predicate'
-											},
+											{ type: 'SYMBOL', name: 'where_predicate' },
 											{
 												type: 'REPEAT',
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'STRING',
-															value: ','
-														},
-														{
-															type: 'SYMBOL',
-															name: 'where_predicate'
-														}
+														{ type: 'STRING', value: ',' },
+														{ type: 'SYMBOL', name: 'where_predicate' }
 													]
 												}
 											}
 										]
 									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -2623,115 +987,37 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'lifetime'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'generic_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'reference_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'pointer_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'tuple_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'array_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'higher_ranked_trait_bound'
-							},
+							{ type: 'SYMBOL', name: 'lifetime' },
+							{ type: 'SYMBOL', name: '_type_identifier' },
+							{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+							{ type: 'SYMBOL', name: 'generic_type' },
+							{ type: 'SYMBOL', name: 'reference_type' },
+							{ type: 'SYMBOL', name: 'pointer_type' },
+							{ type: 'SYMBOL', name: 'tuple_type' },
+							{ type: 'SYMBOL', name: 'array_type' },
+							{ type: 'SYMBOL', name: 'higher_ranked_trait_bound' },
 							{
 								type: 'ALIAS',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: 'u8'
-										},
-										{
-											type: 'STRING',
-											value: 'i8'
-										},
-										{
-											type: 'STRING',
-											value: 'u16'
-										},
-										{
-											type: 'STRING',
-											value: 'i16'
-										},
-										{
-											type: 'STRING',
-											value: 'u32'
-										},
-										{
-											type: 'STRING',
-											value: 'i32'
-										},
-										{
-											type: 'STRING',
-											value: 'u64'
-										},
-										{
-											type: 'STRING',
-											value: 'i64'
-										},
-										{
-											type: 'STRING',
-											value: 'u128'
-										},
-										{
-											type: 'STRING',
-											value: 'i128'
-										},
-										{
-											type: 'STRING',
-											value: 'isize'
-										},
-										{
-											type: 'STRING',
-											value: 'usize'
-										},
-										{
-											type: 'STRING',
-											value: 'f32'
-										},
-										{
-											type: 'STRING',
-											value: 'f64'
-										},
-										{
-											type: 'STRING',
-											value: 'bool'
-										},
-										{
-											type: 'STRING',
-											value: 'str'
-										},
-										{
-											type: 'STRING',
-											value: 'char'
-										}
+										{ type: 'STRING', value: 'u8' },
+										{ type: 'STRING', value: 'i8' },
+										{ type: 'STRING', value: 'u16' },
+										{ type: 'STRING', value: 'i16' },
+										{ type: 'STRING', value: 'u32' },
+										{ type: 'STRING', value: 'i32' },
+										{ type: 'STRING', value: 'u64' },
+										{ type: 'STRING', value: 'i64' },
+										{ type: 'STRING', value: 'u128' },
+										{ type: 'STRING', value: 'i128' },
+										{ type: 'STRING', value: 'isize' },
+										{ type: 'STRING', value: 'usize' },
+										{ type: 'STRING', value: 'f32' },
+										{ type: 'STRING', value: 'f64' },
+										{ type: 'STRING', value: 'bool' },
+										{ type: 'STRING', value: 'str' },
+										{ type: 'STRING', value: 'char' }
 									]
 								},
 								named: true,
@@ -2740,50 +1026,18 @@ export const rustGrammarShape = {
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'bounds',
-					content: {
-						type: 'SYMBOL',
-						name: 'trait_bounds'
-					}
-				}
+				{ type: 'FIELD', name: 'bounds', content: { type: 'SYMBOL', name: 'trait_bounds' } }
 			]
 		},
 		impl_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'unsafe'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'impl'
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'unsafe' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'impl' },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'CHOICE',
@@ -2791,85 +1045,32 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: '!'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: '!' }, { type: 'BLANK' }] },
 								{
 									type: 'FIELD',
 									name: 'trait',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_type_identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'scoped_type_identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'generic_type'
-											}
+											{ type: 'SYMBOL', name: '_type_identifier' },
+											{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+											{ type: 'SYMBOL', name: 'generic_type' }
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: 'for'
-								}
+								{ type: 'STRING', value: 'for' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'body',
-							content: {
-								type: 'SYMBOL',
-								name: 'declaration_list'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'declaration_list' } },
+						{ type: 'STRING', value: ';' }
 					]
 				}
 			]
@@ -2877,186 +1078,56 @@ export const rustGrammarShape = {
 		trait_item: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'unsafe'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'trait'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'unsafe' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'trait' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'FIELD',
 					name: 'bounds',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'trait_bounds'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'trait_bounds' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'declaration_list'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'declaration_list' } }
 			]
 		},
 		associated_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'STRING', value: 'type' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'FIELD',
 					name: 'bounds',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'trait_bounds'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'trait_bounds' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'where_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'where_clause' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		trait_bounds: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: ':'
-				},
+				{ type: 'STRING', value: ':' },
 				{
 					type: 'SEQ',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'lifetime'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'higher_ranked_trait_bound'
-								}
+								{ type: 'SYMBOL', name: '_type' },
+								{ type: 'SYMBOL', name: 'lifetime' },
+								{ type: 'SYMBOL', name: 'higher_ranked_trait_bound' }
 							]
 						},
 						{
@@ -3064,25 +1135,13 @@ export const rustGrammarShape = {
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '+'
-									},
+									{ type: 'STRING', value: '+' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_type'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'lifetime'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'higher_ranked_trait_bound'
-											}
+											{ type: 'SYMBOL', name: '_type' },
+											{ type: 'SYMBOL', name: 'lifetime' },
+											{ type: 'SYMBOL', name: 'higher_ranked_trait_bound' }
 										]
 									}
 								]
@@ -3095,39 +1154,16 @@ export const rustGrammarShape = {
 		higher_ranked_trait_bound: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'FIELD',
-					name: 'type_parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_parameters'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: 'for' },
+				{ type: 'FIELD', name: 'type_parameters', content: { type: 'SYMBOL', name: 'type_parameters' } },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		removed_trait_bound: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '?'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				}
+				{ type: 'STRING', value: '?' },
+				{ type: 'SYMBOL', name: '_type' }
 			]
 		},
 		type_parameters: {
@@ -3136,42 +1172,21 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '<'
-					},
+					{ type: 'STRING', value: '<' },
 					{
 						type: 'SEQ',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SYMBOL',
-											name: 'attribute_item'
-										}
-									},
+									{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'metavariable'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'type_parameter'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'lifetime_parameter'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'const_parameter'
-											}
+											{ type: 'SYMBOL', name: 'metavariable' },
+											{ type: 'SYMBOL', name: 'type_parameter' },
+											{ type: 'SYMBOL', name: 'lifetime_parameter' },
+											{ type: 'SYMBOL', name: 'const_parameter' }
 										]
 									}
 								]
@@ -3181,39 +1196,18 @@ export const rustGrammarShape = {
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
+										{ type: 'STRING', value: ',' },
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'REPEAT',
-													content: {
-														type: 'SYMBOL',
-														name: 'attribute_item'
-													}
-												},
+												{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'metavariable'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'type_parameter'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'lifetime_parameter'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'const_parameter'
-														}
+														{ type: 'SYMBOL', name: 'metavariable' },
+														{ type: 'SYMBOL', name: 'type_parameter' },
+														{ type: 'SYMBOL', name: 'lifetime_parameter' },
+														{ type: 'SYMBOL', name: 'const_parameter' }
 													]
 												}
 											]
@@ -3223,92 +1217,41 @@ export const rustGrammarShape = {
 							}
 						]
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: '>'
-					}
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: '>' }
 				]
 			}
 		},
 		const_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'const'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
+				{ type: 'STRING', value: 'const' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
+								{ type: 'STRING', value: '=' },
 								{
 									type: 'FIELD',
 									name: 'value',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'block'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_literal'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'negative_literal'
-											}
+											{ type: 'SYMBOL', name: 'block' },
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_literal' },
+											{ type: 'SYMBOL', name: 'negative_literal' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -3319,28 +1262,12 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_identifier'
-						}
-					},
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'bounds',
-								content: {
-									type: 'SYMBOL',
-									name: 'trait_bounds'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'bounds', content: { type: 'SYMBOL', name: 'trait_bounds' } },
+							{ type: 'BLANK' }
 						]
 					},
 					{
@@ -3349,23 +1276,11 @@ export const rustGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '='
-									},
-									{
-										type: 'FIELD',
-										name: 'default_type',
-										content: {
-											type: 'SYMBOL',
-											name: '_type'
-										}
-									}
+									{ type: 'STRING', value: '=' },
+									{ type: 'FIELD', name: 'default_type', content: { type: 'SYMBOL', name: '_type' } }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -3377,28 +1292,12 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: 'lifetime'
-						}
-					},
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'lifetime' } },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'bounds',
-								content: {
-									type: 'SYMBOL',
-									name: 'trait_bounds'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'bounds', content: { type: 'SYMBOL', name: 'trait_bounds' } },
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -3407,53 +1306,20 @@ export const rustGrammarShape = {
 		let_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'let'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'SYMBOL',
-						name: '_pattern'
-					}
-				},
+				{ type: 'STRING', value: 'let' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: '_pattern' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'FIELD',
-									name: 'type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'STRING', value: ':' },
+								{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -3462,23 +1328,11 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -3487,87 +1341,33 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'else'
-								},
-								{
-									type: 'FIELD',
-									name: 'alternative',
-									content: {
-										type: 'SYMBOL',
-										name: 'block'
-									}
-								}
+								{ type: 'STRING', value: 'else' },
+								{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'block' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		use_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'visibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'use'
-				},
-				{
-					type: 'FIELD',
-					name: 'argument',
-					content: {
-						type: 'SYMBOL',
-						name: '_use_clause'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'visibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'use' },
+				{ type: 'FIELD', name: 'argument', content: { type: 'SYMBOL', name: '_use_clause' } },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		_use_clause: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_path'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'use_as_clause'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'use_list'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_use_list'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'use_wildcard'
-				}
+				{ type: 'SYMBOL', name: '_path' },
+				{ type: 'SYMBOL', name: 'use_as_clause' },
+				{ type: 'SYMBOL', name: 'use_list' },
+				{ type: 'SYMBOL', name: 'scoped_use_list' },
+				{ type: 'SYMBOL', name: 'use_wildcard' }
 			]
 		},
 		scoped_use_list: {
@@ -3576,124 +1376,48 @@ export const rustGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'path',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_path'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_path' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
-				{
-					type: 'FIELD',
-					name: 'list',
-					content: {
-						type: 'SYMBOL',
-						name: 'use_list'
-					}
-				}
+				{ type: 'STRING', value: '::' },
+				{ type: 'FIELD', name: 'list', content: { type: 'SYMBOL', name: 'use_list' } }
 			]
 		},
 		use_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: '_use_clause'
-										}
-									]
-								},
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_use_clause' }] },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'SYMBOL',
-														name: '_use_clause'
-													}
-												]
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_use_clause' }] }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		use_as_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'path',
-					content: {
-						type: 'SYMBOL',
-						name: '_path'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'FIELD',
-					name: 'alias',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				}
+				{ type: 'FIELD', name: 'path', content: { type: 'SYMBOL', name: '_path' } },
+				{ type: 'STRING', value: 'as' },
+				{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: 'identifier' } }
 			]
 		},
 		use_wildcard: {
@@ -3705,42 +1429,20 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: '_path'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'STRING',
-									value: '::'
-								}
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_path' }, { type: 'BLANK' }] },
+								{ type: 'STRING', value: '::' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '*'
-				}
+				{ type: 'STRING', value: '*' }
 			]
 		},
 		parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -3750,41 +1452,15 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'attribute_item' }, { type: 'BLANK' }] },
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'attribute_item'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'parameter'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'self_parameter'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'variadic_parameter'
-												},
-												{
-													type: 'STRING',
-													value: '_'
-												},
-												{
-													type: 'SYMBOL',
-													name: '_type'
-												}
+												{ type: 'SYMBOL', name: 'parameter' },
+												{ type: 'SYMBOL', name: 'self_parameter' },
+												{ type: 'SYMBOL', name: 'variadic_parameter' },
+												{ type: 'STRING', value: '_' },
+												{ type: 'SYMBOL', name: '_type' }
 											]
 										}
 									]
@@ -3794,48 +1470,19 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'SEQ',
 												members: [
+													{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'attribute_item' }, { type: 'BLANK' }] },
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'attribute_item'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
-													},
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'SYMBOL',
-																name: 'parameter'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'self_parameter'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'variadic_parameter'
-															},
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'SYMBOL',
-																name: '_type'
-															}
+															{ type: 'SYMBOL', name: 'parameter' },
+															{ type: 'SYMBOL', name: 'self_parameter' },
+															{ type: 'SYMBOL', name: 'variadic_parameter' },
+															{ type: 'STRING', value: '_' },
+															{ type: 'SYMBOL', name: '_type' }
 														]
 													}
 												]
@@ -3845,250 +1492,102 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		self_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '&'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'lifetime'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: 'self'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '&' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'lifetime' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: 'self' }
 			]
 		},
 		variadic_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'pattern',
-									content: {
-										type: 'SYMBOL',
-										name: '_pattern'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: '_pattern' } },
+								{ type: 'STRING', value: ':' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '...'
-				}
+				{ type: 'STRING', value: '...' }
 			]
 		},
 		parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
 				{
 					type: 'FIELD',
 					name: 'pattern',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_pattern'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'self'
-							}
+							{ type: 'SYMBOL', name: '_pattern' },
+							{ type: 'SYMBOL', name: 'self' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		extern_modifier: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extern'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'string_literal'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: 'extern' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'string_literal' }, { type: 'BLANK' }] }
 			]
 		},
 		visibility_modifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'crate'
-				},
+				{ type: 'SYMBOL', name: 'crate' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'pub'
-						},
+						{ type: 'STRING', value: 'pub' },
 						{
 							type: 'CHOICE',
 							members: [
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: '('
-										},
+										{ type: 'STRING', value: '(' },
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'self'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'super'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'crate'
-												},
+												{ type: 'SYMBOL', name: 'self' },
+												{ type: 'SYMBOL', name: 'super' },
+												{ type: 'SYMBOL', name: 'crate' },
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'STRING',
-															value: 'in'
-														},
-														{
-															type: 'SYMBOL',
-															name: '_path'
-														}
+														{ type: 'STRING', value: 'in' },
+														{ type: 'SYMBOL', name: '_path' }
 													]
 												}
 											]
 										},
-										{
-											type: 'STRING',
-											value: ')'
-										}
+										{ type: 'STRING', value: ')' }
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					]
@@ -4098,143 +1597,44 @@ export const rustGrammarShape = {
 		_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'abstract_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'reference_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'metavariable'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'pointer_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'tuple_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'unit_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'macro_invocation'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'never_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'dynamic_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'bounded_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'removed_trait_bound'
-				},
+				{ type: 'SYMBOL', name: 'abstract_type' },
+				{ type: 'SYMBOL', name: 'reference_type' },
+				{ type: 'SYMBOL', name: 'metavariable' },
+				{ type: 'SYMBOL', name: 'pointer_type' },
+				{ type: 'SYMBOL', name: 'generic_type' },
+				{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+				{ type: 'SYMBOL', name: 'tuple_type' },
+				{ type: 'SYMBOL', name: 'unit_type' },
+				{ type: 'SYMBOL', name: 'array_type' },
+				{ type: 'SYMBOL', name: 'function_type' },
+				{ type: 'SYMBOL', name: '_type_identifier' },
+				{ type: 'SYMBOL', name: 'macro_invocation' },
+				{ type: 'SYMBOL', name: 'never_type' },
+				{ type: 'SYMBOL', name: 'dynamic_type' },
+				{ type: 'SYMBOL', name: 'bounded_type' },
+				{ type: 'SYMBOL', name: 'removed_trait_bound' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'u8'
-							},
-							{
-								type: 'STRING',
-								value: 'i8'
-							},
-							{
-								type: 'STRING',
-								value: 'u16'
-							},
-							{
-								type: 'STRING',
-								value: 'i16'
-							},
-							{
-								type: 'STRING',
-								value: 'u32'
-							},
-							{
-								type: 'STRING',
-								value: 'i32'
-							},
-							{
-								type: 'STRING',
-								value: 'u64'
-							},
-							{
-								type: 'STRING',
-								value: 'i64'
-							},
-							{
-								type: 'STRING',
-								value: 'u128'
-							},
-							{
-								type: 'STRING',
-								value: 'i128'
-							},
-							{
-								type: 'STRING',
-								value: 'isize'
-							},
-							{
-								type: 'STRING',
-								value: 'usize'
-							},
-							{
-								type: 'STRING',
-								value: 'f32'
-							},
-							{
-								type: 'STRING',
-								value: 'f64'
-							},
-							{
-								type: 'STRING',
-								value: 'bool'
-							},
-							{
-								type: 'STRING',
-								value: 'str'
-							},
-							{
-								type: 'STRING',
-								value: 'char'
-							}
+							{ type: 'STRING', value: 'u8' },
+							{ type: 'STRING', value: 'i8' },
+							{ type: 'STRING', value: 'u16' },
+							{ type: 'STRING', value: 'i16' },
+							{ type: 'STRING', value: 'u32' },
+							{ type: 'STRING', value: 'i32' },
+							{ type: 'STRING', value: 'u64' },
+							{ type: 'STRING', value: 'i64' },
+							{ type: 'STRING', value: 'u128' },
+							{ type: 'STRING', value: 'i128' },
+							{ type: 'STRING', value: 'isize' },
+							{ type: 'STRING', value: 'usize' },
+							{ type: 'STRING', value: 'f32' },
+							{ type: 'STRING', value: 'f64' },
+							{ type: 'STRING', value: 'bool' },
+							{ type: 'STRING', value: 'str' },
+							{ type: 'STRING', value: 'char' }
 						]
 					},
 					named: true,
@@ -4245,52 +1645,23 @@ export const rustGrammarShape = {
 		bracketed_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'qualified_type'
-						}
+						{ type: 'SYMBOL', name: '_type' },
+						{ type: 'SYMBOL', name: 'qualified_type' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		qualified_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'FIELD',
-					name: 'alias',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+				{ type: 'STRING', value: 'as' },
+				{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		lifetime: {
@@ -4299,132 +1670,61 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
-					{
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
+					{ type: 'STRING', value: "'" },
+					{ type: 'SYMBOL', name: 'identifier' }
 				]
 			}
 		},
 		array_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'FIELD',
-					name: 'element',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				},
+				{ type: 'STRING', value: '[' },
+				{ type: 'FIELD', name: 'element', content: { type: 'SYMBOL', name: '_type' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: ';'
-								},
-								{
-									type: 'FIELD',
-									name: 'length',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'STRING', value: ';' },
+								{ type: 'FIELD', name: 'length', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		for_lifetimes: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: 'for' },
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'lifetime'
-						},
+						{ type: 'SYMBOL', name: 'lifetime' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'lifetime'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'lifetime' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		function_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'for_lifetimes'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'for_lifetimes' }, { type: 'BLANK' }] },
 				{
 					type: 'PREC',
 					value: 15,
@@ -4440,48 +1740,21 @@ export const rustGrammarShape = {
 										content: {
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: '_type_identifier'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'scoped_type_identifier'
-												}
+												{ type: 'SYMBOL', name: '_type_identifier' },
+												{ type: 'SYMBOL', name: 'scoped_type_identifier' }
 											]
 										}
 									},
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'SYMBOL',
-														name: 'function_modifiers'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
-											{
-												type: 'STRING',
-												value: 'fn'
-											}
+											{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'function_modifiers' }, { type: 'BLANK' }] },
+											{ type: 'STRING', value: 'fn' }
 										]
 									}
 								]
 							},
-							{
-								type: 'FIELD',
-								name: 'parameters',
-								content: {
-									type: 'SYMBOL',
-									name: 'parameters'
-								}
-							}
+							{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameters' } }
 						]
 					}
 				},
@@ -4491,23 +1764,11 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '->'
-								},
-								{
-									type: 'FIELD',
-									name: 'return_type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'STRING', value: '->' },
+								{ type: 'FIELD', name: 'return_type', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -4515,64 +1776,32 @@ export const rustGrammarShape = {
 		tuple_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						},
+						{ type: 'SYMBOL', name: '_type' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: '_type'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: '_type' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		unit_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		generic_function: {
@@ -4587,33 +1816,14 @@ export const rustGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'scoped_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'field_expression'
-								}
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: 'scoped_identifier' },
+								{ type: 'SYMBOL', name: 'field_expression' }
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '::'
-					},
-					{
-						type: 'FIELD',
-						name: 'type_arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						}
-					}
+					{ type: 'STRING', value: '::' },
+					{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 				]
 			}
 		},
@@ -4629,29 +1839,13 @@ export const rustGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_reserved_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'scoped_type_identifier'
-								}
+								{ type: 'SYMBOL', name: '_type_identifier' },
+								{ type: 'SYMBOL', name: '_reserved_identifier' },
+								{ type: 'SYMBOL', name: 'scoped_type_identifier' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'type_arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						}
-					}
+					{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 				]
 			}
 		},
@@ -4664,29 +1858,13 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_identifier'
-							}
+							{ type: 'SYMBOL', name: '_type_identifier' },
+							{ type: 'SYMBOL', name: 'scoped_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
-				{
-					type: 'FIELD',
-					name: 'type_arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_arguments'
-					}
-				}
+				{ type: 'STRING', value: '::' },
+				{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 			]
 		},
 		bounded_type: {
@@ -4698,39 +1876,18 @@ export const rustGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'lifetime'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'use_bounds'
-							}
+							{ type: 'SYMBOL', name: 'lifetime' },
+							{ type: 'SYMBOL', name: '_type' },
+							{ type: 'SYMBOL', name: 'use_bounds' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '+'
-					},
+					{ type: 'STRING', value: '+' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'lifetime'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'use_bounds'
-							}
+							{ type: 'SYMBOL', name: 'lifetime' },
+							{ type: 'SYMBOL', name: '_type' },
+							{ type: 'SYMBOL', name: 'use_bounds' }
 						]
 					}
 				]
@@ -4739,21 +1896,8 @@ export const rustGrammarShape = {
 		use_bounds: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'use'
-				},
-				{
-					type: 'TOKEN',
-					content: {
-						type: 'PREC',
-						value: 1,
-						content: {
-							type: 'STRING',
-							value: '<'
-						}
-					}
-				},
+				{ type: 'STRING', value: 'use' },
+				{ type: 'TOKEN', content: { type: 'PREC', value: 1, content: { type: 'STRING', value: '<' } } },
 				{
 					type: 'CHOICE',
 					members: [
@@ -4763,14 +1907,8 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'lifetime'
-										},
-										{
-											type: 'SYMBOL',
-											name: '_type_identifier'
-										}
+										{ type: 'SYMBOL', name: 'lifetime' },
+										{ type: 'SYMBOL', name: '_type_identifier' }
 									]
 								},
 								{
@@ -4778,21 +1916,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'lifetime'
-													},
-													{
-														type: 'SYMBOL',
-														name: '_type_identifier'
-													}
+													{ type: 'SYMBOL', name: 'lifetime' },
+													{ type: 'SYMBOL', name: '_type_identifier' }
 												]
 											}
 										]
@@ -4800,43 +1929,17 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		type_arguments: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'TOKEN',
-					content: {
-						type: 'PREC',
-						value: 1,
-						content: {
-							type: 'STRING',
-							value: '<'
-						}
-					}
-				},
+				{ type: 'TOKEN', content: { type: 'PREC', value: 1, content: { type: 'STRING', value: '<' } } },
 				{
 					type: 'SEQ',
 					members: [
@@ -4846,40 +1949,14 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_type'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'type_binding'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'lifetime'
-										},
-										{
-											type: 'SYMBOL',
-											name: '_literal'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'block'
-										}
+										{ type: 'SYMBOL', name: '_type' },
+										{ type: 'SYMBOL', name: 'type_binding' },
+										{ type: 'SYMBOL', name: 'lifetime' },
+										{ type: 'SYMBOL', name: '_literal' },
+										{ type: 'SYMBOL', name: 'block' }
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'trait_bounds'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'trait_bounds' }, { type: 'BLANK' }] }
 							]
 						},
 						{
@@ -4887,50 +1964,21 @@ export const rustGrammarShape = {
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
+									{ type: 'STRING', value: ',' },
 									{
 										type: 'SEQ',
 										members: [
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_type'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'type_binding'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'lifetime'
-													},
-													{
-														type: 'SYMBOL',
-														name: '_literal'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'block'
-													}
+													{ type: 'SYMBOL', name: '_type' },
+													{ type: 'SYMBOL', name: 'type_binding' },
+													{ type: 'SYMBOL', name: 'lifetime' },
+													{ type: 'SYMBOL', name: '_literal' },
+													{ type: 'SYMBOL', name: 'block' }
 												]
 											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'SYMBOL',
-														name: 'trait_bounds'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											}
+											{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'trait_bounds' }, { type: 'BLANK' }] }
 										]
 									}
 								]
@@ -4938,166 +1986,62 @@ export const rustGrammarShape = {
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		type_binding: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_arguments',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_arguments'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		reference_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '&'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'lifetime'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: '&' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'lifetime' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		pointer_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
+				{ type: 'STRING', value: '*' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'const'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						}
+						{ type: 'STRING', value: 'const' },
+						{ type: 'SYMBOL', name: 'mutable_specifier' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
-		never_type: {
-			type: 'STRING',
-			value: '!'
-		},
+		never_type: { type: 'STRING', value: '!' },
 		abstract_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'impl'
-				},
+				{ type: 'STRING', value: 'impl' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'for'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								}
+								{ type: 'STRING', value: 'for' },
+								{ type: 'SYMBOL', name: 'type_parameters' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -5109,34 +2053,13 @@ export const rustGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'scoped_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'removed_trait_bound'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'generic_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'function_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'tuple_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'bounded_type'
-								}
+								{ type: 'SYMBOL', name: '_type_identifier' },
+								{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+								{ type: 'SYMBOL', name: 'removed_trait_bound' },
+								{ type: 'SYMBOL', name: 'generic_type' },
+								{ type: 'SYMBOL', name: 'function_type' },
+								{ type: 'SYMBOL', name: 'tuple_type' },
+								{ type: 'SYMBOL', name: 'bounded_type' }
 							]
 						}
 					}
@@ -5146,324 +2069,108 @@ export const rustGrammarShape = {
 		dynamic_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'dyn'
-				},
+				{ type: 'STRING', value: 'dyn' },
 				{
 					type: 'FIELD',
 					name: 'trait',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'higher_ranked_trait_bound'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'generic_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'function_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'tuple_type'
-							}
+							{ type: 'SYMBOL', name: 'higher_ranked_trait_bound' },
+							{ type: 'SYMBOL', name: '_type_identifier' },
+							{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+							{ type: 'SYMBOL', name: 'generic_type' },
+							{ type: 'SYMBOL', name: 'function_type' },
+							{ type: 'SYMBOL', name: 'tuple_type' }
 						]
 					}
 				}
 			]
 		},
-		mutable_specifier: {
-			type: 'STRING',
-			value: 'mut'
-		},
+		mutable_specifier: { type: 'STRING', value: 'mut' },
 		_expression_except_range: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'unary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'reference_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'try_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'binary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'assignment_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'compound_assignment_expr'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_cast_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'call_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'return_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'yield_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_literal'
-				},
-				{
-					type: 'PREC_LEFT',
-					value: 0,
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'SYMBOL', name: 'unary_expression' },
+				{ type: 'SYMBOL', name: 'reference_expression' },
+				{ type: 'SYMBOL', name: 'try_expression' },
+				{ type: 'SYMBOL', name: 'binary_expression' },
+				{ type: 'SYMBOL', name: 'assignment_expression' },
+				{ type: 'SYMBOL', name: 'compound_assignment_expr' },
+				{ type: 'SYMBOL', name: 'type_cast_expression' },
+				{ type: 'SYMBOL', name: 'call_expression' },
+				{ type: 'SYMBOL', name: 'return_expression' },
+				{ type: 'SYMBOL', name: 'yield_expression' },
+				{ type: 'SYMBOL', name: '_literal' },
+				{ type: 'PREC_LEFT', value: 0, content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'u8'
-							},
-							{
-								type: 'STRING',
-								value: 'i8'
-							},
-							{
-								type: 'STRING',
-								value: 'u16'
-							},
-							{
-								type: 'STRING',
-								value: 'i16'
-							},
-							{
-								type: 'STRING',
-								value: 'u32'
-							},
-							{
-								type: 'STRING',
-								value: 'i32'
-							},
-							{
-								type: 'STRING',
-								value: 'u64'
-							},
-							{
-								type: 'STRING',
-								value: 'i64'
-							},
-							{
-								type: 'STRING',
-								value: 'u128'
-							},
-							{
-								type: 'STRING',
-								value: 'i128'
-							},
-							{
-								type: 'STRING',
-								value: 'isize'
-							},
-							{
-								type: 'STRING',
-								value: 'usize'
-							},
-							{
-								type: 'STRING',
-								value: 'f32'
-							},
-							{
-								type: 'STRING',
-								value: 'f64'
-							},
-							{
-								type: 'STRING',
-								value: 'bool'
-							},
-							{
-								type: 'STRING',
-								value: 'str'
-							},
-							{
-								type: 'STRING',
-								value: 'char'
-							}
+							{ type: 'STRING', value: 'u8' },
+							{ type: 'STRING', value: 'i8' },
+							{ type: 'STRING', value: 'u16' },
+							{ type: 'STRING', value: 'i16' },
+							{ type: 'STRING', value: 'u32' },
+							{ type: 'STRING', value: 'i32' },
+							{ type: 'STRING', value: 'u64' },
+							{ type: 'STRING', value: 'i64' },
+							{ type: 'STRING', value: 'u128' },
+							{ type: 'STRING', value: 'i128' },
+							{ type: 'STRING', value: 'isize' },
+							{ type: 'STRING', value: 'usize' },
+							{ type: 'STRING', value: 'f32' },
+							{ type: 'STRING', value: 'f64' },
+							{ type: 'STRING', value: 'bool' },
+							{ type: 'STRING', value: 'str' },
+							{ type: 'STRING', value: 'char' }
 						]
 					},
 					named: true,
 					value: 'identifier'
 				},
-				{
-					type: 'PREC_LEFT',
-					value: 0,
-					content: {
-						type: 'SYMBOL',
-						name: '_reserved_identifier'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'self'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_function'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'await_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'field_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'tuple_expression'
-				},
-				{
-					type: 'PREC',
-					value: 1,
-					content: {
-						type: 'SYMBOL',
-						name: 'macro_invocation'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'unit_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'break_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'continue_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'index_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'metavariable'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'closure_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'struct_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression_ending_with_block'
-				}
+				{ type: 'PREC_LEFT', value: 0, content: { type: 'SYMBOL', name: '_reserved_identifier' } },
+				{ type: 'SYMBOL', name: 'self' },
+				{ type: 'SYMBOL', name: 'scoped_identifier' },
+				{ type: 'SYMBOL', name: 'generic_function' },
+				{ type: 'SYMBOL', name: 'await_expression' },
+				{ type: 'SYMBOL', name: 'field_expression' },
+				{ type: 'SYMBOL', name: 'array_expression' },
+				{ type: 'SYMBOL', name: 'tuple_expression' },
+				{ type: 'PREC', value: 1, content: { type: 'SYMBOL', name: 'macro_invocation' } },
+				{ type: 'SYMBOL', name: 'unit_expression' },
+				{ type: 'SYMBOL', name: 'break_expression' },
+				{ type: 'SYMBOL', name: 'continue_expression' },
+				{ type: 'SYMBOL', name: 'index_expression' },
+				{ type: 'SYMBOL', name: 'metavariable' },
+				{ type: 'SYMBOL', name: 'closure_expression' },
+				{ type: 'SYMBOL', name: 'parenthesized_expression' },
+				{ type: 'SYMBOL', name: 'struct_expression' },
+				{ type: 'SYMBOL', name: '_expression_ending_with_block' }
 			]
 		},
 		_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression_except_range'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'range_expression'
-				}
+				{ type: 'SYMBOL', name: '_expression_except_range' },
+				{ type: 'SYMBOL', name: 'range_expression' }
 			]
 		},
 		_expression_ending_with_block: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'unsafe_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'async_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'gen_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'try_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'if_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'match_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'while_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'loop_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'for_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'const_block'
-				}
+				{ type: 'SYMBOL', name: 'unsafe_block' },
+				{ type: 'SYMBOL', name: 'async_block' },
+				{ type: 'SYMBOL', name: 'gen_block' },
+				{ type: 'SYMBOL', name: 'try_block' },
+				{ type: 'SYMBOL', name: 'block' },
+				{ type: 'SYMBOL', name: 'if_expression' },
+				{ type: 'SYMBOL', name: 'match_expression' },
+				{ type: 'SYMBOL', name: 'while_expression' },
+				{ type: 'SYMBOL', name: 'loop_expression' },
+				{ type: 'SYMBOL', name: 'for_expression' },
+				{ type: 'SYMBOL', name: 'const_block' }
 			]
 		},
 		macro_invocation: {
@@ -5475,34 +2182,14 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'scoped_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'scoped_identifier' },
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '!'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'delim_token_tree'
-					},
-					named: true,
-					value: 'token_tree'
-				}
+				{ type: 'STRING', value: '!' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'delim_token_tree' }, named: true, value: 'token_tree' }
 			]
 		},
 		delim_token_tree: {
@@ -5511,61 +2198,25 @@ export const rustGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '('
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_delim_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ')'
-						}
+						{ type: 'STRING', value: '(' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_delim_tokens' } },
+						{ type: 'STRING', value: ')' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '['
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_delim_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ']'
-						}
+						{ type: 'STRING', value: '[' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_delim_tokens' } },
+						{ type: 'STRING', value: ']' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '{'
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_delim_tokens'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '}'
-						}
+						{ type: 'STRING', value: '{' },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_delim_tokens' } },
+						{ type: 'STRING', value: '}' }
 					]
 				}
 			]
@@ -5573,32 +2224,15 @@ export const rustGrammarShape = {
 		_delim_tokens: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_non_delim_token'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'delim_token_tree'
-					},
-					named: true,
-					value: 'token_tree'
-				}
+				{ type: 'SYMBOL', name: '_non_delim_token' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'delim_token_tree' }, named: true, value: 'token_tree' }
 			]
 		},
 		_non_delim_token: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_non_special_token'
-				},
-				{
-					type: 'STRING',
-					value: '$'
-				}
+				{ type: 'SYMBOL', name: '_non_special_token' },
+				{ type: 'STRING', value: '$' }
 			]
 		},
 		scoped_identifier: {
@@ -5613,49 +2247,29 @@ export const rustGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_path'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'bracketed_type'
-									},
+									{ type: 'SYMBOL', name: '_path' },
+									{ type: 'SYMBOL', name: 'bracketed_type' },
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'generic_type_with_turbofish'
-										},
+										content: { type: 'SYMBOL', name: 'generic_type_with_turbofish' },
 										named: true,
 										value: 'generic_type'
 									}
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
+				{ type: 'STRING', value: '::' },
 				{
 					type: 'FIELD',
 					name: 'name',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'super'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'super' }
 						]
 					}
 				}
@@ -5676,39 +2290,21 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_path'
-										},
+										{ type: 'SYMBOL', name: '_path' },
 										{
 											type: 'ALIAS',
-											content: {
-												type: 'SYMBOL',
-												name: 'generic_type_with_turbofish'
-											},
+											content: { type: 'SYMBOL', name: 'generic_type_with_turbofish' },
 											named: true,
 											value: 'generic_type'
 										}
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '::'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_identifier'
-						}
-					}
+					{ type: 'STRING', value: '::' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } }
 				]
 			}
 		},
@@ -5724,47 +2320,23 @@ export const rustGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_path'
-									},
+									{ type: 'SYMBOL', name: '_path' },
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'generic_type_with_turbofish'
-										},
+										content: { type: 'SYMBOL', name: 'generic_type_with_turbofish' },
 										named: true,
 										value: 'generic_type'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'bracketed_type'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'generic_type'
-									}
+									{ type: 'SYMBOL', name: 'bracketed_type' },
+									{ type: 'SYMBOL', name: 'generic_type' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				}
+				{ type: 'STRING', value: '::' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } }
 			]
 		},
 		range_expression: {
@@ -5776,63 +2348,33 @@ export const rustGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
+							{ type: 'SYMBOL', name: '_expression' },
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: '..'
-									},
-									{
-										type: 'STRING',
-										value: '...'
-									},
-									{
-										type: 'STRING',
-										value: '..='
-									}
+									{ type: 'STRING', value: '..' },
+									{ type: 'STRING', value: '...' },
+									{ type: 'STRING', value: '..=' }
 								]
 							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'STRING',
-								value: '..'
-							}
+							{ type: 'SYMBOL', name: '_expression' },
+							{ type: 'STRING', value: '..' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '..'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'STRING', value: '..' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '..'
-					}
+					{ type: 'STRING', value: '..' }
 				]
 			}
 		},
@@ -5845,24 +2387,12 @@ export const rustGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '-'
-							},
-							{
-								type: 'STRING',
-								value: '*'
-							},
-							{
-								type: 'STRING',
-								value: '!'
-							}
+							{ type: 'STRING', value: '-' },
+							{ type: 'STRING', value: '*' },
+							{ type: 'STRING', value: '!' }
 						]
 					},
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					}
+					{ type: 'SYMBOL', name: '_expression' }
 				]
 			}
 		},
@@ -5872,14 +2402,8 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					},
-					{
-						type: 'STRING',
-						value: '?'
-					}
+					{ type: 'SYMBOL', name: '_expression' },
+					{ type: 'STRING', value: '?' }
 				]
 			}
 		},
@@ -5889,57 +2413,27 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '&'
-					},
+					{ type: 'STRING', value: '&' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: 'raw'
-									},
+									{ type: 'STRING', value: 'raw' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: 'const'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'mutable_specifier'
-											}
+											{ type: 'STRING', value: 'const' },
+											{ type: 'SYMBOL', name: 'mutable_specifier' }
 										]
 									}
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'mutable_specifier'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] }
 						]
 					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					}
+					{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 				]
 			}
 		},
@@ -5952,30 +2446,9 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -5985,30 +2458,9 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '||'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '||' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6018,30 +2470,9 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6051,30 +2482,9 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '|'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '|' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6084,30 +2494,9 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '^'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '^' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6117,55 +2506,23 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '=='
-										},
-										{
-											type: 'STRING',
-											value: '!='
-										},
-										{
-											type: 'STRING',
-											value: '<'
-										},
-										{
-											type: 'STRING',
-											value: '<='
-										},
-										{
-											type: 'STRING',
-											value: '>'
-										},
-										{
-											type: 'STRING',
-											value: '>='
-										}
+										{ type: 'STRING', value: '==' },
+										{ type: 'STRING', value: '!=' },
+										{ type: 'STRING', value: '<' },
+										{ type: 'STRING', value: '<=' },
+										{ type: 'STRING', value: '>' },
+										{ type: 'STRING', value: '>=' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6175,39 +2532,19 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '<<'
-										},
-										{
-											type: 'STRING',
-											value: '>>'
-										}
+										{ type: 'STRING', value: '<<' },
+										{ type: 'STRING', value: '>>' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6217,39 +2554,19 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '+'
-										},
-										{
-											type: 'STRING',
-											value: '-'
-										}
+										{ type: 'STRING', value: '+' },
+										{ type: 'STRING', value: '-' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -6259,43 +2576,20 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '*'
-										},
-										{
-											type: 'STRING',
-											value: '/'
-										},
-										{
-											type: 'STRING',
-											value: '%'
-										}
+										{ type: 'STRING', value: '*' },
+										{ type: 'STRING', value: '/' },
+										{ type: 'STRING', value: '%' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				}
@@ -6307,26 +2601,9 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '='
-					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					}
+					{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: '=' },
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 				]
 			}
 		},
@@ -6336,71 +2613,27 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
+					{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 					{
 						type: 'FIELD',
 						name: 'operator',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '+='
-								},
-								{
-									type: 'STRING',
-									value: '-='
-								},
-								{
-									type: 'STRING',
-									value: '*='
-								},
-								{
-									type: 'STRING',
-									value: '/='
-								},
-								{
-									type: 'STRING',
-									value: '%='
-								},
-								{
-									type: 'STRING',
-									value: '&='
-								},
-								{
-									type: 'STRING',
-									value: '|='
-								},
-								{
-									type: 'STRING',
-									value: '^='
-								},
-								{
-									type: 'STRING',
-									value: '<<='
-								},
-								{
-									type: 'STRING',
-									value: '>>='
-								}
+								{ type: 'STRING', value: '+=' },
+								{ type: 'STRING', value: '-=' },
+								{ type: 'STRING', value: '*=' },
+								{ type: 'STRING', value: '/=' },
+								{ type: 'STRING', value: '%=' },
+								{ type: 'STRING', value: '&=' },
+								{ type: 'STRING', value: '|=' },
+								{ type: 'STRING', value: '^=' },
+								{ type: 'STRING', value: '<<=' },
+								{ type: 'STRING', value: '>>=' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					}
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 				]
 			}
 		},
@@ -6410,26 +2643,9 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: 'as'
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
+					{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: 'as' },
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 				]
 			}
 		},
@@ -6442,25 +2658,12 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: 'return'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'STRING', value: 'return' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					}
 				},
-				{
-					type: 'PREC',
-					value: -1,
-					content: {
-						type: 'STRING',
-						value: 'return'
-					}
-				}
+				{ type: 'PREC', value: -1, content: { type: 'STRING', value: 'return' } }
 			]
 		},
 		yield_expression: {
@@ -6472,25 +2675,12 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: 'yield'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'STRING', value: 'yield' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					}
 				},
-				{
-					type: 'PREC',
-					value: -1,
-					content: {
-						type: 'STRING',
-						value: 'yield'
-					}
-				}
+				{ type: 'PREC', value: -1, content: { type: 'STRING', value: 'yield' } }
 			]
 		},
 		call_expression: {
@@ -6499,32 +2689,15 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'function',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression_except_range'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'arguments'
-						}
-					}
+					{ type: 'FIELD', name: 'function', content: { type: 'SYMBOL', name: '_expression_except_range' } },
+					{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 				]
 			}
 		},
 		arguments: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -6534,17 +2707,8 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'REPEAT',
-											content: {
-												type: 'SYMBOL',
-												name: 'attribute_item'
-											}
-										},
-										{
-											type: 'SYMBOL',
-											name: '_expression'
-										}
+										{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+										{ type: 'SYMBOL', name: '_expression' }
 									]
 								},
 								{
@@ -6552,24 +2716,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'REPEAT',
-														content: {
-															type: 'SYMBOL',
-															name: 'attribute_item'
-														}
-													},
-													{
-														type: 'SYMBOL',
-														name: '_expression'
-													}
+													{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+													{ type: 'SYMBOL', name: '_expression' }
 												]
 											}
 										]
@@ -6577,65 +2729,27 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		array_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'attribute_item'
-					}
-				},
+				{ type: 'STRING', value: '[' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_expression'
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								},
-								{
-									type: 'FIELD',
-									name: 'length',
-									content: {
-										type: 'SYMBOL',
-										name: '_expression'
-									}
-								}
+								{ type: 'SYMBOL', name: '_expression' },
+								{ type: 'STRING', value: ';' },
+								{ type: 'FIELD', name: 'length', content: { type: 'SYMBOL', name: '_expression' } }
 							]
 						},
 						{
@@ -6650,17 +2764,8 @@ export const rustGrammarShape = {
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'REPEAT',
-															content: {
-																type: 'SYMBOL',
-																name: 'attribute_item'
-															}
-														},
-														{
-															type: 'SYMBOL',
-															name: '_expression'
-														}
+														{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+														{ type: 'SYMBOL', name: '_expression' }
 													]
 												},
 												{
@@ -6668,24 +2773,12 @@ export const rustGrammarShape = {
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
+															{ type: 'STRING', value: ',' },
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'REPEAT',
-																		content: {
-																			type: 'SYMBOL',
-																			name: 'attribute_item'
-																		}
-																	},
-																	{
-																		type: 'SYMBOL',
-																		name: '_expression'
-																	}
+																	{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+																	{ type: 'SYMBOL', name: '_expression' }
 																]
 															}
 														]
@@ -6693,75 +2786,35 @@ export const rustGrammarShape = {
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		parenthesized_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		tuple_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'attribute_item'
-					}
-				},
+				{ type: 'STRING', value: '(' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_expression'
-						},
-						{
-							type: 'STRING',
-							value: ','
-						}
+						{ type: 'SYMBOL', name: '_expression' },
+						{ type: 'STRING', value: ',' }
 					]
 				},
 				{
@@ -6769,46 +2822,20 @@ export const rustGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'STRING',
-								value: ','
-							}
+							{ type: 'SYMBOL', name: '_expression' },
+							{ type: 'STRING', value: ',' }
 						]
 					}
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_expression'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		unit_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		struct_expression: {
@@ -6820,43 +2847,24 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_type_identifier'
-							},
+							{ type: 'SYMBOL', name: '_type_identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'scoped_type_identifier_in_expression_position'
-								},
+								content: { type: 'SYMBOL', name: 'scoped_type_identifier_in_expression_position' },
 								named: true,
 								value: 'scoped_type_identifier'
 							},
-							{
-								type: 'SYMBOL',
-								name: 'generic_type_with_turbofish'
-							}
+							{ type: 'SYMBOL', name: 'generic_type_with_turbofish' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'field_initializer_list'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'field_initializer_list' } }
 			]
 		},
 		field_initializer_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -6866,18 +2874,9 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'shorthand_field_initializer'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'field_initializer'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'base_field_initializer'
-										}
+										{ type: 'SYMBOL', name: 'shorthand_field_initializer' },
+										{ type: 'SYMBOL', name: 'field_initializer' },
+										{ type: 'SYMBOL', name: 'base_field_initializer' }
 									]
 								},
 								{
@@ -6885,25 +2884,13 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'shorthand_field_initializer'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'field_initializer'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'base_field_initializer'
-													}
+													{ type: 'SYMBOL', name: 'shorthand_field_initializer' },
+													{ type: 'SYMBOL', name: 'field_initializer' },
+													{ type: 'SYMBOL', name: 'base_field_initializer' }
 												]
 											}
 										]
@@ -6911,97 +2898,44 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		shorthand_field_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'attribute_item'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		field_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'attribute_item'
-					}
-				},
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'attribute_item' } },
 				{
 					type: 'FIELD',
 					name: 'field',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_field_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'integer_literal'
-							}
+							{ type: 'SYMBOL', name: '_field_identifier' },
+							{ type: 'SYMBOL', name: 'integer_literal' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 			]
 		},
 		base_field_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '..'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				}
+				{ type: 'STRING', value: '..' },
+				{ type: 'SYMBOL', name: '_expression' }
 			]
 		},
 		if_expression: {
@@ -7010,40 +2944,14 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'if'
-					},
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: '_condition'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'block'
-						}
-					},
+					{ type: 'STRING', value: 'if' },
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: '_condition' } },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'block' } },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'alternative',
-								content: {
-									type: 'SYMBOL',
-									name: 'else_clause'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'else_clause' } },
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -7052,33 +2960,13 @@ export const rustGrammarShape = {
 		let_condition: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'let'
-				},
-				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'SYMBOL',
-						name: '_pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '='
-				},
+				{ type: 'STRING', value: 'let' },
+				{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: '_pattern' } },
+				{ type: 'STRING', value: '=' },
 				{
 					type: 'FIELD',
 					name: 'value',
-					content: {
-						type: 'PREC_LEFT',
-						value: 3,
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					}
+					content: { type: 'PREC_LEFT', value: 3, content: { type: 'SYMBOL', name: '_expression' } }
 				}
 			]
 		},
@@ -7091,86 +2979,41 @@ export const rustGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_let_chain'
-							},
-							{
-								type: 'STRING',
-								value: '&&'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'let_condition'
-							}
+							{ type: 'SYMBOL', name: '_let_chain' },
+							{ type: 'STRING', value: '&&' },
+							{ type: 'SYMBOL', name: 'let_condition' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_let_chain'
-							},
-							{
-								type: 'STRING',
-								value: '&&'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'SYMBOL', name: '_let_chain' },
+							{ type: 'STRING', value: '&&' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'let_condition'
-							},
-							{
-								type: 'STRING',
-								value: '&&'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'SYMBOL', name: 'let_condition' },
+							{ type: 'STRING', value: '&&' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'let_condition'
-							},
-							{
-								type: 'STRING',
-								value: '&&'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'let_condition'
-							}
+							{ type: 'SYMBOL', name: 'let_condition' },
+							{ type: 'STRING', value: '&&' },
+							{ type: 'SYMBOL', name: 'let_condition' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'STRING',
-								value: '&&'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'let_condition'
-							}
+							{ type: 'SYMBOL', name: '_expression' },
+							{ type: 'STRING', value: '&&' },
+							{ type: 'SYMBOL', name: 'let_condition' }
 						]
 					}
 				]
@@ -7179,43 +3022,20 @@ export const rustGrammarShape = {
 		_condition: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'let_condition'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_let_chain'
-					},
-					named: true,
-					value: 'let_chain'
-				}
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'SYMBOL', name: 'let_condition' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: '_let_chain' }, named: true, value: 'let_chain' }
 			]
 		},
 		else_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'else'
-				},
+				{ type: 'STRING', value: 'else' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'block'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'if_expression'
-						}
+						{ type: 'SYMBOL', name: 'block' },
+						{ type: 'SYMBOL', name: 'if_expression' }
 					]
 				}
 			]
@@ -7223,68 +3043,29 @@ export const rustGrammarShape = {
 		match_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'match'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'match_block'
-					}
-				}
+				{ type: 'STRING', value: 'match' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'match_block' } }
 			]
 		},
 		match_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SYMBOL',
-										name: 'match_arm'
-									}
-								},
-								{
-									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'last_match_arm'
-									},
-									named: true,
-									value: 'match_arm'
-								}
+								{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'match_arm' } },
+								{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'last_match_arm' }, named: true, value: 'match_arm' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		match_arm: {
@@ -7298,60 +3079,27 @@ export const rustGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'attribute_item'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'inner_attribute_item'
-								}
+								{ type: 'SYMBOL', name: 'attribute_item' },
+								{ type: 'SYMBOL', name: 'inner_attribute_item' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'pattern',
-						content: {
-							type: 'SYMBOL',
-							name: 'match_pattern'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '=>'
-					},
+					{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: 'match_pattern' } },
+					{ type: 'STRING', value: '=>' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'FIELD',
-										name: 'value',
-										content: {
-											type: 'SYMBOL',
-											name: '_expression'
-										}
-									},
-									{
-										type: 'STRING',
-										value: ','
-									}
+									{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+									{ type: 'STRING', value: ',' }
 								]
 							},
 							{
 								type: 'FIELD',
 								name: 'value',
-								content: {
-									type: 'PREC',
-									value: 1,
-									content: {
-										type: 'SYMBOL',
-										name: '_expression_ending_with_block'
-									}
-								}
+								content: { type: 'PREC', value: 1, content: { type: 'SYMBOL', name: '_expression_ending_with_block' } }
 							}
 						]
 					}
@@ -7366,81 +3114,32 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'attribute_item'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'inner_attribute_item'
-							}
+							{ type: 'SYMBOL', name: 'attribute_item' },
+							{ type: 'SYMBOL', name: 'inner_attribute_item' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'SYMBOL',
-						name: 'match_pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '=>'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: 'match_pattern' } },
+				{ type: 'STRING', value: '=>' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 			]
 		},
 		match_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_pattern'
-				},
+				{ type: 'SYMBOL', name: '_pattern' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'if'
-								},
-								{
-									type: 'FIELD',
-									name: 'condition',
-									content: {
-										type: 'SYMBOL',
-										name: '_condition'
-									}
-								}
+								{ type: 'STRING', value: 'if' },
+								{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: '_condition' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -7454,41 +3153,16 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'label'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'SYMBOL', name: 'label' },
+								{ type: 'STRING', value: ':' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'while'
-				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: '_condition'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'while' },
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: '_condition' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		loop_expression: {
@@ -7500,33 +3174,15 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'label'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'SYMBOL', name: 'label' },
+								{ type: 'STRING', value: ':' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'loop'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'loop' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		for_expression: {
@@ -7538,70 +3194,25 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'label'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'SYMBOL', name: 'label' },
+								{ type: 'STRING', value: ':' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'SYMBOL',
-						name: '_pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'in'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'for' },
+				{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: '_pattern' } },
+				{ type: 'STRING', value: 'in' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		const_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'const'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'const' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		closure_expression: {
@@ -7610,50 +3221,10 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'static'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'move'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'closure_parameters'
-						}
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'move' }, { type: 'BLANK' }] },
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'closure_parameters' } },
 					{
 						type: 'CHOICE',
 						members: [
@@ -7666,33 +3237,14 @@ export const rustGrammarShape = {
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: '->'
-													},
-													{
-														type: 'FIELD',
-														name: 'return_type',
-														content: {
-															type: 'SYMBOL',
-															name: '_type'
-														}
-													}
+													{ type: 'STRING', value: '->' },
+													{ type: 'FIELD', name: 'return_type', content: { type: 'SYMBOL', name: '_type' } }
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
-									{
-										type: 'FIELD',
-										name: 'body',
-										content: {
-											type: 'SYMBOL',
-											name: 'block'
-										}
-									}
+									{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 								]
 							},
 							{
@@ -7701,14 +3253,8 @@ export const rustGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_expression'
-										},
-										{
-											type: 'STRING',
-											value: '_'
-										}
+										{ type: 'SYMBOL', name: '_expression' },
+										{ type: 'STRING', value: '_' }
 									]
 								}
 							}
@@ -7720,10 +3266,7 @@ export const rustGrammarShape = {
 		closure_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '|'
-				},
+				{ type: 'STRING', value: '|' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -7733,14 +3276,8 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_pattern'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'parameter'
-										}
+										{ type: 'SYMBOL', name: '_pattern' },
+										{ type: 'SYMBOL', name: 'parameter' }
 									]
 								},
 								{
@@ -7748,21 +3285,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'parameter'
-													}
+													{ type: 'SYMBOL', name: '_pattern' },
+													{ type: 'SYMBOL', name: 'parameter' }
 												]
 											}
 										]
@@ -7770,28 +3298,17 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '|'
-				}
+				{ type: 'STRING', value: '|' }
 			]
 		},
 		label: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: "'"
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'STRING', value: "'" },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		break_expression: {
@@ -7800,34 +3317,9 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'break'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'label'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'STRING', value: 'break' },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'label' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 				]
 			}
 		},
@@ -7837,22 +3329,8 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'continue'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'label'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'STRING', value: 'continue' },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'label' }, { type: 'BLANK' }] }
 				]
 			}
 		},
@@ -7862,22 +3340,10 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					},
-					{
-						type: 'STRING',
-						value: '['
-					},
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					}
+					{ type: 'SYMBOL', name: '_expression' },
+					{ type: 'STRING', value: '[' },
+					{ type: 'SYMBOL', name: '_expression' },
+					{ type: 'STRING', value: ']' }
 				]
 			}
 		},
@@ -7887,18 +3353,9 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'STRING',
-						value: 'await'
-					}
+					{ type: 'SYMBOL', name: '_expression' },
+					{ type: 'STRING', value: '.' },
+					{ type: 'STRING', value: 'await' }
 				]
 			}
 		},
@@ -7908,32 +3365,16 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
+					{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: '.' },
 					{
 						type: 'FIELD',
 						name: 'field',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_field_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'integer_literal'
-								}
+								{ type: 'SYMBOL', name: '_field_identifier' },
+								{ type: 'SYMBOL', name: 'integer_literal' }
 							]
 						}
 					}
@@ -7943,77 +3384,31 @@ export const rustGrammarShape = {
 		unsafe_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'unsafe'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'unsafe' },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		async_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'async'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'move'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'async' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'move' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		gen_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'gen'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'move'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'gen' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'move' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		try_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'try' },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		block: {
@@ -8025,207 +3420,68 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'label'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'SYMBOL', name: 'label' },
+								{ type: 'STRING', value: ':' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_statement'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_expression'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_statement' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_literal_pattern'
-				},
+				{ type: 'SYMBOL', name: '_literal_pattern' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'u8'
-							},
-							{
-								type: 'STRING',
-								value: 'i8'
-							},
-							{
-								type: 'STRING',
-								value: 'u16'
-							},
-							{
-								type: 'STRING',
-								value: 'i16'
-							},
-							{
-								type: 'STRING',
-								value: 'u32'
-							},
-							{
-								type: 'STRING',
-								value: 'i32'
-							},
-							{
-								type: 'STRING',
-								value: 'u64'
-							},
-							{
-								type: 'STRING',
-								value: 'i64'
-							},
-							{
-								type: 'STRING',
-								value: 'u128'
-							},
-							{
-								type: 'STRING',
-								value: 'i128'
-							},
-							{
-								type: 'STRING',
-								value: 'isize'
-							},
-							{
-								type: 'STRING',
-								value: 'usize'
-							},
-							{
-								type: 'STRING',
-								value: 'f32'
-							},
-							{
-								type: 'STRING',
-								value: 'f64'
-							},
-							{
-								type: 'STRING',
-								value: 'bool'
-							},
-							{
-								type: 'STRING',
-								value: 'str'
-							},
-							{
-								type: 'STRING',
-								value: 'char'
-							}
+							{ type: 'STRING', value: 'u8' },
+							{ type: 'STRING', value: 'i8' },
+							{ type: 'STRING', value: 'u16' },
+							{ type: 'STRING', value: 'i16' },
+							{ type: 'STRING', value: 'u32' },
+							{ type: 'STRING', value: 'i32' },
+							{ type: 'STRING', value: 'u64' },
+							{ type: 'STRING', value: 'i64' },
+							{ type: 'STRING', value: 'u128' },
+							{ type: 'STRING', value: 'i128' },
+							{ type: 'STRING', value: 'isize' },
+							{ type: 'STRING', value: 'usize' },
+							{ type: 'STRING', value: 'f32' },
+							{ type: 'STRING', value: 'f64' },
+							{ type: 'STRING', value: 'bool' },
+							{ type: 'STRING', value: 'str' },
+							{ type: 'STRING', value: 'char' }
 						]
 					},
 					named: true,
 					value: 'identifier'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'tuple_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'tuple_struct_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'struct_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_reserved_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'ref_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'slice_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'captured_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'reference_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'remaining_field_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'mut_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'range_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'or_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'const_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'macro_invocation'
-				},
-				{
-					type: 'STRING',
-					value: '_'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: 'scoped_identifier' },
+				{ type: 'SYMBOL', name: 'generic_pattern' },
+				{ type: 'SYMBOL', name: 'tuple_pattern' },
+				{ type: 'SYMBOL', name: 'tuple_struct_pattern' },
+				{ type: 'SYMBOL', name: 'struct_pattern' },
+				{ type: 'SYMBOL', name: '_reserved_identifier' },
+				{ type: 'SYMBOL', name: 'ref_pattern' },
+				{ type: 'SYMBOL', name: 'slice_pattern' },
+				{ type: 'SYMBOL', name: 'captured_pattern' },
+				{ type: 'SYMBOL', name: 'reference_pattern' },
+				{ type: 'SYMBOL', name: 'remaining_field_pattern' },
+				{ type: 'SYMBOL', name: 'mut_pattern' },
+				{ type: 'SYMBOL', name: 'range_pattern' },
+				{ type: 'SYMBOL', name: 'or_pattern' },
+				{ type: 'SYMBOL', name: 'const_block' },
+				{ type: 'SYMBOL', name: 'macro_invocation' },
+				{ type: 'STRING', value: '_' }
 			]
 		},
 		generic_pattern: {
@@ -8234,37 +3490,18 @@ export const rustGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'scoped_identifier'
-						}
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: 'scoped_identifier' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
-				{
-					type: 'FIELD',
-					name: 'type_arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_arguments'
-					}
-				}
+				{ type: 'STRING', value: '::' },
+				{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 			]
 		},
 		tuple_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -8274,14 +3511,8 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_pattern'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'closure_expression'
-										}
+										{ type: 'SYMBOL', name: '_pattern' },
+										{ type: 'SYMBOL', name: 'closure_expression' }
 									]
 								},
 								{
@@ -8289,21 +3520,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'closure_expression'
-													}
+													{ type: 'SYMBOL', name: '_pattern' },
+													{ type: 'SYMBOL', name: 'closure_expression' }
 												]
 											}
 										]
@@ -8311,85 +3533,41 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		slice_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_pattern'
-								},
+								{ type: 'SYMBOL', name: '_pattern' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_pattern'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_pattern' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		tuple_struct_pattern: {
@@ -8401,79 +3579,42 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_identifier'
-							},
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'scoped_identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'generic_type_with_turbofish'
-								},
+								content: { type: 'SYMBOL', name: 'generic_type_with_turbofish' },
 								named: true,
 								value: 'generic_type'
 							}
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_pattern'
-								},
+								{ type: 'SYMBOL', name: '_pattern' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_pattern'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_pattern' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		struct_pattern: {
@@ -8485,21 +3626,12 @@ export const rustGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_type_identifier'
-							}
+							{ type: 'SYMBOL', name: '_type_identifier' },
+							{ type: 'SYMBOL', name: 'scoped_type_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -8509,14 +3641,8 @@ export const rustGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'field_pattern'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'remaining_field_pattern'
-										}
+										{ type: 'SYMBOL', name: 'field_pattern' },
+										{ type: 'SYMBOL', name: 'remaining_field_pattern' }
 									]
 								},
 								{
@@ -8524,21 +3650,12 @@ export const rustGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'field_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'remaining_field_pattern'
-													}
+													{ type: 'SYMBOL', name: 'field_pattern' },
+													{ type: 'SYMBOL', name: 'remaining_field_pattern' }
 												]
 											}
 										]
@@ -8546,56 +3663,18 @@ export const rustGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		field_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'ref'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'ref' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
@@ -8604,10 +3683,7 @@ export const rustGrammarShape = {
 							name: 'name',
 							content: {
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								content: { type: 'SYMBOL', name: 'identifier' },
 								named: true,
 								value: 'shorthand_field_identifier'
 							}
@@ -8615,50 +3691,24 @@ export const rustGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'name',
-									content: {
-										type: 'SYMBOL',
-										name: '_field_identifier'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'FIELD',
-									name: 'pattern',
-									content: {
-										type: 'SYMBOL',
-										name: '_pattern'
-									}
-								}
+								{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } },
+								{ type: 'STRING', value: ':' },
+								{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: '_pattern' } }
 							]
 						}
 					]
 				}
 			]
 		},
-		remaining_field_pattern: {
-			type: 'STRING',
-			value: '..'
-		},
+		remaining_field_pattern: { type: 'STRING', value: '..' },
 		mut_pattern: {
 			type: 'PREC',
 			value: -1,
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'mutable_specifier'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_pattern'
-					}
+					{ type: 'SYMBOL', name: 'mutable_specifier' },
+					{ type: 'SYMBOL', name: '_pattern' }
 				]
 			}
 		},
@@ -8674,14 +3724,8 @@ export const rustGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_literal_pattern'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_path'
-									}
+									{ type: 'SYMBOL', name: '_literal_pattern' },
+									{ type: 'SYMBOL', name: '_path' }
 								]
 							}
 						},
@@ -8694,18 +3738,9 @@ export const rustGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'STRING',
-													value: '...'
-												},
-												{
-													type: 'STRING',
-													value: '..='
-												},
-												{
-													type: 'STRING',
-													value: '..'
-												}
+												{ type: 'STRING', value: '...' },
+												{ type: 'STRING', value: '..=' },
+												{ type: 'STRING', value: '..' }
 											]
 										},
 										{
@@ -8714,23 +3749,14 @@ export const rustGrammarShape = {
 											content: {
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_literal_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: '_path'
-													}
+													{ type: 'SYMBOL', name: '_literal_pattern' },
+													{ type: 'SYMBOL', name: '_path' }
 												]
 											}
 										}
 									]
 								},
-								{
-									type: 'STRING',
-									value: '..'
-								}
+								{ type: 'STRING', value: '..' }
 							]
 						}
 					]
@@ -8741,14 +3767,8 @@ export const rustGrammarShape = {
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '..='
-								},
-								{
-									type: 'STRING',
-									value: '..'
-								}
+								{ type: 'STRING', value: '..=' },
+								{ type: 'STRING', value: '..' }
 							]
 						},
 						{
@@ -8757,14 +3777,8 @@ export const rustGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_literal_pattern'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_path'
-									}
+									{ type: 'SYMBOL', name: '_literal_pattern' },
+									{ type: 'SYMBOL', name: '_path' }
 								]
 							}
 						}
@@ -8775,56 +3789,24 @@ export const rustGrammarShape = {
 		ref_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'ref'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_pattern'
-				}
+				{ type: 'STRING', value: 'ref' },
+				{ type: 'SYMBOL', name: '_pattern' }
 			]
 		},
 		captured_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'STRING',
-					value: '@'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_pattern'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'STRING', value: '@' },
+				{ type: 'SYMBOL', name: '_pattern' }
 			]
 		},
 		reference_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '&'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'mutable_specifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_pattern'
-				}
+				{ type: 'STRING', value: '&' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'mutable_specifier' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_pattern' }
 			]
 		},
 		or_pattern: {
@@ -8836,31 +3818,16 @@ export const rustGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_pattern'
-							},
-							{
-								type: 'STRING',
-								value: '|'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_pattern'
-							}
+							{ type: 'SYMBOL', name: '_pattern' },
+							{ type: 'STRING', value: '|' },
+							{ type: 'SYMBOL', name: '_pattern' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '|'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_pattern'
-							}
+							{ type: 'STRING', value: '|' },
+							{ type: 'SYMBOL', name: '_pattern' }
 						]
 					}
 				]
@@ -8869,83 +3836,35 @@ export const rustGrammarShape = {
 		_literal: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'raw_string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'char_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'boolean_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_literal'
-				}
+				{ type: 'SYMBOL', name: 'string_literal' },
+				{ type: 'SYMBOL', name: 'raw_string_literal' },
+				{ type: 'SYMBOL', name: 'char_literal' },
+				{ type: 'SYMBOL', name: 'boolean_literal' },
+				{ type: 'SYMBOL', name: 'integer_literal' },
+				{ type: 'SYMBOL', name: 'float_literal' }
 			]
 		},
 		_literal_pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'raw_string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'char_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'boolean_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'negative_literal'
-				}
+				{ type: 'SYMBOL', name: 'string_literal' },
+				{ type: 'SYMBOL', name: 'raw_string_literal' },
+				{ type: 'SYMBOL', name: 'char_literal' },
+				{ type: 'SYMBOL', name: 'boolean_literal' },
+				{ type: 'SYMBOL', name: 'integer_literal' },
+				{ type: 'SYMBOL', name: 'float_literal' },
+				{ type: 'SYMBOL', name: 'negative_literal' }
 			]
 		},
 		negative_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '-'
-				},
+				{ type: 'STRING', value: '-' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'integer_literal'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'float_literal'
-						}
+						{ type: 'SYMBOL', name: 'integer_literal' },
+						{ type: 'SYMBOL', name: 'float_literal' }
 					]
 				}
 			]
@@ -8958,22 +3877,10 @@ export const rustGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-9][0-9_]*'
-							},
-							{
-								type: 'PATTERN',
-								value: '0x[0-9a-fA-F_]+'
-							},
-							{
-								type: 'PATTERN',
-								value: '0b[01_]+'
-							},
-							{
-								type: 'PATTERN',
-								value: '0o[0-7_]+'
-							}
+							{ type: 'PATTERN', value: '[0-9][0-9_]*' },
+							{ type: 'PATTERN', value: '0x[0-9a-fA-F_]+' },
+							{ type: 'PATTERN', value: '0b[01_]+' },
+							{ type: 'PATTERN', value: '0o[0-7_]+' }
 						]
 					},
 					{
@@ -8982,67 +3889,23 @@ export const rustGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'u8'
-									},
-									{
-										type: 'STRING',
-										value: 'i8'
-									},
-									{
-										type: 'STRING',
-										value: 'u16'
-									},
-									{
-										type: 'STRING',
-										value: 'i16'
-									},
-									{
-										type: 'STRING',
-										value: 'u32'
-									},
-									{
-										type: 'STRING',
-										value: 'i32'
-									},
-									{
-										type: 'STRING',
-										value: 'u64'
-									},
-									{
-										type: 'STRING',
-										value: 'i64'
-									},
-									{
-										type: 'STRING',
-										value: 'u128'
-									},
-									{
-										type: 'STRING',
-										value: 'i128'
-									},
-									{
-										type: 'STRING',
-										value: 'isize'
-									},
-									{
-										type: 'STRING',
-										value: 'usize'
-									},
-									{
-										type: 'STRING',
-										value: 'f32'
-									},
-									{
-										type: 'STRING',
-										value: 'f64'
-									}
+									{ type: 'STRING', value: 'u8' },
+									{ type: 'STRING', value: 'i8' },
+									{ type: 'STRING', value: 'u16' },
+									{ type: 'STRING', value: 'i16' },
+									{ type: 'STRING', value: 'u32' },
+									{ type: 'STRING', value: 'i32' },
+									{ type: 'STRING', value: 'u64' },
+									{ type: 'STRING', value: 'i64' },
+									{ type: 'STRING', value: 'u128' },
+									{ type: 'STRING', value: 'i128' },
+									{ type: 'STRING', value: 'isize' },
+									{ type: 'STRING', value: 'usize' },
+									{ type: 'STRING', value: 'f32' },
+									{ type: 'STRING', value: 'f64' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -9051,62 +3914,31 @@ export const rustGrammarShape = {
 		string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'PATTERN',
-						value: '[bc]?"'
-					},
-					named: false,
-					value: '"'
-				},
+				{ type: 'ALIAS', content: { type: 'PATTERN', value: '[bc]?"' }, named: false, value: '"' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'escape_sequence'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'string_content'
-							}
+							{ type: 'SYMBOL', name: 'escape_sequence' },
+							{ type: 'SYMBOL', name: 'string_content' }
 						]
 					}
 				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'string_close'
-					},
-					named: false,
-					value: '"'
-				}
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'string_close' }, named: false, value: '"' }
 			]
 		},
 		raw_string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_raw_string_literal_start'
-				},
+				{ type: 'SYMBOL', name: '_raw_string_literal_start' },
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'raw_string_literal_content'
-					},
+					content: { type: 'SYMBOL', name: 'raw_string_literal_content' },
 					named: true,
 					value: 'string_content'
 				},
-				{
-					type: 'SYMBOL',
-					name: '_raw_string_literal_end'
-				}
+				{ type: 'SYMBOL', name: '_raw_string_literal_end' }
 			]
 		},
 		char_literal: {
@@ -9114,22 +3946,8 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'b'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: "'"
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'b' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: "'" },
 					{
 						type: 'CHOICE',
 						members: [
@@ -9139,48 +3957,25 @@ export const rustGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '\\'
-											},
+											{ type: 'STRING', value: '\\' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[^xu]'
-													},
-													{
-														type: 'PATTERN',
-														value: 'u[0-9a-fA-F]{4}'
-													},
-													{
-														type: 'PATTERN',
-														value: 'u\\{[0-9a-fA-F]+\\}'
-													},
-													{
-														type: 'PATTERN',
-														value: 'x[0-9a-fA-F]{2}'
-													}
+													{ type: 'PATTERN', value: '[^xu]' },
+													{ type: 'PATTERN', value: 'u[0-9a-fA-F]{4}' },
+													{ type: 'PATTERN', value: 'u\\{[0-9a-fA-F]+\\}' },
+													{ type: 'PATTERN', value: 'x[0-9a-fA-F]{2}' }
 												]
 											}
 										]
 									},
-									{
-										type: 'PATTERN',
-										value: "[^\\\\']"
-									}
+									{ type: 'PATTERN', value: "[^\\\\']" }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
+					{ type: 'STRING', value: "'" }
 				]
 			}
 		},
@@ -9189,29 +3984,14 @@ export const rustGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
+					{ type: 'STRING', value: '\\' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[^xu]'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u[0-9a-fA-F]{4}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u\\{[0-9a-fA-F]+\\}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'x[0-9a-fA-F]{2}'
-							}
+							{ type: 'PATTERN', value: '[^xu]' },
+							{ type: 'PATTERN', value: 'u[0-9a-fA-F]{4}' },
+							{ type: 'PATTERN', value: 'u\\{[0-9a-fA-F]+\\}' },
+							{ type: 'PATTERN', value: 'x[0-9a-fA-F]{2}' }
 						]
 					}
 				]
@@ -9220,36 +4000,21 @@ export const rustGrammarShape = {
 		boolean_literal: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'true'
-				},
-				{
-					type: 'STRING',
-					value: 'false'
-				}
+				{ type: 'STRING', value: 'true' },
+				{ type: 'STRING', value: 'false' }
 			]
 		},
 		comment: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'line_comment'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block_comment'
-				}
+				{ type: 'SYMBOL', name: 'line_comment' },
+				{ type: 'SYMBOL', name: 'block_comment' }
 			]
 		},
 		line_comment: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '//'
-				},
+				{ type: 'STRING', value: '//' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -9258,54 +4023,28 @@ export const rustGrammarShape = {
 							members: [
 								{
 									type: 'IMMEDIATE_TOKEN',
-									content: {
-										type: 'PREC',
-										value: 2,
-										content: {
-											type: 'PATTERN',
-											value: '\\/\\/'
-										}
-									}
+									content: { type: 'PREC', value: 2, content: { type: 'PATTERN', value: '\\/\\/' } }
 								},
-								{
-									type: 'PATTERN',
-									value: '.*'
-								}
+								{ type: 'PATTERN', value: '.*' }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_line_doc_comment_marker'
-								},
+								{ type: 'SYMBOL', name: '_line_doc_comment_marker' },
 								{
 									type: 'FIELD',
 									name: 'doc',
 									content: {
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: '_line_doc_content'
-										},
+										content: { type: 'SYMBOL', name: '_line_doc_content' },
 										named: true,
 										value: 'doc_comment'
 									}
 								}
 							]
 						},
-						{
-							type: 'IMMEDIATE_TOKEN',
-							content: {
-								type: 'PREC',
-								value: 1,
-								content: {
-									type: 'PATTERN',
-									value: '.*'
-								}
-							}
-						}
+						{ type: 'IMMEDIATE_TOKEN', content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '.*' } } }
 					]
 				}
 			]
@@ -9318,10 +4057,7 @@ export const rustGrammarShape = {
 					name: 'outer',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_outer_line_doc_comment_marker'
-						},
+						content: { type: 'SYMBOL', name: '_outer_line_doc_comment_marker' },
 						named: true,
 						value: 'outer_doc_comment_marker'
 					}
@@ -9331,10 +4067,7 @@ export const rustGrammarShape = {
 					name: 'inner',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_inner_line_doc_comment_marker'
-						},
+						content: { type: 'SYMBOL', name: '_inner_line_doc_comment_marker' },
 						named: true,
 						value: 'inner_doc_comment_marker'
 					}
@@ -9343,33 +4076,16 @@ export const rustGrammarShape = {
 		},
 		_inner_line_doc_comment_marker: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 2,
-				content: {
-					type: 'STRING',
-					value: '!'
-				}
-			}
+			content: { type: 'PREC', value: 2, content: { type: 'STRING', value: '!' } }
 		},
 		_outer_line_doc_comment_marker: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 2,
-				content: {
-					type: 'STRING',
-					value: '/'
-				}
-			}
+			content: { type: 'PREC', value: 2, content: { type: 'STRING', value: '/' } }
 		},
 		block_comment: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '/*'
-				},
+				{ type: 'STRING', value: '/*' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -9379,10 +4095,7 @@ export const rustGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_block_doc_comment_marker'
-										},
+										{ type: 'SYMBOL', name: '_block_doc_comment_marker' },
 										{
 											type: 'CHOICE',
 											members: [
@@ -9391,36 +4104,23 @@ export const rustGrammarShape = {
 													name: 'doc',
 													content: {
 														type: 'ALIAS',
-														content: {
-															type: 'SYMBOL',
-															name: '_block_comment_content'
-														},
+														content: { type: 'SYMBOL', name: '_block_comment_content' },
 														named: true,
 														value: 'doc_comment'
 													}
 												},
-												{
-													type: 'BLANK'
-												}
+												{ type: 'BLANK' }
 											]
 										}
 									]
 								},
-								{
-									type: 'SYMBOL',
-									name: '_block_comment_content'
-								}
+								{ type: 'SYMBOL', name: '_block_comment_content' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '*/'
-				}
+				{ type: 'STRING', value: '*/' }
 			]
 		},
 		_block_doc_comment_marker: {
@@ -9431,10 +4131,7 @@ export const rustGrammarShape = {
 					name: 'outer',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_outer_block_doc_comment_marker'
-						},
+						content: { type: 'SYMBOL', name: '_outer_block_doc_comment_marker' },
 						named: true,
 						value: 'outer_doc_comment_marker'
 					}
@@ -9444,10 +4141,7 @@ export const rustGrammarShape = {
 					name: 'inner',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_inner_block_doc_comment_marker'
-						},
+						content: { type: 'SYMBOL', name: '_inner_block_doc_comment_marker' },
 						named: true,
 						value: 'inner_doc_comment_marker'
 					}
@@ -9457,143 +4151,53 @@ export const rustGrammarShape = {
 		_path: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'self'
-				},
+				{ type: 'SYMBOL', name: 'self' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'u8'
-							},
-							{
-								type: 'STRING',
-								value: 'i8'
-							},
-							{
-								type: 'STRING',
-								value: 'u16'
-							},
-							{
-								type: 'STRING',
-								value: 'i16'
-							},
-							{
-								type: 'STRING',
-								value: 'u32'
-							},
-							{
-								type: 'STRING',
-								value: 'i32'
-							},
-							{
-								type: 'STRING',
-								value: 'u64'
-							},
-							{
-								type: 'STRING',
-								value: 'i64'
-							},
-							{
-								type: 'STRING',
-								value: 'u128'
-							},
-							{
-								type: 'STRING',
-								value: 'i128'
-							},
-							{
-								type: 'STRING',
-								value: 'isize'
-							},
-							{
-								type: 'STRING',
-								value: 'usize'
-							},
-							{
-								type: 'STRING',
-								value: 'f32'
-							},
-							{
-								type: 'STRING',
-								value: 'f64'
-							},
-							{
-								type: 'STRING',
-								value: 'bool'
-							},
-							{
-								type: 'STRING',
-								value: 'str'
-							},
-							{
-								type: 'STRING',
-								value: 'char'
-							}
+							{ type: 'STRING', value: 'u8' },
+							{ type: 'STRING', value: 'i8' },
+							{ type: 'STRING', value: 'u16' },
+							{ type: 'STRING', value: 'i16' },
+							{ type: 'STRING', value: 'u32' },
+							{ type: 'STRING', value: 'i32' },
+							{ type: 'STRING', value: 'u64' },
+							{ type: 'STRING', value: 'i64' },
+							{ type: 'STRING', value: 'u128' },
+							{ type: 'STRING', value: 'i128' },
+							{ type: 'STRING', value: 'isize' },
+							{ type: 'STRING', value: 'usize' },
+							{ type: 'STRING', value: 'f32' },
+							{ type: 'STRING', value: 'f64' },
+							{ type: 'STRING', value: 'bool' },
+							{ type: 'STRING', value: 'str' },
+							{ type: 'STRING', value: 'char' }
 						]
 					},
 					named: true,
 					value: 'identifier'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'metavariable'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'super'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'crate'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_reserved_identifier'
-				}
+				{ type: 'SYMBOL', name: 'metavariable' },
+				{ type: 'SYMBOL', name: 'super' },
+				{ type: 'SYMBOL', name: 'crate' },
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: 'scoped_identifier' },
+				{ type: 'SYMBOL', name: '_reserved_identifier' }
 			]
 		},
-		identifier: {
-			type: 'PATTERN',
-			value: '(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*'
-		},
-		shebang: {
-			type: 'PATTERN',
-			value: '#![\\r\\f\\t\\v ]*([^\\[\\n].*)?\\n'
-		},
+		identifier: { type: 'PATTERN', value: '(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*' },
+		shebang: { type: 'PATTERN', value: '#![\\r\\f\\t\\v ]*([^\\[\\n].*)?\\n' },
 		_reserved_identifier: {
 			type: 'ALIAS',
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'STRING',
-						value: 'default'
-					},
-					{
-						type: 'STRING',
-						value: 'union'
-					},
-					{
-						type: 'STRING',
-						value: 'gen'
-					},
-					{
-						type: 'STRING',
-						value: 'raw'
-					}
+					{ type: 'STRING', value: 'default' },
+					{ type: 'STRING', value: 'union' },
+					{ type: 'STRING', value: 'gen' },
+					{ type: 'STRING', value: 'raw' }
 				]
 			},
 			named: true,
@@ -9601,38 +4205,20 @@ export const rustGrammarShape = {
 		},
 		_type_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'type_identifier'
 		},
 		_field_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'field_identifier'
 		},
-		self: {
-			type: 'STRING',
-			value: 'self'
-		},
-		super: {
-			type: 'STRING',
-			value: 'super'
-		},
-		crate: {
-			type: 'STRING',
-			value: 'crate'
-		},
-		metavariable: {
-			type: 'PATTERN',
-			value: '\\$[a-zA-Z_]\\w*'
-		}
+		self: { type: 'STRING', value: 'self' },
+		super: { type: 'STRING', value: 'super' },
+		crate: { type: 'STRING', value: 'crate' },
+		metavariable: { type: 'PATTERN', value: '\\$[a-zA-Z_]\\w*' }
 	},
 	supertypes: ['_expression', '_type', '_literal', '_literal_pattern', '_declaration_statement', '_pattern']
 } as const satisfies GrammarJson;
