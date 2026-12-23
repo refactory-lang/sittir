@@ -33,7 +33,6 @@ import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
 import type { TreeHandle } from './read.ts';
-import { ParseErrors } from './parse-errors.ts';
 import { queryFacet, type QueryHooks } from './query.ts';
 import { refuseReviver } from './json-refusal.ts';
 import { ARENA_FEATURE_REFUSED, createRenderHandle, nativeArenaRecords, saverOf, type TextWriter } from './engine.ts';
@@ -103,10 +102,6 @@ function nativeEngineOptions<API extends LanguageAPI>(
 	nodeStorage: NodeStorage
 ): NativeEngineOptions<API['options']> {
 	return { ...(options?.render === undefined ? {} : { options: options.render }), nodeStorage };
-}
-
-function unimplementedVerb(verb: 'read'): Error {
-	return new Error(`file verb "${verb}" is not implemented`);
 }
 
 function refuseWrite(): never {
@@ -301,10 +296,27 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		return tree;
 	};
 	const writeText: TextWriter = (path, text, create) => native.writeText(path, text, create);
-	const readAndBind = (source: string, parseOptions?: ParseOptions) => {
-		const read = native.parseAndRead(source, parseOptions);
+	type Source = string | ReturnType<NonNullable<typeof native.readSource>>;
+	const readAndBind = (source: Source, parseOptions?: ParseOptions) => {
+		const read =
+			typeof source === 'string' ? native.parseAndRead(source, parseOptions) : source.parseAndRead(parseOptions);
 		bindTree(read.tree, handle);
 		return read;
+	};
+	const parse = (source: Source, parseOptions?: ParseOptions): API['root'] => {
+		const file: { text?: string } | undefined = typeof source === 'string' ? undefined : {};
+		const run = (): API['root'] => {
+			if (handle.arena !== undefined)
+				return handle.arena.parse(
+					typeof source === 'string' ? source : source.handle,
+					parseOptions,
+					file
+				) as API['root'];
+			const { root, tree } = readAndBind(source, parseOptions);
+			return hooks.wrap(root, tree) as API['root'];
+		};
+		if (parseChain === undefined) return run();
+		return parseChain({ source: () => (typeof source === 'string' ? source : (file!.text ??= source.text())) }, run);
 	};
 	const inLanguage = inLanguageOf(language);
 	const kindNameOf = (kind: number): string => hooks.trivia.kindName(kind as API['kindId']) ?? String(kind);
@@ -378,19 +390,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 				isEmptyUntypedNode(node)
 			);
 		}) as Engine<API, M>['isEmptyNode'],
-		parse(source, parseOptions) {
-			const run = (): API['root'] => {
-				if (handle.arena !== undefined) {
-					const parsed = handle.arena.parse(source, parseOptions) as API['root'];
-					if (parseOptions?.errors === 'throw' && parsed.$errors.length > 0) throw new ParseErrors(parsed.$errors);
-					return parsed;
-				}
-				const { root, tree } = readAndBind(source, parseOptions);
-				if (parseOptions?.errors === 'throw' && root.$errors.length > 0) throw new ParseErrors(root.$errors);
-				return hooks.wrap(root, tree) as API['root'];
-			};
-			return parseChain === undefined ? run() : parseChain({ source }, run);
-		},
+		parse,
 		query: ((node: object) => {
 			if (handle.current !== engine)
 				throw new Error('query: engine disposed; parse the source again with a live engine');
@@ -400,8 +400,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 			}
 			return queryFacet(node, queryHooks);
 		}) as Engine<API, M>['query'],
-		read() {
-			return Promise.reject(unimplementedVerb('read'));
+		async read(path, parseOptions) {
+			if (!open) throw new Error('read: engine disposed');
+			if (!native.readSource) throw new Error('engine.read needs a native file reader');
+			return parse(native.readSource(path, parseChain !== undefined), parseOptions);
 		},
 		render(node: RenderArgument<API, M>, renderOptions?: API['options']) {
 			if (typeof node !== 'function') return renderInput(node, renderOptions);

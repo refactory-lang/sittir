@@ -77,6 +77,29 @@ const symbols = (image: string, which: keyof typeof NM_FLAGS): Set<string> =>
 			.filter(Boolean)
 	);
 
+it('keeps external regex render strings safe when only a worker loads the addon and exits', () => {
+	const worker = `
+		const { workerData, parentPort } = require('node:worker_threads');
+		const addon = require(workerData);
+		const engine = new addon.SittirEngine();
+		const source = 'x'.repeat(8192);
+		const { treeId } = JSON.parse(engine.parse(source));
+		globalThis.held = Array.from({ length: 50 }, () => addon.renderAt(engine.handle, treeId, 0, false, false));
+		addon.disposeTree(treeId);
+		engine.dispose();
+		if (!globalThis.held.every(text => text === source)) throw new Error('unexpected worker render');
+		parentPort.postMessage(globalThis.held.length);
+	`;
+	const host = `
+		const { Worker } = require('node:worker_threads');
+		const thread = new Worker(${JSON.stringify(worker)}, { eval: true, workerData: process.argv[1] });
+		thread.on('message', count => console.log(count));
+		thread.on('exit', code => { process.exitCode = code; });
+	`;
+	const loader = join(nativeBindingDir('regex'), NATIVE_LOADER);
+	expect(run(process.execPath, ['--eval', host, loader]).trim()).toBe('50');
+});
+
 describe('a grammar binding ships the engine and std copies its .node loads', { timeout: 60_000 }, () => {
 	for (const grammar of allGrammars()) {
 		describe(grammar, () => {
