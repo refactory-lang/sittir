@@ -853,12 +853,7 @@ export type ListOptions<O> = O & { readonly $type?: never };
  * A node is never one: a list node passed alone is taken as that node, never
  * as the items it holds.
  */
-export type ListItems<A extends readonly unknown[]> = Readonly<A> & NoNode;
-
-/** @internal — the part of {@link ListItems} that says an array is no node. */
-export interface NoNode {
-	readonly $type?: never;
-}
+export type ListItems<A extends readonly unknown[]> = Readonly<A> & { readonly $type?: never };
 
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
 	...args: RefusingInput<A, Args>

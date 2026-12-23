@@ -6789,7 +6789,7 @@ What a one-kind slot's value is built from: the slot that holds the kind whose b
 
 ### `packages/codegen/src/emitters/shared.ts::bareNodeKindsAt`
 
-The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it.
+The node kinds the slot takes besides its own (`from.ts::bareNodeKindsOf`), for the slot the input really goes to: the last slot of the wrapper chain, and there the repeated slot of its one kind. The kind that holds that repeated slot is among them, since the slot takes its node through the wrappers above it: rust's `extern` takes a string literal, and the items are the string's parts. A list whose item sits in a wrapper also takes the wrapper's content as an item, as C#'s arguments take an expression, so the wrapper's content slot answers for it, and the kinds that slot holds are among the ids: C#'s property pattern takes a pattern alone.
 
 ### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
 

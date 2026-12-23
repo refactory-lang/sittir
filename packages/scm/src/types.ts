@@ -645,7 +645,7 @@ export interface Grouping {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly grouping_group: never;
+		readonly grouping_group: _N2;
 		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {
@@ -665,7 +665,7 @@ export interface MissingNode {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N2;
+		readonly name: _N3;
 		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {
@@ -691,7 +691,7 @@ export interface AnonymousNode {
 		readonly name: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
 	readonly __bareNodes__?: {
-		readonly name: never;
+		readonly name: _N3;
 		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {
@@ -822,8 +822,8 @@ export interface NamedNodeExpressionArm {
 		readonly _right: 'right';
 	};
 	readonly __bareNodes__?: {
-		readonly left: _N3;
-		readonly right: _N3;
+		readonly left: _N4;
+		readonly right: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
@@ -895,7 +895,7 @@ export interface NamedNodeSupertyped {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N2;
+		readonly name: _N3;
 		readonly named_node_group: never;
 		readonly elements: _N1;
 	};
@@ -923,7 +923,7 @@ export interface NamedNodeGroupChildren {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N3;
+		readonly named_node_expressions: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupChildren.Config>['anchor'], true>;
@@ -952,8 +952,8 @@ export interface NamedNodeGroupAnchoredLast {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
 	readonly __bareNodes__?: {
-		readonly named_node_expressions: _N3;
-		readonly last: _N3;
+		readonly named_node_expressions: _N4;
+		readonly last: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupAnchoredLast.Config>['anchor'], true>;
@@ -972,8 +972,18 @@ export interface NamedNodeGroupAnchoredLast {
 
 type _N0 = TSKindId.ImmediateIdentifier | TSKindId.StringContent;
 type _N1 = TSKindId.ImmediateIdentifier;
-type _N2 = TSKindId.StringContent;
-type _N3 = TSKindId.Identifier;
+type _N2 =
+	| TSKindId.List
+	| TSKindId.Grouping
+	| TSKindId.MissingNode
+	| TSKindId.AnonymousNode
+	| TSKindId.FieldDefinition
+	| TSKindId.Predicate
+	| TSKindId.GroupExpressionArm
+	| TSKindId.NamedNodePlain
+	| TSKindId.NamedNodeSupertyped;
+type _N3 = TSKindId.StringContent;
+type _N4 = TSKindId.Identifier;
 // Leaf node types
 export type Quantifier = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 

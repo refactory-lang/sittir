@@ -3557,7 +3557,7 @@ export interface SpecialArgumentList {
 		readonly _special_argument_list_group: 'specialArgumentListGroup';
 	};
 	readonly __bareNodes__?: {
-		readonly special_argument_list_group: never;
+		readonly special_argument_list_group: _N9;
 	};
 	readonly __slotHints__?: {
 		readonly specialArgumentListGroup: SlotHint<T.SpecialArgumentListGroup, true>;
@@ -3849,7 +3849,7 @@ export interface CompositeLiteral {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
-		readonly body: _N9;
+		readonly body: _N10;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -3898,7 +3898,7 @@ export interface LiteralValue {
 		readonly elements?: NonEmptyArray<LiteralElement | KeyedElement> | LiteralValueElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N9;
+		readonly elements: _N10;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -3934,7 +3934,7 @@ export interface LiteralElement {
 		readonly content: BareArray<LiteralValue>;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N10;
+		readonly content: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
@@ -3966,8 +3966,8 @@ export interface KeyedElement {
 		readonly value: BareArray<LiteralValue>;
 	};
 	readonly __bareNodes__?: {
-		readonly key: _N10;
-		readonly value: _N10;
+		readonly key: _N11;
+		readonly value: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<NonNullable<T.KeyedElement.Config>['key']>;
@@ -4580,7 +4580,7 @@ export interface ImportSpecs {
 		readonly item: NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N2;
+		readonly item: _N12;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -4769,7 +4769,7 @@ export interface CallExpressionArm1 {
 		readonly arguments: readonly Expression[];
 	};
 	readonly __bareNodes__?: {
-		readonly arguments: never;
+		readonly arguments: _N9;
 	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
@@ -4892,7 +4892,7 @@ export interface LiteralValueElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N9;
+		readonly item: _N10;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.LiteralElement | T.KeyedElement>, false, true>;
@@ -4925,7 +4925,7 @@ export interface ImportSpecListGroup {
 		readonly import_specs: NonEmptyArray<ImportSpec> | ImportSpecs;
 	};
 	readonly __bareNodes__?: {
-		readonly import_specs: _N2;
+		readonly import_specs: _N12;
 	};
 	readonly __slotHints__?: {
 		readonly importSpecs: SlotHint<NonNullable<T.ImportSpecListGroup.Config>['importSpecs']>;
@@ -5534,6 +5534,22 @@ type _N7 =
 type _N8 = TSKindId.Identifier | TSKindId.StatementList | TSKindId.EmptyLabeledStatement | TSKindId.StatementListArm;
 type _N9 =
 	| TSKindId.Identifier
+	| TSKindId.ParenthesizedType
+	| TSKindId.GenericType
+	| TSKindId.PointerType
+	| TSKindId.ArrayType
+	| TSKindId.SliceType
+	| TSKindId.StructType
+	| TSKindId.NegatedType
+	| TSKindId.InterfaceType
+	| TSKindId.MapType
+	| TSKindId.FunctionType
+	| TSKindId.QualifiedType
+	| TSKindId.ChannelTypeBidirectional
+	| TSKindId.ChannelTypeSendOnly
+	| TSKindId.ChannelTypeReceiveOnly;
+type _N10 =
+	| TSKindId.Identifier
 	| TSKindId.IntLiteralArm1
 	| TSKindId.IntLiteralArm3
 	| TSKindId.IntLiteralArm4
@@ -5577,7 +5593,8 @@ type _N9 =
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral
 	| TSKindId.LiteralValueElements;
-type _N10 = TSKindId.LiteralElement | TSKindId.KeyedElement | TSKindId.LiteralValueElements;
+type _N11 = TSKindId.LiteralElement | TSKindId.KeyedElement | TSKindId.LiteralValueElements;
+type _N12 = TSKindId.RawStringLiteralContent | TSKindId.RawStringLiteral | TSKindId.InterpretedStringLiteral;
 // Leaf node types
 export type SourceFileText = Terminal<TSKindId.SourceFileText, string>;
 

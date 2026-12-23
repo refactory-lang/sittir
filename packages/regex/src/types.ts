@@ -1005,7 +1005,7 @@ export interface TermGroup {
 			| InlineFlagsGroup;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N0;
+		readonly content: _N3;
 		readonly quantifier: never;
 	};
 	readonly __slotHints__?: {
@@ -1172,18 +1172,47 @@ export interface InlineFlagsGroupDisable {
 }
 
 type _N0 =
+	| TSKindId.AnyCharacter
+	| TSKindId.EndAssertion
+	| TSKindId.BoundaryAssertion
+	| TSKindId.NonBoundaryAssertion
+	| TSKindId.PatternCharacter
+	| TSKindId.DecimalEscape
 	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.ControlLetterEscape
+	| TSKindId.IdentityEscape
+	| TSKindId.StartAssertion
+	| TSKindId.LookaroundAssertion
 	| TSKindId.LookaheadAssertion
 	| TSKindId.LookbehindAssertion
+	| TSKindId.CharacterClass
+	| TSKindId.PosixCharacterClass
 	| TSKindId.PosixClassName
+	| TSKindId.AnonymousCapturingGroup
+	| TSKindId.NamedCapturingGroup
+	| TSKindId.NonCapturingGroup
+	| TSKindId.BackreferenceEscape
+	| TSKindId.NamedGroupBackreference
+	| TSKindId.CharacterClassEscape
 	| TSKindId.UnicodeCharacterEscape
-	| TSKindId.CharacterClassEscapeArm;
+	| TSKindId.ControlEscape
+	| TSKindId.CharacterClassEscapeArm
+	| TSKindId.InlineFlagsGroupEnable
+	| TSKindId.InlineFlagsGroupToggle
+	| TSKindId.InlineFlagsGroupDisable;
 type _N1 =
 	| TSKindId.CharacterClassEscapeText1
 	| TSKindId.PosixClassName
 	| TSKindId.UnicodeCharacterEscape
 	| TSKindId.CharacterClassEscapeArm;
 type _N2 = TSKindId.CharacterClassEscapeText1 | TSKindId.UnicodeCharacterEscape | TSKindId.CharacterClassEscapeArm;
+type _N3 =
+	| TSKindId.CharacterClassEscapeText1
+	| TSKindId.LookaheadAssertion
+	| TSKindId.LookbehindAssertion
+	| TSKindId.PosixClassName
+	| TSKindId.UnicodeCharacterEscape
+	| TSKindId.CharacterClassEscapeArm;
 // Leaf node types
 export type AnyCharacter = TSKindId.AnyCharacter;
 

@@ -2790,7 +2790,7 @@ export interface TryStatement {
 	};
 	readonly __bareNodes__?: {
 		readonly body: _N3;
-		readonly handlers: _N3;
+		readonly handlers: _N4;
 		readonly else_clause: _N3;
 		readonly finally_clause: _N3;
 	};
@@ -3243,8 +3243,8 @@ export interface ClassDefinition {
 	};
 	readonly __bareNodes__?: {
 		readonly type_parameters: never;
-		readonly bases: never;
-		readonly body: _N9;
+		readonly bases: _N9;
+		readonly body: _N10;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3481,7 +3481,7 @@ export interface CasePattern {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N10;
+		readonly content: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>;
@@ -3593,7 +3593,7 @@ export interface CaseAsPattern {
 		readonly case_pattern: CasePattern;
 	};
 	readonly __bareNodes__?: {
-		readonly case_pattern: _N10;
+		readonly case_pattern: _N11;
 	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
@@ -3725,7 +3725,7 @@ export interface DictPattern {
 			| DictPatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N11;
+		readonly elements: _N12;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -3786,7 +3786,7 @@ export interface KeyValuePattern {
 	};
 	readonly __bareNodes__?: {
 		readonly key: never;
-		readonly value: _N10;
+		readonly value: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<NonNullable<T.KeyValuePattern.Config>['key']>;
@@ -3903,7 +3903,7 @@ export interface ClassPattern {
 		readonly arguments?: NonEmptyArray<CasePattern> | ClassPatternArguments;
 	};
 	readonly __bareNodes__?: {
-		readonly arguments: _N10;
+		readonly arguments: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.DottedName>;
@@ -4083,7 +4083,7 @@ export interface DefaultParameter {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N12;
+		readonly name: _N13;
 		readonly default: never;
 	};
 	readonly __refusedWords__?: {
@@ -4412,7 +4412,7 @@ export interface AugmentedAssignment {
 	};
 	readonly __bareNodes__?: {
 		readonly left: _N6;
-		readonly right: _N13;
+		readonly right: _N14;
 	};
 	readonly __refusedWords__?: {
 		readonly left: _W0;
@@ -4594,7 +4594,7 @@ export interface Call {
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly arguments: _N14;
+		readonly arguments: _N15;
 	};
 	readonly __refusedWords__?: {
 		readonly callee: _W0;
@@ -4968,7 +4968,7 @@ export interface Dictionary {
 		readonly elements?: NonEmptyArray<Pair | DictionarySplat> | DictionaryElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N15;
+		readonly elements: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -5043,7 +5043,7 @@ export interface ListComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N15;
+		readonly clauses: _N16;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5077,8 +5077,8 @@ export interface DictionaryComprehension {
 		readonly clauses: NonEmptyArray<ForInClause | IfClause>;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N15;
-		readonly clauses: _N15;
+		readonly body: _N16;
+		readonly clauses: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Pair | T.DictionarySplat>;
@@ -5114,7 +5114,7 @@ export interface SetComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N15;
+		readonly clauses: _N16;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5153,7 +5153,7 @@ export interface GeneratorExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N15;
+		readonly clauses: _N16;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5434,8 +5434,8 @@ export interface Interpolation {
 		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __bareNodes__?: {
-		readonly expression: _N13;
-		readonly format_spec: never;
+		readonly expression: _N14;
+		readonly format_spec: _N17;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -5513,7 +5513,7 @@ export interface SimpleStatementsElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N1;
+		readonly item: _N18;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.SimpleStatement>, false, true>;
@@ -5634,7 +5634,7 @@ export interface ListPatternCasePatterns {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N16;
+		readonly item: _N19;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern | T.SplatPatternList>, false, true>;
@@ -5657,7 +5657,7 @@ export interface DictPatternElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N11;
+		readonly item: _N12;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<[...T.KeyValuePattern[], T.KeyValuePattern | T.SplatPatternDictionary], false, true>;
@@ -5706,7 +5706,7 @@ export interface DictionaryElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N15;
+		readonly item: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Pair | T.DictionarySplat>, false, true>;
@@ -5864,7 +5864,7 @@ export interface CaseTuplePatternElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N16;
+		readonly item: _N19;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern | T.SplatPatternList>, false, true>;
@@ -6019,7 +6019,7 @@ export interface ClassPatternArguments {
 		readonly item: NonEmptyArray<CaseAsPattern | KeywordPattern | SimplePattern | CasePattern>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N10;
+		readonly item: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.CasePattern>, false, true>;
@@ -6041,7 +6041,7 @@ export interface ComprehensionClauses {
 		readonly _content: 'contents';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N15;
+		readonly content: _N16;
 	};
 	readonly __slotHints__?: {
 		readonly contents: SlotHint<NonEmptyArray<T.ForInClause | T.IfClause>, false, true>;
@@ -6553,7 +6553,7 @@ export interface AssignmentEq {
 	};
 	readonly __bareNodes__?: {
 		readonly name: _N6;
-		readonly value: _N13;
+		readonly value: _N14;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -6624,7 +6624,7 @@ export interface AssignmentTyped {
 	readonly __bareNodes__?: {
 		readonly name: _N6;
 		readonly type: never;
-		readonly value: _N13;
+		readonly value: _N14;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -6747,7 +6747,7 @@ export interface SuiteInline {
 		readonly statements: NonEmptyArray<SimpleStatement> | SimpleStatementsElements;
 	};
 	readonly __bareNodes__?: {
-		readonly statements: _N1;
+		readonly statements: _N18;
 	};
 	readonly __slotHints__?: {
 		readonly statements: SlotHint<NonNullable<T.SimpleStatementsElements | Admit<T.SimpleStatements>>>;
@@ -6927,7 +6927,7 @@ export interface CaseListPattern {
 		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | ListPatternCasePatterns;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N16;
+		readonly elements: _N19;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -6963,7 +6963,7 @@ export interface CaseTuplePattern {
 		readonly elements?: NonEmptyArray<CasePattern | SplatPatternList> | CaseTuplePatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N16;
+		readonly elements: _N19;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -6996,7 +6996,7 @@ export interface CaseParenthesizedPattern {
 		readonly pattern: CasePattern;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: _N10;
+		readonly pattern: _N11;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.CasePattern>>;
@@ -7367,7 +7367,7 @@ export interface BareTuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N17;
+		readonly elements: _N20;
 	};
 	readonly __refusedWords__?: {
 		readonly elements: _W0;
@@ -7521,8 +7521,8 @@ export interface FormatExpression {
 		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __bareNodes__?: {
-		readonly expression: _N13;
-		readonly format_spec: never;
+		readonly expression: _N14;
+		readonly format_spec: _N17;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -7681,6 +7681,7 @@ type _N0 =
 type _N1 =
 	| TSKindId.ImportList
 	| TSKindId.AugmentedAssignment
+	| TSKindId.SimpleStatementsElements
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
@@ -7828,7 +7829,8 @@ type _N6 =
 	| TSKindId.CaseParenthesizedPattern;
 type _N7 = TSKindId.WithClauseWithItems;
 type _N8 = TSKindId.ListPattern | TSKindId.TuplePatternElements | TSKindId.ParenthesizedPattern;
-type _N9 =
+type _N9 = TSKindId.ArgumentListElements;
+type _N10 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
@@ -7856,7 +7858,7 @@ type _N9 =
 	| TSKindId.NamespaceImportDeclaration
 	| TSKindId.Names
 	| TSKindId.BlockClassDeclaration;
-type _N10 =
+type _N11 =
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
 	| TSKindId.IntegerOctalLong
@@ -7882,15 +7884,15 @@ type _N10 =
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
-type _N11 = TSKindId.Identifier | TSKindId.Attribute | TSKindId.Subscript;
-type _N12 =
+type _N12 = TSKindId.Identifier | TSKindId.Attribute | TSKindId.Subscript;
+type _N13 =
 	| TSKindId.ListPattern
 	| TSKindId.SpreadPattern
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.TuplePatternElements
 	| TSKindId.ParenthesizedPattern;
-type _N13 =
+type _N14 =
 	| TSKindId.DottedName
 	| TSKindId.CasePattern
 	| TSKindId.SimplePattern
@@ -7908,7 +7910,7 @@ type _N13 =
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern
 	| TSKindId.ParenthesizedPattern;
-type _N14 =
+type _N15 =
 	| TSKindId.Identifier
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
@@ -7951,7 +7953,7 @@ type _N14 =
 	| TSKindId.String
 	| TSKindId.Await
 	| TSKindId.ArgumentListElements;
-type _N15 =
+type _N16 =
 	| TSKindId.Identifier
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
@@ -7990,7 +7992,21 @@ type _N15 =
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await;
-type _N16 =
+type _N17 = TSKindId.FormatSpecifier;
+type _N18 =
+	| TSKindId.ImportList
+	| TSKindId.AugmentedAssignment
+	| TSKindId.PrintArguments
+	| TSKindId.PrintStatementChevron
+	| TSKindId.PrintStatementPlain
+	| TSKindId.ParenthesizedImportList
+	| TSKindId.AssignmentEq
+	| TSKindId.AssignmentType
+	| TSKindId.AssignmentTyped
+	| TSKindId.ExpressionStatementTuple
+	| TSKindId.NamespaceImportDeclaration
+	| TSKindId.Names;
+type _N19 =
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
 	| TSKindId.IntegerOctalLong
@@ -8021,7 +8037,7 @@ type _N16 =
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
-type _N17 =
+type _N20 =
 	| TSKindId.IntegerHexLong
 	| TSKindId.IntegerHexPlain
 	| TSKindId.IntegerOctalLong

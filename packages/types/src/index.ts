@@ -66,7 +66,7 @@ export type {
 	PortableTemplate,
 	StepAnchor
 } from './portable.ts';
-import type { Admit, HoldsSource, ListItems, NoNode, WithRefusedWords } from './node-surface.ts';
+import type { Admit, HoldsSource, ListItems, WithRefusedWords } from './node-surface.ts';
 import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
@@ -817,15 +817,7 @@ export type WidenSlots<C, W, E = {}> = {
 	[P in keyof C]: P extends keyof W ? C[P] | W[P] : P extends keyof E ? WidenElements<C[P], E[P]> : C[P];
 };
 
-type WidenElements<A, X> = A extends readonly unknown[]
-	? '$type' extends keyof A
-		? A extends infer Items & NoNode
-			? Items extends readonly unknown[]
-				? ListItems<{ readonly [I in keyof Items]: Items[I] | X }>
-				: never
-			: never
-		: { readonly [I in keyof A]: A[I] | X }
-	: A;
+type WidenElements<A, X> = A extends readonly unknown[] ? { readonly [I in keyof A]: A[I] | X } : A;
 
 type NumericRefusal<M extends string, V> = { readonly [K in M]: V };
 
@@ -931,8 +923,11 @@ type LooseConfigBody<
 		: {});
 
 /** @internal — `V` with each array in it one of items ({@link ListItems}). A list's node reads as an array of its items, so
- *  without this it would pass for one, and the resolver takes it as the node it is. */
-type ArraysOfItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? ListItems<{ readonly [I in keyof V]: ArraysOfItems<V[I]> }> : V;
+ *  without this it would pass for one, and the resolver takes it as the node it is. Its count is unknown, so it never
+ *  passes for an array that must hold an item. */
+type ArraysOfItems<V> = V extends { readonly $type: unknown } ? V : V extends readonly unknown[] ? HeldItems<{ readonly [I in keyof V]: ArraysOfItems<V[I]> }> : V;
+
+type HeldItems<A extends readonly unknown[]> = [] extends A ? ListItems<A> : A;
 
 /** @internal — slot-level widen that projects boolean-keyword / bitflag
  * brands to their Config surface BEFORE delegating to WidenValue for
@@ -1222,7 +1217,7 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
 			| (IsSingleType<T> extends true
-					? BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
 					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>, Nodes>>);
 
 /** @internal — `V` with only those nodes and tagged bags whose kind is one of `Nodes` ({@link BareNodesAt}). */

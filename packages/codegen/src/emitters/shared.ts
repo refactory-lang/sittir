@@ -801,9 +801,14 @@ export function soleWrappedKindOf(
 
 export function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
 	const content = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1) ?? slot;
-	const held = soleWrappedKindOf(content, nodeMap, kindEntries)?.list ?? content;
+	const wrapped = soleWrappedKindOf(content, nodeMap, kindEntries);
+	const held = wrapped?.list ?? content;
 	const kinds = slotKindNames(held);
-	return bareNodeKindsOf((kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined) ?? held, nodeMap);
+	const within = kinds.length === 1 ? transparentWrapperContentSlot(kinds[0]!, nodeMap) : undefined;
+	const taken = bareNodeKindsOf(within ?? held, nodeMap);
+	if (taken === undefined) return undefined;
+	const above = [...(wrapped?.list === undefined ? [] : [wrapped.holder]), ...(within === undefined ? [] : [within])].map((at) => slotResolverKinds(at, nodeMap));
+	return [...new Set([...taken, ...above.flatMap(({ leafKinds, branchKinds }) => [...leafKinds, ...branchKinds])])];
 }
 
 export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {
