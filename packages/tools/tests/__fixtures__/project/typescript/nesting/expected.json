@@ -1,0 +1,14 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "outer, declared", "text": "outer", "at": [9, 14], "declares": "outer" },
+				{ "label": "helper, declared in outer", "text": "helper", "at": [29, 35], "declares": "helper" },
+				{ "label": "helper, called in outer", "text": "helper", "at": [42, 48], "uses": "helper" },
+				{ "label": "helper, called outside outer", "text": "helper", "at": [54, 60], "unresolved": "undeclared" }
+			]
+		}
+	]
+}
