@@ -386,12 +386,26 @@ macro_rules! napi_engine {
                     .map_err(::napi::Error::from_reason)
             }
 
+            /// Read and validate a file once. An interceptor can ask for its
+            /// text after parsing, so only that case retains the snapshot.
+            #[::napi_derive::napi(ts_return_type = "object")]
+            pub fn read_source(&self, path: String, retain: bool) -> ::napi::Result<::napi::bindgen_prelude::External<$crate::napi_engine::FileSource>> {
+                $crate::napi_engine::read_source(&path, retain)
+            }
+
+            /// The snapshot a parse interceptor explicitly asked to see.
+            #[::napi_derive::napi]
+            pub fn source_text(&self, #[napi(ts_arg_type = "object")] source: &::napi::bindgen_prelude::External<$crate::napi_engine::FileSource>) -> ::napi::Result<String> {
+                source.text().map(str::to_owned)
+            }
+
             /// Parse `source` and keep its tree, adopting its style when
             /// `options` asks (`NativeParseOptions::adopt_style`). As JSON
             /// `{ treeId, errors }`: the id `read` and `disposeTree` take, and
             /// its error regions.
             #[::napi_derive::napi]
-            pub fn parse(&mut self, env: ::napi::Env, source: String, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
+            pub fn parse(&mut self, env: ::napi::Env, #[napi(ts_arg_type = "string | object")] mut source: $crate::napi_engine::ParseInput, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
+                let source = $crate::napi_engine::parse_input(&mut source)?;
                 let claim = $crate::engine::claim_tree_id().ok_or_else(|| {
                     ::napi::Error::from_reason(format!("this process exhausted its {} tree ids", $crate::engine::MAX_TREE_ID))
                 })?;
@@ -1175,16 +1189,17 @@ macro_rules! napi_engine {
                 $crate::napi_engine::read_chunk(&env, engine.written(), chunk)
             }
 
-            /// The text of the entry at `entry` of the built arena, a read's
-            /// or a builder's, as one string: V8 decodes its bytes, each
-            /// sequence that is not UTF-8 read as U+FFFD (`boundary::js_string`).
+            /// The bytes of a built arena entry, optionally limited to a
+            /// UTF-8 span. For a sequence of nearby reads, `limit` lets the
+            /// returned span extend to the last character boundary at or
+            /// before that byte, without relaxing either requested bound.
             /// Refuses an engine already disposed and an address naming no
             /// entry the arena holds.
             #[::napi_derive::napi(ts_return_type = "string")]
-            pub fn read_entry_text(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, entry: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+            pub fn read_entry_text(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, entry: f64, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let entry = $crate::arena::Address($crate::napi_engine::checked_whole(entry, "entry")?);
-                $crate::napi_engine::entry_text(&env, engine.written(), entry)
+                $crate::napi_engine::entry_text(&env, engine.written(), entry, start, end, limit)
             }
 
             /// Parse `source` with `engine` and keep no tree: the read
@@ -1197,7 +1212,8 @@ macro_rules! napi_engine {
             /// side record; and its error regions. Refuses an engine in use, a parse that fails,
             /// and what the read or the arena refuses.
             #[::napi_derive::napi]
-            pub fn parse_records(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, source: String, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
+            pub fn parse_records(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, #[napi(ts_arg_type = "string | object")] mut source: $crate::napi_engine::ParseInput, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
+                let source = $crate::napi_engine::parse_input(&mut source)?;
                 let parsed = engine
                     .try_borrow_mut()
                     .map_err(|_| ::napi::Error::from_reason("the engine is in use"))?
@@ -1420,6 +1436,61 @@ pub fn checked_index(value: f64, label: impl std::fmt::Display) -> napi::Result<
 pub fn checked_whole<T: TryFrom<u64>>(value: f64, label: impl std::fmt::Display) -> napi::Result<T> {
     let whole = checked_index(value, &label)?;
     T::try_from(whole).map_err(|_| napi::Error::from_reason(format!("{label} {whole} does not fit a {}", std::any::type_name::<T>())))
+}
+
+/// A validated UTF-8 snapshot. Ordinary reads move its allocation into the
+/// parse call. Only an interceptor may need to borrow it again afterwards.
+pub struct FileSource {
+    text: Option<String>,
+    retain: bool,
+}
+
+impl FileSource {
+    /// The original file text, while the snapshot is available.
+    ///
+    /// # Errors
+    ///
+    /// A one-use snapshot that has already been consumed.
+    pub fn text(&self) -> napi::Result<&str> {
+        self.text.as_deref().ok_or_else(consumed_source)
+    }
+}
+
+fn consumed_source() -> napi::Error {
+    napi::Error::from_reason("the native source has already been consumed")
+}
+
+/// Load a snapshot without making a JavaScript string of it.
+///
+/// # Errors
+///
+/// An unreadable or invalid UTF-8 source.
+pub fn read_source(path: &str, retain: bool) -> napi::Result<napi::bindgen_prelude::External<FileSource>> {
+    let text = crate::file_io::read_source(std::path::Path::new(path)).map_err(|error| napi::Error::from_reason(error.to_string()))?;
+    let size = if retain { text.capacity() } else { 0 };
+    Ok(napi::bindgen_prelude::External::new_with_size_hint(FileSource { text: Some(text), retain }, size))
+}
+
+/// The two inputs accepted by both parse paths.
+pub type ParseInput = napi::Either<String, napi::bindgen_prelude::ExternalRef<FileSource>>;
+
+/// Borrow a string or take the bytes of a one-use file snapshot.
+///
+/// # Errors
+///
+/// A one-use snapshot that has already been consumed.
+pub fn parse_input(source: &mut ParseInput) -> napi::Result<std::borrow::Cow<'_, str>> {
+    use std::borrow::Cow;
+    match source {
+        napi::Either::A(text) => Ok(Cow::Borrowed(text)),
+        napi::Either::B(file) => {
+            if file.retain {
+                file.text().map(Cow::Borrowed)
+            } else {
+                file.text.take().map(Cow::Owned).ok_or_else(consumed_source)
+            }
+        }
+    }
 }
 
 /// `text` written to `path` by the one writer (`file_io::write_file`): a new
@@ -2290,10 +2361,30 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
 /// An address naming no entry the arena holds, and what making the string
 /// refuses.
 #[cfg(feature = "arena")]
-pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, entry: crate::arena::Address) -> napi::Result<Made> {
+pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, entry: crate::arena::Address, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> napi::Result<Made> {
     let chunks = store.built();
     let built = chunks.readable().map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let text = crate::arena::ArenaRead::entry_text(built, entry).map_err(|e| napi::Error::from_reason(e.to_string()))?;
+    let text = match (start, end) {
+        (None, None) if limit.is_none() => text,
+        (Some(start), Some(end)) => {
+            let start: usize = checked_whole(start, "start")?;
+            let end: usize = checked_whole(end, "end")?;
+            let boundary = |at| text.get(at).is_none_or(|b: &u8| b & 0xc0 != 0x80);
+            if start > end || end > text.len() || !boundary(start) || !boundary(end) {
+                return Err(napi::Error::from_reason(format!("{start}..{end} is not a UTF-8 span of the entry")));
+            }
+            let mut past = match limit {
+                None => end,
+                Some(limit) => checked_whole::<usize>(limit, "limit")?.clamp(end, text.len()),
+            };
+            while !boundary(past) {
+                past -= 1;
+            }
+            &text[start..past]
+        }
+        _ => return Err(napi::Error::from_reason("a span needs both start and end")),
+    };
     // SAFETY: `env` is the call's, so it is live.
     unsafe { crate::boundary::js_string(env.raw(), text) }.map(Made)
 }

@@ -154,7 +154,15 @@ The type of an engine's `build` for a surface: the builder namespace, its strict
 
 ### `packages/types/src/engine-api.ts::Engine`
 
-A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read`, `create` and `write` file verbs remain unimplemented. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read` parses a UTF-8 file into a root, and `create` and `write` save a root through the native writer. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+
+### `packages/types/src/engine-api.ts::Engine::read`
+
+Reads and validates a regular UTF-8 file in native code and parses it on the calling thread. The promise resolves to the same root as `parse` of the text, with the same options, or rejects with the read or parse error. Only a parse hook calling `call.source()` needs the complete JavaScript string.
+
+### `packages/types/src/engine-api.ts::NativeLanguageEngine::readSource`
+
+Returns an opaque native input for arena parsing, a way to parse it into an object tree and a way to request the original text for an interceptor. A backend without this capability refuses file reads.
 
 ### `packages/types/src/engine-api.ts::RenderInput`
 
@@ -202,7 +210,7 @@ An engine's options, grouped by concern: the API selection (`ApiSelection`, whic
 
 ### `packages/types/src/engine-api.ts::Interceptor`
 
-Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain; it may observe, change the result, or refuse by throwing. `createEngine` activates build, parse and render hooks in registration order, with the first outermost. Build includes nested variants and strict/coerce flavours inside engine scope; parse includes wrapping and error handling. Render hooks run lazily on first text materialization, see merged engine/per-call options, and their transformed text is shared by `toString`, `print` and `save`. Diagnostic reads bypass parse middleware. File verbs remain unimplemented, so the `file` hook is reserved for their future write pipeline; it does not run today.
+Middleware around an engine's operations. Each hook receives the call and a `next` that runs the rest of the chain. The first registered hook is outermost. A parse hook wraps both `parse` and `read`, including wrapping the result and handling errors. Its `call.source()` method returns the original input before or after `next()`. For a file the first call loads the snapshot into a string and later calls reuse it. Diagnostic reads bypass parse middleware. Render hooks can transform the rendered text. File hooks run before a pending write or creation commits and can request a diff.
 
 ### `packages/types/src/engine-api.ts::Project`
 

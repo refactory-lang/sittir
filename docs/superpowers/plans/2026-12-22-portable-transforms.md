@@ -77,8 +77,8 @@ const after = "let x = 1; let y = x + 1; consume(y);"
 ### Task 3 · Preserve grouping on assignment (`precedence`)
 
 - [ ] Set the left operand of a product to `width + 1`. Require `(width + 1) * height`. Run `precedence` to expose the changed parse. Include an already grouped operand, a tighter operand and an equal-precedence right operand of subtraction.
-- [ ] Derive operand precedence from grammar facts in `packages/codegen/src/bindings/` and stamp it in the generated slot routes. In `apply.ts` wrap a looser replacement through the grammar’s parenthesized path once. Preserve existing grouping. Refuse a required grouping with no supported path. Verify ambiguous cases against the intended tree.
-- [ ] Regenerate and rerun `precedence`. Check a call with an arrow-function callee using the language compiler as well as the parser. Commit grouping on sets. Keep ordinary portable builder behavior separate pending the [builder decision](../specs/2026-12-10-portable-transforms-design.md#current-decisions).
+- [ ] Read whether a replacement stands bare from the table the builders plan's Task 11 stamps (spec, call 11), never from precedence numbers. In `apply.ts` wrap one that doesn't through the grammar’s parenthesized path once. Preserve existing grouping. Refuse a required grouping with no supported path. Verify ambiguous cases against the intended tree.
+- [ ] Regenerate and rerun `precedence`. Check a call with an arrow-function callee using the language compiler as well as the parser. Commit grouping on sets. The portable build adds the parentheses by the same table and the direct builders refuse ([call 11](../specs/2026-12-10-portable-transforms-design.md#current-decisions)); both are the builders plan's Task 11.
 
 ### Task 4 · Stage one transaction across passes (`stage`)
 
