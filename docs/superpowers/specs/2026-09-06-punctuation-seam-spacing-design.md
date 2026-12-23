@@ -169,7 +169,9 @@ fallback < cascade < declared < slot < trivia
 - **slot:** a list slot's stored layout, which beats every option.
 - **trivia:** a whitespace trivia entry, which replaces the gap's default.
   A blank-line entry leaves a wider seam standing, and the gap takes the
-  larger of the two.
+  larger of the two. So does the line break a comment needs after it: the
+  two blank lines python writes after a function stay where a comment
+  follows the function on its line.
 
 Between marks of one strength the rank decides:
 

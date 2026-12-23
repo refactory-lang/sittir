@@ -110,8 +110,8 @@ pub fn list_items(routed: &Routed, source: &[u8]) -> Vec<(crate::types::NodeInde
     for at in slots.values().filter(|at| at.len() >= 2) {
         items.extend(at.windows(2).map(|pair| {
             let (item, after) = (&routed.children[pair[0]], &routed.children[pair[1]]);
-            let extras = (pair[0] + 1..pair[1]).filter(|&between| routed.routes[between] == Route::Trivia).map(|between| routed.children[between].span());
-            (item.index, sets_apart(source, item.end, after.start, extras))
+            let between = routed.children[pair[0] + 1..pair[1]].iter().map(|child| (child.span(), child.entry()));
+            (item.index, sets_apart(source, item.end, after.start, between))
         }));
         items.extend(at.last().map(|&last| (routed.children[last].index, None)));
     }
@@ -120,40 +120,57 @@ pub fn list_items(routed: &Routed, source: &[u8]) -> Vec<(crate::types::NodeInde
 }
 
 /// The blank-line kind the source between `from` (an item's end) and `to`
-/// (the next item's start), holding `extras` in document order, sets the
-/// next item apart with: the kind (`GeometryGap::kind`) of the first run of
-/// line breaks after the item and the extras on its last row, where it
-/// breaks two lines or more before the next extra, token or the item; none
-/// where it breaks fewer. A blank line between an extra on a row of its
-/// own and the item does not count: that extra leads the item. An extra
-/// whose bytes end in a line break ends its row.
+/// (the next item's start) sets the next item apart with: the kind
+/// (`GeometryGap::kind`) of the widest run of line breaks between the item's
+/// last trailing extra and the next item's first leading one; none where no
+/// run there breaks two. `between` is each child between the two, in
+/// document order, and whether it is an extra or an `ERROR` (`Kid::entry`).
+/// The extras divide as `trivia_table::owner` gives them: one before a token
+/// trails the item, one past it leads the next, and with no token between,
+/// one trails the item only on the row it ends on. A blank line past either
+/// lies on that extra's side. An extra whose bytes end in a line break ends
+/// its row. A token with no text is passed over, and one that is only line
+/// breaks counts as the gap does (go's `\n` ends a statement). A row that
+/// holds anything but `points::blank` bytes is no blank line.
 #[must_use]
-pub fn sets_apart(source: &[u8], from: u32, to: u32, extras: impl IntoIterator<Item = crate::types::Span>) -> Option<crate::layout_kinds::LayoutKinds> {
-    let apart = |breaks: u32| (breaks >= 2).then(|| crate::classify::GeometryGap { breaks, spaces: 0 }.kind());
-    let bytes = source;
-    let mut extras = extras.into_iter().filter(|extra| extra.start >= from && extra.end <= to).peekable();
-    let mut breaks = 0;
-    let mut at = from;
-    while at < to {
-        if let Some(extra) = extras.next_if(|extra| extra.start <= at) {
-            if breaks > 0 {
-                return apart(breaks);
-            }
-            if extra.end > extra.start && bytes.get(extra.end as usize - 1) == Some(&b'\n') {
-                breaks = 1;
-            }
-            at = at.max(extra.end);
+pub fn sets_apart(source: &[u8], from: u32, to: u32, between: impl IntoIterator<Item = (crate::types::Span, bool)>) -> Option<crate::layout_kinds::LayoutKinds> {
+    let kind = |breaks: u32| (breaks >= 2).then(|| crate::classify::GeometryGap { breaks, spaces: 0 }.kind());
+    let text = |start: u32, end: u32| source.get(start as usize..end as usize).unwrap_or_default();
+    let across = |runs: (u32, u32), bytes: &[u8]| {
+        bytes.iter().fold(runs, |(widest, open), &byte| match byte {
+            b'\n' => (widest.max(open + 1), open + 1),
+            byte if crate::points::blank(byte) => (widest, open),
+            _ => (widest, 0),
+        })
+    };
+    let (mut at, mut widest, mut open) = (from, 0, 0);
+    let (mut row, mut on_row) = (from, true);
+    let (mut separated, mut unless_separated) = (false, None);
+    for (child, extra) in between {
+        if child.start < at || child.end > to || (!extra && child.start == child.end) {
             continue;
         }
-        match bytes.get(at as usize) {
-            Some(b'\n') => breaks += 1,
-            Some(&byte) if crate::points::blank(byte) => {}
-            Some(_) if breaks > 0 => return apart(breaks),
-            _ => {}
+        (widest, open) = across((widest, open), text(at, child.start));
+        let bytes = text(child.start, child.end);
+        at = child.end;
+        if !extra {
+            (separated, unless_separated) = (true, None);
+            let line_ends = bytes.iter().all(|&byte| byte == b'\n' || crate::points::blank(byte));
+            (widest, open) = if line_ends { across((widest, open), bytes) } else { (widest, 0) };
+            continue;
         }
-        at += 1;
+        if separated {
+            return kind(widest);
+        }
+        on_row = on_row && crate::trivia_table::on_row_ending_at(source, row, child.start);
+        row = child.start;
+        if !on_row && unless_separated.is_none() {
+            unless_separated = Some(widest);
+        }
+        open = u32::from(bytes.last() == Some(&b'\n'));
+        widest = open;
     }
-    apart(breaks)
+    kind(unless_separated.unwrap_or_else(|| across((widest, open), text(at, to)).0))
 }
 
 /// The value most of `values` take. On a tie, `preferred` when it is among
@@ -259,17 +276,26 @@ mod tests {
         assert!(slot.gaps.is_empty(), "{:?}", slot.gaps);
     }
 
+    /// The blank line `sets_apart` finds between `before` and `item` of
+    /// `source`, `extras` being the extras there and each comma outside them
+    /// a token.
+    fn gap(source: &str, before: &str, item: &str, extras: &[&str]) -> Option<crate::layout_kinds::LayoutKinds> {
+        let at = |found: usize| u32::try_from(found).unwrap();
+        let from = at(source.find(before).unwrap() + before.len());
+        let to = at(source.rfind(item).unwrap());
+        let mut between: Vec<(crate::types::Span, bool)> = extras.iter().map(|extra| source.find(extra).unwrap()).zip(extras).map(|(start, extra)| (crate::types::Span { start: at(start), end: at(start + extra.len()) }, true)).collect();
+        for (comma, _) in source.match_indices(',') {
+            let comma = crate::types::Span { start: at(comma), end: at(comma + 1) };
+            if comma.start >= from && comma.end <= to && between.iter().all(|&(extra, _)| comma.end <= extra.start || comma.start >= extra.end) {
+                between.push((comma, false));
+            }
+        }
+        between.sort_unstable_by_key(|&(child, _)| child.start);
+        sets_apart(source.as_bytes(), from, to, between)
+    }
+
     fn apart(source: &str, before: &str, item: &str, extras: &[&str]) -> bool {
-        let from = u32::try_from(source.find(before).unwrap() + before.len()).unwrap();
-        let to = u32::try_from(source.rfind(item).unwrap()).unwrap();
-        let spans: Vec<crate::types::Span> = extras
-            .iter()
-            .map(|extra| {
-                let start = u32::try_from(source.find(extra).unwrap()).unwrap();
-                crate::types::Span { start, end: start + u32::try_from(extra.len()).unwrap() }
-            })
-            .collect();
-        sets_apart(source.as_bytes(), from, to, spans).is_some()
+        gap(source, before, item, extras).is_some()
     }
 
     #[test]
@@ -294,12 +320,137 @@ mod tests {
     }
 
     #[test]
+    fn an_extra_before_the_separator_is_the_items_so_the_blank_line_is_measured_after_it() {
+        assert!(!apart("a\n\n// c\n, b", "a", "b", &["// c"]));
+        assert!(!apart("a\n\n/* c */ , b", "a", "b", &["/* c */"]));
+        assert!(apart("a // c\n\n, b", "a", "b", &["// c"]));
+        assert!(apart("a\n// c\n\n, b", "a", "b", &["// c"]));
+        assert!(apart("a\n\n// c\n\n, b", "a", "b", &["// c"]));
+        assert!(!apart("a\n// c\n, // d\n\nb", "a", "b", &["// c", "// d"]));
+        assert!(apart("a,\n\n// c\n// d\nb", "a", "b", &["// c", "// d"]));
+        assert!(apart("a // c\n\n, // d\n\nb", "a", "b", &["// c", "// d"]));
+    }
+
+    #[test]
+    fn an_extra_on_the_last_row_of_a_longer_one_leads_the_next_item_unless_a_separator_follows() {
+        for (row, comment) in [("\n", "/* t\n m */"), ("\r\n", "/* t\r\n m */")] {
+            assert!(!apart(&format!("a(); {comment} /* c */{row}{row}b();"), "a();", "b();", &[comment, "/* c */"]));
+            assert!(apart(&format!("a(); {comment}{row}{row}/* c */ b();"), "a();", "b();", &[comment, "/* c */"]));
+            assert!(apart(&format!("a {comment} /* c */{row}{row}, b"), "a", "b", &[comment, "/* c */"]));
+        }
+    }
+
+    #[test]
+    fn a_blank_line_on_either_side_of_the_separator_sets_the_item_apart() {
+        assert!(apart("a\n,\n\nb", "a", "b", &[]));
+        assert!(apart("a\n\n,\nb", "a", "b", &[]));
+        assert!(apart("a /* t */\r\n,\r\n\r\nb", "a", "b", &["/* t */"]));
+        assert!(!apart("a\n,\nb", "a", "b", &[]));
+        assert!(!apart("a\n, // c\n\nb", "a", "b", &["// c"]));
+    }
+
+    #[test]
+    fn the_wider_of_the_blank_lines_before_and_after_the_separator_is_kept() {
+        use crate::layout_kinds::LayoutKinds;
+        assert_eq!(gap("a\n\n,\n\n\nb", "a", "b", &[]), Some(LayoutKinds::DOUBLE_BLANKLINE));
+        assert_eq!(gap("a\n\n\n,\n\nb", "a", "b", &[]), Some(LayoutKinds::DOUBLE_BLANKLINE));
+        assert_eq!(gap("a\r\n\r\n,\r\n\r\n\r\nb", "a", "b", &[]), Some(LayoutKinds::DOUBLE_BLANKLINE));
+        assert_eq!(gap("a\n\n,\n\nb", "a", "b", &[]), Some(LayoutKinds::BLANKLINE));
+        assert_eq!(gap("a /* t */\n\n,\n\n\n/* l */ b", "a", "b", &["/* t */", "/* l */"]), Some(LayoutKinds::DOUBLE_BLANKLINE));
+    }
+
+    #[test]
+    fn only_a_token_of_the_parse_separates() {
+        for space in ["\u{b}", "\u{a0}", "\u{feff}"] {
+            assert!(apart(&format!("a();{space}/* c */\n\nb();"), "a();", "b();", &["/* c */"]), "{space:?}");
+            assert!(apart(&format!("a();\n\n{space}b();"), "a();", "b();", &[]), "{space:?}");
+            assert!(!apart(&format!("a();\n{space}\nb();"), "a();", "b();", &[]), "a row that holds {space:?} is no blank line (`points::blank`)");
+        }
+        let empty = |at: u32| (crate::types::Span { start: at, end: at }, false);
+        let comment = (crate::types::Span { start: 4, end: 8 }, true);
+        assert!(sets_apart(b"a() // c\n\nb()", 3, 10, [empty(3), comment]).is_some(), "a token with no text is passed over");
+    }
+
+    /// The widest run of line breaks between the last extra
+    /// `trivia_table::owner` gives the first of `siblings` and the first it
+    /// gives the last, measured on its own: each token there as the text it
+    /// is, and a line break the last trailing extra ends with ahead of them.
+    fn widest_run_between_owned_extras(source: &str, siblings: &[crate::trivia_table::Sibling]) -> usize {
+        let owned = |at: usize| crate::trivia_table::owner(&siblings[..at], siblings[at].span, crate::types::KindId(9), &siblings[at + 1..], source.as_bytes(), false);
+        let extras: Vec<usize> = (1..siblings.len() - 1).filter(|&at| siblings[at].entry).collect();
+        let trailing = extras.iter().take_while(|&&at| owned(at) == crate::trivia_table::Owner::Trailing { at: 0 }).count();
+        assert!(extras[trailing..].iter().all(|&at| matches!(owned(at), crate::trivia_table::Owner::Leading { .. })), "{source:?}: the item's extras come first");
+        let last = siblings[trailing.checked_sub(1).map_or(0, |last| extras[last])].span;
+        let next = siblings[extras.get(trailing).copied().unwrap_or(siblings.len() - 1)].span;
+        let ended = if trailing > 0 && source[..last.end as usize].ends_with('\n') { "\n" } else { "" };
+        format!("{ended}{}", &source[last.end as usize..next.start as usize]).split(|part: char| part != '\n' && !crate::points::blank(part as u8)).map(|run| run.matches('\n').count()).max().unwrap_or(0)
+    }
+
+    #[test]
+    fn the_extras_divide_as_their_owner_does_in_every_short_gap() {
+        // (text, whether the parse has a child there, whether that is an extra)
+        let parts = [(" ", false, false), ("\n", false, false), ("\u{b}", false, false), ("/*c*/", true, true), ("/*c\n*/", true, true), ("#c\n", true, true), (",", true, false), ("", true, false), ("\n", true, false)];
+        let sibling = |start: usize, end: usize, holder: bool, entry: bool| crate::trivia_table::Sibling { span: crate::types::Span { start: u32::try_from(start).unwrap(), end: u32::try_from(end).unwrap() }, holder, entry, count: false, fixed: false };
+        let mut apart = 0;
+        for length in 0..=5u32 {
+            for mut gap in 0..parts.len().pow(length) {
+                let (mut source, mut siblings) = (String::from("a"), vec![sibling(0, 1, true, false)]);
+                for _ in 0..length {
+                    let (text, child, extra) = parts[gap % parts.len()];
+                    gap /= parts.len();
+                    if child {
+                        siblings.push(sibling(source.len(), source.len() + text.len(), false, extra));
+                    }
+                    source.push_str(text);
+                }
+                siblings.push(sibling(source.len(), source.len() + 1, true, false));
+                source.push('b');
+                let widest = u32::try_from(widest_run_between_owned_extras(&source, &siblings)).unwrap();
+                let expected = (widest >= 2).then(|| crate::classify::GeometryGap { breaks: widest, spaces: 0 }.kind());
+                let (from, to) = (siblings[0].span.end, siblings[siblings.len() - 1].span.start);
+                let between = siblings[1..siblings.len() - 1].iter().map(|sibling| (sibling.span, sibling.entry));
+                assert_eq!(sets_apart(source.as_bytes(), from, to, between), expected, "{source:?} with {siblings:?}");
+                apart += u32::from(expected.is_some());
+            }
+        }
+        assert!(apart > 1000, "{apart} gaps hold a blank line");
+    }
+
+    #[test]
+    fn a_token_that_is_a_line_break_counts_as_one() {
+        let end = |start: u32, end: u32| (crate::types::Span { start, end }, false);
+        assert!(sets_apart(b"a()\n\nb()", 3, 5, [end(3, 4)]).is_some(), "go's statement end");
+        assert!(sets_apart(b"a()\n\nb()", 3, 5, [end(3, 5)]).is_some(), "one that takes the whole run");
+        assert!(sets_apart(b"a()\nb()", 3, 4, [end(3, 4)]).is_none());
+        let comment = |start: u32, end: u32| (crate::types::Span { start, end }, true);
+        assert!(sets_apart(b"a() // c\n\nb()", 3, 10, [comment(4, 8), end(8, 9)]).is_some(), "past a trailing comment");
+        assert!(sets_apart(b"a()\n// c\n\nb()", 3, 10, [end(3, 4), comment(4, 8)]).is_none(), "a comment past it leads the next item");
+    }
+
+    #[test]
+    fn a_child_between_two_items_is_skipped_whole_and_one_inside_an_extra_is_the_extras() {
+        let child = |start: u32, end: u32| (crate::types::Span { start, end }, false);
+        assert!(sets_apart(b"a x\n\ny b", 1, 7, [child(2, 6)]).is_none(), "a blank line inside another slot's node");
+        let comment = (crate::types::Span { start: 2, end: 7 }, true);
+        assert!(sets_apart(b"a /// c /* d */\n\nb", 1, 17, [comment, child(5, 7), (crate::types::Span { start: 8, end: 15 }, true)]).is_some(), "a part of the first comment is no token between");
+    }
+
+    #[test]
     fn a_separator_or_an_extra_ending_its_row_counts_as_the_gap_does() {
         assert!(apart("f(a,\n\n  b)", "a", "b)", &[]));
         assert!(apart("a\n\nb", "a", "b", &[]));
         assert!(!apart("a\n, b", "a", "b", &[]));
         assert!(apart("a # t\n\nb", "a", "b", &["# t\n"]));
         assert!(!apart("a # t\nb", "a", "b", &["# t\n"]));
+    }
+
+    #[test]
+    fn a_blank_line_after_an_extra_past_the_separator_is_that_extra_s() {
+        assert!(!apart("a, // c\n\nb", "a", "b", &["// c"]));
+        assert!(!apart("a, /* c */ // d\n\nb", "a", "b", &["/* c */", "// d"]));
+        assert!(!apart("a /* t */, // c\n\nb", "a", "b", &["/* t */", "// c"]));
+        assert!(apart("a /* t */,\n\nb", "a", "b", &["/* t */"]));
+        assert!(apart("a,\n\n// c\n\nb", "a", "b", &["// c"]));
     }
 
     #[test]

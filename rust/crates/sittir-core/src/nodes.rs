@@ -244,6 +244,17 @@ pub trait Nodes<'t> {
         let _ = (holder, side, arm);
         None
     }
+
+    /// The unit at the edge of `holder` on `side`, `placed` being the child
+    /// `edge` gives there: a child `holder` keeps as its kind alone, which has
+    /// no place in the source (`is_unit`) and so is no `edge`, where the
+    /// render body of `holder` writes nothing between it and that edge. None
+    /// for a tree, each of whose nodes has a place.
+    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Option<Kid> {
+        let _ = (holder, side, placed);
+        None
+    }
+
     /// Whether the node at `index` is a unit its holder's cell or flag names,
     /// with no row of its own.
     fn is_unit(&mut self, index: NodeIndex) -> bool {
@@ -582,6 +593,11 @@ impl<'t> Nodes<'t> for Navigation<'t> {
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Option<KindId> {
         self.nodes().edge_token(holder, side, arm)
     }
+
+    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Option<Kid> {
+        self.nodes().edge_unit(holder, side, placed)
+    }
+
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         self.nodes().is_unit(index)
     }
