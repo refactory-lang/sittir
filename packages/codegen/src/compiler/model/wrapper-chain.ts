@@ -269,9 +269,16 @@ function isListHop(nodeMap: NodeMap, chain: WrapperChain, hop: number): boolean 
 	return storageNodeOf(nodeMap.nodes.get(chain.storage[hop]!)) instanceof AssembledList || isMultiple(chain.slots[hop]!);
 }
 
+export function wholeHops(chain: WrapperChain, nodeMap: NodeMap, from = 0): readonly number[] {
+	const list = chain.storage.findIndex((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
+	return chain.storage.flatMap((_, hop) => (hop > from && (list < 0 || hop <= list) ? [hop] : []));
+}
+
 export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0): string {
 	const builder = (kind: string): string => `${factoryScope}${nodeMap.nodes.get(kind)!.rawFactoryName}`;
+	const kindId = (hop: number): string => `TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}`;
 	const rest = chain.storage.some((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
+	const givenWhole = new Set(wholeHops(chain, nodeMap, from));
 	const wrapped = (from: number, seed: string, listed: boolean): string => {
 		let expr = seed;
 		let list = listed;
@@ -281,8 +288,9 @@ export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScop
 				expr = `(${make} as unknown as (...items: never[]) => never)(...(${expr} as never[]))`;
 				list = false;
 			} else {
-				expr = list ? `${expr}.map((item) => wrapHoisted(item, ${make}, TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}))` : `${make}(${expr})`;
+				expr = list ? `${expr}.map((item) => wrapHoisted(item, ${make}, ${kindId(hop)}))` : `${make}(${expr})`;
 			}
+			if (givenWhole.has(hop)) expr = `(isNodeOfKind(v, ${kindId(hop)}) ? (v as never) : ${expr})`;
 		}
 		return expr;
 	};

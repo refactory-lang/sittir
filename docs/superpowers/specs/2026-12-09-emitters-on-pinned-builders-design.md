@@ -120,7 +120,7 @@ Whether those rebuilds work on files this large isn't checked.
 ### Type checks
 
 - **Emitters type-check against the pinned declarations** (`scratchpad/pinned-types/tsconfig.json`, which `sittir bootstrap` writes), not the workspace's, as the portable emitter does. One red case per pinned grammar proves the check binds: a misspelled slot is a type error.
-- **Emit input types are plain data:** strings, numbers, booleans, arrays and plain objects. They're declared in modules that import nothing from `@sittir/*`, so they type-check the same under the workspace and the pinned configuration.
+- **Emit input types are plain data:** strings, numbers, booleans, arrays and plain objects. Their modules take shared types only from what both type programs read from the workspace: codegen itself, `@sittir/model`, and the declaration files listed for emitter inputs, such as `@sittir/types/portable-build`. So an emitter and the code that fills its input see one declaration. Any other `@sittir/*` type is the pinned build's in the pinned check, so it serves only for a value the emitter writes out as it comes.
 
 ### Facts that come from emitted text today
 

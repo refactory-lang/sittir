@@ -1,4 +1,4 @@
-import type { EnumItem, InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import type { EnumItem, ExportStarItem, ImportItem, InterfaceItem, NamespaceImportItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesEmitInput, TypesItem } from '../inputs/types.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
@@ -66,9 +66,10 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
 		return t.exportStatementDefaultDeclaration({ content: t.enumDeclaration({ name: item.name, body: first === undefined ? t.enumBody() : t.enumBody(t.enumBodyElements({ delimiter: 0 }, first, ...rest)) }) });
 	};
-	const { id, dot, num, str, ret, doc, typeRef } = codeKit(t);
-	const leading = (node: { readonly $trivia: { leading(...comments: (ReturnType<B['comment']['line']> | ReturnType<typeof doc>)[]): unknown } }, lines: readonly string[] | undefined, text: string | undefined): unknown => {
-		const comments = [...(lines ?? []).map((line) => t.comment.line(` ${line}`)), ...(text === undefined ? [] : [doc(text)])];
+	const { id, dot, num, str, ret, doc, typeRef, header, imported, typeImported, specifier, renamed } = codeKit(t);
+	type Trivia = { readonly $trivia: { leading(...comments: (ReturnType<B['comment']['line']> | ReturnType<typeof doc>)[]): unknown } };
+	const leading = (node: Trivia, lines: readonly string[] | undefined, text: string | undefined, preface: readonly ReturnType<B['comment']['line']>[] = []): unknown => {
+		const comments = [...preface, ...(lines ?? []).map((line) => t.comment.line(` ${line}`)), ...(text === undefined ? [] : [doc(text)])];
 		return comments.length === 0 ? node : node.$trivia.leading(...comments);
 	};
 	const lookupTable = (item: LookupTableItem) => {
@@ -77,8 +78,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 			kind: 'const',
 			declarators: [t.variableDeclaratorPlain({ name: item.name, type: t.typeAnnotation(typeRef('ReadonlyMap', 'number', 'string')), value: t.newExpression({ function: 'Map', arguments: t.arguments(t.array(...entries)) }) })]
 		});
-		const exported = t.exportStatementDefaultDeclaration({ content: table });
-		return item.doc === undefined ? exported : exported.$trivia.leading(doc(item.doc));
+		return t.exportStatementDefaultDeclaration({ content: table });
 	};
 	const kindNameReader = (item: KindNameReaderItem) => {
 		const cases = item.cases.map((entry) => t.switchCase({ labels: str(entry.name), statements: [ret(kindValue(entry.ref))] }));
@@ -95,23 +95,37 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const kindValue = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const member = (item: NamespaceMember): unknown => leading((item.kind === 'typeAlias' ? alias(item) : item.kind === 'interface' ? declaredInterface(item) : namespace(item)) as never, undefined, item.doc);
 	const namespace = (item: NamespaceItem): unknown => exportedWhen(item.exported, t.internalModule({ name: item.name, body: t.statementBlock(...(item.members.map(member) as never[])) }));
-	const statementsOf = (item: TypesItem): readonly unknown[] => {
+	const importOf = (item: ImportItem, preface: readonly ReturnType<B['comment']['line']>[]) => {
+		const [first, ...rest] = item.specifiers.map((spec) => (spec.local === undefined ? specifier(spec.name) : renamed(spec.name, spec.local)));
+		const statement = (item.typeOnly ? typeImported : imported)(item.source, first!, ...rest);
+		if (item.reexport !== true) return [leading(statement as never, undefined, undefined, preface)];
+		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier({ name: spec.name }));
+		return [leading(statement as never, undefined, undefined, preface), t.exportStatementDefaultFrom.clauseFrom({ exportClause: t.exportClause(head!, ...others), source: str(item.source) })];
+	};
+	const namespaceImportOf = (item: NamespaceImportItem) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: t.importClause(t.namespaceImport({ name: item.name })), source: str(item.source) });
+	const exportStarOf = (item: ExportStarItem) => t.exportStatementDefaultFrom.starFrom({ typeOnly: true, content: str(item.source) });
+	const statementsOf = (item: TypesItem, preface: readonly ReturnType<B['comment']['line']>[]): readonly unknown[] => {
 		switch (item.kind) {
-			case 'verbatim':
-				return [...read(item.text)];
+			case 'import':
+				return importOf(item, preface);
+			case 'namespaceImport':
+				return [leading(namespaceImportOf(item) as never, undefined, undefined, preface)];
+			case 'exportStar':
+				return [leading(exportStarOf(item) as never, undefined, undefined, preface)];
 			case 'typeAlias':
-				return [leading(alias(item) as never, item.comment, item.doc)];
+				return [leading(alias(item) as never, item.comment, item.doc, preface)];
 			case 'interface':
-				return [leading(declaredInterface(item) as never, item.comment, item.doc)];
+				return [leading(declaredInterface(item) as never, item.comment, item.doc, preface)];
 			case 'enum':
-				return [leading(enumeration(item) as never, item.comment, undefined)];
+				return [leading(enumeration(item) as never, item.comment, undefined, preface)];
 			case 'namespace':
-				return [leading(namespace(item) as never, item.comment, item.doc)];
+				return [leading(namespace(item) as never, item.comment, item.doc, preface)];
 			case 'lookupTable':
-				return [leading(lookupTable(item) as never, item.comment, undefined)];
+				return [leading(lookupTable(item) as never, item.comment, item.doc, preface)];
 			case 'kindNameReader':
-				return [leading(kindNameReader(item) as never, item.comment, undefined)];
+				return [leading(kindNameReader(item) as never, item.comment, undefined, preface)];
 		}
 	};
-	return { root: t.program({ statements: input.items.flatMap(statementsOf) as Statements }), diagnostics: [] };
+	const statements = input.items.flatMap((item, index) => statementsOf(item, index === 0 ? [header()] : []));
+	return { root: t.program({ statements: statements as Statements }), diagnostics: [] };
 }
