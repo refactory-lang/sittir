@@ -55,6 +55,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'arrayType':
 			return locations(type.element, top, context);
 		case 'restType':
+		case 'tupleParameter':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
@@ -258,6 +259,12 @@ describe('the coercer module input', async () => {
 	it('holds each field resolver as an item', () => {
 		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
 		expect(text.match(/^export function \w+\(value: T\.\w+\.LooseConfig\[.*$/gm) ?? []).toEqual([]);
+	});
+
+	it('leaves only fold coercers, whose result is still text, as text', () => {
+		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
+		const signatures = text.match(/^export function coerce\w+[<(].*$/gm) ?? [];
+		expect(signatures.filter((line) => !/FoldBuilt<|\): ReturnType<typeof F\.\w+> \{$|unknown\[\]|\(\.\.\.input: T\./.test(line)).slice(0, 8)).toEqual([]);
 	});
 
 	it('holds each coercer signature as an item, with no type text from any helper', () => {

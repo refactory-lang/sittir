@@ -9469,7 +9469,15 @@ export function resolveIntegerLiteralDecimal_suffix(
 }
 
 export function coerceToIntegerLiteralDecimal<const I extends T.IntegerLiteralDecimal.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.IntegerLiteralDecimal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLiteralDecimal.Loose>
 ): ReturnType<typeof F.buildIntegerLiteralDecimal>;
 
 export function coerceToIntegerLiteralDecimal(
@@ -9504,7 +9512,15 @@ export function resolveIntegerLiteralHex_suffix(
 }
 
 export function coerceToIntegerLiteralHex<const I extends T.IntegerLiteralHex.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.IntegerLiteralHex.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLiteralHex.Loose>
 ): ReturnType<typeof F.buildIntegerLiteralHex>;
 
 export function coerceToIntegerLiteralHex(
@@ -9539,7 +9555,15 @@ export function resolveIntegerLiteralBinary_suffix(
 }
 
 export function coerceToIntegerLiteralBinary<const I extends T.IntegerLiteralBinary.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.IntegerLiteralBinary.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLiteralBinary.Loose>
 ): ReturnType<typeof F.buildIntegerLiteralBinary>;
 
 export function coerceToIntegerLiteralBinary(
@@ -9574,7 +9598,15 @@ export function resolveIntegerLiteralOctal_suffix(
 }
 
 export function coerceToIntegerLiteralOctal<const I extends T.IntegerLiteralOctal.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.IntegerLiteralOctal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLiteralOctal.Loose>
 ): ReturnType<typeof F.buildIntegerLiteralOctal>;
 
 export function coerceToIntegerLiteralOctal(

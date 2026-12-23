@@ -13369,7 +13369,15 @@ export function resolveRealLiteralArm1_content(
 
 export function coerceToRealLiteralArm1<const I extends T.RealLiteralArm1.Loose>(
 	input: I &
-		NumericInput<I, false, { integer: true; fraction: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				fraction: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.RealLiteralArm1.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm1>;
 
@@ -13427,7 +13435,16 @@ export function resolveRealLiteralArm2_content(
 }
 
 export function coerceToRealLiteralArm2<const I extends T.RealLiteralArm2.Loose>(
-	input: I & NumericInput<I, false, { fraction: true; exponent: true }> & RefuseUndeclared<I, T.RealLiteralArm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				fraction: true;
+				exponent: true;
+			}
+		> &
+		RefuseUndeclared<I, T.RealLiteralArm2.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm2>;
 
 export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnType<typeof F.buildRealLiteralArm2> {
@@ -13483,7 +13500,16 @@ export function resolveRealLiteralArm3_content(
 }
 
 export function coerceToRealLiteralArm3<const I extends T.RealLiteralArm3.Loose>(
-	input: I & NumericInput<I, false, { integer: true; exponent: true }> & RefuseUndeclared<I, T.RealLiteralArm3.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				exponent: true;
+			}
+		> &
+		RefuseUndeclared<I, T.RealLiteralArm3.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm3>;
 
 export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnType<typeof F.buildRealLiteralArm3> {
@@ -13519,7 +13545,15 @@ export function resolveRealLiteralArm4_content(
 }
 
 export function coerceToRealLiteralArm4<const I extends T.RealLiteralArm4.Loose>(
-	input: I & NumericInput<I, undefined, { integer: true }> & RefuseUndeclared<I, T.RealLiteralArm4.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				integer: true;
+			}
+		> &
+		RefuseUndeclared<I, T.RealLiteralArm4.Loose>
 ): ReturnType<typeof F.buildRealLiteralArm4>;
 
 export function coerceToRealLiteralArm4(input: T.RealLiteralArm4.Loose): ReturnType<typeof F.buildRealLiteralArm4> {

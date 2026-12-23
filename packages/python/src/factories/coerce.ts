@@ -7159,7 +7159,15 @@ export function coerceToIntegerHexLong<
 	const I extends T.IntegerHexLong.Loose,
 	const O extends T.IntegerHexLong.Options | undefined = T.IntegerHexLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexLong.Loose>,
 	options: O
 ): WithSpelling<
 	WithSpelling<
@@ -7175,7 +7183,15 @@ export function coerceToIntegerHexLong<
 	const I extends T.IntegerHexLong.Loose,
 	const _O extends T.IntegerHexLong.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexLong.Loose>,
 	options?: undefined
 ): WithSpelling<
 	WithSpelling<
@@ -7191,7 +7207,15 @@ export function coerceToIntegerHexLong<
 	const I extends T.IntegerHexLong.Loose,
 	const O extends T.IntegerHexLong.Options | undefined = T.IntegerHexLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexLong.Loose>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7207,7 +7231,14 @@ export function coerceToIntegerHexLong<
 	const I extends T.IntegerHexLong.Loose,
 	const O extends T.IntegerHexLong.Options | undefined = T.IntegerHexLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7285,7 +7316,15 @@ export function coerceToIntegerHexPlain<
 	const I extends T.IntegerHexPlain.Loose,
 	const O extends T.IntegerHexPlain.Options | undefined = T.IntegerHexPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerHexPlain>,
@@ -7297,7 +7336,15 @@ export function coerceToIntegerHexPlain<
 	const I extends T.IntegerHexPlain.Loose,
 	const _O extends T.IntegerHexPlain.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerHexPlain>,
@@ -7309,7 +7356,15 @@ export function coerceToIntegerHexPlain<
 	const I extends T.IntegerHexPlain.Loose,
 	const O extends T.IntegerHexPlain.Options | undefined = T.IntegerHexPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerHexPlain.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerHexPlain>,
@@ -7321,7 +7376,14 @@ export function coerceToIntegerHexPlain<
 	const I extends T.IntegerHexPlain.Loose,
 	const O extends T.IntegerHexPlain.Options | undefined = T.IntegerHexPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerHexPlain>,
@@ -7377,7 +7439,15 @@ export function coerceToIntegerOctalLong<
 	const I extends T.IntegerOctalLong.Loose,
 	const O extends T.IntegerOctalLong.Options | undefined = T.IntegerOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
 	options: O
 ): WithSpelling<
 	WithSpelling<
@@ -7393,7 +7463,15 @@ export function coerceToIntegerOctalLong<
 	const I extends T.IntegerOctalLong.Loose,
 	const _O extends T.IntegerOctalLong.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
 	options?: undefined
 ): WithSpelling<
 	WithSpelling<
@@ -7409,7 +7487,15 @@ export function coerceToIntegerOctalLong<
 	const I extends T.IntegerOctalLong.Loose,
 	const O extends T.IntegerOctalLong.Options | undefined = T.IntegerOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalLong.Loose>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7425,7 +7511,14 @@ export function coerceToIntegerOctalLong<
 	const I extends T.IntegerOctalLong.Loose,
 	const O extends T.IntegerOctalLong.Options | undefined = T.IntegerOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7503,7 +7596,15 @@ export function coerceToIntegerOctalPlain<
 	const I extends T.IntegerOctalPlain.Loose,
 	const O extends T.IntegerOctalPlain.Options | undefined = T.IntegerOctalPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7515,7 +7616,15 @@ export function coerceToIntegerOctalPlain<
 	const I extends T.IntegerOctalPlain.Loose,
 	const _O extends T.IntegerOctalPlain.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7527,7 +7636,15 @@ export function coerceToIntegerOctalPlain<
 	const I extends T.IntegerOctalPlain.Loose,
 	const O extends T.IntegerOctalPlain.Options | undefined = T.IntegerOctalPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerOctalPlain.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7539,7 +7656,14 @@ export function coerceToIntegerOctalPlain<
 	const I extends T.IntegerOctalPlain.Loose,
 	const O extends T.IntegerOctalPlain.Options | undefined = T.IntegerOctalPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerOctalPlain>,
@@ -7595,7 +7719,15 @@ export function coerceToIntegerBinaryLong<
 	const I extends T.IntegerBinaryLong.Loose,
 	const O extends T.IntegerBinaryLong.Options | undefined = T.IntegerBinaryLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
 	options: O
 ): WithSpelling<
 	WithSpelling<
@@ -7611,7 +7743,15 @@ export function coerceToIntegerBinaryLong<
 	const I extends T.IntegerBinaryLong.Loose,
 	const _O extends T.IntegerBinaryLong.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
 	options?: undefined
 ): WithSpelling<
 	WithSpelling<
@@ -7627,7 +7767,15 @@ export function coerceToIntegerBinaryLong<
 	const I extends T.IntegerBinaryLong.Loose,
 	const O extends T.IntegerBinaryLong.Options | undefined = T.IntegerBinaryLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryLong.Loose>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7643,7 +7791,14 @@ export function coerceToIntegerBinaryLong<
 	const I extends T.IntegerBinaryLong.Loose,
 	const O extends T.IntegerBinaryLong.Options | undefined = T.IntegerBinaryLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	WithSpelling<
@@ -7721,7 +7876,15 @@ export function coerceToIntegerBinaryPlain<
 	const I extends T.IntegerBinaryPlain.Loose,
 	const O extends T.IntegerBinaryPlain.Options | undefined = T.IntegerBinaryPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7733,7 +7896,15 @@ export function coerceToIntegerBinaryPlain<
 	const I extends T.IntegerBinaryPlain.Loose,
 	const _O extends T.IntegerBinaryPlain.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7745,7 +7916,15 @@ export function coerceToIntegerBinaryPlain<
 	const I extends T.IntegerBinaryPlain.Loose,
 	const O extends T.IntegerBinaryPlain.Options | undefined = T.IntegerBinaryPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerBinaryPlain.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7757,7 +7936,14 @@ export function coerceToIntegerBinaryPlain<
 	const I extends T.IntegerBinaryPlain.Loose,
 	const O extends T.IntegerBinaryPlain.Options | undefined = T.IntegerBinaryPlain.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerBinaryPlain>,
@@ -7813,7 +7999,15 @@ export function coerceToIntegerLegacyOctalLong<
 	const I extends T.IntegerLegacyOctalLong.Loose,
 	const O extends T.IntegerLegacyOctalLong.Options | undefined = T.IntegerLegacyOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7825,7 +8019,15 @@ export function coerceToIntegerLegacyOctalLong<
 	const I extends T.IntegerLegacyOctalLong.Loose,
 	const _O extends T.IntegerLegacyOctalLong.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7837,7 +8039,15 @@ export function coerceToIntegerLegacyOctalLong<
 	const I extends T.IntegerLegacyOctalLong.Loose,
 	const O extends T.IntegerLegacyOctalLong.Options | undefined = T.IntegerLegacyOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLegacyOctalLong.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7849,7 +8059,14 @@ export function coerceToIntegerLegacyOctalLong<
 	const I extends T.IntegerLegacyOctalLong.Loose,
 	const O extends T.IntegerLegacyOctalLong.Options | undefined = T.IntegerLegacyOctalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -7902,7 +8119,15 @@ export function resolveIntegerLegacyOctalPlain_content(
 }
 
 export function coerceToIntegerLegacyOctalPlain<const I extends T.IntegerLegacyOctalPlain.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerLegacyOctalPlain.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerLegacyOctalPlain.Loose>
 ): ReturnType<typeof F.buildIntegerLegacyOctalPlain>;
 
 export function coerceToIntegerLegacyOctalPlain(
@@ -7937,7 +8162,15 @@ export function coerceToIntegerDecimalLong<
 	const I extends T.IntegerDecimalLong.Loose,
 	const O extends T.IntegerDecimalLong.Options | undefined = T.IntegerDecimalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7949,7 +8182,15 @@ export function coerceToIntegerDecimalLong<
 	const I extends T.IntegerDecimalLong.Loose,
 	const _O extends T.IntegerDecimalLong.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7961,7 +8202,15 @@ export function coerceToIntegerDecimalLong<
 	const I extends T.IntegerDecimalLong.Loose,
 	const O extends T.IntegerDecimalLong.Options | undefined = T.IntegerDecimalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.IntegerDecimalLong.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -7973,7 +8222,14 @@ export function coerceToIntegerDecimalLong<
 	const I extends T.IntegerDecimalLong.Loose,
 	const O extends T.IntegerDecimalLong.Options | undefined = T.IntegerDecimalLong.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -8076,7 +8332,15 @@ export function resolveFloatPoint_imaginary(
 
 export function coerceToFloatPoint<const I extends T.FloatPoint.Loose>(
 	input: I &
-		NumericInput<I, false, { integer: true; fraction: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				fraction: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.FloatPoint.Loose>,
 	options?: T.FloatPoint.Options
 ): ReturnType<typeof F.buildFloatPoint>;
@@ -8154,7 +8418,15 @@ export function resolveFloatLeadingPoint_imaginary(
 
 export function coerceToFloatLeadingPoint<const I extends T.FloatLeadingPoint.Loose>(
 	input: I &
-		NumericInput<I, false, { integer: true; fraction: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				fraction: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.FloatLeadingPoint.Loose>,
 	options?: T.FloatLeadingPoint.Options
 ): ReturnType<typeof F.buildFloatLeadingPoint>;
@@ -8223,7 +8495,16 @@ export function resolveFloatScientific_imaginary(
 }
 
 export function coerceToFloatScientific<const I extends T.FloatScientific.Loose>(
-	input: I & NumericInput<I, false, { integer: true; exponent: true }> & RefuseUndeclared<I, T.FloatScientific.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				exponent: true;
+			}
+		> &
+		RefuseUndeclared<I, T.FloatScientific.Loose>,
 	options?: T.FloatScientific.Options
 ): ReturnType<typeof F.buildFloatScientific>;
 
@@ -8369,7 +8650,15 @@ export function resolveEscapeSequenceOctal_content(
 }
 
 export function coerceToEscapeSequenceOctal<const I extends T.EscapeSequenceOctal.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.EscapeSequenceOctal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.EscapeSequenceOctal.Loose>
 ): ReturnType<typeof F.buildEscapeSequenceOctal>;
 
 export function coerceToEscapeSequenceOctal(

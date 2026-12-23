@@ -5479,7 +5479,15 @@ export function resolveEscapeSequence_content(
 }
 
 export function coerceToEscapeSequence<const I extends T.EscapeSequence.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.EscapeSequence.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.EscapeSequence.Loose>
 ): ReturnType<typeof F.buildEscapeSequence>;
 
 export function coerceToEscapeSequence(input: T.EscapeSequence.Loose): ReturnType<typeof F.buildEscapeSequence> {
@@ -9772,7 +9780,15 @@ export function coerceToNumberHex<
 	const I extends T.NumberHex.Loose,
 	const O extends T.NumberHex.Options | undefined = T.NumberHex.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberHex.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberHex.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberHex>,
@@ -9784,7 +9800,15 @@ export function coerceToNumberHex<
 	const I extends T.NumberHex.Loose,
 	const _O extends T.NumberHex.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberHex.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberHex.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberHex>,
@@ -9796,7 +9820,15 @@ export function coerceToNumberHex<
 	const I extends T.NumberHex.Loose,
 	const O extends T.NumberHex.Options | undefined = T.NumberHex.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberHex.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberHex.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberHex>,
@@ -9808,7 +9840,14 @@ export function coerceToNumberHex<
 	const I extends T.NumberHex.Loose,
 	const O extends T.NumberHex.Options | undefined = T.NumberHex.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberHex>,
@@ -9884,7 +9923,15 @@ export function resolveNumberFloatPoint_exponent(
 
 export function coerceToNumberFloatPoint<const I extends T.NumberFloatPoint.Loose>(
 	input: I &
-		NumericInput<I, false, { integer: true; fraction: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				fraction: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.NumberFloatPoint.Loose>,
 	options?: T.NumberFloatPoint.Options
 ): ReturnType<typeof F.buildNumberFloatPoint>;
@@ -9947,7 +9994,14 @@ export function resolveNumberFloatLeadingPoint_exponent(
 
 export function coerceToNumberFloatLeadingPoint<const I extends T.NumberFloatLeadingPoint.Loose>(
 	input: I &
-		NumericInput<I, false, { fraction: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				fraction: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.NumberFloatLeadingPoint.Loose>,
 	options?: T.NumberFloatLeadingPoint.Options
 ): ReturnType<typeof F.buildNumberFloatLeadingPoint>;
@@ -10013,7 +10067,14 @@ export function resolveNumberFloatScientific_exponent(
 
 export function coerceToNumberFloatScientific<const I extends T.NumberFloatScientific.Loose>(
 	input: I &
-		NumericInput<I, false, { integer: true; exponent: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				integer: true;
+				exponent: true;
+			}
+		> &
 		RefuseUndeclared<I, T.NumberFloatScientific.Loose>,
 	options?: T.NumberFloatScientific.Options
 ): ReturnType<typeof F.buildNumberFloatScientific>;
@@ -10064,7 +10125,15 @@ export function resolveNumberLegacyOctal_content(
 }
 
 export function coerceToNumberLegacyOctal<const I extends T.NumberLegacyOctal.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberLegacyOctal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberLegacyOctal.Loose>
 ): ReturnType<typeof F.buildNumberLegacyOctal>;
 
 export function coerceToNumberLegacyOctal(
@@ -10107,7 +10176,15 @@ export function coerceToNumberBinary<
 	const I extends T.NumberBinary.Loose,
 	const O extends T.NumberBinary.Options | undefined = T.NumberBinary.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBinary.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBinary.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberBinary>,
@@ -10119,7 +10196,15 @@ export function coerceToNumberBinary<
 	const I extends T.NumberBinary.Loose,
 	const _O extends T.NumberBinary.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBinary.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBinary.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberBinary>,
@@ -10131,7 +10216,15 @@ export function coerceToNumberBinary<
 	const I extends T.NumberBinary.Loose,
 	const O extends T.NumberBinary.Options | undefined = T.NumberBinary.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBinary.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBinary.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberBinary>,
@@ -10143,7 +10236,14 @@ export function coerceToNumberBinary<
 	const I extends T.NumberBinary.Loose,
 	const O extends T.NumberBinary.Options | undefined = T.NumberBinary.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberBinary>,
@@ -10199,7 +10299,15 @@ export function coerceToNumberOctal<
 	const I extends T.NumberOctal.Loose,
 	const O extends T.NumberOctal.Options | undefined = T.NumberOctal.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberOctal.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberOctal.Loose>,
 	options: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberOctal>,
@@ -10211,7 +10319,15 @@ export function coerceToNumberOctal<
 	const I extends T.NumberOctal.Loose,
 	const _O extends T.NumberOctal.Options | undefined = undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberOctal.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberOctal.Loose>,
 	options?: undefined
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberOctal>,
@@ -10223,7 +10339,15 @@ export function coerceToNumberOctal<
 	const I extends T.NumberOctal.Loose,
 	const O extends T.NumberOctal.Options | undefined = T.NumberOctal.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberOctal.Loose>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberOctal.Loose>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberOctal>,
@@ -10235,7 +10359,14 @@ export function coerceToNumberOctal<
 	const I extends T.NumberOctal.Loose,
 	const O extends T.NumberOctal.Options | undefined = T.NumberOctal.Options | undefined
 >(
-	input: I & NumericInput<I, true, { content: true }>,
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		>,
 	options?: O
 ): WithSpelling<
 	ReturnType<typeof F.buildNumberOctal>,
@@ -10288,7 +10419,15 @@ export function resolveNumberBigintHex_content(
 }
 
 export function coerceToNumberBigintHex<const I extends T.NumberBigintHex.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBigintHex.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBigintHex.Loose>
 ): ReturnType<typeof F.buildNumberBigintHex>;
 
 export function coerceToNumberBigintHex(input: T.NumberBigintHex.Loose): ReturnType<typeof F.buildNumberBigintHex> {
@@ -10315,7 +10454,15 @@ export function resolveNumberBigintBinary_content(
 }
 
 export function coerceToNumberBigintBinary<const I extends T.NumberBigintBinary.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBigintBinary.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBigintBinary.Loose>
 ): ReturnType<typeof F.buildNumberBigintBinary>;
 
 export function coerceToNumberBigintBinary(
@@ -10345,7 +10492,15 @@ export function resolveNumberBigintOctal_content(
 }
 
 export function coerceToNumberBigintOctal<const I extends T.NumberBigintOctal.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBigintOctal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBigintOctal.Loose>
 ): ReturnType<typeof F.buildNumberBigintOctal>;
 
 export function coerceToNumberBigintOctal(
@@ -10375,7 +10530,15 @@ export function resolveNumberBigintDecimal_content(
 }
 
 export function coerceToNumberBigintDecimal<const I extends T.NumberBigintDecimal.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.NumberBigintDecimal.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.NumberBigintDecimal.Loose>
 ): ReturnType<typeof F.buildNumberBigintDecimal>;
 
 export function coerceToNumberBigintDecimal(

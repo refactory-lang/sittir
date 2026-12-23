@@ -49,6 +49,7 @@ export const tupleType = (elements: readonly TypeExpression[]): TypeExpression =
 
 export const restType = (type: TypeExpression): TypeExpression => ({ kind: 'restType', type });
 
+export const tupleParameter = (name: string, type: TypeExpression, marks: { readonly optional?: boolean; readonly rest?: boolean } = {}): TypeExpression => ({ kind: 'tupleParameter', name, type, ...(marks.optional === true ? { optional: true } : {}), ...(marks.rest === true ? { rest: true } : {}) });
 export function readonlyType(type: TypeExpression): TypeExpression {
 	if (type.kind !== 'arrayType' && type.kind !== 'tupleType') throw new Error(`a readonly type holds an array or a tuple, not a ${type.kind}`);
 	return { kind: 'readonlyType', type };
@@ -94,6 +95,7 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'tupleType':
 			return type.elements;
 		case 'restType':
+		case 'tupleParameter':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
@@ -138,6 +140,7 @@ export function replaceTypeIdentifiers(type: TypeExpression, replace: (name: str
 		case 'tupleType':
 			return { ...type, elements: type.elements.map(again) };
 		case 'restType':
+		case 'tupleParameter':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
@@ -235,6 +238,8 @@ export function printTypeExpression(type: TypeExpression): string {
 			return `[${type.elements.map(printTypeExpression).join(', ')}]`;
 		case 'restType':
 			return `...${printTypeExpression(type.type)}`;
+		case 'tupleParameter':
+			return `${type.rest === true ? '...' : ''}${type.name}${type.optional === true ? '?' : ''}: ${printTypeExpression(type.type)}`;
 		case 'keyofType':
 			return `keyof ${grouped(type.type)}`;
 		case 'typeofType':

@@ -3,7 +3,7 @@ import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { formatSource } from '../../../run-codegen.ts';
 import type { TypeExpression } from '../../inputs/type-expression.ts';
 import type { FunctionItem, InterfaceItem, TypesEmitInput } from '../../inputs/types.ts';
-import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType, indexedObjectType } from '../../type-expression.ts';
+import { computedPropertyName, genericType, intersectionType, literalType, objectType, propertyName, qualifiedIdentifier, typeIdentifier, unionType, verbatimType, printTypeExpression, arrayType, readonlyType, tupleType, restType, verbatimTypeTexts, functionType, predefinedType, parenthesizedType, lookupType, keyofType, typeofType, indexedObjectType, tupleParameter } from '../../type-expression.ts';
 import { callValue, dottedValue, nameValue, objectValue, stringValue, verbatimValue, numberValue } from '../../value-expression.ts';
 import { TypesLines, printItem } from '../../type-items.ts';
 import { emitThroughPin } from './support.ts';
@@ -352,7 +352,9 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 			['Nested', qualifiedIdentifier('T.Node', 'BuildArgs'), 'T.Node.BuildArgs'],
 			['NestedLists', arrayType(readonlyType(arrayType(typeIdentifier('A')))), '(readonly (A)[])[]', '(readonly A[])[]'],
 			['UnionLookup', lookupType(union, literalType('k')), '(A | B)["k"]', "(A | B)['k']"],
-			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]']
+			['Seated',tupleType([restType(arrayType(union)), typeIdentifier('C')]), '[...(A | B)[], C]'],
+			['Labelled', tupleType([tupleParameter('input', union, { optional: true }), tupleParameter('options', typeIdentifier('C'))]), '[input?: A | B, options: C]'],
+			['Trailing', tupleType([tupleParameter('input', typeIdentifier('A')), tupleParameter('options', tupleType([tupleParameter('options', typeIdentifier('C'), { optional: true })]), { rest: true })]), '[input: A, ...options: [options?: C]]']
 		];
 	};
 

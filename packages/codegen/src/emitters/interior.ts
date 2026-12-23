@@ -230,9 +230,9 @@ function numericRefusalArguments(node: AssembledNode, bare: NumberShape | undefi
 	return slots === undefined ? [bareInteger] : [bareInteger, slots];
 }
 
-export function numericInputRefusal(node: AssembledNode, bare: NumberShape | undefined): string | undefined {
+export function numericInputRefusal(node: AssembledNode, bare: NumberShape | undefined): TypeExpression | undefined {
 	const refusal = numericRefusalArguments(node, bare);
-	return refusal === undefined ? undefined : printTypeExpression(genericType('NumericInput', typeIdentifier('I'), ...refusal));
+	return refusal === undefined ? undefined : genericType('NumericInput', typeIdentifier('I'), ...refusal);
 }
 
 export function numericSeatRefusal(node: AssembledNode, nodeMap: NodeMap, surface: 'strict' | 'loose'): NumericArguments | undefined {

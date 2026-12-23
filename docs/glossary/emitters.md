@@ -1599,10 +1599,6 @@ An interior expression wrapped in `refuseSiblingLead` with each sibling's leadin
 
 The registered option slot of each full-form side that is a spelling choice, found through the field the affix names. A spelling slot that is not a registered option throws: the typed alternative has no option to go to.
 
-### `packages/codegen/src/emitters/from.ts::literalUnion`
-
-A list of texts as a TypeScript union of string literal types.
-
 ### `packages/codegen/src/emitters/from.ts::spelledReturnType`
 
 The return type of a coercer with a spelled delimiter: the built node wrapped in `WithSpelling` per spelling slot. The slot's type is the explicit option when `O` carries it, and otherwise `SpelledAffix` over the stamped alternatives with the slot's registered default (`optionDefaultArm`). A spelled closing delimiter throws; no grammar has one.
@@ -15080,3 +15076,8 @@ Everything `src/options.ts` is written from: the label roots, the indent charact
 ### `packages/codegen/src/emitters/pinned/options.ts::emitOptions`
 
 Writes the generated `options.ts` through the pinned builders: the `DerivedOptions` type import, a value import of `Delimiter` only when a label arm is a delimiter, the `./types.js` type imports (`TSKindId` only when a label arm is a kind), the alias re-export, `IndentChar` and `LineEnding` as unions (`never` when empty), `LabelOptions` as nested optional readonly members, and `Options` (with the width flag only when lists may break).
+
+### `packages/codegen/src/emitters/type-expression.ts::tupleParameter`
+
+One labelled member of a tuple type, named for the grammar's `tuple_parameter`: a name, a type, and whether it is optional or a rest. It is valid only as an element of a `tupleType`; a parameter list typed as a tuple (`...input: [input?: I, options?: O]`) is built from these.
+

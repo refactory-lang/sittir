@@ -4540,7 +4540,15 @@ export function resolveEscapeSequenceArm2_content(
 }
 
 export function coerceToEscapeSequenceArm2<const I extends T.EscapeSequenceArm2.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.EscapeSequenceArm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.EscapeSequenceArm2.Loose>
 ): ReturnType<typeof F.buildEscapeSequenceArm2>;
 
 export function coerceToEscapeSequenceArm2(
@@ -4719,7 +4727,15 @@ export function resolveFloatLiteralArm1_content2(
 }
 
 export function coerceToFloatLiteralArm1<const I extends T.FloatLiteralArm1.Loose>(
-	input: I & NumericInput<I, false, { content: true }> & RefuseUndeclared<I, T.FloatLiteralArm1.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.FloatLiteralArm1.Loose>
 ): ReturnType<typeof F.buildFloatLiteralArm1>;
 
 export function coerceToFloatLiteralArm1(input: T.FloatLiteralArm1.Loose): ReturnType<typeof F.buildFloatLiteralArm1> {
@@ -4756,7 +4772,15 @@ export function resolveFloatLiteralArm3_content(
 }
 
 export function coerceToFloatLiteralArm3<const I extends T.FloatLiteralArm3.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.FloatLiteralArm3.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.FloatLiteralArm3.Loose>
 ): ReturnType<typeof F.buildFloatLiteralArm3>;
 
 export function coerceToFloatLiteralArm3(input: T.FloatLiteralArm3.Loose): ReturnType<typeof F.buildFloatLiteralArm3> {
@@ -4871,7 +4895,15 @@ export function resolveImaginaryLiteralArm1_content(
 }
 
 export function coerceToImaginaryLiteralArm1<const I extends T.ImaginaryLiteralArm1.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.ImaginaryLiteralArm1.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm1.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm1>;
 
 export function coerceToImaginaryLiteralArm1(
@@ -4901,7 +4933,15 @@ export function resolveImaginaryLiteralArm2_content(
 }
 
 export function coerceToImaginaryLiteralArm2<const I extends T.ImaginaryLiteralArm2.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.ImaginaryLiteralArm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm2.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm2>;
 
 export function coerceToImaginaryLiteralArm2(
@@ -4931,7 +4971,15 @@ export function resolveImaginaryLiteralArm3_content(
 }
 
 export function coerceToImaginaryLiteralArm3<const I extends T.ImaginaryLiteralArm3.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.ImaginaryLiteralArm3.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm3.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm3>;
 
 export function coerceToImaginaryLiteralArm3(
@@ -4961,7 +5009,15 @@ export function resolveImaginaryLiteralArm4_content(
 }
 
 export function coerceToImaginaryLiteralArm4<const I extends T.ImaginaryLiteralArm4.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.ImaginaryLiteralArm4.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm4.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm4>;
 
 export function coerceToImaginaryLiteralArm4(
@@ -4991,7 +5047,15 @@ export function resolveImaginaryLiteralArm5_content(
 }
 
 export function coerceToImaginaryLiteralArm5<const I extends T.ImaginaryLiteralArm5.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.ImaginaryLiteralArm5.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm5.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm5>;
 
 export function coerceToImaginaryLiteralArm5(
@@ -5019,7 +5083,15 @@ export function resolveImaginaryLiteralArm6_content(
 }
 
 export function coerceToImaginaryLiteralArm6<const I extends T.ImaginaryLiteralArm6.Loose>(
-	input: I & NumericInput<I, false, { content: false }> & RefuseUndeclared<I, T.ImaginaryLiteralArm6.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm6.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm6>;
 
 export function coerceToImaginaryLiteralArm6(
@@ -5045,7 +5117,15 @@ export function resolveImaginaryLiteralArm7_content(
 }
 
 export function coerceToImaginaryLiteralArm7<const I extends T.ImaginaryLiteralArm7.Loose>(
-	input: I & NumericInput<I, false, { content: false }> & RefuseUndeclared<I, T.ImaginaryLiteralArm7.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm7.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm7>;
 
 export function coerceToImaginaryLiteralArm7(
@@ -5071,7 +5151,15 @@ export function resolveImaginaryLiteralArm8_content(
 }
 
 export function coerceToImaginaryLiteralArm8<const I extends T.ImaginaryLiteralArm8.Loose>(
-	input: I & NumericInput<I, false, { content: false }> & RefuseUndeclared<I, T.ImaginaryLiteralArm8.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.ImaginaryLiteralArm8.Loose>
 ): ReturnType<typeof F.buildImaginaryLiteralArm8>;
 
 export function coerceToImaginaryLiteralArm8(
@@ -6434,7 +6522,15 @@ export function resolveRuneLiteralEscapedOctalByte_content(
 }
 
 export function coerceToRuneLiteralEscapedOctalByte<const I extends T.RuneLiteralEscapedOctalByte.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.RuneLiteralEscapedOctalByte.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.RuneLiteralEscapedOctalByte.Loose>
 ): ReturnType<typeof F.buildRuneLiteralEscapedOctalByte>;
 
 export function coerceToRuneLiteralEscapedOctalByte(

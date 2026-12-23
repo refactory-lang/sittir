@@ -42,6 +42,13 @@ export const signatureOf = (t: B, member: PropertySignature, verbatim?: Verbatim
 		type: t.typeAnnotation(typeNodeOf(t, member.type, verbatim))
 	});
 
+const tupleMemberOf = (t: B, member: Extract<TypeExpression, { readonly kind: 'tupleParameter' }>, verbatim: VerbatimTypes | undefined) => {
+	const type = t.typeAnnotation(typeNodeOf(t, member.type, verbatim));
+	if (member.optional !== true) return t.tupleParameter({ name: member.rest === true ? t.restPattern(member.name) : member.name, type });
+	if (member.rest === true) throw new Error(`a rest member is not optional: '${member.name}'`);
+	return t.optionalTupleParameter({ name: member.name, type });
+};
+
 export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes): TypeArgument {
 	switch (type.kind) {
 		case 'predefinedType':
@@ -80,11 +87,13 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.arrayType(operandOf(t, type.element, 'element', verbatim));
 		}
 		case 'tupleType': {
-			const [first, ...rest] = type.elements.map((element) => typeNodeOf(t, element, verbatim));
+			const [first, ...rest] = type.elements.map((element) => (element.kind === 'tupleParameter' ? tupleMemberOf(t, element, verbatim) : typeNodeOf(t, element, verbatim)));
 			return first === undefined ? t.tupleType() : t.tupleType(first, ...rest);
 		}
 		case 'restType':
 			return t.restType(typeNodeOf(t, type.type, verbatim));
+		case 'tupleParameter':
+			throw new Error(`'${type.name}' is a tuple's member, not a type`);
 		case 'readonlyType':
 			return t.readonlyType(typeNodeOf(t, type.type, verbatim));
 		case 'keyofType':

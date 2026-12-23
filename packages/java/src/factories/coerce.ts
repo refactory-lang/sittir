@@ -1812,7 +1812,15 @@ export function resolveOctalIntegerLiteral_suffix(
 }
 
 export function coerceToOctalIntegerLiteral<const I extends T.OctalIntegerLiteral.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.OctalIntegerLiteral.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.OctalIntegerLiteral.Loose>
 ): ReturnType<typeof F.buildOctalIntegerLiteral>;
 
 export function coerceToOctalIntegerLiteral(
@@ -1852,7 +1860,15 @@ export function resolveBinaryIntegerLiteral_suffix(
 }
 
 export function coerceToBinaryIntegerLiteral<const I extends T.BinaryIntegerLiteral.Loose>(
-	input: I & NumericInput<I, undefined, { content: true }> & RefuseUndeclared<I, T.BinaryIntegerLiteral.Loose>
+	input: I &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.BinaryIntegerLiteral.Loose>
 ): ReturnType<typeof F.buildBinaryIntegerLiteral>;
 
 export function coerceToBinaryIntegerLiteral(
@@ -6558,7 +6574,15 @@ export function resolveDecimalFloatingPointLiteralArm1_content2(
 }
 
 export function coerceToDecimalFloatingPointLiteralArm1<const I extends T.DecimalFloatingPointLiteralArm1.Loose>(
-	input: I & NumericInput<I, false, { content: true }> & RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm1.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm1.Loose>
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm1>;
 
 export function coerceToDecimalFloatingPointLiteralArm1(
@@ -6591,7 +6615,15 @@ export function resolveDecimalFloatingPointLiteralArm2_content(
 }
 
 export function coerceToDecimalFloatingPointLiteralArm2<const I extends T.DecimalFloatingPointLiteralArm2.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm2.Loose>
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm2>;
 
 export function coerceToDecimalFloatingPointLiteralArm2(
@@ -6641,7 +6673,13 @@ export function coerceToDecimalFloatingPointLiteralArm3Arm1<
 	const I extends T.DecimalFloatingPointLiteralArm3Arm1.Loose
 >(
 	input: I &
-		NumericInput<I, undefined, { content2: true }> &
+		NumericInput<
+			I,
+			undefined,
+			{
+				content2: true;
+			}
+		> &
 		RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm3Arm1.Loose>
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm1>;
 
@@ -6691,7 +6729,13 @@ export function coerceToDecimalFloatingPointLiteralArm3Arm2<
 	const I extends T.DecimalFloatingPointLiteralArm3Arm2.Loose
 >(
 	input: I &
-		NumericInput<I, false, { content2: true }> &
+		NumericInput<
+			I,
+			false,
+			{
+				content2: true;
+			}
+		> &
 		RefuseUndeclared<I, T.DecimalFloatingPointLiteralArm3Arm2.Loose>
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralArm3Arm2>;
 
@@ -6842,7 +6886,15 @@ export function resolveEscapeSequenceArm2_content(
 }
 
 export function coerceToEscapeSequenceArm2<const I extends T.EscapeSequenceArm2.Loose>(
-	input: I & NumericInput<I, true, { content: true }> & RefuseUndeclared<I, T.EscapeSequenceArm2.Loose>
+	input: I &
+		NumericInput<
+			I,
+			true,
+			{
+				content: true;
+			}
+		> &
+		RefuseUndeclared<I, T.EscapeSequenceArm2.Loose>
 ): ReturnType<typeof F.buildEscapeSequenceArm2>;
 
 export function coerceToEscapeSequenceArm2(
