@@ -1,5 +1,5 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { formRowsOf, seatedRowsOf } from './overlays/polymorphs.ts';
+import { formTypeName, pinnedReads, seatedRowsOf } from './overlays/polymorphs.ts';
 import { collectPolymorphWires, type PolymorphWires } from '../compiler/model/polymorphs.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
@@ -13,7 +13,7 @@ import { numberInputTypeOf, numericLeafInputTypes } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { collectKindEntries, findKindEntry, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
-import { kindTypeName, pascalCase } from '../compiler/model/casing.ts';
+import { kindTypeName } from '../compiler/model/casing.ts';
 import { grammarNodeTypeName } from '../grammars.ts';
 import { grammarTypeMapName } from './engine.ts';
 import type { KindsEmitInput } from './inputs/kinds.ts';
@@ -1580,7 +1580,7 @@ function namespaceSugarOf(
 	const declaredDefault = defaultFormOf(node, nodeMap);
 	const fullConfig = widenSlotInputsType(omitRegisteredType(genericType('ConfigFor', nsKey), storage), node, nodeMap, kindEntries);
 	if (forms.length > 0) {
-		members.push(...formNamespaces(node, forms, nsKey, ctx, kindEntries, wires));
+		members.push(...formNamespaces(node, forms, nsKey, ctx, kindEntries));
 		members.push(
 			declaredDefault !== undefined
 				? alias('Config', omittableWithDefaultType(fullConfig, pinnedPropertiesOf(declaredDefault)), `Default form: '${declaredDefault.name}' (declared).`)
@@ -1640,19 +1640,16 @@ function nonEmptyProof(node: AssembledNode, nodeMap: NodeMap): TypeExpression | 
 	return checks.length === 0 ? undefined : genericType('Proven', tupleType(checks));
 }
 
-function formNamespaces(node: AssembledNode, forms: readonly BuilderForm[], nsKey: TypeExpression, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[], wires: PolymorphWires): NamespaceItem[] {
-	const { nodeMap } = ctx;
+function formNamespaces(node: AssembledNode, forms: readonly BuilderForm[], nsKey: TypeExpression, { nodeMap }: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): NamespaceItem[] {
 	return forms.map((form) => {
-		const name = pascalCase(form.name);
 		const pinned = pinnedPropertiesOf(form);
 		const configFor = genericType('ConfigFor', nsKey);
 		const base = pinned.length > 0 ? genericType('Omit', configFor, unionType(pinned.map((property) => literalType(property)))) : configFor;
 		const members: NamespaceMember[] = [{ kind: 'typeAlias', name: 'Config', exported: true, type: omitRegisteredType(base, storageNodeOf(node)) }];
 		const formSpelling = spellingTypeExpression(storageNodeOf(node), nodeMap, kindEntries);
 		if (formSpelling !== undefined) members.push({ kind: 'typeAlias', name: 'Options', exported: true, type: formSpelling });
-		const rows = formRowsOf(node, form, `T.${node.typeName}.${name}.Config`, wires);
-		members.push(...nodeSurfaceInterfaces(node, ctx, { mainType: `T.${node.typeName}`, members: [] }));
-		members.push({ kind: 'typeAlias', name: 'BuildArgs', exported: true, type: verbatimType(rows.buildArgs) }, { kind: 'typeAlias', name: 'LooseArgs', exported: true, type: verbatimType(rows.looseArgs) });
-		return { kind: 'namespace', name, exported: true, members } satisfies NamespaceItem;
+		const reads = pinnedReads(form.pins, nodeMap, kindEntries).map(({ slot, param }): PropertySignature => ({ name: propertyName(slot.propertyName), readonly: true, type: functionType(verbatimType(param)) }));
+		members.push({ kind: 'interface', name: 'Bound', exported: true, extends: [qualifiedIdentifier(`T.${node.typeName}`, 'Bound')], members: reads });
+		return { kind: 'namespace', name: formTypeName(form), exported: true, members } satisfies NamespaceItem;
 	});
 }

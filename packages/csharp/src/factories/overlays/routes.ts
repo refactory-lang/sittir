@@ -1056,14 +1056,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
 		options?: OptionsArg<Builders['buildOrdering']>
-	) => ReturnType<Builders['buildOrdering']>;
+	) => T.Ordering.Ascending.Bound;
 	readonly ordering$descending: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
 	>(
 		value: V &
 			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>>,
 		options?: OptionsArg<Builders['buildOrdering']>
-	) => ReturnType<Builders['buildOrdering']>;
+	) => T.Ordering.Descending.Bound;
 	readonly ordering: Builders['buildOrdering'] & {
 		readonly ascending: Overlay.Routes<Builders>['ordering$ascending'];
 		readonly descending: Overlay.Routes<Builders>['ordering$descending'];
@@ -5968,14 +5968,14 @@ export const realLiteralArm2$branch =
 		_s<R>(parent)(...args);
 
 export const ordering$ascending =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
@@ -5983,14 +5983,14 @@ export const ordering$ascending =
 		);
 
 export const ordering$descending =
-	<PF extends (...args: never[]) => unknown>(
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
 		kind: number,
 		pins: Readonly<Record<string, unknown>>,
 		loose: boolean
 	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
 			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },

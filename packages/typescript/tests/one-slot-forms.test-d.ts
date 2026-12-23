@@ -1,15 +1,17 @@
 /**
  * Type-level pins: a form that leaves one slot, and a bare builder whose default form does, take that slot's value.
- * The loose surface takes the config beside it, and neither takes a field the form sets.
+ * The loose surface takes the config beside it, and neither takes a field the form sets. The node a form builds reads what
+ * the form sets.
  *
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import type { Expect, FormTakesRow } from '../../types/tests/support/row-is-the-call.ts';
+import type { Expect, FormReads } from '../../types/tests/support/row-is-the-call.ts';
 import type { ir as looseIr } from '../src/ir.ts';
 import type { ir as strictIr } from '../src/ir-strict.ts';
+import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
 
 const loose = await createEngine(typescript);
@@ -76,20 +78,30 @@ export function aFieldTheFormSetsIsRefused(): unknown[] {
 	];
 }
 
-export type EveryStrictFormTakesItsRow = [
-	Expect<FormTakesRow<typeof strictIr.objectType.curly, T.ObjectType.Curly.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.objectType.flow, T.ObjectType.Flow.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.interfaceBody.curly, T.InterfaceBody.Curly.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.interfaceBody.flow, T.InterfaceBody.Flow.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.memberExpression.dot, T.MemberExpression.Dot.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.memberExpression.optional, T.MemberExpression.Optional.BuildArgs>>
+export type EveryFormReadsWhatItSets = [
+	Expect<FormReads<typeof strictIr.objectType.curly, 'opening', TSKindId.Lbrace>>,
+	Expect<FormReads<typeof strictIr.objectType.curly, 'closing', TSKindId.Rbrace>>,
+	Expect<FormReads<typeof looseIr.objectType.flow, 'opening', TSKindId.LbracePipe>>,
+	Expect<FormReads<typeof looseIr.objectType.flow, 'closing', TSKindId.PipeRbrace>>,
+	Expect<FormReads<typeof strictIr.interfaceBody.curly, 'opening', TSKindId.Lbrace>>,
+	Expect<FormReads<typeof looseIr.interfaceBody.flow, 'closing', TSKindId.PipeRbrace>>,
+	Expect<FormReads<typeof strictIr.memberExpression.dot, 'operator', TSKindId.Dot>>,
+	Expect<FormReads<typeof strictIr.memberExpression.optional, 'operator', TSKindId.OptionalChain>>,
+	Expect<FormReads<typeof looseIr.memberExpression.optional, 'operator', TSKindId.OptionalChain>>
 ];
 
-export type EveryLooseFormTakesItsRow = [
-	Expect<FormTakesRow<typeof looseIr.objectType.curly, T.ObjectType.Curly.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.objectType.flow, T.ObjectType.Flow.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.interfaceBody.curly, T.InterfaceBody.Curly.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.interfaceBody.flow, T.InterfaceBody.Flow.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.memberExpression.dot, T.MemberExpression.Dot.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.memberExpression.optional, T.MemberExpression.Optional.LooseArgs>>
-];
+export function aFormIsItsKind(): unknown[] {
+	const optional = loose.build.memberExpression.optional({ object: 'a', property: 'b' });
+	const kind: T.MemberExpression.Bound = optional;
+	const kept: TSKindId.OptionalChain = optional.$with.object(loose.build.identifier('c')).operator();
+	// @ts-expect-error the default form sets the other operator
+	const dotted: T.MemberExpression.Dot.Bound = optional;
+	// @ts-expect-error the kind's own builder may have either
+	const either: T.MemberExpression.Optional.Bound = loose.build.memberExpression({ object: 'a', property: 'b' });
+	return [kind, kept, dotted, either, loose.build.awaitExpression({ expression: optional }), loose.build.awaitExpression(optional)];
+}
+
+// @ts-expect-error a form's arguments are its builder's parameters
+export type NoRowOfItsOwn = T.MemberExpression.Optional.BuildArgs;
+// @ts-expect-error a read gives the kind's own surface
+export type NoReadOfItsOwn = T.MemberExpression.Optional.Parsed;

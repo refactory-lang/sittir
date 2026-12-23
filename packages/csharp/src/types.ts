@@ -36401,49 +36401,15 @@ export namespace AnonymousObjectMemberDeclaratorArm {
 export namespace Ordering {
 	export namespace Ascending {
 		export type Config = Omit<ConfigFor<TSKindId.Ordering>, 'direction'>;
-		export interface Bound extends BoundOf<T.Ordering, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.Ordering['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.Ordering.Bound {
+			readonly direction: () => TSKindId.AscendingKeyword;
 		}
-		export interface Parsed extends ParsedOf<T.Ordering, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.Ordering['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.Ordering['$type']>;
-		}
-		export type BuildArgs = [value: T.Ordering.Ascending.Config['expression']];
-		export type LooseArgs = [
-			value: OmitEach<T.Ordering.LooseConfig, 'direction'>['expression'] | OmitEach<T.Ordering.LooseConfig, 'direction'>
-		];
 	}
 	export namespace Descending {
 		export type Config = Omit<ConfigFor<TSKindId.Ordering>, 'direction'>;
-		export interface Bound extends BoundOf<T.Ordering, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.Ordering['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.Ordering.Bound {
+			readonly direction: () => TSKindId.DescendingKeyword;
 		}
-		export interface Parsed extends ParsedOf<T.Ordering, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.Ordering['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.Ordering['$type']>;
-		}
-		export type BuildArgs = [value: T.Ordering.Descending.Config['expression']];
-		export type LooseArgs = [
-			value: OmitEach<T.Ordering.LooseConfig, 'direction'>['expression'] | OmitEach<T.Ordering.LooseConfig, 'direction'>
-		];
 	}
 	/** No default form: every form field is required. */ export type Config = ConfigFor<TSKindId.Ordering>;
 	export interface Bound extends BoundOf<T.Ordering, BoundByKindId>, NodeMethodsOf, HoldsSource {

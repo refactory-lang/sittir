@@ -5485,7 +5485,7 @@ The content type of an AssembledAlias with one slot and no storage kind (an alia
 
 ### `packages/codegen/src/emitters/types.ts::formNamespaces`
 
-The sub-namespace of each declared form of a kind: the form's `Config` (the kind's config without the slots the form sets), its `Options` when the kind has any, the kind's own `Bound` and `Parsed`, and the rows of its calls (`formRowsOf`).
+The sub-namespace of each declared form of a kind: the form's `Config` (the kind's config without the slots the form sets), its `Options` when the kind has any, and its `Bound`: the kind's `Bound` with the reader of each slot the form sets narrowed to what it sets (`pinnedReads`). It extends the kind's, so it fits wherever the kind is expected and keeps the form through a setter, whose `this` it is. A form has no `Parsed`, `BuildArgs` or `LooseArgs`: a read can't tell which builder wrote it, and the form's builder names its own arguments.
 
 ### `packages/codegen/src/emitters/shared.ts::aliasEnvelopesOf`
 
@@ -11194,15 +11194,19 @@ The emission carries its method's name, which `armPair` builds the flavor const 
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::emitForm`
 
-One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
+One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A declared form returns its own `Bound`; one named after a token returns what the kind's builder does. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formMethod`
 
 The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::formRowsOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::formTypeName`
 
-The argument rows of a declared form, as `BuildArgs` and `LooseArgs` of its namespace: what its call takes on the strict and on the loose surface. They are written from the reading the form's own type is (`readFormOf`), so a row and its call name the same shape. A loose row starts from the kind's loose input, which takes text and tagged configs.
+The name of a declared form's namespace under its kind's: `T.MemberExpression.Optional`. The types emitter opens the namespace by it, and the form's builder names its return type by it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::pinnedReads`
+
+What each slot a form sets reads on the node it builds: the kind id it stores. The form's own `Bound` narrows the slot's reader to it, and a fold's builder takes it as the slot's known read (`foldTypeOfPins`). A slot stored as text is left out, so its reader stays the kind's.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::bareFormOf`
 

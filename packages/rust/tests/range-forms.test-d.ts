@@ -7,9 +7,10 @@
 
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
-import type { Expect, FormTakesRow } from '../../types/tests/support/row-is-the-call.ts';
+import type { Expect, FormReads } from '../../types/tests/support/row-is-the-call.ts';
 import type { ir as looseIr } from '../src/ir.ts';
 import type { ir as strictIr } from '../src/ir-strict.ts';
+import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
 
 const loose = await createEngine(rust);
@@ -59,24 +60,21 @@ export function refusals(): unknown[] {
 	];
 }
 
-export type EveryStrictFormTakesItsRow = [
-	Expect<FormTakesRow<typeof strictIr.rangeExpression.bounded.exclusive, T.RangeExpressionBounded.Exclusive.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangeExpression.bounded.inclusive, T.RangeExpressionBounded.Inclusive.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangeExpression.bounded.legacy, T.RangeExpressionBounded.Legacy.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangePattern.bounded.exclusive, T.RangePatternBounded.Exclusive.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangePattern.bounded.inclusive, T.RangePatternBounded.Inclusive.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangePattern.bounded.legacy, T.RangePatternBounded.Legacy.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangePattern.upperBounded.exclusive, T.RangePatternUpperBounded.Exclusive.BuildArgs>>,
-	Expect<FormTakesRow<typeof strictIr.rangePattern.upperBounded.inclusive, T.RangePatternUpperBounded.Inclusive.BuildArgs>>
+export type EveryFormReadsWhatItSets = [
+	Expect<FormReads<typeof strictIr.rangeExpression.bounded.exclusive, 'operator', TSKindId.DotDot>>,
+	Expect<FormReads<typeof looseIr.rangeExpression.bounded.inclusive, 'operator', TSKindId.DotDotEq>>,
+	Expect<FormReads<typeof strictIr.rangeExpression.bounded.legacy, 'operator', TSKindId.DotDotDot>>,
+	Expect<FormReads<typeof looseIr.rangePattern.bounded.exclusive, 'operator', TSKindId.DotDot>>,
+	Expect<FormReads<typeof strictIr.rangePattern.bounded.inclusive, 'operator', TSKindId.DotDotEq>>,
+	Expect<FormReads<typeof looseIr.rangePattern.bounded.legacy, 'operator', TSKindId.DotDotDot>>,
+	Expect<FormReads<typeof strictIr.rangePattern.upperBounded.exclusive, 'operator', TSKindId.DotDot>>,
+	Expect<FormReads<typeof looseIr.rangePattern.upperBounded.inclusive, 'operator', TSKindId.DotDotEq>>
 ];
 
-export type EveryLooseFormTakesItsRow = [
-	Expect<FormTakesRow<typeof looseIr.rangeExpression.bounded.exclusive, T.RangeExpressionBounded.Exclusive.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangeExpression.bounded.inclusive, T.RangeExpressionBounded.Inclusive.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangeExpression.bounded.legacy, T.RangeExpressionBounded.Legacy.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangePattern.bounded.exclusive, T.RangePatternBounded.Exclusive.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangePattern.bounded.inclusive, T.RangePatternBounded.Inclusive.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangePattern.bounded.legacy, T.RangePatternBounded.Legacy.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangePattern.upperBounded.exclusive, T.RangePatternUpperBounded.Exclusive.LooseArgs>>,
-	Expect<FormTakesRow<typeof looseIr.rangePattern.upperBounded.inclusive, T.RangePatternUpperBounded.Inclusive.LooseArgs>>
-];
+export function aFormIsItsKind(): unknown[] {
+	const inclusive = loose.build.rangeExpression.bounded.inclusive({ start: 'a', end: 'b' });
+	const kind: T.RangeExpressionBounded.Bound = inclusive;
+	// @ts-expect-error an inclusive range is no exclusive one
+	const exclusive: T.RangeExpressionBounded.Exclusive.Bound = inclusive;
+	return [kind, exclusive, loose.build.indexExpression({ object: 'a', index: inclusive })];
+}

@@ -4,7 +4,8 @@ import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, separatorRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, quoteKey, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
@@ -1005,10 +1006,13 @@ function formRowOf(node: AssembledNode, { given, optional }: ReadForm, config: s
 	return given.shape !== 'forwarded' ? own : `${own} | ${printTypeExpression(heldArgumentsType(given.slot, given.target, surface, nodeMap, kindEntries))}`;
 }
 
-export function formRowsOf(node: AssembledNode, form: BuilderForm, configType: string, wires: PolymorphWires): Pick<BuiltTypeSurface, 'buildArgs' | 'looseArgs'> {
-	const read = readFormOf(node, form, [], wires);
-	const loose = withoutPins(`T.${node.typeName}.${read.given.shape === 'config' ? 'Loose' : 'LooseConfig'}`, read.pins);
-	return { buildArgs: formRowOf(node, read, configType, undefined, 'BuildArgs', wires), looseArgs: formRowOf(node, read, loose, loose, 'LooseArgs', wires) };
+export const formTypeName = (form: Pick<BuilderForm, 'name'>): string => pascalCase(form.name);
+
+export function pinnedReads(pins: readonly SlotPin[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
+	return pins.flatMap(({ slot, storage }) => {
+		const param = valueKindIdExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
+		return param === undefined ? [] : [{ slot, param }];
+	});
 }
 
 function formParams({ given, pins, optional }: ReadForm, parentType: string, childType: string | undefined, loose: LooseRefusal, words: TypeExpression | undefined): RefusingParams {
@@ -1082,12 +1086,7 @@ function foldTypeHolding(node: AssembledNode, known: Extract<FoldInput, { readon
 }
 
 function foldTypeOfPins(node: AssembledNode, pins: readonly SlotPin[], wires: PolymorphWires): string | undefined {
-	const { nodeMap, kindEntries } = wires;
-	const reads = pins.flatMap(({ slot, storage }) => {
-		const param = valueKindIdExpr(storage, resolveFieldStorageInfo(slot, nodeMap), kindEntries);
-		return param === undefined ? [] : [{ slot, param }];
-	});
-	return foldTypeHolding(node, reads, wires);
+	return foldTypeHolding(node, pinnedReads(pins, wires.nodeMap, wires.kindEntries), wires);
 }
 
 function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, wires: PolymorphWires, refs: FlavorRefs, built: string | undefined): SubEmission {
@@ -1211,7 +1210,7 @@ export function emitPolymorphsOverlay(
 		}
 		const seated = wireSet.branched === true ? composeBranch(wireSet, wires, config, out) : composeSeats(seats, wireSet, wires, config, out);
 		const presetOn = seats.length > 0 || wireSet.branched === true ? seated?.refs : undefined;
-		const forms = (wireSet.forms ?? []).map((form) => ({ key: form.name, ...emitForm(wireSet.node, wireSet.parentKey, form, wires, presetOn ?? parentRefs(wireSet.node, wires.coerceEmitted), foldTypeOfPins(wireSet.node, form.pins, wires)) }));
+		const forms = (wireSet.forms ?? []).map((form) => ({ key: form.name, ...emitForm(wireSet.node, wireSet.parentKey, form, wires, presetOn ?? parentRefs(wireSet.node, wires.coerceEmitted), foldTypeOfPins(wireSet.node, form.pins, wires) ?? `T.${wireSet.node.typeName}.${formTypeName(form)}.Bound`) }));
 		if (seated !== undefined) for (const seat of seats) if (seat.child.set !== undefined) uses.add(seat.child.set);
 		const formEntries = forms.map((emission): Member => {
 			out.combinators.push(...emission.method);

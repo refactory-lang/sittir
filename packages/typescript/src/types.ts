@@ -25861,47 +25861,15 @@ export namespace AwaitExpression {
 export namespace MemberExpression {
 	export namespace Dot {
 		export type Config = Omit<ConfigFor<TSKindId.MemberExpression>, 'operator'>;
-		export interface Bound extends BoundOf<T.MemberExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.MemberExpression['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.MemberExpression.Bound {
+			readonly operator: () => TSKindId.Dot;
 		}
-		export interface Parsed
-			extends ParsedOf<T.MemberExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.MemberExpression['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.MemberExpression['$type']>;
-		}
-		export type BuildArgs = [config: T.MemberExpression.Dot.Config];
-		export type LooseArgs = [config: OmitEach<T.MemberExpression.Loose, 'operator'>];
 	}
 	export namespace Optional {
 		export type Config = Omit<ConfigFor<TSKindId.MemberExpression>, 'operator'>;
-		export interface Bound extends BoundOf<T.MemberExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.MemberExpression['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.MemberExpression.Bound {
+			readonly operator: () => TSKindId.OptionalChain;
 		}
-		export interface Parsed
-			extends ParsedOf<T.MemberExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.MemberExpression['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.MemberExpression['$type']>;
-		}
-		export type BuildArgs = [config: T.MemberExpression.Optional.Config];
-		export type LooseArgs = [config: OmitEach<T.MemberExpression.Loose, 'operator'>];
 	}
 	/** Default form: 'dot' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.MemberExpression>, 'operator'> & {
@@ -28007,57 +27975,17 @@ export namespace TypeArguments {
 export namespace ObjectType {
 	export namespace Curly {
 		export type Config = Omit<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'>;
-		export interface Bound extends BoundOf<T.ObjectType, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.ObjectType['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.ObjectType.Bound {
+			readonly opening: () => TSKindId.Lbrace;
+			readonly closing: () => TSKindId.Rbrace;
 		}
-		export interface Parsed extends ParsedOf<T.ObjectType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.ObjectType['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.ObjectType['$type']>;
-		}
-		export type BuildArgs = [value?: T.ObjectType.Curly.Config['members']] | T.ObjectTypeContent.BuildArgs;
-		export type LooseArgs =
-			| [
-					value?:
-						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>['members']
-						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>
-			  ]
-			| T.ObjectTypeContent.LooseArgs;
 	}
 	export namespace Flow {
 		export type Config = Omit<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'>;
-		export interface Bound extends BoundOf<T.ObjectType, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.ObjectType['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.ObjectType.Bound {
+			readonly opening: () => TSKindId.LbracePipe;
+			readonly closing: () => TSKindId.PipeRbrace;
 		}
-		export interface Parsed extends ParsedOf<T.ObjectType, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.ObjectType['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.ObjectType['$type']>;
-		}
-		export type BuildArgs = [value?: T.ObjectType.Flow.Config['members']] | T.ObjectTypeContent.BuildArgs;
-		export type LooseArgs =
-			| [
-					value?:
-						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>['members']
-						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>
-			  ]
-			| T.ObjectTypeContent.LooseArgs;
 	}
 	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'> & {
@@ -32216,57 +32144,17 @@ export namespace QualifiedIdentifier {
 export namespace InterfaceBody {
 	export namespace Curly {
 		export type Config = Omit<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'>;
-		export interface Bound extends BoundOf<T.InterfaceBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.InterfaceBody['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.InterfaceBody.Bound {
+			readonly opening: () => TSKindId.Lbrace;
+			readonly closing: () => TSKindId.Rbrace;
 		}
-		export interface Parsed extends ParsedOf<T.InterfaceBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.InterfaceBody['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.InterfaceBody['$type']>;
-		}
-		export type BuildArgs = [value?: T.InterfaceBody.Curly.Config['members']] | T.ObjectTypeContent.BuildArgs;
-		export type LooseArgs =
-			| [
-					value?:
-						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>['members']
-						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>
-			  ]
-			| T.ObjectTypeContent.LooseArgs;
 	}
 	export namespace Flow {
 		export type Config = Omit<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'>;
-		export interface Bound extends BoundOf<T.InterfaceBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
-			readonly $type: T.InterfaceBody['$type'];
-			readonly $with: BoundWithNode<this, BoundByKindId>;
+		export interface Bound extends T.InterfaceBody.Bound {
+			readonly opening: () => TSKindId.LbracePipe;
+			readonly closing: () => TSKindId.PipeRbrace;
 		}
-		export interface Parsed extends ParsedOf<T.InterfaceBody, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-			readonly $type: T.InterfaceBody['$type'];
-			readonly $with: WithNode<this, BoundByKindId>;
-			readonly $query: () => QueryFacet<
-				this,
-				ParsedByKindId,
-				PortableQueryIds<PortableReads>,
-				KindMembers,
-				FixedTextKindId
-			>;
-			readonly $snapshot: () => Snapshot<T.InterfaceBody['$type']>;
-		}
-		export type BuildArgs = [value?: T.InterfaceBody.Flow.Config['members']] | T.ObjectTypeContent.BuildArgs;
-		export type LooseArgs =
-			| [
-					value?:
-						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>['members']
-						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>
-			  ]
-			| T.ObjectTypeContent.LooseArgs;
 	}
 	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'> & {
