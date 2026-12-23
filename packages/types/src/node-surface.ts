@@ -218,33 +218,37 @@ type FoldMember<T, K> = K extends keyof T ? T[K] : undefined;
 type FoldGivenAt<Given, P> = Given extends unknown ? FoldMember<Given, P> : never;
 type FoldDepth = readonly 0[];
 type MaxFoldDepth = 4;
-type FoldReads<Given, Id, Facts extends FoldFacts, Depth extends FoldDepth> = {
-	readonly [P in keyof FoldMember<Facts['slots'], Id>]: FoldRead<FoldGivenAt<Given, P>, FoldMember<Facts['slots'], Id>[P], ReadAt<FoldMember<Facts['nodes'], Id>, P>, Facts, Depth>;
+type FoldReads<Given, Id, Held, Facts extends FoldFacts, Depth extends FoldDepth> = {
+	readonly [P in keyof FoldMember<Facts['slots'], Id>]: FoldRead<FoldGivenAt<Given, P>, FoldMember<Facts['slots'], Id>[P], ReadAt<Held, P>, Facts, Depth>;
 };
-type FoldNode<Given, Id, Facts extends FoldFacts, Depth extends FoldDepth = []> =
-	FoldReads<Given, Id, Facts, Depth> extends infer Reads
-		? [Reads[keyof Reads]] extends [infer _]
-			? SupertypeSurface<{ readonly [P in '$type' | keyof Reads]: P extends keyof Reads ? () => Reads[P] : Id }, Facts['nodes']> extends infer Node
-				? [Node[keyof Reads & keyof Node]] extends [infer _]
-					? Node
-					: never
-				: never
-			: never
+type FoldNode<Given, Id, Facts extends FoldFacts, Held = FoldMember<Facts['nodes'], Id>, Depth extends FoldDepth = []> =
+	FoldReads<Given, Id, Held, Facts, Depth> extends infer Reads
+		? Narrowed<
+				FoldMember<Facts['nodes'], Id>,
+				{ readonly [P in '$type' | keyof Reads]: P extends keyof Reads ? () => Reads[P] : Id },
+				{ readonly [P in keyof Reads]: () => FoldSurface<Reads[P], Facts['nodes']> }
+			>
 		: never;
+type FoldSurface<R, ByKindId> = FoldNodeSurface<Exclude<R, ListIn<R>>, ByKindId> | FoldListSurface<ListIn<R>, ByKindId>;
+type FoldListSurface<List extends readonly unknown[], ByKindId> = { readonly [I in keyof List]: FoldSurface<List[I], ByKindId> };
+type FoldNodeSurface<R, ByKindId> = R extends unknown ? (ReadsAsBound<R> extends true ? R : Resolve<R, ByKindId>) : never;
+type ReadsAsBound<R> = R extends HoldsTree ? false : R extends HoldsSource & { $render(): string; readonly [NarrowingMember]?: infer N } ? (unknown extends N ? false : true) : false;
 type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 
 /**
  * A fold builder's read of one slot value it was given: the node, kind id or list the slot holds once the value is built.
  *
  * A node reads as itself, whether or not the slot holds such a node, a config as the node it builds, with the slots of a
- * fold read the same way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does on
- * any node of the fold, `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's
- * config more than four configs down reads as any node of that fold. Text known only at run time reads as the leaf text
- * builds, though it may spell a keyword.
+ * fold read the same way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does,
+ * `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's config more than four
+ * configs down reads as the slot's node of that fold; the builder's parameter has already refused one the slot doesn't
+ * hold. An array of unknown length may be empty: where the slot may be absent it reads as absent or as the slot's list,
+ * and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only at run time reads
+ * as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
  * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds.
- * @typeParam Read - what the slot reads on any node of the fold.
+ * @typeParam Read - what the slot reads: on any node of the fold, or on the node a config was given for where a config is nested.
  * @typeParam Facts - the grammar's nodes by kind id, its leaves' scalars, and its folds' slots.
  * @typeParam Depth - the configs of folds already opened on the way to this value.
  */
@@ -268,8 +272,8 @@ type FoldValue<V, Slot, Read, Facts extends FoldFacts, Otherwise, Depth extends 
 						? V
 						: Id extends keyof Facts['slots']
 							? Depth['length'] extends MaxFoldDepth
-								? FoldMember<Facts['nodes'], Id>
-								: FoldNode<V, Id, Facts, [...Depth, 0]>
+								? Extract<Read, { readonly $type: Id }>
+								: FoldNode<V, Id, Facts, Extract<Read, { readonly $type: Id }>, [...Depth, 0]>
 							: Extract<Read, { readonly $type: Id }>
 				: Otherwise;
 
@@ -289,11 +293,13 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 		: V extends readonly [infer First, ...infer Rest]
 			? readonly [FoldValue<First, Slot, List[number], Facts, List[number], Depth>, ...{ [I in keyof Rest]: FoldValue<Rest[I], Slot, List[number], Facts, List[number], Depth> }]
 			: V extends readonly []
-				? Extract<Read, undefined> | (readonly [] extends List ? readonly [] : never)
+				? OrElse<Extract<Read, undefined>, readonly []>
 				: V extends readonly (infer Item)[]
-					? FoldItemsOf<List, FoldValue<Item, Slot, List[number], Facts, List[number], Depth>> | Extract<Read, undefined>
+					? FoldArray<List, FoldValue<Item, Slot, List[number], Facts, List[number], Depth>, Extract<Read, undefined>>
 					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
-type FoldItemsOf<List extends readonly unknown[], Item> = List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[];
+type FoldArray<List extends readonly unknown[], Item, Absent> = [Absent] extends [never]
+	? readonly Item[]
+	: (List extends readonly [unknown, ...unknown[]] ? readonly [Item, ...Item[]] : readonly Item[]) | Absent;
 type FoldLone<Item, Otherwise> = [Item] extends [never] ? Otherwise : readonly [Item];
 
 /** A fold builder's read of a slot that reads through its wrapper, from a text table and leaf of its own; {@link FoldRead} reads such a slot as it does any other. */

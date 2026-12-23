@@ -17,23 +17,46 @@ const pathsOf = ({ build: ir, kinds: { QualifiedIdentifier: $type } }: Engine) =
 		'<T>::Y': () => ir.qualifiedIdentifier({ qualifier: bracketed, name: 'Y' }),
 		'<T>::super': () => ir.qualifiedIdentifier({ qualifier: bracketed, name: 'super' }),
 		'node x::y, ::Y': () => ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: 'x', name: 'y' }), name: 'Y' }),
-		'node Vec<T>::I, ::Y': () => ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: generic, name: 'I' }), name: 'Y' }),
 		'config x::y, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'y' }, name: 'Y' }),
-		'config Vec<T>::I, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: generic, name: 'I' }, name: 'Y' }),
-		'config of a node Vec<T>::I, ::Y': () =>
-			ir.qualifiedIdentifier({ qualifier: { $type, qualifier: ir.qualifiedIdentifier({ qualifier: generic, name: 'I' }), name: 'J' }, name: 'Y' }),
+		'config x::super, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'super' }, name: 'Y' }),
+		'config <Vec<T>>::I, ::Y': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: ir.bracketedType(generic), name: 'I' }, name: 'Y' }),
 		'configs four deep over x': () =>
 			ir.qualifiedIdentifier({
 				qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: 'x', name: 'a' }, name: 'b' }, name: 'c' }, name: 'd' },
 				name: 'Y'
 			}),
-		'configs four deep over Vec<T>': () =>
+		'configs six deep over x': () =>
 			ir.qualifiedIdentifier({
+				qualifier: {
+					$type,
+					qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: 'x', name: 'a' }, name: 'b' }, name: 'c' }, name: 'd' }, name: 'e' },
+					name: 'f'
+				},
+				name: 'Y'
+			}),
+		'config of its own kind over Vec<T>': () => ir.qualifiedIdentifier({ $type, qualifier: generic, name: 'Y' })
+	};
+};
+
+const pathsNoPathContinues = ({ build: ir, kinds: { QualifiedIdentifier: $type } }: Engine) => {
+	const generic = ir.genericType({ type: 'Vec', typeArguments: ir.typeArguments(ir.identifier('T')) });
+	return {
+		// @ts-expect-error a path does not continue a path over a generic type
+		'a node': () => ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: generic, name: 'I' }), name: 'Y' }),
+		// @ts-expect-error nor one given as a config
+		'a config': () => ir.qualifiedIdentifier({ qualifier: { $type, qualifier: generic, name: 'I' }, name: 'Y' }),
+		'a config over a node': () =>
+			// @ts-expect-error nor a config over such a node
+			ir.qualifiedIdentifier({ qualifier: { $type, qualifier: ir.qualifiedIdentifier({ qualifier: generic, name: 'I' }), name: 'J' }, name: 'Y' }),
+		'configs four deep': () =>
+			ir.qualifiedIdentifier({
+				// @ts-expect-error nor however deep it lies
 				qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: generic, name: 'a' }, name: 'b' }, name: 'c' }, name: 'd' },
 				name: 'Y'
 			}),
-		'configs six deep over Vec<T>': () =>
+		'configs six deep': () =>
 			ir.qualifiedIdentifier({
+				// @ts-expect-error nor deeper than the types read
 				qualifier: {
 					$type,
 					qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: generic, name: 'a' }, name: 'b' }, name: 'c' }, name: 'd' }, name: 'e' },
@@ -41,7 +64,8 @@ const pathsOf = ({ build: ir, kinds: { QualifiedIdentifier: $type } }: Engine) =
 				},
 				name: 'Y'
 			}),
-		'config of its own kind over Vec<T>': () => ir.qualifiedIdentifier({ $type, qualifier: generic, name: 'Y' })
+		// @ts-expect-error nor as the argument of a use
+		'a use of a config': () => ir.useDeclaration({ argument: { $type, qualifier: { $type, qualifier: generic, name: 'I' }, name: 'Y' } })
 	};
 };
 
@@ -61,7 +85,6 @@ interface Places {
 type Paths = ReturnType<typeof pathsOf>;
 type Grid = { readonly [G in keyof Paths]: { readonly [P in keyof Places]: [ReturnType<Paths[G]>] extends [Places[P]] ? true : false } };
 
-const NOWHERE = { use: false, call: false, field: false, struct: false } as const;
 const ANYWHERE = { use: true, call: true, field: true, struct: true } as const;
 const GRID: Grid = {
 	'x::Y': ANYWHERE,
@@ -70,13 +93,11 @@ const GRID: Grid = {
 	'<T>::Y': { use: true, call: true, field: true, struct: false },
 	'<T>::super': { use: true, call: true, field: false, struct: false },
 	'node x::y, ::Y': ANYWHERE,
-	'node Vec<T>::I, ::Y': NOWHERE,
 	'config x::y, ::Y': ANYWHERE,
-	'config Vec<T>::I, ::Y': NOWHERE,
-	'config of a node Vec<T>::I, ::Y': NOWHERE,
+	'config x::super, ::Y': ANYWHERE,
+	'config <Vec<T>>::I, ::Y': ANYWHERE,
 	'configs four deep over x': ANYWHERE,
-	'configs four deep over Vec<T>': NOWHERE,
-	'configs six deep over Vec<T>': NOWHERE,
+	'configs six deep over x': ANYWHERE,
 	'config of its own kind over Vec<T>': { use: false, call: false, field: true, struct: false }
 };
 
@@ -98,5 +119,11 @@ describe.each(engines)('a path fits a place in the types exactly where it fits w
 	it.each(Object.keys(GRID) as (keyof Paths)[])('%s', (name) => {
 		const built = Object.fromEntries(Object.entries(places).map(([place, put]) => [place, fits(paths[name], put)]));
 		expect(built).toEqual(GRID[name]);
+	});
+});
+
+describe.each(engines)('a path over a generic type is no qualifier, in the types and when it is built ($nodeStorage storage)', ({ engine }) => {
+	it.each(Object.entries(pathsNoPathContinues(engine)))('%s', (_name, make) => {
+		expect(make).toThrow(/holds scoped_identifier, which this qualified_identifier is not: its qualifier holds generic_type/);
 	});
 });

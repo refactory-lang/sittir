@@ -205,7 +205,13 @@ describe('FoldRead', () => {
 	it('reads a list item by item, as a list that is not written to', () => {
 		expectTypeOf<FoldRead<[Param.Bound, 'super'], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound, K.Kw]>();
 		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
-		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, readonly [Param.Bound, ...Param.Bound[]], Facts>>().toEqualTypeOf<readonly [Param.Bound, ...Param.Bound[]]>();
+	});
+	it('reads an array of unknown length as one that may be empty', () => {
+		type Items = readonly [Param.Bound, ...Param.Bound[]];
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<Items | undefined>();
+		expectTypeOf<FoldRead<[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly []>();
+		expectTypeOf<FoldRead<[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<undefined>();
 	});
 	it('reads one value given for a list as a list of it', () => {
 		expectTypeOf<FoldRead<'super', SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [K.Kw]>();

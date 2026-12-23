@@ -309,7 +309,8 @@ export function anInputWhoseNodesFitBuildsItsKind(
 	rest: T.RestPattern.Loose,
 	mapRest: T.MapRestPattern.Loose,
 	items: readonly [string | T.Identifier.Bound, ...(T.ListPattern.Bound | T.CasePattern.Bound)[]],
-	strictLambda: T.LambdaExpression.Config
+	strictLambda: T.LambdaExpression.Config,
+	wideLambda: T.LambdaExpression.LooseConfig
 ): void {
 	const built: [T.LambdaExpression.Bound, T.RestPattern.Bound, T.MapRestPattern.Bound, T.BareTuplePattern.Bound] = [
 		py.build.lambdaExpression(lambda),
@@ -317,19 +318,35 @@ export function anInputWhoseNodesFitBuildsItsKind(
 		py.build.mapRestPattern(mapRest),
 		py.build.bareTuplePattern(...items)
 	];
-	const strict: T.LambdaExpression.Bound = pyStrict.build.lambdaExpression(strictLambda);
-	void [built, strict];
+	const lambdas: T.LambdaExpression.Bound[] = [pyStrict.build.lambdaExpression(strictLambda), py.build.lambdaExpression(wideLambda)];
+	void [built, lambdas];
 }
 
-export function anInputThatMayHoldANodeThatDoesNotFitIsNotSaidToBuildItsKind(lambda: T.LambdaExpression.LooseConfig, items: T.BareTuplePattern.LooseArgs): void {
+export function anInputThatMayHoldANodeThatDoesNotFitIsNotSaidToBuildItsKind(items: T.BareTuplePattern.LooseArgs): void {
 	const ir = py.build;
-	// @ts-expect-error its body may be lambdas nested deeper than the types follow
-	const wideLambda: T.LambdaExpression.Bound = ir.lambdaExpression(lambda);
 	// @ts-expect-error its items may hold a wildcard rest, which a tuple holds only inside a case pattern
 	const wideTuple: T.BareTuplePattern.Bound = ir.bareTuplePattern(...items);
 	// @ts-expect-error the rest is a wildcard
 	const wildcard: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', ir.restPattern('_'));
-	void [wideLambda, wideTuple, wildcard];
+	void [wideTuple, wildcard];
+}
+
+export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier.Bound[], words: string[]): void {
+	const ir = py.build;
+	const target = (value: T.ForInClause.LooseConfig['target']): void => void value;
+	// @ts-expect-error a tuple holds an item
+	target(ir.bareTuplePattern([]));
+	// @ts-expect-error the array may be empty
+	target(ir.bareTuplePattern(ids));
+	// @ts-expect-error the array may be empty
+	target(ir.bareTuplePattern(words));
+	// @ts-expect-error the array may be empty
+	target(ir.bareTuplePattern({ elements: ids }));
+	// @ts-expect-error a tuple holds an item
+	const none: T.BareTuplePattern.Bound = ir.bareTuplePattern([]);
+	target(ir.bareTuplePattern(['a']));
+	target(ir.bareTuplePattern('a', ...ids));
+	void none;
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

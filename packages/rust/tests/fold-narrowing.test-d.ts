@@ -187,10 +187,20 @@ export function anInputWhoseNodesFitBuildsItsKind(
 ): void {
 	const path = rs.build.qualifiedIdentifier(config);
 	expectTrue<Equals<undefined extends ReturnType<typeof path.qualifier> ? true : false, true>>();
-	const built: T.QualifiedIdentifier.Bound[] = [path, rsStrict.build.qualifiedIdentifier(strictConfig)];
-	// @ts-expect-error its qualifier may hold a type path, which no path continues
-	const unknown: T.QualifiedIdentifier.Bound = rs.build.qualifiedIdentifier(wide);
-	void [built, unknown];
+	const built: T.QualifiedIdentifier.Bound[] = [path, rsStrict.build.qualifiedIdentifier(strictConfig), rs.build.qualifiedIdentifier(wide)];
+	void built;
+}
+
+export function aPathBuiltAStepAtATimeStaysAPath(): void {
+	const { qualifiedIdentifier: path, useDeclaration } = rs.build;
+	const name = 'y';
+	const four = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: 'x', name }), name }), name }), name });
+	const eight = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: four, name }), name }), name }), name });
+	const twelve = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: eight, name }), name }), name }), name });
+	const sixteen = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: twelve, name }), name }), name }), name });
+	useDeclaration({ argument: sixteen });
+	const bound: T.QualifiedIdentifier.Bound = sixteen;
+	void bound;
 }
 
 export function aStrictPathReadsTheNodesItIsGiven(): void {

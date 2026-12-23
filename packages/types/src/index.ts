@@ -1015,7 +1015,7 @@ type AlwaysReadKeys<T> = RequiredKeys<{ [P in NarrowedKeys<T> as undefined exten
 type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
 	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
 	| WithRefusedWords<
-			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
+			WithoutNarrowedOut<WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>, Exclude<Read, undefined>, NarrowedOutKinds<ItemOfRead<Wide>, ItemOfRead<Read>>>,
 			{
 				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
 				readonly __foldKeywords__?: N extends { readonly __foldKeywords__?: infer W } ? W : {};
@@ -1028,6 +1028,10 @@ type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, W
 type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
 
 type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
+
+type WithoutNarrowedOut<V, Read, Kinds> = [Kinds] extends [never] ? V : [Read] extends [readonly unknown[]] ? ExceptItemKinds<V, Kinds> : ExceptKinds<V, Kinds>;
+
+type NarrowedOutKinds<Wide, Read> = Exclude<KindsOf<Wide>, KindsOf<Read>>;
 
 type NarrowedOutTexts<Wide, Read, Strings> = Exclude<WidenStringKindId<Exclude<BareKindId<Wide>, Read>, Strings>, WidenStringKindId<BareKindId<Read>, Strings>>;
 
@@ -1160,8 +1164,24 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
-			| BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+			| ([NarrowedKindsOf<T>] extends [never]
+					? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>)
 			| (IsSingleType<T> extends true ? LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited> : never);
+
+/** @internal — the kind ids of the nodes in `T`. */
+type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;
+
+/** @internal — the kind ids of the members of `T` that are narrower than their kind. */
+type NarrowedKindsOf<T> = T extends { readonly $type: infer K } ? ([NarrowedKeys<T>] extends [never] ? never : K) : never;
+
+/** @internal — `V` without the nodes and tagged bags of the kinds `Kinds`. The resolver places a value by its `$type`
+ *  before it tries any bare slot, so a value of a kind the slot holds, but not in this form, never reaches another
+ *  kind's bare slot. An array goes to a list kind, whose own slot says what the items may be. */
+type ExceptKinds<V, Kinds> = Exclude<V, { readonly $type: Kinds }>;
+
+/** @internal — {@link ExceptKinds} for the input of a slot that holds a list: of each item, and of an item given alone. */
+type ExceptItemKinds<V, Kinds> = V extends readonly unknown[] ? { readonly [I in keyof V]: ExceptKinds<V[I], Kinds> } : ExceptKinds<V, Kinds>;
 
 /** @internal — {@link BareArm} for each member of a union. */
 type BareArms<
