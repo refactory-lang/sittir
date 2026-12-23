@@ -647,7 +647,7 @@ The result holds no tree: the hold is removed from every node and trivia entry, 
 
 ### `packages/common/src/utils.ts::describeValue`
 
-A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), a part of a draft or a construction by its text or kind (`DraftSession::describe`), any other leaf by its text and any other node as `String` writes it, falling back to `String` when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
+A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), a part of a draft or a construction by its text or kind (`DraftSession::describe`), any other node as `String` writes it, a leaf its text, falling back to `String` when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
 
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
@@ -2339,7 +2339,7 @@ Whether an addressed view `nodeEquals` matched is still live in arena storage: t
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
-What a leaf builder returns in either storage: a frozen literal of the leaf's kind (`$type`), its text (`$text`), `$render` and `$engine`. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own), its kind's object-storage view maker (`LEAF_VIEW`), and itself under `LEAF_LITERAL`, so one property probe finds the literal of a literal or of a view. It holds no trivia and has no address. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell; object storage stores the literal, and the slot's first read turns it into a view (`viewOfLiteral`). Trivia is written through the leaf read back from its holder, at that site only.
+What a leaf builder returns in either storage: a frozen literal (`LeafLiteral`) of the leaf's kind and text. It keeps the engine handle it was built under (the current build scope's unless one is given; an arena reading a side entry gives its own), its kind's object-storage view maker (`LEAF_VIEW`), and itself under `LEAF_LITERAL`, so one property probe finds the literal of a literal or of a view. It holds no trivia and has no address. Its `$text` is a placed leaf's (`leafText`), which answers a literal's own text (`LEAF_TEXT`) before any arena read, so a read site that meets literals and views calls one function. A builder places it as it places the leaf's text: arena storage interns the text into the holder's cell; object storage stores the literal, and the slot's first read turns it into a view (`viewOfLiteral`). Trivia is written through the leaf read back from its holder, at that site only.
 
 ### `packages/common/src/leaf-literal.ts::leafText`
 
@@ -2355,7 +2355,23 @@ The literal an object-storage view made for `holder` was made from, else `undefi
 
 ### `packages/common/src/leaf-literal.ts::LeafLiteral`
 
-The runtime shape of a leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text, engine handle, view maker and itself under symbols.
+A leaf literal (`leafLiteral`): the public members (`@sittir/types`' `LeafLiteral`), with its text, engine handle, view maker and itself under symbols. `$type` and `$text` are its own members, since node data is read from own keys and `$text` among them marks a leaf; `$render`, `toString` and `$engine` stand on the prototype, which makes a leaf smaller and faster to build than own members would, and a leaf is built for every name and literal a builder places.
+
+### `packages/common/src/leaf-literal.ts::LeafLiteral::constructor`
+
+Writes every field a literal has, in one order, so all literals share one shape. `leafLiteral` freezes what it makes.
+
+### `packages/common/src/leaf-literal.ts::LeafLiteral::$render`
+
+The leaf's text as the engine it was built under renders it. A literal built with no engine throws, as a node with none does.
+
+### `packages/common/src/leaf-literal.ts::LeafLiteral::toString`
+
+What `$render` gives, so a string that takes the literal takes its text. A placed leaf's `toString` does the same.
+
+### `packages/common/src/leaf-literal.ts::LeafLiteral::$engine`
+
+The engine the literal was built under, or `undefined` when it was built with none.
 
 ### `packages/common/src/leaf-literal.ts::HeldLeaf`
 

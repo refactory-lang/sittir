@@ -16,10 +16,17 @@ const identifier = <N extends number | { readonly $type: number }>(rs: Engine, n
 };
 
 describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s storage', (_, rs) => {
-	it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
+	it('a leaf builder returns only $type, $text, $render, $engine and toString, frozen', () => {
 		const id = rs.build.identifier('futures');
-		expect(Object.keys(id).sort()).toEqual(['$engine', '$render', '$text', '$type']);
+		expect([...Object.keys(id), ...Object.getOwnPropertyNames(Object.getPrototypeOf(id))].sort()).toEqual(['$engine', '$render', '$text', '$type', 'constructor', 'toString']);
 		expect(Object.isFrozen(id)).toBe(true);
+	});
+
+	it('a leaf not placed yet gives what it renders as its toString, so a string takes its text', () => {
+		const id = rs.build.identifier('futures');
+		expect(id.toString()).toBe(id.$render());
+		expect(`use ${id};`).toBe('use futures;');
+		expect(String(id)).toBe('futures');
 	});
 
 	it('a placed leaf read back has the kind members and $trivia positions', () => {

@@ -61,6 +61,14 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	 * @throws When the leaf was built outside an engine, or its engine was disposed.
 	 */
 	$render(): string;
+	/**
+	 * The leaf's rendered text, the same as `$render()`, so a leaf interpolated into a template string or concatenated
+	 * with a string gives its text.
+	 *
+	 * @returns The text the engine that built it renders for it.
+	 * @throws As `$render()` does.
+	 */
+	toString(): string;
 }
 
 export interface SlotHint<Input, Optional extends boolean = false, Rest extends boolean = false, Config = never> {

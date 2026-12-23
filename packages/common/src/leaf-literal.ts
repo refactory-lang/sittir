@@ -15,17 +15,6 @@ export interface HeldLeaf {
 	readonly [LEAF_HOLDER]: object;
 }
 
-export interface LeafLiteral {
-	readonly $type: number;
-	$text(): string;
-	$render(): string;
-	$engine(): unknown;
-	readonly [LEAF_TEXT]: string;
-	readonly [HANDLE]: EngineHandle | undefined;
-	readonly [LEAF_VIEW]: LeafView | undefined;
-	readonly [LEAF_LITERAL]: LeafLiteral;
-}
-
 export function viewOfLiteral(value: unknown, holder: object): unknown {
 	if (typeof value !== 'object' || value === null) return value;
 	const leaf = value as Partial<HeldLeaf>;
@@ -57,26 +46,38 @@ export function leafText(this: LeafHandle): string {
 	return arena.textOfBuilt(this.$textRef);
 }
 
-function literalRender(this: LeafLiteral): string {
-	return renderText(this[HANDLE], this);
-}
+export class LeafLiteral {
+	readonly $type: number;
+	readonly $text: () => string;
+	[LEAF_TEXT]: string;
+	[HANDLE]: EngineHandle | undefined;
+	[LEAF_VIEW]: LeafView | undefined;
+	[LEAF_LITERAL]: LeafLiteral;
+	[SOURCE]: Source;
 
-function literalEngine(this: LeafLiteral): EngineHandle['current'] | undefined {
-	return this[HANDLE]?.current;
+	constructor(type: number, text: string, view: LeafView | undefined, handle: EngineHandle | undefined) {
+		this.$type = type;
+		this.$text = leafText;
+		this[LEAF_TEXT] = text;
+		this[HANDLE] = handle;
+		this[LEAF_VIEW] = view;
+		this[LEAF_LITERAL] = this;
+		this[SOURCE] = Source.Factory;
+	}
+
+	$render(): string {
+		return renderText(this[HANDLE], this);
+	}
+
+	toString(): string {
+		return this.$render();
+	}
+
+	$engine(): EngineHandle['current'] | undefined {
+		return this[HANDLE]?.current;
+	}
 }
 
 export function leafLiteral(type: number, text: string, view?: LeafView, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
-	const literal = {
-		$type: type,
-		$text: leafText,
-		$render: literalRender,
-		$engine: literalEngine,
-		[LEAF_TEXT]: text,
-		[HANDLE]: handle,
-		[LEAF_VIEW]: view,
-		[LEAF_LITERAL]: undefined as unknown as LeafLiteral,
-		[SOURCE]: Source.Factory
-	};
-	literal[LEAF_LITERAL] = literal as LeafLiteral;
-	return Object.freeze(literal) as LeafLiteral;
+	return Object.freeze(new LeafLiteral(type, text, view, handle));
 }

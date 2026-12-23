@@ -124,6 +124,7 @@ describe('a built node without an engine, or with trivia, keeps fast properties'
 	it('has no engine and refuses to render, as one shape', () => {
 		const node = buildIdentifier('x');
 		expect(() => node.$render()).toThrow('node has no engine');
+		expect(() => node.toString()).toThrow('node has no engine');
 		expect('$trivia' in node).toBe(false);
 		expect((node as unknown as { $engine(): unknown }).$engine()).toBeUndefined();
 		expect(fastCount(() => buildIdentifier('x'))).toBe(COUNT);
