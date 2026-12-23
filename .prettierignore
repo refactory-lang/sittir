@@ -34,6 +34,9 @@ packages/*/native/index.cjs
 rust/crates/sittir-*/test-fixtures.json
 packages/*/validation-report.json
 
+# Sources whose byte positions the project cases record.
+packages/tools/tests/__fixtures__/project/**
+
 # Worktrees and scratch files inside the checkout (gitignored).
 scratchpad/**
 
