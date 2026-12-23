@@ -1859,10 +1859,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     /// The next text is a leaf whose pattern takes layout of the kinds in
     /// `leading` before it and `trailing` after it. The held seam keeps only
     /// the kinds the leading edge takes; none left, it writes nothing. A seam
-    /// a whitespace token wrote is required text and stays.
+    /// a whitespace token wrote is required text and stays, and so does one
+    /// that holds a line end.
     fn leaf_edges(&mut self, leading: LayoutKinds, trailing: LayoutKinds) {
         self.leaf_leading = Some(leading);
-        if self.seam_token.is_none() && !self.seam_is_root && self.seam.is_some() {
+        if self.seam_token.is_none() && !self.seam_is_root && self.line_end_held.is_none() && self.seam.is_some() {
             let kept = self.seam_set.and(leading);
             if kept.is_empty() {
                 self.clear_payload();
@@ -2919,6 +2920,21 @@ mod sink_tests {
         ];
         let written = ways.map(|(way, comment)| (way, block(comment)));
         assert_eq!(written, ways.map(|(way, _)| (way, "{\n  a /// c\n  b\n}".to_owned())));
+    }
+
+    #[test]
+    fn text_that_takes_no_layout_before_it_still_leaves_the_line_a_comment_ended() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let after = |comment: &str| {
+            run(|w| {
+                w.text(comment).unwrap();
+                w.hold_line_end(crate::render::LineHold::Terminated);
+                w.leaf_edges(K::TIGHT, K::ALL);
+                w.text("b").unwrap();
+            })
+        };
+        assert_eq!(after("// c"), "// c\nb");
+        assert_eq!(after("/// c\n"), "/// c\nb");
     }
 
     #[test]
