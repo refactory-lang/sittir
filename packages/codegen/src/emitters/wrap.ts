@@ -639,6 +639,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 		const admitted = envelopeType === undefined ? '' : ` | ${envelopeType}`;
 		const crossed = isAuthoredCompound(node) ? armCrossingClears(node, nodeStorage.slots, f) : [];
 		const clearedKeys = clearedSlotEntries(crossed, 'storage').map((entry) => `${entry}, `).join('');
+		const clearsWhenFilled = (value: string, setOf: (cleared: string) => string): string => (crossed.length === 0 ? setOf('') : `fillsSlot(${value}) ? ${setOf(clearedKeys)} : ${setOf('')}`);
 		if (isMultiple(f) && restSlots.has(method)) {
 			const storageList = storedSlotType(f, node.typeName);
 			if (finalSeatOf(f) !== undefined && admitted !== '')
@@ -647,7 +648,11 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			return {
 				name: method,
 				params: `...v: ${restType}`,
-				body: leadingOptionsSet(itemsOptions?.slot === f ? itemsOptions.keys : [], (items) => `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, items, nodeMap, kindEntries, node.typeName))} }, tree)`, 'v')
+				body: leadingOptionsSet(
+					itemsOptions?.slot === f ? itemsOptions.keys : [],
+					(items) => clearsWhenFilled(items, (cleared) => `${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, items, nodeMap, kindEntries, node.typeName))} }, tree)`),
+					'v'
+				)
 			};
 		}
 		const setterValueType = `${storedSlotType(f, node.typeName)}${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
@@ -666,16 +671,14 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 					: 'v';
 		const setOf = (cleared: string): string =>
 			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(kindId, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
-		const set = setOf('');
+		const set = clearsWhenFilled('v', setOf);
 		return {
 			name: method,
 			params: `v: ${setterValueType}`,
 			body:
 				branch?.needed.includes(method) === true
-					? `v === undefined ? ${wrapFn}({ ...$edited(data), ${branch.storageKeys.map((key) => `${key}: undefined`).join(', ')} }, tree) : ${setOf(clearedKeys)}`
-					: crossed.length === 0
-						? set
-						: `v === undefined ? ${set} : ${setOf(clearedKeys)}`
+					? `v === undefined ? ${wrapFn}({ ...$edited(data), ${branch.storageKeys.map((key) => `${key}: undefined`).join(', ')} }, tree) : ${set}`
+					: set
 		};
 	});
 }
@@ -889,7 +892,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const lines: string[] = [
 			GENERATED_HEADER,
 			'',
-			`import { ${['restItems', 'withOptions', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['restItems', 'fillsSlot', 'withOptions', 'admitSplicedEnvelope', 'admitSlot', 'markEdited as $edited', 'RECEIVER', 'carryParsedTree', 'indexOf', 'hydrateWith', 'hydrateSlotWith', 'hydrateSlotsWith', 'inTreeEngine', 'currentHandle', 'listSlotWith', 'hoistedWith', 'listElementsHop', 'wrapHoisted', 'isNodeOfKind', 'wholeOr', 'elementsWith', 'seatWith', 'groupField', 'LIST_METHODS', 'listIterator', 'listItems', 'holdReadItems', 'listSeparatorOf', 'listSeparator', 'storedElements', 'ownerView', 'ownerRead', 'ownerElements', 'isCoordinate', 'readNode', 'listOption', 'checkDelimited', ...(anyShapes(this.#ctx.nodeMap, this.#kindEntries) ? ['hasSlot'] : []), 'rebuilt', 'renderText', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'SOURCE', 'Source', 'TREE', 'treeTokenOf', 'queryOf', 'snapshotOf', 'HANDLE', 'INPUT', 'READ_TREE', 'WITH', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', ...triviaInnerImports(this.#ctx), 'objectRender', 'objectEngine', 'objectQuery', 'objectText', 'textOf', 'isRecordPosition', 'positionWords', 'recordSlot', 'recordPresent', 'recordCount', 'countStorage', 'recordFlag', 'childSlot', 'childItems', 'recordLength', 'recordDelimiter', 'rowData', 'rowOf', 'rowWith', 'handleTrivia', 'handleRender', 'handleSave', 'handleToString', 'handleEngine', 'handleDispose', 'handleQuery', 'handleSnapshot', 'hoistRead', ...blankArmImports(this.#ctx.nodeMap), ...spelledReadImports(this.#ctx.nodeMap)].join(', ')} } from '@sittir/common/utils';`,
 			"import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';",
 			"import type { ParsedRoot } from '@sittir/common/engine';",
 			"import type { Admit, AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray, TwoOrMoreArray } from '@sittir/types';",
@@ -972,12 +975,15 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		return pruneUnusedImports(lines, [
 			'Delimiter',
 			'restItems',
+			'fillsSlot',
 			'withOptions',
 			'admitSlot',
 			'listSlotWith',
 			'hoistedWith',
 			'listElementsHop',
 			'wrapHoisted',
+			'isNodeOfKind',
+			'wholeOr',
 			'elementsWith',
 			'seatWith',
 			'groupField',

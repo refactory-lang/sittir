@@ -30,6 +30,8 @@ import {
 	hoistRead,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	listSlotWith,
 	LIST_METHODS,
 	listIterator,
@@ -58,6 +60,7 @@ import {
 	objectSlots,
 	objectHop,
 	applySetter,
+	fillsSlot,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -4790,9 +4793,9 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 						args,
 						{ kind: TSKindId.AccessorList as const, optional: true, make: buildAccessorList },
 						(value: Admit<T.AccessorList>) =>
-							value === undefined
-								? buildIndexerDeclaration({ ...config, accessors: value })
-								: buildIndexerDeclaration({ ...config, value: undefined, accessors: value })
+							fillsSlot(value)
+								? buildIndexerDeclaration({ ...config, value: undefined, accessors: value })
+								: buildIndexerDeclaration({ ...config, accessors: value })
 					)
 				)
 			);
@@ -4809,9 +4812,9 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 				(args) =>
 					applySetter(args, (value: Admit<NonNullable<T.IndexerDeclaration.Config>['value']>) =>
 						rebuilt(node, handle, () =>
-							value === undefined
-								? buildIndexerDeclaration({ ...config, value: value })
-								: buildIndexerDeclaration({ ...config, accessors: undefined, value: value })
+							fillsSlot(value)
+								? buildIndexerDeclaration({ ...config, accessors: undefined, value: value })
+								: buildIndexerDeclaration({ ...config, value: value })
 						)
 					),
 				undefined,
@@ -6027,7 +6030,11 @@ export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: buildBracketedArgumentList((buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))),
+				: buildBracketedArgumentList(
+						isNodeOfKind(v, TSKindId.Arguments)
+							? (v as never)
+							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
 		TSKindId.BracketedArgumentList
 	);
 	const _expression = kindIdStorage<NonNullable<T.VariableDeclarator['_expression']>>(config.expression);
@@ -6110,8 +6117,10 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? undefined
 							: buildBracketedArgumentList(
-									(buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Arguments)
+										? (v as never)
+										: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Arguments]))
 				],
 				TSKindId.BracketedArgumentList
 			);
@@ -7155,7 +7164,12 @@ function buildCallingConvention$with(node: Held, setter: string, args: readonly 
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						args,
-						{ kind: TSKindId.CallingConventionArm as const, optional: false, make: buildCallingConventionArm },
+						{
+							kind: TSKindId.CallingConventionArm as const,
+							optional: false,
+							make: buildCallingConventionArm,
+							units: [TSKindId.ManagedKeyword]
+						},
 						(value: Admit<NonNullable<TSKindId.ManagedKeyword | T.CallingConventionArm>>) =>
 							buildCallingConvention(value)
 					)
@@ -13351,7 +13365,11 @@ export function buildElementAccessExpression(
 	const _subscript = wrapHoisted(
 		config.subscript,
 		(v: readonly never[]) =>
-			buildBracketedArgumentList((buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))),
+			buildBracketedArgumentList(
+				isNodeOfKind(v, TSKindId.Arguments)
+					? (v as never)
+					: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+			),
 		TSKindId.BracketedArgumentList
 	);
 	const handle = currentHandle();
@@ -13423,9 +13441,11 @@ function buildElementAccessExpression$with(node: Held, setter: string, args: rea
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						buildBracketedArgumentList((buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))))(
-						args
-					)
+						buildBracketedArgumentList(
+							isNodeOfKind(v, TSKindId.Arguments)
+								? (v as never)
+								: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Arguments]))
 				],
 				TSKindId.BracketedArgumentList
 			);
@@ -13555,9 +13575,8 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 		case 'interpolatedStringContents':
 			return applySetter(args, (...values: Admit<(T.StringContent | T.EscapeSequence | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
-					restItems(values) === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolatedStringContents: restItems(values) })
-						: buildInterpolatedStringExpression({
+					fillsSlot(restItems(values))
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedVerbatimStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -13567,14 +13586,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationEndQuote: undefined,
 								interpolatedStringContents: restItems(values)
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolatedStringContents: restItems(values) })
 				)
 			);
 		case 'interpolatedVerbatimStringContents':
 			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
-					restItems(values) === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolatedVerbatimStringContents: restItems(values) })
-						: buildInterpolatedStringExpression({
+					fillsSlot(restItems(values))
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -13584,14 +13603,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationEndQuote: undefined,
 								interpolatedVerbatimStringContents: restItems(values)
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolatedVerbatimStringContents: restItems(values) })
 				)
 			);
 		case 'interpolatedRawStringContents':
 			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
-					restItems(values) === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolatedRawStringContents: restItems(values) })
-						: buildInterpolatedStringExpression({
+					fillsSlot(restItems(values))
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
@@ -13599,14 +13618,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationVerbatimStart: undefined,
 								interpolatedRawStringContents: restItems(values)
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolatedRawStringContents: restItems(values) })
 				)
 			);
 		case 'interpolationRegularStart':
 			return applySetter(args, (value: Admit<T.InterpolationRegularStart>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolationRegularStart: value })
-						: buildInterpolatedStringExpression({
+					fillsSlot(value)
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedVerbatimStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -13616,14 +13635,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationEndQuote: undefined,
 								interpolationRegularStart: value
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolationRegularStart: value })
 				)
 			);
 		case 'interpolationVerbatimStart':
 			return applySetter(args, (value: Admit<T.InterpolationVerbatimStart>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolationVerbatimStart: value })
-						: buildInterpolatedStringExpression({
+					fillsSlot(value)
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -13633,14 +13652,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationEndQuote: undefined,
 								interpolationVerbatimStart: value
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolationVerbatimStart: value })
 				)
 			);
 		case 'interpolationRawStart':
 			return applySetter(args, (value: Admit<T.InterpolationRawStart>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolationRawStart: value })
-						: buildInterpolatedStringExpression({
+					fillsSlot(value)
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
@@ -13648,14 +13667,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationVerbatimStart: undefined,
 								interpolationRawStart: value
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolationRawStart: value })
 				)
 			);
 		case 'interpolationStartQuote':
 			return applySetter(args, (value: Admit<T.InterpolationStartQuote>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolationStartQuote: value })
-						: buildInterpolatedStringExpression({
+					fillsSlot(value)
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
@@ -13663,14 +13682,14 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationVerbatimStart: undefined,
 								interpolationStartQuote: value
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolationStartQuote: value })
 				)
 			);
 		case 'interpolationEndQuote':
 			return applySetter(args, (value: Admit<T.InterpolationEndQuote>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildInterpolatedStringExpression({ ...config, interpolationEndQuote: value })
-						: buildInterpolatedStringExpression({
+					fillsSlot(value)
+						? buildInterpolatedStringExpression({
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
@@ -13678,6 +13697,7 @@ function buildInterpolatedStringExpression$with(node: Held, setter: string, args
 								interpolationVerbatimStart: undefined,
 								interpolationEndQuote: value
 							})
+						: buildInterpolatedStringExpression({ ...config, interpolationEndQuote: value })
 				)
 			);
 	}
@@ -14943,7 +14963,9 @@ export function buildImplicitArrayCreationExpression(
 				v.length === 0
 					? buildInitializerExpression()
 					: buildInitializerExpression(
-							(buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.Expressions)
+								? (v as never)
+								: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.InitializerExpression
 		),
@@ -15019,8 +15041,10 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 						v.length === 0
 							? buildInitializerExpression()
 							: buildInitializerExpression(
-									(buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Expressions)
+										? (v as never)
+										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Expressions]))
 				],
 				TSKindId.InitializerExpression
 			);
@@ -15304,8 +15328,10 @@ function buildImplicitStackallocExpression$with(node: Held, setter: string, args
 						v.length === 0
 							? buildInitializerExpression()
 							: buildInitializerExpression(
-									(buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Expressions)
+										? (v as never)
+										: (buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Expressions]))
 				],
 				TSKindId.InitializerExpression
 			);
@@ -23061,17 +23087,17 @@ function buildSubpatternArm$with(node: Held, setter: string, args: readonly unkn
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.SubpatternArm.Config>['expression']>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildSubpatternArm({ ...config, expression: value })
-						: buildSubpatternArm({ ...config, identifier: undefined, expression: value })
+					fillsSlot(value)
+						? buildSubpatternArm({ ...config, identifier: undefined, expression: value })
+						: buildSubpatternArm({ ...config, expression: value })
 				)
 			);
 		case 'identifier':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () =>
-					value === undefined
-						? buildSubpatternArm({ ...config, identifier: value })
-						: buildSubpatternArm({ ...config, expression: undefined, identifier: value })
+					fillsSlot(value)
+						? buildSubpatternArm({ ...config, expression: undefined, identifier: value })
+						: buildSubpatternArm({ ...config, identifier: value })
 				)
 			);
 	}
@@ -23792,7 +23818,9 @@ export function buildEnumDeclarationWithBody(
 				v.length === 0
 					? buildEnumMemberDeclarationList()
 					: buildEnumMemberDeclarationList(
-							(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+							isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
+								? (v as never)
+								: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
 						),
 			TSKindId.EnumMemberDeclarationList
 		),
@@ -23904,8 +23932,12 @@ function buildEnumDeclarationWithBody$with(node: Held, setter: string, args: rea
 						v.length === 0
 							? buildEnumMemberDeclarationList()
 							: buildEnumMemberDeclarationList(
-									(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
+										? (v as never)
+										: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
+												...(v as never[])
+											)
+								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
 				TSKindId.EnumMemberDeclarationList
 			);

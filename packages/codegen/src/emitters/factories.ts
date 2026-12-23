@@ -2461,8 +2461,9 @@ function fieldCarryingFactoryText(
 			const set = call(fn, `{ ...${configAccess}, ${f.propertyName}: ${value} }${optionsArg}`);
 			const crossed = armCrossingClears(node, slots, f);
 			const crossing = call(fn, `{ ...${configAccess}, ${clearedSlotEntries(crossed, 'config').join(', ')}, ${f.propertyName}: ${value} }${optionsArg}`);
+			const filled = crossed.length === 0 ? set : `fillsSlot(${value}) ? ${crossing} : ${set}`;
 			const full = {
-				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${crossed.length === 0 ? set : crossing}` : crossed.length === 0 ? set : `${value} === undefined ? ${set} : ${crossing}`,
+				body: branch?.needed.includes(f.propertyName) === true ? `${value} === undefined ? ${withoutBranch()} : ${filled}` : filled,
 				reads: optionsArg === '' ? [configAccess] : [configAccess, 'options']
 			};
 			return crossed.length > 0 ? full : setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${value} }`, full);
@@ -3317,14 +3318,14 @@ function viewPlanOfTarget(
 function listSlotTargets(
 	node: AssembledNode,
 	nodeMap: NodeMap
-): readonly { readonly slot: AssembledNonterminal; readonly kind: AssembledNode; readonly wrappers: readonly AssembledNode[]; readonly empty: boolean; readonly forms?: readonly AssembledNode[] }[] {
+): readonly ({ readonly slot: AssembledNonterminal } & ListHeld)[] {
 	const nodeStorage = storageNodeOf(node);
 	if (!isSlotBearingCompound(nodeStorage) || node.foldedInto !== undefined) return [];
 	return nodeStorage.slots.flatMap((slot) => {
 		if (isMultiple(slot)) return [];
 		const kinds = slotKindNames(slot);
 		const own = kinds.length === 1 ? nodeMap.nodes.get(kinds[0]!) : undefined;
-		if (own !== undefined && buildsFromItems(own, nodeMap) && !itemsWrapped(node, slot, nodeMap)) return [{ slot, kind: own, wrappers: [], empty: false }];
+		if (own !== undefined && buildsFromItems(own, nodeMap) && !itemsWrapped(node, slot, nodeMap)) return [{ slot, kind: own, holder: slot, wrappers: [], empty: false }];
 		const hoisted = hoistedListKind(node, slot, nodeMap);
 		return hoisted === undefined ? [] : [{ slot, ...hoisted }];
 	});
@@ -3341,39 +3342,52 @@ export function buildsFromItems(kind: AssembledNode, nodeMap: NodeMap): boolean 
 	return isListKind(kind, nodeMap) || (kind.rawFactoryName !== undefined && factoryTakesSpreadChildren(kind, nodeMap) && soleSlotFacts(kind, nodeMap)?.multiple === true);
 }
 
+interface ListHeld {
+	readonly kind: AssembledNode;
+	readonly holder: AssembledNonterminal;
+	readonly wrappers: readonly AssembledNode[];
+	readonly empty: boolean;
+	readonly forms?: readonly AssembledNode[];
+}
+
 export function hoistedListKind(
 	node: AssembledNode,
 	slot: AssembledNonterminal,
 	nodeMap: NodeMap
-): { readonly kind: AssembledNode; readonly wrappers: readonly AssembledNode[]; readonly empty: boolean; readonly forms?: readonly AssembledNode[] } | undefined {
+): ListHeld | undefined {
 	const chain = wrapperChainFor(nodeMap, node.kind, slot.name);
 	if (chain === undefined || itemsWrapped(node, slot, nodeMap)) return undefined;
 	const wrappers = chain.storage.map((name) => nodeMap.nodes.get(name)!);
 	const emptiedAbove = (held: number): boolean => chain.slots.slice(0, held).some((link) => !isRequired(link));
 	const last = wrappers[wrappers.length - 1]!;
-	if (buildsFromItems(last, nodeMap)) return { kind: last, wrappers: wrappers.slice(0, -1), empty: emptiedAbove(wrappers.length - 1) };
+	if (buildsFromItems(last, nodeMap)) return { kind: last, holder: chain.slots[chain.slots.length - 2] ?? slot, wrappers: wrappers.slice(0, -1), empty: emptiedAbove(wrappers.length - 1) };
 	const held = chain.slots[chain.slots.length - 1]!;
 	if (isMultiple(held)) return undefined;
 	const heldKinds = slotKindNames(held).map((name) => nodeMap.nodes.get(name));
 	const builders = heldKinds.filter((candidate): candidate is AssembledNode => candidate !== undefined && buildsFromItems(candidate, nodeMap));
 	if (builders.length !== 1) return undefined;
 	const kind = builders[0]!;
-	return { kind, wrappers, empty: emptiedAbove(wrappers.length), forms: heldKinds.filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind) };
+	return { kind, holder: held, wrappers, empty: emptiedAbove(wrappers.length), forms: heldKinds.filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind) };
 }
 
 export function listSlotHints(node: AssembledNode, nodeMap: NodeMap): readonly { readonly slot: string; readonly kind: AssembledNode; readonly empty: boolean }[] {
 	return listSlotTargets(node, nodeMap).map(({ slot, kind, empty }) => ({ slot: slot.propertyName, kind, empty }));
 }
 
-function formsSpecOf(forms: readonly AssembledNode[] | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	if (forms === undefined || forms.length === 0) return '';
+function formsSpecOf({ holder, forms = [] }: Pick<ListHeld, 'holder' | 'forms'>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const held = membershipKindsOf(forms.map((form) => form.kind), nodeMap);
 	const exprs = (kinds: readonly string[]): string => kinds.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)).join(', ');
-	const units = held.filter((kind) => {
+	const stored = held.filter((kind) => {
 		const member = nodeMap.nodes.get(kind);
 		return member !== undefined && storageNodeOf(member).storage === 'kindId';
 	});
-	return `, forms: [${exprs(held)}]${units.length === 0 ? '' : `, units: [${exprs(units)}]`}`;
+	const holderInfo = resolveFieldStorageInfo(holder, nodeMap);
+	const words = holder.values.flatMap((value) => {
+		const storage = valueStorageOf(value, nodeMap);
+		return storage === undefined ? [] : textStoragesOf(storage).flatMap((text) => valueKindIdExpr(text, holderInfo, kindEntries) ?? []);
+	});
+	const units = [...new Set([...stored.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries)), ...words])];
+	return `${held.length === 0 ? '' : `, forms: [${exprs(held)}]`}${units.length === 0 ? '' : `, units: [${units.join(', ')}]`}`;
 }
 
 function listSlotSpecs(
@@ -3382,9 +3396,9 @@ function listSlotSpecs(
 	kindEntries: readonly KindEnumEntry[],
 	factoryScope: string
 ): readonly { readonly slot: string; readonly spec: string; readonly wrap?: string }[] {
-	return listSlotTargets(node, nodeMap).map(({ slot, kind, wrappers, forms }) => ({
+	return listSlotTargets(node, nodeMap).map(({ slot, kind, holder, wrappers, forms }) => ({
 		slot: slot.propertyName,
-		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf(forms, nodeMap, kindEntries)}`,
+		spec: `kind: ${factoryTypeDiscriminant(kind.kind, nodeMap, kindEntries)}, optional: ${!isRequired(slot)}, make: ${factoryScope}${kind.rawFactoryName}${elementSpecOf(kind, nodeMap, kindEntries, factoryScope)}${formsSpecOf({ holder, forms }, nodeMap, kindEntries)}`,
 		...(wrappers.length === 0 ? {} : { wrap: wrappers.reduceRight((inner, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${inner})`, 'list') })
 	}));
 }
@@ -3462,7 +3476,7 @@ export function seatedSetterImports(nodeMap: NodeMap, kindEntries: readonly Kind
 	for (const node of nodeMap.nodes.values()) {
 		const plan = seatPlanOf(node, nodeMap, kindEntries);
 		if (plan.slots.length > 0) names.add('listSlotWith');
-		for (const name of ['hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach']) names.add(name);
+		for (const name of ['hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr']) names.add(name);
 		if (plan.elements.length > 0) names.add('elementsWith');
 		if (plan.groups.length > 0) for (const name of ['seatWith', 'groupField']) names.add(name);
 		if (plan.viewPlan !== undefined) {
@@ -4154,7 +4168,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (backend === 'records') lines.push(...this.#views.tableLines(), '');
 
 		const tailImports = backend === 'records' ? ['DelimitedSpec', ...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS, ...RECORD_VIEW_TYPES] : [];
-		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'describeValue', 'withOptions', 'hoistedWith', 'hoistRead', 'listElementsHop', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_VALUES, 'objectInner', ...OBJECT_MEMBER_TYPES, ...tailImports]).join('\n');
 	}
 
 }
@@ -4167,7 +4181,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];

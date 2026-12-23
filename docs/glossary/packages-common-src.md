@@ -68,7 +68,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`).
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -597,7 +597,7 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 ### `packages/common/src/utils.ts::rebuilt`
 
-What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryParsed`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It resolves the source's built record (`arenaRefOf`) and its source identity (`placeOf`) once each and hands them to the steps that take them; `sideEntries` resolves the identity once more for the reads of the source's sides. It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built.
+What every `$with` setter runs its rebuild through. It runs the rebuild inside the node's own engine (or plainly, when the node has none), stamps the node the rebuild returns as rebuilt (`markRebuilt`), and hands it what it keeps of the source node: that a read produced it (`carryParsed`), its source identity (`carryPlace`), through which the sides it does not hold are its source's (`sideOf`; the render fills them from the table through `$_layout.sides`), and the sides a write gave the source itself (`writtenSides`), written on the rebuilt node where its sides are held (`writeTrivia`), and the unit sides it holds, realigned to the new slots (`carryUnitSides`). It resolves the source's built record (`arenaRefOf`) and its source identity (`placeOf`) once each and hands them to the steps that take them; `sideEntries` resolves the identity once more for the reads of the source's sides. It gives each fresh node the rebuild minted in a slot the source node held the same (`carryRebuiltSlots`). Inner comments can only travel to a node that is still empty: once the rebuild gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A rebuild inside an engine returns through the handle's `settle`, so a `'runtime'` engine checks the edited node's structure, read node or built. In any engine, an edit that leaves a node of several forms with none of them is refused (`refuseLostArm`).
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -1993,6 +1993,10 @@ The hop that ends a hoisted read at a list view: the list's stored elements, raw
 
 `wrap(value)` for a hoisted slot's value, `undefined` when the slot was left out, and the value itself when it already is a node of the wrapper kind.
 
+### `packages/common/src/utils.ts::wholeOr`
+
+A list setter's arguments, or the one argument itself where it is a node of one of `kinds`: the list the items go in, or a wrapper between it and the slot. The chain's wrap (`chainWrapExpr`) then takes that node as it is instead of making it an item.
+
 ### `packages/common/src/utils.ts::wrapHoistedEach`
 
 `wrapHoisted` over each item of a list slot's value; one item is a one-item list.
@@ -2089,13 +2093,17 @@ The run-time half of a fold position: why a node of the fold `[fold, held]` name
 
 Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, an empty list is refused where it does, a list of more items than the read's fifth element gives is refused, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds. A read that names folds of its own (its fourth element, a list of `[fold, held]`) also places each node of them it holds (`placementMisfit`), so a narrowing whose slot holds another narrowing of a fold is checked at every depth.
 
-### `packages/common/src/verify-structure.ts::checkArms`
+### `packages/common/src/arm-check.ts::checkArms`
 
 A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
 
-### `packages/common/src/verify-structure.ts::fillsSlot`
+### `packages/common/src/arm-check.ts::fillsSlot`
 
-Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
+
+### `packages/common/src/arm-check.ts::refuseLostArm`
+
+Refuses an edit that takes a node from an arm of its choice to no arm, with `checkArms`' message. `rebuilt` runs it on every edit made in an engine, whatever `verifyStructure` is set to, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A kind with one form costs the lookup of its row.
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 

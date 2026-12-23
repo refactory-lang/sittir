@@ -2,6 +2,7 @@
 
 import {
 	restItems,
+	fillsSlot,
 	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
@@ -18,6 +19,8 @@ import {
 	hoistedWith,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	elementsWith,
 	LIST_METHODS,
 	listIterator,
@@ -3645,17 +3648,17 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 						args,
 						{ kind: TSKindId.AccessorList as const, optional: true, make: RAW.buildAccessorList },
 						(v: NonNullable<T.IndexerDeclaration['_accessors']>) =>
-							v === undefined
+							fillsSlot(v)
 								? wrapIndexerDeclaration(
-										{ ...$edited(data), _accessors: admitSlot(handle, TSKindId.IndexerDeclaration, 'accessors', v) },
-										tree
-									)
-								: wrapIndexerDeclaration(
 										{
 											...$edited(data),
 											_value: undefined,
 											_accessors: admitSlot(handle, TSKindId.IndexerDeclaration, 'accessors', v)
 										},
+										tree
+									)
+								: wrapIndexerDeclaration(
+										{ ...$edited(data), _accessors: admitSlot(handle, TSKindId.IndexerDeclaration, 'accessors', v) },
 										tree
 									)
 					)
@@ -3674,17 +3677,17 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 				(args) =>
 					applySetter(args, (v: NonNullable<T.IndexerDeclaration['_value']>) =>
 						rebuilt(node, handle, () =>
-							v === undefined
+							fillsSlot(v)
 								? wrapIndexerDeclaration(
-										{ ...$edited(data), _value: admitSlot(handle, TSKindId.IndexerDeclaration, 'value', v) },
-										tree
-									)
-								: wrapIndexerDeclaration(
 										{
 											...$edited(data),
 											_accessors: undefined,
 											_value: admitSlot(handle, TSKindId.IndexerDeclaration, 'value', v)
 										},
+										tree
+									)
+								: wrapIndexerDeclaration(
+										{ ...$edited(data), _value: admitSlot(handle, TSKindId.IndexerDeclaration, 'value', v) },
 										tree
 									)
 						)
@@ -4731,8 +4734,10 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: RAW.buildBracketedArgumentList(
-									(RAW.buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Arguments)
+										? (v as never)
+										: (RAW.buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Arguments]))
 				],
 				TSKindId.BracketedArgumentList
 			);
@@ -5454,7 +5459,12 @@ function wrapCallingConvention$with(node: Held, setter: string, args: readonly u
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						args,
-						{ kind: TSKindId.CallingConventionArm as const, optional: false, make: RAW.buildCallingConventionArm },
+						{
+							kind: TSKindId.CallingConventionArm as const,
+							optional: false,
+							make: RAW.buildCallingConventionArm,
+							units: [TSKindId.ManagedKeyword]
+						},
 						(v: NonNullable<T.CallingConvention['_calling_convention_arm']>) =>
 							wrapCallingConvention(
 								{
@@ -10584,8 +10594,10 @@ function wrapElementAccessExpression$with(node: Held, setter: string, args: read
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						RAW.buildBracketedArgumentList(
-							(RAW.buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
-						))(args)
+							isNodeOfKind(v, TSKindId.Arguments)
+								? (v as never)
+								: (RAW.buildArguments as unknown as (...items: never[]) => never)(...(v as never[]))
+						))(wholeOr(args, [TSKindId.Arguments]))
 				],
 				TSKindId.BracketedArgumentList
 			);
@@ -10655,24 +10667,37 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				args,
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
-						wrapInterpolatedStringExpression(
-							{
-								...$edited(data),
-								_interpolated_verbatim_string_contents: [],
-								_interpolated_raw_string_contents: [],
-								_interpolation_verbatim_start: undefined,
-								_interpolation_raw_start: undefined,
-								_interpolation_start_quote: undefined,
-								_interpolation_end_quote: undefined,
-								_interpolated_string_contents: admitSlot(
-									handle,
-									TSKindId.InterpolatedStringExpression,
-									'interpolatedStringContents',
-									restItems(v)
+						fillsSlot(restItems(v))
+							? wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_verbatim_string_contents: [],
+										_interpolated_raw_string_contents: [],
+										_interpolation_verbatim_start: undefined,
+										_interpolation_raw_start: undefined,
+										_interpolation_start_quote: undefined,
+										_interpolation_end_quote: undefined,
+										_interpolated_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedStringContents',
+											restItems(v)
+										)
+									},
+									tree
 								)
-							},
-							tree
-						)
+							: wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedStringContents',
+											restItems(v)
+										)
+									},
+									tree
+								)
 					)
 			);
 		case 'interpolatedVerbatimStringContents':
@@ -10680,24 +10705,37 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				args,
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_verbatim_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
-						wrapInterpolatedStringExpression(
-							{
-								...$edited(data),
-								_interpolated_string_contents: [],
-								_interpolated_raw_string_contents: [],
-								_interpolation_regular_start: undefined,
-								_interpolation_raw_start: undefined,
-								_interpolation_start_quote: undefined,
-								_interpolation_end_quote: undefined,
-								_interpolated_verbatim_string_contents: admitSlot(
-									handle,
-									TSKindId.InterpolatedStringExpression,
-									'interpolatedVerbatimStringContents',
-									restItems(v)
+						fillsSlot(restItems(v))
+							? wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_string_contents: [],
+										_interpolated_raw_string_contents: [],
+										_interpolation_regular_start: undefined,
+										_interpolation_raw_start: undefined,
+										_interpolation_start_quote: undefined,
+										_interpolation_end_quote: undefined,
+										_interpolated_verbatim_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedVerbatimStringContents',
+											restItems(v)
+										)
+									},
+									tree
 								)
-							},
-							tree
-						)
+							: wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_verbatim_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedVerbatimStringContents',
+											restItems(v)
+										)
+									},
+									tree
+								)
 					)
 			);
 		case 'interpolatedRawStringContents':
@@ -10705,31 +10743,50 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				args,
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_raw_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
-						wrapInterpolatedStringExpression(
-							{
-								...$edited(data),
-								_interpolated_string_contents: [],
-								_interpolated_verbatim_string_contents: [],
-								_interpolation_regular_start: undefined,
-								_interpolation_verbatim_start: undefined,
-								_interpolated_raw_string_contents: admitSlot(
-									handle,
-									TSKindId.InterpolatedStringExpression,
-									'interpolatedRawStringContents',
-									restItems(v)
+						fillsSlot(restItems(v))
+							? wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_string_contents: [],
+										_interpolated_verbatim_string_contents: [],
+										_interpolation_regular_start: undefined,
+										_interpolation_verbatim_start: undefined,
+										_interpolated_raw_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedRawStringContents',
+											restItems(v)
+										)
+									},
+									tree
 								)
-							},
-							tree
-						)
+							: wrapInterpolatedStringExpression(
+									{
+										...$edited(data),
+										_interpolated_raw_string_contents: admitSlot(
+											handle,
+											TSKindId.InterpolatedStringExpression,
+											'interpolatedRawStringContents',
+											restItems(v)
+										)
+									},
+									tree
+								)
 					)
 			);
 		case 'interpolationRegularStart':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_regular_start']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
+									_interpolated_verbatim_string_contents: [],
+									_interpolated_raw_string_contents: [],
+									_interpolation_verbatim_start: undefined,
+									_interpolation_raw_start: undefined,
+									_interpolation_start_quote: undefined,
+									_interpolation_end_quote: undefined,
 									_interpolation_regular_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10742,12 +10799,6 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
-									_interpolated_verbatim_string_contents: [],
-									_interpolated_raw_string_contents: [],
-									_interpolation_verbatim_start: undefined,
-									_interpolation_raw_start: undefined,
-									_interpolation_start_quote: undefined,
-									_interpolation_end_quote: undefined,
 									_interpolation_regular_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10762,20 +10813,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 		case 'interpolationVerbatimStart':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_verbatim_start']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapInterpolatedStringExpression(
-								{
-									...$edited(data),
-									_interpolation_verbatim_start: admitSlot(
-										handle,
-										TSKindId.InterpolatedStringExpression,
-										'interpolationVerbatimStart',
-										v
-									)
-								},
-								tree
-							)
-						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -10793,15 +10832,31 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								},
 								tree
 							)
+						: wrapInterpolatedStringExpression(
+								{
+									...$edited(data),
+									_interpolation_verbatim_start: admitSlot(
+										handle,
+										TSKindId.InterpolatedStringExpression,
+										'interpolationVerbatimStart',
+										v
+									)
+								},
+								tree
+							)
 				)
 			);
 		case 'interpolationRawStart':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_raw_start']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
+									_interpolated_string_contents: [],
+									_interpolated_verbatim_string_contents: [],
+									_interpolation_regular_start: undefined,
+									_interpolation_verbatim_start: undefined,
 									_interpolation_raw_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10814,10 +10869,6 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
-									_interpolated_string_contents: [],
-									_interpolated_verbatim_string_contents: [],
-									_interpolation_regular_start: undefined,
-									_interpolation_verbatim_start: undefined,
 									_interpolation_raw_start: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10832,10 +10883,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 		case 'interpolationStartQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_start_quote']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
+									_interpolated_string_contents: [],
+									_interpolated_verbatim_string_contents: [],
+									_interpolation_regular_start: undefined,
+									_interpolation_verbatim_start: undefined,
 									_interpolation_start_quote: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10848,10 +10903,6 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
-									_interpolated_string_contents: [],
-									_interpolated_verbatim_string_contents: [],
-									_interpolation_regular_start: undefined,
-									_interpolation_verbatim_start: undefined,
 									_interpolation_start_quote: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10866,10 +10917,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 		case 'interpolationEndQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_end_quote']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
+									_interpolated_string_contents: [],
+									_interpolated_verbatim_string_contents: [],
+									_interpolation_regular_start: undefined,
+									_interpolation_verbatim_start: undefined,
 									_interpolation_end_quote: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -10882,10 +10937,6 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
-									_interpolated_string_contents: [],
-									_interpolated_verbatim_string_contents: [],
-									_interpolation_regular_start: undefined,
-									_interpolation_verbatim_start: undefined,
 									_interpolation_end_quote: admitSlot(
 										handle,
 										TSKindId.InterpolatedStringExpression,
@@ -11940,8 +11991,10 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 						v.length === 0
 							? RAW.buildInitializerExpression()
 							: RAW.buildInitializerExpression(
-									(RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Expressions)
+										? (v as never)
+										: (RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Expressions]))
 				],
 				TSKindId.InitializerExpression
 			);
@@ -12141,8 +12194,10 @@ function wrapImplicitStackallocExpression$with(node: Held, setter: string, args:
 						v.length === 0
 							? RAW.buildInitializerExpression()
 							: RAW.buildInitializerExpression(
-									(RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.Expressions)
+										? (v as never)
+										: (RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.Expressions]))
 				],
 				TSKindId.InitializerExpression
 			);
@@ -17801,12 +17856,8 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 		case 'expression':
 			return applySetter(args, (v: NonNullable<T.SubpatternArm['_expression']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapSubpatternArm(
-								{ ...$edited(data), _expression: admitSlot(handle, TSKindId.SubpatternArm, 'expression', v) },
-								tree
-							)
-						: wrapSubpatternArm(
 								{
 									...$edited(data),
 									_identifier: undefined,
@@ -17814,22 +17865,26 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
+						: wrapSubpatternArm(
+								{ ...$edited(data), _expression: admitSlot(handle, TSKindId.SubpatternArm, 'expression', v) },
+								tree
+							)
 				)
 			);
 		case 'identifier':
 			return applySetter(args, (v: NonNullable<T.SubpatternArm['_identifier']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapSubpatternArm(
-								{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.SubpatternArm, 'identifier', v) },
-								tree
-							)
-						: wrapSubpatternArm(
 								{
 									...$edited(data),
 									_expression: undefined,
 									_identifier: admitSlot(handle, TSKindId.SubpatternArm, 'identifier', v)
 								},
+								tree
+							)
+						: wrapSubpatternArm(
+								{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.SubpatternArm, 'identifier', v) },
 								tree
 							)
 				)
@@ -18398,10 +18453,12 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 						v.length === 0
 							? RAW.buildEnumMemberDeclarationList()
 							: RAW.buildEnumMemberDeclarationList(
-									(RAW.buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
-										...(v as never[])
-									)
-								))(args)
+									isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
+										? (v as never)
+										: (RAW.buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
+												...(v as never[])
+											)
+								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
 				TSKindId.EnumMemberDeclarationList
 			);

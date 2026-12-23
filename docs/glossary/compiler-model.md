@@ -7410,7 +7410,11 @@ The chain of a slot object, from the same per-node-map table as `wrapperChainFor
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::chainWrapExpr`
 
-The arrow expression that wraps a hoisted value in its chain, innermost first: a list wrapper takes the items spread, a single wrapper takes the value, and a value read as a list wraps each item. When the chain can be empty, an empty value builds the emptied chain, or nothing for an optional holder. `from` starts the wrap at a later hop, for a value that is already the wrapper above it.
+The arrow expression that wraps a hoisted value in its chain, innermost first: a list wrapper takes the items spread, a single wrapper takes the value, and a value read as a list wraps each item. When the chain can be empty, an empty value builds the emptied chain, or nothing for an optional holder. `from` starts the wrap at a later hop, for a value that is already the wrapper above it. A value that is already the node of a later hop (`wholeHops`) is taken as it is and only the wrappers above it are built, so a list keeps its own options.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::wholeHops`
+
+The hops after `from` whose node can stand for the whole value given to a chain: each one down to the first list. Past a list, a hop's node is one of its items, not the value.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::hoistedCardinality`
 

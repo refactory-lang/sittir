@@ -2,6 +2,7 @@
 
 import {
 	restItems,
+	fillsSlot,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -17,6 +18,8 @@ import {
 	hoistedWith,
 	listElementsHop,
 	wrapHoisted,
+	isNodeOfKind,
+	wholeOr,
 	elementsWith,
 	LIST_METHODS,
 	listIterator,
@@ -521,25 +524,26 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 		case 'types':
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CastExpression['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
-					wrapCastExpression(
-						{
-							...$edited(data),
-							_cast_expression_arm: undefined,
-							_type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v))
-						},
-						tree
-					)
+					fillsSlot(restItems(v))
+						? wrapCastExpression(
+								{
+									...$edited(data),
+									_cast_expression_arm: undefined,
+									_type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v))
+								},
+								tree
+							)
+						: wrapCastExpression(
+								{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v)) },
+								tree
+							)
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.CastExpression['_value']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapCastExpression(
-								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
-								tree
-							)
-						: wrapCastExpression(
 								{
 									...$edited(data),
 									_cast_expression_arm: undefined,
@@ -547,15 +551,21 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
+						: wrapCastExpression(
+								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
+								tree
+							)
 				)
 			);
 		case 'castExpressionArm':
 			return applySetter(args, (v: NonNullable<T.CastExpression['_cast_expression_arm']>) =>
 				rebuilt(node, handle, () =>
-					v === undefined
+					fillsSlot(v)
 						? wrapCastExpression(
 								{
 									...$edited(data),
+									_type: [],
+									_value: undefined,
 									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
 								},
 								tree
@@ -563,8 +573,6 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 						: wrapCastExpression(
 								{
 									...$edited(data),
-									_type: [],
-									_value: undefined,
 									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
 								},
 								tree
@@ -3659,10 +3667,12 @@ function wrapTryWithResourcesStatement$with(node: Held, setter: string, args: re
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						RAW.buildResourceSpecification(
-							(RAW.buildResources as unknown as (...items: never[]) => never)(
-								...(v.map((item) => wrapHoisted(item, RAW.buildResource, TSKindId.Resource)) as never[])
-							)
-						))(args)
+							isNodeOfKind(v, TSKindId.Resources)
+								? (v as never)
+								: (RAW.buildResources as unknown as (...items: never[]) => never)(
+										...(v.map((item) => wrapHoisted(item, RAW.buildResource, TSKindId.Resource)) as never[])
+									)
+						))(wholeOr(args, [TSKindId.Resources]))
 				],
 				TSKindId.ResourceSpecification
 			);
@@ -9722,8 +9732,10 @@ function wrapArrayCreationExpressionArm2$with(node: Held, setter: string, args: 
 						v.length === 0
 							? RAW.buildArrayInitializer()
 							: RAW.buildArrayInitializer(
-									(RAW.buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
+									isNodeOfKind(v, TSKindId.VariableInitializers)
+										? (v as never)
+										: (RAW.buildVariableInitializers as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.VariableInitializers]))
 				],
 				TSKindId.ArrayInitializer
 			);
