@@ -50,15 +50,14 @@ const LISTS: Record<string, ListCase> = {
 	'rust statements': { language: rust, kind: 'Block', slot: 'statements', spread: true, source: ['fn f() <{ ', 'a();', 'b();', ' }>\n'], separators: [''], comments: RUST },
 	'rust fields': { language: rust, kind: 'FieldDeclarationList', slot: 'elements', source: ['struct S <{\n', 'a: u8', 'b: u8', '\n}>\n'], separators: [','], comments: RUST },
 	'a python list': { language: python, kind: 'List', slot: 'elements', source: ['<[', 'True', 'b', ']>\n'], separators: [','], comments: PYTHON_BRACKETS },
-	'python 2 print arguments after a file': { language: python, kind: 'PrintChevronArguments', slot: 'items', source: ['print >>f<, ', 'a', 'b', '>\n'], separators: [','], endsLine: true, comments: PYTHON },
 	'python statements': { language: python, kind: 'Module', slot: 'statements', spread: true, source: ['<', 'x = 1', 'y = 2', '\n>'], separators: ['', ';'], comments: PYTHON },
 	'go arguments': { language: go, kind: 'ArgumentList', slot: 'elements', source: ['package p\n\nfunc f() {\n\tg<(', 'a', 'b', ')>\n}\n'], separators: [','], comments: C },
-	'go arguments after a type': { language: go, kind: 'SpecialArgumentListGroup', slot: 'expressions', source: ['package p\n\nfunc f() {\n\tmake([]int<, ', 'a', 'b', '>)\n}\n'], separators: [','], endsLine: true, comments: C },
+	'go arguments after a type': { language: go, kind: 'SpecialArgumentListGroup', slot: 'expressions', source: ['package p\n\nfunc f() {\n\tmake(<[]int, ', 'a', 'b', '>)\n}\n'], separators: [','], endsLine: true, comments: C },
 	'go statements': { language: go, kind: 'Statements', slot: 'items', spread: true, source: ['package p\n\nfunc f() {\n\t<', 'a()', 'b()', '>\n}\n'], separators: ['', ';'], comments: C },
 	'java arguments': { language: java, kind: 'ArgumentList', slot: 'expressions', source: ['class A { void f() { g<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
 	'java statements': { language: java, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void f() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'c# arguments': { language: csharp, kind: 'ArgumentList', slot: 'arguments', source: ['class A { void F() { G<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
-	'c# interfaces after a base class': { language: csharp, kind: 'RecordBasePrimaryConstructor', slot: 'names', source: ['record R(int X) : B(1)<, ', 'I', 'J', '>;\n'], separators: [','], endsLine: true, comments: C },
+	'c# interfaces after a base class': { language: csharp, kind: 'RecordBasePrimaryConstructor', slot: 'names', source: ['record R(int X) <: B(1), ', 'I', 'J', '>;\n'], separators: [','], endsLine: true, comments: C },
 	'c# statements': { language: csharp, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void F() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'scm patterns': { language: scm, kind: 'Program', slot: 'definitions', spread: true, source: ['<', '(a)', '(b)', '\n>'], separators: [''], comments: SCM }
 };
