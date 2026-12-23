@@ -1001,17 +1001,21 @@ type LooseProjection<T, Scalars, Strings, NsMap> = T extends {
 		? [NarrowedKeys<T>] extends [never]
 			? C
 			: {
-					[P in keyof C]: P extends NarrowedKeys<T>
+					[P in keyof C as P extends AlwaysReadKeys<T> ? never : P]: P extends NarrowedKeys<T>
 						? NarrowedLooseValue<N, P, FieldAt<N, P>, ReadAt<N, P>, ReadAt<T, P>, Scalars, Strings, NsMap> | Extract<C[P], undefined>
 						: C[P];
+				} & {
+					[P in keyof C as P extends AlwaysReadKeys<T> ? P : never]-?: NarrowedLooseValue<N, P, FieldAt<N, P>, ReadAt<N, P>, ReadAt<T, P>, Scalars, Strings, NsMap>;
 				}
 		: never
 	: never;
 
+type AlwaysReadKeys<T> = RequiredKeys<{ [P in NarrowedKeys<T> as undefined extends ReadAt<T, P> ? never : P]: ReadAt<T, P> }>;
+
 type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
 	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
 	| WithRefusedWords<
-			WidenSlotValue<Exclude<Read, undefined> | InputOnlyIds<FieldInputType<N, K>, Wide>, Scalars, Strings, [0], NsMap>,
+			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
 			{
 				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
 				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
@@ -1022,8 +1026,6 @@ type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, W
 type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
 
 type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
-
-type InputOnlyIds<Input, Wide> = Exclude<Extract<Input, number>, Wide>;
 
 type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
 

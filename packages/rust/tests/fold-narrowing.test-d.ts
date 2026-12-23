@@ -96,11 +96,14 @@ export function aConfigForATypePathNamesAType(word: string): void {
 }
 
 export function aConfigForATypePathTakesTheQualifiersThePathTakes(): void {
-	const { QualifiedIdentifier: $type, Crate, Self, Super } = rs.kinds;
+	const { QualifiedIdentifier: $type, Crate, SelfModule, Super } = rs.kinds;
 	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: 'super', name: 'Y' } });
 	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: Super, name: 'Y' } });
 	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: Crate, name: 'Y' } });
-	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: Self, name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: SelfModule, name: 'Y' } });
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: 'self', name: 'Y' } });
+	// @ts-expect-error a path starts at the self module, which is another kind
+	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: rs.kinds.Self, name: 'Y' } });
 	const nested = { $type, qualifier: { $type, qualifier: { $type, qualifier: { $type, qualifier: 'a', name: 'b' }, name: 'c' }, name: 'd' }, name: 'e' } as const;
 	rs.build.fieldDeclaration({ name: 'a', type: { $type, qualifier: nested, name: 'Y' } });
 }

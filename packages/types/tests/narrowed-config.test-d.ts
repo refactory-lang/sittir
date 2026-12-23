@@ -59,6 +59,12 @@ type WordPath = {
 	readonly items: () => readonly Word[];
 };
 
+/** A path that always starts somewhere. */
+type StartedPath = {
+	readonly $type: Kind.Path;
+	readonly start: () => Word | Kind.Here | Kind.Up;
+};
+
 interface Texts {
 	readonly [Kind.Up]: 'up';
 	readonly [Kind.Here]: 'here';
@@ -75,8 +81,10 @@ interface Rows {
 
 type Wide = LooseValue<Path, {}, Texts, Rows>;
 type Narrow = LooseValue<WordPath, {}, Texts, Rows>;
+type Started = LooseValue<StartedPath, {}, Texts, Rows>;
 declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>): void;
 declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
+declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
 declare const word: Word & HoldsSource;
 declare const call: Call & HoldsSource;
 declare const items: Items & HoldsSource;
@@ -111,9 +119,22 @@ export function aTextOfAKindLeftOutIsRefused(): void {
 	narrow({ start: 'up', name: 'a', items: [] });
 }
 
-export function aKindIdOnlyTakenAsInputIsStillTaken(): void {
+export function aKindIdTheNarrowingNeverReadsIsRefused(): void {
 	wide({ start: Kind.HereWord, name: 'a', items: [] });
+	// @ts-expect-error no path reads this id as its start
 	narrow({ start: Kind.HereWord, name: 'a', items: [] });
+}
+
+export function aKeyTheNarrowingAlwaysReadsIsRequired(): void {
+	wide({ name: 'a', items: [] });
+	narrow({ name: 'a', items: [] });
+	narrow({ start: undefined, name: 'a', items: [] });
+	started({ start: 'up', name: 'a', items: [] });
+	started({ start: 'x', name: call, items: [call] });
+	// @ts-expect-error a started path has a start
+	started({ name: 'a', items: [] });
+	// @ts-expect-error a started path has a start
+	started({ start: undefined, name: 'a', items: [] });
 }
 
 export function aWrapperIsTakenAsTheKindTakesIt(): void {

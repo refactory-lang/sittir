@@ -3258,21 +3258,23 @@ The variable declaration's flags under disposable declarations. `disposable` mar
 
 The loose config a slot takes for one of the kinds it holds. For a kind's own interface it is the kind's `LooseConfig`, read from its namespace row. For a fold's narrowing (`NarrowedKeys`) it is that config with each key the narrowing names replaced by the loose form of what the narrowing reads there (`NarrowedLooseValue`). So a config is refused where a node with the same slots is: rust's field type takes `{ $type, qualifier: 'x', name: 'Y' }` and refuses `name: 'super'`.
 
+A key the narrowing always reads (`AlwaysReadKeys`) is required, where the kind's config may leave it out.
+
 The mapped type is written in place and not as an alias. A narrowing written inline is a new type at each position, and the checker compares two instantiations of one alias by the variance of its parameters. That comparison instantiates the whole widening with marker types and goes past the depth limit. It showed on go's embedded pointer, whose narrowing is written inline.
+
+### `packages/types/src/index.ts::AlwaysReadKeys`
+
+The keys of a narrowing its config must give: those whose read is never `undefined`, less the ones a config may leave out of any kind (`RequiredKeys`), a list that may be empty and a presence flag. A narrowing can hold a slot its kind makes optional, so the kind's own config does not tell.
 
 ### `packages/types/src/index.ts::NarrowedLooseValue`
 
 The loose form of one key of a narrowing: what the narrowing reads there (`Read`), widened as a slot's stored type is, with the words the kind refuses at that key. The widening starts at the depth a row's own config starts at, so a narrowing that holds itself, as a path holds a path, nests as deep as the kind does.
 
-Three things come from the kind and not from the narrowing. A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold. A kind id that is only ever an input, which the builder stores as another, is still taken (`InputOnlyIds`): rust's `Self` for `self`. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
+A wrapper the slot is read through is taken as the kind takes it (`WrapperLooseValue`), because the narrowing says what the slot reads and nothing of what the wrapper may hold; under `verifyStructure: 'runtime'` its items are checked. A text that would build a kind the narrowing leaves out is refused as a literal (`NarrowedOutTexts`), the way a shadowed text is.
 
 ### `packages/types/src/index.ts::NarrowedOutTexts`
 
 The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
-
-### `packages/types/src/index.ts::InputOnlyIds`
-
-The kind ids a slot takes as input and never reads as themselves, because the builder stores another kind for them.
 
 ### `packages/types/src/index.ts::WrapperLooseValue`
 
