@@ -171,7 +171,7 @@ describe('verifyStructure', () => {
 			'Call.callee: a strict factory takes a built node, not a string; expected a built Name, or the default engine\'s builder, which takes loose input'
 		);
 		expect(() => verify(built(CALL, { _callee: name(), _arguments: [name(), 1n] }))).toThrow(
-			'Call.arguments: a strict factory takes a built node, not a bigint; expected a built Name, or the default engine\'s builder, which takes loose input'
+			'Call.arguments: a strict factory takes a built node, not a bigint at index 1; expected a built Name, or the default engine\'s builder, which takes loose input'
 		);
 	});
 
@@ -215,7 +215,8 @@ describe('verifyStructure', () => {
 		expect(() => verify(built(MODIFIED, { _modifiers: [SEMI, OTHER] }))).toThrow('Modified.modifiers: takes a kind id of 6 / 7, not kind id 4 at index 1');
 		expect(() => verify(built(MODIFIED, { _prefixes: ['0b'] }))).toThrow("Modified.prefixes: takes one of '0x' / '0X', not the string '0b' at index 0");
 		expect(() => verify(built(MODIFIED, { _flags: [true, 1] }))).toThrow('Modified.flags: takes a boolean, not kind id 1 at index 1');
-		expect(() => verify(built(MODIFIED, { _modifiers: [';'] }))).toThrow('Modified.modifiers: a strict factory takes a built node, not a string');
+		expect(() => verify(built(MODIFIED, { _modifiers: [';'] }))).toThrow('Modified.modifiers: a strict factory takes a built node, not a string at index 0');
+		expect(() => verify(built(MODIFIED, { _modifiers: [SEMI, ';'] }))).toThrow('not a string at index 1; expected a kind id');
 	});
 
 	it('checks the built nodes a node holds, at any depth', () => {

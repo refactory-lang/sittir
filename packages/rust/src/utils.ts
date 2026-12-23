@@ -952,12 +952,20 @@ export const structure: StructureTable = Object.freeze({
 	159: {
 		kind: 'raw_string_literal_start',
 		required: [['_prefix', 'prefix']],
-		single: [['_prefix', 'RawStringLiteralStart.prefix']],
+		single: [
+			['_prefix', 'RawStringLiteralStart.prefix'],
+			['_hashes', 'RawStringLiteralStart.hashes']
+		],
 		texts: [['_prefix', 'RawStringLiteralStart.prefix', ['r', 'br', 'cr']]],
 		config: ['prefix', 'hashes'],
 		options: ['hashes']
 	},
-	161: { kind: 'raw_string_literal_end', config: ['hashes'], options: ['hashes'] },
+	161: {
+		kind: 'raw_string_literal_end',
+		single: [['_hashes', 'RawStringLiteralEnd.hashes']],
+		config: ['hashes'],
+		options: ['hashes']
+	},
 	176: {
 		kind: 'source_file',
 		single: [['_shebang', 'SourceFile.shebang']],
@@ -2468,7 +2476,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_match', 'LastMatchArm.match'],
-			['_body', 'LastMatchArm.body']
+			['_body', 'LastMatchArm.body'],
+			['_trailing_comma', 'LastMatchArm.trailingComma']
 		],
 		nodeOnly: [
 			['_attributes', 'LastMatchArm.attributes', 'a built AttributeItem / InnerAttributeItem', [190, 191]],

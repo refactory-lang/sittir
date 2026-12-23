@@ -583,7 +583,11 @@ export const structure: StructureTable = Object.freeze({
 	90: {
 		kind: 'integer_hex_long',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerHexLong.content']],
+		single: [
+			['_radix_prefix', 'IntegerHexLong.radixPrefix'],
+			['_content', 'IntegerHexLong.content'],
+			['_marker', 'IntegerHexLong.marker']
+		],
 		texts: [
 			['_radix_prefix', 'IntegerHexLong.radixPrefix', ['0x', '0X']],
 			['_marker', 'IntegerHexLong.marker', ['L', 'l']]
@@ -594,7 +598,10 @@ export const structure: StructureTable = Object.freeze({
 	91: {
 		kind: 'integer_hex_plain',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerHexPlain.content']],
+		single: [
+			['_radix_prefix', 'IntegerHexPlain.radixPrefix'],
+			['_content', 'IntegerHexPlain.content']
+		],
 		texts: [['_radix_prefix', 'IntegerHexPlain.radixPrefix', ['0x', '0X']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -602,7 +609,11 @@ export const structure: StructureTable = Object.freeze({
 	92: {
 		kind: 'integer_octal_long',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerOctalLong.content']],
+		single: [
+			['_radix_prefix', 'IntegerOctalLong.radixPrefix'],
+			['_content', 'IntegerOctalLong.content'],
+			['_marker', 'IntegerOctalLong.marker']
+		],
 		texts: [
 			['_radix_prefix', 'IntegerOctalLong.radixPrefix', ['0o', '0O']],
 			['_marker', 'IntegerOctalLong.marker', ['L', 'l']]
@@ -613,7 +624,10 @@ export const structure: StructureTable = Object.freeze({
 	93: {
 		kind: 'integer_octal_plain',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerOctalPlain.content']],
+		single: [
+			['_radix_prefix', 'IntegerOctalPlain.radixPrefix'],
+			['_content', 'IntegerOctalPlain.content']
+		],
 		texts: [['_radix_prefix', 'IntegerOctalPlain.radixPrefix', ['0o', '0O']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -621,7 +635,11 @@ export const structure: StructureTable = Object.freeze({
 	94: {
 		kind: 'integer_binary_long',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerBinaryLong.content']],
+		single: [
+			['_radix_prefix', 'IntegerBinaryLong.radixPrefix'],
+			['_content', 'IntegerBinaryLong.content'],
+			['_marker', 'IntegerBinaryLong.marker']
+		],
 		texts: [
 			['_radix_prefix', 'IntegerBinaryLong.radixPrefix', ['0b', '0B']],
 			['_marker', 'IntegerBinaryLong.marker', ['L', 'l']]
@@ -632,7 +650,10 @@ export const structure: StructureTable = Object.freeze({
 	95: {
 		kind: 'integer_binary_plain',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerBinaryPlain.content']],
+		single: [
+			['_radix_prefix', 'IntegerBinaryPlain.radixPrefix'],
+			['_content', 'IntegerBinaryPlain.content']
+		],
 		texts: [['_radix_prefix', 'IntegerBinaryPlain.radixPrefix', ['0b', '0B']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -640,7 +661,10 @@ export const structure: StructureTable = Object.freeze({
 	96: {
 		kind: 'integer_legacy_octal_long',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerLegacyOctalLong.content']],
+		single: [
+			['_content', 'IntegerLegacyOctalLong.content'],
+			['_marker', 'IntegerLegacyOctalLong.marker']
+		],
 		texts: [['_marker', 'IntegerLegacyOctalLong.marker', ['L', 'l']]],
 		config: ['content', 'marker'],
 		options: ['marker']
@@ -654,7 +678,10 @@ export const structure: StructureTable = Object.freeze({
 	98: {
 		kind: 'integer_decimal_long',
 		required: [['_content', 'content']],
-		single: [['_content', 'IntegerDecimalLong.content']],
+		single: [
+			['_content', 'IntegerDecimalLong.content'],
+			['_marker', 'IntegerDecimalLong.marker']
+		],
 		texts: [['_marker', 'IntegerDecimalLong.marker', ['L', 'l']]],
 		config: ['content', 'marker'],
 		options: ['marker']
@@ -665,6 +692,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_integer', 'FloatPoint.integer'],
 			['_fraction', 'FloatPoint.fraction'],
+			['_marker', 'FloatPoint.marker'],
 			['_exponent_sign', 'FloatPoint.exponentSign'],
 			['_exponent', 'FloatPoint.exponent'],
 			['_imaginary', 'FloatPoint.imaginary']
@@ -682,6 +710,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_integer', 'FloatLeadingPoint.integer'],
 			['_fraction', 'FloatLeadingPoint.fraction'],
+			['_marker', 'FloatLeadingPoint.marker'],
 			['_exponent_sign', 'FloatLeadingPoint.exponentSign'],
 			['_exponent', 'FloatLeadingPoint.exponent'],
 			['_imaginary', 'FloatLeadingPoint.imaginary']
@@ -701,6 +730,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_integer', 'FloatScientific.integer'],
+			['_marker', 'FloatScientific.marker'],
 			['_exponent_sign', 'FloatScientific.exponentSign'],
 			['_exponent', 'FloatScientific.exponent'],
 			['_imaginary', 'FloatScientific.imaginary']
@@ -756,7 +786,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	124: {
 		kind: 'string_start',
-		single: [['_prefix', 'StringStart.prefix']],
+		single: [
+			['_prefix', 'StringStart.prefix'],
+			['_quote', 'StringStart.quote']
+		],
 		texts: [
 			[
 				'_prefix',
@@ -809,6 +842,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	127: {
 		kind: 'string_end',
+		single: [
+			['_content', 'StringEnd.content'],
+			['_quote', 'StringEnd.quote']
+		],
 		texts: [['_quote', 'StringEnd.quote', ['"', "'", '"""', "'''", '`']]],
 		config: ['content', 'quote'],
 		options: ['content', 'quote']
@@ -2275,7 +2312,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_target', 'target']],
 		single: [
 			['_async', 'ForInClause.async'],
-			['_target', 'ForInClause.target']
+			['_target', 'ForInClause.target'],
+			['_trailing_comma', 'ForInClause.trailingComma']
 		],
 		nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 		nodeOnly: [

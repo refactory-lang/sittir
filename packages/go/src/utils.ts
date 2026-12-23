@@ -1608,7 +1608,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_type', 'TypeConversionExpression.type'],
-			['_operand', 'TypeConversionExpression.operand']
+			['_operand', 'TypeConversionExpression.operand'],
+			['_trailing_comma', 'TypeConversionExpression.trailingComma']
 		],
 		nodeOnly: [
 			[
@@ -2114,7 +2115,10 @@ export const structure: StructureTable = Object.freeze({
 	263: {
 		kind: 'special_argument_list_group',
 		required: [['_type', 'type']],
-		single: [['_type', 'SpecialArgumentListGroup.type']],
+		single: [
+			['_type', 'SpecialArgumentListGroup.type'],
+			['_trailing_comma', 'SpecialArgumentListGroup.trailingComma']
+		],
 		nodeOnly: [
 			[
 				'_type',

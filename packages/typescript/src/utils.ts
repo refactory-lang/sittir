@@ -939,7 +939,10 @@ export const structure: StructureTable = Object.freeze({
 	138: {
 		kind: 'number_hex',
 		required: [['_content', 'content']],
-		single: [['_content', 'NumberHex.content']],
+		single: [
+			['_radix_prefix', 'NumberHex.radixPrefix'],
+			['_content', 'NumberHex.content']
+		],
 		texts: [['_radix_prefix', 'NumberHex.radixPrefix', ['0x', '0X']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -950,6 +953,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_integer', 'NumberFloatPoint.integer'],
 			['_fraction', 'NumberFloatPoint.fraction'],
+			['_marker', 'NumberFloatPoint.marker'],
 			['_exponent_sign', 'NumberFloatPoint.exponentSign'],
 			['_exponent', 'NumberFloatPoint.exponent']
 		],
@@ -965,6 +969,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_fraction', 'fraction']],
 		single: [
 			['_fraction', 'NumberFloatLeadingPoint.fraction'],
+			['_marker', 'NumberFloatLeadingPoint.marker'],
 			['_exponent_sign', 'NumberFloatLeadingPoint.exponentSign'],
 			['_exponent', 'NumberFloatLeadingPoint.exponent']
 		],
@@ -983,6 +988,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_integer', 'NumberFloatScientific.integer'],
+			['_marker', 'NumberFloatScientific.marker'],
 			['_exponent_sign', 'NumberFloatScientific.exponentSign'],
 			['_exponent', 'NumberFloatScientific.exponent']
 		],
@@ -1002,7 +1008,10 @@ export const structure: StructureTable = Object.freeze({
 	144: {
 		kind: 'number_binary',
 		required: [['_content', 'content']],
-		single: [['_content', 'NumberBinary.content']],
+		single: [
+			['_radix_prefix', 'NumberBinary.radixPrefix'],
+			['_content', 'NumberBinary.content']
+		],
 		texts: [['_radix_prefix', 'NumberBinary.radixPrefix', ['0b', '0B']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -1010,7 +1019,10 @@ export const structure: StructureTable = Object.freeze({
 	145: {
 		kind: 'number_octal',
 		required: [['_content', 'content']],
-		single: [['_content', 'NumberOctal.content']],
+		single: [
+			['_radix_prefix', 'NumberOctal.radixPrefix'],
+			['_content', 'NumberOctal.content']
+		],
 		texts: [['_radix_prefix', 'NumberOctal.radixPrefix', ['0o', '0O']]],
 		config: ['radixPrefix', 'content'],
 		options: ['radixPrefix']
@@ -1084,7 +1096,8 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_type_keyword', 'ImportStatement.typeKeyword'],
 			['_from_clause', 'ImportStatement.fromClause'],
-			['_import_attribute', 'ImportStatement.importAttribute']
+			['_import_attribute', 'ImportStatement.importAttribute'],
+			['_terminator', 'ImportStatement.terminator']
 		],
 		nodeOnly: [
 			[
@@ -1148,7 +1161,10 @@ export const structure: StructureTable = Object.freeze({
 	207: {
 		kind: 'expression_statement',
 		required: [['_expression', 'expression']],
-		single: [['_expression', 'ExpressionStatement.expression']],
+		single: [
+			['_expression', 'ExpressionStatement.expression'],
+			['_terminator', 'ExpressionStatement.terminator']
+		],
 		nodeOnly: [
 			['_expression', 'ExpressionStatement.expression', 'a built Expression / SequenceExpression', [236, 273]]
 		],
@@ -1158,6 +1174,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	208: {
 		kind: 'variable_declaration',
+		single: [['_terminator', 'VariableDeclaration.terminator']],
 		nonEmpty: [['_declarators', 'variable_declaration.children']],
 		nodeOnly: [['_declarators', 'VariableDeclaration.declarators', 'a built VariableDeclarator', [211]]],
 		kindIds: [['_terminator', 'VariableDeclaration.terminator', [21, 174]]],
@@ -1167,7 +1184,10 @@ export const structure: StructureTable = Object.freeze({
 	209: {
 		kind: 'lexical_declaration',
 		required: [['_kind', 'kind']],
-		single: [['_kind', 'LexicalDeclaration.kind']],
+		single: [
+			['_kind', 'LexicalDeclaration.kind'],
+			['_terminator', 'LexicalDeclaration.terminator']
+		],
 		nonEmpty: [['_declarators', 'lexical_declaration.declarators']],
 		nodeOnly: [['_declarators', 'LexicalDeclaration.declarators', 'a built VariableDeclarator', [211]]],
 		kindIds: [
@@ -1180,7 +1200,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	210: {
 		kind: 'using_declaration',
-		single: [['_async', 'UsingDeclaration.async']],
+		single: [
+			['_async', 'UsingDeclaration.async'],
+			['_terminator', 'UsingDeclaration.terminator']
+		],
 		nonEmpty: [['_declarators', 'using_declaration.declarators']],
 		nodeOnly: [['_declarators', 'UsingDeclaration.declarators', 'a built VariableDeclarator', [211]]],
 		booleans: [['_async', 'UsingDeclaration.async']],
@@ -1191,6 +1214,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	212: {
 		kind: 'statement_block',
+		single: [['_terminator', 'StatementBlock.terminator']],
 		nodeOnly: [['_statements', 'StatementBlock.statements', 'a built Statement', [206]]],
 		kindIds: [['_terminator', 'StatementBlock.terminator', [0, 174]]],
 		lists: [['statements', false, 1]],
@@ -1345,7 +1369,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_body', 'DoStatement.body'],
-			['_condition', 'DoStatement.condition']
+			['_condition', 'DoStatement.condition'],
+			['_terminator', 'DoStatement.terminator']
 		],
 		nodeOnly: [
 			[
@@ -1399,7 +1424,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	223: {
 		kind: 'break_statement',
-		single: [['_label', 'BreakStatement.label']],
+		single: [
+			['_label', 'BreakStatement.label'],
+			['_terminator', 'BreakStatement.terminator']
+		],
 		nodeOnly: [['_label', 'BreakStatement.label', 'buildIdentifier(\u2026)', [1]]],
 		kindIds: [['_terminator', 'BreakStatement.terminator', [21, 174]]],
 		config: ['label', 'terminator'],
@@ -1407,7 +1435,10 @@ export const structure: StructureTable = Object.freeze({
 	},
 	224: {
 		kind: 'continue_statement',
-		single: [['_label', 'ContinueStatement.label']],
+		single: [
+			['_label', 'ContinueStatement.label'],
+			['_terminator', 'ContinueStatement.terminator']
+		],
 		nodeOnly: [['_label', 'ContinueStatement.label', 'buildIdentifier(\u2026)', [1]]],
 		kindIds: [['_terminator', 'ContinueStatement.terminator', [21, 174]]],
 		config: ['label', 'terminator'],
@@ -1415,13 +1446,17 @@ export const structure: StructureTable = Object.freeze({
 	},
 	225: {
 		kind: 'debugger_statement',
+		single: [['_terminator', 'DebuggerStatement.terminator']],
 		kindIds: [['_terminator', 'DebuggerStatement.terminator', [21, 174]]],
 		config: ['terminator'],
 		options: ['terminator']
 	},
 	226: {
 		kind: 'return_statement',
-		single: [['_expression', 'ReturnStatement.expression']],
+		single: [
+			['_expression', 'ReturnStatement.expression'],
+			['_terminator', 'ReturnStatement.terminator']
+		],
 		nodeOnly: [['_expression', 'ReturnStatement.expression', 'a built Expression / SequenceExpression', [236, 273]]],
 		kindIds: [['_terminator', 'ReturnStatement.terminator', [21, 174]]],
 		config: ['expression', 'terminator'],
@@ -1430,7 +1465,10 @@ export const structure: StructureTable = Object.freeze({
 	227: {
 		kind: 'throw_statement',
 		required: [['_expression', 'expression']],
-		single: [['_expression', 'ThrowStatement.expression']],
+		single: [
+			['_expression', 'ThrowStatement.expression'],
+			['_terminator', 'ThrowStatement.terminator']
+		],
 		nodeOnly: [['_expression', 'ThrowStatement.expression', 'a built Expression / SequenceExpression', [236, 273]]],
 		kindIds: [['_terminator', 'ThrowStatement.terminator', [21, 174]]],
 		config: ['expression', 'terminator'],
@@ -1621,7 +1659,8 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'ClassDeclaration.name'],
 			['_type_parameters', 'ClassDeclaration.typeParameters'],
 			['_heritage', 'ClassDeclaration.heritage'],
-			['_body', 'ClassDeclaration.body']
+			['_body', 'ClassDeclaration.body'],
+			['_terminator', 'ClassDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_decorator', 'ClassDeclaration.decorators', 'a built Decorator', [286]],
@@ -1701,7 +1740,8 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'FunctionDeclaration.typeParameters'],
 			['_parameters', 'FunctionDeclaration.parameters'],
 			['_return_type', 'FunctionDeclaration.returnType'],
-			['_body', 'FunctionDeclaration.body']
+			['_body', 'FunctionDeclaration.body'],
+			['_terminator', 'FunctionDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_name', 'FunctionDeclaration.name', 'buildIdentifier(\u2026)', [1]],
@@ -1780,7 +1820,8 @@ export const structure: StructureTable = Object.freeze({
 			['_type_parameters', 'GeneratorFunctionDeclaration.typeParameters'],
 			['_parameters', 'GeneratorFunctionDeclaration.parameters'],
 			['_return_type', 'GeneratorFunctionDeclaration.returnType'],
-			['_body', 'GeneratorFunctionDeclaration.body']
+			['_body', 'GeneratorFunctionDeclaration.body'],
+			['_terminator', 'GeneratorFunctionDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_name', 'GeneratorFunctionDeclaration.name', 'buildIdentifier(\u2026)', [1]],
@@ -2078,7 +2119,10 @@ export const structure: StructureTable = Object.freeze({
 	291: {
 		kind: 'class_static_block',
 		required: [['_body', 'body']],
-		single: [['_body', 'ClassStaticBlock.body']],
+		single: [
+			['_terminator', 'ClassStaticBlock.terminator'],
+			['_body', 'ClassStaticBlock.body']
+		],
 		nodeOnly: [['_body', 'ClassStaticBlock.body', 'a built StatementBlock', [212]]],
 		kindIds: [['_terminator', 'ClassStaticBlock.terminator', [0, 174]]],
 		config: ['terminator', 'body'],
@@ -2150,7 +2194,8 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'FunctionSignature.name'],
 			['_type_parameters', 'FunctionSignature.typeParameters'],
 			['_parameters', 'FunctionSignature.parameters'],
-			['_return_type', 'FunctionSignature.returnType']
+			['_return_type', 'FunctionSignature.returnType'],
+			['_terminator', 'FunctionSignature.terminator']
 		],
 		nodeOnly: [
 			['_name', 'FunctionSignature.name', 'buildIdentifier(\u2026)', [1]],
@@ -2370,7 +2415,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_name', 'ImportAlias.name'],
-			['_value', 'ImportAlias.value']
+			['_value', 'ImportAlias.value'],
+			['_terminator', 'ImportAlias.terminator']
 		],
 		nodeOnly: [
 			['_name', 'ImportAlias.name', 'buildIdentifier(\u2026)', [1]],
@@ -2461,7 +2507,8 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_name', 'TypeAliasDeclaration.name'],
 			['_type_parameters', 'TypeAliasDeclaration.typeParameters'],
-			['_value', 'TypeAliasDeclaration.value']
+			['_value', 'TypeAliasDeclaration.value'],
+			['_terminator', 'TypeAliasDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_name', 'TypeAliasDeclaration.name', 'buildIdentifier(\u2026)', [1]],
@@ -3036,7 +3083,10 @@ export const structure: StructureTable = Object.freeze({
 	376: {
 		kind: 'constraint',
 		required: [['_type', 'type']],
-		single: [['_type', 'Constraint.type']],
+		single: [
+			['_operator', 'Constraint.operator'],
+			['_type', 'Constraint.type']
+		],
 		nodeOnly: [['_type', 'Constraint.type', 'a built Type', [340]]],
 		kindIds: [['_operator', 'Constraint.operator', [54, 70]]],
 		config: ['operator', 'type'],
@@ -3306,7 +3356,10 @@ export const structure: StructureTable = Object.freeze({
 	409: {
 		kind: 'class_body_member_method',
 		required: [['_method_definition', 'methodDefinition']],
-		single: [['_method_definition', 'ClassBodyMemberMethod.methodDefinition']],
+		single: [
+			['_method_definition', 'ClassBodyMemberMethod.methodDefinition'],
+			['_terminator', 'ClassBodyMemberMethod.terminator']
+		],
 		nodeOnly: [
 			['_decorator', 'ClassBodyMemberMethod.decorators', 'a built Decorator', [286]],
 			[
@@ -3325,7 +3378,10 @@ export const structure: StructureTable = Object.freeze({
 	410: {
 		kind: 'class_body_member_method_sig',
 		required: [['_method_signature', 'methodSignature']],
-		single: [['_method_signature', 'ClassBodyMemberMethodSig.methodSignature']],
+		single: [
+			['_method_signature', 'ClassBodyMemberMethodSig.methodSignature'],
+			['_terminator', 'ClassBodyMemberMethodSig.terminator']
+		],
 		nodeOnly: [['_method_signature', 'ClassBodyMemberMethodSig.methodSignature', 'a built MethodSignature', [302]]],
 		kindIds: [['_terminator', 'ClassBodyMemberMethodSig.terminator', [15, 179]]],
 		config: ['methodSignature', 'terminator'],
@@ -3334,7 +3390,10 @@ export const structure: StructureTable = Object.freeze({
 	411: {
 		kind: 'class_body_member_declaration',
 		required: [['_member', 'member']],
-		single: [['_member', 'ClassBodyMemberDeclaration.member']],
+		single: [
+			['_member', 'ClassBodyMemberDeclaration.member'],
+			['_terminator', 'ClassBodyMemberDeclaration.terminator']
+		],
 		nodeOnly: [
 			[
 				'_member',
@@ -3362,7 +3421,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_name', 'AmbientDeclarationModule.name'],
-			['_type', 'AmbientDeclarationModule.type']
+			['_type', 'AmbientDeclarationModule.type'],
+			['_terminator', 'AmbientDeclarationModule.terminator']
 		],
 		nodeOnly: [
 			['_name', 'AmbientDeclarationModule.name', 'buildIdentifier(\u2026)', [1]],
@@ -3519,7 +3579,10 @@ export const structure: StructureTable = Object.freeze({
 	424: {
 		kind: 'export_statement_equals_export',
 		required: [['_value', 'value']],
-		single: [['_value', 'ExportStatementEqualsExport.value']],
+		single: [
+			['_value', 'ExportStatementEqualsExport.value'],
+			['_terminator', 'ExportStatementEqualsExport.terminator']
+		],
 		nodeOnly: [['_value', 'ExportStatementEqualsExport.value', 'a built Expression', [236]]],
 		kindIds: [['_terminator', 'ExportStatementEqualsExport.terminator', [21, 174]]],
 		config: ['value', 'terminator'],
@@ -3528,7 +3591,10 @@ export const structure: StructureTable = Object.freeze({
 	425: {
 		kind: 'export_statement_namespace_export',
 		required: [['_name', 'name']],
-		single: [['_name', 'ExportStatementNamespaceExport.name']],
+		single: [
+			['_name', 'ExportStatementNamespaceExport.name'],
+			['_terminator', 'ExportStatementNamespaceExport.terminator']
+		],
 		nodeOnly: [['_name', 'ExportStatementNamespaceExport.name', 'buildIdentifier(\u2026)', [1]]],
 		kindIds: [['_terminator', 'ExportStatementNamespaceExport.terminator', [21, 174]]],
 		config: ['name', 'terminator'],
@@ -3678,7 +3744,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_content', 'content']],
 		single: [
 			['_type_only', 'ExportStatementDefaultFrom.typeOnly'],
-			['_content', 'ExportStatementDefaultFrom.content']
+			['_content', 'ExportStatementDefaultFrom.content'],
+			['_terminator', 'ExportStatementDefaultFrom.terminator']
 		],
 		nodeOnly: [
 			[
@@ -3773,7 +3840,10 @@ export const structure: StructureTable = Object.freeze({
 	442: {
 		kind: 'export_statement_default_declaration_default_kw_value',
 		required: [['_value', 'value']],
-		single: [['_value', 'ExportStatementDefaultDeclarationDefaultKwValue.value']],
+		single: [
+			['_value', 'ExportStatementDefaultDeclarationDefaultKwValue.value'],
+			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultKwValue.automaticSemicolon']
+		],
 		nodeOnly: [['_value', 'ExportStatementDefaultDeclarationDefaultKwValue.value', 'a built Expression', [236]]],
 		kindIds: [
 			['_automatic_semicolon', 'ExportStatementDefaultDeclarationDefaultKwValue.automaticSemicolon', [21, 174]]
@@ -3830,7 +3900,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_kind', 'ForDeclarationLetConstKind.kind'],
-			['_declarators', 'ForDeclarationLetConstKind.declarators']
+			['_declarators', 'ForDeclarationLetConstKind.declarators'],
+			['_terminator', 'ForDeclarationLetConstKind.terminator']
 		],
 		nodeOnly: [['_declarators', 'ForDeclarationLetConstKind.declarators', 'a built ForBinding', [401]]],
 		kindIds: [
@@ -3846,7 +3917,8 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_declarators', 'declarators']],
 		single: [
 			['_async', 'ForDeclarationUsingKind.async'],
-			['_declarators', 'ForDeclarationUsingKind.declarators']
+			['_declarators', 'ForDeclarationUsingKind.declarators'],
+			['_terminator', 'ForDeclarationUsingKind.terminator']
 		],
 		nodeOnly: [['_declarators', 'ForDeclarationUsingKind.declarators', 'a built ForBinding', [401]]],
 		booleans: [['_async', 'ForDeclarationUsingKind.async']],
@@ -3883,7 +3955,10 @@ export const structure: StructureTable = Object.freeze({
 	455: {
 		kind: 'setter_parameters',
 		required: [['_parameter', 'parameter']],
-		single: [['_parameter', 'SetterParameters.parameter']],
+		single: [
+			['_parameter', 'SetterParameters.parameter'],
+			['_trailing_comma', 'SetterParameters.trailingComma']
+		],
 		nodeOnly: [['_parameter', 'SetterParameters.parameter', 'a built SetterParameter', [456]]],
 		kindIds: [['_trailing_comma', 'SetterParameters.trailingComma', [0, 15]]],
 		config: ['parameter', 'trailingComma'],
