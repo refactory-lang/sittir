@@ -3,14 +3,26 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { copy, enrich, field, preference, reauthored, replace, role, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
 ] as const;
 
+const LONGEST_TOKEN = 'Go spec, Tokens: the next token is the longest sequence of characters that form a valid token.';
+
+const SPLIT_PREFIX_WITNESSES = [
+	{ text: 'x := --y\n', counterpart: 'x := - -y\n', form: ['-', { symbol: 'unary_expression' }], kind: 'unary_expression', production: LONGEST_TOKEN }
+] as const;
+
+const SPLIT_OPERATOR_WITNESSES = [
+	{ text: 'x := a--b\n', counterpart: 'x := a - -b\n', form: [{ symbol: 'identifier' }, '-', { symbol: 'unary_expression' }], kind: 'binary_expression', production: LONGEST_TOKEN },
+	{ text: 'x := a<-b\n', counterpart: 'x := a < -b\n', form: [{ symbol: 'identifier' }, '<', { symbol: 'unary_expression' }], kind: 'binary_expression', production: LONGEST_TOKEN }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
+	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel')]),
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -24,7 +36,7 @@ export default grammar(enrich(base), wire({
 		field_declarations: { 'item:/separator/kind': preference('source_file_text') },
 		import_specs: { 'item:/separator/kind': preference('source_file_text') },
 		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
-		special_argument_list_group: { 'trailing_comma:': preference('blank') },
+		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'expression:/start': preference('tight') },
 		statements: { 'item:/separator/before': preference('tight'), 'item:/separator/kind': preference('source_file_text'), before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
 		type_declaration_elements: { 'item:/separator/kind': preference('source_file_text') },
@@ -44,6 +56,7 @@ export default grammar(enrich(base), wire({
 		function_type: { '"func"/after': preference('tight') },
 		expression_switch_statement: { '"{"/after': preference('newline'), '"}"/before': preference('newline') },
 		type_switch_statement: { '"{"/after': preference('newline'), '"}"/before': preference('newline') },
+		type_parameter_list: { before: preference('tight'), '"["/after': preference('tight'), '"]"/before': preference('tight') },
 		_labels: {
 			'expression_case/":"/after': 'body/before',
 			'default_case/":"/after': 'body/before',
@@ -81,6 +94,12 @@ export default grammar(enrich(base), wire({
 	rules: {
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
+		),
+		unary_expression: reauthored('accepts-invalid-syntax', SPLIT_PREFIX_WITNESSES, ($, original) =>
+			replace(original, '0', choice(original.content.members[0], seq(choice('++', '--', '&&', '&^'), $._longest_token)))
+		),
+		binary_expression: reauthored('accepts-invalid-syntax', SPLIT_OPERATOR_WITNESSES, ($, original) =>
+			replace(original, '4/1', choice(field('operator', '||'), seq(choice('++', '--', '<-'), $._longest_token)))
 		)
 	},
 	edits: {

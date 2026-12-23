@@ -5576,7 +5576,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'type.generic': TSKindId.GenericType;
 			readonly 'type.object': TSKindId.StructType;
 			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
-			readonly 'type.pointer': 268 | TSKindId.PointerType;
+			readonly 'type.pointer': 269 | TSKindId.PointerType;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId

@@ -232,6 +232,7 @@ export default grammar(enrich(base), wire({
 		modifiers: { 'elements:/(marker_annotation)/after': preference('newline'), 'elements:/(annotation)/after': preference('newline') },
 		enum_constants: { '_/separator/","/after': preference('newline') },
 		switch_block_statement_group: { 'switch_label:/separator/":"/before': preference('tight'), 'switch_label:/separator/":"/after': preference('newline') },
+		type_parameters: { '"<"/after': preference('tight'), '">"/before': preference('tight') },
 		_labels: {
 			'constructor_body/"{"/after': 'body/before',
 			'constructor_body/"}"/before': 'body/after',

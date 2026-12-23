@@ -4719,6 +4719,8 @@ evaluated `groups:` body patterns (`wire/wire.ts::evaluatedConfig`), and `extras
 config's `extras:` callback, which decides the extras the final grammar
 lexes (`authoredExtrasOf`). Enrich evaluates it once, and its result carries the list.
 
+`sentinels` names the externals the scanner never emits. The layer's fixpoint check passes them, since it runs before the layer record that holds the roles is attached; otherwise enrich reads them from its input's record.
+
 `fieldSites` maps each kind to the sites its authored patches mark with `field()` (`authoredFieldSites`): index path and field name. The token-form hoist leaves a choice at one of those paths unsplit, and an element choice under a fielded repeat takes the site's name as its slot (`elementChoiceSlots`).
 
 `displayFamilies` are the display families the layers declared (`rule-transforms.ts::DisplayFamilies`), which the

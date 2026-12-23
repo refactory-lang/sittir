@@ -1,3 +1,5 @@
+import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { needsSentinel, sentinelNamesOf } from '../../dsl/primitives/role.ts';
 import type { RenderAsAliasProblemKind } from '../../dsl/wire/render-as-visibility.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import {
@@ -104,16 +106,20 @@ const RENDER_AS_ALIAS_MESSAGES: Readonly<Record<RenderAsAliasProblemKind, (name:
 
 export interface RuleCausesInput {
 	readonly grammar: string;
-	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'externals' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems'> &
+	readonly raw: Pick<RawGrammar, 'ruleCauses' | 'undeclaredRules' | 'renderAs' | 'externals' | 'whitespaceCollisions' | 'visibleAs' | 'externalAliases' | 'renderAsProblems' | 'externalRoles'> &
 		Partial<Pick<RawGrammar, 'references' | 'stages' | 'reservedCauses' | 'undeclaredReserved'>>;
 	readonly enriched?: StageDiagnosis;
 	readonly upstream?: UpstreamGrammar;
 	readonly authored?: WordGrammar;
 	readonly upstreamParser?: TreeParser;
+	readonly authoredParser?: TreeParser;
 }
 
-export function declaresRejectedSyntax({ ruleCauses = {} }: Pick<RawGrammar, 'ruleCauses'>): boolean {
-	return Object.values(ruleCauses).some((declaration) => declaration.kind === 'reauthored' && declaration.causes.some(({ cause }) => cause === 'rejects-valid-syntax'));
+export function judgesWitnessText({ ruleCauses = {}, externalRoles }: Pick<RawGrammar, 'ruleCauses' | 'externalRoles'>): boolean {
+	const narrowsByLexer = sentinelNamesOf(externalRoles).size > 0;
+	return Object.values(ruleCauses).some(
+		(declaration) => declaration.kind === 'reauthored' && declaration.causes.some(({ cause }) => cause === 'rejects-valid-syntax' || (narrowsByLexer && isNarrowing(cause)))
+	);
 }
 
 export function isWitnessVerified(declaration: RuleCauseDeclaration): boolean {
@@ -286,6 +292,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 			)
 		);
 	}
+	const sentinels = sentinelNamesOf(raw.externalRoles);
 	for (const [name, declaration] of Object.entries(raw.ruleCauses ?? {})) {
 		const diagnostics =
 			declaration.kind === 'vocabulary'
@@ -299,7 +306,7 @@ export function diagnoseRuleCauses(input: RuleCausesInput): GrammarDiagnostic[] 
 								`rules: '${name}' is declared reauthored with no cause. Declare at least one: reauthored(cause, body), or reauthored([[cause, witnesses], …], body)`
 							)
 						]
-					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, input.upstreamParser));
+					: declaration.causes.map((declared) => judgeReauthored(grammar, enriched, name, declared, upstream, authored, { sentinels, upstream: input.upstreamParser, authored: input.authoredParser }));
 		for (const diagnostic of diagnostics) if (diagnostic !== undefined) out.push(diagnostic);
 	}
 	for (const name of raw.undeclaredReserved ?? []) {
@@ -528,7 +535,7 @@ function judgeValidSyntaxWitnesses(
 			: 'The witness must name the rule it is read as by upstream, another rule upstream declares',
 		(witness) => {
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
-			if (cause === 'rejects-valid-syntax') return upstreamRejects(grammar, upstreamParser, witness.text) ? undefined : "upstream's parser reads its text without an error";
+			if (cause === 'rejects-valid-syntax') return rejects(grammar, upstreamParser, 'upstream', witness.text) ? undefined : "upstream's parser reads its text without an error";
 			const { read } = witness as Partial<MisreadWitness>;
 			if (typeof read !== 'string' || read.length === 0) return 'it names no kind upstream reads it as';
 			if (read === witness.kind) return `it names '${read}', the witness kind, as what upstream reads it as`;
@@ -538,8 +545,28 @@ function judgeValidSyntaxWitnesses(
 	);
 }
 
-function upstreamRejects(grammar: string, parser: TreeParser | undefined, text: string): boolean {
-	if (parser === undefined) throw new Error(`a rejects-valid-syntax witness of '${grammar}' is judged by its upstream parser, and none was given`);
+interface WitnessParsers {
+	readonly sentinels: ReadonlySet<string>;
+	readonly upstream: TreeParser | undefined;
+	readonly authored: TreeParser | undefined;
+}
+
+function needsSentinelWithin(rule: Rule<'evaluate'>, sentinels: ReadonlySet<string>): boolean {
+	return new RuleWalker<Rule<'evaluate'>>().find(rule, (node) => needsSentinel(node, sentinels)) !== undefined;
+}
+
+function textJudgement(grammar: string, parsers: WitnessParsers, witness: OtherKindWitness): string | undefined {
+	const counterpart: unknown = Reflect.get(witness, 'counterpart');
+	if (typeof counterpart !== 'string' || counterpart.length === 0) return 'it gives no counterpart the grammar still reads';
+	if (rejects(grammar, parsers.upstream, 'upstream', witness.text)) return "upstream's parser reads its text with an error";
+	if (!rejects(grammar, parsers.authored, 'our', witness.text)) return 'our parser reads its text without an error';
+	if (rejects(grammar, parsers.upstream, 'upstream', counterpart)) return "upstream's parser reads its counterpart with an error";
+	if (rejects(grammar, parsers.authored, 'our', counterpart)) return 'our parser reads its counterpart with an error';
+	return undefined;
+}
+
+function rejects(grammar: string, parser: TreeParser | undefined, whose: 'upstream' | 'our', text: string): boolean {
+	if (parser === undefined) throw new Error(`a witness of '${grammar}' is judged by ${whose} parser, and none was given`);
 	using tree = parser.parse(text);
 	return errorNodesOf(tree.root).length > 0;
 }
@@ -576,7 +603,8 @@ function judgeNarrowingWitnesses(
 	witnesses: Witnesses<OtherKindWitness> | undefined,
 	upstream: Derivation,
 	authored: Derivation,
-	withoutSet?: Derivation
+	withoutSet?: Derivation,
+	parsers?: WitnessParsers
 ): GrammarDiagnostic | undefined {
 	const { key, missing, inWords } = NARROWING_JUSTIFICATIONS[cause];
 	return judgeWitnesses(
@@ -594,8 +622,11 @@ function judgeNarrowingWitnesses(
 			if (upstream.rules[witness.kind] === undefined) return `upstream declares no rule '${witness.kind}'`;
 			if (!derivesForm(upstream, witness.kind, witness.form)) return `upstream '${witness.kind}' does not derive the witness form`;
 			if (authored.rules[witness.kind] === undefined) return `the grammar has no authored rule '${witness.kind}'`;
-			if (derivesForm(authored, witness.kind, witness.form))
+			if (derivesForm(authored, witness.kind, witness.form)) {
+				if (parsers !== undefined && needsSentinelWithin(authored.rules[witness.kind]!, parsers.sentinels))
+					return textJudgement(grammar, parsers, witness);
 				return `the authored rule still derives the witness form through '${witness.kind}'`;
+			}
 			if (withoutSet !== undefined && !derivesForm(withoutSet, witness.kind, witness.form))
 				return `the authored rule refuses the witness form without the set, through '${witness.kind}'`;
 			return undefined;
@@ -610,7 +641,7 @@ function judgeReauthored(
 	declared: DeclaredCause,
 	upstream: Derivation,
 	authored: Derivation,
-	upstreamParser: TreeParser | undefined
+	parsers: WitnessParsers
 ): GrammarDiagnostic | undefined {
 	const { cause, witnesses } = declared;
 	if (!Object.hasOwn(PROVOKING_CODES, cause)) {
@@ -636,8 +667,8 @@ function judgeReauthored(
 		);
 	}
 	if (cause === 'rejects-valid-syntax' || cause === 'misreads-valid-syntax')
-		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, upstreamParser);
-	if (isNarrowing(cause)) return judgeNarrowingWitnesses(grammar, 'rules', name, cause, witnesses, upstream, authored);
+		return judgeValidSyntaxWitnesses(grammar, name, cause, witnesses, upstream, parsers.upstream);
+	if (isNarrowing(cause)) return judgeNarrowingWitnesses(grammar, 'rules', name, cause, witnesses, upstream, authored, undefined, parsers);
 	if (cause === 'accepts-other-kind' || cause === 'semantic-gap')
 		return judgeOtherKindWitnesses(grammar, name, witnesses, upstream, cause);
 	const provoking = [

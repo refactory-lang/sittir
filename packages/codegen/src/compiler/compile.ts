@@ -17,7 +17,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
 import { collectGeneratedKindEntries, orderKindEntries, predictedIdTablesOf, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { diagnoseEvaluationStages, type StageDiagnoses } from './stage.ts';
-import { authoredRuleNames, declaresRejectedSyntax, diagnoseRuleCauses } from './diagnostics/rule-causes.ts';
+import { authoredRuleNames, diagnoseRuleCauses, judgesWitnessText } from './diagnostics/rule-causes.ts';
 import { diagnosePatchSites, labelPatchSites } from './diagnostics/patch-sites.ts';
 import { deriveDiagnosticRecords, type DiagnosticRecord } from './diagnostics/diagnostic-records.ts';
 
@@ -49,13 +49,17 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const grammar = cfg.package.name;
 	const bound = readsGrammarBindings(cfg.package, cfg.evaluation);
 	const evaluated = await evaluatePackage(cfg.package, cfg.evaluation);
-	using upstreamParser = declaresRejectedSyntax(evaluated) ? treeParser(await upstreamLanguageOf(cfg.package)) : undefined;
+	const judgesText = judgesWitnessText(evaluated);
+	using upstreamParser = judgesText ? treeParser(await upstreamLanguageOf(cfg.package)) : undefined;
+	const generatedIdTables = cfg.generatedIdTables ?? (await evaluationIdTables(cfg.package, cfg.evaluation, evaluated));
+	using authoredParser = judgesText && generatedIdTables.parser ? treeParser(generatedIdTables.parser.language) : undefined;
 	const diagnosis = diagnoseGrammar({
 		grammar,
 		evaluated,
-		generatedIdTables: cfg.generatedIdTables ?? (await evaluationIdTables(cfg.package, cfg.evaluation, evaluated)),
+		generatedIdTables,
 		allowDiagnostics: cfg.allowDiagnostics,
-		upstreamParser
+		upstreamParser,
+		authoredParser
 	});
 	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics, diagnosis.assembled);
 	const { stages, grammarDiagnostics, diagnosticRecords } = diagnosis;
@@ -119,6 +123,7 @@ export interface DiagnoseGrammarConfig {
 	readonly generatedIdTables: GeneratedIdTables;
 	readonly allowDiagnostics?: ReadonlySet<string>;
 	readonly upstreamParser?: TreeParser;
+	readonly authoredParser?: TreeParser;
 }
 
 interface GrammarDiagnosisFacts {
@@ -147,7 +152,8 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 			enriched: stages?.enriched,
 			upstream: evaluated.stages?.raw.grammar,
 			authored: evaluated,
-			upstreamParser: cfg.upstreamParser
+			upstreamParser: cfg.upstreamParser,
+			authoredParser: cfg.authoredParser
 		}),
 		...conflictRecords(evaluated),
 		...dynamicPrecedenceRecords(evaluated),

@@ -9551,7 +9551,7 @@
     "wrappedText": "class _H { Object _r = c(0, 0); }"
   },
   {
-    "expectedOutput": "\npublic class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n",
+    "expectedOutput": "\npublic class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -9703,16 +9703,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_receiver (receiver_parameter unannotated_type: (scoped_type_identifier qualifier: (generic_type (scoped_type_identifier qualifier: (identifier) name: (identifier)) type_arguments: (type_arguments element: (identifier))) name: (identifier)) (identifier) (identifier) (identifier) this: (this))) body: (constructor_body)))))))))",
-    "expectedSourceOut": "\npublic class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n",
+    "expectedSourceOut": "\npublic class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic class Inner1<T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType.Inner1.Inner2.this) {}\n        }\n    }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n"
+    "wrappedText": "\npublic class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}\n"
   },
   {
-    "expectedOutput": "public class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}",
+    "expectedOutput": "public class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -9858,13 +9858,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_receiver (receiver_parameter unannotated_type: (scoped_type_identifier qualifier: (generic_type (scoped_type_identifier qualifier: (identifier) name: (identifier)) type_arguments: (type_arguments element: (identifier))) name: (identifier)) (identifier) (identifier) (identifier) this: (this))) body: (constructor_body))))))))",
-    "expectedSourceOut": "public class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}",
+    "expectedSourceOut": "public class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "public class Inner1<T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType.Inner1.Inner2.this) {}\n        }\n    }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "public class Inner1 < T > {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}"
+    "wrappedText": "public class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n        }\n    }\n}"
   },
   {
     "expectedOutput": "public class Inner2 {\n    public class Inner3 {\n        public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType . Inner1 . Inner2 . this) {}\n    }\n}",
@@ -10193,7 +10193,7 @@
     "wrappedText": "public class Point {\n}"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "java",
     "input": {
       "$type": 260,
@@ -10215,13 +10215,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters type_parameter: (type_parameter identifier: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_parameters",
     "sourceIn": "<T>",
     "wrappedOffset": 17,
-    "wrappedText": "public record Foo< T >(T bar) {\n}\n"
+    "wrappedText": "public record Foo<T>(T bar) {\n}\n"
   },
   {
     "expectedOutput": "T",
@@ -14904,7 +14904,7 @@
     "wrappedText": "class A {}"
   },
   {
-    "expectedOutput": "\npublic record Foo < T >(T bar) {}\n",
+    "expectedOutput": "\npublic record Foo <T>(T bar) {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -14965,16 +14965,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (record_declaration modifiers: (modifiers) name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (class_body)))",
-    "expectedSourceOut": "\npublic record Foo < T >(T bar) {}\n",
+    "expectedSourceOut": "\npublic record Foo <T>(T bar) {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic record Foo<T>(T bar) {\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic record Foo < T >(T bar) {}\n"
+    "wrappedText": "\npublic record Foo <T>(T bar) {}\n"
   },
   {
-    "expectedOutput": "public record Foo < T >(T bar) {}",
+    "expectedOutput": "public record Foo <T>(T bar) {}",
     "grammar": "java",
     "input": {
       "$type": 275,
@@ -15029,13 +15029,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(record_declaration modifiers: (modifiers) name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (class_body))",
-    "expectedSourceOut": "public record Foo < T >(T bar) {}",
+    "expectedSourceOut": "public record Foo <T>(T bar) {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "record_declaration",
     "sourceIn": "public record Foo<T>(T bar) {\n}",
     "wrappedOffset": 0,
-    "wrappedText": "public record Foo < T >(T bar) {}\n"
+    "wrappedText": "public record Foo <T>(T bar) {}\n"
   },
   {
     "expectedOutput": "public",
@@ -15062,7 +15062,7 @@
     "wrappedText": "public class Point {\n}"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "java",
     "input": {
       "$type": 260,
@@ -15084,13 +15084,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters type_parameter: (type_parameter identifier: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_parameters",
     "sourceIn": "<T>",
     "wrappedOffset": 17,
-    "wrappedText": "public record Foo< T >(T bar) {\n}\n"
+    "wrappedText": "public record Foo<T>(T bar) {\n}\n"
   },
   {
     "expectedOutput": "T",
@@ -56358,7 +56358,7 @@
     "wrappedText": "class _H { Object _r = Box<String>::apply; }"
   },
   {
-    "expectedOutput": "\nclass Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n",
+    "expectedOutput": "\nclass Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -56480,16 +56480,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (field_declaration modifiers: (modifiers) type: (identifier) declarator: (variable_declarator name: (identifier))) class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (constructor_body statements: (expression_statement expression: (assignment_expression left: (identifier) right: (identifier))))) (line_comment))))",
-    "expectedSourceOut": "\nclass Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n",
+    "expectedSourceOut": "\nclass Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nclass Box <T> {\n  private T theObject;\n  public Box( T arg) { theObject = arg; }\n  // more code\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n"
+    "wrappedText": "\nclass Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n"
   },
   {
-    "expectedOutput": "class Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}",
+    "expectedOutput": "class Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -56605,16 +56605,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (field_declaration modifiers: (modifiers) type: (identifier) declarator: (variable_declarator name: (identifier))) class_body_declarations: (constructor_declaration modifiers: (modifiers) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (constructor_body statements: (expression_statement expression: (assignment_expression left: (identifier) right: (identifier))))) (line_comment)))",
-    "expectedSourceOut": "class Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}",
+    "expectedSourceOut": "class Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "class Box <T> {\n  private T theObject;\n  public Box( T arg) { theObject = arg; }\n  // more code\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class Box < T > {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}"
+    "wrappedText": "class Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "java",
     "input": {
       "$type": 260,
@@ -56636,13 +56636,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters type_parameter: (type_parameter identifier: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_parameters",
     "sourceIn": "<T>",
     "wrappedOffset": 17,
-    "wrappedText": "public record Foo< T >(T bar) {\n}\n"
+    "wrappedText": "public record Foo<T>(T bar) {\n}\n"
   },
   {
     "expectedOutput": "T",
@@ -57521,7 +57521,7 @@
     "wrappedText": "int a;\n"
   },
   {
-    "expectedOutput": "\nclass someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n",
+    "expectedOutput": "\nclass someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -57767,16 +57767,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list)))) statements: (return_statement expression: (identifier)))) class_body_declarations: (method_declaration modifiers: (modifiers) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list)))))))))",
-    "expectedSourceOut": "\nclass someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n",
+    "expectedSourceOut": "\nclass someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nclass someClass <T> {\n  public List<T> someMethod() {\n     List< T > list = Collections.< T >emptyList();\n     return list;\n  }\n  public static <S> void anotherMethod(S arg) {\n     List< S > list = Collections.< S >emptyList();\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n"
+    "wrappedText": "\nclass someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n"
   },
   {
-    "expectedOutput": "class someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
+    "expectedOutput": "class someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -58016,16 +58016,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list)))) statements: (return_statement expression: (identifier)))) class_body_declarations: (method_declaration modifiers: (modifiers) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list))))))))",
-    "expectedSourceOut": "class someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
+    "expectedSourceOut": "class someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "class someClass <T> {\n  public List<T> someMethod() {\n     List< T > list = Collections.< T >emptyList();\n     return list;\n  }\n  public static <S> void anotherMethod(S arg) {\n     List< S > list = Collections.< S >emptyList();\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class someClass < T > {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}"
+    "wrappedText": "class someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "java",
     "input": {
       "$type": 260,
@@ -58047,16 +58047,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters type_parameter: (type_parameter identifier: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_parameters",
     "sourceIn": "<T>",
     "wrappedOffset": 17,
-    "wrappedText": "public record Foo< T >(T bar) {\n}\n"
+    "wrappedText": "public record Foo<T>(T bar) {\n}\n"
   },
   {
-    "expectedOutput": "< S >",
+    "expectedOutput": "<S>",
     "grammar": "java",
     "input": {
       "$type": 260,
@@ -58078,13 +58078,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameters type_parameter: (type_parameter identifier: (identifier)))",
-    "expectedSourceOut": "< S >",
+    "expectedSourceOut": "<S>",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_parameters",
     "sourceIn": "<S>",
     "wrappedOffset": 17,
-    "wrappedText": "public record Foo< S >(T bar) {\n}\n"
+    "wrappedText": "public record Foo<S>(T bar) {\n}\n"
   },
   {
     "expectedOutput": "T",
@@ -58139,7 +58139,7 @@
     "wrappedText": "public record Foo<S>(T bar) {\n}\n"
   },
   {
-    "expectedOutput": "{\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
+    "expectedOutput": "{\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
     "grammar": "java",
     "input": {
       "$type": 267,
@@ -58359,13 +58359,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list)))) statements: (return_statement expression: (identifier)))) class_body_declarations: (method_declaration modifiers: (modifiers) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list)))))))",
-    "expectedSourceOut": "{\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
+    "expectedSourceOut": "{\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_body",
     "sourceIn": "{\n  public List<T> someMethod() {\n     List< T > list = Collections.< T >emptyList();\n     return list;\n  }\n  public static <S> void anotherMethod(S arg) {\n     List< S > list = Collections.< S >emptyList();\n  }\n}",
     "wrappedOffset": 8,
-    "wrappedText": "class A {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static < S > void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}"
+    "wrappedText": "class A {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}"
   },
   {
     "expectedOutput": "public List<T> someMethod() {\n   List<T> list = Collections.<T> emptyList();\n   return list;\n}",
@@ -58487,7 +58487,7 @@
     "wrappedText": "public List<T> someMethod() {\n   List<T> list = Collections.<T> emptyList();\n   return list;\n}\n"
   },
   {
-    "expectedOutput": "public static < S > void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}",
+    "expectedOutput": "public static <S> void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -58601,13 +58601,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration modifiers: (modifiers) type_parameters: (type_parameters type_parameter: (type_parameter identifier: (identifier))) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (identifier) name: (identifier))) body: (block statements: (local_variable_declaration type: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (identifier) type_arguments: (type_arguments element: (identifier)) property: (identifier)) arguments: (argument_list))))))",
-    "expectedSourceOut": "public static < S > void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}",
+    "expectedSourceOut": "public static <S> void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "public static <S> void anotherMethod(S arg) {\n     List< S > list = Collections.< S >emptyList();\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "public static < S > void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}\n"
+    "wrappedText": "public static <S> void anotherMethod(S arg) {\n   List<S> list = Collections.<S> emptyList();\n}\n"
   },
   {
     "expectedOutput": "public",

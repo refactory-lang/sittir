@@ -324,7 +324,7 @@
     "wrappedText": "[module: C()]\n[module: A, C()]\n"
   },
   {
-    "expectedOutput": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class < [A, B] [C()] T1 >\n{\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n",
+    "expectedOutput": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class<[A, B] [C()] T1>\n{\n  void Method<[E] [F, G(1)] T2>()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -1367,13 +1367,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (class_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (member_access_expression expression: (identifier) name: (identifier))))))) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (class_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (qualified_name qualifier: (identifier) name: (identifier)) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (member_access_expression expression: (identifier) name: (identifier))))))) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (class_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (struct_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (field_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) (modifier) variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier))))) (optional_semi))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (method_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1)))) declarations: (method_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (return_statement expression: (integer_literal_arm1))))) (optional_semi))) top_level_items: (enum_declaration_with_body attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) name: (identifier) body: (enum_member_declaration_list elements: (enum_member_declaration_list_elements item: (enum_member_declaration name: (identifier)) item: (enum_member_declaration name: (identifier)))) (optional_semi)) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (event_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) (modifier) type: (identifier) name: (identifier) accessors: (accessor_list (accessor_declaration body: (block)) (accessor_declaration body: (block))))) (optional_semi))) top_level_items: (class_declaration name: (identifier) elements: (type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) name: (identifier))) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (integer_literal_arm1)))))) name: (identifier))) parameters: (parameter_list) body: (block))) (optional_semi))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (event_declaration (modifier) type: (identifier) name: (identifier) accessors: (accessor_list (accessor_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) body: (block)) (accessor_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) body: (block))))) (optional_semi))))",
-    "expectedSourceOut": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class < [A, B] [C()] T1 >\n{\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n",
+    "expectedSourceOut": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class<[A, B] [C()] T1>\n{\n  void Method<[E] [F, G(1)] T2>()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\n[A(B.C)]\nclass D {}\n\n[NS.A(B.C)]\nclass D {}\n\n[One][Two]\n[Three]\nclass A { }\n\n[A,B()][C]\nstruct A { }\n\nclass Zzz {\n  [A,B()][C]\n  public int Z;\n}\n\nclass Methods {\n  [ValidatedContract]\n  int Method1() { return 0; }\n\n  [method: ValidatedContract]\n  int Method2() { return 0; }\n\n  [return: ValidatedContract]\n  int Method3() { return 0; }\n}\n\n[Single]\nenum A { B, C }\n\nclass Zzz {\n  [A,B()][C]\n  public event EventHandler SomeEvent { add { } remove { } }\n}\n\nclass Class<[A, B][C()]T1> {\n  void Method<[E] [F, G(1)] T2>() {\n  }\n}\n\nclass Zzz {\n  public event EventHandler SomeEvent {\n    [A,B()][C] add { }\n    [A,B()][C] remove { }\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class < [A, B] [C()] T1 >\n{\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n"
+    "wrappedText": "\n[A(B.C)] class D\n{};\n\n[NS.A(B.C)] class D\n{};\n\n[One]\n[Two]\n[Three] class A\n{};\n\n[A, B()]\n[C] struct A\n{};\n\nclass Zzz\n{\n  [A, B()]\n  [C] public int Z;\n};\n\nclass Methods\n{\n  [ValidatedContract] int Method1()\n  {\n    return 0;\n  }\n\n  [method: ValidatedContract] int Method2()\n  {\n    return 0;\n  }\n\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n};\n\n[Single] enum A { B, C };\n\nclass Zzz\n{\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n};\n\nclass Class<[A, B] [C()] T1>\n{\n  void Method<[E] [F, G(1)] T2>()\n  {}\n};\n\nclass Zzz\n{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n};\n"
   },
   {
     "expectedOutput": "[A(B.C)]",
@@ -4824,7 +4824,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  [A, B()] [C] public event EventHandler SomeEvent { add\n  {} remove\n  {} }\n}\n"
   },
   {
-    "expectedOutput": "{\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n}",
+    "expectedOutput": "{\n  void Method<[E] [F, G(1)] T2>()\n  {}\n}",
     "grammar": "csharp",
     "input": {
       "$type": 293,
@@ -4922,13 +4922,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (integer_literal_arm1)))))) name: (identifier))) parameters: (parameter_list) body: (block)))",
-    "expectedSourceOut": "{\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n}",
+    "expectedSourceOut": "{\n  void Method<[E] [F, G(1)] T2>()\n  {}\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "declaration_list",
     "sourceIn": "{\n  void Method<[E] [F, G(1)] T2>() {\n  }\n}",
     "wrappedOffset": 205,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Method<[E] [F, G(1)] T2>()\n  {}\n}\n"
   },
   {
     "expectedOutput": "{\n  public event EventHandler SomeEvent { [A, B()] [C] add\n  {} [A, B()] [C] remove\n  {} }\n}",
@@ -5443,7 +5443,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  [return: ValidatedContract] int Method3()\n  {\n    return 0;\n  }\n}\n"
   },
   {
-    "expectedOutput": "void Method < [E] [F, G(1)] T2 >()\n{}",
+    "expectedOutput": "void Method<[E] [F, G(1)] T2>()\n{}",
     "grammar": "csharp",
     "input": {
       "$type": 299,
@@ -5536,13 +5536,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (integer_literal_arm1)))))) name: (identifier))) parameters: (parameter_list) body: (block))",
-    "expectedSourceOut": "void Method < [E] [F, G(1)] T2 >()\n{}",
+    "expectedSourceOut": "void Method<[E] [F, G(1)] T2>()\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void Method<[E] [F, G(1)] T2>() {\n  }",
     "wrappedOffset": 209,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Method < [E] [F, G(1)] T2 >()\n  {}\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Method<[E] [F, G(1)] T2>()\n  {}\n}\n"
   },
   {
     "expectedOutput": "{\n  return 0;\n}",
@@ -6577,7 +6577,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n    event EventHandler<T> SomeEvent;\n\n  bool this[int index] { [A, B()] [C] remove\n{} }\n  }\n"
   },
   {
-    "expectedOutput": "< [A, B] [C()] T1 >",
+    "expectedOutput": "<[A, B] [C()] T1>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -6643,16 +6643,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list)))) name: (identifier)))",
-    "expectedSourceOut": "< [A, B] [C()] T1 >",
+    "expectedSourceOut": "<[A, B] [C()] T1>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<[A, B][C()]T1>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< [A, B] [C()] T1 > {}\n"
+    "wrappedText": "internal class F<[A, B] [C()] T1> {}\n"
   },
   {
-    "expectedOutput": "< [E] [F, G(1)] T2 >",
+    "expectedOutput": "<[E] [F, G(1)] T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -6726,13 +6726,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)) item: (attribute name: (identifier) attribute_argument_list: (attribute_argument_list attribute_argument: (attribute_argument expression: (integer_literal_arm1)))))) name: (identifier)))",
-    "expectedSourceOut": "< [E] [F, G(1)] T2 >",
+    "expectedSourceOut": "<[E] [F, G(1)] T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<[E] [F, G(1)] T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< [E] [F, G(1)] T2 > {}\n"
+    "wrappedText": "internal class F<[E] [F, G(1)] T2> {}\n"
   },
   {
     "expectedOutput": "[A, B] [C()] T1",
@@ -6883,7 +6883,7 @@
     "wrappedText": "internal class F<[E] [F, G(1)] T2> {}\n"
   },
   {
-    "expectedOutput": "\n[type: Obsolete] class A < [typevar: B] TC >\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n",
+    "expectedOutput": "\n[type: Obsolete] class A<[typevar: B] TC>\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -7199,13 +7199,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (class_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) name: (identifier) elements: (type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) name: (identifier))) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (property_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) (modifier) type: (predefined_type) name: (identifier) (property_declaration_arm accessors: (accessor_list (accessor_declaration) (accessor_declaration)))) declarations: (method_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) type: (predefined_type) name: (identifier))) body: (block)) declarations: (event_field_declaration attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) (modifier) variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier))))) (optional_semi))))",
-    "expectedSourceOut": "\n[type: Obsolete] class A < [typevar: B] TC >\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n",
+    "expectedSourceOut": "\n[type: Obsolete] class A<[typevar: B] TC>\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\n[type: Obsolete]\nclass A<[typevar: B] TC>\n{\n  [field:JsonIgnore]\n  [property: JsonIgnore]\n  public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull]\n  public void E([param: AllowNull] int f) { }\n\n  [event: Obsolete]\n  public event EventHandler OnG;\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n[type: Obsolete] class A < [typevar: B] TC >\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n"
+    "wrappedText": "\n[type: Obsolete] class A<[typevar: B] TC>\n{\n  [field: JsonIgnore]\n  [property: JsonIgnore] public int D { get; set; }\n\n  [method: Obsolete]\n  [return: MaybeNull] public void E([param: AllowNull] int f)\n  {}\n\n  [event: Obsolete] public event EventHandler OnG;\n};\n"
   },
   {
     "expectedOutput": "[type: Obsolete]",
@@ -7960,7 +7960,7 @@
     "wrappedText": "[module: Obsolete]\n[module: A, C()]\n"
   },
   {
-    "expectedOutput": "< [typevar: B] TC >",
+    "expectedOutput": "<[typevar: B] TC>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -8003,13 +8003,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter attribute_lists: (attribute_list attribute_target_specifier: (attribute_target_specifier) (attributes item: (attribute name: (identifier)))) name: (identifier)))",
-    "expectedSourceOut": "< [typevar: B] TC >",
+    "expectedSourceOut": "<[typevar: B] TC>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<[typevar: B] TC>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< [typevar: B] TC > {}\n"
+    "wrappedText": "internal class F<[typevar: B] TC> {}\n"
   },
   {
     "expectedOutput": "[typevar: B] TC",
@@ -13088,7 +13088,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13110,16 +13110,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< in T1, out T2 >",
+    "expectedOutput": "<in T1, out T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13151,16 +13151,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< in T1, out T2 >",
+    "expectedSourceOut": "<in T1, out T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<in T1, out T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< in T1, out T2 > {}\n"
+    "wrappedText": "internal class F<in T1, out T2> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13182,16 +13182,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13213,16 +13213,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13244,16 +13244,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13275,16 +13275,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13306,16 +13306,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T1, T2 >",
+    "expectedOutput": "<T1, T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -13345,13 +13345,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1, T2 >",
+    "expectedSourceOut": "<T1, T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1,T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1, T2 > {}\n"
+    "wrappedText": "internal class F<T1, T2> {}\n"
   },
   {
     "expectedOutput": "T",
@@ -123774,7 +123774,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Log(string message)\n  {\n    Console.WriteLine(message);\n  }\n}\n"
   },
   {
-    "expectedOutput": "< T1 >",
+    "expectedOutput": "<T1>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -123796,16 +123796,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1 >",
+    "expectedSourceOut": "<T1>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1 > {}\n"
+    "wrappedText": "internal class F<T1> {}\n"
   },
   {
-    "expectedOutput": "< T1 >",
+    "expectedOutput": "<T1>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -123827,16 +123827,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1 >",
+    "expectedSourceOut": "<T1>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1 > {}\n"
+    "wrappedText": "internal class F<T1> {}\n"
   },
   {
-    "expectedOutput": "< T1, T3 >",
+    "expectedOutput": "<T1, T3>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -123866,16 +123866,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1, T3 >",
+    "expectedSourceOut": "<T1, T3>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1, T3>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1, T3 > {}\n"
+    "wrappedText": "internal class F<T1, T3> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -123897,13 +123897,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
     "expectedOutput": "T1",
@@ -136044,7 +136044,7 @@
     "wrappedText": "A l = p => p.Population;\n"
   },
   {
-    "expectedOutput": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F < T > where T : struct\n{};\n\npublic record F < T > where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F < T1, T2 > where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n",
+    "expectedOutput": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F<T> where T : struct\n{};\n\npublic record F<T> where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F<T1, T2> where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -136844,13 +136844,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (record_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (property_declaration type: (predefined_type) name: (identifier) (property_declaration_arm accessors: (accessor_list (accessor_declaration) (accessor_declaration))))) (optional_semi))) top_level_items: (record_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (property_declaration type: (predefined_type) name: (identifier) (property_declaration_arm accessors: (accessor_list (accessor_declaration) (accessor_declaration))))) (optional_semi))) top_level_items: (record_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (property_declaration type: (predefined_type) name: (identifier) (property_declaration_arm accessors: (accessor_list (accessor_declaration) (accessor_declaration))))) (optional_semi))) top_level_items: (record_declaration (modifier) name: (identifier) elements: (type_parameter_list type_parameter: (type_parameter name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_struct)) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration (modifier) name: (identifier) elements: (type_parameter_list type_parameter: (type_parameter name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration (modifier) name: (identifier) (record_base_names name: (identifier)) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration attribute_lists: (attribute_list (attributes item: (attribute name: (identifier)))) (modifier) name: (identifier) elements: (type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier))) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration name: (identifier) elements: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) declaration_list_body: (declaration_list_body_without_body)) top_level_items: (record_declaration name: (identifier) elements: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) (record_base_primary_constructor primary_constructor_base_type: (primary_constructor_base_type type: (identifier) argument_list: (argument_list argument: (argument (identifier)) argument: (argument (identifier))))) declaration_list_body: (declaration_list_body_without_body)) top_level_items: (record_declaration name: (identifier) elements: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) (record_base_primary_constructor primary_constructor_base_type: (primary_constructor_base_type type: (identifier) argument_list: (argument_list argument: (argument (identifier)) argument: (argument (identifier)))) name: (qualified_name qualifier: (identifier) name: (identifier)) name: (identifier)) declaration_list_body: (declaration_list_body_without_body)) top_level_items: (record_declaration name: (identifier) elements: (parameter_list) (record_base_primary_constructor primary_constructor_base_type: (primary_constructor_base_type type: (generic_name identifier: (identifier) type_argument_list: (type_argument_list_bound type: (identifier))) argument_list: (argument_list)) name: (identifier)) declaration_list_body: (declaration_list_body_without_body)) top_level_items: (record_declaration (modifier) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration (modifier) name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list) (optional_semi))) top_level_items: (record_declaration name: (identifier) declaration_list_body: (declaration_list_body_without_body)))",
-    "expectedSourceOut": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F < T > where T : struct\n{};\n\npublic record F < T > where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F < T1, T2 > where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n",
+    "expectedSourceOut": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F<T> where T : struct\n{};\n\npublic record F<T> where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F<T1, T2> where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nrecord F {\n  int Age { get; init; }\n}\n\nrecord struct F {\n  int Age { get; init; }\n}\n\nrecord class F {\n  int Age { get; init; }\n}\n\npublic record F<T> where T:struct {}\n\npublic record F<T> where T: new() {}\n\npublic record A : ISomething { }\n\n[Test]\nprivate record F<T1,T2> where T1 : I1, I2, new() where T2 : I2 { }\n\nrecord Person(string FirstName, string LastName);\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName);\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName), Ns.I1, I2;\n\nrecord Teacher() : Entity<Person>(), I1;\n\npublic record Person { };\n\npublic record struct Person2 { };\n\nrecord NoBody;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F < T > where T : struct\n{};\n\npublic record F < T > where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F < T1, T2 > where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n"
+    "wrappedText": "\nrecord F\n{\n  int Age { get; init; }\n};\n\nrecord struct F\n{\n  int Age { get; init; }\n};\n\nrecord class F\n{\n  int Age { get; init; }\n};\n\npublic record F<T> where T : struct\n{};\n\npublic record F<T> where T : new()\n{};\n\npublic record A : ISomething\n{};\n\n[Test] private record F<T1, T2> where T1 : I1, I2, new() where T2 : I2\n{};\n\nrecord Person(string FirstName, string LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) ;\n\nrecord Teacher(string FirstName, string LastName, string Subject) : Person(FirstName, LastName) , Ns.I1, I2 ;\n\nrecord Teacher() : Entity<Person>() , I1 ;\n\npublic record Person\n{};\n\npublic record struct Person2\n{};\n\nrecord NoBody;\n"
   },
   {
     "expectedOutput": "record Person(string FirstName, string LastName) ;",
@@ -138147,7 +138147,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n    event EventHandler<T> SomeEvent;\n\n  bool this[int index] { init; }\n  }\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -138169,16 +138169,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -138200,16 +138200,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T1, T2 >",
+    "expectedOutput": "<T1, T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -138239,13 +138239,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1, T2 >",
+    "expectedSourceOut": "<T1, T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1,T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1, T2 > {}\n"
+    "wrappedText": "internal class F<T1, T2> {}\n"
   },
   {
     "expectedOutput": "T",
@@ -140584,7 +140584,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {}\n"
   },
   {
-    "expectedOutput": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A < T >() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n",
+    "expectedOutput": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -140847,13 +140847,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (delegate_declaration (modifier) type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (character_literal (escape_sequence_arm4))))) top_level_items: (delegate_declaration (modifier) type: (ref_type type: (predefined_type)) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (character_literal (escape_sequence_arm4))))) top_level_items: (delegate_declaration (modifier) type: (ref_type type: (predefined_type)) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (character_literal (escape_sequence_arm4))))) top_level_items: (delegate_declaration type: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_class))) top_level_items: (delegate_declaration type: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter_array type: (array_type type: (predefined_type) rank: (array_rank_specifier)) name: (identifier)))) top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (delegate_declaration type: (predefined_type) name: (identifier) parameters: (parameter_list))) (optional_semi))))",
-    "expectedSourceOut": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A < T >() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n",
+    "expectedSourceOut": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A < T >() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n"
+    "wrappedText": "\npublic delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T : class;\n\ndelegate void A(params int[] test);\n\nclass Z\n{\n  delegate void Zed();\n};\n"
   },
   {
     "expectedOutput": "public delegate int Global(ref char a = '\\n');",
@@ -141029,7 +141029,7 @@
     "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
-    "expectedOutput": "delegate void A < T >() where T : class;",
+    "expectedOutput": "delegate void A<T>() where T : class;",
     "grammar": "csharp",
     "input": {
       "$type": 277,
@@ -141080,13 +141080,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(delegate_declaration type: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_class)))",
-    "expectedSourceOut": "delegate void A < T >() where T : class;",
+    "expectedSourceOut": "delegate void A<T>() where T : class;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "delegate_declaration",
     "sourceIn": "delegate void A<T>() where T:class;",
     "wrappedOffset": 98,
-    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\ndelegate void A < T >() where T : class;\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
+    "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\ndelegate void A<T>() where T : class;\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
     "expectedOutput": "delegate void A(params int[] test);",
@@ -141218,7 +141218,7 @@
     "wrappedText": "public delegate int Global(ref char a = '\\n');\npublic delegate ref int Global(ref char a = '\\n');\npublic delegate ref readonly int Global(ref char a = '\\n');\n\ndelegate void A<T>() where T:class;\n\ndelegate void A(params int [] test);\n\nclass Z {\n  delegate void Zed();\n}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -141240,13 +141240,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
     "expectedOutput": "T",
@@ -164224,7 +164224,7 @@
     "wrappedText": "class A {\n  public event EventHandler<T> SomeEvent { add { } remove { } }\n}\n\nprivate struct NoBodyWithPrimary(int g) ;\n\nclass A {\n  public event EventHandler SomeEvent { add => addSomething(); remove => removeSomething(); }\n}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -164246,16 +164246,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -164277,16 +164277,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T1, T2 >",
+    "expectedOutput": "<T1, T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -164316,13 +164316,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1, T2 >",
+    "expectedSourceOut": "<T1, T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1,T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1, T2 > {}\n"
+    "wrappedText": "internal class F<T1, T2> {}\n"
   },
   {
     "expectedOutput": "T",
@@ -171707,7 +171707,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int, D d);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
   },
   {
-    "expectedOutput": "{\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept < T >(T accept)\n  {}\n\n  void Accept < T >(T accept) where T : new()\n  {}\n\n  void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}",
+    "expectedOutput": "{\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept<T>(T accept)\n  {}\n\n  void Accept<T>(T accept) where T : new()\n  {}\n\n  void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}",
     "grammar": "csharp",
     "input": {
       "$type": 293,
@@ -172462,13 +172462,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(declaration_list declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier)) element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier)) element: (parameter type: (predefined_type) name: (identifier))) body: (block)) declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier) expression: (integer_literal_arm1))) body: (block)) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter type: (predefined_type) name: (identifier))) body: (block statements: (return_statement expression: (identifier)))) declarations: (property_declaration (modifier) (modifier) type: (predefined_type) name: (identifier) value: (arrow_expression_clause expression: (binary_expression left: (identifier) right: (identifier)))) declarations: (field_declaration variable_declaration: (variable_declaration type: (identifier) variable_declarator: (variable_declarator name: (identifier) expression: (lambda_expression parameters: (parameter_list element: (parameter mode: (ref_readonly) type: (predefined_type) name: (identifier))) body: (block))))) declarations: (method_declaration (modifier) returns: (predefined_type) name: (identifier) parameters: (parameter_list element: (parameter_array type: (nullable_type type: (array_type type: (predefined_type) rank: (array_rank_specifier))) name: (identifier))) body: (arrow_expression_clause expression: (integer_literal_arm1))))",
-    "expectedSourceOut": "{\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept < T >(T accept)\n  {}\n\n  void Accept < T >(T accept) where T : new()\n  {}\n\n  void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}",
+    "expectedSourceOut": "{\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept<T>(T accept)\n  {}\n\n  void Accept<T>(T accept) where T : new()\n  {}\n\n  void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "declaration_list",
     "sourceIn": "{\n  private int GetBack(int b) {\n    return b;\n  }\n\n  void Accept<T>(T accept) {\n  }\n\n  void Accept<T>(T accept) where T: new() {\n  }\n\n  void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }\n\n  void HasAnOut(out int a) {\n  }\n\n  void HasAnIn(in int a) {\n  }\n\n  void HasARef(ref int a) {\n  }\n\n  void M(this ref int a) { }\n  void M(this scoped ref int a) { }\n\n  void Keywords(int from, string partial) {\n  }\n\n  void Default(int a = 5) {\n  }\n\n  static int Static(int b) {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn = (ref readonly int p) => { };\n\n  public int Zero(params int[]? ints) => 0;\n}",
     "wrappedOffset": 205,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept < T >(T accept)\n  {}\n\n  void Accept < T >(T accept) where T : new()\n  {}\n\n  void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  private int GetBack(int b)\n  {\n    return b;\n  }\n\n  void Accept<T>(T accept)\n  {}\n\n  void Accept<T>(T accept) where T : new()\n  {}\n\n  void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n\n  void HasAnOut(out int a)\n  {}\n\n  void HasAnIn(in int a)\n  {}\n\n  void HasARef(ref int a)\n  {}\n\n  void M(this ref int a)\n  {}\n  void M(this scoped ref int a)\n  {}\n\n  void Keywords(int from, string partial)\n  {}\n\n  void Default(int a = 5)\n  {}\n\n  static int Static(int b)\n  {\n    return b;\n  }\n\n  public readonly double Add => x + y;\n\n  DIn dIn =(ref readonly int p) =>\n  {};\n\n  public int Zero(params int[]? ints) => 0;\n}\n"
   },
   {
     "expectedOutput": "{\n  int ISomething.GetBack(int b)\n  {\n    return b;\n  }\n}",
@@ -172771,7 +172771,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  private int GetBack(int b)\n  {\n    return b;\n  }\n}\n"
   },
   {
-    "expectedOutput": "void Accept < T >(T accept)\n{}",
+    "expectedOutput": "void Accept<T>(T accept)\n{}",
     "grammar": "csharp",
     "input": {
       "$type": 299,
@@ -172827,16 +172827,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) body: (block))",
-    "expectedSourceOut": "void Accept < T >(T accept)\n{}",
+    "expectedSourceOut": "void Accept<T>(T accept)\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void Accept<T>(T accept) {\n  }",
     "wrappedOffset": 209,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept < T >(T accept)\n  {}\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept<T>(T accept)\n  {}\n}\n"
   },
   {
-    "expectedOutput": "void Accept < T >(T accept) where T : new()\n{}",
+    "expectedOutput": "void Accept<T>(T accept) where T : new()\n{}",
     "grammar": "csharp",
     "input": {
       "$type": 299,
@@ -172906,16 +172906,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block))",
-    "expectedSourceOut": "void Accept < T >(T accept) where T : new()\n{}",
+    "expectedSourceOut": "void Accept<T>(T accept) where T : new()\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void Accept<T>(T accept) where T: new() {\n  }",
     "wrappedOffset": 209,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept < T >(T accept) where T : new()\n  {}\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept<T>(T accept) where T : new()\n  {}\n}\n"
   },
   {
-    "expectedOutput": "void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n{}",
+    "expectedOutput": "void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n{}",
     "grammar": "csharp",
     "input": {
       "$type": 299,
@@ -173027,13 +173027,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) type_parameters: (type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier))) parameters: (parameter_list element: (parameter type: (identifier) name: (identifier)) element: (parameter type: (identifier) name: (identifier))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) (type_parameter_constraints_clause identifier: (identifier) type_parameter_constraint: (type_parameter_constraint_default type: (identifier)) type_parameter_constraint: (type_parameter_constraint_default (constructor_constraint))) body: (block))",
-    "expectedSourceOut": "void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n{}",
+    "expectedSourceOut": "void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n{}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void Accept<T1, T2>(T1 accept, T2 from)\n    where T1: new()\n    where T2: T1, new() {\n  }",
     "wrappedOffset": 209,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept < T1, T2 >(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void Accept<T1, T2>(T1 accept, T2 from) where T1 : new() where T2 : T1, new()\n  {}\n}\n"
   },
   {
     "expectedOutput": "void HasAnOut(out int a)\n{}",
@@ -174278,7 +174278,7 @@
     "wrappedText": "if (true) return b;\n    else return 0;\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -174300,16 +174300,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -174331,16 +174331,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
-    "expectedOutput": "< T1, T2 >",
+    "expectedOutput": "<T1, T2>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -174370,13 +174370,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)) type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T1, T2 >",
+    "expectedSourceOut": "<T1, T2>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T1, T2>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T1, T2 > {}\n"
+    "wrappedText": "internal class F<T1, T2> {}\n"
   },
   {
     "expectedOutput": "T",
@@ -188495,7 +188495,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  public static explicit operator int(C c) => throw null;\n}\n"
   },
   {
-    "expectedOutput": "< T >",
+    "expectedOutput": "<T>",
     "grammar": "csharp",
     "input": {
       "$type": 285,
@@ -188517,13 +188517,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list type_parameter: (type_parameter name: (identifier)))",
-    "expectedSourceOut": "< T >",
+    "expectedSourceOut": "<T>",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "<T>",
     "wrappedOffset": 16,
-    "wrappedText": "internal class F< T > {}\n"
+    "wrappedText": "internal class F<T> {}\n"
   },
   {
     "expectedOutput": "T",

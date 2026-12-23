@@ -1658,7 +1658,7 @@ records and every record the gate saw when it does not pass. The config names th
 caller resolves it once. The node map is then finished (`completeNodeMap`), which ends with the surface pass (`compiler/model/surface.ts::deriveSurface`).
 It does not check that a package's grammar bindings are fresh: generation compiles through `generate.ts::compileForGeneration`, which does.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
-When the grammar declares a `'rejects-valid-syntax'` cause (`diagnostics/rule-causes.ts::declaresRejectedSyntax`), it loads upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
+When a witness is judged by parsing (`diagnostics/rule-causes.ts::judgesWitnessText`), it loads our built parser and upstream's parser from the committed `.sittir/upstream.wasm` (`generated-metadata.ts::upstreamLanguageOf`, refused as `stale-parser` when the file is absent or its bytes are not the ones its record names) for the gate, and disposes of it when the compile returns. It does not rebuild that file or check it against its key: the regen does both before it compiles (`transpile/compile-parser.ts::ensureUpstreamWasm`).
 The compile resolves its own id tables from what it evaluated (`evaluationIdTables`); a config's `generatedIdTables` overrides that only for a package that borrows another's parser, as the bootstrap's probe package does.
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
@@ -1890,7 +1890,7 @@ The one slot a choice writes when each of its arms is that slot alone, or `undef
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
-The grammar with every reference to the named externals gone from its rules, applied to the `sentinel` externals before link reads any rule. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 

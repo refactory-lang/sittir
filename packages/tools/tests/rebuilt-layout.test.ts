@@ -198,7 +198,7 @@ describe.each(['object', 'arena'] as const)('a go statement list rendered on its
 	it('starts at the margin, built', async () => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
 		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
-		const built = engine.build.statements(...[...list]);
+		const built = engine.build.statements(...list);
 		expect(String(built.$render())).toBe('if x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}\nb()');
 	});
 });
@@ -221,5 +221,18 @@ describe.each(['object', 'arena'] as const)('a comment with its line break set b
 		const list = listOf(engine, engine.parse('package p\n\nfunc f() {\n\ta(); b()\n}\n'));
 		const [first, second] = [...list];
 		expect(String(list.$with.items(first, second.$trivia.leading('// c')).$render())).toBe('a(); // c\nb()');
+	});
+});
+
+describe('a rebuild keeps what the source means', () => {
+	it.each([
+		['go', 'package p\n\nfunc f(x int) int {\n\ta := - -x\n\tb := + +x\n\tc := & &x\n\td := & ^x\n\treturn x - -x\n}\n', ['- -x', '+ +x', '& &x', '& ^x', 'x - -x']],
+		['go', 'package p\n\nfunc f(ok bool, p *int, ch chan int, x int) {\n\ta := !ok\n\tb := -x\n\tc := *p\n\td := &T{}\n\te := <-ch\n}\n', [':= !ok', ':= -x', ':= *p', ':= &T{}', ':= <-ch']],
+		['java', 'class A<T, U> {\n    void f(int x, A<T, U> y) {\n        int a = - -x;\n        int b = + +x;\n    }\n}\n', ['<T, U> {', '- -x', '+ +x']],
+		['csharp', 'class A<T, U>\n{\n    void F<V>(int x)\n    {\n        var a = - -x;\n    }\n}\n', ['class A<T, U>', 'F<V>(', '- -x']],
+		['csharp', 'class A\n{\n#if X\n    [System.Obsolete]\n#endif\n    void F()\n    {\n    }\n}\n', ['#endif\n']]
+	])('%s', async (grammar, source, kept) => {
+		const text = await rebuiltThroughBuilders(grammar, source);
+		for (const fragment of kept) expect(text).toContain(fragment);
 	});
 });
