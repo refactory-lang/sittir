@@ -53,7 +53,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const namedNodePlain$underscore: Overlay.Routes<Builders>['namedNodePlain$underscore'] = K.namedNodePlain$underscore(
 		$at('buildNamedNodePlain'),
-		TSKindId.Underscore
+		TSKindId.NamedNodePlain,
+		{ name: TSKindId.Underscore }
 	);
 	const namedNodePlain$children: Overlay.Routes<Builders>['namedNodePlain$children'] = K.namedNodePlain$children(
 		$at('buildNamedNodePlain'),
@@ -62,7 +63,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const namedNodePlain$anchoredLast: Overlay.Routes<Builders>['namedNodePlain$anchoredLast'] =
 		K.namedNodePlain$anchoredLast($at('buildNamedNodePlain'), namedNodeGroupAnchoredLast);
 	const namedNodePlain$underscore$applied: Overlay.Routes<Builders>['namedNodePlain$underscore$applied'] =
-		K.namedNodePlain$underscore($at('buildNamedNodePlain'), TSKindId.Underscore);
+		K.namedNodePlain$underscore($at('buildNamedNodePlain'), TSKindId.NamedNodePlain, { name: TSKindId.Underscore });
 	const namedNodePlain$underscorechildren: Overlay.Routes<Builders>['namedNodePlain$underscorechildren'] =
 		K.namedNodePlain$underscorechildren(namedNodePlain$underscore$applied, namedNodeGroupChildren);
 	const namedNodePlain$underscoreanchoredLast: Overlay.Routes<Builders>['namedNodePlain$underscoreanchoredLast'] =

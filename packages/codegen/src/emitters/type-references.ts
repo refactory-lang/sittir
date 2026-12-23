@@ -1,9 +1,9 @@
-import type { ModuleImport, NamespaceMember, SignatureInput, TypeParameter, TypesItem } from './inputs/types.ts';
+import type { BuilderNamespaceItem, ModuleImport, NamespaceMember, SignatureInput, TypeParameter, TypesItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { objectType, qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
 import { referencedValueNames } from './value-expression.ts';
-import { ANY_BUILDERS_TYPE } from './overlays/module.ts';
+import { ANY_BUILDERS_TYPE, LOOSE_PARAM } from './overlays/module.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
 
 type Declared = Exclude<TypesItem, ModuleImport> | NamespaceMember;
@@ -51,6 +51,10 @@ export function itemValues(item: TypesItem | NamespaceMember): readonly ValueExp
 		default:
 			return [];
 	}
+}
+
+export function readsLooseParam(item: BuilderNamespaceItem): boolean {
+	return item.decls.some((decl) => referencedValueNames(decl.value).includes(LOOSE_PARAM));
 }
 
 export function referencesOf(items: readonly Declared[]): References {

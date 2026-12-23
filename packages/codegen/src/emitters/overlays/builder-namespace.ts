@@ -13,24 +13,21 @@ import {
 	OVERLAY_NAMESPACE,
 	ROUTES_TYPE,
 	BUILDERS_TYPE,
-	withMembers,
 	type BuilderSurface,
 	type Ref
 } from './module.ts';
-import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import { emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { genericType, keyofType, lookupType, propertyName, typeIdentifier, typeofType, unionType } from '../type-expression.ts';
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
-import type { ImportSpecifierInput, ModuleImport, TextBlockItem, TypeParameter, TypesEmitInput } from '../inputs/types.ts';
+import type { BuilderNamespaceItem, ImportSpecifierInput, ModuleImport, TextBlockItem, TypeParameter, TypesEmitInput } from '../inputs/types.ts';
 import type { DeclaredItem } from '../type-items.ts';
-import { referencesOf, usedImports as usedModuleImports } from '../type-references.ts';
+import { readsLooseParam, referencesOf, usedImports as usedModuleImports } from '../type-references.ts';
 
 interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;
 	readonly wires: PolymorphWires;
 	readonly chunks: readonly WiringChunk[];
-	readonly refined: ReadonlyMap<string, RefinedEntry>;
 }
 
 export type OverlayModulePath = 'factories/overlays/routes.ts' | 'factories/overlays/groups.ts' | 'factories/overlays/ir.ts' | 'factories/loose.ts' | 'factories/strict.ts' | 'ir.ts' | 'ir-strict.ts';
@@ -42,9 +39,8 @@ export interface BuilderNamespaceFiles {
 
 export function builderNamespaceFiles(config: InnerSideCtx & { readonly wires: PolymorphWires }): BuilderNamespaceFiles {
 	const { nodeMap, wires } = config;
-	const refined = refinedEntries(nodeMap);
-	const { chunks, entryRows } = emitPolymorphsOverlay({ ...config, refined });
-	return { ...writeBuilderNamespaceFiles({ nodeMap, wires, chunks, refined }), entryRows };
+	const { chunks, entryRows } = emitPolymorphsOverlay(config);
+	return { ...writeBuilderNamespaceFiles({ nodeMap, wires, chunks }), entryRows };
 }
 
 function reached(byName: ReadonlyMap<string, WiringChunk>, roots: readonly string[], chunkRefs: (chunk: WiringChunk) => readonly string[]): Set<WiringChunk> {
@@ -58,19 +54,10 @@ function reached(byName: ReadonlyMap<string, WiringChunk>, roots: readonly strin
 	return kept;
 }
 
+const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'isFormConfig', 'isGroupConfig', 'restItems'];
+
 function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<BuilderNamespaceFiles, 'modules'> {
-	const { nodeMap, wires, refined } = config;
-	const emitted = new Set(config.chunks.map((chunk) => chunk.name));
-	const refinedOnly: WiringChunk[] = [...refined]
-		.filter(([key]) => !emitted.has(key))
-		.map(([key, { node, members }]) => ({
-			name: key,
-			decls: [declOf(key, withMembers(keyedRefOf(node), false, members))],
-			combinators: [],
-			seated: { loose: [], strict: [] },
-			seatedRefs: { loose: [], strict: [] }
-		}));
-	const chunks = [...refinedOnly, ...config.chunks];
+	const { nodeMap, wires, chunks } = config;
 	const locals = new Set(chunks.map((chunk) => chunk.name));
 	const flattenedKinds = new Set(flattenedVariantParents(nodeMap).map((parent) => parent.node.kind));
 	const refOf = (member: IrMember): Ref => {
@@ -106,7 +93,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 		[
 			namespaceOf('F', '../raw.js'),
 			sittirTypes,
-			namedOf(['isGroupConfig'], '@sittir/common/utils', false),
+			namedOf(COMBINATOR_UTILS, '@sittir/common/utils', false),
 			namedOf(['TSKindId'], '../../types.js', false),
 			namespaceOf('T', '../../types.js'),
 			namespaceOf(OVERLAY_NAMESPACE, './groups.js'),
@@ -149,6 +136,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	);
 
 	if (namespace.type.kind !== 'objectType') throw new Error('the builder namespace is not an object type');
+	const namespaceItem: BuilderNamespaceItem = { kind: 'builderNamespace', name: 'builderNamespace', interface: IR_TYPE, decls: decls.map((decl) => ({ name: decl.name, type: localRef(decl.name).type, value: decl.value })), returns: namespace.value };
 	const irFile = moduleOf(
 		[
 			namespaceOf('F', '../raw.js', false),
@@ -162,7 +150,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 		],
 		[
 			{ kind: 'interface', name: IR_TYPE, exported: true, typeParameters: [builderParameter()], members: namespace.type.members },
-			{ kind: 'builderNamespace', name: 'builderNamespace', interface: IR_TYPE, decls: decls.map((decl) => ({ name: decl.name, type: localRef(decl.name).type, value: decl.value })), returns: namespace.value }
+			namespaceItem
 		]
 	);
 
@@ -173,15 +161,16 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			surface === 'loose'
 				? { kind: 'exportFrom', source: './coerce.js', specifiers: keyed.map((node) => ({ name: node.fromFunctionName, local: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }
 				: { kind: 'exportFrom', source: './raw.js', specifiers: keyed.map((node) => ({ name: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
-		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namespaceOf('T', '../types.js'), exported], [], { site: 'seated builders', lines: seated });
+		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namedOf(['TSKindId'], '../types.js', false), namespaceOf('T', '../types.js'), exported], [], { site: 'seated builders', lines: seated });
 	};
 
+	const asksSurface = readsLooseParam(namespaceItem);
 	return {
 		modules: {
 			'factories/overlays/routes.ts': routes,
 			'factories/overlays/groups.ts': groupsFile,
 			'factories/overlays/ir.ts': irFile,
-			...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [[`factories/${surface}.ts`, builderModule(surface)], [irModulePath(surface), irEntryModule(surface)]]))
+			...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [[`factories/${surface}.ts`, builderModule(surface)], [irModulePath(surface), irEntryModule(surface, asksSurface)]]))
 		} as Record<OverlayModulePath, TypesEmitInput>
 	};
 }

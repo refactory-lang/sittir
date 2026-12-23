@@ -10938,11 +10938,13 @@ export function coerceToRangeExpressionBounded(
 	if (!_isLooseConfig<T.RangeExpressionBounded.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildRangeExpressionBounded>;
 	currentHandle()?.admit?.(TSKindId.RangeExpressionBounded, [input]);
-	return F.buildRangeExpressionBounded({
+	const _config = {
 		start: resolveRangeExpressionBounded_start(input.start),
-		operator: resolveRangeExpressionBounded_operator(input.operator),
 		end: resolveRangeExpressionBounded_end(input.end)
-	});
+	};
+	return input.operator === undefined
+		? F.buildRangeExpressionBounded(_config)
+		: F.buildRangeExpressionBounded({ ..._config, operator: resolveRangeExpressionBounded_operator(input.operator) });
 }
 
 export function resolveRangeExpressionLowerBounded_start(
@@ -11805,10 +11807,15 @@ export function coerceToRangePatternUpperBounded(
 	if (!_isLooseConfig<T.RangePatternUpperBounded.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildRangePatternUpperBounded>;
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [input]);
-	return F.buildRangePatternUpperBounded({
-		operator: resolveRangePatternUpperBounded_operator(input.operator),
+	const _config = {
 		end: resolveRangePatternUpperBounded_end(input.end)
-	});
+	};
+	return input.operator === undefined
+		? F.buildRangePatternUpperBounded(_config)
+		: F.buildRangePatternUpperBounded({
+				..._config,
+				operator: resolveRangePatternUpperBounded_operator(input.operator)
+			});
 }
 
 export function resolveRangePatternBounded_start(
@@ -11878,11 +11885,13 @@ export function coerceToRangePatternBounded(
 	if (!_isLooseConfig<T.RangePatternBounded.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildRangePatternBounded>;
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [input]);
-	return F.buildRangePatternBounded({
+	const _config = {
 		start: resolveRangePatternBounded_start(input.start),
-		operator: resolveRangePatternBounded_operator(input.operator),
 		end: resolveRangePatternBounded_end(input.end)
-	});
+	};
+	return input.operator === undefined
+		? F.buildRangePatternBounded(_config)
+		: F.buildRangePatternBounded({ ..._config, operator: resolveRangePatternBounded_operator(input.operator) });
 }
 
 export function resolveRangePatternLowerBounded_start(

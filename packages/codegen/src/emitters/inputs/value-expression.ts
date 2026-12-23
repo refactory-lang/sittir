@@ -15,6 +15,7 @@ export type ValueExpression =
 	| { readonly kind: 'arrowValue'; readonly parameters: readonly ArrowParameter[]; readonly body: ValueExpression }
 	| { readonly kind: 'subscriptValue'; readonly object: ValueExpression; readonly index: ValueExpression }
 	| { readonly kind: 'nullValue' }
+	| { readonly kind: 'booleanValue'; readonly value: boolean }
 	| { readonly kind: 'arrayValue'; readonly elements: readonly ValueExpression[] }
 	| { readonly kind: 'stringValue'; readonly value: string }
 	| { readonly kind: 'numberValue'; readonly value: number }

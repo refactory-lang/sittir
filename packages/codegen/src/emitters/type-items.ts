@@ -4,7 +4,8 @@ import type { BuilderNamespaceItem, FunctionItem, ImportItem, ImportSpecifierInp
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
 import { printValueExpression } from './value-expression.ts';
-import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from './overlays/module.ts';
+import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE, LOOSE_PARAM } from './overlays/module.ts';
+import { readsLooseParam } from './type-references.ts';
 
 export type DeclaredItem = Exclude<TypesItem, ModuleImport | TextBlockItem>;
 
@@ -88,7 +89,8 @@ function printBuilderNamespace(item: BuilderNamespaceItem): string {
 	const generic = `<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}>`;
 	const access = `\tconst ${BUILDERS_ACCESS} = <K extends keyof ${BUILDERS_TYPE}>(key: K): ${BUILDERS_TYPE}[K] => ${BUILDERS_PARAM}[key];`;
 	const decls = item.decls.map((decl) => `\tconst ${decl.name}: ${printTypeExpression(decl.type)} = ${printValueExpression(decl.value)};`);
-	return [`export function ${item.name}${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${item.interface}<${BUILDERS_TYPE}> {`, access, ...decls, `\treturn ${printValueExpression(item.returns)};`, '}'].join('\n');
+	const parameters = [`${BUILDERS_PARAM}: ${BUILDERS_TYPE}`, ...(readsLooseParam(item) ? [`${LOOSE_PARAM}: boolean`] : [])].join(', ');
+	return [`export function ${item.name}${generic}(${parameters}): ${item.interface}<${BUILDERS_TYPE}> {`, access, ...decls, `\treturn ${printValueExpression(item.returns)};`, '}'].join('\n');
 }
 
 const printSpecifier = (spec: ImportSpecifierInput): string => `${spec.typeOnly === true ? 'type ' : ''}${spec.local === undefined ? spec.name : `${spec.name} as ${spec.local}`}`;

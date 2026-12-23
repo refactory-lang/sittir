@@ -201,7 +201,7 @@ describe('the builder namespace wiring', () => {
 		expect(wiring).toContain('import * as K from "./routes.js";');
 		expect(combinators).toContain('import type * as Overlay from "./groups.js";');
 		expect(combinators).toContain("readonly doc: Overlay.Routes<Builders>[\"comment$doc\"];");
-		expect(wiring).toContain('export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {');
+		expect(wiring).toContain('export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {');
 
 		expect(combinators).toContain(
 			'export const comment$doc = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>'
@@ -211,19 +211,18 @@ describe('the builder namespace wiring', () => {
 			"const comment: Overlay.Routes<Builders>[\"comment\"] = Object.freeze(Object.assign(delegate($at('buildComment')), { doc: comment$doc, plain: comment$plain } as const));"
 		);
 
-		expect(combinators).toContain('export const logic$and = <PF extends (config: never) => unknown>(parent: PF, value: unknown) =>');
-		expect(wiring).toContain("const logic$and: Overlay.Routes<Builders>[\"logic$and\"] = K.logic$and($at('buildLogic'), TSKindId.AndKeyword);");
-		expect(wiring).toContain("const logic$or: Overlay.Routes<Builders>[\"logic$or\"] = K.logic$or($at('buildLogic'), TSKindId.OrKeyword);");
+		expect(combinators).toContain('export const logic$and = <PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>');
+		expect(wiring).toContain("const logic$and: Overlay.Routes<Builders>[\"logic$and\"] = K.logic$and($at('buildLogic'), TSKindId.Logic, { op: TSKindId.AndKeyword });");
+		expect(wiring).toContain("const logic$or: Overlay.Routes<Builders>[\"logic$or\"] = K.logic$or($at('buildLogic'), TSKindId.Logic, { op: TSKindId.OrKeyword });");
 
-		expect(wiring).toContain("const annotated$plus: Overlay.Routes<Builders>[\"annotated$plus\"] = K.annotated$plus($at('buildAnnotated'), TSKindId.PlusKeyword);");
+		expect(wiring).toContain("const annotated$plus: Overlay.Routes<Builders>[\"annotated$plus\"] = K.annotated$plus($at('buildAnnotated'), TSKindId.Annotated, { mark: TSKindId.PlusKeyword }, $loose);");
 	});
 
 	it('seats a keyword arm\'s stored text instead of asking the caller for the keyword child', () => {
 		const { wiring, combinators } = emitBuilderNamespace(parameterlessArmNodeMap().nodeMap);
 
-		expect(combinators).toContain("\t(config: OmitEach<ArgsOf<PF>[0], 'content'>, options?: OptionsArg<PF>): ReturnType<PF> =>");
-		expect(combinators).toContain('{ ...config, content: value }');
-		expect(wiring).toContain("const pair$kwSelf: Overlay.Routes<Builders>[\"pair$kwSelf\"] = K.pair$kwSelf($at('buildPair'), TSKindId.KwSelf);");
+		expect(combinators).toContain('content: pins.content');
+		expect(wiring).toContain("const pair$kwSelf: Overlay.Routes<Builders>[\"pair$kwSelf\"] = K.pair$kwSelf($at('buildPair'), TSKindId.Pair, { content: TSKindId.KwSelf }, $loose);");
 		expect(combinators).not.toContain('_c(child)');
 	});
 
@@ -543,8 +542,8 @@ describe('a keyword literal arm named by its text', () => {
 			}
 		);
 		const { wiring } = emitBuilderNamespace(nodeMap);
-		expect(wiring).toContain("const junction$and: Overlay.Routes<Builders>[\"junction$and\"] = K.junction$and($at('buildJunction'), TSKindId.AndKeyword);");
-		expect(wiring).toContain("const junction$or: Overlay.Routes<Builders>[\"junction$or\"] = K.junction$or($at('buildJunction'), TSKindId.OrKeyword);");
+		expect(wiring).toContain("const junction$and: Overlay.Routes<Builders>[\"junction$and\"] = K.junction$and($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.AndKeyword });");
+		expect(wiring).toContain("const junction$or: Overlay.Routes<Builders>[\"junction$or\"] = K.junction$or($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.OrKeyword });");
 	});
 
 	it('reports a keyword arm whose text names a node arm of the same owner as ambiguous', () => {

@@ -3333,6 +3333,39 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('range_expression_bounded sub-factories', () => {
+		it('exclusive builds the parent', () => {
+			const node = ir.rangeExpressionBounded.exclusive({
+				start: { $type: TSKindId.Identifier, text: 'test' } as never,
+				end: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.RangeExpressionBounded);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDot);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('inclusive builds the parent', () => {
+			const node = ir.rangeExpressionBounded.inclusive({
+				start: { $type: TSKindId.Identifier, text: 'test' } as never,
+				end: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.RangeExpressionBounded);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotEq);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('legacy builds the parent', () => {
+			const node = ir.rangeExpressionBounded.legacy({
+				start: { $type: TSKindId.Identifier, text: 'test' } as never,
+				end: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.RangeExpressionBounded);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotDot);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('range_expression_lower_bounded', () => {
 		it('factory produces correct type', () => {
 			const node = ir.rangeExpressionLowerBounded({ $type: TSKindId.Identifier, text: 'test' } as never);
@@ -3695,18 +3728,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	});
 
 	describe('range_pattern_upper_bounded sub-factories', () => {
-		it('dotDotEq builds the parent', () => {
-			const node = ir.rangePatternUpperBounded.dotDotEq({ end: TSKindId.SelfModule as never });
+		it('exclusive builds the parent', () => {
+			const node = ir.rangePatternUpperBounded.exclusive(TSKindId.SelfModule as never);
 			expect(node.$type).toBe(TSKindId.RangePatternUpperBounded);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DotDotEq);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDot);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('dotDot builds the parent', () => {
-			const node = ir.rangePatternUpperBounded.dotDot({ end: TSKindId.SelfModule as never });
+		it('inclusive builds the parent', () => {
+			const node = ir.rangePatternUpperBounded.inclusive(TSKindId.SelfModule as never);
 			expect(node.$type).toBe(TSKindId.RangePatternUpperBounded);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DotDot);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotEq);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -3733,34 +3766,34 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	});
 
 	describe('range_pattern_bounded sub-factories', () => {
-		it('dotDotDot builds the parent', () => {
-			const node = ir.rangePatternBounded.dotDotDot({
+		it('exclusive builds the parent', () => {
+			const node = ir.rangePatternBounded.exclusive({
 				start: TSKindId.SelfModule as never,
 				end: TSKindId.SelfModule as never
 			});
 			expect(node.$type).toBe(TSKindId.RangePatternBounded);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DotDotDot);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDot);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('dotDotEq builds the parent', () => {
-			const node = ir.rangePatternBounded.dotDotEq({
+		it('inclusive builds the parent', () => {
+			const node = ir.rangePatternBounded.inclusive({
 				start: TSKindId.SelfModule as never,
 				end: TSKindId.SelfModule as never
 			});
 			expect(node.$type).toBe(TSKindId.RangePatternBounded);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DotDotEq);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotEq);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('dotDot builds the parent', () => {
-			const node = ir.rangePatternBounded.dotDot({
+		it('legacy builds the parent', () => {
+			const node = ir.rangePatternBounded.legacy({
 				start: TSKindId.SelfModule as never,
 				end: TSKindId.SelfModule as never
 			});
 			expect(node.$type).toBe(TSKindId.RangePatternBounded);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DotDot);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DotDotDot);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});

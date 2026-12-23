@@ -4,10 +4,11 @@ import type { NodeMap } from '../types.ts';
 import { storageNodeOf, isAuthoredCompound } from './node-map.ts';
 import { hasCatalogEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { type AssembledNode, type AssembledNonterminal, AbstractAssembledCompound } from './node-map.ts';
-import { factoryTakesSpreadChildren, soleSlotFacts, type SoleSlotFacts } from './shared.ts';
+import { factoryTakesSpreadChildren, soleSlotFacts, soleSlotOf, type SoleSlotFacts } from './shared.ts';
 import { registeredSlots } from './shared.ts';
-import { classifyFactoryShape, forwardedTargetKind, resolveDirectFactorySlot } from './shared.ts';
+import { classifyFactoryShape, configFactoryShape, forwardedTargetKind, resolveDirectFactorySlot, type ConfigFactoryShape } from './shared.ts';
 import { heldSlotOf } from './wrapper-chain.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 
 export type FieldCarryingNode = AuthoredCompound;
 
@@ -91,8 +92,13 @@ export function forwardedConstructorTarget(
 	return forwardedChildTarget(node, nodeMap, kindEntries);
 }
 
-export function forwardedChildTarget(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | null {
-	const target = forwardedTargetKind(node, nodeMap);
+export function forwardedChildTarget(
+	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[],
+	slot: AssembledNonterminal | undefined = soleSlotOf(node)
+): string | null {
+	const target = forwardedTargetKind(node, nodeMap, slot);
 	if (target === null) return null;
 	if (!hasCatalogEntry(kindEntries, target)) return null;
 	const constructorTarget = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
@@ -104,6 +110,32 @@ export function forwardedChildTarget(node: FieldCarryingNode | AssembledAlias<Fi
 		targetNode.seated &&
 		classifyFactoryShape(targetNode, nodeMap) === 'config';
 	return seatedGroup ? null : target;
+}
+
+export type FormArguments =
+	| { readonly shape: 'config' }
+	| { readonly shape: 'spread' | 'direct'; readonly slot: AssembledNonterminal }
+	| { readonly shape: 'forwarded'; readonly slot: AssembledNonterminal; readonly target: AssembledNode };
+
+export function formArgumentsOf(node: AssembledNode, residual: readonly AssembledNonterminal[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): FormArguments {
+	const shape: ConfigFactoryShape = isAuthoredCompound(node) ? configFactoryShape(node, residual, nodeMap) : 'config';
+	const [slot] = residual;
+	if (shape === 'config' || slot === undefined || !isAuthoredCompound(node)) return { shape: 'config' };
+	const takesOptions = registeredSlots(storageNodeOf(node)).length > 0;
+	if (shape === 'spread') {
+		if (!takesOptions) return { shape, slot };
+		throw emitShapeFailure({
+			code: 'form-items-beside-options',
+			ownerKind: node.kind,
+			slotName: slot.name,
+			message: `'${node.kind}' has a form that leaves only the list '${slot.name}', and takes options too; no typed form covers items beside options`
+		});
+	}
+	const targetKind = shape === 'forwarded' && !takesOptions ? forwardedChildTarget(node, nodeMap, kindEntries, slot) : null;
+	const target = targetKind === null ? undefined : nodeMap.nodes.get(targetKind)!;
+	const storage = storageNodeOf(target);
+	const sharesKey = storage instanceof AbstractAssembledCompound && storage.configSlots.some((held) => held.propertyName === slot.propertyName);
+	return target === undefined || sharesKey ? { shape: 'direct', slot } : { shape: 'forwarded', slot, target };
 }
 
 export function restForwardTarget(

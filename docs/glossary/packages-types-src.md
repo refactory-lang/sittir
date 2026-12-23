@@ -228,6 +228,18 @@ The render options every language shares, under the `layout` group (`indent` and
 
 The union of a function's argument tuples over every declared overload, up to eight (a list builder declares its items and its one array, each with and without the options, and a forwarding wrapper adds its own), a rest signature as much as a fixed one; a bare rest array reads as its element type's mutable array. Each `infer` is bounded by `readonly unknown[]`, because an unbounded rest `infer` carries a mutable `unknown[]` bound that a generated coercer's `readonly` rest parameter fails, and one failed signature fails the whole match. A forwarding wrapper declares its own surface first and its target's overloads after, and `infer P` against a plain call signature would keep only the last of them, so a seat typed through the wrapper would refuse the prebuilt node and the optional own-surface the wrapper accepts at runtime. The overlay wire types and any future consumer use this, never bare `Parameters`, for factory references. For a generic numeric call (`<const N extends …>(value: N & NumericLiteral<N, …>)`) the row is the widened call: each type parameter resolves at its constraint, where the refusal is the identity, so the row keeps the plain `string | number | bigint` and the comparison with the entry holds.
 
+### `packages/types/src/index.ts::FormValue`
+
+The slot's type is read off the config the surface's own builder takes, so a form takes loose input on the loose surface and nodes on the strict one with no second list of types. A loose config carries an optional `$type`, which is what tells the two surfaces apart: the loose one takes the config beside the value, as its one-slot kinds do, and the strict one takes the value only.
+
+### `packages/types/src/index.ts::FormArgs`
+
+It distributes over the config so that the argument union is worked out where a call is checked. Written out at the route, the union of a slot's whole input beside another builder's arguments is too large for TypeScript to represent on a kind that holds many others.
+
+### `packages/types/src/index.ts::FormItems`
+
+The rest type of a form that leaves a list slot, taken from the array the slot's config key holds, so a non-empty list still asks for its first item.
+
 ### `packages/types/src/node-surface.ts::SlotHint`
 
 What one slot of a kind interface contributes to its node surfaces: the type its `$with` setter and factory take (`input`), whether the slot is optional, and whether the setter takes the input as rest arguments (`rest`, where the input is the rest type) rather than as one value. An elements seat also names the config object of its group (`config`): the setter admits it beside each element, while the accessor and the stored input keep reading elements only. The emitter stamps one per slot on the interface's `__slotHints__`; every node surface reads the hints and never infers a slot's input from its storage key.

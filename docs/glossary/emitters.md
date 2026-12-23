@@ -265,7 +265,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -323,6 +323,10 @@ A value read out of another by a computed index: `TOKEN_INTERIORS['number_hex']`
 
 The `null` value.
 
+### `packages/codegen/src/emitters/value-expression.ts::booleanValue`
+
+`true` or `false`.
+
 ### `packages/codegen/src/emitters/value-expression.ts::arrayValue`
 
 An array of values.
@@ -369,7 +373,7 @@ What the pinned value renderer reads a verbatim value's text through.
 
 ### `packages/codegen/src/emitters/pinned/value-expression.ts::valueNodeOf`
 
-A value expression as pinned builder nodes: a name, a member, a subscript, a call, a construction, an array, an arrow function, a string, a number or `null`, an object with spreads and the `as const` assertion, or a verbatim value read from its text.
+A value expression as pinned builder nodes: a name, a member, a subscript, a call, a construction, an array, an arrow function, a string, a number, `null` or a boolean, an object with spreads and the `as const` assertion, or a verbatim value read from its text.
 
 ### `packages/codegen/src/emitters/pinned/types.ts::emitTypes`
 
@@ -1110,82 +1114,6 @@ A kind with an empty form gets the zero-argument overload returning `T.Empty<Typ
 ```
 
 A read of `config` is looked for only after the implementation's signature: the overload declarations before it name `config` without reading it.
-
-### `packages/codegen/src/emitters/factories.ts::emitRefineFormFactory`
-
-```text
-/**
- * Emit a per-form factory for a refined kind.
- *
- * @remarks
- * The per-form factory accepts the form's narrowed Config (base kind's
- * Config minus the fields stamped by this form), stamps the form's
- * selected literals directly into `$fields` alongside user-supplied
- * fields, and returns an UntypedNode shape structurally identical to the
- * base factory's output (and to what the typed read produces from a parsed
- * tree). No `$variant` tag — the selected literals live in `$fields`
- * exactly as they do when parsed, so the round-trip contract is
- * preserved.
- *
- * The fluent method suffix (render) mirrors the base
- * factory so the output shape is interchangeable; callers switching
- * between `ir.interfaceBody.curly(...)` and a parsed node get the
- * same surface.
- */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// refine() per-form factory emission
-// ---------------------------------------------------------------------------
-```
-
-#### body
-
-```text
-// Refine form Config lives at `T.<Parent>.<FormShort>.Config` per
-// emitRefineFormSubNamespaces — the flat `T.<ParentForm>` identifier
-// is not emitted as a top-level namespace.
-```
-
-#### body
-
-```text
-// Post-unification: kind-named slots flow through `fields`; no separate
-// `$children` storage path remains.
-// Shape A: storage hoist + property shorthand + pure getters + $with.
-```
-
-#### body
-
-```text
-// Narrowed-literal fields are read-only — their value is fixed by
-// the form, no setter is exposed.
-```
-
-#### body
-
-```text
-// Post-unification: legacy children setter is gone — per-slot setters above
-// cover every slot.
-```
-
-#### body
-
-```text
-// An all-narrowed form reads nothing off `config` — rename before the
-// alias lines are prepended (the rename inspects lines[0] as the header).
-```
-
-### `packages/codegen/src/emitters/factories.ts::resolveRefineFormConfigOptional`
-
-```text
-/**
- * Per-form equivalent of `resolveConfigOptional` — factors the narrowed
- * fields out of the "required" check (those are stamped by this form and
- * never come from Config input).
- */
-```
 
 ### `packages/codegen/src/emitters/factories.ts::resolveConfigType`
 
@@ -2389,41 +2317,6 @@ The constants of a grammar's kind table, one per kind row, plus one for each ali
 ### `packages/codegen/src/emitters/shared.ts::WireRoutes`
 
 The fields and the concrete kinds a slot's children arrive under, as `queryRoutesOf` reads them from its values.
-
-### `packages/codegen/src/emitters/refine-emit.ts::collectRefineKindInfos`
-
-```text
-/**
- * Collect refine metadata for every kind that carries forms, pairing
- * each node with its `LinkedRefineForm`s. The narrowed field-literal
- * pairs are link's stamp (`narrowedFields`); nothing is resolved here.
- * Returns `undefined` when the grammar has no refine metadata.
- *
- * @remarks
- * Forms that don't resolve to field-wrapped choices carry an empty
- * `narrowedFields` list — the form's factory still exists but narrows
- * nothing at the Config surface, which is the intended behavior for
- * selections that target anonymous structural literals.
- */
-```
-
-### `packages/codegen/src/emitters/refine-emit.ts::refineFormTypeName`
-
-```text
-/**
- * Per-form TS type name: `<ParentTypeName><FormPascal>`.
- * Example: `InterfaceBody` + `curly` → `InterfaceBodyCurly`.
- */
-```
-
-### `packages/codegen/src/emitters/refine-emit.ts::refineFormFactoryName`
-
-```text
-/**
- * Per-form factory function name: `<kind-camel><FormPascal>`, matching
- * the base factory-naming convention already used for polymorph forms.
- */
-```
 
 ### `packages/codegen/src/emitters/render-module.ts::build
 
@@ -5545,10 +5438,9 @@ The literal component of a slot's type, as `fieldTypeComponents` gives it: its t
  *   - Each form gets its own sub-namespace `<TypeName>.<FormPascal>`
  *     exposing `Config` (base Config minus the form's auto-stamped
  *     fields).
- *   - The top-level `<TypeName>.Config` shadows the generic
- *     `ConfigFor<'kind'>` with the first-declared form's Config — so
- *     bare-call sugar `ir.<kind>({...})` routes to the default form's
- *     Config surface.
+ *   - The top-level `<TypeName>.Config` is the bare builder's config:
+ *     with a declared default, the slots it sets are given together or
+ *     left out together; without one, every slot is given.
  */
 ```
 
@@ -5583,26 +5475,9 @@ The compile-time proof, inside a kind's namespace, that each of its non-empty li
 
 The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
 
-### `packages/codegen/src/emitters/types.ts::refineFormNamespaces`
+### `packages/codegen/src/emitters/types.ts::formNamespaces`
 
-```text
-/** Each refine form's sub-namespace carries its own `Built` / `BuildArgs` /
- *  `LooseArgs` (from `refineFormBuiltTypeSurfaceOf`) beside `Config`, so a
- *  form factory annotates `T.<Kind>.<Form>.Bound` exactly as
- *  a plain kind's factory annotates `T.<Kind>.Bound`. */
-```
-
-```text
-/**
- * Emit the per-form sub-namespace blocks for a refined kind.
- *
- * Each form gets:
- *   - `Config` — `Omit<ConfigFor<'kind'>, 'field1' | 'field2'>` stripping
- *     the form's narrowed fields (those selections map to a single
- *     string literal, so phase-1 auto-stamp would otherwise need to be
- *     reapplied on top of the main Config).
- */
-```
+The sub-namespace of each declared form of a kind: the form's `Config` (the kind's config without the slots the form sets), its `Options` when the kind has any, the kind's own `Bound` and `Parsed`, and the rows of its calls (`formRowsOf`).
 
 ### `packages/codegen/src/emitters/shared.ts::aliasEnvelopesOf`
 
@@ -5818,23 +5693,6 @@ The module's interner, passed through every resolver emitter call: called with a
 
 ```text
 /** Grammar name, e.g. `'rust'` | `'typescript'` | `'python'`. */
-```
-
-### `packages/codegen/src/emitters/refine-emit.ts::RefineKindInfo`
-
-```text
-/**
- * Per-kind refine descriptor collected once, consumed by every emitter
- * that needs to walk the forms. Exposes the field-literal narrowing
- * per form so downstream emission doesn't re-walk the rule tree.
- */
-```
-
-### `packages/codegen/src/emitters/refine-emit.ts::RefineFormInfo::narrowedFields`
-
-```text
-/** Per-form field narrowings: each entry says "in this form, field
-	 *  `fieldName` should be narrowed to the literal `literal`". */
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit`
@@ -6931,25 +6789,6 @@ there, not by the hoisted flag here.
  */
 ```
 
-### `packages/codegen/src/emitters/refine-emit.ts::module`
-
-```text
-/**
- * emitters/refine-emit.ts — shared helpers for per-form factory + Config
- * emission.
- *
- * Both types.ts and factories.ts need the same naming scheme for
- * per-form types (`InterfaceBodyCurly`), fluent-case short names,
- * and the narrowed-field computation (which field names the form's
- * selections auto-stamp). Living in a small shared module avoids a
- * walker-per-emitter duplication.
- */
-```
-
-### `packages/codegen/src/emitters/refine-emit.ts::narrowedLiteralsOf`
-
-The narrowed-field values of a refine form, as a map from each field name to the text it narrows to. A field selected by a literal takes that literal. A field selected by a node arm takes the arm's fixed text, and fails with `refine-config-invalid` when the arm has none. A field selected by a path takes its selection text, which must match a string arm or a node arm's fixed text; otherwise it fails with the same diagnostic, naming the available texts.
-
 ### `packages/codegen/src/emitters/refine-emit.ts::omittableWithDefaultType`
 
 The type expression for a refine form that has a default: the full config, or the full config with the pinned properties omitted and refused. The printed form is `omittableWithDefault`.
@@ -6957,18 +6796,6 @@ The type expression for a refine form that has a default: the full config, or th
 ### `packages/codegen/src/emitters/refine-emit.ts::omittableWithDefault`
 
 The type text for a refine form that has a default: the full config, or the full config with the pinned properties omitted. The union lets the builder accept either shape.
-
-### `packages/codegen/src/emitters/refine-emit.ts::RefineDefault`
-
-A kind's default refine form: the form, the pinned literal for each narrowed field, and the property names of the pinned slots.
-
-### `packages/codegen/src/emitters/refine-emit.ts::refineDefaultOf`
-
-Resolves a kind's default refine form. Returns undefined when the kind has no default, the default names no form, the kind is not a compound node, or the form pins nothing. Otherwise it returns the form with its pinned values and the property names those pins cover.
-
-### `packages/codegen/src/emitters/refine-emit.ts::formDefinedProperties`
-
-The property names that the refine forms of a kind pin, across all of its forms. Returns an empty set when the kind has no refine forms or is not a compound node.
 
 ### `packages/codegen/src/emitters/types.ts::module`
 
@@ -7246,6 +7073,10 @@ The declarations written so far, in output order.
 ### `packages/codegen/src/emitters/type-references.ts::References`
 
 What a types module's declarations refer to: `names`, every type name they use, and `qualifiers`, the names they reach into with a `.`. The two are kept apart because a named import serves either use and a namespace import only the second.
+
+### `packages/codegen/src/emitters/type-references.ts::readsLooseParam`
+
+Whether a declaration of a builder namespace names the surface parameter (`LOOSE_PARAM`). The text printer and the pinned renderer declare the parameter, and the `ir` entry modules pass it, exactly when it is true, so no flag is stored beside the declarations to disagree with them.
 
 ### `packages/codegen/src/emitters/type-references.ts::referencesOf`
 
@@ -9263,14 +9094,6 @@ The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are 
  *  calls it for every namespace row; the factory emitter no longer emits
  *  the aliases it used to, it annotates each builder with `T.<Kind>.Bound`
  *  and lets the types emitter define it. */
-```
-
-### `packages/codegen/src/emitters/factories.ts::refineFormBuiltTypeSurfaceOf`
-
-```text
-/** The {@link BuiltTypeSurface} of one refine form: the parent's interface
- *  with setters for every non-narrowed slot, self-referencing
- *  `T.<Kind>.<Form>.Bound`, and the form's own `config` tuple. */
 ```
 
 ### `packages/codegen/src/emitters/factories.ts::slotSetter`
@@ -11324,6 +11147,26 @@ A positional parent (one direct slot) wraps with the raw builder in both flavors
 Renders one sub-factory's transformation method and its two applications. Methods are generic over the function types themselves (`PF` for the parent, `CF` for the child) with parameter and return types indexed off them (`Parameters<PF>[0]`, `ReturnType<PF>`), because a type parameter constrained by another inference variable and appearing only in a contravariant function-parameter position makes TypeScript fall back to the constraint instead of inferring — any parent with a residual field would then fail to apply. The two internal calls are made through erased views (`parent as (arg: unknown) => ReturnType<PF>`); the external signature and the emitted per-wire type annotations stay exact. Shapes: literal fix (with/without residual, positional/keyed), positional/keyed seat, config merge (path-empty arms only; keys split by a baked owner list), config seat (a path-empty config-shaped arm that does not merge, `seatsConfigChild`: the child's config object sits whole under the slot key, `{ function: { macro, arguments }, arguments }`), and tuple-spread for every other residual arm — flattened arms always tuple-spread, since their seated value is the sub-factory's own argument tuple.
 
 The emission carries its method's name, which `armPair` builds the flavor const names from, and its arity: the shape's own `max`, or the child refs' `max` for a shape that forwards the child's arguments.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::emitForm`
+
+One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::formMethod`
+
+The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::formRowsOf`
+
+The argument rows of a declared form, as `BuildArgs` and `LooseArgs` of its namespace: what its call takes on the strict and on the loose surface. They are written from the reading the form's own type is (`readFormOf`), so a row and its call name the same shape. A loose row starts from the kind's loose input, which takes text and tagged configs.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::bareFormOf`
+
+How the bare builder of a kind reads its argument when the kind's default form leaves one slot: that slot's value as the default form takes it, or a config with the slots the default sets given together or left out together. `undefined` when the default leaves more than one slot, or there is none.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::refuseTakenFormName`
+
+Refuses a declared form whose name a route of the kind already has, naming the form and what the route leads to. Mounting both would keep only the one mounted last.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::tupleShape`
 
@@ -13877,7 +13720,7 @@ The members reference of each group namespace, by group key; the `Groups` interf
 
 ### `packages/codegen/src/emitters/ir.ts::irEntryModule`
 
-The IR entry module of one builder surface as a types-module input: the namespace function and its interface imported, the surface's builder module imported as a namespace, and the exported `ir` constant with the comment saying which builders it takes.
+The IR entry module of one builder surface as a types-module input: the namespace function and its interface imported, the surface's builder module imported as a namespace, and the exported `ir` constant with the comment saying which builders it takes. When a declaration of the namespace reads the surface parameter (`asksSurface`), the call passes whether this is the loose surface; otherwise `builderNamespace` takes the builders alone.
 
 ### `packages/codegen/src/emitters/ir.ts::irModulePath`
 
@@ -13990,6 +13833,10 @@ The name of the builder module parameter in generated code (`$builders`).
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_TYPE`
 
 The name of the builder module type parameter in generated code (`Builders`).
+
+### `packages/codegen/src/emitters/overlays/module.ts::LOOSE_PARAM`
+
+The parameter of the generated `builderNamespace` that says whether the builders it was given take loose input. It is declared only where a form uses it.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_ACCESS`
 
@@ -14110,22 +13957,6 @@ A declaration of a name bound to a reference.
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::seatedDeclarationOf`
 
 The printer of a kind's `$seated` table entry, for the strict or the loose surface: a `Seat` over the surface's row and the builder's return, carrying the numeric refusal the surface applies (`numericSeatRefusal`). Both `composeSeats` and `composeBranch` declare their entries through it, so every seated parent with a numeric slot refuses the literals its builder refuses, and one without prints the seat it always did.
-
-### `packages/codegen/src/emitters/overlays/refines.ts::RefinedEntry`
-
-A refined entry: the node it refines and the members it adds.
-
-### `packages/codegen/src/emitters/overlays/refines.ts::RefinedEntry::node`
-
-The refined node.
-
-### `packages/codegen/src/emitters/overlays/refines.ts::RefinedEntry::members`
-
-The members the refinement adds.
-
-### `packages/codegen/src/emitters/overlays/refines.ts::refinedEntries`
-
-The refined entries of a node map, keyed by kind.
 
 ### `packages/codegen/src/emitters/shared.ts::SeatGeneric`
 
@@ -14802,6 +14633,10 @@ A setter body that takes the options a builder takes before its items. When the 
 The arguments a builder or a setter takes for the kind a slot holds, on the strict (`BuildArgs`) or the loose (`LooseArgs`) row. Where the slot holds the whole kind, that is the kind's own row by name (`T.<Kind>.BuildArgs`). Where it holds only copies that narrow the kind, it is the row each copy's own surface gives (`builtTypeSurfaceOf`), joined: a list held to one item takes one item, and a list held with fewer kinds takes those kinds. A copy has no namespace of its own, so its row is written out.
 
 Every place that offers a held kind's arguments reads this one: a list setter (`slotHintMembers`), the strict and loose rows of a builder that takes its list's items (`fieldCarryingBuiltTypeSurface`), a forwarded row with no constructor surface (`forwardedConstruction`), and the coercer's spread overload.
+
+### `packages/codegen/src/emitters/factories.ts::ArgumentRow`
+
+Which argument row of a kind's namespace a type is written from: `BuildArgs` for the strict builders, `LooseArgs` for the loose ones.
 
 ### `packages/codegen/src/emitters/factories.ts::heldArgumentsText`
 

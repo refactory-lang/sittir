@@ -3,6 +3,7 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
+import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 export {
 	buildSourceFile,
@@ -399,6 +400,11 @@ export const macroDefinitionBrace$seated: Seat<
 	T.MacroDefinitionBrace.BuildArgs,
 	ReturnType<typeof F.buildMacroDefinitionBrace>
 > = K.macroDefinitionBrace$macroRules(F.buildMacroDefinitionBrace, F.buildMacroRules);
+
+export const rangePatternUpperBounded$seated: Seat<
+	T.RangePatternUpperBounded.BuildArgs,
+	ReturnType<typeof F.buildRangePatternUpperBounded>
+> = K.rangePatternUpperBounded$$default(F.buildRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
 
 export const parametersElementsReceiverGroup$seated: Seat<
 	T.ParametersElementsReceiverGroup.BuildArgs,

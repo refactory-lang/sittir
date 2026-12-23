@@ -22,6 +22,8 @@ export const subscriptValue = (object: ValueExpression, index: ValueExpression):
 
 export const nullValue: ValueExpression = { kind: 'nullValue' };
 
+export const booleanValue = (value: boolean): ValueExpression => ({ kind: 'booleanValue', value });
+
 export const arrayValue = (elements: readonly ValueExpression[]): ValueExpression => ({ kind: 'arrayValue', elements });
 
 export const stringValue = (value: string): ValueExpression => ({ kind: 'stringValue', value });
@@ -65,6 +67,7 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 		case 'stringValue':
 		case 'numberValue':
 		case 'nullValue':
+		case 'booleanValue':
 			return [];
 	}
 }
@@ -91,6 +94,7 @@ export function referencedValueNames(value: ValueExpression): string[] {
 		case 'stringValue':
 		case 'numberValue':
 		case 'nullValue':
+		case 'booleanValue':
 			return [];
 	}
 }
@@ -115,6 +119,8 @@ export function printValueExpression(value: ValueExpression): string {
 			return `${printValueExpression(value.object)}[${printValueExpression(value.index)}]`;
 		case 'nullValue':
 			return 'null';
+		case 'booleanValue':
+			return String(value.value);
 		case 'arrowValue':
 			return `(${value.parameters.map((parameter) => `${parameter.name}: ${parameter.type}`).join(', ')}) => ${printValueExpression(value.body)}`;
 		case 'stringValue':
