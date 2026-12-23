@@ -276,7 +276,8 @@
                 "symbolSource": "group-lift",
                 "variant": "arm",
                 "variantOf": "const_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]
@@ -361,7 +362,8 @@
               "annotations": {
                 "variant": "var_spec_list",
                 "variantOf": "var_declaration",
-                "definedBy": "enrich"
+                "definedBy": "enrich",
+                "default": true
               }
             }
           ]

@@ -43,3 +43,28 @@ describe.each(engines)("a group given under its own key, without a tag ($nodeSto
 		expect(String(build.importSpecList({ importSpecListGroup: specs }))).toBe(String(build.importSpecList(specs)));
 	});
 });
+
+describe.each(engines)('an array where a declaration takes its specs ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+
+	it('is the group in parentheses', () => {
+		const a = build.constSpec({ names: ['a'] });
+		const b = build.constSpec({ names: ['b'] });
+		for (const given of [[], [a], [a, b]]) {
+			const group = build.constDeclaration({ content: given });
+			expect(group.content().$type).toBe(kinds.ConstDeclarationArm);
+			expect(String(group)).toBe(String(build.constDeclaration({ content: build.constDeclarationArm(...given) })));
+		}
+		const x = build.varSpec.arm({ names: ['x'], type: 'T' });
+		for (const given of [[], [x], [x, x]]) {
+			const group = build.varDeclaration({ content: given });
+			expect(group.content().$type).toBe(kinds.VarSpecList);
+			expect(String(group)).toBe(String(build.varDeclaration({ content: build.varSpecList(...given) })));
+		}
+	});
+
+	it('leaves one spec without them', () => {
+		expect(String(build.constDeclaration({ content: build.constSpec({ names: ['a'] }) }))).toBe('const a');
+		expect(String(build.varDeclaration({ content: build.varSpec.arm({ names: ['x'], type: 'T' }) }))).toBe('var x T');
+	});
+});

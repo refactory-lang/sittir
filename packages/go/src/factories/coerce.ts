@@ -1682,7 +1682,7 @@ export function coerceToImportSpecList(input?: T.ImportSpecList.Loose): ReturnTy
 export function resolveConstDeclaration_content(
 	value: T.ConstDeclaration.LooseConfig['content']
 ): Admit<T.ConstDeclaration['_content']> {
-	return _resolveOne<T.ConstSpec | T.ConstDeclarationArm>(value, _K0, _K6);
+	return _resolveOne<T.ConstSpec | T.ConstDeclarationArm>(value, _K0, _K6, 'const_declaration_arm');
 }
 
 export function coerceToConstDeclaration<const I extends T.ConstDeclaration.Loose>(
@@ -1697,7 +1697,8 @@ export function coerceToConstDeclaration(input: T.ConstDeclaration.Loose): Retur
 		_resolveOne<T.ConstSpec | T.ConstDeclarationArm>(
 			configFieldOr(input, 'content', () => input, TSKindId.ConstDeclaration),
 			_K0,
-			_K6
+			_K6,
+			'const_declaration_arm'
 		)
 	);
 }
@@ -1727,7 +1728,7 @@ export function coerceToConstSpec(input: T.ConstSpec.Loose): ReturnType<typeof F
 export function resolveVarDeclaration_content(
 	value: T.VarDeclaration.LooseConfig['content']
 ): Admit<T.VarDeclaration['_content']> {
-	return _resolveOne<T.VarSpec | T.VarSpecList>(value, _K0, _K7);
+	return _resolveOne<T.VarSpec | T.VarSpecList>(value, _K0, _K7, 'var_spec_list');
 }
 
 export function coerceToVarDeclaration<const I extends T.VarDeclaration.Loose>(
@@ -1741,7 +1742,8 @@ export function coerceToVarDeclaration(input: T.VarDeclaration.Loose): ReturnTyp
 		_resolveOne<T.VarSpec | T.VarSpecList>(
 			configFieldOr(input, 'content', () => input, TSKindId.VarDeclaration),
 			_K0,
-			_K7
+			_K7,
+			'var_spec_list'
 		)
 	);
 }

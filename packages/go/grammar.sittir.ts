@@ -2,7 +2,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SeqRule } from '@sittir/model/grammar-json';
-import { copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { arm, copy, enrich, field, preference, reauthored, replace, variant, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const GENERIC_TYPE_MISREAD = [
 	{ text: 'type C interface { ~pkg.List[int] }\n', form: ['~', { symbol: 'generic_type' }], kind: 'negated_type', read: 'generic_type' }
@@ -53,6 +53,7 @@ export default grammar(enrich(base), wire({
 	},
 	edits: {
 		channel_type: { 0: variant('bidirectional'), 1: variant('send_only'), 2: variant('receive_only') },
+		const_declaration: { '1/1': arm.default },
 		field_declaration_arm: {
 			'.': ($, arm) => {
 				const type = (arm as unknown as SeqRule<readonly [GrammarRule, FieldRule]>).members[1];
@@ -75,6 +76,7 @@ export default grammar(enrich(base), wire({
 		source_file: { '0/0/0/0/1': field('terminator'), '0/0/0/1/1': field('terminator') },
 		special_argument_list_group: { 0: field('type'), '1/0/1': field('expression'), '2/0': field('trailing_comma') },
 		type_conversion_expression: { '3/0': field('trailing_comma') },
+		var_declaration: { '1/1': arm.default },
 		// The extras' `\s` also matches `\n`, so the lexer reads a whole run of
 		// line breaks as this terminator; the rule says what the lexer reads.
 		source_file_text: { '.': /\n+/ }
