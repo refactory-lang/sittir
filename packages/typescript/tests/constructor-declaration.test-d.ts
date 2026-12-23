@@ -6,13 +6,14 @@
  */
 
 import { ir } from '../src/ir.ts';
+import typescript from '../src/index.ts';
 
 export function constructorNameIsNotAnInput(): void {
 	const parameters = ir.formalParameters({});
 	const body = ir.statementBlock({});
 
 	ir.constructorDeclaration({ parameters, body });
-	ir.constructorDeclaration({ accessibilityModifier: 'private', parameters, body });
+	ir.constructorDeclaration({ accessibilityModifier: typescript.kinds.PrivateKeyword, parameters, body });
 
 	// @ts-expect-error the name is fixed text, not an input
 	ir.constructorDeclaration({ name: 'constructor', parameters, body });

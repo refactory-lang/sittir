@@ -751,11 +751,9 @@ Each lowering still registers the rule it mints from the copy's body.
  * Re-home an enrich lift under a patch-chosen name.
  *
  * @remarks
- * The lift's body is deposited under `ruleName` unless `rules:` already
- * authors a rule of that name — an authored body wins, which is how a
- * shared arm (one lift referenced from two parents, e.g. python's
- * parenthesized import list) gets a parent-neutral kind whose inner list
- * carries the same visible name as the bare arm. The name is recorded
+ * The lift's body is deposited under `ruleName`, unless the grammar already
+ * has a rule of that name with an equal body, which is shared; one with
+ * another body is refused (wireRegisterMintedRule). The name is recorded
  * on the lift (wireRenameLift), so every other reference follows.
  * A variant passes the same name for rule and node and gets a plain
  * symbol back; an alias() placeholder passes a hidden rule name and gets
@@ -769,7 +767,7 @@ A lift deposited under the patch-chosen name is stamped `annotations.hoisted`
 on the way in, unless enrich listed the lift as a supertype (`wireIsBaseSupertype`):
 a nested token-form parent is a supertype, and stays one. `resolveLiftNames` renames
 its arms' `variantOf` owners with every other reference to the lift, so no label names
-the lift once the lift is pruned. An authored body of that name is left as authored.
+the lift once the lift is pruned. The deposit always goes through `wireRegisterMintedRule`, which decides it: an alias onto a rule the base already has is refused (`alias-target-invalid`) even when this layer re-authors that rule; a mint onto a rule that `rules:` authors or the base has is refused when the bodies differ, and one onto a copy the layer holds always (`rule-name-taken`); and a second mint of the same `ruleName` from a different body is refused (`edit-site-conflict`).
 
 Inside a copy (`GroupLift.copy`) the name is not recorded on the lift. The source shares the lift, so recording the name would make the source's reference follow it. The rule is still registered under `ruleName` from the copy's body, and the copy references it.
 
@@ -998,6 +996,8 @@ case the mint is a leaf subtype and carries none. It applies to `alias()` and
  * the hidden rule is guaranteed non-empty so tree-sitter accepts it.
  */
 ```
+
+Every body it mints, the single hidden symbol of a variant arm included, is registered through `wireRegisterMintedRule`, which refuses a mint that collides with a rule already there, one `rules:` authors included (`edit-site-conflict`, `rule-name-taken`, and for an alias `alias-target-invalid`).
 
 The carved core carries the empty choices the carve erases (`factorOutEmptiness`) as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), relative to the member it was carved from, so the empty-choice diagnostic names them under the minted rule though the final rules no longer hold them.
 
@@ -1881,6 +1881,19 @@ The placeholder forms (`__sittirPlaceholder`) whose value puts a patch set in pa
 ### `packages/codegen/src/dsl/transform/transform.ts::isPathModePlaceholder`
 
 Whether a patch value is a placeholder whose form is in `PATH_MODE_PLACEHOLDERS`: the value half of `applyPatchSet`'s path-mode test, beside a function value.
+
+### `packages/codegen/src/dsl/transform/transform.ts::refusedAtSite`
+
+Applies an edit entry inside `wire/wire.ts::wireEntry`, so everything the entry wrote under the role `undone` rolls back if it throws. A `VerbRefusal`, or an `ApplyPathSkip` read as `edit-site-missing`, becomes a diagnostic on the current rule naming `key`, and the result is `undefined`; any other error propagates. `appliedAtSite` is this with the split-display check on the edited rule, and `refusedAtSites` is this for a set of entries applied together, such as a variant hoist.
+
+### `packages/codegen/src/dsl/transform/transform.ts::refusedAtSites`
+
+`refusedAtSite` for a set of entries applied together: it runs under the entries' patch sites, and a refusal is keyed by their keys joined. Each variant hoist goes through it as one refusable entry, because a hoist mints one rule per variant and a refusal at a later variant must not leave the earlier ones behind.
+
+- **The sibling hoist** (`tryHoistSiblingVariants` in `applyVariantPatches`) is one group: on a refusal its entries all count as consumed, with the rule unchanged, so none is applied again in place.
+- **The hoist within arms** (`hoistWithinArms`) runs one such entry per arm group. A refusal drops only that arm's entries, and the other arms still hoist or fall through to ordinary entry handling, with their own diagnostics. An arm that hoists becomes several arms, so the arms after it move. `hoistWithinArms` returns `place`, which maps a path written against the arms before the hoist to the same arm after it, and `applyVariantPatches` uses it for the entries left over and for clearing sibling defaults.
+
+Inside a hoist, `buildHoistedVariants` registers each variant under that variant's own full key (`tryHoistSiblingVariants`'s `authoredKey`, which maps a key relative to an arm back to the full one), so a conflict's `details.sites` names the arm that failed. That key is not always the one the author wrote: gathering a choice's arms (`gatheredVariantArms`) rewrites keys first, and when two entries spell one arm differently (`0/1/0` and `-2/1/0`), the later spelling is reported for both. The entry is refused either way; only the path in the message is less exact.
 
 ### `packages/codegen/src/dsl/transform/transform.ts::EnrichLiftArm`
 

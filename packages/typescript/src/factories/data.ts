@@ -2131,29 +2131,6 @@ export function buildGetAccessorSignature$data(
 	return { _type } as unknown as Pick<T.GetAccessorSignature, '_type'>;
 }
 
-export function buildAmbientDeclarationGlobal$data(
-	value: Admit<T.StatementBlock> | undefined
-): Pick<T.AmbientDeclarationGlobal, '_body'> {
-	const _body = value;
-	return { _body } as unknown as Pick<T.AmbientDeclarationGlobal, '_body'>;
-}
-
-export function buildAmbientDeclarationModule$data(
-	config: T.AmbientDeclarationModule.Config,
-	options: T.AmbientDeclarationModule.Options | undefined
-): Pick<T.AmbientDeclarationModule, '_name' | '_type' | '_terminator'> {
-	const _name = config.name;
-	const _type = kindIdStorage<NonNullable<T.AmbientDeclarationModule['_type']>>(config.type);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.AmbientDeclarationModule['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	return { _name, _type, _terminator } as unknown as Pick<
-		T.AmbientDeclarationModule,
-		'_name' | '_type' | '_terminator'
-	>;
-}
-
 export function buildForBinding$data(
 	value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>
 ): Pick<T.ForBinding, '_name'> {
@@ -2544,6 +2521,29 @@ export function buildClassBodyMemberDeclaration$data(
 		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const, [',', TSKindId.Comma] as const]
 	);
 	return { _member, _terminator } as unknown as Pick<T.ClassBodyMemberDeclaration, '_member' | '_terminator'>;
+}
+
+export function buildAmbientDeclarationGlobal$data(
+	value: Admit<T.StatementBlock> | undefined
+): Pick<T.AmbientDeclarationGlobal, '_body'> {
+	const _body = value;
+	return { _body } as unknown as Pick<T.AmbientDeclarationGlobal, '_body'>;
+}
+
+export function buildAmbientDeclarationModule$data(
+	config: T.AmbientDeclarationModule.Config,
+	options: T.AmbientDeclarationModule.Options | undefined
+): Pick<T.AmbientDeclarationModule, '_name' | '_type' | '_terminator'> {
+	const _name = config.name;
+	const _type = kindIdStorage<NonNullable<T.AmbientDeclarationModule['_type']>>(config.type);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.AmbientDeclarationModule['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	return { _name, _type, _terminator } as unknown as Pick<
+		T.AmbientDeclarationModule,
+		'_name' | '_type' | '_terminator'
+	>;
 }
 
 export function buildIndexSignatureColon$data(

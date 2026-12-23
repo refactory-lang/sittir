@@ -15674,207 +15674,6 @@ export function objectGetAccessorSignature$with$type(this: WithMembers, ...args:
 	return callSetter(this, 'type', args);
 }
 
-export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildAmbientDeclarationGlobal(
-			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildAmbientDeclarationGlobal
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
-		: _buildAmbientDeclarationGlobal(
-				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildAmbientDeclarationGlobal
-				>[0]
-			);
-}
-function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
-	const { _body } = D.buildAmbientDeclarationGlobal$data(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
-	const node = {
-		$type: TSKindId.AmbientDeclarationGlobal as const,
-		_body,
-		$_layout: undefined,
-		$link: undefined,
-		$with: undefined as unknown as object,
-		body: objectAmbientDeclarationGlobal$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildAmbientDeclarationGlobal$with,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$with = { body: objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationGlobal.Bound;
-}
-
-function buildAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
-						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal(value)
-					)
-				)
-			);
-	}
-	throw new Error(`ambient_declaration_global has no $with.${setter}`);
-}
-export function objectAmbientDeclarationGlobal$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
-export function buildAmbientDeclarationModule<
-	NameSlot extends T.AmbientDeclarationModule.Config['name'],
-	TypeSlot extends T.AmbientDeclarationModule.Config['type']
->(
-	config: RefusingConfig<
-		T.AmbientDeclarationModule.Config,
-		{ name: NameSlot; type: TypeSlot },
-		T.AmbientDeclarationModule
-	>,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound;
-export function buildAmbientDeclarationModule(
-	config: T.AmbientDeclarationModule.Config,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound {
-	currentHandle()?.admit?.(TSKindId.AmbientDeclarationModule, [config]);
-	const { _name, _type, _terminator } = D.buildAmbientDeclarationModule$data(config, options);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'ambient_declaration_module', { name: _name, type: _type, terminator: _terminator });
-	const node = {
-		$type: TSKindId.AmbientDeclarationModule as const,
-		_name,
-		_type,
-		_terminator,
-		$_layout: undefined,
-		$link: undefined,
-		$with: undefined as unknown as object,
-		name: objectAmbientDeclarationModule$name,
-		type: objectAmbientDeclarationModule$type,
-		terminator: objectAmbientDeclarationModule$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildAmbientDeclarationModule$with,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$with = {
-		name: objectAmbientDeclarationModule$with$name,
-		type: objectAmbientDeclarationModule$with$type,
-		terminator: objectAmbientDeclarationModule$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationModule.Bound;
-}
-
-function buildAmbientDeclarationModule$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.AmbientDeclarationModule.Config;
-	const options = node[OPTIONS] as T.AmbientDeclarationModule.Options;
-	switch (setter) {
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, name: value }, options))
-			);
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.AmbientDeclarationModule.Config>['type']>) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, type: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | null) =>
-				rebuilt(node, handle, () => buildAmbientDeclarationModule(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`ambient_declaration_module has no $with.${setter}`);
-}
-export function objectAmbientDeclarationModule$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectAmbientDeclarationModule$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectAmbientDeclarationModule$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return blankArmRead(this._terminator);
-}
-export function objectAmbientDeclarationModule$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function objectAmbientDeclarationModule$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function objectAmbientDeclarationModule$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
-}
-
 export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ForBinding, 'name'>>
 ): T.ForBinding.Bound;
@@ -17691,6 +17490,207 @@ export function objectClassBodyMemberDeclaration$with$member(this: WithMembers, 
 	return callSetter(this, 'member', args);
 }
 export function objectClassBodyMemberDeclaration$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal(...args: unknown[]) {
+	if (args.length === 0 || args[0] === undefined) {
+		return _buildAmbientDeclarationGlobal(
+			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
+				typeof _buildAmbientDeclarationGlobal
+			>[0]
+		);
+	}
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
+		: _buildAmbientDeclarationGlobal(
+				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildAmbientDeclarationGlobal
+				>[0]
+			);
+}
+function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
+	const { _body } = D.buildAmbientDeclarationGlobal$data(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
+	const node = {
+		$type: TSKindId.AmbientDeclarationGlobal as const,
+		_body,
+		$_layout: undefined,
+		$link: undefined,
+		$with: undefined as unknown as object,
+		body: objectAmbientDeclarationGlobal$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildAmbientDeclarationGlobal$with,
+		[SELF]: undefined as unknown as object,
+		[Symbol.dispose]: releaseNothing
+	};
+	node[SELF] = node;
+	node.$with = { body: objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.AmbientDeclarationGlobal.Bound;
+}
+
+function buildAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
+						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal(value)
+					)
+				)
+			);
+	}
+	throw new Error(`ambient_declaration_global has no $with.${setter}`);
+}
+export function objectAmbientDeclarationGlobal$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_body');
+}
+export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
+}
+
+export function buildAmbientDeclarationModule<
+	NameSlot extends T.AmbientDeclarationModule.Config['name'],
+	TypeSlot extends T.AmbientDeclarationModule.Config['type']
+>(
+	config: RefusingConfig<
+		T.AmbientDeclarationModule.Config,
+		{ name: NameSlot; type: TypeSlot },
+		T.AmbientDeclarationModule
+	>,
+	options?: T.AmbientDeclarationModule.Options
+): T.AmbientDeclarationModule.Bound;
+export function buildAmbientDeclarationModule(
+	config: T.AmbientDeclarationModule.Config,
+	options?: T.AmbientDeclarationModule.Options
+): T.AmbientDeclarationModule.Bound {
+	currentHandle()?.admit?.(TSKindId.AmbientDeclarationModule, [config]);
+	const { _name, _type, _terminator } = D.buildAmbientDeclarationModule$data(config, options);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'ambient_declaration_module', { name: _name, type: _type, terminator: _terminator });
+	const node = {
+		$type: TSKindId.AmbientDeclarationModule as const,
+		_name,
+		_type,
+		_terminator,
+		$_layout: undefined,
+		$link: undefined,
+		$with: undefined as unknown as object,
+		name: objectAmbientDeclarationModule$name,
+		type: objectAmbientDeclarationModule$type,
+		terminator: objectAmbientDeclarationModule$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildAmbientDeclarationModule$with,
+		[SELF]: undefined as unknown as object,
+		[Symbol.dispose]: releaseNothing
+	};
+	node[SELF] = node;
+	node.$with = {
+		name: objectAmbientDeclarationModule$with$name,
+		type: objectAmbientDeclarationModule$with$type,
+		terminator: objectAmbientDeclarationModule$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.AmbientDeclarationModule.Bound;
+}
+
+function buildAmbientDeclarationModule$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.AmbientDeclarationModule.Config;
+	const options = node[OPTIONS] as T.AmbientDeclarationModule.Options;
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, name: value }, options))
+			);
+		case 'type':
+			return applySetter(args, (value: Admit<NonNullable<T.AmbientDeclarationModule.Config>['type']>) =>
+				rebuilt(node, handle, () => buildAmbientDeclarationModule({ ...config, type: value }, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildAmbientDeclarationModule(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`ambient_declaration_module has no $with.${setter}`);
+}
+export function objectAmbientDeclarationModule$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectAmbientDeclarationModule$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
+}
+export function objectAmbientDeclarationModule$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectAmbientDeclarationModule$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectAmbientDeclarationModule$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+export function objectAmbientDeclarationModule$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
 }
 
@@ -24723,8 +24723,6 @@ export type FluentKindMap = {
 	import_clause_group: T.ImportClauseGroup.Bound;
 	catch_clause_group: T.CatchClauseGroup.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
-	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
-	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
 	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
@@ -24749,6 +24747,8 @@ export type FluentKindMap = {
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
+	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
+	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
 	index_signature_colon: T.IndexSignatureColon.Bound;
 	index_signature_mapped_type_clause: T.IndexSignatureMappedTypeClause.Bound;
 	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
@@ -24999,8 +24999,6 @@ export const _factoryMap = {
 	import_clause_group: buildImportClauseGroup,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
-	ambient_declaration_global: buildAmbientDeclarationGlobal,
-	ambient_declaration_module: buildAmbientDeclarationModule,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -25025,6 +25023,8 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
+	ambient_declaration_global: buildAmbientDeclarationGlobal,
+	ambient_declaration_module: buildAmbientDeclarationModule,
 	index_signature_colon: buildIndexSignatureColon,
 	index_signature_mapped_type_clause: buildIndexSignatureMappedTypeClause,
 	import_statement_clause_from: buildImportStatementClauseFrom,

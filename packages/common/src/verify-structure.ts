@@ -77,11 +77,12 @@ function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number,
 	return `holds ${held.join(' or ')}, which this ${fold.kind} is not: ${misfit}`;
 }
 
-function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, required, folds]: NarrowingRead, membership: NamedMembership, table: StructureTable): string | undefined {
+function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, required, folds, items]: NarrowingRead, membership: NamedMembership, table: StructureTable): string | undefined {
 	const read = node[accessor];
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
 	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;
+	if (items !== undefined && Array.isArray(value) && value.length > items) return `its ${accessor} holds ${value.length} items, more than ${items}`;
 	for (const item of Array.isArray(value) ? value : [value]) {
 		const type = typeof item === 'number' ? item : (item as { $type?: unknown } | null)?.$type;
 		if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;

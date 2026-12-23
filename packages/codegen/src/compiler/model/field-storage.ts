@@ -288,6 +288,7 @@ function classifyFieldStorageInfo(
 		return {
 			kind: keywordKind,
 			texts: text ? [text] : [],
+			spelled: true,
 			enumKinds: [],
 			enumKindsById: new Map(),
 			collapsesMultiplicity: storageCollapsesMultiplicity(keywordKind)
@@ -297,6 +298,7 @@ function classifyFieldStorageInfo(
 		return {
 			kind: 'bitflag',
 			texts: keywordPresenceValues(field, nodeMap),
+			spelled: true,
 			enumKinds: [],
 			enumKindsById: new Map(),
 			collapsesMultiplicity: storageCollapsesMultiplicity('bitflag')
@@ -306,6 +308,7 @@ function classifyFieldStorageInfo(
 	const verbatim = (): FieldStorageInfo => ({
 		kind: 'verbatim',
 		texts: [],
+		spelled: true,
 		enumKinds: [],
 		enumKindsById: new Map(),
 		collapsesMultiplicity: false
@@ -320,6 +323,7 @@ function classifyFieldStorageInfo(
 		return {
 			kind: 'verbatim',
 			texts: [...walked.texts],
+			spelled: true,
 			enumKinds: [],
 			enumKindsById: new Map(),
 			collapsesMultiplicity: false
@@ -332,6 +336,7 @@ function classifyFieldStorageInfo(
 	return {
 		kind: walked.sawNodeArm ? 'mixedEnum' : 'kindEnum',
 		texts: [...walked.texts],
+		spelled: walked.sawNodeArm || walked.memberTexts.length === 0,
 		enumKinds: walked.arms.map((a) => a.kind),
 		enumKindsById,
 		collapsesMultiplicity: false

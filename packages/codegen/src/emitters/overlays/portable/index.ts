@@ -51,7 +51,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			kind,
 			slots: routes.slots.get(kind) ?? [],
 			claimFlags: (routes.readEntries.get(kind) ?? []).flatMap((entry) =>
-				entry.claim.flag === undefined ? [] : [{ flag: entry.claim.flag, test: readTest(entry), placed: entry.claim.within.length > 0 }]
+				entry.claim.flag === undefined ? [] : [{ flag: entry.claim.flag, test: readTest({ ...entry, guards: undefined }), placed: entry.claim.within.length > 0 }]
 			),
 			subjectOf: slotSubjectOf(nodeMap),
 			presenceOf: presenceKeywordOf(nodeMap),

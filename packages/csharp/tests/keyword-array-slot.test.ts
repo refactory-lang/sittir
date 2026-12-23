@@ -12,17 +12,17 @@ function readModifiers(text: string): number[] {
 	return [modifiers].flat() as number[];
 }
 
-const classWith = (...modifiers: string[]) => cs.build.classDeclaration({ modifiers, name: 'C', declarationListBody: cs.build.declarationList([]) } as never);
+const classWith = (...modifiers: number[]) => cs.build.classDeclaration({ modifiers, name: 'C', declarationListBody: cs.build.declarationList([]) } as never);
 
 describe('keyword extraction at an array slot', () => {
-	it('loose keyword text builds the keyword arm per element and equals the read', () => {
-		const built = classWith('static');
+	it('loose member kind ids build the keyword arm per element and equal the read', () => {
+		const built = classWith(csharp.kinds.StaticKeyword);
 		expect([(built as unknown as { _modifier: unknown })._modifier].flat()).toEqual([cs.kinds.StaticKeyword]);
 		expect(readModifiers(built.$render().toString())).toEqual([cs.kinds.StaticKeyword]);
 	});
 
 	it('renders repeated modifiers on one line and reparses them', () => {
-		const text = classWith('public', 'static').$render().toString();
+		const text = classWith(csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword).$render().toString();
 		expect(text).toMatch(/^public static class C\b/);
 		expect(readModifiers(text)).toEqual([cs.kinds.PublicKeyword, cs.kinds.StaticKeyword]);
 	});

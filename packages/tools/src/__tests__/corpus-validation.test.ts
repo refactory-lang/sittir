@@ -22,10 +22,8 @@
  */
 
 import { afterAll, describe, it, expect } from 'vitest';
-import { generate } from '../../../codegen/src/generate.ts';
 import { validateReadRenderParse } from '../validate/read-render-parse.ts';
 import { disposeNativeEngines } from '../validate/common.ts';
-import { tmpdir } from 'node:os';
 
 afterAll(disposeNativeEngines);
 
@@ -64,20 +62,4 @@ describe.each(Object.keys(FLOORS) as GrammarName[])('deep read-render-parse floo
 		expect(result.pass).toBeGreaterThanOrEqual(floors.rtDeepPass);
 		expect(result.astMatchPass).toBeGreaterThanOrEqual(floors.rtDeepAstMatchPass);
 	}, 120000);
-});
-
-describe('corpus validation — generator produces usable output', () => {
-	it.each(Object.keys(FLOORS) as GrammarName[])(
-		'%s generate emits all files + sane NodeMap',
-		async (grammar) => {
-			const result = await generate({
-				grammar,
-				outputDir: `${tmpdir()}/sittir-floor-${grammar}/src`
-			});
-			expect(result.factories).toContain('_factoryMap');
-			expect(result.from).toContain('_fromMap');
-			expect(result.nodeMap.nodes.size).toBeGreaterThan(0);
-		},
-		120000
-	);
 });

@@ -119,7 +119,8 @@ export const _slotRe_buildEscapeSequenceNamed_content = /^(?:(?:N\{[^}]+\}))$/u;
 export const _slotRe_buildStringStart_prefix =
 	/^(?:rb|rB|Rb|RB|br|bR|Br|BR|rf|rF|Rf|RF|fr|fR|Fr|FR|rt|rT|Rt|RT|tr|tR|Tr|TR|ur|uR|Ur|UR|r|R|b|B|f|F|t|T|u|U)$/u;
 export const _slotRe_buildStringStart_quote = /^(?:"""|'''|"|'|`)$/u;
-export const _slotRe_buildStringEnd_content = /^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}])*))$/u;
+export const _slotRe_buildStringEnd_content =
+	/^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]\r?\n?)*))$/u;
 export const _slotRe_buildStringEnd_quote = _slotRe_buildStringStart_quote;
 
 export function buildModule$data(children: Admit<T.Statement[]>): Pick<T.Module, '_statements'> {
@@ -1299,14 +1300,6 @@ export function buildTupleElements$data(
 	return { _item, _delimiter } as unknown as Pick<T.TupleElements, '_item' | '_delimiter'>;
 }
 
-export function buildExceptClauseExceptionAs$data(
-	config: T.ExceptClauseExceptionAs.Config
-): Pick<T.ExceptClauseExceptionAs, '_value' | '_alias'> {
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
-	return { _value, _alias } as unknown as Pick<T.ExceptClauseExceptionAs, '_value' | '_alias'>;
-}
-
 export function buildCaseTuplePattern$data(
 	value: Admit<T.ListPatternCasePatterns> | undefined
 ): Pick<T.CaseTuplePattern, '_elements'> {
@@ -1823,6 +1816,14 @@ export function buildSimplePatternNegative$data(
 ): Pick<T.SimplePatternNegative, '_value'> {
 	const _value = value;
 	return { _value } as unknown as Pick<T.SimplePatternNegative, '_value'>;
+}
+
+export function buildExceptClauseExceptionAs$data(
+	config: T.ExceptClauseExceptionAs.Config
+): Pick<T.ExceptClauseExceptionAs, '_value' | '_alias'> {
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	return { _value, _alias } as unknown as Pick<T.ExceptClauseExceptionAs, '_value' | '_alias'>;
 }
 
 export function buildExceptClauseExceptionList$data(

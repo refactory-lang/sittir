@@ -137,6 +137,12 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const RANGE_END_MISREAD = [
+	{ text: 'fn f() { a[..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' }
+] as const;
+
 const FUNCTION_QUALIFIERS_PRODUCTION =
 	'Rust reference FunctionQualifiers: `const`? `async`? ItemSafety? ( `extern` Abi? )?, after the `default` rustc takes on an item in an impl. Each qualifier is written once, in that order; rustc rejects `unsafe async fn` with "expected one of `extern` or `fn`, found keyword `async`", `extern "C" unsafe fn` with "expected `fn`, found keyword `unsafe`", and `async default fn` in an impl with "non-item in item list"';
 
@@ -592,8 +598,8 @@ export default grammar(enrich(base), wire({
 
 		// range_expression is a flattened parent of four variant kinds. The
 		// bare-'..' arm (RangeFull, e.g. `let x = ..;`) is a lone literal, so
-		// the first set aliases it into a named node (`_range_expression_unbounded`
-		// in `rules:`), which `variant('unbounded')` then hoists as its own kind
+		// the first set aliases it into a named node (`_range_expression_unbounded`),
+		// which `variant('unbounded')` then hoists as its own kind
 		// like the three sequence arms. The arm carries no field: a field on
 		// it would be kept by the variant and route beside the union arms.
 		range_expression: [
@@ -871,7 +877,14 @@ export default grammar(enrich(base), wire({
 
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
-		_range_expression_unbounded: vocabulary(($) => '..'),
+		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) =>
+			choice(
+				prec.left(1, seq($._expression, choice('..', '...', '..='), $._expression)),
+				prec.left(1, seq($._expression, '..')),
+				prec.left(1, seq('..', $._expression)),
+				'..'
+			)
+		),
 
 		attributed_element: vocabulary(($) => seq(repeat1($.attribute_item), field('expression', $._expression))),
 

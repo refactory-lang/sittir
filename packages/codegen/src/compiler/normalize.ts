@@ -46,7 +46,7 @@ import { absorbAlignedIds, absorbIds, armsCanFactor, factoredSeqOf, nonPositionF
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { collectGeneratedKindEntries } from '../dsl/symbol-table.ts';
-import { aliasEnvelopeStorages, copyFoldBodies, foldStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
+import { holdListsOfShownCopies, aliasEnvelopeStorages, copyFoldBodies, foldStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
 
 export class NormalizeCtx extends BaseCtx<'link'> {
 	readonly inlineKinds: ReadonlySet<string>;
@@ -271,6 +271,8 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 			return inlineHiddenSeqRefs(normalizedRules, ctx, keepRef);
 		}
 	});
+
+	holdListsOfShownCopies(normalizedRules, linked.folds);
 
 	const normalizedGrammarView: NormalizedGrammar = {
 		name: linked.name,

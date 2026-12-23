@@ -1531,16 +1531,6 @@ function _buildTupleElements(
 	return stageNode(TSKindId.TupleElements as const, { _item, _delimiter }) as unknown as T.TupleElements.Bound;
 }
 
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
-	return stageNode(TSKindId.ExceptClauseExceptionAs as const, {
-		_value,
-		_alias
-	}) as unknown as T.ExceptClauseExceptionAs.Bound;
-}
-
 export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -1940,6 +1930,16 @@ export function buildLineContinuationNewline(text: string): LeafLiteral<T.LineCo
 export function buildSimplePatternNegative(value: Admit<T.Integer | T.Float>): T.SimplePatternNegative.Bound {
 	const { _value } = D.buildSimplePatternNegative$data(value);
 	return stageNode(TSKindId.SimplePatternNegative as const, { _value }) as unknown as T.SimplePatternNegative.Bound;
+}
+
+export function buildExceptClauseExceptionAs(
+	config: T.ExceptClauseExceptionAs.Config
+): T.ExceptClauseExceptionAs.Bound {
+	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
+	return stageNode(TSKindId.ExceptClauseExceptionAs as const, {
+		_value,
+		_alias
+	}) as unknown as T.ExceptClauseExceptionAs.Bound;
 }
 
 export function buildExceptClauseExceptionList(...args: unknown[]): T.ExceptClauseExceptionList.Bound {
@@ -3199,10 +3199,6 @@ export const draftKinds: DraftKinds = {
 		settings: [['delimiter', '_delimiter']],
 		list: { items: 'items' }
 	},
-	[TSKindId.ExceptClauseExceptionAs]: {
-		build: (slots) => R.buildExceptClauseExceptionAs({ value: slots._value, alias: slots._alias } as never),
-		units: ['value', 'alias']
-	},
 	[TSKindId.CaseTuplePattern]: {
 		build: (slots) => R.buildCaseTuplePattern(slots._elements as never),
 		properties: { elements: { via: [[TSKindId.ListPatternCasePatterns, 'items']] } },
@@ -3376,6 +3372,10 @@ export const draftKinds: DraftKinds = {
 		texts: ['content']
 	},
 	[TSKindId.SimplePatternNegative]: { build: (slots) => R.buildSimplePatternNegative(slots._value as never) },
+	[TSKindId.ExceptClauseExceptionAs]: {
+		build: (slots) => R.buildExceptClauseExceptionAs({ value: slots._value, alias: slots._alias } as never),
+		units: ['value', 'alias']
+	},
 	[TSKindId.ExceptClauseExceptionList]: {
 		build: (slots) =>
 			R.buildExceptClauseExceptionList(

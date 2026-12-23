@@ -183,6 +183,10 @@ Whether a patch value is the `refine(forms)` entry.
  */
 ```
 
+### `packages/codegen/src/dsl/primitives/field.ts::keywordSymbolOrRefusal`
+
+`maybeKeywordSymbol` for an inline `field(name, content)`. A keyword mint refused inside an entry (`wireIsApplyingEntries`) is thrown on for the entry to record at its site. Outside one, the refusal is recorded here against the rule being evaluated, and the field keeps its text unminted, so one refused field does not end the evaluation.
+
 ### `packages/codegen/src/dsl/primitives/rule.ts::rule`
 
 `rule(name, body)` in a `edits:` entry declares a real grammar rule `name`

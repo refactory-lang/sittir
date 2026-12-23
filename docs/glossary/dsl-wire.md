@@ -631,7 +631,7 @@ only when a replacement happens.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::unmatchedGroupPatterns`
 
-The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
+The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final rules references, in declaration order: elevations that never fired. A refused entry has its own report and is not listed (`WireContext::groupRules`). An entry counts only when its rule has a complex body (`rule-patterns.ts::isComplexBody`). A reference from inside a pattern rule does not count: a declared group, or an authored hidden rule with a complex body that the base lacks. The layer pass asks it over its final rules, after the dead mints are blanked, and keeps the result as its own `bodyPatternZeroMatches` (`layer.ts::completeLayer`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::withStringGlobalShim`
 
@@ -1037,7 +1037,7 @@ The `edit-entry-invalid` refusal of a path that reached a copy another kind made
 
 ### `packages/codegen/src/dsl/wire/wire.ts::freshCopyBody`
 
-The body a new copy starts from (`copySourceBody`; a base copy's through `baseCopyBody`), or the refusal: a name the base, the layer's `rules:` or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`. Any other source with no body is `edit-site-missing`. The one `rules:` name a copy may take is the name of the entry making it: that entry is the copy (`isOwnCopyReference`).
+The body a new copy starts from (`copySourceBody`; a base copy's through `baseCopyBody`), or the refusal: a name the base, the layer's `rules:`, a `groups:` entry (`WireContext::groupRules`) or a deposit already has is `rule-name-taken`; a `copy.base` source with no upstream rule is `edit-entry-invalid`. Any other source with no body is `edit-site-missing`. The one `rules:` name a copy may take is the name of the entry making it: that entry is the copy (`isOwnCopyReference`).
 
 The body leaves its source's automatic labels behind (`automatic-variants.ts::withoutAutomaticVariants`, against the context's record) and keeps the authored ones. The layer labels the copy at its own site when it completes (`layer.ts::completeLayer`), through the copy's base, so a copy of a source the grammar keeps takes the labels its source has, and a copy whose source the grammar drops is labelled as its own base.
 
@@ -1581,7 +1581,7 @@ minted whitespace bodies.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatingExternals`
 
-Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, settles the `renderAs:` visibility record over them (`visibleAsOf`, so an external a layer appends is made visible as an upstream one is, before any rule body reads the record), builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
+Wire's `externals` callback, always present. The runtime calls it once, before it reads any rule, and wire evaluates the config there: it applies the config's `externals` callback (or passes the base's list through), records the names on `WireContext.evaluatedExternals`, settles the `renderAs:` visibility record over them (`visibleAsOf`, so an external a layer appends is made visible as an upstream one is, before any rule body reads the record), builds a `$` over the rule callbacks' names, the base's rules and the externals (`layerSymbols`), evaluates the lists (`evaluateWireLists`), settles which `groups:` entries mint their rule (`settleGroups`), calls every rule callback once in key order with the base body wire holds (a rule a copy evaluated sooner gives the body it gave then, `evaluateLayerRule`), sets no body for a callback that returns its own named copy (`isOwnCopyReference`), appends each deposit no callback is declared for and no base rule holds (a kind a callback minted inline, such as a direct `variant` arm) as a rule of its own, in the order the deposits were made, and runs the whole-grammar operations over the bodies. A key of `WireContext.editedMints` that no callback has minted a body for by its turn is refused instead (`refuseEditSite`) and has no body. A second call is refused.
 
 A whole-grammar operation sees every body at once, so its result does not depend on the order the runtime calls the rules in. The lift rename is one (`resolveLiftNames`); it refuses a renamed lift among the externals. Keyword rule naming is another (`keyword-names.ts::resolveKeywordNames`). The externals are returned unchanged: an external is never renamed.
 
@@ -1607,7 +1607,7 @@ Records a refusal against the wire context the running rule callback evaluates i
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireAliasTargetIssue`
 
-Why an alias edit from `from` to `to` cannot stand in the running layer, or `undefined`. Layer 1, the authored grammar, may alias freely. A layer above it may not flip hiddenness, and its target may not name a rule of the layer's base: tree-sitter folds an alias whose value names a rule into that rule's kind, so such a target would change the parse; a group that has to share a name with a rule is a merge.
+Why an alias edit from `from` to `to` cannot stand in the running layer, or `undefined`. Layer 1, the authored grammar, may alias freely. A layer above it may not flip hiddenness, and its target may not name a rule of the layer's base: tree-sitter folds an alias whose value names a rule into that rule's kind, so such a target would change the parse; a group that has to share a name with a rule is a merge. The same question is asked of the hidden rule `_<name>` that an `alias()` over structure mints (`wireRegisterMintedRule`), because minting it again would replace the base's rule.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireQueueLead`
 
@@ -2075,7 +2075,7 @@ Every `WireContext` key's role when an entry is refused (`WireEntryRole`), with 
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireAtomic`
 
-Runs `fn` so that a throw out of it leaves the wire state as it found it. Every `undone` collection is copied before `fn` runs and restored if it throws, and the error propagates. The entry boundary (`wireEntry`) runs through it, as do the two fan-outs that catch a skipped branch and carry on (`transform/transform-path.ts::applyWildcardToMembers`, and the choice arms of `transform/transform.ts::applyFlatPatches`). A skipped walk's copies, deposits, binding effects, lift claims and labels therefore go with it. Outside a wire context it just runs `fn`.
+Runs `fn` so that a throw out of it leaves the wire state as it found it. Every `undone` collection is copied before `fn` runs and restored if it throws, and the error propagates. The reports of the rules `fn` evaluated go too, since those rules are pending again (`discardRuleDiagnostics`); any other diagnostic recorded meanwhile stays. The entry boundary (`wireEntry`) runs through it, as do the two fan-outs that catch a skipped branch and carry on (`transform/transform-path.ts::applyWildcardToMembers`, and the choice arms of `transform/transform.ts::applyFlatPatches`). A skipped walk's copies, deposits, binding effects, lift claims and labels therefore go with it. Outside a wire context it just runs `fn`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::keysWithRole`
 
@@ -2135,11 +2135,15 @@ The kinds a config's own `factoryInline:` callback names, evaluated with the run
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluateLayerRule`
 
-Evaluates a rule's own layer function once: its `rules:` callback, or the base passthrough, with its edits entries applied (`wrapAllRuleFns`), below the pattern and visible-external rewrites. The first call runs it and keeps the body in `WireContext.layerBodies`, and later calls return that body, so the function runs once whether a copy needs the body first (`sourceBodyOf`) or the layer's own pass reaches it (`memoizeLayerRules`). It runs outside the caller's entry: the entry scope, the patch sites, the entry path and the copy depth are cleared for the call and restored after it. A function that is running is no longer pending, so a copy of a rule made inside its own evaluation reads the base body.
+Evaluates a rule's own layer function once: its `rules:` callback, or the base passthrough, with its edits entries applied (`wrapAllRuleFns`), below the pattern and visible-external rewrites. The first call runs it and keeps the body in `WireContext.layerBodies`, and later calls return that body, so the function runs once whether a copy needs the body first (`sourceBodyOf`), a mint of the rule's name is compared with it (`grammarRuleOf`), or the layer's own pass reaches it (`memoizeLayerRules`). What it reported is kept by rule (`WireContext::ruleDiagnostics`), for an undo that makes the rule run again. It runs outside the caller's entry: the entry scope, the patch sites, the entry path and the copy depth are cleared for the call and restored after it. A function that is running is no longer pending, so a copy of a rule made inside its own evaluation reads the base body.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireMintKeyword`
 
-Mints the hidden keyword rule for a field over a text in the active context and returns its name, or nothing outside a context. The rule is minted under its spelled name (`keyword-names.ts::spelledKeywordRuleName`), recorded in `WireContext.keywordMints` with its field, and added to the synthetic inline list unless the author declared a rule of that name. The same text again reuses the rule. A spelled name another body holds, other than a base blank, is an error. Once every rule of the layer has run, a field minted over one text takes the bare name instead (`keyword-names.ts::resolveKeywordNames`).
+Mints the hidden keyword rule for a field over a text in the active context and returns its name, or nothing outside a context. The rule is minted under its spelled name (`keyword-names.ts::spelledKeywordRuleName`), recorded in `WireContext.keywordMints` with its field, deposited, and added to the synthetic inline list. The same text again reuses the rule.
+
+A name that already has a rule (`namedRuleOf`) is shared when that rule holds the same text, and then nothing is deposited or listed: the rule stays the grammar's. A name that holds anything else, whether such a rule, a blank one included, or a deposit another mint or a copy made, is refused as `rule-name-taken`, a `VerbRefusal` whose details name the rule, the field and the text. An entry's refusal is recorded at its site and an inline field's by `primitives/field.ts::keywordSymbolOrRefusal`.
+
+Once every rule of the layer has run, a field minted over one text takes the bare name instead, unless its rule is the grammar's own (`keyword-names.ts::resolveKeywordNames`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::memoizeLayerRules`
 
@@ -2159,11 +2163,11 @@ The key of the wire config's site edits, spelled as a diagnostic names it to the
 
 ### `packages/codegen/src/dsl/wire/wire.ts::applyWirePatternReplacement` (alias-only guard)
 
-Which candidates fold is decided once, on the first call of any wrapper, over the bodies the runtime's own builder produced: every authored rule's callback runs then (hidden rules first, the order the inline list is stamped in), its body is kept and handed back when that rule is asked for, and the hidden rules with complex bodies are the detected candidates. `onlyAliasedSymbols` over those bodies and the declared candidate bodies removes the candidates referenced only under an alias. A candidate's own rule returns its body unfolded. The grammar's `inline` list is in first-evaluation order, which this pass sets; tree-sitter reads it as a set.
+Which candidates fold is decided once, on the first call of any wrapper, over the bodies the runtime's own builder produced: every authored rule's callback runs then (hidden rules first, the order the inline list is stamped in), its body is kept and handed back when that rule is asked for, and the hidden rules with complex bodies are the detected candidates. `onlyAliasedSymbols` over those bodies and the declared candidate bodies removes the candidates referenced only under an alias. A `groups:` entry that `settleGroups` refused is no candidate, and the rule that keeps its name is folded like any other. A candidate's own rule returns its body unfolded. The grammar's `inline` list is in first-evaluation order, which this pass sets; tree-sitter reads it as a set.
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::KeywordMintHolder`
 
-The parts of the wire context keyword naming reads and renames: the mints with their fields, the base bodies, the deposits and the synthetic inline list.
+The parts of the wire context keyword naming reads and renames: the mints with their fields, the names `rules:` authors, the layer's copies, the base bodies, the deposits and the synthetic inline list.
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::keywordRuleName`
 
@@ -2175,7 +2179,7 @@ The name a keyword rule is minted under: `_kw_<field>_<spelled text>`, with the 
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::resolveKeywordNames`
 
-Names the layer's keyword rules once every rule has run, as one of wire's whole-grammar operations (`wire.ts::evaluatingExternals`). A field whose mints in the layer hold one text takes the bare name (`keywordRuleName`) when the bare name is free: held by no body, by a blank, or by the same body. A field minted over more than one text, or whose bare name holds another body (an author's rule, or a base rule over another text), keeps its spelled names. The renamed rule takes the bare name's place when the bare name is already a key (a field placeholder's pre-registered rule) and the spelled name's place otherwise, in the bodies, the deposits and the synthetic inline list alike (`renameEntry`, `renameMember`), so the rule order stays as the mints made it; every reference to the rule is renamed with it (`renameRule`).
+Names the layer's keyword rules once every rule has run, as one of wire's whole-grammar operations (`wire.ts::evaluatingExternals`). A field whose mints in the layer hold one text takes the bare name (`keywordRuleName`) when the bare name is free: held by no body, by a base blank, or by the same body. A field minted over more than one text, or whose bare name holds another body (an author's rule, a blank one included, or a base rule over another text) or a copy, whatever its body, keeps its spelled names. So does a field whose text shares a rule that `rules:` authors or the base has under the spelled name: that name is the grammar's, and the layers above address the rule by it. The renamed rule takes the bare name's place when the bare name is already a key (a field placeholder's pre-registered rule) and the spelled name's place otherwise, in the bodies, the deposits and the synthetic inline list alike (`renameEntry`, `renameMember`), so the rule order stays as the mints made it; every reference to the rule is renamed with it (`renameRule`).
 
 ### `packages/codegen/src/dsl/wire/keyword-names.ts::keywordRenames`
 
@@ -2471,6 +2475,30 @@ The config `wire()` takes over a base `B`: tree-sitter's grammar options with th
 
 A patch value that puts its map in path mode: a function, or a placeholder whose form is in `transform/transform.ts::PATH_MODE_PLACEHOLDERS`, the list `applyPatchSet` reads.
 
+### `packages/codegen/src/dsl/wire/wire.ts::wireRegisterMintedRule`
+
+Registers a rule that a `variant()` or `alias()` entry mints (`wireRegisterSyntheticRule`). It is the one place that decides whether such a name may be registered. A mint is an alias's when its `shown` name differs from the rule's name. The steps run in this order:
+
+1. **An alias's target check.** `wireAliasTargetIssue` is asked about the rule's name. In a layer above the first, a rule the base already has is refused as `alias-target-invalid`, whatever the body. This runs first, so a layer that re-authors an inherited rule still cannot alias a new arm onto it.
+2. **A rule that already has the name** (`namedRuleOf`): one this layer's `rules:` authors, one the base has, or one a `groups:` entry declares. Every mint of the name is compared with it (`holdsBody`), and nothing is ever deposited over it. A rule that is a copy under its own name is never shared. An equal body is shared: the site references the rule, which takes on no records from the mint. A different body is refused as `rule-name-taken`. Were the mint deposited, every other rule that refers to the name would parse the arm's text; were that rule kept without a refusal, the arm would parse its text.
+3. **A deposit no entry minted.** A name the layer holds as a deposit without a stamp in `WireContext::mintedRules`, such as a named copy, is refused as `rule-name-taken`, for an alias and a variant alike, whatever the body.
+4. **The first mint of the name** is stamped with its site (`WireContext::mintedRules`: the rule being evaluated, the active entry path, the body), and its body is deposited.
+5. **A name minted again in the layer** is compared with the first mint:
+   - **A different body is refused as `edit-site-conflict`**, naming both sites in the message and in `details.sites`.
+   - **An equal body is shared:** one name over one body is one kind, which is what an alias means. The rule keeps the deposit it already has, and gains the second body's empty-choice records that it lacks, each on the kept node at the same spliced position, or on the nearest enclosing node that matches where the kept rule has no such position (`dsl/rule-patterns.ts::splicedCounterparts`, `annotations.ts::withEmptyChoicesWithin`), so each site's empty choices are reported where the rule holds them and none is lost. An empty `choice()` of the second body adds nothing: the bodies are equal only if the kept rule holds an empty choice at the same position, and that one is reported.
+
+Each refusal is a `VerbRefusal` that the entry machinery records as a diagnostic, and the refused entry is dropped, so the rule already there keeps its body and its references.
+
+Every rule an alias or a variant entry mints is registered here: `renameEnrichLift` (an arm enrich lifted), `registerAliasedVariant` (any other arm, including a variant arm that is a single hidden symbol), the `variant()` placeholder's hidden-symbol arm and `buildHoistedVariants` (variants hoisted out of a choice, each under its own authored patch site, each hoist one refusable entry through `transform.ts::refusedAtSites`). A `variant()` mints a name prefixed by its owner, and a second `variant()` of that name in one owner is refused earlier, so a variant reaches steps 2 to 4 only.
+
+### `packages/codegen/src/dsl/wire/wire.ts::MintedRule`
+
+Where a rule a `variant()` or `alias()` entry mints was first minted, and with what body. `kind` is the rule being evaluated, `path` is the entry's path, and `body` is the body the entry proposed, deposited unless the layer's `rules:` authors the name. It is the stamp `wireRegisterMintedRule` compares a later mint of the same name against.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::mintedRules`
+
+The rules this context's `variant()` and `alias()` entries minted, each with the `MintedRule` that first minted it, including a name `rules:` authors, where the stamp holds the first proposal without depositing it. `wireRegisterMintedRule` is its only writer. Its role is `undone`, like `deposits`: when an entry is refused, its stamps roll back with its deposits.
+
 ### `packages/codegen/src/dsl/wire/wire.ts::wireRecordRenamedField`
 
 Records, for each active patch site, that its entry relabelled field `from` as `to` (`WireContext.renamedFields`); a no-op outside a wire context. Where an earlier entry at the same site produced `from`, the site keeps that entry's first name (`continuedRenames`), so edits applied in turn (`left` to `intermediate`, then to `bounded`) record `left`. `transform.ts::resolveFieldPlaceholder`, `transform.ts::relabelUniformFieldSet` and `transform.ts::unifyChoiceArmFieldNames` call it.
@@ -2486,6 +2514,44 @@ One relabel a patch site made: the field's first name (`from`) and the name it c
 ### `packages/codegen/src/dsl/wire/wire.ts::continuedRenames`
 
 A site's relabels after one more relabels field `from` as `to`. A relabel whose `to` is `from` produced the field being renamed, so it carries on with its first name and the new `to`. Where none did, `from` itself is the first name. `left` to `intermediate`, then to `bounded`, gives `left` to `bounded`. The one rule for both places a site's renames continue: `wireRecordRenamedField`, within a layer, and `layer-record.ts::continuedSite`, across layers. It matches names only, so a field replaced between two relabels and then renamed under the same name joins the first name. The relabels it reads have no record of field identity to tell them apart.
+
+### `packages/codegen/src/dsl/wire/wire.ts::namedRuleOf`
+
+The rule a name already has before an `alias`, a `variant` or a field's text mints it: the grammar's own (`grammarRuleOf`), or else the one a `groups:` entry declares (`WireContext::groupRules`). Nothing for a name neither has. The grammar's rule comes first because it is what the name keeps, whether a `groups:` entry of that name shares it or is refused: a mint compared while the entries are still being settled then gets the same answer in any order.
+
+### `packages/codegen/src/dsl/wire/wire.ts::holdsBody`
+
+Whether a held rule's body is the one a mint would register: `rulesEqual` over both, each after `dsl/rule-patterns.ts::withBareSequencesSpliced`, with a body written as a bare string or expression read as its rule (`ruleOf`). It is the one test of a mint's body for all four mints: `alias`, `variant`, a field's text and `groups:`. A held rule given with no body holds none.
+
+### `packages/codegen/src/dsl/wire/wire.ts::HeldRule`
+
+A rule that already has the name a mint wants, with its body. The body is undefined where no mint may share the rule (`grammarRuleOf`), which is not the same as the name being free: then there is no held rule at all.
+
+### `packages/codegen/src/dsl/wire/wire.ts::grammarRuleOf`
+
+The rule this layer's `rules:` authors or the base has under a name, with the body it has in this layer (`sourceBodyOf`, after `evaluateLayerRule` has run its layer function), so an edit the layer makes to that rule counts. Nothing for a name neither has. Two rules are given with no body, which no mint equals (`holdsBody`): one whose layer function is still running, since a rule that mints its own name would refer to itself, and one that is a copy under its own name, since a copy's rule is never shared with a mint.
+
+### `packages/codegen/src/dsl/wire/wire.ts::settleGroups`
+
+Compares each `groups:` entry with the rule the grammar already has under its `_<key>` (`grammarRuleOf`, `holdsBody`), once and before the layer's own pass over its rules. An entry whose body differs is refused as `rule-name-taken`, with the key as its `ownerKind`, and leaves `WireContext::groupRules`, so no rule of the layer is matched against it. An equal body is shared. Either way the name keeps the grammar's rule, with the structure it was written in: an entry's own body is installed only where the grammar has no rule (`applyWirePatternReplacement`).
+
+It runs before the pass because the pass must not fold a site onto a refused entry. Enrich has run by then and has left the shape of every declared entry alone, a refused one included; the refusal stops the run, so nothing is built from that.
+
+### `packages/codegen/src/dsl/wire/wire.ts::discardRuleDiagnostics`
+
+Takes back what the rules a refused entry evaluated had reported (`WireContext::ruleDiagnostics`). The undo makes those rules pending again, so each runs later and reports for itself; kept, its first report would appear twice, or would name a problem that existed only while another rule was still running. A rule evaluated before the entry began keeps its reports. Outside a layer pass there is nothing to take back: the first refusal throws.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::groupRules`
+
+The layer's `groups:` entries by the rule each mints, `_<key>`. The pattern pass fills it when it installs the entries, and `settleGroups` removes the refused ones. What remains is what the pattern pass matches, what a mint of the name is compared with where the grammar has no rule of its own (`namedRuleOf`), a name no copy may take (`freshCopyBody`), and what is reported when it matched nothing (`unmatchedGroupPatterns`). Under a refused entry it is `'outside'`: no edits entry changes it.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::ruleDiagnostics`
+
+The diagnostics recorded while each rule's own layer function ran (`evaluateLayerRule`), by rule. Under a refused entry it is `'kept'`, because the undo reads it to take back the reports of the rules it makes pending again (`discardRuleDiagnostics`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::grammarNames`
+
+Whether the grammar itself has a rule under a name: this layer's `rules:` authors it, or the base has it. A rule that only a mint, a copy or a `groups:` entry of this layer makes does not count.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::RunDeclaration`
 

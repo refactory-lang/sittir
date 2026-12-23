@@ -11773,83 +11773,6 @@ export function objectTupleElements$with$delimiter(this: WithMembers, ...args: u
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildExceptClauseExceptionAs<
-	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
-	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
->(
-	config: RefusingConfig<
-		T.ExceptClauseExceptionAs.Config,
-		{ value: ValueSlot; alias: AliasSlot },
-		T.ExceptClauseExceptionAs
-	>
-): T.ExceptClauseExceptionAs.Bound;
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
-	const node = {
-		$type: TSKindId.ExceptClauseExceptionAs as const,
-		_value,
-		_alias,
-		$_layout: undefined,
-		$link: undefined,
-		$with: undefined as unknown as object,
-		value: objectExceptClauseExceptionAs$value,
-		alias: objectExceptClauseExceptionAs$alias,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildExceptClauseExceptionAs$with,
-		[SELF]: undefined as unknown as object,
-		[Symbol.dispose]: releaseNothing
-	};
-	node[SELF] = node;
-	node.$with = {
-		value: objectExceptClauseExceptionAs$with$value,
-		alias: objectExceptClauseExceptionAs$with$alias,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExceptClauseExceptionAs.Bound;
-}
-
-function buildExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExceptClauseExceptionAs.Config;
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, value: value }))
-			);
-		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, alias: value }))
-			);
-	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
-}
-export function objectExceptClauseExceptionAs$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectExceptClauseExceptionAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
-}
-export function objectExceptClauseExceptionAs$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-export function objectExceptClauseExceptionAs$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
-}
-
 export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -14416,6 +14339,83 @@ export function objectSimplePatternNegative$value(this: Held & Readonly<Record<s
 }
 export function objectSimplePatternNegative$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
+}
+
+export function buildExceptClauseExceptionAs<
+	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
+	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
+>(
+	config: RefusingConfig<
+		T.ExceptClauseExceptionAs.Config,
+		{ value: ValueSlot; alias: AliasSlot },
+		T.ExceptClauseExceptionAs
+	>
+): T.ExceptClauseExceptionAs.Bound;
+export function buildExceptClauseExceptionAs(
+	config: T.ExceptClauseExceptionAs.Config
+): T.ExceptClauseExceptionAs.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
+	const { _value, _alias } = D.buildExceptClauseExceptionAs$data(config);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	const node = {
+		$type: TSKindId.ExceptClauseExceptionAs as const,
+		_value,
+		_alias,
+		$_layout: undefined,
+		$link: undefined,
+		$with: undefined as unknown as object,
+		value: objectExceptClauseExceptionAs$value,
+		alias: objectExceptClauseExceptionAs$alias,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildExceptClauseExceptionAs$with,
+		[SELF]: undefined as unknown as object,
+		[Symbol.dispose]: releaseNothing
+	};
+	node[SELF] = node;
+	node.$with = {
+		value: objectExceptClauseExceptionAs$with$value,
+		alias: objectExceptClauseExceptionAs$with$alias,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExceptClauseExceptionAs.Bound;
+}
+
+function buildExceptClauseExceptionAs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExceptClauseExceptionAs.Config;
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, value: value }))
+			);
+		case 'alias':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs({ ...config, alias: value }))
+			);
+	}
+	throw new Error(`except_clause_exception_as has no $with.${setter}`);
+}
+export function objectExceptClauseExceptionAs$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_value');
+}
+export function objectExceptClauseExceptionAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_alias');
+}
+export function objectExceptClauseExceptionAs$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
+}
+export function objectExceptClauseExceptionAs$with$alias(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'alias', args);
 }
 
 export function buildExceptClauseExceptionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
@@ -17869,7 +17869,6 @@ export type FluentKindMap = {
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	tuple_elements: T.TupleElements.Bound;
-	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	case_tuple_pattern: T.CaseTuplePattern.Bound;
 	case_list_pattern: T.CaseListPattern.Bound;
 	print_arguments: T.PrintArguments.Bound;
@@ -17901,6 +17900,7 @@ export type FluentKindMap = {
 	escape_sequence_named: T.EscapeSequenceNamed.Bound;
 	line_continuation_newline: T.LineContinuationNewline;
 	simple_pattern_negative: T.SimplePatternNegative.Bound;
+	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
@@ -18078,7 +18078,6 @@ export const _factoryMap = {
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_list_pattern: buildCaseListPattern,
 	print_arguments: buildPrintArguments,
@@ -18110,6 +18109,7 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
+	except_clause_exception_as: buildExceptClauseExceptionAs,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,

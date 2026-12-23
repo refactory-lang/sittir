@@ -31,13 +31,13 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 			throw new Error(`TSKindId: kinds '${existing}' and '${row.kind}' both name member '${member}'`);
 		}
 		seenMembers.set(member, row.kind);
-		entries.push(isUncarriedCopyEntry(row, nodeMap) || (row.copy === true && isNamelessCopy(nodeMap.nodes.get(modelKind))) ? { ...row, member, nameless: true } : { ...row, member });
+		entries.push(isUncarriedCopyEntry(row, nodeMap) || (row.copyOf !== undefined && isNamelessCopy(nodeMap.nodes.get(modelKind))) ? { ...row, member, nameless: true } : { ...row, member });
 	}
 	return orderKindEntries(entries);
 }
 
 export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
-	return entry.copy === true && entry.hidden === true;
+	return entry.copyOf !== undefined && entry.hidden === true;
 }
 
 export function isUncarriedCopyEntry(entry: GeneratedKindEntry, nodeMap: NodeMap): boolean {

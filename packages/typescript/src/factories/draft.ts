@@ -1901,62 +1901,6 @@ export function buildGetAccessorSignature(
 	return stageNode(TSKindId.GetAccessorSignature as const, { _type }) as unknown as T.GetAccessorSignature.Bound;
 }
 
-export function buildAmbientDeclarationGlobal(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildAmbientDeclarationGlobal(
-			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildAmbientDeclarationGlobal
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
-		: _buildAmbientDeclarationGlobal(
-				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildAmbientDeclarationGlobal
-				>[0]
-			);
-}
-function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
-	const { _body } = D.buildAmbientDeclarationGlobal$data(value);
-	return stageNode(TSKindId.AmbientDeclarationGlobal as const, {
-		_body
-	}) as unknown as T.AmbientDeclarationGlobal.Bound;
-}
-
-export function buildAmbientDeclarationModule(
-	config: T.AmbientDeclarationModule.Config,
-	options?: T.AmbientDeclarationModule.Options
-): T.AmbientDeclarationModule.Bound {
-	const { _name, _type, _terminator } = D.buildAmbientDeclarationModule$data(config, options);
-	return stageNode(TSKindId.AmbientDeclarationModule as const, {
-		_name,
-		_type,
-		_terminator
-	}) as unknown as T.AmbientDeclarationModule.Bound;
-}
-
 export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
 	const { _name } = D.buildForBinding$data(value);
 	return stageNode(TSKindId.ForBinding as const, { _name }) as unknown as T.ForBinding.Bound;
@@ -2193,6 +2137,62 @@ export function buildClassBodyMemberDeclaration(
 		_member,
 		_terminator
 	}) as unknown as T.ClassBodyMemberDeclaration.Bound;
+}
+
+export function buildAmbientDeclarationGlobal(...args: unknown[]) {
+	if (args.length === 0 || args[0] === undefined) {
+		return _buildAmbientDeclarationGlobal(
+			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
+				typeof _buildAmbientDeclarationGlobal
+			>[0]
+		);
+	}
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
+		: _buildAmbientDeclarationGlobal(
+				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildAmbientDeclarationGlobal
+				>[0]
+			);
+}
+function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
+	const { _body } = D.buildAmbientDeclarationGlobal$data(value);
+	return stageNode(TSKindId.AmbientDeclarationGlobal as const, {
+		_body
+	}) as unknown as T.AmbientDeclarationGlobal.Bound;
+}
+
+export function buildAmbientDeclarationModule(
+	config: T.AmbientDeclarationModule.Config,
+	options?: T.AmbientDeclarationModule.Options
+): T.AmbientDeclarationModule.Bound {
+	const { _name, _type, _terminator } = D.buildAmbientDeclarationModule$data(config, options);
+	return stageNode(TSKindId.AmbientDeclarationModule as const, {
+		_name,
+		_type,
+		_terminator
+	}) as unknown as T.AmbientDeclarationModule.Bound;
 }
 
 export function buildIndexSignatureColon(config: T.IndexSignatureColon.Config): T.IndexSignatureColon.Bound {
@@ -4388,20 +4388,6 @@ export const draftKinds: DraftKinds = {
 		properties: { type: { via: [[TSKindId.TypeAnnotation, 'type']] } }
 	},
 	[TSKindId.GetAccessorSignature]: { build: (slots) => R.buildGetAccessorSignature({ type: slots._type } as never) },
-	[TSKindId.AmbientDeclarationGlobal]: {
-		build: (slots) => R.buildAmbientDeclarationGlobal(slots._body as never),
-		properties: { body: { list: TSKindId.StatementBlock } }
-	},
-	[TSKindId.AmbientDeclarationModule]: {
-		build: (slots, options) =>
-			R.buildAmbientDeclarationModule(
-				{ name: slots._name, type: slots._type } as never,
-				{ terminator: slots._terminator, ...options } as never
-			),
-		units: ['type'],
-		name: (text) =>
-			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'AmbientDeclarationModule.name')
-	},
 	[TSKindId.ForBinding]: {
 		build: (slots) => R.buildForBinding(slots._name as never),
 		name: (text) => wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'ForBinding.name')
@@ -4517,6 +4503,20 @@ export const draftKinds: DraftKinds = {
 	[TSKindId.ClassBodyMemberDeclaration]: {
 		build: (slots, options) =>
 			R.buildClassBodyMemberDeclaration(slots._member as never, { terminator: slots._terminator, ...options } as never)
+	},
+	[TSKindId.AmbientDeclarationGlobal]: {
+		build: (slots) => R.buildAmbientDeclarationGlobal(slots._body as never),
+		properties: { body: { list: TSKindId.StatementBlock } }
+	},
+	[TSKindId.AmbientDeclarationModule]: {
+		build: (slots, options) =>
+			R.buildAmbientDeclarationModule(
+				{ name: slots._name, type: slots._type } as never,
+				{ terminator: slots._terminator, ...options } as never
+			),
+		units: ['type'],
+		name: (text) =>
+			wordAt(text, R.buildIdentifier as (text: string) => unknown, refusedWords1, 'AmbientDeclarationModule.name')
 	},
 	[TSKindId.IndexSignatureColon]: {
 		build: (slots) =>

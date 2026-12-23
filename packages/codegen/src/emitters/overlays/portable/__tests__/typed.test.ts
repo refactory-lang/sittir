@@ -1,15 +1,12 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { generate } from '../../../../generate.ts';
-import type { PortableTypedOutput } from '../typed.ts';
-import { tmpdir } from 'node:os';
+import { SHARED_HOOK_MS } from './shared-generated.ts';
+import { portableTypedOf, type SharedTyped } from './shared-typed.ts';
 
-let typed: PortableTypedOutput;
+let typed: SharedTyped;
 
 beforeAll(async () => {
-	const generated = await generate({ grammar: 'rust', outputDir: `${tmpdir()}/sittir-portable-typed-rust/src` });
-	if (generated.portableTyped === undefined) throw new Error('rust emitted no typed module');
-	typed = generated.portableTyped;
-}, 120_000);
+	typed = await portableTypedOf('rust');
+}, SHARED_HOOK_MS);
 
 const factoryOf = (source: string, name: string): readonly string[] => {
 	const body = new RegExp(`function ${name}\\(n: T\\.FunctionItem\\.Parsed, set: readonly string\\[\\] = \\[\\]\\): VocabViews\\["declaration\\.function"\\] \\{\\n\\treturn \\{ (.*) \\};\\n\\}`).exec(source);
@@ -116,13 +113,11 @@ describe('emitPortableTyped', () => {
 });
 
 describe('emitPortableTyped, python', () => {
-	let python: PortableTypedOutput;
+	let python: SharedTyped;
 
 	beforeAll(async () => {
-		const generated = await generate({ grammar: 'python', outputDir: `${tmpdir()}/sittir-portable-typed-python/src` });
-		if (generated.portableTyped === undefined) throw new Error('python emitted no typed module');
-		python = generated.portableTyped;
-	}, 120_000);
+		python = await portableTypedOf('python');
+	}, SHARED_HOOK_MS);
 
 	it.each(['VK_Subscripts', 'VK_Subjects'])('types %s, a list claimed by its own separator, as its claim or the one value it holds when the claim fails', (alias) => {
 		const type = new RegExp(`type ${alias} = (.*);`).exec(python.source)?.[1];
@@ -137,16 +132,27 @@ describe('emitPortableTyped, python', () => {
 });
 
 describe('emitPortableTyped, typescript', () => {
-	let typescript: PortableTypedOutput;
+	let typescript: SharedTyped;
 
 	beforeAll(async () => {
-		const generated = await generate({ grammar: 'typescript', outputDir: `${tmpdir()}/sittir-portable-typed-typescript/src` });
-		if (generated.portableTyped === undefined) throw new Error('typescript emitted no typed module');
-		typescript = generated.portableTyped;
-	}, 120_000);
+		typescript = await portableTypedOf('typescript');
+	}, SHARED_HOOK_MS);
 
 	it("reads a nested capture that names one kind in a list slot as a list of that kind: an else-if is the if's alternative of one if", () => {
 		const body = /function IfStatementAsStatementIf\d*\$alternative\(this: Held<T\.IfStatement\.Parsed>\) \{\n([^]*?)\n\}/.exec(typescript.source)?.[1];
 		expect(body).toContain('listed(read(of(stored<T.ElseClause.Parsed | undefined>(this[low], "_alternative")?.body(), TSKindId.IfStatement)))');
 	});
+});
+
+describe.each(['python', 'rust', 'typescript'])('corpus validation — generator produces usable output, %s', (grammar) => {
+	it(
+		'generate emits all files + sane NodeMap',
+		async () => {
+			const { generated } = await portableTypedOf(grammar);
+			expect(generated.factoriesHoldFactoryMap).toBe(true);
+			expect(generated.fromHoldsFromMap).toBe(true);
+			expect(generated.nodeCount).toBeGreaterThan(0);
+		},
+		SHARED_HOOK_MS
+	);
 });

@@ -38,6 +38,8 @@ interface Trie {
 	readonly children: Map<string, Trie>;
 }
 
+const VALUE_HELPERS = ['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs', 'textIsOneOf'];
+
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
 	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, kinded } = codeKit(t);
@@ -479,6 +481,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if ('literal' in test) return call(id(uses('literalValueIs')), dot(value, '$value'), typeof test.literal === 'number' ? num(test.literal) : test.literal ? t.true : t.false);
 		if ('spelled' in test) return call(id(uses('spelledValueIs')), statedValue(path, value, test.spelled, structure), str(test.value), test.list === true ? t.true : t.false);
 		if ('variant' in test) return spelledBy(path, arm, value, structure);
+		if ('texts' in test) return call(id(uses('textIsOneOf')), statedValue(path, value, test.slot, structure), t.array(...test.texts.map(str)));
 		if (!statesName(path, test.slot)) return undefined;
 		const given = dot(value, test.slot);
 		const route = arm.slots.find((candidate) => candidate.name === test.slot);
@@ -1489,6 +1492,23 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return fail(`${builder} takes a ${shape} input`);
 	};
 
+	const holderRoute = (arm: PortableBuildArm, builder: string, routes: readonly PortableSlotRoute[]): PortableSlotRoute | undefined => {
+		const [route, ...others] = routes;
+		const [step, ...deeper] = route?.steps ?? [];
+		if (route === undefined || step === undefined || others.length > 0 || deeper.length > 0) return undefined;
+		if (arm.owners !== undefined || arm.presets.length > 0 || Object.keys(arm.flags).length > 0 || (arm.facts ?? []).length > 0) return undefined;
+		if (step.optional === true || route.multiple || route.list !== false || route.seats.some((seat) => seat.many === true)) return undefined;
+		const mounts = route.seats.flatMap((seat) => (seat.within?.[0]?.mounted === undefined ? [] : [seat.within[0]]));
+		if (mounts.length === 0 || mounts.some(({ mounted, ...container }) => mounted!.call !== 'child' || mounted!.key !== step.key || mounted!.outer !== undefined || (container.through ?? container.slots ?? container.sets) !== undefined)) return undefined;
+		const seats = route.seats.map((seat): PortableSeat => {
+			const [first, ...rest] = seat.within ?? [];
+			if (first?.mounted === undefined) return { ...seat, within: [{ builder, key: step.key }, ...(seat.within ?? [])] };
+			const { mounted: _mounted, ...child } = first;
+			return { ...seat, within: [child, ...rest] };
+		});
+		return { ...route, seats };
+	};
+
 	const formBuilt = (path: string, arm: PortableBuildArm, builder: string, slots: readonly PortableSlotRoute[], input: () => Built<B['identifier']>, lead: readonly (readonly [string, Expression])[] = []): Expression => {
 		const shape = shapeOf(builder);
 		const seen = new Set<string>();
@@ -1498,6 +1518,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (seen.has(slot.name)) return fail(`${slot.name} has more than one route`);
 			seen.add(slot.name);
 		}
+		const whole = lead.length > 0 ? undefined : holderRoute(arm, builder, filled);
+		if (whole !== undefined) return slotValue(path, arm, whole, input());
 		const branch = branchRoutes(builder, arm, filled);
 		const takers = new Map(
 			filled.flatMap((route) => {
@@ -1795,8 +1817,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...(foldNames.length === 0
 							? []
 							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
-						...(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].some((name) => live.has(name))
-							? [valueImport(['decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name)), input.imports.utils)]
+						...(VALUE_HELPERS.some((name) => live.has(name))
+							? [valueImport(VALUE_HELPERS.filter((name) => live.has(name)), input.imports.utils)]
 							: []),
 						...(live.has('isNode')
 							? [
