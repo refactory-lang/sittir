@@ -73,7 +73,7 @@ export namespace MemberExpression {
 }
 ```
 
-The bare builder takes `T.MemberExpression.Config`. Each form's builder returns `T.MemberExpression.Bound`, the same node type a read gives.
+The bare builder takes `T.MemberExpression.Config` and returns `T.MemberExpression.Bound`. Each form's builder returns the form's own `Bound`: the kind's `Bound` with each slot the form sets narrowed to what it sets, so `memberExpression.optional(…)` returns `T.MemberExpression.Optional.Bound`, whose `operator()` is `TSKindId.OptionalChain` (the user, 2026-12-23: "Yes, per form"). It fits wherever the kind is expected. No setter narrows with it, since a slot a form sets has none (the user, 2026-11-15: "Remove the setters altogether - the form 'defines'"). A form has no `Parsed`, `BuildArgs` or `LooseArgs` of its own: a read gives the kind's `Parsed`, and `Parameters<typeof build.memberExpression.optional>` names the arguments.
 
 Every form's config, and the bare builder's, is built from the kind's emitted `Config` (`ConfigFor<…>`), never from the structural `ConfigOf<T.X>`. A preference slot such as `using_declaration`'s `automaticSemicolon` stays in `options`, so `coerceToUsingDeclaration` and the strict builder module's `BuildArgs` row still match the builder.
 
