@@ -8621,6 +8621,10 @@ True when a kind name is a keyword kind in the node map; the test behind every t
 
 The keyword rows of `kindEnumTextEntries` as an emitted `[[text, kindId], …]` literal, or `[]` when the slot declares no keyword arm. It is the table `_keywordOf` searches in a loose resolver; its rows come from `keywordArmTextEntries`, the same rows `seatedKeywordTexts` reads.
 
+### `packages/codegen/src/emitters/factories.ts::takenKeywordEntries`
+
+The keyword texts a slot takes as their own kind where they are given as text: the `keywordArmTextEntries` of a slot stored as a mixed enum, and none otherwise. The loose resolver's keyword table and the portable build table both read it, so the two builds take the same texts.
+
 ### `packages/codegen/src/emitters/factories.ts::keywordArmTextEntries`
 
 The slot's keyword-arm rows: `kindEnumTextEntries` filtered to `keyword`. The single source for both the loose keyword extraction table and the strict keyword-text check.
