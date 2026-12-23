@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { cpus, tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,7 +26,6 @@ function run(host, program, args = [], input = '', status = 0) {
   if (result.error) throw result.error
   assert.equal(result.status, status, [host, program, ...args, result.signal, result.stderr.slice(0, 700)].join(' '))
   if (!status) assert.equal(result.stderr, '')
-  if (host === 'launcher') assert(!readdirSync(temp).some(name => name.startsWith('sittir-run-')))
   return { ms: Number(ms.toFixed(2)), stdout: result.stdout, stderr: result.stderr }
 }
 
@@ -59,15 +58,16 @@ function compare() {
   const report = {
     system: { platform: process.platform, arch: process.arch, cpu: cpus()[0].model },
     binaryBytes: {}, compat: {}, lifetime: {}, cliCasesPerStorage: fixtures.length,
-    cliMs: {}, emptyCacheAotMs: [], medians: {}, samples: []
+    cliMs: {}, emptyCacheMs: {}, medians: {}, samples: []
   }
-  const runtimes = ['node', 'bun', 'aot']
-  const targets = [...runtimes, 'launcher']
-  for (const host of ['launcher', 'aot']) report.binaryBytes[host] = statSync(join(out, 'expose-' + host)).size
+  const executables = ['bytecode', 'aot']
+  const runtimes = ['node', 'bun', ...executables]
+  const targets = [...runtimes]
+  for (const host of executables) report.binaryBytes[host] = statSync(join(out, 'expose-' + host)).size
   for (const host of runtimes) {
     report.compat[host] = JSON.parse(run(host, 'compat').stdout)
     assert.deepEqual(report.compat[host], report.compat.node, host + ' compatibility')
-    const args = host === 'aot' ? ['--embedded'] : []
+    const args = executables.includes(host) ? ['--embedded'] : []
     report.lifetime[host] = JSON.parse(run(host, 'lifetime', args).stdout)
     assert(report.lifetime[host].ok)
   }
@@ -82,12 +82,16 @@ function compare() {
     targets.push(targets.shift())
   }
   for (const host of targets) report.medians[host] = { cliMs: median(report.cliMs[host]) }
+  for (const host of executables) report.emptyCacheMs[host] = []
   for (let i = 0; i < 11; ++i) {
-    rmSync(temp, { recursive: true })
-    mkdirSync(temp)
-    report.emptyCacheAotMs.push(cli('aot', 'arena', fixtures[0]))
+    for (const host of executables) {
+      rmSync(temp, { recursive: true })
+      mkdirSync(temp)
+      report.emptyCacheMs[host].push(cli(host, 'arena', fixtures[0]))
+    }
+    executables.reverse()
   }
-  report.medians.aot.emptyCacheMs = median(report.emptyCacheAotMs)
+  for (const host of executables) report.medians[host].emptyCacheMs = median(report.emptyCacheMs[host])
   for (let i = 0; i < 5; ++i) {
     for (const mode of i % 2 ? [...storage].reverse() : storage) {
       for (const host of runtimes) {
