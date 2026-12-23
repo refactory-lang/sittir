@@ -1,36 +1,15 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const typescriptGrammarShape = {
 	name: 'typescript',
 	rules: {
 		program: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'hash_bang_line'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'hash_bang_line' }, { type: 'BLANK' }] },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
-		hash_bang_line: {
-			type: 'PATTERN',
-			value: '#!.*'
-		},
+		hash_bang_line: { type: 'PATTERN', value: '#!.*' },
 		export_statement: {
 			type: 'CHOICE',
 			members: [
@@ -40,62 +19,35 @@ export const typescriptGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'export'
-								},
+								{ type: 'STRING', value: 'export' },
 								{
 									type: 'CHOICE',
 									members: [
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: '*'
-												},
-												{
-													type: 'SYMBOL',
-													name: '_from_clause'
-												}
+												{ type: 'STRING', value: '*' },
+												{ type: 'SYMBOL', name: '_from_clause' }
 											]
 										},
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'namespace_export'
-												},
-												{
-													type: 'SYMBOL',
-													name: '_from_clause'
-												}
+												{ type: 'SYMBOL', name: 'namespace_export' },
+												{ type: 'SYMBOL', name: '_from_clause' }
 											]
 										},
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'export_clause'
-												},
-												{
-													type: 'SYMBOL',
-													name: '_from_clause'
-												}
+												{ type: 'SYMBOL', name: 'export_clause' },
+												{ type: 'SYMBOL', name: '_from_clause' }
 											]
 										},
-										{
-											type: 'SYMBOL',
-											name: 'export_clause'
-										}
+										{ type: 'SYMBOL', name: 'export_clause' }
 									]
 								},
-								{
-									type: 'SYMBOL',
-									name: '_semicolon'
-								}
+								{ type: 'SYMBOL', name: '_semicolon' }
 							]
 						},
 						{
@@ -103,63 +55,26 @@ export const typescriptGrammarShape = {
 							members: [
 								{
 									type: 'REPEAT',
-									content: {
-										type: 'FIELD',
-										name: 'decorator',
-										content: {
-											type: 'SYMBOL',
-											name: 'decorator'
-										}
-									}
+									content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 								},
-								{
-									type: 'STRING',
-									value: 'export'
-								},
+								{ type: 'STRING', value: 'export' },
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'FIELD',
-											name: 'declaration',
-											content: {
-												type: 'SYMBOL',
-												name: 'declaration'
-											}
-										},
+										{ type: 'FIELD', name: 'declaration', content: { type: 'SYMBOL', name: 'declaration' } },
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: 'default'
-												},
+												{ type: 'STRING', value: 'default' },
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'FIELD',
-															name: 'declaration',
-															content: {
-																type: 'SYMBOL',
-																name: 'declaration'
-															}
-														},
+														{ type: 'FIELD', name: 'declaration', content: { type: 'SYMBOL', name: 'declaration' } },
 														{
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'FIELD',
-																	name: 'value',
-																	content: {
-																		type: 'SYMBOL',
-																		name: 'expression'
-																	}
-																},
-																{
-																	type: 'SYMBOL',
-																	name: '_semicolon'
-																}
+																{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } },
+																{ type: 'SYMBOL', name: '_semicolon' }
 															]
 														}
 													]
@@ -175,80 +90,30 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'export'
-						},
-						{
-							type: 'STRING',
-							value: 'type'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'export_clause'
-						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_from_clause'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						{
-							type: 'SYMBOL',
-							name: '_semicolon'
-						}
+						{ type: 'STRING', value: 'export' },
+						{ type: 'STRING', value: 'type' },
+						{ type: 'SYMBOL', name: 'export_clause' },
+						{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_from_clause' }, { type: 'BLANK' }] },
+						{ type: 'SYMBOL', name: '_semicolon' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'export'
-						},
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'SYMBOL',
-							name: 'expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_semicolon'
-						}
+						{ type: 'STRING', value: 'export' },
+						{ type: 'STRING', value: '=' },
+						{ type: 'SYMBOL', name: 'expression' },
+						{ type: 'SYMBOL', name: '_semicolon' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'export'
-						},
-						{
-							type: 'STRING',
-							value: 'as'
-						},
-						{
-							type: 'STRING',
-							value: 'namespace'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_semicolon'
-						}
+						{ type: 'STRING', value: 'export' },
+						{ type: 'STRING', value: 'as' },
+						{ type: 'STRING', value: 'namespace' },
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: '_semicolon' }
 					]
 				}
 			]
@@ -256,76 +121,39 @@ export const typescriptGrammarShape = {
 		namespace_export: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_module_export_name'
-				}
+				{ type: 'STRING', value: '*' },
+				{ type: 'STRING', value: 'as' },
+				{ type: 'SYMBOL', name: '_module_export_name' }
 			]
 		},
 		export_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'export_specifier'
-								},
+								{ type: 'SYMBOL', name: 'export_specifier' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: 'export_specifier'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: 'export_specifier' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		export_specifier: {
@@ -337,55 +165,28 @@ export const typescriptGrammarShape = {
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'type'
-								},
-								{
-									type: 'STRING',
-									value: 'typeof'
-								}
+								{ type: 'STRING', value: 'type' },
+								{ type: 'STRING', value: 'typeof' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: '_module_export_name'
-							}
-						},
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_module_export_name' } },
 						{
 							type: 'CHOICE',
 							members: [
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: 'as'
-										},
-										{
-											type: 'FIELD',
-											name: 'alias',
-											content: {
-												type: 'SYMBOL',
-												name: '_module_export_name'
-											}
-										}
+										{ type: 'STRING', value: 'as' },
+										{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: '_module_export_name' } }
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					]
@@ -395,14 +196,8 @@ export const typescriptGrammarShape = {
 		_module_export_name: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'string'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: 'string' }
 			]
 		},
 		declaration: {
@@ -411,103 +206,40 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'function_declaration'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'generator_function_declaration'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'class_declaration'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'lexical_declaration'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'variable_declaration'
-						}
+						{ type: 'SYMBOL', name: 'function_declaration' },
+						{ type: 'SYMBOL', name: 'generator_function_declaration' },
+						{ type: 'SYMBOL', name: 'class_declaration' },
+						{ type: 'SYMBOL', name: 'lexical_declaration' },
+						{ type: 'SYMBOL', name: 'variable_declaration' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'function_signature'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'abstract_class_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'module'
-				},
-				{
-					type: 'PREC',
-					value: 'declaration',
-					content: {
-						type: 'SYMBOL',
-						name: 'internal_module'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_alias_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'enum_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'interface_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'import_alias'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'ambient_declaration'
-				}
+				{ type: 'SYMBOL', name: 'function_signature' },
+				{ type: 'SYMBOL', name: 'abstract_class_declaration' },
+				{ type: 'SYMBOL', name: 'module' },
+				{ type: 'PREC', value: 'declaration', content: { type: 'SYMBOL', name: 'internal_module' } },
+				{ type: 'SYMBOL', name: 'type_alias_declaration' },
+				{ type: 'SYMBOL', name: 'enum_declaration' },
+				{ type: 'SYMBOL', name: 'interface_declaration' },
+				{ type: 'SYMBOL', name: 'import_alias' },
+				{ type: 'SYMBOL', name: 'ambient_declaration' }
 			]
 		},
-		import: {
-			type: 'TOKEN',
-			content: {
-				type: 'STRING',
-				value: 'import'
-			}
-		},
+		import: { type: 'TOKEN', content: { type: 'STRING', value: 'import' } },
 		import_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'import'
-				},
+				{ type: 'STRING', value: 'import' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'type'
-								},
-								{
-									type: 'STRING',
-									value: 'typeof'
-								}
+								{ type: 'STRING', value: 'type' },
+								{ type: 'STRING', value: 'typeof' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -516,94 +248,44 @@ export const typescriptGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'import_clause'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_from_clause'
-								}
+								{ type: 'SYMBOL', name: 'import_clause' },
+								{ type: 'SYMBOL', name: '_from_clause' }
 							]
 						},
-						{
-							type: 'SYMBOL',
-							name: 'import_require_clause'
-						},
-						{
-							type: 'FIELD',
-							name: 'source',
-							content: {
-								type: 'SYMBOL',
-								name: 'string'
-							}
-						}
+						{ type: 'SYMBOL', name: 'import_require_clause' },
+						{ type: 'FIELD', name: 'source', content: { type: 'SYMBOL', name: 'string' } }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_attribute'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'import_attribute' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		import_clause: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'namespace_import'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'named_imports'
-				},
+				{ type: 'SYMBOL', name: 'namespace_import' },
+				{ type: 'SYMBOL', name: 'named_imports' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_import_identifier'
-						},
+						{ type: 'SYMBOL', name: '_import_identifier' },
 						{
 							type: 'CHOICE',
 							members: [
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
+										{ type: 'STRING', value: ',' },
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'namespace_import'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'named_imports'
-												}
+												{ type: 'SYMBOL', name: 'namespace_import' },
+												{ type: 'SYMBOL', name: 'named_imports' }
 											]
 										}
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					]
@@ -613,93 +295,46 @@ export const typescriptGrammarShape = {
 		_from_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'from'
-				},
-				{
-					type: 'FIELD',
-					name: 'source',
-					content: {
-						type: 'SYMBOL',
-						name: 'string'
-					}
-				}
+				{ type: 'STRING', value: 'from' },
+				{ type: 'FIELD', name: 'source', content: { type: 'SYMBOL', name: 'string' } }
 			]
 		},
 		namespace_import: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
-				{
-					type: 'STRING',
-					value: 'as'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'STRING', value: '*' },
+				{ type: 'STRING', value: 'as' },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		named_imports: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'import_specifier'
-								},
+								{ type: 'SYMBOL', name: 'import_specifier' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: 'import_specifier'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: 'import_specifier' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		import_specifier: {
@@ -711,32 +346,17 @@ export const typescriptGrammarShape = {
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'type'
-								},
-								{
-									type: 'STRING',
-									value: 'typeof'
-								}
+								{ type: 'STRING', value: 'type' },
+								{ type: 'STRING', value: 'typeof' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: '_import_identifier'
-							}
-						},
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_import_identifier' } },
 						{
 							type: 'SEQ',
 							members: [
@@ -746,34 +366,13 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_module_export_name'
-											},
-											{
-												type: 'ALIAS',
-												content: {
-													type: 'STRING',
-													value: 'type'
-												},
-												named: true,
-												value: 'identifier'
-											}
+											{ type: 'SYMBOL', name: '_module_export_name' },
+											{ type: 'ALIAS', content: { type: 'STRING', value: 'type' }, named: true, value: 'identifier' }
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: 'as'
-								},
-								{
-									type: 'FIELD',
-									name: 'alias',
-									content: {
-										type: 'SYMBOL',
-										name: '_import_identifier'
-									}
-								}
+								{ type: 'STRING', value: 'as' },
+								{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: '_import_identifier' } }
 							]
 						}
 					]
@@ -786,156 +385,66 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'with'
-						},
-						{
-							type: 'STRING',
-							value: 'assert'
-						}
+						{ type: 'STRING', value: 'with' },
+						{ type: 'STRING', value: 'assert' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'object'
-				}
+				{ type: 'SYMBOL', name: 'object' }
 			]
 		},
 		statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'export_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'import_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'debugger_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'statement_block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'if_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'switch_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'for_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'for_in_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'while_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'do_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'try_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'with_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'break_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'continue_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'return_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'throw_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'empty_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'labeled_statement'
-				}
+				{ type: 'SYMBOL', name: 'export_statement' },
+				{ type: 'SYMBOL', name: 'import_statement' },
+				{ type: 'SYMBOL', name: 'debugger_statement' },
+				{ type: 'SYMBOL', name: 'expression_statement' },
+				{ type: 'SYMBOL', name: 'declaration' },
+				{ type: 'SYMBOL', name: 'statement_block' },
+				{ type: 'SYMBOL', name: 'if_statement' },
+				{ type: 'SYMBOL', name: 'switch_statement' },
+				{ type: 'SYMBOL', name: 'for_statement' },
+				{ type: 'SYMBOL', name: 'for_in_statement' },
+				{ type: 'SYMBOL', name: 'while_statement' },
+				{ type: 'SYMBOL', name: 'do_statement' },
+				{ type: 'SYMBOL', name: 'try_statement' },
+				{ type: 'SYMBOL', name: 'with_statement' },
+				{ type: 'SYMBOL', name: 'break_statement' },
+				{ type: 'SYMBOL', name: 'continue_statement' },
+				{ type: 'SYMBOL', name: 'return_statement' },
+				{ type: 'SYMBOL', name: 'throw_statement' },
+				{ type: 'SYMBOL', name: 'empty_statement' },
+				{ type: 'SYMBOL', name: 'labeled_statement' }
 			]
 		},
 		expression_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expressions'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_expressions' },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		variable_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'var'
-				},
+				{ type: 'STRING', value: 'var' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'variable_declarator'
-						},
+						{ type: 'SYMBOL', name: 'variable_declarator' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'variable_declarator'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'variable_declarator' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		lexical_declaration: {
@@ -947,46 +456,28 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'let'
-							},
-							{
-								type: 'STRING',
-								value: 'const'
-							}
+							{ type: 'STRING', value: 'let' },
+							{ type: 'STRING', value: 'const' }
 						]
 					}
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'variable_declarator'
-						},
+						{ type: 'SYMBOL', name: 'variable_declarator' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'variable_declarator'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'variable_declarator' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		variable_declarator: {
@@ -1001,45 +492,17 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_destructuring_pattern'
-									}
+									{ type: 'SYMBOL', name: 'identifier' },
+									{ type: 'SYMBOL', name: '_destructuring_pattern' }
 								]
 							}
 						},
 						{
 							type: 'FIELD',
 							name: 'type',
-							content: {
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'type_annotation'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_initializer'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 					]
 				},
 				{
@@ -1048,26 +511,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'name',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								}
-							},
-							{
-								type: 'STRING',
-								value: '!'
-							},
-							{
-								type: 'FIELD',
-								name: 'type',
-								content: {
-									type: 'SYMBOL',
-									name: 'type_annotation'
-								}
-							}
+							{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+							{ type: 'STRING', value: '!' },
+							{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type_annotation' } }
 						]
 					}
 				}
@@ -1079,47 +525,18 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '{'
-					},
-					{
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '}'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_automatic_semicolon'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'STRING', value: '{' },
+					{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } },
+					{ type: 'STRING', value: '}' },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] }
 				]
 			}
 		},
 		else_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'else'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'statement'
-				}
+				{ type: 'STRING', value: 'else' },
+				{ type: 'SYMBOL', name: 'statement' }
 			]
 		},
 		if_statement: {
@@ -1128,40 +545,14 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'if'
-					},
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: 'parenthesized_expression'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					},
+					{ type: 'STRING', value: 'if' },
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'statement' } },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'alternative',
-								content: {
-									type: 'SYMBOL',
-									name: 'else_clause'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'else_clause' } },
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -1170,39 +561,16 @@ export const typescriptGrammarShape = {
 		switch_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'switch'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'switch_body'
-					}
-				}
+				{ type: 'STRING', value: 'switch' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'switch_body' } }
 			]
 		},
 		for_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: 'for' },
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1212,42 +580,19 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'lexical_declaration'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'variable_declaration'
-									}
+									{ type: 'SYMBOL', name: 'lexical_declaration' },
+									{ type: 'SYMBOL', name: 'variable_declaration' }
 								]
 							}
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'initializer',
-									content: {
-										type: 'SYMBOL',
-										name: '_expressions'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'FIELD', name: 'initializer', content: { type: 'SYMBOL', name: '_expressions' } },
+								{ type: 'STRING', value: ';' }
 							]
 						},
-						{
-							type: 'FIELD',
-							name: 'initializer',
-							content: {
-								type: 'SYMBOL',
-								name: 'empty_statement'
-							}
-						}
+						{ type: 'FIELD', name: 'initializer', content: { type: 'SYMBOL', name: 'empty_statement' } }
 					]
 				},
 				{
@@ -1259,93 +604,36 @@ export const typescriptGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_expressions'
-									},
-									{
-										type: 'STRING',
-										value: ';'
-									}
+									{ type: 'SYMBOL', name: '_expressions' },
+									{ type: 'STRING', value: ';' }
 								]
 							},
-							{
-								type: 'SYMBOL',
-								name: 'empty_statement'
-							}
+							{ type: 'SYMBOL', name: 'empty_statement' }
 						]
 					}
 				},
 				{
 					type: 'FIELD',
 					name: 'increment',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expressions'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expressions' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: ')' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		for_in_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'await'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_for_header'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: 'for' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'await' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_for_header' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		_for_header: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -1355,57 +643,27 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_lhs_expression'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'parenthesized_expression'
-									}
+									{ type: 'SYMBOL', name: '_lhs_expression' },
+									{ type: 'SYMBOL', name: 'parenthesized_expression' }
 								]
 							}
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'kind',
-									content: {
-										type: 'STRING',
-										value: 'var'
-									}
-								},
+								{ type: 'FIELD', name: 'kind', content: { type: 'STRING', value: 'var' } },
 								{
 									type: 'FIELD',
 									name: 'left',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_destructuring_pattern'
-											}
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_destructuring_pattern' }
 										]
 									}
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: '_initializer'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 							]
 						},
 						{
@@ -1417,14 +675,8 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: 'let'
-											},
-											{
-												type: 'STRING',
-												value: 'const'
-											}
+											{ type: 'STRING', value: 'let' },
+											{ type: 'STRING', value: 'const' }
 										]
 									}
 								},
@@ -1434,29 +686,12 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_destructuring_pattern'
-											}
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_destructuring_pattern' }
 										]
 									}
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: '_automatic_semicolon'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] }
 							]
 						}
 					]
@@ -1467,54 +702,21 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'in'
-							},
-							{
-								type: 'STRING',
-								value: 'of'
-							}
+							{ type: 'STRING', value: 'in' },
+							{ type: 'STRING', value: 'of' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: '_expressions'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expressions' } },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		while_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'while'
-				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: 'while' },
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		do_statement: {
@@ -1523,90 +725,31 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'do'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					},
-					{
-						type: 'STRING',
-						value: 'while'
-					},
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: 'parenthesized_expression'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_semicolon'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'STRING', value: 'do' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } },
+					{ type: 'STRING', value: 'while' },
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_semicolon' }, { type: 'BLANK' }] }
 				]
 			}
 		},
 		try_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement_block'
-					}
-				},
+				{ type: 'STRING', value: 'try' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'handler',
-							content: {
-								type: 'SYMBOL',
-								name: 'catch_clause'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'handler', content: { type: 'SYMBOL', name: 'catch_clause' } },
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'finalizer',
-							content: {
-								type: 'SYMBOL',
-								name: 'finally_clause'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'finalizer', content: { type: 'SYMBOL', name: 'finally_clause' } },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -1614,35 +757,15 @@ export const typescriptGrammarShape = {
 		with_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'with'
-				},
-				{
-					type: 'FIELD',
-					name: 'object',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: 'with' },
+				{ type: 'FIELD', name: 'object', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		break_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'break'
-				},
+				{ type: 'STRING', value: 'break' },
 				{
 					type: 'FIELD',
 					name: 'label',
@@ -1651,32 +774,21 @@ export const typescriptGrammarShape = {
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								content: { type: 'SYMBOL', name: 'identifier' },
 								named: true,
 								value: 'statement_identifier'
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		continue_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'continue'
-				},
+				{ type: 'STRING', value: 'continue' },
 				{
 					type: 'FIELD',
 					name: 'label',
@@ -1685,84 +797,41 @@ export const typescriptGrammarShape = {
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								content: { type: 'SYMBOL', name: 'identifier' },
 								named: true,
 								value: 'statement_identifier'
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		debugger_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'debugger'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'STRING', value: 'debugger' },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		return_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'return'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_expressions'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'STRING', value: 'return' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expressions' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		throw_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'throw'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expressions'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'STRING', value: 'throw' },
+				{ type: 'SYMBOL', name: '_expressions' },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
-		empty_statement: {
-			type: 'STRING',
-			value: ';'
-		},
+		empty_statement: { type: 'STRING', value: ';' },
 		labeled_statement: {
 			type: 'PREC_DYNAMIC',
 			value: -1,
@@ -1777,331 +846,147 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_reserved_identifier'
-									}
+									{ type: 'SYMBOL', name: 'identifier' },
+									{ type: 'SYMBOL', name: '_reserved_identifier' }
 								]
 							},
 							named: true,
 							value: 'statement_identifier'
 						}
 					},
-					{
-						type: 'STRING',
-						value: ':'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					}
+					{ type: 'STRING', value: ':' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 				]
 			}
 		},
 		switch_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'switch_case'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'switch_default'
-							}
+							{ type: 'SYMBOL', name: 'switch_case' },
+							{ type: 'SYMBOL', name: 'switch_default' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		switch_case: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'case'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expressions'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					}
-				}
+				{ type: 'STRING', value: 'case' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expressions' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'body', content: { type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } } }
 			]
 		},
 		switch_default: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'default'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					}
-				}
+				{ type: 'STRING', value: 'default' },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'body', content: { type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } } }
 			]
 		},
 		catch_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'catch'
-				},
+				{ type: 'STRING', value: 'catch' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '('
-								},
+								{ type: 'STRING', value: '(' },
 								{
 									type: 'FIELD',
 									name: 'parameter',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_destructuring_pattern'
-											}
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_destructuring_pattern' }
 										]
 									}
 								},
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'FIELD',
-											name: 'type',
-											content: {
-												type: 'SYMBOL',
-												name: 'type_annotation'
-											}
-										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type_annotation' } },
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'STRING',
-									value: ')'
-								}
+								{ type: 'STRING', value: ')' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement_block'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 			]
 		},
 		finally_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'finally'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement_block'
-					}
-				}
+				{ type: 'STRING', value: 'finally' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 			]
 		},
 		parenthesized_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
+								{ type: 'SYMBOL', name: 'expression' },
 								{
 									type: 'FIELD',
 									name: 'type',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'type_annotation'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 								}
 							]
 						},
-						{
-							type: 'SYMBOL',
-							name: 'sequence_expression'
-						}
+						{ type: 'SYMBOL', name: 'sequence_expression' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		_expressions: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'sequence_expression'
-				}
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'SYMBOL', name: 'sequence_expression' }
 			]
 		},
 		expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'as_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'satisfies_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'instantiation_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'internal_module'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_assertion'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'primary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'assignment_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'augmented_assignment_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'await_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'unary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'binary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'ternary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'update_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'new_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'yield_expression'
-				}
+				{ type: 'SYMBOL', name: 'as_expression' },
+				{ type: 'SYMBOL', name: 'satisfies_expression' },
+				{ type: 'SYMBOL', name: 'instantiation_expression' },
+				{ type: 'SYMBOL', name: 'internal_module' },
+				{ type: 'SYMBOL', name: 'type_assertion' },
+				{ type: 'SYMBOL', name: 'primary_expression' },
+				{ type: 'SYMBOL', name: 'assignment_expression' },
+				{ type: 'SYMBOL', name: 'augmented_assignment_expression' },
+				{ type: 'SYMBOL', name: 'await_expression' },
+				{ type: 'SYMBOL', name: 'unary_expression' },
+				{ type: 'SYMBOL', name: 'binary_expression' },
+				{ type: 'SYMBOL', name: 'ternary_expression' },
+				{ type: 'SYMBOL', name: 'update_expression' },
+				{ type: 'SYMBOL', name: 'new_expression' },
+				{ type: 'SYMBOL', name: 'yield_expression' }
 			]
 		},
 		primary_expression: {
@@ -2110,105 +995,36 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'subscript_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'member_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'parenthesized_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_identifier'
-						},
+						{ type: 'SYMBOL', name: 'subscript_expression' },
+						{ type: 'SYMBOL', name: 'member_expression' },
+						{ type: 'SYMBOL', name: 'parenthesized_expression' },
+						{ type: 'SYMBOL', name: '_identifier' },
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							},
+							content: { type: 'SYMBOL', name: '_reserved_identifier' },
 							named: true,
 							value: 'identifier'
 						},
-						{
-							type: 'SYMBOL',
-							name: 'this'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'super'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'number'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'string'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'template_string'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'regex'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'true'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'false'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'null'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'object'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'array'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'function_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'arrow_function'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'generator_function'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'class'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'meta_property'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'call_expression'
-						}
+						{ type: 'SYMBOL', name: 'this' },
+						{ type: 'SYMBOL', name: 'super' },
+						{ type: 'SYMBOL', name: 'number' },
+						{ type: 'SYMBOL', name: 'string' },
+						{ type: 'SYMBOL', name: 'template_string' },
+						{ type: 'SYMBOL', name: 'regex' },
+						{ type: 'SYMBOL', name: 'true' },
+						{ type: 'SYMBOL', name: 'false' },
+						{ type: 'SYMBOL', name: 'null' },
+						{ type: 'SYMBOL', name: 'object' },
+						{ type: 'SYMBOL', name: 'array' },
+						{ type: 'SYMBOL', name: 'function_expression' },
+						{ type: 'SYMBOL', name: 'arrow_function' },
+						{ type: 'SYMBOL', name: 'generator_function' },
+						{ type: 'SYMBOL', name: 'class' },
+						{ type: 'SYMBOL', name: 'meta_property' },
+						{ type: 'SYMBOL', name: 'call_expression' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'non_null_expression'
-				}
+				{ type: 'SYMBOL', name: 'non_null_expression' }
 			]
 		},
 		yield_expression: {
@@ -2217,38 +1033,18 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'yield'
-					},
+					{ type: 'STRING', value: 'yield' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '*'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'expression'
-									}
+									{ type: 'STRING', value: '*' },
+									{ type: 'SYMBOL', name: 'expression' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'expression'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'expression' }, { type: 'BLANK' }] }
 						]
 					}
 				]
@@ -2260,10 +1056,7 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '{'
-					},
+					{ type: 'STRING', value: '{' },
 					{
 						type: 'CHOICE',
 						members: [
@@ -2276,31 +1069,16 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'pair'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'spread_element'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'method_definition'
-													},
+													{ type: 'SYMBOL', name: 'pair' },
+													{ type: 'SYMBOL', name: 'spread_element' },
+													{ type: 'SYMBOL', name: 'method_definition' },
 													{
 														type: 'ALIAS',
 														content: {
 															type: 'CHOICE',
 															members: [
-																{
-																	type: 'SYMBOL',
-																	name: 'identifier'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: '_reserved_identifier'
-																}
+																{ type: 'SYMBOL', name: 'identifier' },
+																{ type: 'SYMBOL', name: '_reserved_identifier' }
 															]
 														},
 														named: true,
@@ -2308,9 +1086,7 @@ export const typescriptGrammarShape = {
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
 									{
@@ -2318,41 +1094,23 @@ export const typescriptGrammarShape = {
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: ','
-												},
+												{ type: 'STRING', value: ',' },
 												{
 													type: 'CHOICE',
 													members: [
 														{
 															type: 'CHOICE',
 															members: [
-																{
-																	type: 'SYMBOL',
-																	name: 'pair'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: 'spread_element'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: 'method_definition'
-																},
+																{ type: 'SYMBOL', name: 'pair' },
+																{ type: 'SYMBOL', name: 'spread_element' },
+																{ type: 'SYMBOL', name: 'method_definition' },
 																{
 																	type: 'ALIAS',
 																	content: {
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'SYMBOL',
-																				name: 'identifier'
-																			},
-																			{
-																				type: 'SYMBOL',
-																				name: '_reserved_identifier'
-																			}
+																			{ type: 'SYMBOL', name: 'identifier' },
+																			{ type: 'SYMBOL', name: '_reserved_identifier' }
 																		]
 																	},
 																	named: true,
@@ -2360,9 +1118,7 @@ export const typescriptGrammarShape = {
 																}
 															]
 														},
-														{
-															type: 'BLANK'
-														}
+														{ type: 'BLANK' }
 													]
 												}
 											]
@@ -2370,15 +1126,10 @@ export const typescriptGrammarShape = {
 									}
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '}'
-					}
+					{ type: 'STRING', value: '}' }
 				]
 			}
 		},
@@ -2388,10 +1139,7 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '{'
-					},
+					{ type: 'STRING', value: '{' },
 					{
 						type: 'CHOICE',
 						members: [
@@ -2404,31 +1152,16 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'pair_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'rest_pattern'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'object_assignment_pattern'
-													},
+													{ type: 'SYMBOL', name: 'pair_pattern' },
+													{ type: 'SYMBOL', name: 'rest_pattern' },
+													{ type: 'SYMBOL', name: 'object_assignment_pattern' },
 													{
 														type: 'ALIAS',
 														content: {
 															type: 'CHOICE',
 															members: [
-																{
-																	type: 'SYMBOL',
-																	name: 'identifier'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: '_reserved_identifier'
-																}
+																{ type: 'SYMBOL', name: 'identifier' },
+																{ type: 'SYMBOL', name: '_reserved_identifier' }
 															]
 														},
 														named: true,
@@ -2436,9 +1169,7 @@ export const typescriptGrammarShape = {
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
 									{
@@ -2446,41 +1177,23 @@ export const typescriptGrammarShape = {
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: ','
-												},
+												{ type: 'STRING', value: ',' },
 												{
 													type: 'CHOICE',
 													members: [
 														{
 															type: 'CHOICE',
 															members: [
-																{
-																	type: 'SYMBOL',
-																	name: 'pair_pattern'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: 'rest_pattern'
-																},
-																{
-																	type: 'SYMBOL',
-																	name: 'object_assignment_pattern'
-																},
+																{ type: 'SYMBOL', name: 'pair_pattern' },
+																{ type: 'SYMBOL', name: 'rest_pattern' },
+																{ type: 'SYMBOL', name: 'object_assignment_pattern' },
 																{
 																	type: 'ALIAS',
 																	content: {
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'SYMBOL',
-																				name: 'identifier'
-																			},
-																			{
-																				type: 'SYMBOL',
-																				name: '_reserved_identifier'
-																			}
+																			{ type: 'SYMBOL', name: 'identifier' },
+																			{ type: 'SYMBOL', name: '_reserved_identifier' }
 																		]
 																	},
 																	named: true,
@@ -2488,9 +1201,7 @@ export const typescriptGrammarShape = {
 																}
 															]
 														},
-														{
-															type: 'BLANK'
-														}
+														{ type: 'BLANK' }
 													]
 												}
 											]
@@ -2498,41 +1209,19 @@ export const typescriptGrammarShape = {
 									}
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '}'
-					}
+					{ type: 'STRING', value: '}' }
 				]
 			}
 		},
 		assignment_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: 'pattern'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				}
+				{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'pattern' } },
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 			]
 		},
 		object_assignment_pattern: {
@@ -2549,47 +1238,25 @@ export const typescriptGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_reserved_identifier'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'identifier'
-										}
+										{ type: 'SYMBOL', name: '_reserved_identifier' },
+										{ type: 'SYMBOL', name: 'identifier' }
 									]
 								},
 								named: true,
 								value: 'shorthand_property_identifier_pattern'
 							},
-							{
-								type: 'SYMBOL',
-								name: '_destructuring_pattern'
-							}
+							{ type: 'SYMBOL', name: '_destructuring_pattern' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 			]
 		},
 		array: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -2602,19 +1269,11 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'expression'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'spread_element'
-												}
+												{ type: 'SYMBOL', name: 'expression' },
+												{ type: 'SYMBOL', name: 'spread_element' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
@@ -2622,29 +1281,18 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'expression'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'spread_element'
-															}
+															{ type: 'SYMBOL', name: 'expression' },
+															{ type: 'SYMBOL', name: 'spread_element' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											}
 										]
@@ -2652,24 +1300,16 @@ export const typescriptGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		array_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -2682,19 +1322,11 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'pattern'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'assignment_pattern'
-												}
+												{ type: 'SYMBOL', name: 'pattern' },
+												{ type: 'SYMBOL', name: 'assignment_pattern' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
@@ -2702,29 +1334,18 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'pattern'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'assignment_pattern'
-															}
+															{ type: 'SYMBOL', name: 'pattern' },
+															{ type: 'SYMBOL', name: 'assignment_pattern' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											}
 										]
@@ -2732,119 +1353,56 @@ export const typescriptGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		_jsx_element: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'jsx_element'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_self_closing_element'
-				}
+				{ type: 'SYMBOL', name: 'jsx_element' },
+				{ type: 'SYMBOL', name: 'jsx_self_closing_element' }
 			]
 		},
 		jsx_element: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'open_tag',
-					content: {
-						type: 'SYMBOL',
-						name: 'jsx_opening_element'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_jsx_child'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'close_tag',
-					content: {
-						type: 'SYMBOL',
-						name: 'jsx_closing_element'
-					}
-				}
+				{ type: 'FIELD', name: 'open_tag', content: { type: 'SYMBOL', name: 'jsx_opening_element' } },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_jsx_child' } },
+				{ type: 'FIELD', name: 'close_tag', content: { type: 'SYMBOL', name: 'jsx_closing_element' } }
 			]
 		},
-		html_character_reference: {
-			type: 'PATTERN',
-			value: '&(#([xX][0-9a-fA-F]{1,6}|[0-9]{1,5})|[A-Za-z]{1,30});'
-		},
+		html_character_reference: { type: 'PATTERN', value: '&(#([xX][0-9a-fA-F]{1,6}|[0-9]{1,5})|[A-Za-z]{1,30});' },
 		jsx_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'sequence_expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'spread_element'
-								}
+								{ type: 'SYMBOL', name: 'expression' },
+								{ type: 'SYMBOL', name: 'sequence_expression' },
+								{ type: 'SYMBOL', name: 'spread_element' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_jsx_child: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'jsx_text'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'html_character_reference'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_jsx_element'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_expression'
-				}
+				{ type: 'SYMBOL', name: 'jsx_text' },
+				{ type: 'SYMBOL', name: 'html_character_reference' },
+				{ type: 'SYMBOL', name: '_jsx_element' },
+				{ type: 'SYMBOL', name: 'jsx_expression' }
 			]
 		},
 		jsx_opening_element: {
@@ -2853,37 +1411,17 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_jsx_start_opening_element'
-					},
-					{
-						type: 'STRING',
-						value: '>'
-					}
+					{ type: 'SYMBOL', name: '_jsx_start_opening_element' },
+					{ type: 'STRING', value: '>' }
 				]
 			}
 		},
-		jsx_identifier: {
-			type: 'PATTERN',
-			value: '[a-zA-Z_$][a-zA-Z\\d_$]*-[a-zA-Z\\d_$\\-]*'
-		},
+		jsx_identifier: { type: 'PATTERN', value: '[a-zA-Z_$][a-zA-Z\\d_$]*-[a-zA-Z\\d_$\\-]*' },
 		_jsx_identifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'jsx_identifier'
-					},
-					named: true,
-					value: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'jsx_identifier' }, named: true, value: 'identifier' },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		nested_identifier: {
@@ -2898,35 +1436,23 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								{ type: 'SYMBOL', name: 'identifier' },
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'nested_identifier'
-									},
+									content: { type: 'SYMBOL', name: 'nested_identifier' },
 									named: true,
 									value: 'member_expression'
 								}
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
+					{ type: 'STRING', value: '.' },
 					{
 						type: 'FIELD',
 						name: 'property',
 						content: {
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
+							content: { type: 'SYMBOL', name: 'identifier' },
 							named: true,
 							value: 'property_identifier'
 						}
@@ -2937,69 +1463,36 @@ export const typescriptGrammarShape = {
 		jsx_namespace_name: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_jsx_identifier'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_jsx_identifier'
-				}
+				{ type: 'SYMBOL', name: '_jsx_identifier' },
+				{ type: 'STRING', value: ':' },
+				{ type: 'SYMBOL', name: '_jsx_identifier' }
 			]
 		},
 		_jsx_element_name: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_jsx_identifier'
-				},
+				{ type: 'SYMBOL', name: '_jsx_identifier' },
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'nested_identifier'
-					},
+					content: { type: 'SYMBOL', name: 'nested_identifier' },
 					named: true,
 					value: 'member_expression'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_namespace_name'
-				}
+				{ type: 'SYMBOL', name: 'jsx_namespace_name' }
 			]
 		},
 		jsx_closing_element: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '</'
-				},
+				{ type: 'STRING', value: '</' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: '_jsx_element_name'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_jsx_element_name' } },
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		jsx_self_closing_element: {
@@ -3008,28 +1501,16 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_jsx_start_opening_element'
-					},
-					{
-						type: 'STRING',
-						value: '/>'
-					}
+					{ type: 'SYMBOL', name: '_jsx_start_opening_element' },
+					{ type: 'STRING', value: '/>' }
 				]
 			}
 		},
 		_jsx_attribute: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'jsx_attribute'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_expression'
-				}
+				{ type: 'SYMBOL', name: 'jsx_attribute' },
+				{ type: 'SYMBOL', name: 'jsx_expression' }
 			]
 		},
 		_jsx_attribute_name: {
@@ -3037,45 +1518,28 @@ export const typescriptGrammarShape = {
 			members: [
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_jsx_identifier'
-					},
+					content: { type: 'SYMBOL', name: '_jsx_identifier' },
 					named: true,
 					value: 'property_identifier'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_namespace_name'
-				}
+				{ type: 'SYMBOL', name: 'jsx_namespace_name' }
 			]
 		},
 		jsx_attribute: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_jsx_attribute_name'
-				},
+				{ type: 'SYMBOL', name: '_jsx_attribute_name' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'SYMBOL',
-									name: '_jsx_attribute_value'
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'SYMBOL', name: '_jsx_attribute_value' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -3086,10 +1550,7 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '"'
-						},
+						{ type: 'STRING', value: '"' },
 						{
 							type: 'REPEAT',
 							content: {
@@ -3097,33 +1558,21 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'unescaped_double_jsx_string_fragment'
-										},
+										content: { type: 'SYMBOL', name: 'unescaped_double_jsx_string_fragment' },
 										named: true,
 										value: 'string_fragment'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'html_character_reference'
-									}
+									{ type: 'SYMBOL', name: 'html_character_reference' }
 								]
 							}
 						},
-						{
-							type: 'STRING',
-							value: '"'
-						}
+						{ type: 'STRING', value: '"' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: "'"
-						},
+						{ type: 'STRING', value: "'" },
 						{
 							type: 'REPEAT',
 							content: {
@@ -3131,70 +1580,33 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'unescaped_single_jsx_string_fragment'
-										},
+										content: { type: 'SYMBOL', name: 'unescaped_single_jsx_string_fragment' },
 										named: true,
 										value: 'string_fragment'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'html_character_reference'
-									}
+									{ type: 'SYMBOL', name: 'html_character_reference' }
 								]
 							}
 						},
-						{
-							type: 'STRING',
-							value: "'"
-						}
+						{ type: 'STRING', value: "'" }
 					]
 				}
 			]
 		},
 		unescaped_double_jsx_string_fragment: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 1,
-				content: {
-					type: 'PATTERN',
-					value: '([^"&]|&[^#A-Za-z])+'
-				}
-			}
+			content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '([^"&]|&[^#A-Za-z])+' } }
 		},
 		unescaped_single_jsx_string_fragment: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 1,
-				content: {
-					type: 'PATTERN',
-					value: "([^'&]|&[^#A-Za-z])+"
-				}
-			}
+			content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: "([^'&]|&[^#A-Za-z])+" } }
 		},
 		_jsx_attribute_value: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_jsx_string'
-					},
-					named: true,
-					value: 'string'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'jsx_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_jsx_element'
-				}
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: '_jsx_string' }, named: true, value: 'string' },
+				{ type: 'SYMBOL', name: 'jsx_expression' },
+				{ type: 'SYMBOL', name: '_jsx_element' }
 			]
 		},
 		class: {
@@ -3205,71 +1617,21 @@ export const typescriptGrammarShape = {
 				members: [
 					{
 						type: 'REPEAT',
-						content: {
-							type: 'FIELD',
-							name: 'decorator',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator'
-							}
-						}
+						content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 					},
-					{
-						type: 'STRING',
-						value: 'class'
-					},
+					{ type: 'STRING', value: 'class' },
 					{
 						type: 'FIELD',
 						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_type_identifier' }, { type: 'BLANK' }] }
 					},
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_heritage'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'class_body'
-						}
-					}
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'class_heritage' }, { type: 'BLANK' }] },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'class_body' } }
 				]
 			}
 		},
@@ -3281,75 +1643,18 @@ export const typescriptGrammarShape = {
 				members: [
 					{
 						type: 'REPEAT',
-						content: {
-							type: 'FIELD',
-							name: 'decorator',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator'
-							}
-						}
+						content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 					},
-					{
-						type: 'STRING',
-						value: 'class'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_identifier'
-						}
-					},
+					{ type: 'STRING', value: 'class' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_heritage'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'class_body'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_automatic_semicolon'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'class_heritage' }, { type: 'BLANK' }] },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'class_body' } },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] }
 				]
 			}
 		},
@@ -3359,28 +1664,11 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'extends_clause'
-						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'implements_clause'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						{ type: 'SYMBOL', name: 'extends_clause' },
+						{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'implements_clause' }, { type: 'BLANK' }] }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'implements_clause'
-				}
+				{ type: 'SYMBOL', name: 'implements_clause' }
 			]
 		},
 		function_expression: {
@@ -3389,50 +1677,15 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'function'
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: 'function' },
 					{
 						type: 'FIELD',
 						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'identifier' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'SYMBOL',
-						name: '_call_signature'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement_block'
-						}
-					}
+					{ type: 'SYMBOL', name: '_call_signature' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 				]
 			}
 		},
@@ -3442,54 +1695,12 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'function'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: 'identifier'
-						}
-					},
-					{
-						type: 'SYMBOL',
-						name: '_call_signature'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement_block'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_automatic_semicolon'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: 'function' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+					{ type: 'SYMBOL', name: '_call_signature' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] }
 				]
 			}
 		},
@@ -3499,54 +1710,16 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'function'
-					},
-					{
-						type: 'STRING',
-						value: '*'
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: 'function' },
+					{ type: 'STRING', value: '*' },
 					{
 						type: 'FIELD',
 						name: 'name',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'identifier' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'SYMBOL',
-						name: '_call_signature'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement_block'
-						}
-					}
+					{ type: 'SYMBOL', name: '_call_signature' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 				]
 			}
 		},
@@ -3556,76 +1729,20 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'function'
-					},
-					{
-						type: 'STRING',
-						value: '*'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: 'identifier'
-						}
-					},
-					{
-						type: 'SYMBOL',
-						name: '_call_signature'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement_block'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_automatic_semicolon'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: 'function' },
+					{ type: 'STRING', value: '*' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+					{ type: 'SYMBOL', name: '_call_signature' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] }
 				]
 			}
 		},
 		arrow_function: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'async'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
@@ -3637,44 +1754,26 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: '_reserved_identifier'
-										},
+										content: { type: 'SYMBOL', name: '_reserved_identifier' },
 										named: true,
 										value: 'identifier'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'identifier'
-									}
+									{ type: 'SYMBOL', name: 'identifier' }
 								]
 							}
 						},
-						{
-							type: 'SYMBOL',
-							name: '_call_signature'
-						}
+						{ type: 'SYMBOL', name: '_call_signature' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '=>'
-				},
+				{ type: 'STRING', value: '=>' },
 				{
 					type: 'FIELD',
 					name: 'body',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'statement_block'
-							}
+							{ type: 'SYMBOL', name: 'expression' },
+							{ type: 'SYMBOL', name: 'statement_block' }
 						]
 					}
 				}
@@ -3686,27 +1785,9 @@ export const typescriptGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'formal_parameters'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
 				{
 					type: 'FIELD',
 					name: 'return_type',
@@ -3716,23 +1797,12 @@ export const typescriptGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'type_annotation'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'asserts_annotation'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type_predicate_annotation'
-									}
+									{ type: 'SYMBOL', name: 'type_annotation' },
+									{ type: 'SYMBOL', name: 'asserts_annotation' },
+									{ type: 'SYMBOL', name: 'type_predicate_annotation' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				}
@@ -3741,20 +1811,11 @@ export const typescriptGrammarShape = {
 		_formal_parameter: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'required_parameter'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'optional_parameter'
-				}
+				{ type: 'SYMBOL', name: 'required_parameter' },
+				{ type: 'SYMBOL', name: 'optional_parameter' }
 			]
 		},
-		optional_chain: {
-			type: 'STRING',
-			value: '?.'
-		},
+		optional_chain: { type: 'STRING', value: '?.' },
 		call_expression: {
 			type: 'CHOICE',
 			members: [
@@ -3770,41 +1831,17 @@ export const typescriptGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'import'
-										}
+										{ type: 'SYMBOL', name: 'expression' },
+										{ type: 'SYMBOL', name: 'import' }
 									]
 								}
 							},
 							{
 								type: 'FIELD',
 								name: 'type_arguments',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'type_arguments'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 							},
-							{
-								type: 'FIELD',
-								name: 'arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'arguments'
-								}
-							}
+							{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 						]
 					}
 				},
@@ -3820,25 +1857,12 @@ export const typescriptGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'primary_expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'new_expression'
-										}
+										{ type: 'SYMBOL', name: 'primary_expression' },
+										{ type: 'SYMBOL', name: 'new_expression' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'template_string'
-								}
-							}
+							{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'template_string' } }
 						]
 					}
 				},
@@ -3848,42 +1872,14 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'function',
-								content: {
-									type: 'SYMBOL',
-									name: 'primary_expression'
-								}
-							},
-							{
-								type: 'STRING',
-								value: '?.'
-							},
+							{ type: 'FIELD', name: 'function', content: { type: 'SYMBOL', name: 'primary_expression' } },
+							{ type: 'STRING', value: '?.' },
 							{
 								type: 'FIELD',
 								name: 'type_arguments',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'type_arguments'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 							},
-							{
-								type: 'FIELD',
-								name: 'arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'arguments'
-								}
-							}
+							{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 						]
 					}
 				}
@@ -3895,49 +1891,17 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'new'
-					},
-					{
-						type: 'FIELD',
-						name: 'constructor',
-						content: {
-							type: 'SYMBOL',
-							name: 'primary_expression'
-						}
-					},
+					{ type: 'STRING', value: 'new' },
+					{ type: 'FIELD', name: 'constructor', content: { type: 'SYMBOL', name: 'primary_expression' } },
 					{
 						type: 'FIELD',
 						name: 'type_arguments',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_arguments'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 					},
 					{
 						type: 'FIELD',
 						name: 'arguments',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'arguments'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'arguments' }, { type: 'BLANK' }] }
 					}
 				]
 			}
@@ -3948,14 +1912,8 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'await'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					}
+					{ type: 'STRING', value: 'await' },
+					{ type: 'SYMBOL', name: 'expression' }
 				]
 			}
 		},
@@ -3971,36 +1929,17 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'primary_expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'import'
-								}
+								{ type: 'SYMBOL', name: 'expression' },
+								{ type: 'SYMBOL', name: 'primary_expression' },
+								{ type: 'SYMBOL', name: 'import' }
 							]
 						}
 					},
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '.'
-							},
-							{
-								type: 'FIELD',
-								name: 'optional_chain',
-								content: {
-									type: 'SYMBOL',
-									name: 'optional_chain'
-								}
-							}
+							{ type: 'STRING', value: '.' },
+							{ type: 'FIELD', name: 'optional_chain', content: { type: 'SYMBOL', name: 'optional_chain' } }
 						]
 					},
 					{
@@ -4009,16 +1948,10 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'private_property_identifier'
-								},
+								{ type: 'SYMBOL', name: 'private_property_identifier' },
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
+									content: { type: 'SYMBOL', name: 'identifier' },
 									named: true,
 									value: 'property_identifier'
 								}
@@ -4040,49 +1973,21 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'primary_expression'
-								}
+								{ type: 'SYMBOL', name: 'expression' },
+								{ type: 'SYMBOL', name: 'primary_expression' }
 							]
 						}
 					},
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'optional_chain',
-								content: {
-									type: 'SYMBOL',
-									name: 'optional_chain'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'optional_chain', content: { type: 'SYMBOL', name: 'optional_chain' } },
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '['
-					},
-					{
-						type: 'FIELD',
-						name: 'index',
-						content: {
-							type: 'SYMBOL',
-							name: '_expressions'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					}
+					{ type: 'STRING', value: '[' },
+					{ type: 'FIELD', name: 'index', content: { type: 'SYMBOL', name: '_expressions' } },
+					{ type: 'STRING', value: ']' }
 				]
 			}
 		},
@@ -4092,37 +1997,19 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'member_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'subscript_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_identifier'
-						},
+						{ type: 'SYMBOL', name: 'member_expression' },
+						{ type: 'SYMBOL', name: 'subscript_expression' },
+						{ type: 'SYMBOL', name: '_identifier' },
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							},
+							content: { type: 'SYMBOL', name: '_reserved_identifier' },
 							named: true,
 							value: 'identifier'
 						},
-						{
-							type: 'SYMBOL',
-							name: '_destructuring_pattern'
-						}
+						{ type: 'SYMBOL', name: '_destructuring_pattern' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'non_null_expression'
-				}
+				{ type: 'SYMBOL', name: 'non_null_expression' }
 			]
 		},
 		assignment_expression: {
@@ -4131,47 +2018,20 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'using'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'using' }, { type: 'BLANK' }] },
 					{
 						type: 'FIELD',
 						name: 'left',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'parenthesized_expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_lhs_expression'
-								}
+								{ type: 'SYMBOL', name: 'parenthesized_expression' },
+								{ type: 'SYMBOL', name: '_lhs_expression' }
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '='
-					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'STRING', value: '=' },
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
@@ -4181,37 +2041,19 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'member_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'subscript_expression'
-						},
+						{ type: 'SYMBOL', name: 'member_expression' },
+						{ type: 'SYMBOL', name: 'subscript_expression' },
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							},
+							content: { type: 'SYMBOL', name: '_reserved_identifier' },
 							named: true,
 							value: 'identifier'
 						},
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'parenthesized_expression'
-						}
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: 'parenthesized_expression' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'non_null_expression'
-				}
+				{ type: 'SYMBOL', name: 'non_null_expression' }
 			]
 		},
 		augmented_assignment_expression: {
@@ -4220,135 +2062,54 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: '_augmented_assignment_lhs'
-						}
-					},
+					{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_augmented_assignment_lhs' } },
 					{
 						type: 'FIELD',
 						name: 'operator',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '+='
-								},
-								{
-									type: 'STRING',
-									value: '-='
-								},
-								{
-									type: 'STRING',
-									value: '*='
-								},
-								{
-									type: 'STRING',
-									value: '/='
-								},
-								{
-									type: 'STRING',
-									value: '%='
-								},
-								{
-									type: 'STRING',
-									value: '^='
-								},
-								{
-									type: 'STRING',
-									value: '&='
-								},
-								{
-									type: 'STRING',
-									value: '|='
-								},
-								{
-									type: 'STRING',
-									value: '>>='
-								},
-								{
-									type: 'STRING',
-									value: '>>>='
-								},
-								{
-									type: 'STRING',
-									value: '<<='
-								},
-								{
-									type: 'STRING',
-									value: '**='
-								},
-								{
-									type: 'STRING',
-									value: '&&='
-								},
-								{
-									type: 'STRING',
-									value: '||='
-								},
-								{
-									type: 'STRING',
-									value: '??='
-								}
+								{ type: 'STRING', value: '+=' },
+								{ type: 'STRING', value: '-=' },
+								{ type: 'STRING', value: '*=' },
+								{ type: 'STRING', value: '/=' },
+								{ type: 'STRING', value: '%=' },
+								{ type: 'STRING', value: '^=' },
+								{ type: 'STRING', value: '&=' },
+								{ type: 'STRING', value: '|=' },
+								{ type: 'STRING', value: '>>=' },
+								{ type: 'STRING', value: '>>>=' },
+								{ type: 'STRING', value: '<<=' },
+								{ type: 'STRING', value: '**=' },
+								{ type: 'STRING', value: '&&=' },
+								{ type: 'STRING', value: '||=' },
+								{ type: 'STRING', value: '??=' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
 		_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } }
 			]
 		},
 		_destructuring_pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'object_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_pattern'
-				}
+				{ type: 'SYMBOL', name: 'object_pattern' },
+				{ type: 'SYMBOL', name: 'array_pattern' }
 			]
 		},
 		spread_element: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '...'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				}
+				{ type: 'STRING', value: '...' },
+				{ type: 'SYMBOL', name: 'expression' }
 			]
 		},
 		ternary_expression: {
@@ -4357,43 +2118,11 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
-					{
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_ternary_qmark'
-						},
-						named: false,
-						value: '?'
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ':'
-					},
-					{
-						type: 'FIELD',
-						name: 'alternative',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'expression' } },
+					{ type: 'ALIAS', content: { type: 'SYMBOL', name: '_ternary_qmark' }, named: false, value: '?' },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'expression' } },
+					{ type: 'STRING', value: ':' },
+					{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
@@ -4406,30 +2135,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4439,30 +2147,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '||'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '||' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4472,30 +2159,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4505,30 +2171,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>>>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>>>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4538,30 +2183,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<<'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<<' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4571,30 +2195,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4604,30 +2207,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '^'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '^' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4637,30 +2219,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '|'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '|' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4670,30 +2231,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '+'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '+' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4703,30 +2243,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '-'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '-' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4736,30 +2255,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '*'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '*' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4769,30 +2267,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '/'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '/' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4802,30 +2279,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '%'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '%' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4835,30 +2291,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '**'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '**' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4868,30 +2303,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4901,30 +2315,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4934,30 +2327,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '=='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '==' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -4967,30 +2339,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '==='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '===' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5000,30 +2351,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '!='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '!=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5033,30 +2363,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '!=='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '!==' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5066,30 +2375,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5099,30 +2387,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5132,30 +2399,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '??'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '??' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5165,30 +2411,9 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: 'instanceof'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: 'instanceof' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -5204,33 +2429,13 @@ export const typescriptGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'private_property_identifier'
-										}
+										{ type: 'SYMBOL', name: 'expression' },
+										{ type: 'SYMBOL', name: 'private_property_identifier' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: 'in'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: 'in' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				}
@@ -5248,45 +2453,17 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '!'
-								},
-								{
-									type: 'STRING',
-									value: '~'
-								},
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'STRING',
-									value: '+'
-								},
-								{
-									type: 'STRING',
-									value: 'typeof'
-								},
-								{
-									type: 'STRING',
-									value: 'void'
-								},
-								{
-									type: 'STRING',
-									value: 'delete'
-								}
+								{ type: 'STRING', value: '!' },
+								{ type: 'STRING', value: '~' },
+								{ type: 'STRING', value: '-' },
+								{ type: 'STRING', value: '+' },
+								{ type: 'STRING', value: 'typeof' },
+								{ type: 'STRING', value: 'void' },
+								{ type: 'STRING', value: 'delete' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'argument',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'FIELD', name: 'argument', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
@@ -5299,28 +2476,15 @@ export const typescriptGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'argument',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
+							{ type: 'FIELD', name: 'argument', content: { type: 'SYMBOL', name: 'expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '++'
-										},
-										{
-											type: 'STRING',
-											value: '--'
-										}
+										{ type: 'STRING', value: '++' },
+										{ type: 'STRING', value: '--' }
 									]
 								}
 							}
@@ -5335,25 +2499,12 @@ export const typescriptGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '++'
-										},
-										{
-											type: 'STRING',
-											value: '--'
-										}
+										{ type: 'STRING', value: '++' },
+										{ type: 'STRING', value: '--' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'argument',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'argument', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				]
@@ -5365,23 +2516,14 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
+					{ type: 'SYMBOL', name: 'expression' },
 					{
 						type: 'REPEAT',
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: ','
-								},
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								}
+								{ type: 'STRING', value: ',' },
+								{ type: 'SYMBOL', name: 'expression' }
 							]
 						}
 					}
@@ -5394,10 +2536,7 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '"'
-						},
+						{ type: 'STRING', value: '"' },
 						{
 							type: 'REPEAT',
 							content: {
@@ -5405,33 +2544,21 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'unescaped_double_string_fragment'
-										},
+										content: { type: 'SYMBOL', name: 'unescaped_double_string_fragment' },
 										named: true,
 										value: 'string_fragment'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'escape_sequence'
-									}
+									{ type: 'SYMBOL', name: 'escape_sequence' }
 								]
 							}
 						},
-						{
-							type: 'STRING',
-							value: '"'
-						}
+						{ type: 'STRING', value: '"' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: "'"
-						},
+						{ type: 'STRING', value: "'" },
 						{
 							type: 'REPEAT',
 							content: {
@@ -5439,86 +2566,42 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'ALIAS',
-										content: {
-											type: 'SYMBOL',
-											name: 'unescaped_single_string_fragment'
-										},
+										content: { type: 'SYMBOL', name: 'unescaped_single_string_fragment' },
 										named: true,
 										value: 'string_fragment'
 									},
-									{
-										type: 'SYMBOL',
-										name: 'escape_sequence'
-									}
+									{ type: 'SYMBOL', name: 'escape_sequence' }
 								]
 							}
 						},
-						{
-							type: 'STRING',
-							value: "'"
-						}
+						{ type: 'STRING', value: "'" }
 					]
 				}
 			]
 		},
 		unescaped_double_string_fragment: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 1,
-				content: {
-					type: 'PATTERN',
-					value: '[^"\\\\\\r\\n]+'
-				}
-			}
+			content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '[^"\\\\\\r\\n]+' } }
 		},
 		unescaped_single_string_fragment: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 1,
-				content: {
-					type: 'PATTERN',
-					value: "[^'\\\\\\r\\n]+"
-				}
-			}
+			content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: "[^'\\\\\\r\\n]+" } }
 		},
 		escape_sequence: {
 			type: 'IMMEDIATE_TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
+					{ type: 'STRING', value: '\\' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[^xu0-7]'
-							},
-							{
-								type: 'PATTERN',
-								value: '[0-7]{1,3}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'x[0-9a-fA-F]{2}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u[0-9a-fA-F]{4}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u\\{[0-9a-fA-F]+\\}'
-							},
-							{
-								type: 'PATTERN',
-								value: '[\\r?][\\n\\u2028\\u2029]'
-							}
+							{ type: 'PATTERN', value: '[^xu0-7]' },
+							{ type: 'PATTERN', value: '[0-7]{1,3}' },
+							{ type: 'PATTERN', value: 'x[0-9a-fA-F]{2}' },
+							{ type: 'PATTERN', value: 'u[0-9a-fA-F]{4}' },
+							{ type: 'PATTERN', value: 'u\\{[0-9a-fA-F]+\\}' },
+							{ type: 'PATTERN', value: '[\\r?][\\n\\u2028\\u2029]' }
 						]
 					}
 				]
@@ -5532,31 +2615,16 @@ export const typescriptGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '//'
-							},
-							{
-								type: 'PATTERN',
-								value: '[^\\r\\n\\u2028\\u2029]*'
-							}
+							{ type: 'STRING', value: '//' },
+							{ type: 'PATTERN', value: '[^\\r\\n\\u2028\\u2029]*' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '/*'
-							},
-							{
-								type: 'PATTERN',
-								value: '[^*]*\\*+([^/*][^*]*\\*+)*'
-							},
-							{
-								type: 'STRING',
-								value: '/'
-							}
+							{ type: 'STRING', value: '/*' },
+							{ type: 'PATTERN', value: '[^*]*\\*+([^/*][^*]*\\*+)*' },
+							{ type: 'STRING', value: '/' }
 						]
 					}
 				]
@@ -5565,10 +2633,7 @@ export const typescriptGrammarShape = {
 		template_string: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '`'
-				},
+				{ type: 'STRING', value: '`' },
 				{
 					type: 'REPEAT',
 					content: {
@@ -5576,87 +2641,37 @@ export const typescriptGrammarShape = {
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_template_chars'
-								},
+								content: { type: 'SYMBOL', name: '_template_chars' },
 								named: true,
 								value: 'string_fragment'
 							},
-							{
-								type: 'SYMBOL',
-								name: 'escape_sequence'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'template_substitution'
-							}
+							{ type: 'SYMBOL', name: 'escape_sequence' },
+							{ type: 'SYMBOL', name: 'template_substitution' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '`'
-				}
+				{ type: 'STRING', value: '`' }
 			]
 		},
 		template_substitution: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '${'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expressions'
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '${' },
+				{ type: 'SYMBOL', name: '_expressions' },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		regex: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '/'
-				},
-				{
-					type: 'FIELD',
-					name: 'pattern',
-					content: {
-						type: 'SYMBOL',
-						name: 'regex_pattern'
-					}
-				},
-				{
-					type: 'IMMEDIATE_TOKEN',
-					content: {
-						type: 'PREC',
-						value: 1,
-						content: {
-							type: 'STRING',
-							value: '/'
-						}
-					}
-				},
+				{ type: 'STRING', value: '/' },
+				{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: 'regex_pattern' } },
+				{ type: 'IMMEDIATE_TOKEN', content: { type: 'PREC', value: 1, content: { type: 'STRING', value: '/' } } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'flags',
-							content: {
-								type: 'SYMBOL',
-								name: 'regex_flags'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'flags', content: { type: 'SYMBOL', name: 'regex_flags' } },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -5674,10 +2689,7 @@ export const typescriptGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '['
-									},
+									{ type: 'STRING', value: '[' },
 									{
 										type: 'REPEAT',
 										content: {
@@ -5686,58 +2698,31 @@ export const typescriptGrammarShape = {
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'STRING',
-															value: '\\'
-														},
-														{
-															type: 'PATTERN',
-															value: '.'
-														}
+														{ type: 'STRING', value: '\\' },
+														{ type: 'PATTERN', value: '.' }
 													]
 												},
-												{
-													type: 'PATTERN',
-													value: '[^\\]\\n\\\\]'
-												}
+												{ type: 'PATTERN', value: '[^\\]\\n\\\\]' }
 											]
 										}
 									},
-									{
-										type: 'STRING',
-										value: ']'
-									}
+									{ type: 'STRING', value: ']' }
 								]
 							},
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '\\'
-									},
-									{
-										type: 'PATTERN',
-										value: '.'
-									}
+									{ type: 'STRING', value: '\\' },
+									{ type: 'PATTERN', value: '.' }
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '[^/\\\\\\[\\n]'
-							}
+							{ type: 'PATTERN', value: '[^/\\\\\\[\\n]' }
 						]
 					}
 				}
 			}
 		},
-		regex_flags: {
-			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PATTERN',
-				value: '[a-z]+'
-			}
-		},
+		regex_flags: { type: 'IMMEDIATE_TOKEN', content: { type: 'PATTERN', value: '[a-z]+' } },
 		number: {
 			type: 'TOKEN',
 			content: {
@@ -5749,20 +2734,11 @@ export const typescriptGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: '0x'
-									},
-									{
-										type: 'STRING',
-										value: '0X'
-									}
+									{ type: 'STRING', value: '0x' },
+									{ type: 'STRING', value: '0X' }
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '[\\da-fA-F](_?[\\da-fA-F])*'
-							}
+							{ type: 'PATTERN', value: '[\\da-fA-F](_?[\\da-fA-F])*' }
 						]
 					},
 					{
@@ -5774,78 +2750,31 @@ export const typescriptGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'STRING',
-																value: '0'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
-													},
-													{
-														type: 'PATTERN',
-														value: '[1-9]'
-													},
+													{ type: 'CHOICE', members: [{ type: 'STRING', value: '0' }, { type: 'BLANK' }] },
+													{ type: 'PATTERN', value: '[1-9]' },
 													{
 														type: 'CHOICE',
 														members: [
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'CHOICE',
-																		members: [
-																			{
-																				type: 'STRING',
-																				value: '_'
-																			},
-																			{
-																				type: 'BLANK'
-																			}
-																		]
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '\\d(_?\\d)*'
-																	}
+																	{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																	{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													}
 												]
 											}
 										]
 									},
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '\\d(_?\\d)*'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									},
+									{ type: 'STRING', value: '.' },
+									{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '\\d(_?\\d)*' }, { type: 'BLANK' }] },
 									{
 										type: 'CHOICE',
 										members: [
@@ -5855,14 +2784,8 @@ export const typescriptGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'e'
-															},
-															{
-																type: 'STRING',
-																value: 'E'
-															}
+															{ type: 'STRING', value: 'e' },
+															{ type: 'STRING', value: 'E' }
 														]
 													},
 													{
@@ -5874,32 +2797,19 @@ export const typescriptGrammarShape = {
 																	{
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'STRING',
-																				value: '-'
-																			},
-																			{
-																				type: 'STRING',
-																				value: '+'
-																			}
+																			{ type: 'STRING', value: '-' },
+																			{ type: 'STRING', value: '+' }
 																		]
 																	},
-																	{
-																		type: 'BLANK'
-																	}
+																	{ type: 'BLANK' }
 																]
 															},
-															{
-																type: 'PATTERN',
-																value: '\\d(_?\\d)*'
-															}
+															{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 														]
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
@@ -5907,14 +2817,8 @@ export const typescriptGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '.'
-									},
-									{
-										type: 'PATTERN',
-										value: '\\d(_?\\d)*'
-									},
+									{ type: 'STRING', value: '.' },
+									{ type: 'PATTERN', value: '\\d(_?\\d)*' },
 									{
 										type: 'CHOICE',
 										members: [
@@ -5924,14 +2828,8 @@ export const typescriptGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'e'
-															},
-															{
-																type: 'STRING',
-																value: 'E'
-															}
+															{ type: 'STRING', value: 'e' },
+															{ type: 'STRING', value: 'E' }
 														]
 													},
 													{
@@ -5943,32 +2841,19 @@ export const typescriptGrammarShape = {
 																	{
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'STRING',
-																				value: '-'
-																			},
-																			{
-																				type: 'STRING',
-																				value: '+'
-																			}
+																			{ type: 'STRING', value: '-' },
+																			{ type: 'STRING', value: '+' }
 																		]
 																	},
-																	{
-																		type: 'BLANK'
-																	}
+																	{ type: 'BLANK' }
 																]
 															},
-															{
-																type: 'PATTERN',
-																value: '\\d(_?\\d)*'
-															}
+															{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 														]
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
@@ -5979,56 +2864,23 @@ export const typescriptGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'STRING',
-																value: '0'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
-													},
-													{
-														type: 'PATTERN',
-														value: '[1-9]'
-													},
+													{ type: 'CHOICE', members: [{ type: 'STRING', value: '0' }, { type: 'BLANK' }] },
+													{ type: 'PATTERN', value: '[1-9]' },
 													{
 														type: 'CHOICE',
 														members: [
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'CHOICE',
-																		members: [
-																			{
-																				type: 'STRING',
-																				value: '_'
-																			},
-																			{
-																				type: 'BLANK'
-																			}
-																		]
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '\\d(_?\\d)*'
-																	}
+																	{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																	{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													}
 												]
@@ -6041,14 +2893,8 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: 'e'
-													},
-													{
-														type: 'STRING',
-														value: 'E'
-													}
+													{ type: 'STRING', value: 'e' },
+													{ type: 'STRING', value: 'E' }
 												]
 											},
 											{
@@ -6060,35 +2906,21 @@ export const typescriptGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '-'
-																	},
-																	{
-																		type: 'STRING',
-																		value: '+'
-																	}
+																	{ type: 'STRING', value: '-' },
+																	{ type: 'STRING', value: '+' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													},
-													{
-														type: 'PATTERN',
-														value: '\\d(_?\\d)*'
-													}
+													{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 												]
 											}
 										]
 									}
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '\\d(_?\\d)*'
-							}
+							{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 						]
 					},
 					{
@@ -6097,20 +2929,11 @@ export const typescriptGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: '0b'
-									},
-									{
-										type: 'STRING',
-										value: '0B'
-									}
+									{ type: 'STRING', value: '0b' },
+									{ type: 'STRING', value: '0B' }
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '[0-1](_?[0-1])*'
-							}
+							{ type: 'PATTERN', value: '[0-1](_?[0-1])*' }
 						]
 					},
 					{
@@ -6119,20 +2942,11 @@ export const typescriptGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: '0o'
-									},
-									{
-										type: 'STRING',
-										value: '0O'
-									}
+									{ type: 'STRING', value: '0o' },
+									{ type: 'STRING', value: '0O' }
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '[0-7](_?[0-7])*'
-							}
+							{ type: 'PATTERN', value: '[0-7](_?[0-7])*' }
 						]
 					},
 					{
@@ -6147,20 +2961,11 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '0x'
-													},
-													{
-														type: 'STRING',
-														value: '0X'
-													}
+													{ type: 'STRING', value: '0x' },
+													{ type: 'STRING', value: '0X' }
 												]
 											},
-											{
-												type: 'PATTERN',
-												value: '[\\da-fA-F](_?[\\da-fA-F])*'
-											}
+											{ type: 'PATTERN', value: '[\\da-fA-F](_?[\\da-fA-F])*' }
 										]
 									},
 									{
@@ -6169,20 +2974,11 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '0b'
-													},
-													{
-														type: 'STRING',
-														value: '0B'
-													}
+													{ type: 'STRING', value: '0b' },
+													{ type: 'STRING', value: '0B' }
 												]
 											},
-											{
-												type: 'PATTERN',
-												value: '[0-1](_?[0-1])*'
-											}
+											{ type: 'PATTERN', value: '[0-1](_?[0-1])*' }
 										]
 									},
 									{
@@ -6191,32 +2987,17 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '0o'
-													},
-													{
-														type: 'STRING',
-														value: '0O'
-													}
+													{ type: 'STRING', value: '0o' },
+													{ type: 'STRING', value: '0O' }
 												]
 											},
-											{
-												type: 'PATTERN',
-												value: '[0-7](_?[0-7])*'
-											}
+											{ type: 'PATTERN', value: '[0-7](_?[0-7])*' }
 										]
 									},
-									{
-										type: 'PATTERN',
-										value: '\\d(_?\\d)*'
-									}
+									{ type: 'PATTERN', value: '\\d(_?\\d)*' }
 								]
 							},
-							{
-								type: 'STRING',
-								value: 'n'
-							}
+							{ type: 'STRING', value: 'n' }
 						]
 					}
 				]
@@ -6225,14 +3006,8 @@ export const typescriptGrammarShape = {
 		_identifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'undefined'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				}
+				{ type: 'SYMBOL', name: 'undefined' },
+				{ type: 'SYMBOL', name: 'identifier' }
 			]
 		},
 		identifier: {
@@ -6261,10 +3036,7 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '#'
-					},
+					{ type: 'STRING', value: '#' },
 					{
 						type: 'PATTERN',
 						value:
@@ -6287,70 +3059,31 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'new'
-						},
-						{
-							type: 'STRING',
-							value: '.'
-						},
-						{
-							type: 'STRING',
-							value: 'target'
-						}
+						{ type: 'STRING', value: 'new' },
+						{ type: 'STRING', value: '.' },
+						{ type: 'STRING', value: 'target' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'import'
-						},
-						{
-							type: 'STRING',
-							value: '.'
-						},
-						{
-							type: 'STRING',
-							value: 'meta'
-						}
+						{ type: 'STRING', value: 'import' },
+						{ type: 'STRING', value: '.' },
+						{ type: 'STRING', value: 'meta' }
 					]
 				}
 			]
 		},
-		this: {
-			type: 'STRING',
-			value: 'this'
-		},
-		super: {
-			type: 'STRING',
-			value: 'super'
-		},
-		true: {
-			type: 'STRING',
-			value: 'true'
-		},
-		false: {
-			type: 'STRING',
-			value: 'false'
-		},
-		null: {
-			type: 'STRING',
-			value: 'null'
-		},
-		undefined: {
-			type: 'STRING',
-			value: 'undefined'
-		},
+		this: { type: 'STRING', value: 'this' },
+		super: { type: 'STRING', value: 'super' },
+		true: { type: 'STRING', value: 'true' },
+		false: { type: 'STRING', value: 'false' },
+		null: { type: 'STRING', value: 'null' },
+		undefined: { type: 'STRING', value: 'undefined' },
 		arguments: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -6363,19 +3096,11 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'expression'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'spread_element'
-												}
+												{ type: 'SYMBOL', name: 'expression' },
+												{ type: 'SYMBOL', name: 'spread_element' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
@@ -6383,29 +3108,18 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'expression'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'spread_element'
-															}
+															{ type: 'SYMBOL', name: 'expression' },
+															{ type: 'SYMBOL', name: 'spread_element' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											}
 										]
@@ -6413,55 +3127,35 @@ export const typescriptGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		decorator: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '@'
-				},
+				{ type: 'STRING', value: '@' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
+						{ type: 'SYMBOL', name: 'identifier' },
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator_member_expression'
-							},
+							content: { type: 'SYMBOL', name: 'decorator_member_expression' },
 							named: true,
 							value: 'member_expression'
 						},
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator_call_expression'
-							},
+							content: { type: 'SYMBOL', name: 'decorator_call_expression' },
 							named: true,
 							value: 'call_expression'
 						},
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator_parenthesized_expression'
-							},
+							content: { type: 'SYMBOL', name: 'decorator_parenthesized_expression' },
 							named: true,
 							value: 'parenthesized_expression'
 						}
@@ -6481,35 +3175,23 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								{ type: 'SYMBOL', name: 'identifier' },
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'decorator_member_expression'
-									},
+									content: { type: 'SYMBOL', name: 'decorator_member_expression' },
 									named: true,
 									value: 'member_expression'
 								}
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
+					{ type: 'STRING', value: '.' },
 					{
 						type: 'FIELD',
 						name: 'property',
 						content: {
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
+							content: { type: 'SYMBOL', name: 'identifier' },
 							named: true,
 							value: 'property_identifier'
 						}
@@ -6529,16 +3211,10 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								{ type: 'SYMBOL', name: 'identifier' },
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'decorator_member_expression'
-									},
+									content: { type: 'SYMBOL', name: 'decorator_member_expression' },
 									named: true,
 									value: 'member_expression'
 								}
@@ -6548,37 +3224,18 @@ export const typescriptGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'type_arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'type_arguments'
-								}
-							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } },
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'FIELD',
-						name: 'arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'arguments'
-						}
-					}
+					{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 				]
 			}
 		},
 		class_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
@@ -6589,109 +3246,52 @@ export const typescriptGrammarShape = {
 								members: [
 									{
 										type: 'REPEAT',
-										content: {
-											type: 'FIELD',
-											name: 'decorator',
-											content: {
-												type: 'SYMBOL',
-												name: 'decorator'
-											}
-										}
+										content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 									},
-									{
-										type: 'SYMBOL',
-										name: 'method_definition'
-									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: '_semicolon'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									{ type: 'SYMBOL', name: 'method_definition' },
+									{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_semicolon' }, { type: 'BLANK' }] }
 								]
 							},
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'method_signature'
-									},
+									{ type: 'SYMBOL', name: 'method_signature' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_function_signature_automatic_semicolon'
-											},
-											{
-												type: 'STRING',
-												value: ','
-											}
+											{ type: 'SYMBOL', name: '_function_signature_automatic_semicolon' },
+											{ type: 'STRING', value: ',' }
 										]
 									}
 								]
 							},
-							{
-								type: 'SYMBOL',
-								name: 'class_static_block'
-							},
+							{ type: 'SYMBOL', name: 'class_static_block' },
 							{
 								type: 'SEQ',
 								members: [
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'abstract_method_signature'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'index_signature'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'method_signature'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'public_field_definition'
-											}
+											{ type: 'SYMBOL', name: 'abstract_method_signature' },
+											{ type: 'SYMBOL', name: 'index_signature' },
+											{ type: 'SYMBOL', name: 'method_signature' },
+											{ type: 'SYMBOL', name: 'public_field_definition' }
 										]
 									},
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_semicolon'
-											},
-											{
-												type: 'STRING',
-												value: ','
-											}
+											{ type: 'SYMBOL', name: '_semicolon' },
+											{ type: 'STRING', value: ',' }
 										]
 									}
 								]
 							},
-							{
-								type: 'STRING',
-								value: ';'
-							}
+							{ type: 'STRING', value: ';' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		field_definition: {
@@ -6699,56 +3299,17 @@ export const typescriptGrammarShape = {
 			members: [
 				{
 					type: 'REPEAT',
-					content: {
-						type: 'FIELD',
-						name: 'decorator',
-						content: {
-							type: 'SYMBOL',
-							name: 'decorator'
-						}
-					}
+					content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'static'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'property',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_initializer'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'property', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 			]
 		},
 		formal_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -6758,80 +3319,34 @@ export const typescriptGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_formal_parameter'
-										},
+										{ type: 'SYMBOL', name: '_formal_parameter' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: ','
-													},
-													{
-														type: 'SYMBOL',
-														name: '_formal_parameter'
-													}
+													{ type: 'STRING', value: ',' },
+													{ type: 'SYMBOL', name: '_formal_parameter' }
 												]
 											}
 										}
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		class_static_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'static'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_automatic_semicolon'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement_block'
-					}
-				}
+				{ type: 'STRING', value: 'static' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_automatic_semicolon' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 			]
 		},
 		pattern: {
@@ -6840,14 +3355,8 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_lhs_expression'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'rest_pattern'
-					}
+					{ type: 'SYMBOL', name: '_lhs_expression' },
+					{ type: 'SYMBOL', name: 'rest_pattern' }
 				]
 			}
 		},
@@ -6857,14 +3366,8 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '...'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_lhs_expression'
-					}
+					{ type: 'STRING', value: '...' },
+					{ type: 'SYMBOL', name: '_lhs_expression' }
 				]
 			}
 		},
@@ -6874,180 +3377,53 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'accessibility_modifier'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'static'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'override_modifier'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'readonly'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'async'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'get'
-									},
-									{
-										type: 'STRING',
-										value: 'set'
-									},
-									{
-										type: 'STRING',
-										value: '*'
-									}
+									{ type: 'STRING', value: 'get' },
+									{ type: 'STRING', value: 'set' },
+									{ type: 'STRING', value: '*' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_property_name'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: '?'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'SYMBOL',
-						name: '_call_signature'
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement_block'
-						}
-					}
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: '?' }, { type: 'BLANK' }] },
+					{ type: 'SYMBOL', name: '_call_signature' },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement_block' } }
 				]
 			}
 		},
 		pair: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'key',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				}
+				{ type: 'FIELD', name: 'key', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } }
 			]
 		},
 		pair_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'key',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
+				{ type: 'FIELD', name: 'key', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'STRING', value: ':' },
 				{
 					type: 'FIELD',
 					name: 'value',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'pattern'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'assignment_pattern'
-							}
+							{ type: 'SYMBOL', name: 'pattern' },
+							{ type: 'SYMBOL', name: 'assignment_pattern' }
 						]
 					}
 				}
@@ -7061,156 +3437,57 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					},
 					named: true,
 					value: 'property_identifier'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'private_property_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'string'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'number'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'computed_property_name'
-				}
+				{ type: 'SYMBOL', name: 'private_property_identifier' },
+				{ type: 'SYMBOL', name: 'string' },
+				{ type: 'SYMBOL', name: 'number' },
+				{ type: 'SYMBOL', name: 'computed_property_name' }
 			]
 		},
 		computed_property_name: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: '[' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		_reserved_identifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'declare'
-				},
-				{
-					type: 'STRING',
-					value: 'namespace'
-				},
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'STRING',
-					value: 'public'
-				},
-				{
-					type: 'STRING',
-					value: 'private'
-				},
-				{
-					type: 'STRING',
-					value: 'protected'
-				},
-				{
-					type: 'STRING',
-					value: 'override'
-				},
-				{
-					type: 'STRING',
-					value: 'readonly'
-				},
-				{
-					type: 'STRING',
-					value: 'module'
-				},
-				{
-					type: 'STRING',
-					value: 'any'
-				},
-				{
-					type: 'STRING',
-					value: 'number'
-				},
-				{
-					type: 'STRING',
-					value: 'boolean'
-				},
-				{
-					type: 'STRING',
-					value: 'string'
-				},
-				{
-					type: 'STRING',
-					value: 'symbol'
-				},
-				{
-					type: 'STRING',
-					value: 'export'
-				},
-				{
-					type: 'STRING',
-					value: 'object'
-				},
-				{
-					type: 'STRING',
-					value: 'new'
-				},
-				{
-					type: 'STRING',
-					value: 'readonly'
-				},
+				{ type: 'STRING', value: 'declare' },
+				{ type: 'STRING', value: 'namespace' },
+				{ type: 'STRING', value: 'type' },
+				{ type: 'STRING', value: 'public' },
+				{ type: 'STRING', value: 'private' },
+				{ type: 'STRING', value: 'protected' },
+				{ type: 'STRING', value: 'override' },
+				{ type: 'STRING', value: 'readonly' },
+				{ type: 'STRING', value: 'module' },
+				{ type: 'STRING', value: 'any' },
+				{ type: 'STRING', value: 'number' },
+				{ type: 'STRING', value: 'boolean' },
+				{ type: 'STRING', value: 'string' },
+				{ type: 'STRING', value: 'symbol' },
+				{ type: 'STRING', value: 'export' },
+				{ type: 'STRING', value: 'object' },
+				{ type: 'STRING', value: 'new' },
+				{ type: 'STRING', value: 'readonly' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'get'
-						},
-						{
-							type: 'STRING',
-							value: 'set'
-						},
-						{
-							type: 'STRING',
-							value: 'async'
-						},
-						{
-							type: 'STRING',
-							value: 'static'
-						},
-						{
-							type: 'STRING',
-							value: 'export'
-						},
-						{
-							type: 'STRING',
-							value: 'let'
-						}
+						{ type: 'STRING', value: 'get' },
+						{ type: 'STRING', value: 'set' },
+						{ type: 'STRING', value: 'async' },
+						{ type: 'STRING', value: 'static' },
+						{ type: 'STRING', value: 'export' },
+						{ type: 'STRING', value: 'let' }
 					]
 				}
 			]
@@ -7218,14 +3495,8 @@ export const typescriptGrammarShape = {
 		_semicolon: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_automatic_semicolon'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'SYMBOL', name: '_automatic_semicolon' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		public_field_definition: {
@@ -7233,14 +3504,7 @@ export const typescriptGrammarShape = {
 			members: [
 				{
 					type: 'REPEAT',
-					content: {
-						type: 'FIELD',
-						name: 'decorator',
-						content: {
-							type: 'SYMBOL',
-							name: 'decorator'
-						}
-					}
+					content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 				},
 				{
 					type: 'CHOICE',
@@ -7251,50 +3515,20 @@ export const typescriptGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: 'declare'
-										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'accessibility_modifier'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										{ type: 'STRING', value: 'declare' },
+										{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] }
 									]
 								},
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'accessibility_modifier'
-										},
-										{
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'STRING',
-													value: 'declare'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										{ type: 'SYMBOL', name: 'accessibility_modifier' },
+										{ type: 'CHOICE', members: [{ type: 'STRING', value: 'declare' }, { type: 'BLANK' }] }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -7303,182 +3537,54 @@ export const typescriptGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'static'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'override_modifier'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'readonly'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+								{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'abstract'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'readonly'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'abstract' }, { type: 'BLANK' }] },
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'readonly'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: 'abstract'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] },
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: 'abstract' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'STRING',
-									value: 'accessor'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						{ type: 'CHOICE', members: [{ type: 'STRING', value: 'accessor' }, { type: 'BLANK' }] }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '?'
-								},
-								{
-									type: 'STRING',
-									value: '!'
-								}
+								{ type: 'STRING', value: '?' },
+								{ type: 'STRING', value: '!' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'FIELD',
 					name: 'type',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_initializer'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 			]
 		},
 		_jsx_start_opening_element: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -7494,14 +3600,8 @@ export const typescriptGrammarShape = {
 											content: {
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_jsx_identifier'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'jsx_namespace_name'
-													}
+													{ type: 'SYMBOL', name: '_jsx_identifier' },
+													{ type: 'SYMBOL', name: 'jsx_namespace_name' }
 												]
 											}
 										},
@@ -7514,16 +3614,10 @@ export const typescriptGrammarShape = {
 													content: {
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'identifier'
-															},
+															{ type: 'SYMBOL', name: 'identifier' },
 															{
 																type: 'ALIAS',
-																content: {
-																	type: 'SYMBOL',
-																	name: 'nested_identifier'
-																},
+																content: { type: 'SYMBOL', name: 'nested_identifier' },
 																named: true,
 																value: 'member_expression'
 															}
@@ -7535,15 +3629,7 @@ export const typescriptGrammarShape = {
 													name: 'type_arguments',
 													content: {
 														type: 'CHOICE',
-														members: [
-															{
-																type: 'SYMBOL',
-																name: 'type_arguments'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
+														members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }]
 													}
 												}
 											]
@@ -7552,20 +3638,11 @@ export const typescriptGrammarShape = {
 								},
 								{
 									type: 'REPEAT',
-									content: {
-										type: 'FIELD',
-										name: 'attribute',
-										content: {
-											type: 'SYMBOL',
-											name: '_jsx_attribute'
-										}
-									}
+									content: { type: 'FIELD', name: 'attribute', content: { type: 'SYMBOL', name: '_jsx_attribute' } }
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -7573,19 +3650,8 @@ export const typescriptGrammarShape = {
 		_import_identifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'STRING',
-						value: 'type'
-					},
-					named: true,
-					value: 'identifier'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'ALIAS', content: { type: 'STRING', value: 'type' }, named: true, value: 'identifier' }
 			]
 		},
 		non_null_expression: {
@@ -7594,255 +3660,75 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					{
-						type: 'STRING',
-						value: '!'
-					}
+					{ type: 'SYMBOL', name: 'expression' },
+					{ type: 'STRING', value: '!' }
 				]
 			}
 		},
 		method_signature: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'accessibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'static'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'override_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'readonly'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'async'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'get'
-								},
-								{
-									type: 'STRING',
-									value: 'set'
-								},
-								{
-									type: 'STRING',
-									value: '*'
-								}
+								{ type: 'STRING', value: 'get' },
+								{ type: 'STRING', value: 'set' },
+								{ type: 'STRING', value: '*' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '?'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_call_signature'
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '?' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_call_signature' }
 			]
 		},
 		abstract_method_signature: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'accessibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'abstract'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'override_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'abstract' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'get'
-								},
-								{
-									type: 'STRING',
-									value: 'set'
-								},
-								{
-									type: 'STRING',
-									value: '*'
-								}
+								{ type: 'STRING', value: 'get' },
+								{ type: 'STRING', value: 'set' },
+								{ type: 'STRING', value: '*' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '?'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_call_signature'
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '?' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_call_signature' }
 			]
 		},
 		function_signature: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'async' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'function' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'SYMBOL', name: '_call_signature' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'async'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'function'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_call_signature'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_semicolon'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_function_signature_automatic_semicolon'
-						}
+						{ type: 'SYMBOL', name: '_semicolon' },
+						{ type: 'SYMBOL', name: '_function_signature_automatic_semicolon' }
 					]
 				}
 			]
@@ -7850,41 +3736,26 @@ export const typescriptGrammarShape = {
 		decorator_parenthesized_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
+						{ type: 'SYMBOL', name: 'identifier' },
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator_member_expression'
-							},
+							content: { type: 'SYMBOL', name: 'decorator_member_expression' },
 							named: true,
 							value: 'member_expression'
 						},
 						{
 							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator_call_expression'
-							},
+							content: { type: 'SYMBOL', name: 'decorator_call_expression' },
 							named: true,
 							value: 'call_expression'
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		type_assertion: {
@@ -7893,14 +3764,8 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'type_arguments'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					}
+					{ type: 'SYMBOL', name: 'type_arguments' },
+					{ type: 'SYMBOL', name: 'expression' }
 				]
 			}
 		},
@@ -7910,25 +3775,13 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					{
-						type: 'STRING',
-						value: 'as'
-					},
+					{ type: 'SYMBOL', name: 'expression' },
+					{ type: 'STRING', value: 'as' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'const'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'type'
-							}
+							{ type: 'STRING', value: 'const' },
+							{ type: 'SYMBOL', name: 'type' }
 						]
 					}
 				]
@@ -7940,18 +3793,9 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					{
-						type: 'STRING',
-						value: 'satisfies'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'type'
-					}
+					{ type: 'SYMBOL', name: 'expression' },
+					{ type: 'STRING', value: 'satisfies' },
+					{ type: 'SYMBOL', name: 'type' }
 				]
 			}
 		},
@@ -7961,81 +3805,37 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					{
-						type: 'FIELD',
-						name: 'type_arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						}
-					}
+					{ type: 'SYMBOL', name: 'expression' },
+					{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 				]
 			}
 		},
 		import_require_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'STRING',
-					value: 'require'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'FIELD',
-					name: 'source',
-					content: {
-						type: 'SYMBOL',
-						name: 'string'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'STRING', value: '=' },
+				{ type: 'STRING', value: 'require' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'FIELD', name: 'source', content: { type: 'SYMBOL', name: 'string' } },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		extends_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extends'
-				},
+				{ type: 'STRING', value: 'extends' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_extends_clause_single'
-						},
+						{ type: 'SYMBOL', name: '_extends_clause_single' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: '_extends_clause_single'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: '_extends_clause_single' }
 								]
 							}
 						}
@@ -8049,29 +3849,11 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
+					{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } },
 					{
 						type: 'FIELD',
 						name: 'type_arguments',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_arguments'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 					}
 				]
 			}
@@ -8079,30 +3861,18 @@ export const typescriptGrammarShape = {
 		implements_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'implements'
-				},
+				{ type: 'STRING', value: 'implements' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type'
-						},
+						{ type: 'SYMBOL', name: 'type' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'type' }
 								]
 							}
 						}
@@ -8113,62 +3883,32 @@ export const typescriptGrammarShape = {
 		ambient_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'declare'
-				},
+				{ type: 'STRING', value: 'declare' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'declaration'
-						},
+						{ type: 'SYMBOL', name: 'declaration' },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'global'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'statement_block'
-								}
+								{ type: 'STRING', value: 'global' },
+								{ type: 'SYMBOL', name: 'statement_block' }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'module'
-								},
-								{
-									type: 'STRING',
-									value: '.'
-								},
+								{ type: 'STRING', value: 'module' },
+								{ type: 'STRING', value: '.' },
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
+									content: { type: 'SYMBOL', name: 'identifier' },
 									named: true,
 									value: 'property_identifier'
 								},
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'type'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_semicolon'
-								}
+								{ type: 'STRING', value: ':' },
+								{ type: 'SYMBOL', name: 'type' },
+								{ type: 'SYMBOL', name: '_semicolon' }
 							]
 						}
 					]
@@ -8183,94 +3923,33 @@ export const typescriptGrammarShape = {
 				members: [
 					{
 						type: 'REPEAT',
-						content: {
-							type: 'FIELD',
-							name: 'decorator',
-							content: {
-								type: 'SYMBOL',
-								name: 'decorator'
-							}
-						}
+						content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 					},
-					{
-						type: 'STRING',
-						value: 'abstract'
-					},
-					{
-						type: 'STRING',
-						value: 'class'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_identifier'
-						}
-					},
+					{ type: 'STRING', value: 'abstract' },
+					{ type: 'STRING', value: 'class' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_heritage'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'class_body'
-						}
-					}
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'class_heritage' }, { type: 'BLANK' }] },
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'class_body' } }
 				]
 			}
 		},
 		module: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'module'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_module'
-				}
+				{ type: 'STRING', value: 'module' },
+				{ type: 'SYMBOL', name: '_module' }
 			]
 		},
 		internal_module: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'namespace'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_module'
-				}
+				{ type: 'STRING', value: 'namespace' },
+				{ type: 'SYMBOL', name: '_module' }
 			]
 		},
 		_module: {
@@ -8285,36 +3964,16 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'string'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'nested_identifier'
-								}
+								{ type: 'SYMBOL', name: 'string' },
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: 'nested_identifier' }
 							]
 						}
 					},
 					{
 						type: 'FIELD',
 						name: 'body',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'statement_block'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_block' }, { type: 'BLANK' }] }
 					}
 				]
 			}
@@ -8322,35 +3981,17 @@ export const typescriptGrammarShape = {
 		import_alias: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'import'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'STRING',
-					value: '='
-				},
+				{ type: 'STRING', value: 'import' },
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'STRING', value: '=' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'nested_identifier'
-						}
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: 'nested_identifier' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		nested_type_identifier: {
@@ -8365,84 +4006,33 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'nested_identifier'
-								}
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: 'nested_identifier' }
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_identifier'
-						}
-					}
+					{ type: 'STRING', value: '.' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } }
 				]
 			}
 		},
 		interface_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'interface'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'STRING', value: 'interface' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'extends_type_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'extends_type_clause' }, { type: 'BLANK' }] },
 				{
 					type: 'FIELD',
 					name: 'body',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: 'object_type'
-						},
+						content: { type: 'SYMBOL', name: 'object_type' },
 						named: true,
 						value: 'interface_body'
 					}
@@ -8452,10 +4042,7 @@ export const typescriptGrammarShape = {
 		extends_type_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extends'
-				},
+				{ type: 'STRING', value: 'extends' },
 				{
 					type: 'SEQ',
 					members: [
@@ -8465,18 +4052,9 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_type_identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'nested_type_identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'generic_type'
-									}
+									{ type: 'SYMBOL', name: '_type_identifier' },
+									{ type: 'SYMBOL', name: 'nested_type_identifier' },
+									{ type: 'SYMBOL', name: 'generic_type' }
 								]
 							}
 						},
@@ -8485,28 +4063,16 @@ export const typescriptGrammarShape = {
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
+									{ type: 'STRING', value: ',' },
 									{
 										type: 'FIELD',
 										name: 'type',
 										content: {
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: '_type_identifier'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'nested_type_identifier'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'generic_type'
-												}
+												{ type: 'SYMBOL', name: '_type_identifier' },
+												{ type: 'SYMBOL', name: 'nested_type_identifier' },
+												{ type: 'SYMBOL', name: 'generic_type' }
 											]
 										}
 									}
@@ -8520,47 +4086,16 @@ export const typescriptGrammarShape = {
 		enum_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'const'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'enum'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'enum_body'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'const' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'enum' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'enum_body' } }
 			]
 		},
 		enum_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -8573,18 +4108,8 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'FIELD',
-													name: 'name',
-													content: {
-														type: 'SYMBOL',
-														name: '_property_name'
-													}
-												},
-												{
-													type: 'SYMBOL',
-													name: 'enum_assignment'
-												}
+												{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+												{ type: 'SYMBOL', name: 'enum_assignment' }
 											]
 										},
 										{
@@ -8592,25 +4117,12 @@ export const typescriptGrammarShape = {
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: ','
-													},
+													{ type: 'STRING', value: ',' },
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'FIELD',
-																name: 'name',
-																content: {
-																	type: 'SYMBOL',
-																	name: '_property_name'
-																}
-															},
-															{
-																type: 'SYMBOL',
-																name: 'enum_assignment'
-															}
+															{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+															{ type: 'SYMBOL', name: 'enum_assignment' }
 														]
 													}
 												]
@@ -8618,194 +4130,69 @@ export const typescriptGrammarShape = {
 										}
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		enum_assignment: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_initializer'
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'SYMBOL', name: '_initializer' }
 			]
 		},
 		type_alias_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'STRING', value: 'type' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_semicolon'
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'type' } },
+				{ type: 'SYMBOL', name: '_semicolon' }
 			]
 		},
 		accessibility_modifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'public'
-				},
-				{
-					type: 'STRING',
-					value: 'private'
-				},
-				{
-					type: 'STRING',
-					value: 'protected'
-				}
+				{ type: 'STRING', value: 'public' },
+				{ type: 'STRING', value: 'private' },
+				{ type: 'STRING', value: 'protected' }
 			]
 		},
-		override_modifier: {
-			type: 'STRING',
-			value: 'override'
-		},
+		override_modifier: { type: 'STRING', value: 'override' },
 		required_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_parameter_name'
-				},
+				{ type: 'SYMBOL', name: '_parameter_name' },
 				{
 					type: 'FIELD',
 					name: 'type',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_initializer'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 			]
 		},
 		optional_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_parameter_name'
-				},
-				{
-					type: 'STRING',
-					value: '?'
-				},
+				{ type: 'SYMBOL', name: '_parameter_name' },
+				{ type: 'STRING', value: '?' },
 				{
 					type: 'FIELD',
 					name: 'type',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_initializer'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_initializer' }, { type: 'BLANK' }] }
 			]
 		},
 		_parameter_name: {
@@ -8813,65 +4200,19 @@ export const typescriptGrammarShape = {
 			members: [
 				{
 					type: 'REPEAT',
-					content: {
-						type: 'FIELD',
-						name: 'decorator',
-						content: {
-							type: 'SYMBOL',
-							name: 'decorator'
-						}
-					}
+					content: { type: 'FIELD', name: 'decorator', content: { type: 'SYMBOL', name: 'decorator' } }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'accessibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'override_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'readonly'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] },
 				{
 					type: 'FIELD',
 					name: 'pattern',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'pattern'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							}
+							{ type: 'SYMBOL', name: 'pattern' },
+							{ type: 'SYMBOL', name: 'this' }
 						]
 					}
 				}
@@ -8880,53 +4221,29 @@ export const typescriptGrammarShape = {
 		omitting_type_annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '-?:'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: '-?:' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		adding_type_annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '+?:'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: '+?:' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		opting_type_annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '?:'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: '?:' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		type_annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		_type_query_member_expression_in_type_annotation: {
@@ -8938,51 +4255,33 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'import'
-							},
+							{ type: 'SYMBOL', name: 'import' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression_in_type_annotation'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression_in_type_annotation' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_call_expression_in_type_annotation'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_call_expression_in_type_annotation' },
 								named: true,
 								value: 'call_expression'
 							}
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
+				{ type: 'STRING', value: '.' },
 				{
 					type: 'FIELD',
 					name: 'property',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'private_property_identifier'
-							},
+							{ type: 'SYMBOL', name: 'private_property_identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								content: { type: 'SYMBOL', name: 'identifier' },
 								named: true,
 								value: 'property_identifier'
 							}
@@ -9000,54 +4299,29 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'import'
-							},
+							{ type: 'SYMBOL', name: 'import' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression_in_type_annotation'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression_in_type_annotation' },
 								named: true,
 								value: 'member_expression'
 							}
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'arguments'
-					}
-				}
+				{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 			]
 		},
 		asserts: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'asserts'
-				},
+				{ type: 'STRING', value: 'asserts' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_predicate'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'this'
-						}
+						{ type: 'SYMBOL', name: 'type_predicate' },
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: 'this' }
 					]
 				}
 			]
@@ -9058,14 +4332,8 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: ':'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'asserts'
-						}
+						{ type: 'STRING', value: ':' },
+						{ type: 'SYMBOL', name: 'asserts' }
 					]
 				}
 			]
@@ -9073,35 +4341,17 @@ export const typescriptGrammarShape = {
 		type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'primary_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'readonly_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'constructor_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'infer_type'
-				},
+				{ type: 'SYMBOL', name: 'primary_type' },
+				{ type: 'SYMBOL', name: 'function_type' },
+				{ type: 'SYMBOL', name: 'readonly_type' },
+				{ type: 'SYMBOL', name: 'constructor_type' },
+				{ type: 'SYMBOL', name: 'infer_type' },
 				{
 					type: 'PREC',
 					value: -1,
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_query_member_expression_in_type_annotation'
-						},
+						content: { type: 'SYMBOL', name: '_type_query_member_expression_in_type_annotation' },
 						named: true,
 						value: 'member_expression'
 					}
@@ -9111,10 +4361,7 @@ export const typescriptGrammarShape = {
 					value: -1,
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: '_type_query_call_expression_in_type_annotation'
-						},
+						content: { type: 'SYMBOL', name: '_type_query_call_expression_in_type_annotation' },
 						named: true,
 						value: 'call_expression'
 					}
@@ -9130,76 +4377,34 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'rest_pattern'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'rest_pattern' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_annotation'
-					}
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type_annotation' } }
 			]
 		},
 		optional_tuple_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '?'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_annotation'
-					}
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'STRING', value: '?' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type_annotation' } }
 			]
 		},
 		optional_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				},
-				{
-					type: 'STRING',
-					value: '?'
-				}
+				{ type: 'SYMBOL', name: 'type' },
+				{ type: 'STRING', value: '?' }
 			]
 		},
 		rest_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '...'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: '...' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		_tuple_type_member: {
@@ -9207,34 +4412,19 @@ export const typescriptGrammarShape = {
 			members: [
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'tuple_parameter'
-					},
+					content: { type: 'SYMBOL', name: 'tuple_parameter' },
 					named: true,
 					value: 'required_parameter'
 				},
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'optional_tuple_parameter'
-					},
+					content: { type: 'SYMBOL', name: 'optional_tuple_parameter' },
 					named: true,
 					value: 'optional_parameter'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'optional_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rest_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'SYMBOL', name: 'optional_type' },
+				{ type: 'SYMBOL', name: 'rest_type' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		constructor_type: {
@@ -9243,184 +4433,62 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'abstract'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: 'new'
-					},
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'abstract' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: 'new' },
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'formal_parameters'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '=>'
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: 'type'
-						}
-					}
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
+					{ type: 'STRING', value: '=>' },
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type' } }
 				]
 			}
 		},
 		primary_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'predefined_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'nested_type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'object_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'tuple_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'flow_maybe_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_query'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'index_type_query'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'this'
-					},
-					named: true,
-					value: 'this_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'existential_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'literal_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'lookup_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'conditional_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'template_literal_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'intersection_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'union_type'
-				},
-				{
-					type: 'STRING',
-					value: 'const'
-				}
+				{ type: 'SYMBOL', name: 'parenthesized_type' },
+				{ type: 'SYMBOL', name: 'predefined_type' },
+				{ type: 'SYMBOL', name: '_type_identifier' },
+				{ type: 'SYMBOL', name: 'nested_type_identifier' },
+				{ type: 'SYMBOL', name: 'generic_type' },
+				{ type: 'SYMBOL', name: 'object_type' },
+				{ type: 'SYMBOL', name: 'array_type' },
+				{ type: 'SYMBOL', name: 'tuple_type' },
+				{ type: 'SYMBOL', name: 'flow_maybe_type' },
+				{ type: 'SYMBOL', name: 'type_query' },
+				{ type: 'SYMBOL', name: 'index_type_query' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'this' }, named: true, value: 'this_type' },
+				{ type: 'SYMBOL', name: 'existential_type' },
+				{ type: 'SYMBOL', name: 'literal_type' },
+				{ type: 'SYMBOL', name: 'lookup_type' },
+				{ type: 'SYMBOL', name: 'conditional_type' },
+				{ type: 'SYMBOL', name: 'template_literal_type' },
+				{ type: 'SYMBOL', name: 'intersection_type' },
+				{ type: 'SYMBOL', name: 'union_type' },
+				{ type: 'STRING', value: 'const' }
 			]
 		},
 		template_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '${'
-				},
+				{ type: 'STRING', value: '${' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'primary_type'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'infer_type'
-						}
+						{ type: 'SYMBOL', name: 'primary_type' },
+						{ type: 'SYMBOL', name: 'infer_type' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		template_literal_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '`'
-				},
+				{ type: 'STRING', value: '`' },
 				{
 					type: 'REPEAT',
 					content: {
@@ -9428,24 +4496,15 @@ export const typescriptGrammarShape = {
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_template_chars'
-								},
+								content: { type: 'SYMBOL', name: '_template_chars' },
 								named: true,
 								value: 'string_fragment'
 							},
-							{
-								type: 'SYMBOL',
-								name: 'template_type'
-							}
+							{ type: 'SYMBOL', name: 'template_type' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '`'
-				}
+				{ type: 'STRING', value: '`' }
 			]
 		},
 		infer_type: {
@@ -9454,33 +4513,19 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'infer'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					},
+					{ type: 'STRING', value: 'infer' },
+					{ type: 'SYMBOL', name: '_type_identifier' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: 'extends'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type'
-									}
+									{ type: 'STRING', value: 'extends' },
+									{ type: 'SYMBOL', name: 'type' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -9492,50 +4537,13 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: 'type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: 'extends'
-					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: 'type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '?'
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ':'
-					},
-					{
-						type: 'FIELD',
-						name: 'alternative',
-						content: {
-							type: 'SYMBOL',
-							name: 'type'
-						}
-					}
+					{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'type' } },
+					{ type: 'STRING', value: 'extends' },
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'type' } },
+					{ type: 'STRING', value: '?' },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'type' } },
+					{ type: 'STRING', value: ':' },
+					{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'type' } }
 				]
 			}
 		},
@@ -9551,25 +4559,12 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'nested_type_identifier'
-								}
+								{ type: 'SYMBOL', name: '_type_identifier' },
+								{ type: 'SYMBOL', name: 'nested_type_identifier' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'type_arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						}
-					}
+					{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 				]
 			}
 		},
@@ -9582,38 +4577,14 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							},
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'predefined_type'
-								},
-								named: true,
-								value: 'identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'this' },
+							{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'predefined_type' }, named: true, value: 'identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: 'is'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: 'type'
-					}
-				}
+				{ type: 'STRING', value: 'is' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type' } }
 			]
 		},
 		type_predicate_annotation: {
@@ -9622,14 +4593,8 @@ export const typescriptGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: ':'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'type_predicate'
-						}
+						{ type: 'STRING', value: ':' },
+						{ type: 'SYMBOL', name: 'type_predicate' }
 					]
 				}
 			]
@@ -9643,38 +4608,23 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							},
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'this' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_subscript_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_subscript_expression' },
 								named: true,
 								value: 'subscript_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_call_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_call_expression' },
 								named: true,
 								value: 'call_expression'
 							}
@@ -9684,14 +4634,8 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '.'
-						},
-						{
-							type: 'STRING',
-							value: '?.'
-						}
+						{ type: 'STRING', value: '.' },
+						{ type: 'STRING', value: '?.' }
 					]
 				},
 				{
@@ -9700,16 +4644,10 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'private_property_identifier'
-							},
+							{ type: 'SYMBOL', name: 'private_property_identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								content: { type: 'SYMBOL', name: 'identifier' },
 								named: true,
 								value: 'property_identifier'
 							}
@@ -9727,85 +4665,44 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							},
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'this' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_subscript_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_subscript_expression' },
 								named: true,
 								value: 'subscript_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_call_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_call_expression' },
 								named: true,
 								value: 'call_expression'
 							}
 						]
 					}
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '?.'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '?.' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'FIELD',
 					name: 'index',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'predefined_type'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'string'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'number'
-							}
+							{ type: 'SYMBOL', name: 'predefined_type' },
+							{ type: 'SYMBOL', name: 'string' },
+							{ type: 'SYMBOL', name: 'number' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		_type_query_call_expression: {
@@ -9817,43 +4714,24 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'import'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
+							{ type: 'SYMBOL', name: 'import' },
+							{ type: 'SYMBOL', name: 'identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_subscript_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_subscript_expression' },
 								named: true,
 								value: 'subscript_expression'
 							}
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'arguments'
-					}
-				}
+				{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'arguments' } }
 			]
 		},
 		_type_query_instantiation_expression: {
@@ -9865,43 +4743,24 @@ export const typescriptGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'import'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
+							{ type: 'SYMBOL', name: 'import' },
+							{ type: 'SYMBOL', name: 'identifier' },
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_subscript_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_subscript_expression' },
 								named: true,
 								value: 'subscript_expression'
 							}
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'type_arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'type_arguments'
-					}
-				}
+				{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 			]
 		},
 		type_query: {
@@ -9910,57 +4769,36 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'typeof'
-					},
+					{ type: 'STRING', value: 'typeof' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_subscript_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_subscript_expression' },
 								named: true,
 								value: 'subscript_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_member_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_member_expression' },
 								named: true,
 								value: 'member_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_call_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_call_expression' },
 								named: true,
 								value: 'call_expression'
 							},
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_type_query_instantiation_expression'
-								},
+								content: { type: 'SYMBOL', name: '_type_query_instantiation_expression' },
 								named: true,
 								value: 'instantiation_expression'
 							},
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'this' }
 						]
 					}
 				]
@@ -9969,83 +4807,36 @@ export const typescriptGrammarShape = {
 		index_type_query: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'keyof'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'primary_type'
-				}
+				{ type: 'STRING', value: 'keyof' },
+				{ type: 'SYMBOL', name: 'primary_type' }
 			]
 		},
 		lookup_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'primary_type'
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'SYMBOL', name: 'primary_type' },
+				{ type: 'STRING', value: '[' },
+				{ type: 'SYMBOL', name: 'type' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		mapped_type_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'in'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: 'type'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
+				{ type: 'STRING', value: 'in' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: 'type' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'as'
-								},
-								{
-									type: 'FIELD',
-									name: 'alias',
-									content: {
-										type: 'SYMBOL',
-										name: 'type'
-									}
-								}
+								{ type: 'STRING', value: 'as' },
+								{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: 'type' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -10053,39 +4844,13 @@ export const typescriptGrammarShape = {
 		literal_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: '_number'
-					},
-					named: true,
-					value: 'unary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'number'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'string'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'true'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'false'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'null'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'undefined'
-				}
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: '_number' }, named: true, value: 'unary_expression' },
+				{ type: 'SYMBOL', name: 'number' },
+				{ type: 'SYMBOL', name: 'string' },
+				{ type: 'SYMBOL', name: 'true' },
+				{ type: 'SYMBOL', name: 'false' },
+				{ type: 'SYMBOL', name: 'null' },
+				{ type: 'SYMBOL', name: 'undefined' }
 			]
 		},
 		_number: {
@@ -10100,177 +4865,84 @@ export const typescriptGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'STRING',
-									value: '+'
-								}
+								{ type: 'STRING', value: '-' },
+								{ type: 'STRING', value: '+' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'argument',
-						content: {
-							type: 'SYMBOL',
-							name: 'number'
-						}
-					}
+					{ type: 'FIELD', name: 'argument', content: { type: 'SYMBOL', name: 'number' } }
 				]
 			}
 		},
-		existential_type: {
-			type: 'STRING',
-			value: '*'
-		},
+		existential_type: { type: 'STRING', value: '*' },
 		flow_maybe_type: {
 			type: 'PREC_RIGHT',
 			value: 0,
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '?'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'primary_type'
-					}
+					{ type: 'STRING', value: '?' },
+					{ type: 'SYMBOL', name: 'primary_type' }
 				]
 			}
 		},
 		parenthesized_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: 'type' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		predefined_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'any'
-				},
-				{
-					type: 'STRING',
-					value: 'number'
-				},
-				{
-					type: 'STRING',
-					value: 'boolean'
-				},
-				{
-					type: 'STRING',
-					value: 'string'
-				},
-				{
-					type: 'STRING',
-					value: 'symbol'
-				},
+				{ type: 'STRING', value: 'any' },
+				{ type: 'STRING', value: 'number' },
+				{ type: 'STRING', value: 'boolean' },
+				{ type: 'STRING', value: 'string' },
+				{ type: 'STRING', value: 'symbol' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: 'unique'
-							},
-							{
-								type: 'STRING',
-								value: 'symbol'
-							}
+							{ type: 'STRING', value: 'unique' },
+							{ type: 'STRING', value: 'symbol' }
 						]
 					},
 					named: false,
 					value: 'unique symbol'
 				},
-				{
-					type: 'STRING',
-					value: 'void'
-				},
-				{
-					type: 'STRING',
-					value: 'unknown'
-				},
-				{
-					type: 'STRING',
-					value: 'string'
-				},
-				{
-					type: 'STRING',
-					value: 'never'
-				},
-				{
-					type: 'STRING',
-					value: 'object'
-				}
+				{ type: 'STRING', value: 'void' },
+				{ type: 'STRING', value: 'unknown' },
+				{ type: 'STRING', value: 'string' },
+				{ type: 'STRING', value: 'never' },
+				{ type: 'STRING', value: 'object' }
 			]
 		},
 		type_arguments: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type'
-						},
+						{ type: 'SYMBOL', name: 'type' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'type' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		object_type: {
@@ -10279,14 +4951,8 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '{'
-						},
-						{
-							type: 'STRING',
-							value: '{|'
-						}
+						{ type: 'STRING', value: '{' },
+						{ type: 'STRING', value: '{|' }
 					]
 				},
 				{
@@ -10301,19 +4967,11 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'STRING',
-													value: ','
-												},
-												{
-													type: 'STRING',
-													value: ';'
-												}
+												{ type: 'STRING', value: ',' },
+												{ type: 'STRING', value: ';' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
@@ -10322,30 +4980,12 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'export_statement'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'property_signature'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'call_signature'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'construct_signature'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'index_signature'
-												},
-												{
-													type: 'SYMBOL',
-													name: 'method_signature'
-												}
+												{ type: 'SYMBOL', name: 'export_statement' },
+												{ type: 'SYMBOL', name: 'property_signature' },
+												{ type: 'SYMBOL', name: 'call_signature' },
+												{ type: 'SYMBOL', name: 'construct_signature' },
+												{ type: 'SYMBOL', name: 'index_signature' },
+												{ type: 'SYMBOL', name: 'method_signature' }
 											]
 										},
 										{
@@ -10356,43 +4996,19 @@ export const typescriptGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
-															{
-																type: 'SYMBOL',
-																name: '_semicolon'
-															}
+															{ type: 'STRING', value: ',' },
+															{ type: 'SYMBOL', name: '_semicolon' }
 														]
 													},
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'SYMBOL',
-																name: 'export_statement'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'property_signature'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'call_signature'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'construct_signature'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'index_signature'
-															},
-															{
-																type: 'SYMBOL',
-																name: 'method_signature'
-															}
+															{ type: 'SYMBOL', name: 'export_statement' },
+															{ type: 'SYMBOL', name: 'property_signature' },
+															{ type: 'SYMBOL', name: 'call_signature' },
+															{ type: 'SYMBOL', name: 'construct_signature' },
+															{ type: 'SYMBOL', name: 'index_signature' },
+															{ type: 'SYMBOL', name: 'method_signature' }
 														]
 													}
 												]
@@ -10406,254 +5022,90 @@ export const typescriptGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'STRING',
-													value: ','
-												},
-												{
-													type: 'SYMBOL',
-													name: '_semicolon'
-												}
+												{ type: 'STRING', value: ',' },
+												{ type: 'SYMBOL', name: '_semicolon' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '}'
-						},
-						{
-							type: 'STRING',
-							value: '|}'
-						}
+						{ type: 'STRING', value: '}' },
+						{ type: 'STRING', value: '|}' }
 					]
 				}
 			]
 		},
-		call_signature: {
-			type: 'SYMBOL',
-			name: '_call_signature'
-		},
+		call_signature: { type: 'SYMBOL', name: '_call_signature' },
 		property_signature: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'accessibility_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'static'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'override_modifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'readonly'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_property_name'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: '?'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'accessibility_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'override_modifier' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'readonly' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_property_name' } },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '?' }, { type: 'BLANK' }] },
 				{
 					type: 'FIELD',
 					name: 'type',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		type_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_parameter'
-						},
+						{ type: 'SYMBOL', name: 'type_parameter' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type_parameter'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'type_parameter' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		type_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'const'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'const' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'constraint',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'constraint'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'constraint' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'FIELD',
 					name: 'value',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'default_type'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'default_type' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		default_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		constraint: {
@@ -10662,80 +5114,28 @@ export const typescriptGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: 'extends'
-						},
-						{
-							type: 'STRING',
-							value: ':'
-						}
+						{ type: 'STRING', value: 'extends' },
+						{ type: 'STRING', value: ':' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		construct_signature: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'abstract'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'new'
-				},
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'abstract' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'new' },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'formal_parameters'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
 				{
 					type: 'FIELD',
 					name: 'type',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_annotation' }, { type: 'BLANK' }] }
 				}
 			]
 		},
@@ -10757,37 +5157,21 @@ export const typescriptGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
+													{ type: 'STRING', value: '-' },
+													{ type: 'STRING', value: '+' }
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: 'readonly'
-								}
+								{ type: 'STRING', value: 'readonly' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -10800,68 +5184,34 @@ export const typescriptGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
+											{ type: 'SYMBOL', name: 'identifier' },
 											{
 												type: 'ALIAS',
-												content: {
-													type: 'SYMBOL',
-													name: '_reserved_identifier'
-												},
+												content: { type: 'SYMBOL', name: '_reserved_identifier' },
 												named: true,
 												value: 'identifier'
 											}
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'FIELD',
-									name: 'index_type',
-									content: {
-										type: 'SYMBOL',
-										name: 'type'
-									}
-								}
+								{ type: 'STRING', value: ':' },
+								{ type: 'FIELD', name: 'index_type', content: { type: 'SYMBOL', name: 'type' } }
 							]
 						},
-						{
-							type: 'SYMBOL',
-							name: 'mapped_type_clause'
-						}
+						{ type: 'SYMBOL', name: 'mapped_type_clause' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ']'
-				},
+				{ type: 'STRING', value: ']' },
 				{
 					type: 'FIELD',
 					name: 'type',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_annotation'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'omitting_type_annotation'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'adding_type_annotation'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'opting_type_annotation'
-							}
+							{ type: 'SYMBOL', name: 'type_annotation' },
+							{ type: 'SYMBOL', name: 'omitting_type_annotation' },
+							{ type: 'SYMBOL', name: 'adding_type_annotation' },
+							{ type: 'SYMBOL', name: 'opting_type_annotation' }
 						]
 					}
 				}
@@ -10870,89 +5220,46 @@ export const typescriptGrammarShape = {
 		array_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'primary_type'
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'SYMBOL', name: 'primary_type' },
+				{ type: 'STRING', value: '[' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		tuple_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_tuple_type_member'
-								},
+								{ type: 'SYMBOL', name: '_tuple_type_member' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_tuple_type_member'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_tuple_type_member' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		readonly_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'readonly'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type'
-				}
+				{ type: 'STRING', value: 'readonly' },
+				{ type: 'SYMBOL', name: 'type' }
 			]
 		},
 		union_type: {
@@ -10961,26 +5268,9 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: '|'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'type'
-					}
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: '|' },
+					{ type: 'SYMBOL', name: 'type' }
 				]
 			}
 		},
@@ -10990,26 +5280,9 @@ export const typescriptGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: '&'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'type'
-					}
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: '&' },
+					{ type: 'SYMBOL', name: 'type' }
 				]
 			}
 		},
@@ -11022,49 +5295,19 @@ export const typescriptGrammarShape = {
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameters'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'formal_parameters'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '=>'
-					},
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
+					{ type: 'STRING', value: '=>' },
 					{
 						type: 'FIELD',
 						name: 'return_type',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'asserts'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'type_predicate'
-								}
+								{ type: 'SYMBOL', name: 'type' },
+								{ type: 'SYMBOL', name: 'asserts' },
+								{ type: 'SYMBOL', name: 'type_predicate' }
 							]
 						}
 					}
@@ -11073,10 +5316,7 @@ export const typescriptGrammarShape = {
 		},
 		_type_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'type_identifier'
 		}

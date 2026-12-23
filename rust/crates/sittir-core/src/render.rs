@@ -929,8 +929,8 @@ pub trait RenderSink {
     /// end of the render, where any other held seam is dropped; a
     /// [`LineHold::Break`] lies outside the node's span and is not. An entry
     /// whose own text ends its line (a grammar may include the terminator in
-    /// the span) already wrote that break, so one break comes off what its
-    /// edge left.
+    /// the span) already wrote that break: it holds none, and what its edge
+    /// left keeps its width, since the write of a seam counts such a break.
     fn hold_line_end(&mut self, hold: LineHold) {
         let _ = hold;
     }
@@ -944,13 +944,17 @@ pub trait RenderSink {
     /// trivia entry wrote (`trivia_seam`), leaving none held; else leave it
     /// held and answer none. A blank line an item's trailing side ends with
     /// is written after the separator that follows the item, and after a
-    /// list's last item not at all (`ListView`).
+    /// list's last item not at all (`ListView`). The line end a comment
+    /// before the blank line holds (`hold_line_end`) stays held as one line
+    /// break, or the token written next would fall inside the comment.
     fn take_blank_seam(&mut self) -> Option<HeldSeam> {
         None
     }
     /// Merge a seam set aside by `take_seam` back in, under two seam laws.
     /// Where the output already stands at a line start (text whose span
-    /// includes its terminator), one break of the seam is already written.
+    /// includes its terminator), one break of the seam is already written: a
+    /// seam that asks for no more is dropped, and a wider one keeps its
+    /// width, since the write of a seam counts that break.
     /// Two line breaks merge by width whatever their strengths: the wider
     /// wins, and a break is never narrowed or added to. Anything else merges
     /// as any seam does, the stronger mark first.

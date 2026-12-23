@@ -13,6 +13,7 @@ import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
 import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
 import { emitPortableProjection } from './portable-project.ts';
+import { emitGrammarShape } from './grammar-shape.ts';
 
 export interface EmitBuilt {
 	readonly root: object;
@@ -45,7 +46,8 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/factories/loose.ts': emitTypes,
 	'src/factories/strict.ts': emitTypes,
 	'src/ir.ts': emitTypes,
-	'src/ir-strict.ts': emitTypes
+	'src/ir-strict.ts': emitTypes,
+	'grammar-shape.ts': emitGrammarShape
 };
 
 export async function emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput> {

@@ -1,0 +1,14 @@
+{
+	"supplied": ["print", "len"],
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.py",
+			"sites": [
+				{ "label": "print, called first", "text": "print", "at": [0, 5], "uses": "print" },
+				{ "label": "len, called", "text": "len", "at": [6, 9], "uses": "len" },
+				{ "label": "print, called again", "text": "print", "at": [16, 21], "uses": "print" }
+			]
+		}
+	]
+}

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { REPO_ROOT, allGrammars } from '@sittir/codegen/grammars';
 import { GRAMMAR_SHAPE_EMIT_SCRIPT } from '@sittir/model/grammars';
-import { bootstrapGrammar, installCommands, plannedRegistrations } from '../src/bootstrap/grammar.ts';
+import { assertShapesCanBeEmitted, bootstrapGrammar, installCommands, plannedRegistrations } from '../src/bootstrap/grammar.ts';
 
 const SCRATCH = 'zzprobe';
 const REGISTRATION_FILES = ['tsconfig.json', 'packages/tools/package.json', 'packages/tools/src/languages.ts'];
@@ -35,6 +35,16 @@ describe('bootstrap-grammar install', () => {
 			['pnpm', ['exec', 'tsx', GRAMMAR_SHAPE_EMIT_SCRIPT, SCRATCH]]
 		]);
 		expect(existsSync(join(REPO_ROOT, GRAMMAR_SHAPE_EMIT_SCRIPT))).toBe(true);
+	});
+});
+
+describe('bootstrap-grammar without the pinned build', () => {
+	it('stops before writing when it would go on to emit the shape', () => {
+		expect(() => assertShapesCanBeEmitted({}, '/nonexistent/pin')).toThrow('packages/cli/src/cli.ts bootstrap');
+	});
+
+	it('goes on when no shape is emitted', () => {
+		for (const opts of [{ install: false }, { dryRun: true }]) expect(() => assertShapesCanBeEmitted(opts, '/nonexistent/pin')).not.toThrow();
 	});
 });
 

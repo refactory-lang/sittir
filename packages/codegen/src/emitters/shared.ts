@@ -312,6 +312,11 @@ export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMa
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
 }
 
+export function shadowedTextIdPairs(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [string, number])[] {
+	const shadowed = new Set(shadowedMemberTexts(field, nodeMap, kindEntries));
+	return kindEnumTextIdPairs(field, nodeMap, kindEntries).filter(([text]) => shadowed.has(text));
+}
+
 function routedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	if (slot.bareRoutes.size === 0) return [];
 	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);

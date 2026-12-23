@@ -181,9 +181,13 @@ Resolves the upstream `src/grammar.json` beside the `grammar.js` that a
 package's `base.ts` imports, through the realpath so the pnpm-store entry that
 production loads is the one that is read.
 
+### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::grammarShapeEmitInput`
+
+The facts of one grammar's shape file: the constant's name and its type alias's, both from the grammar's name, and the upstream `grammar.json`'s name, rules and supertypes (an empty list where it states none). No other key of `grammar.json` is carried.
+
 ### `packages/codegen/src/grammar-shapes/emit-grammar-shape.ts::emitGrammarShapeSource`
 
-The shape file's text for one grammar, its rules written by `asciiJson` and formatted with the repo's oxfmt config. Formatted text holding a character past ASCII is refused (`assertAsciiSource`) before it is returned to be written.
+The shape file's text for one grammar: the pinned `grammar-shape.ts` emitter spells the upstream rules as literals, and the repo's oxfmt config formats them. Formatted text holding a character past ASCII is refused (`assertAsciiSource`) before it is returned to be written.
 Supertypes are emitted under `supertypes`, the key grammar.json and
 tree-sitter's normalized grammar both use. Run the file directly to rewrite
 every grammar's shape.
