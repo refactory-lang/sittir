@@ -1,5 +1,4 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const goGrammarShape = {
 	name: 'go',
 	rules: {
@@ -14,25 +13,13 @@ export const goGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_statement'
-									},
+									{ type: 'SYMBOL', name: '_statement' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '\\n'
-											},
-											{
-												type: 'STRING',
-												value: ';'
-											},
-											{
-												type: 'STRING',
-												value: '\u0000'
-											}
+											{ type: 'PATTERN', value: '\\n' },
+											{ type: 'STRING', value: ';' },
+											{ type: 'STRING', value: '\u0000' }
 										]
 									}
 								]
@@ -40,25 +27,13 @@ export const goGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: '_top_level_declaration'
-									},
+									{ type: 'SYMBOL', name: '_top_level_declaration' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '\\n'
-											},
-											{
-												type: 'STRING',
-												value: ';'
-											},
-											{
-												type: 'STRING',
-												value: '\u0000'
-											}
+											{ type: 'PATTERN', value: '\\n' },
+											{ type: 'STRING', value: ';' },
+											{ type: 'STRING', value: '\u0000' }
 										]
 									}
 								]
@@ -66,72 +41,34 @@ export const goGrammarShape = {
 						]
 					}
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_top_level_declaration'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_top_level_declaration' }, { type: 'BLANK' }] }
 			]
 		},
 		_top_level_declaration: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'package_clause'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'method_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'import_declaration'
-				}
+				{ type: 'SYMBOL', name: 'package_clause' },
+				{ type: 'SYMBOL', name: 'function_declaration' },
+				{ type: 'SYMBOL', name: 'method_declaration' },
+				{ type: 'SYMBOL', name: 'import_declaration' }
 			]
 		},
 		package_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'package'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_package_identifier'
-				}
+				{ type: 'STRING', value: 'package' },
+				{ type: 'SYMBOL', name: '_package_identifier' }
 			]
 		},
 		import_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'import'
-				},
+				{ type: 'STRING', value: 'import' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'import_spec'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'import_spec_list'
-						}
+						{ type: 'SYMBOL', name: 'import_spec' },
+						{ type: 'SYMBOL', name: 'import_spec_list' }
 					]
 				}
 			]
@@ -148,61 +85,31 @@ export const goGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'dot'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'blank_identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_package_identifier'
-									}
+									{ type: 'SYMBOL', name: 'dot' },
+									{ type: 'SYMBOL', name: 'blank_identifier' },
+									{ type: 'SYMBOL', name: '_package_identifier' }
 								]
 							}
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'path',
-					content: {
-						type: 'SYMBOL',
-						name: '_string_literal'
-					}
-				}
+				{ type: 'FIELD', name: 'path', content: { type: 'SYMBOL', name: '_string_literal' } }
 			]
 		},
-		dot: {
-			type: 'STRING',
-			value: '.'
-		},
-		blank_identifier: {
-			type: 'STRING',
-			value: '_'
-		},
+		dot: { type: 'STRING', value: '.' },
+		blank_identifier: { type: 'STRING', value: '_' },
 		import_spec_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'import_spec'
-								},
+								{ type: 'SYMBOL', name: 'import_spec' },
 								{
 									type: 'REPEAT',
 									content: {
@@ -211,24 +118,12 @@ export const goGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '\\n'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													},
-													{
-														type: 'STRING',
-														value: '\u0000'
-													}
+													{ type: 'PATTERN', value: '\\n' },
+													{ type: 'STRING', value: ';' },
+													{ type: 'STRING', value: '\u0000' }
 												]
 											},
-											{
-												type: 'SYMBOL',
-												name: 'import_spec'
-											}
+											{ type: 'SYMBOL', name: 'import_spec' }
 										]
 									}
 								},
@@ -238,109 +133,60 @@ export const goGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '\\n'
-												},
-												{
-													type: 'STRING',
-													value: ';'
-												},
-												{
-													type: 'STRING',
-													value: '\u0000'
-												}
+												{ type: 'PATTERN', value: '\\n' },
+												{ type: 'STRING', value: ';' },
+												{ type: 'STRING', value: '\u0000' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		_declaration: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'const_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'var_declaration'
-				}
+				{ type: 'SYMBOL', name: 'const_declaration' },
+				{ type: 'SYMBOL', name: 'type_declaration' },
+				{ type: 'SYMBOL', name: 'var_declaration' }
 			]
 		},
 		const_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'const'
-				},
+				{ type: 'STRING', value: 'const' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'const_spec'
-						},
+						{ type: 'SYMBOL', name: 'const_spec' },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '('
-								},
+								{ type: 'STRING', value: '(' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'const_spec'
-											},
+											{ type: 'SYMBOL', name: 'const_spec' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '\\n'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													},
-													{
-														type: 'STRING',
-														value: '\u0000'
-													}
+													{ type: 'PATTERN', value: '\\n' },
+													{ type: 'STRING', value: ';' },
+													{ type: 'STRING', value: '\u0000' }
 												]
 											}
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: ')'
-								}
+								{ type: 'STRING', value: ')' }
 							]
 						}
 					]
@@ -359,23 +205,14 @@ export const goGrammarShape = {
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
+								{ type: 'SYMBOL', name: 'identifier' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: 'identifier' }
 										]
 									}
 								}
@@ -391,36 +228,15 @@ export const goGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'FIELD',
-												name: 'type',
-												content: {
-													type: 'SYMBOL',
-													name: '_type'
-												}
-											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+											{ type: 'BLANK' }
 										]
 									},
-									{
-										type: 'STRING',
-										value: '='
-									},
-									{
-										type: 'FIELD',
-										name: 'value',
-										content: {
-											type: 'SYMBOL',
-											name: 'expression_list'
-										}
-									}
+									{ type: 'STRING', value: '=' },
+									{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression_list' } }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -429,21 +245,12 @@ export const goGrammarShape = {
 		var_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'var'
-				},
+				{ type: 'STRING', value: 'var' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'var_spec'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'var_spec_list'
-						}
+						{ type: 'SYMBOL', name: 'var_spec' },
+						{ type: 'SYMBOL', name: 'var_spec_list' }
 					]
 				}
 			]
@@ -454,31 +261,14 @@ export const goGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							}
-						},
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'FIELD',
-										name: 'name',
-										content: {
-											type: 'SYMBOL',
-											name: 'identifier'
-										}
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } }
 								]
 							}
 						}
@@ -490,37 +280,18 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								},
+								{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
 								{
 									type: 'CHOICE',
 									members: [
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: '='
-												},
-												{
-													type: 'FIELD',
-													name: 'value',
-													content: {
-														type: 'SYMBOL',
-														name: 'expression_list'
-													}
-												}
+												{ type: 'STRING', value: '=' },
+												{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression_list' } }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
@@ -528,18 +299,8 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: 'expression_list'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression_list' } }
 							]
 						}
 					]
@@ -549,43 +310,25 @@ export const goGrammarShape = {
 		var_spec_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'var_spec'
-							},
+							{ type: 'SYMBOL', name: 'var_spec' },
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '\\n'
-									},
-									{
-										type: 'STRING',
-										value: ';'
-									},
-									{
-										type: 'STRING',
-										value: '\u0000'
-									}
+									{ type: 'PATTERN', value: '\\n' },
+									{ type: 'STRING', value: ';' },
+									{ type: 'STRING', value: '\u0000' }
 								]
 							}
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		function_declaration: {
@@ -594,42 +337,14 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'func'
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: 'identifier'
-						}
-					},
+					{ type: 'STRING', value: 'func' },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 					{
 						type: 'FIELD',
 						name: 'type_parameters',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'type_parameter_list'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameter_list' }, { type: 'BLANK' }] }
 					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'parameter_list'
-						}
-					},
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameter_list' } },
 					{
 						type: 'FIELD',
 						name: 'result',
@@ -639,37 +354,18 @@ export const goGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'parameter_list'
-										},
-										{
-											type: 'SYMBOL',
-											name: '_simple_type'
-										}
+										{ type: 'SYMBOL', name: 'parameter_list' },
+										{ type: 'SYMBOL', name: '_simple_type' }
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					},
 					{
 						type: 'FIELD',
 						name: 'body',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'block'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'block' }, { type: 'BLANK' }] }
 					}
 				]
 			}
@@ -680,34 +376,10 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'func'
-					},
-					{
-						type: 'FIELD',
-						name: 'receiver',
-						content: {
-							type: 'SYMBOL',
-							name: 'parameter_list'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'name',
-						content: {
-							type: 'SYMBOL',
-							name: '_field_identifier'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'parameter_list'
-						}
-					},
+					{ type: 'STRING', value: 'func' },
+					{ type: 'FIELD', name: 'receiver', content: { type: 'SYMBOL', name: 'parameter_list' } },
+					{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } },
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameter_list' } },
 					{
 						type: 'FIELD',
 						name: 'result',
@@ -717,37 +389,18 @@ export const goGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'parameter_list'
-										},
-										{
-											type: 'SYMBOL',
-											name: '_simple_type'
-										}
+										{ type: 'SYMBOL', name: 'parameter_list' },
+										{ type: 'SYMBOL', name: '_simple_type' }
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					},
 					{
 						type: 'FIELD',
 						name: 'body',
-						content: {
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'block'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'block' }, { type: 'BLANK' }] }
 					}
 				]
 			}
@@ -755,51 +408,25 @@ export const goGrammarShape = {
 		type_parameter_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_parameter_declaration'
-						},
+						{ type: 'SYMBOL', name: 'type_parameter_declaration' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type_parameter_declaration'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'type_parameter_declaration' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		type_parameter_declaration: {
@@ -808,31 +435,14 @@ export const goGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'name',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							}
-						},
+						{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'FIELD',
-										name: 'name',
-										content: {
-											type: 'SYMBOL',
-											name: 'identifier'
-										}
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } }
 								]
 							}
 						}
@@ -843,10 +453,7 @@ export const goGrammarShape = {
 					name: 'type',
 					content: {
 						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_elem'
-						},
+						content: { type: 'SYMBOL', name: 'type_elem' },
 						named: true,
 						value: 'type_constraint'
 					}
@@ -856,10 +463,7 @@ export const goGrammarShape = {
 		parameter_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -875,14 +479,8 @@ export const goGrammarShape = {
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'parameter_declaration'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'variadic_parameter_declaration'
-														}
+														{ type: 'SYMBOL', name: 'parameter_declaration' },
+														{ type: 'SYMBOL', name: 'variadic_parameter_declaration' }
 													]
 												},
 												{
@@ -890,21 +488,12 @@ export const goGrammarShape = {
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
+															{ type: 'STRING', value: ',' },
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'SYMBOL',
-																		name: 'parameter_declaration'
-																	},
-																	{
-																		type: 'SYMBOL',
-																		name: 'variadic_parameter_declaration'
-																	}
+																	{ type: 'SYMBOL', name: 'parameter_declaration' },
+																	{ type: 'SYMBOL', name: 'variadic_parameter_declaration' }
 																]
 															}
 														]
@@ -912,34 +501,16 @@ export const goGrammarShape = {
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		parameter_declaration: {
@@ -951,49 +522,23 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'name',
-									content: {
-										type: 'SYMBOL',
-										name: 'identifier'
-									}
-								},
+								{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'FIELD',
-												name: 'name',
-												content: {
-													type: 'SYMBOL',
-													name: 'identifier'
-												}
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		variadic_parameter_declaration: {
@@ -1002,99 +547,38 @@ export const goGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'name',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'identifier' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '...'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: '...' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		type_alias: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameter_list'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameter_list' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		type_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'type'
-				},
+				{ type: 'STRING', value: 'type' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_spec'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'type_alias'
-						},
+						{ type: 'SYMBOL', name: 'type_spec' },
+						{ type: 'SYMBOL', name: 'type_alias' },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '('
-								},
+								{ type: 'STRING', value: '(' },
 								{
 									type: 'CHOICE',
 									members: [
@@ -1104,14 +588,8 @@ export const goGrammarShape = {
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'type_spec'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'type_alias'
-														}
+														{ type: 'SYMBOL', name: 'type_spec' },
+														{ type: 'SYMBOL', name: 'type_alias' }
 													]
 												},
 												{
@@ -1122,31 +600,16 @@ export const goGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '\\n'
-																	},
-																	{
-																		type: 'STRING',
-																		value: ';'
-																	},
-																	{
-																		type: 'STRING',
-																		value: '\u0000'
-																	}
+																	{ type: 'PATTERN', value: '\\n' },
+																	{ type: 'STRING', value: ';' },
+																	{ type: 'STRING', value: '\u0000' }
 																]
 															},
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'SYMBOL',
-																		name: 'type_spec'
-																	},
-																	{
-																		type: 'SYMBOL',
-																		name: 'type_alias'
-																	}
+																	{ type: 'SYMBOL', name: 'type_spec' },
+																	{ type: 'SYMBOL', name: 'type_alias' }
 																]
 															}
 														]
@@ -1158,36 +621,20 @@ export const goGrammarShape = {
 														{
 															type: 'CHOICE',
 															members: [
-																{
-																	type: 'PATTERN',
-																	value: '\\n'
-																},
-																{
-																	type: 'STRING',
-																	value: ';'
-																},
-																{
-																	type: 'STRING',
-																	value: '\u0000'
-																}
+																{ type: 'PATTERN', value: '\\n' },
+																{ type: 'STRING', value: ';' },
+																{ type: 'STRING', value: '\u0000' }
 															]
 														},
-														{
-															type: 'BLANK'
-														}
+														{ type: 'BLANK' }
 													]
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'STRING',
-									value: ')'
-								}
+								{ type: 'STRING', value: ')' }
 							]
 						}
 					]
@@ -1197,60 +644,26 @@ export const goGrammarShape = {
 		type_spec: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameter_list'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameter_list' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		field_name_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_field_identifier'
-				},
+				{ type: 'SYMBOL', name: '_field_identifier' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'SYMBOL',
-								name: '_field_identifier'
-							}
+							{ type: 'STRING', value: ',' },
+							{ type: 'SYMBOL', name: '_field_identifier' }
 						]
 					}
 				}
@@ -1259,23 +672,14 @@ export const goGrammarShape = {
 		expression_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
+				{ type: 'SYMBOL', name: '_expression' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							}
+							{ type: 'STRING', value: ',' },
+							{ type: 'SYMBOL', name: '_expression' }
 						]
 					}
 				}
@@ -1284,92 +688,33 @@ export const goGrammarShape = {
 		_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_simple_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_type'
-				}
+				{ type: 'SYMBOL', name: '_simple_type' },
+				{ type: 'SYMBOL', name: 'parenthesized_type' }
 			]
 		},
 		parenthesized_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: '_type' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		_simple_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'PREC_DYNAMIC',
-					value: -1,
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'qualified_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'pointer_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'struct_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'interface_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'slice_type'
-				},
-				{
-					type: 'PREC_DYNAMIC',
-					value: 3,
-					content: {
-						type: 'SYMBOL',
-						name: 'map_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'channel_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'function_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'negated_type'
-				}
+				{ type: 'PREC_DYNAMIC', value: -1, content: { type: 'SYMBOL', name: '_type_identifier' } },
+				{ type: 'SYMBOL', name: 'generic_type' },
+				{ type: 'SYMBOL', name: 'qualified_type' },
+				{ type: 'SYMBOL', name: 'pointer_type' },
+				{ type: 'SYMBOL', name: 'struct_type' },
+				{ type: 'SYMBOL', name: 'interface_type' },
+				{ type: 'SYMBOL', name: 'array_type' },
+				{ type: 'SYMBOL', name: 'slice_type' },
+				{ type: 'PREC_DYNAMIC', value: 3, content: { type: 'SYMBOL', name: 'map_type' } },
+				{ type: 'SYMBOL', name: 'channel_type' },
+				{ type: 'SYMBOL', name: 'function_type' },
+				{ type: 'SYMBOL', name: 'negated_type' }
 			]
 		},
 		generic_type: {
@@ -1384,29 +729,13 @@ export const goGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'qualified_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'negated_type'
-								}
+								{ type: 'SYMBOL', name: '_type_identifier' },
+								{ type: 'SYMBOL', name: 'qualified_type' },
+								{ type: 'SYMBOL', name: 'negated_type' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'type_arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						}
-					}
+					{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } }
 				]
 			}
 		},
@@ -1416,51 +745,25 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '['
-					},
+					{ type: 'STRING', value: '[' },
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_elem'
-							},
+							{ type: 'SYMBOL', name: 'type_elem' },
 							{
 								type: 'REPEAT',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'SYMBOL',
-											name: 'type_elem'
-										}
+										{ type: 'STRING', value: ',' },
+										{ type: 'SYMBOL', name: 'type_elem' }
 									]
 								}
 							}
 						]
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					}
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: ']' }
 				]
 			}
 		},
@@ -1470,14 +773,8 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '*'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_type'
-					}
+					{ type: 'STRING', value: '*' },
+					{ type: 'SYMBOL', name: '_type' }
 				]
 			}
 		},
@@ -1487,56 +784,20 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '['
-					},
-					{
-						type: 'FIELD',
-						name: 'length',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					},
-					{
-						type: 'FIELD',
-						name: 'element',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
+					{ type: 'STRING', value: '[' },
+					{ type: 'FIELD', name: 'length', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: ']' },
+					{ type: 'FIELD', name: 'element', content: { type: 'SYMBOL', name: '_type' } }
 				]
 			}
 		},
 		implicit_length_array_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'STRING',
-					value: '...'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				},
-				{
-					type: 'FIELD',
-					name: 'element',
-					content: {
-						type: 'SYMBOL',
-						name: '_type'
-					}
-				}
+				{ type: 'STRING', value: '[' },
+				{ type: 'STRING', value: '...' },
+				{ type: 'STRING', value: ']' },
+				{ type: 'FIELD', name: 'element', content: { type: 'SYMBOL', name: '_type' } }
 			]
 		},
 		slice_type: {
@@ -1545,36 +806,17 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '['
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					},
-					{
-						type: 'FIELD',
-						name: 'element',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
+					{ type: 'STRING', value: '[' },
+					{ type: 'STRING', value: ']' },
+					{ type: 'FIELD', name: 'element', content: { type: 'SYMBOL', name: '_type' } }
 				]
 			}
 		},
 		struct_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'struct'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'field_declaration_list'
-				}
+				{ type: 'STRING', value: 'struct' },
+				{ type: 'SYMBOL', name: 'field_declaration_list' }
 			]
 		},
 		negated_type: {
@@ -1583,34 +825,22 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '~'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_type'
-					}
+					{ type: 'STRING', value: '~' },
+					{ type: 'SYMBOL', name: '_type' }
 				]
 			}
 		},
 		field_declaration_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'field_declaration'
-								},
+								{ type: 'SYMBOL', name: 'field_declaration' },
 								{
 									type: 'REPEAT',
 									content: {
@@ -1619,24 +849,12 @@ export const goGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '\\n'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													},
-													{
-														type: 'STRING',
-														value: '\u0000'
-													}
+													{ type: 'PATTERN', value: '\\n' },
+													{ type: 'STRING', value: ';' },
+													{ type: 'STRING', value: '\u0000' }
 												]
 											},
-											{
-												type: 'SYMBOL',
-												name: 'field_declaration'
-											}
+											{ type: 'SYMBOL', name: 'field_declaration' }
 										]
 									}
 								},
@@ -1646,36 +864,20 @@ export const goGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '\\n'
-												},
-												{
-													type: 'STRING',
-													value: ';'
-												},
-												{
-													type: 'STRING',
-													value: '\u0000'
-												}
+												{ type: 'PATTERN', value: '\\n' },
+												{ type: 'STRING', value: ';' },
+												{ type: 'STRING', value: '\u0000' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		field_declaration: {
@@ -1690,79 +892,35 @@ export const goGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'FIELD',
-											name: 'name',
-											content: {
-												type: 'SYMBOL',
-												name: '_field_identifier'
-											}
-										},
+										{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: ','
-													},
-													{
-														type: 'FIELD',
-														name: 'name',
-														content: {
-															type: 'SYMBOL',
-															name: '_field_identifier'
-														}
-													}
+													{ type: 'STRING', value: ',' },
+													{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } }
 												]
 											}
 										}
 									]
 								},
-								{
-									type: 'FIELD',
-									name: 'type',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: '*'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								},
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: '*' }, { type: 'BLANK' }] },
 								{
 									type: 'FIELD',
 									name: 'type',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: '_type_identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'qualified_type'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'generic_type'
-											}
+											{ type: 'SYMBOL', name: '_type_identifier' },
+											{ type: 'SYMBOL', name: 'qualified_type' },
+											{ type: 'SYMBOL', name: 'generic_type' }
 										]
 									}
 								}
@@ -1773,42 +931,22 @@ export const goGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'tag',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_string_literal'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_string_literal' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		interface_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'interface'
-				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: 'interface' },
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_interface_elem'
-								},
+								{ type: 'SYMBOL', name: '_interface_elem' },
 								{
 									type: 'REPEAT',
 									content: {
@@ -1817,24 +955,12 @@ export const goGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '\\n'
-													},
-													{
-														type: 'STRING',
-														value: ';'
-													},
-													{
-														type: 'STRING',
-														value: '\u0000'
-													}
+													{ type: 'PATTERN', value: '\\n' },
+													{ type: 'STRING', value: ';' },
+													{ type: 'STRING', value: '\u0000' }
 												]
 											},
-											{
-												type: 'SYMBOL',
-												name: '_interface_elem'
-											}
+											{ type: 'SYMBOL', name: '_interface_elem' }
 										]
 									}
 								},
@@ -1844,70 +970,34 @@ export const goGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '\\n'
-												},
-												{
-													type: 'STRING',
-													value: ';'
-												},
-												{
-													type: 'STRING',
-													value: '\u0000'
-												}
+												{ type: 'PATTERN', value: '\\n' },
+												{ type: 'STRING', value: ';' },
+												{ type: 'STRING', value: '\u0000' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_interface_elem: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'method_elem'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_elem'
-				}
+				{ type: 'SYMBOL', name: 'method_elem' },
+				{ type: 'SYMBOL', name: 'type_elem' }
 			]
 		},
 		method_elem: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_field_identifier'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'parameter_list'
-					}
-				},
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_field_identifier' } },
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameter_list' } },
 				{
 					type: 'FIELD',
 					name: 'result',
@@ -1917,19 +1007,11 @@ export const goGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'parameter_list'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_simple_type'
-									}
+									{ type: 'SYMBOL', name: 'parameter_list' },
+									{ type: 'SYMBOL', name: '_simple_type' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				}
@@ -1938,23 +1020,14 @@ export const goGrammarShape = {
 		type_elem: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				},
+				{ type: 'SYMBOL', name: '_type' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '|'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							}
+							{ type: 'STRING', value: '|' },
+							{ type: 'SYMBOL', name: '_type' }
 						]
 					}
 				}
@@ -1966,34 +1039,11 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'map'
-					},
-					{
-						type: 'STRING',
-						value: '['
-					},
-					{
-						type: 'FIELD',
-						name: 'key',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					},
-					{
-						type: 'FIELD',
-						name: 'value',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					}
+					{ type: 'STRING', value: 'map' },
+					{ type: 'STRING', value: '[' },
+					{ type: 'FIELD', name: 'key', content: { type: 'SYMBOL', name: '_type' } },
+					{ type: 'STRING', value: ']' },
+					{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_type' } }
 				]
 			}
 		},
@@ -2006,39 +1056,16 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: 'chan'
-							},
-							{
-								type: 'FIELD',
-								name: 'value',
-								content: {
-									type: 'SYMBOL',
-									name: '_type'
-								}
-							}
+							{ type: 'STRING', value: 'chan' },
+							{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_type' } }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: 'chan'
-							},
-							{
-								type: 'STRING',
-								value: '<-'
-							},
-							{
-								type: 'FIELD',
-								name: 'value',
-								content: {
-									type: 'SYMBOL',
-									name: '_type'
-								}
-							}
+							{ type: 'STRING', value: 'chan' },
+							{ type: 'STRING', value: '<-' },
+							{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_type' } }
 						]
 					},
 					{
@@ -2047,22 +1074,9 @@ export const goGrammarShape = {
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '<-'
-								},
-								{
-									type: 'STRING',
-									value: 'chan'
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_type'
-									}
-								}
+								{ type: 'STRING', value: '<-' },
+								{ type: 'STRING', value: 'chan' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_type' } }
 							]
 						}
 					}
@@ -2075,18 +1089,8 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'func'
-					},
-					{
-						type: 'FIELD',
-						name: 'parameters',
-						content: {
-							type: 'SYMBOL',
-							name: 'parameter_list'
-						}
-					},
+					{ type: 'STRING', value: 'func' },
+					{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameter_list' } },
 					{
 						type: 'FIELD',
 						name: 'result',
@@ -2096,19 +1100,11 @@ export const goGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'parameter_list'
-										},
-										{
-											type: 'SYMBOL',
-											name: '_simple_type'
-										}
+										{ type: 'SYMBOL', name: 'parameter_list' },
+										{ type: 'SYMBOL', name: '_simple_type' }
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					}
@@ -2118,26 +1114,9 @@ export const goGrammarShape = {
 		block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_list' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		statement_list: {
@@ -2146,10 +1125,7 @@ export const goGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_statement'
-						},
+						{ type: 'SYMBOL', name: '_statement' },
 						{
 							type: 'REPEAT',
 							content: {
@@ -2158,24 +1134,12 @@ export const goGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '\\n'
-											},
-											{
-												type: 'STRING',
-												value: ';'
-											},
-											{
-												type: 'STRING',
-												value: '\u0000'
-											}
+											{ type: 'PATTERN', value: '\\n' },
+											{ type: 'STRING', value: ';' },
+											{ type: 'STRING', value: '\u0000' }
 										]
 									},
-									{
-										type: 'SYMBOL',
-										name: '_statement'
-									}
+									{ type: 'SYMBOL', name: '_statement' }
 								]
 							}
 						},
@@ -2188,18 +1152,9 @@ export const goGrammarShape = {
 										{
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '\\n'
-												},
-												{
-													type: 'STRING',
-													value: ';'
-												},
-												{
-													type: 'STRING',
-													value: '\u0000'
-												}
+												{ type: 'PATTERN', value: '\\n' },
+												{ type: 'STRING', value: ';' },
+												{ type: 'STRING', value: '\u0000' }
 											]
 										},
 										{
@@ -2207,33 +1162,23 @@ export const goGrammarShape = {
 											members: [
 												{
 													type: 'ALIAS',
-													content: {
-														type: 'SYMBOL',
-														name: 'empty_labeled_statement'
-													},
+													content: { type: 'SYMBOL', name: 'empty_labeled_statement' },
 													named: true,
 													value: 'labeled_statement'
 												},
-												{
-													type: 'BLANK'
-												}
+												{ type: 'BLANK' }
 											]
 										}
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					]
 				},
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'empty_labeled_statement'
-					},
+					content: { type: 'SYMBOL', name: 'empty_labeled_statement' },
 					named: true,
 					value: 'labeled_statement'
 				}
@@ -2242,136 +1187,44 @@ export const goGrammarShape = {
 		_statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_simple_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'return_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'go_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'defer_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'if_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'for_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression_switch_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_switch_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'select_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'labeled_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'fallthrough_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'break_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'continue_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'goto_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'empty_statement'
-				}
+				{ type: 'SYMBOL', name: '_declaration' },
+				{ type: 'SYMBOL', name: '_simple_statement' },
+				{ type: 'SYMBOL', name: 'return_statement' },
+				{ type: 'SYMBOL', name: 'go_statement' },
+				{ type: 'SYMBOL', name: 'defer_statement' },
+				{ type: 'SYMBOL', name: 'if_statement' },
+				{ type: 'SYMBOL', name: 'for_statement' },
+				{ type: 'SYMBOL', name: 'expression_switch_statement' },
+				{ type: 'SYMBOL', name: 'type_switch_statement' },
+				{ type: 'SYMBOL', name: 'select_statement' },
+				{ type: 'SYMBOL', name: 'labeled_statement' },
+				{ type: 'SYMBOL', name: 'fallthrough_statement' },
+				{ type: 'SYMBOL', name: 'break_statement' },
+				{ type: 'SYMBOL', name: 'continue_statement' },
+				{ type: 'SYMBOL', name: 'goto_statement' },
+				{ type: 'SYMBOL', name: 'block' },
+				{ type: 'SYMBOL', name: 'empty_statement' }
 			]
 		},
-		empty_statement: {
-			type: 'STRING',
-			value: ';'
-		},
+		empty_statement: { type: 'STRING', value: ';' },
 		_simple_statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'expression_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'send_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'inc_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'dec_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'assignment_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'short_var_declaration'
-				}
+				{ type: 'SYMBOL', name: 'expression_statement' },
+				{ type: 'SYMBOL', name: 'send_statement' },
+				{ type: 'SYMBOL', name: 'inc_statement' },
+				{ type: 'SYMBOL', name: 'dec_statement' },
+				{ type: 'SYMBOL', name: 'assignment_statement' },
+				{ type: 'SYMBOL', name: 'short_var_declaration' }
 			]
 		},
-		expression_statement: {
-			type: 'SYMBOL',
-			name: '_expression'
-		},
+		expression_statement: { type: 'SYMBOL', name: '_expression' },
 		send_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'channel',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '<-'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				}
+				{ type: 'FIELD', name: 'channel', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'STRING', value: '<-' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } }
 			]
 		},
 		receive_statement: {
@@ -2383,171 +1236,70 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'left',
-									content: {
-										type: 'SYMBOL',
-										name: 'expression_list'
-									}
-								},
+								{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression_list' } },
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '='
-										},
-										{
-											type: 'STRING',
-											value: ':='
-										}
+										{ type: 'STRING', value: '=' },
+										{ type: 'STRING', value: ':=' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				}
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 			]
 		},
 		inc_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'STRING',
-					value: '++'
-				}
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'STRING', value: '++' }
 			]
 		},
 		dec_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'STRING',
-					value: '--'
-				}
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'STRING', value: '--' }
 			]
 		},
 		assignment_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression_list'
-					}
-				},
+				{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression_list' } },
 				{
 					type: 'FIELD',
 					name: 'operator',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '*='
-							},
-							{
-								type: 'STRING',
-								value: '/='
-							},
-							{
-								type: 'STRING',
-								value: '%='
-							},
-							{
-								type: 'STRING',
-								value: '<<='
-							},
-							{
-								type: 'STRING',
-								value: '>>='
-							},
-							{
-								type: 'STRING',
-								value: '&='
-							},
-							{
-								type: 'STRING',
-								value: '&^='
-							},
-							{
-								type: 'STRING',
-								value: '+='
-							},
-							{
-								type: 'STRING',
-								value: '-='
-							},
-							{
-								type: 'STRING',
-								value: '|='
-							},
-							{
-								type: 'STRING',
-								value: '^='
-							},
-							{
-								type: 'STRING',
-								value: '='
-							}
+							{ type: 'STRING', value: '*=' },
+							{ type: 'STRING', value: '/=' },
+							{ type: 'STRING', value: '%=' },
+							{ type: 'STRING', value: '<<=' },
+							{ type: 'STRING', value: '>>=' },
+							{ type: 'STRING', value: '&=' },
+							{ type: 'STRING', value: '&^=' },
+							{ type: 'STRING', value: '+=' },
+							{ type: 'STRING', value: '-=' },
+							{ type: 'STRING', value: '|=' },
+							{ type: 'STRING', value: '^=' },
+							{ type: 'STRING', value: '=' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression_list'
-					}
-				}
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression_list' } }
 			]
 		},
 		short_var_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'left',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression_list'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':='
-				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression_list'
-					}
-				}
+				{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression_list' } },
+				{ type: 'STRING', value: ':=' },
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression_list' } }
 			]
 		},
 		labeled_statement: {
@@ -2556,24 +1308,10 @@ export const goGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'label',
-					content: {
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						named: true,
-						value: 'label_name'
-					}
+					content: { type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'label_name' }
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_statement'
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'SYMBOL', name: '_statement' }
 			]
 		},
 		empty_labeled_statement: {
@@ -2582,52 +1320,21 @@ export const goGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'label',
-					content: {
-						type: 'ALIAS',
-						content: {
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						named: true,
-						value: 'label_name'
-					}
+					content: { type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'label_name' }
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				}
+				{ type: 'STRING', value: ':' }
 			]
 		},
-		fallthrough_statement: {
-			type: 'PREC_LEFT',
-			value: 0,
-			content: {
-				type: 'STRING',
-				value: 'fallthrough'
-			}
-		},
+		fallthrough_statement: { type: 'PREC_LEFT', value: 0, content: { type: 'STRING', value: 'fallthrough' } },
 		break_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'break'
-				},
+				{ type: 'STRING', value: 'break' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							named: true,
-							value: 'label_name'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'label_name' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -2635,25 +1342,12 @@ export const goGrammarShape = {
 		continue_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'continue'
-				},
+				{ type: 'STRING', value: 'continue' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							named: true,
-							value: 'label_name'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'label_name' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -2661,148 +1355,71 @@ export const goGrammarShape = {
 		goto_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'goto'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					named: true,
-					value: 'label_name'
-				}
+				{ type: 'STRING', value: 'goto' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'label_name' }
 			]
 		},
 		return_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'return'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'expression_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: 'return' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'expression_list' }, { type: 'BLANK' }] }
 			]
 		},
 		go_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'go'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				}
+				{ type: 'STRING', value: 'go' },
+				{ type: 'SYMBOL', name: '_expression' }
 			]
 		},
 		defer_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'defer'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				}
+				{ type: 'STRING', value: 'defer' },
+				{ type: 'SYMBOL', name: '_expression' }
 			]
 		},
 		if_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'if'
-				},
+				{ type: 'STRING', value: 'if' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'initializer',
-									content: {
-										type: 'SYMBOL',
-										name: '_simple_statement'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'FIELD', name: 'initializer', content: { type: 'SYMBOL', name: '_simple_statement' } },
+								{ type: 'STRING', value: ';' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'consequence',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				},
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'block' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'else'
-								},
+								{ type: 'STRING', value: 'else' },
 								{
 									type: 'FIELD',
 									name: 'alternative',
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'block'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'if_statement'
-											}
+											{ type: 'SYMBOL', name: 'block' },
+											{ type: 'SYMBOL', name: 'if_statement' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -2810,43 +1427,22 @@ export const goGrammarShape = {
 		for_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
+				{ type: 'STRING', value: 'for' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_expression'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'for_clause'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'range_clause'
-								}
+								{ type: 'SYMBOL', name: '_expression' },
+								{ type: 'SYMBOL', name: 'for_clause' },
+								{ type: 'SYMBOL', name: 'range_clause' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		for_clause: {
@@ -2855,58 +1451,19 @@ export const goGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'initializer',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_simple_statement'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_simple_statement' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				},
+				{ type: 'STRING', value: ';' },
 				{
 					type: 'FIELD',
 					name: 'condition',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				},
+				{ type: 'STRING', value: ';' },
 				{
 					type: 'FIELD',
 					name: 'update',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_simple_statement'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_simple_statement' }, { type: 'BLANK' }] }
 				}
 			]
 		},
@@ -2919,215 +1476,93 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'left',
-									content: {
-										type: 'SYMBOL',
-										name: 'expression_list'
-									}
-								},
+								{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression_list' } },
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '='
-										},
-										{
-											type: 'STRING',
-											value: ':='
-										}
+										{ type: 'STRING', value: '=' },
+										{ type: 'STRING', value: ':=' }
 									]
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'range'
-				},
-				{
-					type: 'FIELD',
-					name: 'right',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				}
+				{ type: 'STRING', value: 'range' },
+				{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 			]
 		},
 		expression_switch_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'switch'
-				},
+				{ type: 'STRING', value: 'switch' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'initializer',
-									content: {
-										type: 'SYMBOL',
-										name: '_simple_statement'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'FIELD', name: 'initializer', content: { type: 'SYMBOL', name: '_simple_statement' } },
+								{ type: 'STRING', value: ';' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'FIELD',
 					name: 'value',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: '_expression'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression_case'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'default_case'
-							}
+							{ type: 'SYMBOL', name: 'expression_case' },
+							{ type: 'SYMBOL', name: 'default_case' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		expression_case: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'case'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression_list'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: 'case' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression_list' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_list' }, { type: 'BLANK' }] }
 			]
 		},
 		default_case: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'default'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: 'default' },
+				{ type: 'STRING', value: ':' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_list' }, { type: 'BLANK' }] }
 			]
 		},
 		type_switch_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'switch'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type_switch_header'
-				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: 'switch' },
+				{ type: 'SYMBOL', name: '_type_switch_header' },
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_case'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'default_case'
-							}
+							{ type: 'SYMBOL', name: 'type_case' },
+							{ type: 'SYMBOL', name: 'default_case' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_type_switch_header: {
@@ -3139,23 +1574,11 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'initializer',
-									content: {
-										type: 'SYMBOL',
-										name: '_simple_statement'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'FIELD', name: 'initializer', content: { type: 'SYMBOL', name: '_simple_statement' } },
+								{ type: 'STRING', value: ';' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
@@ -3164,306 +1587,130 @@ export const goGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'alias',
-									content: {
-										type: 'SYMBOL',
-										name: 'expression_list'
-									}
-								},
-								{
-									type: 'STRING',
-									value: ':='
-								}
+								{ type: 'FIELD', name: 'alias', content: { type: 'SYMBOL', name: 'expression_list' } },
+								{ type: 'STRING', value: ':=' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'STRING',
-					value: 'type'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_expression' } },
+				{ type: 'STRING', value: '.' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'STRING', value: 'type' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		type_case: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'case'
-				},
+				{ type: 'STRING', value: 'case' },
 				{
 					type: 'FIELD',
 					name: 'type',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							},
+							{ type: 'SYMBOL', name: '_type' },
 							{
 								type: 'REPEAT',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'SYMBOL',
-											name: '_type'
-										}
+										{ type: 'STRING', value: ',' },
+										{ type: 'SYMBOL', name: '_type' }
 									]
 								}
 							}
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_list' }, { type: 'BLANK' }] }
 			]
 		},
 		select_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'select'
-				},
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: 'select' },
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'communication_case'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'default_case'
-							}
+							{ type: 'SYMBOL', name: 'communication_case' },
+							{ type: 'SYMBOL', name: 'default_case' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		communication_case: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'case'
-				},
+				{ type: 'STRING', value: 'case' },
 				{
 					type: 'FIELD',
 					name: 'communication',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'send_statement'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'receive_statement'
-							}
+							{ type: 'SYMBOL', name: 'send_statement' },
+							{ type: 'SYMBOL', name: 'receive_statement' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'statement_list'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: ':' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'statement_list' }, { type: 'BLANK' }] }
 			]
 		},
 		_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'unary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'binary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'selector_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'index_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'slice_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'call_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_assertion_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_conversion_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_instantiation_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
+				{ type: 'SYMBOL', name: 'unary_expression' },
+				{ type: 'SYMBOL', name: 'binary_expression' },
+				{ type: 'SYMBOL', name: 'selector_expression' },
+				{ type: 'SYMBOL', name: 'index_expression' },
+				{ type: 'SYMBOL', name: 'slice_expression' },
+				{ type: 'SYMBOL', name: 'call_expression' },
+				{ type: 'SYMBOL', name: 'type_assertion_expression' },
+				{ type: 'SYMBOL', name: 'type_conversion_expression' },
+				{ type: 'SYMBOL', name: 'type_instantiation_expression' },
+				{ type: 'SYMBOL', name: 'identifier' },
 				{
 					type: 'ALIAS',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: 'new'
-							},
-							{
-								type: 'STRING',
-								value: 'make'
-							}
+							{ type: 'STRING', value: 'new' },
+							{ type: 'STRING', value: 'make' }
 						]
 					},
 					named: true,
 					value: 'identifier'
 				},
-				{
-					type: 'SYMBOL',
-					name: 'composite_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'func_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'int_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'float_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'imaginary_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'rune_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'nil'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'true'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'false'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'iota'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_expression'
-				}
+				{ type: 'SYMBOL', name: 'composite_literal' },
+				{ type: 'SYMBOL', name: 'func_literal' },
+				{ type: 'SYMBOL', name: '_string_literal' },
+				{ type: 'SYMBOL', name: 'int_literal' },
+				{ type: 'SYMBOL', name: 'float_literal' },
+				{ type: 'SYMBOL', name: 'imaginary_literal' },
+				{ type: 'SYMBOL', name: 'rune_literal' },
+				{ type: 'SYMBOL', name: 'nil' },
+				{ type: 'SYMBOL', name: 'true' },
+				{ type: 'SYMBOL', name: 'false' },
+				{ type: 'SYMBOL', name: 'iota' },
+				{ type: 'SYMBOL', name: 'parenthesized_expression' }
 			]
 		},
 		parenthesized_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		call_expression: {
@@ -3483,14 +1730,8 @@ export const goGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: 'new'
-											},
-											{
-												type: 'STRING',
-												value: 'make'
-											}
+											{ type: 'STRING', value: 'new' },
+											{ type: 'STRING', value: 'make' }
 										]
 									},
 									named: true,
@@ -3502,10 +1743,7 @@ export const goGrammarShape = {
 								name: 'arguments',
 								content: {
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'special_argument_list'
-									},
+									content: { type: 'SYMBOL', name: 'special_argument_list' },
 									named: true,
 									value: 'argument_list'
 								}
@@ -3515,38 +1753,13 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'function',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'function', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'type_arguments',
-								content: {
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'SYMBOL',
-											name: 'type_arguments'
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 							},
-							{
-								type: 'FIELD',
-								name: 'arguments',
-								content: {
-									type: 'SYMBOL',
-									name: 'argument_list'
-								}
-							}
+							{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'argument_list' } }
 						]
 					}
 				]
@@ -3558,82 +1771,45 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_expression'
-					},
-					{
-						type: 'STRING',
-						value: '...'
-					}
+					{ type: 'SYMBOL', name: '_expression' },
+					{ type: 'STRING', value: '...' }
 				]
 			}
 		},
 		special_argument_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_type'
-								},
+								{ type: 'SYMBOL', name: '_type' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_expression'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_expression' }
 										]
 									}
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		argument_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -3643,14 +1819,8 @@ export const goGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'variadic_argument'
-										}
+										{ type: 'SYMBOL', name: '_expression' },
+										{ type: 'SYMBOL', name: 'variadic_argument' }
 									]
 								},
 								{
@@ -3658,49 +1828,24 @@ export const goGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_expression'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'variadic_argument'
-													}
+													{ type: 'SYMBOL', name: '_expression' },
+													{ type: 'SYMBOL', name: 'variadic_argument' }
 												]
 											}
 										]
 									}
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		selector_expression: {
@@ -3709,26 +1854,9 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'operand',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'FIELD',
-						name: 'field',
-						content: {
-							type: 'SYMBOL',
-							name: '_field_identifier'
-						}
-					}
+					{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: '.' },
+					{ type: 'FIELD', name: 'field', content: { type: 'SYMBOL', name: '_field_identifier' } }
 				]
 			}
 		},
@@ -3741,30 +1869,10 @@ export const goGrammarShape = {
 				content: {
 					type: 'SEQ',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'operand',
-							content: {
-								type: 'SYMBOL',
-								name: '_expression'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '['
-						},
-						{
-							type: 'FIELD',
-							name: 'index',
-							content: {
-								type: 'SYMBOL',
-								name: '_expression'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ']'
-						}
+						{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } },
+						{ type: 'STRING', value: '[' },
+						{ type: 'FIELD', name: 'index', content: { type: 'SYMBOL', name: '_expression' } },
+						{ type: 'STRING', value: ']' }
 					]
 				}
 			}
@@ -3775,18 +1883,8 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'operand',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '['
-					},
+					{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: '[' },
 					{
 						type: 'CHOICE',
 						members: [
@@ -3796,38 +1894,13 @@ export const goGrammarShape = {
 									{
 										type: 'FIELD',
 										name: 'start',
-										content: {
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: '_expression'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 									},
-									{
-										type: 'STRING',
-										value: ':'
-									},
+									{ type: 'STRING', value: ':' },
 									{
 										type: 'FIELD',
 										name: 'end',
-										content: {
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: '_expression'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 									}
 								]
 							},
@@ -3837,51 +1910,17 @@ export const goGrammarShape = {
 									{
 										type: 'FIELD',
 										name: 'start',
-										content: {
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: '_expression'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_expression' }, { type: 'BLANK' }] }
 									},
-									{
-										type: 'STRING',
-										value: ':'
-									},
-									{
-										type: 'FIELD',
-										name: 'end',
-										content: {
-											type: 'SYMBOL',
-											name: '_expression'
-										}
-									},
-									{
-										type: 'STRING',
-										value: ':'
-									},
-									{
-										type: 'FIELD',
-										name: 'capacity',
-										content: {
-											type: 'SYMBOL',
-											name: '_expression'
-										}
-									}
+									{ type: 'STRING', value: ':' },
+									{ type: 'FIELD', name: 'end', content: { type: 'SYMBOL', name: '_expression' } },
+									{ type: 'STRING', value: ':' },
+									{ type: 'FIELD', name: 'capacity', content: { type: 'SYMBOL', name: '_expression' } }
 								]
 							}
 						]
 					},
-					{
-						type: 'STRING',
-						value: ']'
-					}
+					{ type: 'STRING', value: ']' }
 				]
 			}
 		},
@@ -3891,34 +1930,11 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'operand',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'STRING',
-						value: '('
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ')'
-					}
+					{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'STRING', value: '.' },
+					{ type: 'STRING', value: '(' },
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+					{ type: 'STRING', value: ')' }
 				]
 			}
 		},
@@ -3928,42 +1944,11 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '('
-					},
-					{
-						type: 'FIELD',
-						name: 'operand',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: ')'
-					}
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+					{ type: 'STRING', value: '(' },
+					{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: ')' }
 				]
 			}
 		},
@@ -3973,59 +1958,26 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_type'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '['
-					},
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+					{ type: 'STRING', value: '[' },
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							},
+							{ type: 'SYMBOL', name: '_type' },
 							{
 								type: 'REPEAT',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'SYMBOL',
-											name: '_type'
-										}
+										{ type: 'STRING', value: ',' },
+										{ type: 'SYMBOL', name: '_type' }
 									]
 								}
 							}
 						]
 					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
-					{
-						type: 'STRING',
-						value: ']'
-					}
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+					{ type: 'STRING', value: ']' }
 				]
 			}
 		},
@@ -4041,59 +1993,25 @@ export const goGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'map_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'slice_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'array_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'implicit_length_array_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'struct_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_type_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'generic_type'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'qualified_type'
-								}
+								{ type: 'SYMBOL', name: 'map_type' },
+								{ type: 'SYMBOL', name: 'slice_type' },
+								{ type: 'SYMBOL', name: 'array_type' },
+								{ type: 'SYMBOL', name: 'implicit_length_array_type' },
+								{ type: 'SYMBOL', name: 'struct_type' },
+								{ type: 'SYMBOL', name: '_type_identifier' },
+								{ type: 'SYMBOL', name: 'generic_type' },
+								{ type: 'SYMBOL', name: 'qualified_type' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'body',
-						content: {
-							type: 'SYMBOL',
-							name: 'literal_value'
-						}
-					}
+					{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'literal_value' } }
 				]
 			}
 		},
 		literal_value: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -4109,14 +2027,8 @@ export const goGrammarShape = {
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'literal_element'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'keyed_element'
-														}
+														{ type: 'SYMBOL', name: 'literal_element' },
+														{ type: 'SYMBOL', name: 'keyed_element' }
 													]
 												},
 												{
@@ -4124,21 +2036,12 @@ export const goGrammarShape = {
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
+															{ type: 'STRING', value: ',' },
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'SYMBOL',
-																		name: 'literal_element'
-																	},
-																	{
-																		type: 'SYMBOL',
-																		name: 'keyed_element'
-																	}
+																	{ type: 'SYMBOL', name: 'literal_element' },
+																	{ type: 'SYMBOL', name: 'keyed_element' }
 																]
 															}
 														]
@@ -4146,89 +2049,38 @@ export const goGrammarShape = {
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'CHOICE',
-									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'BLANK'
-										}
-									]
-								}
+								{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		literal_element: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'literal_value'
-				}
+				{ type: 'SYMBOL', name: '_expression' },
+				{ type: 'SYMBOL', name: 'literal_value' }
 			]
 		},
 		keyed_element: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'key',
-					content: {
-						type: 'SYMBOL',
-						name: 'literal_element'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'literal_element'
-					}
-				}
+				{ type: 'FIELD', name: 'key', content: { type: 'SYMBOL', name: 'literal_element' } },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'literal_element' } }
 			]
 		},
 		func_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'func'
-				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'parameter_list'
-					}
-				},
+				{ type: 'STRING', value: 'func' },
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'parameter_list' } },
 				{
 					type: 'FIELD',
 					name: 'result',
@@ -4238,30 +2090,15 @@ export const goGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'parameter_list'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_simple_type'
-									}
+									{ type: 'SYMBOL', name: 'parameter_list' },
+									{ type: 'SYMBOL', name: '_simple_type' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		unary_expression: {
@@ -4276,45 +2113,17 @@ export const goGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '+'
-								},
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'STRING',
-									value: '!'
-								},
-								{
-									type: 'STRING',
-									value: '^'
-								},
-								{
-									type: 'STRING',
-									value: '*'
-								},
-								{
-									type: 'STRING',
-									value: '&'
-								},
-								{
-									type: 'STRING',
-									value: '<-'
-								}
+								{ type: 'STRING', value: '+' },
+								{ type: 'STRING', value: '-' },
+								{ type: 'STRING', value: '!' },
+								{ type: 'STRING', value: '^' },
+								{ type: 'STRING', value: '*' },
+								{ type: 'STRING', value: '&' },
+								{ type: 'STRING', value: '<-' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'operand',
-						content: {
-							type: 'SYMBOL',
-							name: '_expression'
-						}
-					}
+					{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: '_expression' } }
 				]
 			}
 		},
@@ -4327,59 +2136,24 @@ export const goGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '*'
-										},
-										{
-											type: 'STRING',
-											value: '/'
-										},
-										{
-											type: 'STRING',
-											value: '%'
-										},
-										{
-											type: 'STRING',
-											value: '<<'
-										},
-										{
-											type: 'STRING',
-											value: '>>'
-										},
-										{
-											type: 'STRING',
-											value: '&'
-										},
-										{
-											type: 'STRING',
-											value: '&^'
-										}
+										{ type: 'STRING', value: '*' },
+										{ type: 'STRING', value: '/' },
+										{ type: 'STRING', value: '%' },
+										{ type: 'STRING', value: '<<' },
+										{ type: 'STRING', value: '>>' },
+										{ type: 'STRING', value: '&' },
+										{ type: 'STRING', value: '&^' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -4389,47 +2163,21 @@ export const goGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '+'
-										},
-										{
-											type: 'STRING',
-											value: '-'
-										},
-										{
-											type: 'STRING',
-											value: '|'
-										},
-										{
-											type: 'STRING',
-											value: '^'
-										}
+										{ type: 'STRING', value: '+' },
+										{ type: 'STRING', value: '-' },
+										{ type: 'STRING', value: '|' },
+										{ type: 'STRING', value: '^' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -4439,55 +2187,23 @@ export const goGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
 							{
 								type: 'FIELD',
 								name: 'operator',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '=='
-										},
-										{
-											type: 'STRING',
-											value: '!='
-										},
-										{
-											type: 'STRING',
-											value: '<'
-										},
-										{
-											type: 'STRING',
-											value: '<='
-										},
-										{
-											type: 'STRING',
-											value: '>'
-										},
-										{
-											type: 'STRING',
-											value: '>='
-										}
+										{ type: 'STRING', value: '==' },
+										{ type: 'STRING', value: '!=' },
+										{ type: 'STRING', value: '<' },
+										{ type: 'STRING', value: '<=' },
+										{ type: 'STRING', value: '>' },
+										{ type: 'STRING', value: '>=' }
 									]
 								}
 							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -4497,30 +2213,9 @@ export const goGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				},
@@ -4530,30 +2225,9 @@ export const goGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '||'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: '_expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: '_expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '||' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_expression' } }
 						]
 					}
 				}
@@ -4562,108 +2236,54 @@ export const goGrammarShape = {
 		qualified_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'package',
-					content: {
-						type: 'SYMBOL',
-						name: '_package_identifier'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_type_identifier'
-					}
-				}
+				{ type: 'FIELD', name: 'package', content: { type: 'SYMBOL', name: '_package_identifier' } },
+				{ type: 'STRING', value: '.' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_type_identifier' } }
 			]
 		},
-		identifier: {
-			type: 'PATTERN',
-			value: '[_\\p{XID_Start}][_\\p{XID_Continue}]*'
-		},
+		identifier: { type: 'PATTERN', value: '[_\\p{XID_Start}][_\\p{XID_Continue}]*' },
 		_type_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'type_identifier'
 		},
 		_field_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'field_identifier'
 		},
 		_package_identifier: {
 			type: 'ALIAS',
-			content: {
-				type: 'SYMBOL',
-				name: 'identifier'
-			},
+			content: { type: 'SYMBOL', name: 'identifier' },
 			named: true,
 			value: 'package_identifier'
 		},
 		_string_literal: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'raw_string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'interpreted_string_literal'
-				}
+				{ type: 'SYMBOL', name: 'raw_string_literal' },
+				{ type: 'SYMBOL', name: 'interpreted_string_literal' }
 			]
 		},
 		raw_string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '`'
-				},
+				{ type: 'STRING', value: '`' },
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'TOKEN',
-						content: {
-							type: 'PREC',
-							value: 1,
-							content: {
-								type: 'PATTERN',
-								value: '[^`]*'
-							}
-						}
-					},
+					content: { type: 'TOKEN', content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '[^`]*' } } },
 					named: true,
 					value: 'raw_string_literal_content'
 				},
-				{
-					type: 'STRING',
-					value: '`'
-				}
+				{ type: 'STRING', value: '`' }
 			]
 		},
 		interpreted_string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '"'
-				},
+				{ type: 'STRING', value: '"' },
 				{
 					type: 'REPEAT',
 					content: {
@@ -4673,32 +2293,16 @@ export const goGrammarShape = {
 								type: 'ALIAS',
 								content: {
 									type: 'IMMEDIATE_TOKEN',
-									content: {
-										type: 'PREC',
-										value: 1,
-										content: {
-											type: 'PATTERN',
-											value: '[^"\\n\\\\]+'
-										}
-									}
+									content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '[^"\\n\\\\]+' } }
 								},
 								named: true,
 								value: 'interpreted_string_literal_content'
 							},
-							{
-								type: 'SYMBOL',
-								name: 'escape_sequence'
-							}
+							{ type: 'SYMBOL', name: 'escape_sequence' }
 						]
 					}
 				},
-				{
-					type: 'IMMEDIATE_TOKEN',
-					content: {
-						type: 'STRING',
-						value: '"'
-					}
-				}
+				{ type: 'IMMEDIATE_TOKEN', content: { type: 'STRING', value: '"' } }
 			]
 		},
 		escape_sequence: {
@@ -4706,33 +2310,15 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
+					{ type: 'STRING', value: '\\' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[^xuU]'
-							},
-							{
-								type: 'PATTERN',
-								value: '\\d{2,3}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'x[0-9a-fA-F]{2,}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u[0-9a-fA-F]{4}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'U[0-9a-fA-F]{8}'
-							}
+							{ type: 'PATTERN', value: '[^xuU]' },
+							{ type: 'PATTERN', value: '\\d{2,3}' },
+							{ type: 'PATTERN', value: 'x[0-9a-fA-F]{2,}' },
+							{ type: 'PATTERN', value: 'u[0-9a-fA-F]{4}' },
+							{ type: 'PATTERN', value: 'U[0-9a-fA-F]{8}' }
 						]
 					}
 				]
@@ -4746,63 +2332,26 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
+							{ type: 'STRING', value: '0' },
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'b'
-									},
-									{
-										type: 'STRING',
-										value: 'B'
-									}
+									{ type: 'STRING', value: 'b' },
+									{ type: 'STRING', value: 'B' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
+							{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[01]'
-									},
+									{ type: 'PATTERN', value: '[01]' },
 									{
 										type: 'REPEAT',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[01]'
-												}
+												{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+												{ type: 'PATTERN', value: '[01]' }
 											]
 										}
 									}
@@ -4813,63 +2362,29 @@ export const goGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
+							{ type: 'STRING', value: '0' },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[1-9]'
-									},
+									{ type: 'PATTERN', value: '[1-9]' },
 									{
 										type: 'CHOICE',
 										members: [
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'CHOICE',
-														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'BLANK'
-															}
-														]
-													},
+													{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -4877,9 +2392,7 @@ export const goGrammarShape = {
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
@@ -4889,71 +2402,32 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
+							{ type: 'STRING', value: '0' },
 							{
 								type: 'CHOICE',
 								members: [
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: 'o'
-											},
-											{
-												type: 'STRING',
-												value: 'O'
-											}
+											{ type: 'STRING', value: 'o' },
+											{ type: 'STRING', value: 'O' }
 										]
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
+							{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-7]'
-									},
+									{ type: 'PATTERN', value: '[0-7]' },
 									{
 										type: 'REPEAT',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-7]'
-												}
+												{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+												{ type: 'PATTERN', value: '[0-7]' }
 											]
 										}
 									}
@@ -4964,63 +2438,26 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
+							{ type: 'STRING', value: '0' },
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
+									{ type: 'STRING', value: 'x' },
+									{ type: 'STRING', value: 'X' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'STRING',
-										value: '_'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							},
+							{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9a-fA-F]'
-									},
+									{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 									{
 										type: 'REPEAT',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9a-fA-F]'
-												}
+												{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+												{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 											]
 										}
 									}
@@ -5045,79 +2482,40 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
+											{ type: 'PATTERN', value: '[0-9]' },
 											{
 												type: 'REPEAT',
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
+														{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+														{ type: 'PATTERN', value: '[0-9]' }
 													]
 												}
 											}
 										]
 									},
-									{
-										type: 'STRING',
-										value: '.'
-									},
+									{ type: 'STRING', value: '.' },
 									{
 										type: 'CHOICE',
 										members: [
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9]'
-													},
+													{ type: 'PATTERN', value: '[0-9]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9]' }
 															]
 														}
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
 									{
@@ -5129,14 +2527,8 @@ export const goGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'e'
-															},
-															{
-																type: 'STRING',
-																value: 'E'
-															}
+															{ type: 'STRING', value: 'e' },
+															{ type: 'STRING', value: 'E' }
 														]
 													},
 													{
@@ -5145,49 +2537,24 @@ export const goGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '+'
-																	},
-																	{
-																		type: 'STRING',
-																		value: '-'
-																	}
+																	{ type: 'STRING', value: '+' },
+																	{ type: 'STRING', value: '-' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													},
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -5195,9 +2562,7 @@ export const goGrammarShape = {
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
@@ -5208,31 +2573,14 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
+											{ type: 'PATTERN', value: '[0-9]' },
 											{
 												type: 'REPEAT',
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
+														{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+														{ type: 'PATTERN', value: '[0-9]' }
 													]
 												}
 											}
@@ -5244,14 +2592,8 @@ export const goGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: 'e'
-													},
-													{
-														type: 'STRING',
-														value: 'E'
-													}
+													{ type: 'STRING', value: 'e' },
+													{ type: 'STRING', value: 'E' }
 												]
 											},
 											{
@@ -5260,49 +2602,24 @@ export const goGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: '+'
-															},
-															{
-																type: 'STRING',
-																value: '-'
-															}
+															{ type: 'STRING', value: '+' },
+															{ type: 'STRING', value: '-' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											},
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9]'
-													},
+													{ type: 'PATTERN', value: '[0-9]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9]' }
 															]
 														}
 													}
@@ -5315,38 +2632,18 @@ export const goGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '.'
-									},
+									{ type: 'STRING', value: '.' },
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
+											{ type: 'PATTERN', value: '[0-9]' },
 											{
 												type: 'REPEAT',
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
+														{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+														{ type: 'PATTERN', value: '[0-9]' }
 													]
 												}
 											}
@@ -5361,14 +2658,8 @@ export const goGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'e'
-															},
-															{
-																type: 'STRING',
-																value: 'E'
-															}
+															{ type: 'STRING', value: 'e' },
+															{ type: 'STRING', value: 'E' }
 														]
 													},
 													{
@@ -5377,49 +2668,24 @@ export const goGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '+'
-																	},
-																	{
-																		type: 'STRING',
-																		value: '-'
-																	}
+																	{ type: 'STRING', value: '+' },
+																	{ type: 'STRING', value: '-' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													},
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -5427,9 +2693,7 @@ export const goGrammarShape = {
 													}
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
@@ -5439,21 +2703,12 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '0'
-							},
+							{ type: 'STRING', value: '0' },
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'x'
-									},
-									{
-										type: 'STRING',
-										value: 'X'
-									}
+									{ type: 'STRING', value: 'x' },
+									{ type: 'STRING', value: 'X' }
 								]
 							},
 							{
@@ -5462,94 +2717,44 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
+											{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9a-fA-F]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 															]
 														}
 													}
 												]
 											},
-											{
-												type: 'STRING',
-												value: '.'
-											},
+											{ type: 'STRING', value: '.' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9a-fA-F]'
-															},
+															{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9a-fA-F]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 																	]
 																}
 															}
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											}
 										]
@@ -5557,46 +2762,18 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
+											{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9a-fA-F]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 															]
 														}
 													}
@@ -5607,38 +2784,18 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '.'
-											},
+											{ type: 'STRING', value: '.' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9a-fA-F]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 															]
 														}
 													}
@@ -5654,14 +2811,8 @@ export const goGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: 'p'
-											},
-											{
-												type: 'STRING',
-												value: 'P'
-											}
+											{ type: 'STRING', value: 'p' },
+											{ type: 'STRING', value: 'P' }
 										]
 									},
 									{
@@ -5670,49 +2821,24 @@ export const goGrammarShape = {
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '+'
-													},
-													{
-														type: 'STRING',
-														value: '-'
-													}
+													{ type: 'STRING', value: '+' },
+													{ type: 'STRING', value: '-' }
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[0-9]'
-											},
+											{ type: 'PATTERN', value: '[0-9]' },
 											{
 												type: 'REPEAT',
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
-														{
-															type: 'PATTERN',
-															value: '[0-9]'
-														}
+														{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+														{ type: 'PATTERN', value: '[0-9]' }
 													]
 												}
 											}
@@ -5736,31 +2862,14 @@ export const goGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[0-9]'
-									},
+									{ type: 'PATTERN', value: '[0-9]' },
 									{
 										type: 'REPEAT',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'CHOICE',
-													members: [
-														{
-															type: 'STRING',
-															value: '_'
-														},
-														{
-															type: 'BLANK'
-														}
-													]
-												},
-												{
-													type: 'PATTERN',
-													value: '[0-9]'
-												}
+												{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+												{ type: 'PATTERN', value: '[0-9]' }
 											]
 										}
 									}
@@ -5772,63 +2881,26 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: 'b'
-													},
-													{
-														type: 'STRING',
-														value: 'B'
-													}
+													{ type: 'STRING', value: 'b' },
+													{ type: 'STRING', value: 'B' }
 												]
 											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
+											{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[01]'
-													},
+													{ type: 'PATTERN', value: '[01]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[01]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[01]' }
 															]
 														}
 													}
@@ -5839,42 +2911,22 @@ export const goGrammarShape = {
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[1-9]'
-													},
+													{ type: 'PATTERN', value: '[1-9]' },
 													{
 														type: 'CHOICE',
 														members: [
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'CHOICE',
-																		members: [
-																			{
-																				type: 'STRING',
-																				value: '_'
-																			},
-																			{
-																				type: 'BLANK'
-																			}
-																		]
-																	},
+																	{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 																	{
 																		type: 'SEQ',
 																		members: [
-																			{
-																				type: 'PATTERN',
-																				value: '[0-9]'
-																			},
+																			{ type: 'PATTERN', value: '[0-9]' },
 																			{
 																				type: 'REPEAT',
 																				content: {
@@ -5882,20 +2934,9 @@ export const goGrammarShape = {
 																					members: [
 																						{
 																							type: 'CHOICE',
-																							members: [
-																								{
-																									type: 'STRING',
-																									value: '_'
-																								},
-																								{
-																									type: 'BLANK'
-																								}
-																							]
+																							members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																						},
-																						{
-																							type: 'PATTERN',
-																							value: '[0-9]'
-																						}
+																						{ type: 'PATTERN', value: '[0-9]' }
 																					]
 																				}
 																			}
@@ -5903,9 +2944,7 @@ export const goGrammarShape = {
 																	}
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													}
 												]
@@ -5915,71 +2954,32 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'o'
-															},
-															{
-																type: 'STRING',
-																value: 'O'
-															}
+															{ type: 'STRING', value: 'o' },
+															{ type: 'STRING', value: 'O' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
+											{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-7]'
-													},
+													{ type: 'PATTERN', value: '[0-7]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-7]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-7]' }
 															]
 														}
 													}
@@ -5990,63 +2990,26 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: 'x'
-													},
-													{
-														type: 'STRING',
-														value: 'X'
-													}
+													{ type: 'STRING', value: 'x' },
+													{ type: 'STRING', value: 'X' }
 												]
 											},
-											{
-												type: 'CHOICE',
-												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'BLANK'
-													}
-												]
-											},
+											{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 													{
 														type: 'REPEAT',
 														content: {
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
-																{
-																	type: 'PATTERN',
-																	value: '[0-9a-fA-F]'
-																}
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 															]
 														}
 													}
@@ -6068,50 +3031,27 @@ export const goGrammarShape = {
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
 														]
 													},
-													{
-														type: 'STRING',
-														value: '.'
-													},
+													{ type: 'STRING', value: '.' },
 													{
 														type: 'CHOICE',
 														members: [
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]'
-																	},
+																	{ type: 'PATTERN', value: '[0-9]' },
 																	{
 																		type: 'REPEAT',
 																		content: {
@@ -6119,28 +3059,15 @@ export const goGrammarShape = {
 																			members: [
 																				{
 																					type: 'CHOICE',
-																					members: [
-																						{
-																							type: 'STRING',
-																							value: '_'
-																						},
-																						{
-																							type: 'BLANK'
-																						}
-																					]
+																					members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																				},
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9]'
-																				}
+																				{ type: 'PATTERN', value: '[0-9]' }
 																			]
 																		}
 																	}
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													},
 													{
@@ -6152,14 +3079,8 @@ export const goGrammarShape = {
 																	{
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'STRING',
-																				value: 'e'
-																			},
-																			{
-																				type: 'STRING',
-																				value: 'E'
-																			}
+																			{ type: 'STRING', value: 'e' },
+																			{ type: 'STRING', value: 'E' }
 																		]
 																	},
 																	{
@@ -6168,28 +3089,17 @@ export const goGrammarShape = {
 																			{
 																				type: 'CHOICE',
 																				members: [
-																					{
-																						type: 'STRING',
-																						value: '+'
-																					},
-																					{
-																						type: 'STRING',
-																						value: '-'
-																					}
+																					{ type: 'STRING', value: '+' },
+																					{ type: 'STRING', value: '-' }
 																				]
 																			},
-																			{
-																				type: 'BLANK'
-																			}
+																			{ type: 'BLANK' }
 																		]
 																	},
 																	{
 																		type: 'SEQ',
 																		members: [
-																			{
-																				type: 'PATTERN',
-																				value: '[0-9]'
-																			},
+																			{ type: 'PATTERN', value: '[0-9]' },
 																			{
 																				type: 'REPEAT',
 																				content: {
@@ -6197,20 +3107,9 @@ export const goGrammarShape = {
 																					members: [
 																						{
 																							type: 'CHOICE',
-																							members: [
-																								{
-																									type: 'STRING',
-																									value: '_'
-																								},
-																								{
-																									type: 'BLANK'
-																								}
-																							]
+																							members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																						},
-																						{
-																							type: 'PATTERN',
-																							value: '[0-9]'
-																						}
+																						{ type: 'PATTERN', value: '[0-9]' }
 																					]
 																				}
 																			}
@@ -6218,9 +3117,7 @@ export const goGrammarShape = {
 																	}
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													}
 												]
@@ -6231,31 +3128,14 @@ export const goGrammarShape = {
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -6267,14 +3147,8 @@ export const goGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: 'e'
-																	},
-																	{
-																		type: 'STRING',
-																		value: 'E'
-																	}
+																	{ type: 'STRING', value: 'e' },
+																	{ type: 'STRING', value: 'E' }
 																]
 															},
 															{
@@ -6283,28 +3157,17 @@ export const goGrammarShape = {
 																	{
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'STRING',
-																				value: '+'
-																			},
-																			{
-																				type: 'STRING',
-																				value: '-'
-																			}
+																			{ type: 'STRING', value: '+' },
+																			{ type: 'STRING', value: '-' }
 																		]
 																	},
-																	{
-																		type: 'BLANK'
-																	}
+																	{ type: 'BLANK' }
 																]
 															},
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]'
-																	},
+																	{ type: 'PATTERN', value: '[0-9]' },
 																	{
 																		type: 'REPEAT',
 																		content: {
@@ -6312,20 +3175,9 @@ export const goGrammarShape = {
 																			members: [
 																				{
 																					type: 'CHOICE',
-																					members: [
-																						{
-																							type: 'STRING',
-																							value: '_'
-																						},
-																						{
-																							type: 'BLANK'
-																						}
-																					]
+																					members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																				},
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9]'
-																				}
+																				{ type: 'PATTERN', value: '[0-9]' }
 																			]
 																		}
 																	}
@@ -6338,38 +3190,18 @@ export const goGrammarShape = {
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: '.'
-													},
+													{ type: 'STRING', value: '.' },
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -6384,14 +3216,8 @@ export const goGrammarShape = {
 																	{
 																		type: 'CHOICE',
 																		members: [
-																			{
-																				type: 'STRING',
-																				value: 'e'
-																			},
-																			{
-																				type: 'STRING',
-																				value: 'E'
-																			}
+																			{ type: 'STRING', value: 'e' },
+																			{ type: 'STRING', value: 'E' }
 																		]
 																	},
 																	{
@@ -6400,28 +3226,17 @@ export const goGrammarShape = {
 																			{
 																				type: 'CHOICE',
 																				members: [
-																					{
-																						type: 'STRING',
-																						value: '+'
-																					},
-																					{
-																						type: 'STRING',
-																						value: '-'
-																					}
+																					{ type: 'STRING', value: '+' },
+																					{ type: 'STRING', value: '-' }
 																				]
 																			},
-																			{
-																				type: 'BLANK'
-																			}
+																			{ type: 'BLANK' }
 																		]
 																	},
 																	{
 																		type: 'SEQ',
 																		members: [
-																			{
-																				type: 'PATTERN',
-																				value: '[0-9]'
-																			},
+																			{ type: 'PATTERN', value: '[0-9]' },
 																			{
 																				type: 'REPEAT',
 																				content: {
@@ -6429,20 +3244,9 @@ export const goGrammarShape = {
 																					members: [
 																						{
 																							type: 'CHOICE',
-																							members: [
-																								{
-																									type: 'STRING',
-																									value: '_'
-																								},
-																								{
-																									type: 'BLANK'
-																								}
-																							]
+																							members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																						},
-																						{
-																							type: 'PATTERN',
-																							value: '[0-9]'
-																						}
+																						{ type: 'PATTERN', value: '[0-9]' }
 																					]
 																				}
 																			}
@@ -6450,9 +3254,7 @@ export const goGrammarShape = {
 																	}
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													}
 												]
@@ -6462,21 +3264,12 @@ export const goGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '0'
-											},
+											{ type: 'STRING', value: '0' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: 'x'
-													},
-													{
-														type: 'STRING',
-														value: 'X'
-													}
+													{ type: 'STRING', value: 'x' },
+													{ type: 'STRING', value: 'X' }
 												]
 											},
 											{
@@ -6485,25 +3278,11 @@ export const goGrammarShape = {
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'CHOICE',
-																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'BLANK'
-																	}
-																]
-															},
+															{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9a-fA-F]'
-																	},
+																	{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 																	{
 																		type: 'REPEAT',
 																		content: {
@@ -6511,39 +3290,22 @@ export const goGrammarShape = {
 																			members: [
 																				{
 																					type: 'CHOICE',
-																					members: [
-																						{
-																							type: 'STRING',
-																							value: '_'
-																						},
-																						{
-																							type: 'BLANK'
-																						}
-																					]
+																					members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																				},
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9a-fA-F]'
-																				}
+																				{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 																			]
 																		}
 																	}
 																]
 															},
-															{
-																type: 'STRING',
-																value: '.'
-															},
+															{ type: 'STRING', value: '.' },
 															{
 																type: 'CHOICE',
 																members: [
 																	{
 																		type: 'SEQ',
 																		members: [
-																			{
-																				type: 'PATTERN',
-																				value: '[0-9a-fA-F]'
-																			},
+																			{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 																			{
 																				type: 'REPEAT',
 																				content: {
@@ -6551,28 +3313,15 @@ export const goGrammarShape = {
 																					members: [
 																						{
 																							type: 'CHOICE',
-																							members: [
-																								{
-																									type: 'STRING',
-																									value: '_'
-																								},
-																								{
-																									type: 'BLANK'
-																								}
-																							]
+																							members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																						},
-																						{
-																							type: 'PATTERN',
-																							value: '[0-9a-fA-F]'
-																						}
+																						{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 																					]
 																				}
 																			}
 																		]
 																	},
-																	{
-																		type: 'BLANK'
-																	}
+																	{ type: 'BLANK' }
 																]
 															}
 														]
@@ -6580,25 +3329,11 @@ export const goGrammarShape = {
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'CHOICE',
-																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'BLANK'
-																	}
-																]
-															},
+															{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9a-fA-F]'
-																	},
+																	{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 																	{
 																		type: 'REPEAT',
 																		content: {
@@ -6606,20 +3341,9 @@ export const goGrammarShape = {
 																			members: [
 																				{
 																					type: 'CHOICE',
-																					members: [
-																						{
-																							type: 'STRING',
-																							value: '_'
-																						},
-																						{
-																							type: 'BLANK'
-																						}
-																					]
+																					members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																				},
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9a-fA-F]'
-																				}
+																				{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 																			]
 																		}
 																	}
@@ -6630,17 +3354,11 @@ export const goGrammarShape = {
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: '.'
-															},
+															{ type: 'STRING', value: '.' },
 															{
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9a-fA-F]'
-																	},
+																	{ type: 'PATTERN', value: '[0-9a-fA-F]' },
 																	{
 																		type: 'REPEAT',
 																		content: {
@@ -6648,20 +3366,9 @@ export const goGrammarShape = {
 																			members: [
 																				{
 																					type: 'CHOICE',
-																					members: [
-																						{
-																							type: 'STRING',
-																							value: '_'
-																						},
-																						{
-																							type: 'BLANK'
-																						}
-																					]
+																					members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }]
 																				},
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9a-fA-F]'
-																				}
+																				{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 																			]
 																		}
 																	}
@@ -6677,14 +3384,8 @@ export const goGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'p'
-															},
-															{
-																type: 'STRING',
-																value: 'P'
-															}
+															{ type: 'STRING', value: 'p' },
+															{ type: 'STRING', value: 'P' }
 														]
 													},
 													{
@@ -6693,49 +3394,24 @@ export const goGrammarShape = {
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '+'
-																	},
-																	{
-																		type: 'STRING',
-																		value: '-'
-																	}
+																	{ type: 'STRING', value: '+' },
+																	{ type: 'STRING', value: '-' }
 																]
 															},
-															{
-																type: 'BLANK'
-															}
+															{ type: 'BLANK' }
 														]
 													},
 													{
 														type: 'SEQ',
 														members: [
-															{
-																type: 'PATTERN',
-																value: '[0-9]'
-															},
+															{ type: 'PATTERN', value: '[0-9]' },
 															{
 																type: 'REPEAT',
 																content: {
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]'
-																		}
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
+																		{ type: 'PATTERN', value: '[0-9]' }
 																	]
 																}
 															}
@@ -6749,10 +3425,7 @@ export const goGrammarShape = {
 							}
 						]
 					},
-					{
-						type: 'STRING',
-						value: 'i'
-					}
+					{ type: 'STRING', value: 'i' }
 				]
 			}
 		},
@@ -6761,125 +3434,56 @@ export const goGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
+					{ type: 'STRING', value: "'" },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: "[^'\\\\]"
-							},
+							{ type: 'PATTERN', value: "[^'\\\\]" },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: '\\'
-									},
+									{ type: 'STRING', value: '\\' },
 									{
 										type: 'CHOICE',
 										members: [
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: 'x'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													}
+													{ type: 'STRING', value: 'x' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 												]
 											},
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'PATTERN',
-														value: '[0-7]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-7]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-7]'
-													}
+													{ type: 'PATTERN', value: '[0-7]' },
+													{ type: 'PATTERN', value: '[0-7]' },
+													{ type: 'PATTERN', value: '[0-7]' }
 												]
 											},
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: 'u'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													}
+													{ type: 'STRING', value: 'u' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 												]
 											},
 											{
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: 'U'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9a-fA-F]'
-													}
+													{ type: 'STRING', value: 'U' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' },
+													{ type: 'PATTERN', value: '[0-9a-fA-F]' }
 												]
 											},
 											{
@@ -6888,46 +3492,16 @@ export const goGrammarShape = {
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: 'a'
-															},
-															{
-																type: 'STRING',
-																value: 'b'
-															},
-															{
-																type: 'STRING',
-																value: 'f'
-															},
-															{
-																type: 'STRING',
-																value: 'n'
-															},
-															{
-																type: 'STRING',
-																value: 'r'
-															},
-															{
-																type: 'STRING',
-																value: 't'
-															},
-															{
-																type: 'STRING',
-																value: 'v'
-															},
-															{
-																type: 'STRING',
-																value: '\\'
-															},
-															{
-																type: 'STRING',
-																value: "'"
-															},
-															{
-																type: 'STRING',
-																value: '"'
-															}
+															{ type: 'STRING', value: 'a' },
+															{ type: 'STRING', value: 'b' },
+															{ type: 'STRING', value: 'f' },
+															{ type: 'STRING', value: 'n' },
+															{ type: 'STRING', value: 'r' },
+															{ type: 'STRING', value: 't' },
+															{ type: 'STRING', value: 'v' },
+															{ type: 'STRING', value: '\\' },
+															{ type: 'STRING', value: "'" },
+															{ type: 'STRING', value: '"' }
 														]
 													}
 												]
@@ -6938,29 +3512,14 @@ export const goGrammarShape = {
 							}
 						]
 					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
+					{ type: 'STRING', value: "'" }
 				]
 			}
 		},
-		nil: {
-			type: 'STRING',
-			value: 'nil'
-		},
-		true: {
-			type: 'STRING',
-			value: 'true'
-		},
-		false: {
-			type: 'STRING',
-			value: 'false'
-		},
-		iota: {
-			type: 'STRING',
-			value: 'iota'
-		},
+		nil: { type: 'STRING', value: 'nil' },
+		true: { type: 'STRING', value: 'true' },
+		false: { type: 'STRING', value: 'false' },
+		iota: { type: 'STRING', value: 'iota' },
 		comment: {
 			type: 'TOKEN',
 			content: {
@@ -6969,31 +3528,16 @@ export const goGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '//'
-							},
-							{
-								type: 'PATTERN',
-								value: '.*'
-							}
+							{ type: 'STRING', value: '//' },
+							{ type: 'PATTERN', value: '.*' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '/*'
-							},
-							{
-								type: 'PATTERN',
-								value: '[^*]*\\*+([^/*][^*]*\\*+)*'
-							},
-							{
-								type: 'STRING',
-								value: '/'
-							}
+							{ type: 'STRING', value: '/*' },
+							{ type: 'PATTERN', value: '[^*]*\\*+([^/*][^*]*\\*+)*' },
+							{ type: 'STRING', value: '/' }
 						]
 					}
 				]

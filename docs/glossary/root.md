@@ -1264,10 +1264,14 @@ The diagnostics emit raised for the grammar: an accessor name that holds more th
 
 The typed portable module for the grammar, or undefined when the grammar has no routes input.
 
-### `packages/codegen/src/generate.ts::Emitted`
+### `packages/codegen/src/emit-generated.ts::Emitted`
 
 A module's emitted text and the diagnostics gen reports with it.
 
-### `packages/codegen/src/generate.ts::emitGenerated`
+### `packages/codegen/src/emit-generated.ts::emitMessage`
+
+An emit diagnostic as one line: the path and slot it names, or its module, then its message.
+
+### `packages/codegen/src/emit-generated.ts::emitGenerated`
 
 One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.

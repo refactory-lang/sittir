@@ -14845,3 +14845,15 @@ Everything `src/options.ts` is written from: the label roots, the indent charact
 ### `packages/codegen/src/emitters/pinned/options.ts::emitOptions`
 
 Writes the generated `options.ts` through the pinned builders: the `DerivedOptions` type import, a value import of `Delimiter` only when a label arm is a delimiter, the `./types.js` type imports (`TSKindId` only when a label arm is a kind), the alias re-export, `IndentChar` and `LineEnding` as unions (`never` when empty), `LabelOptions` as nested optional readonly members, and `Options` (with the width flag only when lists may break).
+
+### `packages/codegen/src/emitters/inputs/grammar-shape.ts::Json`
+
+A value of `grammar.json`: a string, number, boolean or null, a list of values, or an object of them.
+
+### `packages/codegen/src/emitters/inputs/grammar-shape.ts::GrammarShapeEmitInput`
+
+One grammar's shape file as data: the constant's name, its type alias's name and the shape itself.
+
+### `packages/codegen/src/emitters/pinned/grammar-shape.ts::emitGrammarShape`
+
+A grammar shape module through the pinned typescript builders: the `GrammarJson` type import, the shape as a literal asserted `as const` and checked with `satisfies`, and the alias of its type. A negative number is a unary minus over its magnitude, which is how the grammar reads it.
