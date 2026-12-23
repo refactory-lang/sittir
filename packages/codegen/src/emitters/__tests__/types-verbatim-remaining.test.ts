@@ -233,7 +233,7 @@ function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, 'rest param': 0 };
+const COERCER_VERBATIM_LEAVES = { branch: 0, 'field resolver': 0, keyword: 0, 'leaf text': 0, 'rest param': 0 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(
@@ -253,6 +253,11 @@ describe('the coercer module input', async () => {
 			found.forEach((site) => all.add(site));
 		}
 		expect([...all].sort()).toEqual([...COERCE_TEXT_SITES].sort());
+	});
+
+	it('holds each field resolver as an item', () => {
+		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
+		expect(text.match(/^export function \w+\(value: T\.\w+\.LooseConfig\[.*$/gm) ?? []).toEqual([]);
 	});
 
 	it('holds each coercer signature as an item, with no type text from any helper', () => {

@@ -4,7 +4,7 @@ import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBloc
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, intersectionType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, functionType, genericType, intersectionType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, literalType, lookupType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -573,7 +573,7 @@ function emitBranchFrom(
 	// (a blocking `repeat1`, or a target that itself requires an argument).
 	const opt = nodeStorage.argumentOptional(nodeMap) ? '?' : '';
 	const typeName = node.typeName;
-	const lines: string[] = [];
+	const resolvers: FunctionItem[] = [];
 	const returnType = factoryReturnTypeExpr(factory);
 	const soleField = resolveSingleFieldFactorySlot(node, nodeMap);
 	const canDirectFactoryCall = soleField && fromBareInput(node, nodeMap) === 'value';
@@ -581,35 +581,36 @@ function emitBranchFrom(
 	const resolverSlots = slots;
 	for (const f of resolverSlots) {
 		const body = resolveFieldCall('value', f, isMultiple(f), nodeMap, intern, true, undefined, kindEntries, typeName);
-		const key = asciiJson(f.propertyName);
+		const configType = (name: 'LooseConfig' | 'Config'): TypeExpression => lookupType(qualifiedIdentifier(`T.${typeName}`, name), literalType(f.propertyName));
 		// `input` being optional (argumentOptional) only ever leaves ONE
 		// required field forwarding to an empty-constructible target — the
 		// call site passes it as `input?.<key>`, so its own resolver has to
 		// accept the `undefined` that reaches it too, even though the field
 		// itself is required within a config that IS provided.
-		const valueType = `T.${typeName}.LooseConfig[${key}]${inputOptional && isRequired(f) ? ' | undefined' : ''}`;
+		const valueType = inputOptional && isRequired(f) ? unionType([configType('LooseConfig'), predefinedType('undefined')]) : configType('LooseConfig');
+		const resolver = (result: TypeExpression, statement: string): FunctionItem =>
+			functionItem('field resolver', {
+				name: fieldResolverName(typeName, f),
+				overloads: [],
+				implementation: { typeParams: [], params: [{ label: 'value', type: valueType }], returnType: result },
+				body: [`  return ${statement};`]
+			});
 		if (wrapperChainOfSlot(nodeMap, f) !== undefined) {
 			const listed = hoistedListKind(node, f, nodeMap);
 			const items =
 				listed === undefined
 					? undefined
 					: listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${listed.kind.fromFunctionName}(...(value as unknown as Parameters<typeof ${listed.kind.fromFunctionName}>))`);
-			lines.push(
-				`export function ${fieldResolverName(typeName, f)}(value: ${valueType}): T.${typeName}.Config[${key}] {`,
-				`  return ${items === undefined ? body : `(Array.isArray(value) && value.length > 0 ? ${items} : ${body})`} as unknown as T.${typeName}.Config[${key}];`,
-				'}',
-				''
-			);
+			const config = configType('Config');
+			resolvers.push(resolver(config, `${items === undefined ? body : `(Array.isArray(value) && value.length > 0 ? ${items} : ${body})`} as unknown as ${typeText(config)}`));
 			continue;
 		}
-		const signature = `export function ${fieldResolverName(typeName, f)}(value: ${valueType}): Admit<T.${typeName}[${asciiJson(f.storageKey)}]> {`;
+		const admitted = genericType('Admit', lookupType(qualifiedIdentifier('T', typeName), literalType(f.storageKey)));
 		if (needsNonEmptyHoist(f, nodeMap)) {
-			const storageKeyExpr = asciiJson(f.storageKey);
-			lines.push(signature, `  return ${body} as Admit<T.${typeName}[${storageKeyExpr}]>;`, '}', '');
+			resolvers.push(resolver(admitted, `${body} as ${typeText(admitted)}`));
 		} else {
 			const shape = numericSlotShape(f);
-			const numeric = shape === undefined ? body : `${numberInputTest(shape, 'value')} ? numberText(${numberTextArgs(shape)}, value) : ${body}`;
-			lines.push(signature, `  return ${numeric};`, '}', '');
+			resolvers.push(resolver(admitted, shape === undefined ? body : `${numberInputTest(shape, 'value')} ? numberText(${numberTextArgs(shape)}, value) : ${body}`));
 		}
 	}
 	const resolverFor = new Set(resolverSlots.map((f) => f.propertyName));
@@ -836,7 +837,7 @@ function emitBranchFrom(
 		);
 	}
 	const coercer = declare(body);
-	return lines.length === 0 ? [coercer] : [lines.join('\n'), coercer];
+	return [...resolvers, coercer];
 }
 
 interface ChildrenFromNode {
