@@ -166,11 +166,26 @@ const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
 
 type ResolverName = keyof ReturnType<typeof looseResolvers>;
 
-const RESOLVER_NAMES: readonly ResolverName[] = [
-	'buildWithOptions', 'isConfigBag', 'isLooseConfig', 'keywordOf', 'keywordOr', 'listElements', 'resolveBooleanKeyword',
-	'resolveByKind', 'resolveKindEnum', 'resolveKindEnumItems', 'resolveKindEnumScalar', 'resolveMany', 'resolveManyBranch', 'resolveManyLeaf',
-	'resolveOne', 'resolveOneBranch', 'resolveOneLeaf', 'wrapArray'
-];
+const RESOLVER_NAMES = Object.keys({
+	buildWithOptions: true,
+	isConfigBag: true,
+	isLooseConfig: true,
+	keywordOf: true,
+	keywordOr: true,
+	listElements: true,
+	resolveBooleanKeyword: true,
+	resolveByKind: true,
+	resolveKindEnum: true,
+	resolveKindEnumItems: true,
+	resolveKindEnumScalar: true,
+	resolveMany: true,
+	resolveManyBranch: true,
+	resolveManyLeaf: true,
+	resolveOne: true,
+	resolveOneBranch: true,
+	resolveOneLeaf: true,
+	wrapArray: true
+} satisfies Record<ResolverName, true>) as readonly ResolverName[];
 
 const RESOLVER_TABLES: readonly (readonly [table: keyof LooseResolverTables<object>, name: string])[] = [
 	['leafRegistry', '_leafRegistry'],

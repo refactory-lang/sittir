@@ -488,17 +488,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		return !isNodeValue(v);
 	}
 	return {
-		wordAt,
-		buildGuardedText,
-		resolveBareText,
-		isFromKind,
-		fromOfTag,
-		resolveByName,
-		splitTag,
-		defined,
-		strayKeys,
 		isConfigBag,
-		untagged,
 		buildWithOptions,
 		resolveByKind,
 		keywordOf,
