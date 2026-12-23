@@ -4,6 +4,7 @@ import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
+import { portableRuntime } from '../src/engine-boundary.ts';
 import { portable } from '../src/portable/index.ts';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } }; $render(): string };
@@ -56,6 +57,30 @@ describe('ofType takes a portable kind', async () => {
 
 	it('refuses a kind name', () => {
 		expect(() => descendants(rs, 'fn f() {}').ofType('function_item')).toThrow(/ofType takes a kind id/);
+	});
+});
+
+describe('a guard and ofType read a python method without its decorators', async () => {
+	const py = await createEngine(python, { api: 'strict' });
+	const runtime = await portableRuntime(py);
+	const { member } = kinds.declaration;
+
+	it.each([
+		['@staticmethod', 'def m(a): pass', 'declaration.member.method.static', kinds.declaration.function, member.method],
+		['@classmethod', 'def m(cls): pass', 'declaration.member.method.class', kinds.declaration.function, member.method],
+		['@property', 'def m(self): pass', 'declaration.member.accessor.getter', member.method, member.accessor],
+		['@m.setter', 'def m(self, v): pass', 'declaration.member.accessor.setter', member.method, member.accessor]
+	])('%s: a read gives %3$s, and a guard and a query what the def alone says', (decorator, method, read, alone, decorated) => {
+		const text = `class A:\n    ${decorator}\n    ${method}\n`;
+		const file = runtime.read(py.parse(text)) as { readonly statements: readonly { readonly members: readonly { readonly $path: string }[] }[] };
+		expect(file.statements[0]!.members.map(({ $path }) => $path)).toEqual([read]);
+		const view = descendants(py, text);
+		const [node] = [...view.ofType(py.kinds.MethodDeclaration)];
+		expect([...view.ofType(alone)].map(kindOf)).toEqual([py.kinds.MethodDeclaration]);
+		expect([...view.ofType(decorated)]).toEqual([]);
+		const guardAt = (path: string): Guard => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], portable.is) as Guard;
+		expect(guardAt((alone as { readonly $path: string }).$path)(node)).toBe(true);
+		expect(guardAt(read)(node)).toBe(false);
 	});
 });
 

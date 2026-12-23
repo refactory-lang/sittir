@@ -159,9 +159,9 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 * The elements that read as the vocabulary path `kind` names or a path under it, as the portable guards read them, narrowed
 	 * to the kinds the language reads there. A path the language does not read yields nothing.
 	 *
-	 * A path its kinds do not decide is read per element, so the type is an upper bound. Until placement-dependent readings are
-	 * kinds of their own, an element reads by its first entry that does not depend on where it sits, as for the portable guards:
-	 * a method in an impl, trait or class body reads as a function, not a method.
+	 * A path its kinds do not decide is read per element, so the type is an upper bound. An element is read alone, as the portable
+	 * guards read it, without what is written around it: python's `@staticmethod` and `@classmethod` methods read as functions, and
+	 * its property getters and setters as methods.
 	 *
 	 * @param kind - A portable kind (`portable.kinds.…`).
 	 */
