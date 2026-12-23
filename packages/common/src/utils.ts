@@ -845,7 +845,7 @@ export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
 }
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
-	return isNodeValue(v) && v.$type === kind;
+	return (v as { readonly $type?: unknown } | null | undefined)?.$type === kind && isNodeValue(v);
 }
 
 /** `node` with each defined option set through its `$with` setter; throws when the node has no setter for one. */
