@@ -1695,6 +1695,10 @@ Returns the portable builder for a structure, built from the build context. Give
 
 Whether `seat` takes `item` as it is: a number on a count seat. The interpreter passes a bare number through to a slot only where some seat takes it, and places it on the first such seat.
 
+### `packages/common/src/portable/build.ts::respelled`
+
+The input a build reads once the flags that spell a slot's text are applied, in the one reading both builds share. For each flag with a template (python's `privateName`, `__${string}` on the name): where the structure sets it, the slot is spelled from the template's holes, which are dropped, and the spelled text must match the template's `match`; where it does not set it, a slot text that already matches is refused, since it would read back with the flag. It returns a copy and leaves the structure alone.
+
 ### `packages/common/src/portable/build.ts::noFormBuildsError`
 
 The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$flags`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
@@ -2382,3 +2386,11 @@ A node as a generated reader sees it: its kind id and any accessor, each typed `
 ### `packages/common/src/portable/project-values.ts::isNode`
 
 Whether a value is a node, narrowing it to `ReadNode`, so that a generated reader calls a node's accessors after it. It is `hasKind` itself, at run time one function.
+
+### `packages/common/src/portable/facts.ts::statedTextOf`
+
+The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
+
+### `packages/common/src/portable/facts.ts::takesOneAfterFirst`
+
+Whether a slot route holds the one item after a preset first item: it ends in a `rest` step and the slot is neither a list nor repeated. A build places the value behind the preset in the same list, where a lone value would replace it.
