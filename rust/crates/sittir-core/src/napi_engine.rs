@@ -592,9 +592,10 @@ macro_rules! napi_engine {
         /// `kinds` when given and to the `where` plan (JSON, see
         /// `query::PlanSpec`) when given, resuming after the path `resume`
         /// an earlier batch returned, `depth` levels down (every level
-        /// when absent). As JSON `{ items, resume, origin }`. Refuses
-        /// a tree that is not live and a plan whose pattern the native
-        /// matcher cannot compile.
+        /// when absent), with the route from `from` to each
+        /// (`query::BatchRoutes`). As JSON `{ items, resume, origin,
+        /// prefixes, routes }`. Refuses a tree that is not live and a plan
+        /// whose pattern the native matcher cannot compile.
         #[::napi_derive::napi]
         pub fn descendants(
             env: ::napi::Env,
@@ -1132,7 +1133,7 @@ macro_rules! napi_engine {
             /// arena: `from` names it past the call (JSON, see
             /// `query::NamedAddress`), and the batch names each node it
             /// finds and its start the same way (`query::NamedBatch`), with
-            /// the route from the start to each (`arena::BatchRoutes`), as
+            /// the route from the start to each (`query::BatchRoutes`), as
             /// JSON `{ items, resume, origin, prefixes, routes }`. `read` is
             /// the read the node's route starts at (`supplied_read`).
             /// Refuses an engine already disposed, a read no longer live, a

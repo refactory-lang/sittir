@@ -1150,9 +1150,10 @@ pub type KindRoutes = fn(&mut dyn Nodes<'_>, &Kid) -> Option<Routed>;
 pub enum Router {
     /// Each child is routed by the kind's read, one child at a time; the
     /// function `routes` maps over the children. The second function gives
-    /// the id a slot stores for a child it stores as a unit, and the third
-    /// every child with its route and the slots' keys (`ReadNode::routes`).
-    Children(ChildRoute, SlotUnit, KindRoutes),
+    /// the id a slot stores for a child it stores as a unit, the third every
+    /// child with its route (`ReadNode::routes`), and the last is what the
+    /// read knows of the slots.
+    Children(ChildRoute, SlotUnit, KindRoutes, &'static KindSlots),
     /// The node is one token, and each slot is a named group of its text,
     /// the names in the order of the slots' numbers.
     Interior(&'static Interior, &'static [&'static str]),
@@ -1163,23 +1164,31 @@ pub enum Router {
     Envelope { unit: UnitId, inner: fn(KindId, KindId) -> Option<Router> },
 }
 
-/// A node's children as its read routes them: each child (`survey`), the
-/// route it takes (`Route`), and, by each slot's number, its wire key,
-/// whether it is an elided list (`ReadSlot::ELIDED`) and whether it is a
-/// presence slot and how it is kept (`Presence`), whose keyword has no cell.
-#[derive(Debug, Clone)]
-pub struct Routed {
-    pub children: Vec<Kid>,
-    pub routes: Vec<Route>,
+/// What a kind's read knows of its slots, each by its number: its wire key,
+/// whether its field is a list (`RecordCell::LIST`), whether that is an
+/// elided one (`ReadSlot::ELIDED`), and whether it is a presence slot and how
+/// it is kept (`Presence`), whose keyword has no cell.
+#[derive(Debug)]
+pub struct KindSlots {
     pub keys: &'static [&'static str],
+    pub lists: &'static [bool],
     pub elided: &'static [bool],
     pub presences: &'static [Option<Presence>],
 }
 
+/// A node's children as its read routes them: each child (`survey`), the
+/// route it takes (`Route`), and what the read knows of the kind's slots.
+#[derive(Debug, Clone)]
+pub struct Routed {
+    pub children: Vec<Kid>,
+    pub routes: Vec<Route>,
+    pub slots: &'static KindSlots,
+}
+
 impl HeapBytes for Routed {
     fn heap_bytes(&self) -> usize {
-        let Self { children, routes, keys, elided: _, presences: _ } = self;
-        children.heap_bytes() + routes.heap_bytes() + keys.heap_bytes()
+        let Self { children, routes, slots: _ } = self;
+        children.heap_bytes() + routes.heap_bytes()
     }
 }
 
@@ -1190,7 +1199,7 @@ impl Routed {
     /// no child of it.
     #[must_use]
     pub fn keeps_as_fixed_token_or_presence(&self, child: NodeIndex) -> bool {
-        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.presences))
+        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.slots.presences))
     }
 
     /// How the presence slot whose keyword the child at `child` is is kept
@@ -1198,7 +1207,7 @@ impl Routed {
     /// no child of it.
     #[must_use]
     pub fn presence(&self, child: NodeIndex) -> Option<Presence> {
-        self.route(child).and_then(|route| route.presence(self.presences))
+        self.route(child).and_then(|route| route.presence(self.slots.presences))
     }
 
     fn route(&self, child: NodeIndex) -> Option<Route> {
@@ -1209,7 +1218,7 @@ impl Routed {
     /// and its item there (`slot_items`).
     #[must_use]
     pub fn slot_items(&self) -> Vec<(usize, crate::types::SlotId, ItemIndex)> {
-        slot_items(&self.routes, self.elided)
+        slot_items(&self.routes, self.slots.elided)
     }
 }
 
@@ -1222,38 +1231,55 @@ impl Routed {
 /// the children it took gives each its item.
 #[must_use]
 pub fn slot_items(routes: &[Route], elided: &[bool]) -> Vec<(usize, crate::types::SlotId, ItemIndex)> {
-    #[derive(Clone, Copy, Default)]
-    struct Arrivals {
-        taken: u32,
-        holes: u32,
-        after_item: bool,
+    let mut slots = vec![Arrivals::default(); elided.len()];
+    let mut taken = Vec::new();
+    for (child, &route) in routes.iter().enumerate() {
+        taken.extend(Arrivals::count(&mut slots, route, elided).map(|(slot, before)| (child, slot, before)));
     }
-    let mut lists = vec![Arrivals::default(); elided.len()];
-    let mut arrived = Vec::new();
-    for (child, route) in routes.iter().enumerate() {
-        match *route {
+    taken.into_iter().filter_map(|(child, slot, before)| before.item(slots[slot.index()].holes > 0).map(|item| (child, slot, item))).collect()
+}
+
+/// What a slot took of its node's children before one of them: how many it
+/// numbered, how many of those are the holes of an elided list, and whether
+/// the last was an item, so that the next is not its segment's first.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Arrivals {
+    taken: u32,
+    holes: u32,
+    after_item: bool,
+}
+
+impl Arrivals {
+    /// Counts the child `route` sends to one of `slots`, in the order the
+    /// children come, `elided` saying by each slot's number whether it is an
+    /// elided list. Answers the slot that stores the child and what that
+    /// took before it; none for a child no slot stores.
+    pub(crate) fn count(slots: &mut [Self], route: Route, elided: &[bool]) -> Option<(crate::types::SlotId, Self)> {
+        match route {
             Route::Slot { slot, .. } => {
-                let list = &mut lists[slot.index()];
-                arrived.push((child, slot, list.taken, list.holes, !list.after_item));
-                list.taken += 1;
-                list.after_item = true;
+                let list = &mut slots[slot.index()];
+                let before = *list;
+                *list = Self { taken: before.taken + 1, after_item: true, ..before };
+                Some((slot, before))
             }
             Route::Separator { slot, tagged: true } if elided[slot.index()] => {
-                let list = &mut lists[slot.index()];
-                list.taken += 1;
-                list.holes += 1;
-                list.after_item = false;
+                let list = &mut slots[slot.index()];
+                *list = Self { taken: list.taken + 1, holes: list.holes + 1, after_item: false };
+                None
             }
-            _ => {}
+            _ => None,
         }
     }
-    arrived
-        .into_iter()
-        .filter_map(|(child, slot, arrival, segment, first)| match lists[slot.index()].holes {
-            0 => Some((child, slot, ItemIndex(arrival))),
-            _ => first.then_some((child, slot, ItemIndex(segment))),
-        })
-        .collect()
+
+    /// The item of the child its slot took after these, `holed` saying
+    /// whether the list has a hole anywhere (`slot_items`).
+    pub(crate) fn item(self, holed: bool) -> Option<ItemIndex> {
+        if holed {
+            (!self.after_item).then_some(ItemIndex(self.holes))
+        } else {
+            Some(ItemIndex(self.taken))
+        }
+    }
 }
 
 /// Each child's item in its slot (`slot_items`), by its place among
@@ -1279,16 +1305,16 @@ pub fn unit_items(routes: &[Route], elided: &[bool]) -> Vec<Option<ItemIndex>> {
 /// sides of its set flags' keywords (`flags_of`).
 #[must_use]
 pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx: &ReadCtx<'_>) -> Vec<crate::layout::UnitSides<T>> {
-    unit_items(&routed.routes, routed.elided)
+    unit_items(&routed.routes, routed.slots.elided)
         .into_iter()
         .enumerate()
         .filter_map(|(at, item)| {
             let (Route::Slot { slot, scalar: true }, Some(item)) = (routed.routes[at], item) else { return None };
             let item = ctx.names.and_then(|names| names.name(routed.children[at].index)).and_then(crate::types::NodeId::site).map_or(item, |[_, item]| ItemIndex(item));
             let trivia = ctx.unit_sides(routed.children[at].index, Depth::ONE)?;
-            Some(crate::layout::UnitSides { slot: routed.keys[slot.index()].to_owned(), item, trivia })
+            Some(crate::layout::UnitSides { slot: routed.slots.keys[slot.index()].to_owned(), item, trivia })
         })
-        .chain(flags_of(&routed.routes, &routed.children, routed.keys, routed.presences, ctx))
+        .chain(flags_of(&routed.routes, &routed.children, routed.slots.keys, routed.slots.presences, ctx))
         .collect()
 }
 
@@ -1340,8 +1366,8 @@ pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
 /// there: the child `units_of` reads by that key and item.
 #[must_use]
 pub fn unit_child(routed: &Routed, key: &str, item: ItemIndex) -> Option<NodeIndex> {
-    unit_items(&routed.routes, routed.elided).into_iter().enumerate().find_map(|(at, found)| match (routed.routes[at], found) {
-        (Route::Slot { slot, scalar: true }, Some(found)) if found == item && routed.keys[slot.index()] == key => Some(routed.children[at].index),
+    unit_items(&routed.routes, routed.slots.elided).into_iter().enumerate().find_map(|(at, found)| match (routed.routes[at], found) {
+        (Route::Slot { slot, scalar: true }, Some(found)) if found == item && routed.slots.keys[slot.index()] == key => Some(routed.children[at].index),
         _ => None,
     })
 }

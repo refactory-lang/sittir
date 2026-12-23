@@ -73,15 +73,40 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(root)).toBe(FILE.replace('fn f', 'fn /* n */ f /* t */').replace('fn h', 'fn z'));
 	});
 
-	it('changes what a query found, where a query names the way back to its root', () => {
-		const root = parse(FILE);
-		const found = root.$query().$descendants.ofType(rust.kinds.Parameter).at(1);
-		if (nodeStorage === 'object') {
-			expect(() => update(found, renamed('z'))).toThrow('$update: this node was reached by no route from the root of its tree');
-			return;
+	it('changes what a query found, from the root, from a node inside it and from another hit', () => {
+		const second = (root: any): any => root.$query().$descendants.ofType(rust.kinds.Parameter).at(1);
+		const inside = (root: any): any => root.statements()[0].$query().$descendants.ofType(rust.kinds.Parameter).at(1);
+		const nested = (root: any): any => root.$query().$descendants.ofType(rust.kinds.FunctionItem).at(0).$query().$descendants.ofType(rust.kinds.Parameter).where((slots: any) => slots.name.eq('b')).at(0);
+		for (const find of [second, inside, nested]) {
+			const root = parse(FILE);
+			update(find(root), renamed('z'));
+			expect(text(root)).toBe(FILE.replace('b: B', 'z: B'));
 		}
-		update(found, renamed('z'));
-		expect(text(root)).toBe(FILE.replace('b: B', 'z: B'));
+	});
+
+	it('changes the one of two equal nodes a query found', () => {
+		const root = parse(FILE);
+		const calls = [...root.$query().$descendants.ofType(rust.kinds.CallExpression)] as any[];
+		expect(calls.map(text)).toEqual(['g(x)', 'g(x)']);
+		update(calls[1], (draft, builders) => void (draft.function = builders.identifier('k')));
+		expect(text(root)).toBe(FILE.replace('{ g(x); g(x); }', '{\n    g(x);\n    k(x);\n}'));
+	});
+
+	it('gives a query begun before a change no way into the tree the change made', () => {
+		const root = parse(FILE);
+		const before = [...parse(FILE).$query().$descendants.ofType(rust.kinds.Identifier)].map((name: any) => name.$text());
+		const saved = root.$query();
+		const names = saved.$descendants.ofType(rust.kinds.Identifier);
+		const begun = names[Symbol.iterator]();
+		const first = begun.next().value;
+		update(root.statements()[1], renamed('z'));
+		if (nodeStorage === 'arena') for (const read of [() => [...begun], () => [...names], () => saved.$children.at(0)]) expect(read).toThrow(EXPIRED);
+		else {
+			const [rest, again] = [[...begun], [...names]] as any[][];
+			expect([[first, ...rest!], again!].map((found) => found.map((name) => name.$text()))).toEqual([before, before]);
+			for (const old of [first, ...rest!, ...again!]) expect(() => update(old, vi.fn())).toThrow(EXPIRED);
+		}
+		expect(text(root)).toBe(FILE.replace('fn h', 'fn z'));
 	});
 
 	it('changes what was built, a result of $with and what they hold, and leaves what they were made from', () => {
@@ -140,8 +165,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		const found = root.$query().$descendants.ofType(rust.kinds.Parameter).at(1);
 		update(changed, renamed('z'));
 		const callback = vi.fn();
-		for (const old of [changed, kept, parameter, name]) expect(() => update(old, callback)).toThrow(EXPIRED);
-		expect(() => update(found, callback)).toThrow(nodeStorage === 'arena' ? EXPIRED : '$update: this node was reached by no route');
+		for (const old of [changed, kept, parameter, name, found]) expect(() => update(old, callback)).toThrow(EXPIRED);
 		expect(callback).not.toHaveBeenCalled();
 		if (nodeStorage === 'arena') {
 			const reads = [() => changed.name(), () => kept.body(), () => parameter.name(), () => found.name(), () => name.$text(), () => text(kept), () => kept.$trivia.leading(), () => name.$trivia.leading(), () => kept.$query(), () => kept.$snapshot(), () => kept.$with.name(build.identifier('q')), () => edited(kept, renamed('q')), () => build.sourceFile({ statements: [kept] })];

@@ -10,13 +10,58 @@ use crate::types::Span;
 
 /// One batch of [`crate::engine::ParsedTree::descendants`]: the items found
 /// ([`QueryItem`]), the path to resume after (`None` once the walk is done),
-/// and the walk's start as its own handle, so the next batch names it without
-/// minting it again.
+/// the walk's start as its own handle, so the next batch names it without
+/// minting it again, and the route from the start to each item
+/// ([`BatchRoutes`]).
 #[derive(serde::Serialize)]
 pub struct DescendantBatch {
     pub items: Vec<QueryItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::TreeHandle,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+/// The routes from a walk's start to the items of one batch, their common
+/// steps once.
+///
+/// `prefixes` holds four numbers for each step, first the entry of the step
+/// before it, `START` for the walk's start. Over a parsed tree a step leads
+/// from a node to one its slot stores: the kind the holder is stamped with,
+/// the slot's number and the item, `ONE_VALUE` in a slot that holds one
+/// value. Over records it leads to a record: the record's own address, and
+/// the word and the item of the cell naming it in its holder.
+///
+/// `routes` holds one entry for each item, in order. Over a parsed tree it is
+/// the item's own step; over records a record's node takes its own record's,
+/// and a leaf the one of the record that holds it, whose cell its name
+/// spells. An item no route leads to takes `NO_ROUTE`: a unit, which is no
+/// node, or a node no slot stores.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct BatchRoutes {
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+impl BatchRoutes {
+    /// The entry of the walk's start: no step from it.
+    pub const START: i64 = -1;
+    /// The entry of an item no route leads to.
+    pub const NO_ROUTE: i64 = -2;
+    /// The item of a step through a slot that holds one value.
+    pub const ONE_VALUE: i64 = -1;
+
+    #[cfg(feature = "arena")]
+    pub(crate) fn with_capacity(items: usize) -> Self {
+        Self { prefixes: Vec::with_capacity(items * 4), routes: Vec::with_capacity(items) }
+    }
+
+    /// Writes the step `[from, at, slot, item]` and answers its entry.
+    pub(crate) fn step(&mut self, step: [i64; 4]) -> u32 {
+        let entry = crate::types::narrow(self.prefixes.len() / 4);
+        self.prefixes.extend(step);
+        entry
+    }
 }
 
 /// One element a walk found, as it crosses: the coordinate a read of its
@@ -91,9 +136,9 @@ impl NamedAddress {
 
 /// A `DescendantBatch` whose nodes are named past the call: each item's
 /// coordinate and the walk's start by name (`NodeId`), with the route from
-/// the start to each item (`crate::arena::BatchRoutes`). The walk of a later
-/// batch lists the holders on its resume path again, so its routes come from
-/// the cells it reads there, never from the path.
+/// the start to each item (`BatchRoutes`). The walk of a later batch lists
+/// the holders on its resume path again, so its routes come from the cells it
+/// reads there, never from the path.
 #[cfg(feature = "arena")]
 #[derive(serde::Serialize)]
 pub struct NamedBatch {
@@ -343,7 +388,7 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
     let text = |kid: &Kid| ctx.source.get(kid.span().range()).unwrap_or_default();
     let unit_text = |nodes: &mut dyn Nodes<'_>, kid: &Kid| nodes.is_unit(kid.index).then(|| (ctx.unit_text)(kid.grammar)).flatten();
     match router {
-        Router::Children(route, unit, _) => {
+        Router::Children(route, unit, ..) => {
             let mut routed = true;
             for child in nodes.kids(at.index).iter() {
                 match route(child) {
@@ -446,7 +491,7 @@ mod tests {
             "integer_literal" => Some(Router::Interior(&INTEGER, &["digits", "suffix"])),
             "string_literal" => Some(Router::Interior(&STRING, &["content"])),
             "match_pattern" => Some(Router::Envelope { unit: |_, _| None, inner: |_, _| None }),
-            kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None)),
+            kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None, &crate::read::KindSlots { keys: &[], lists: &[], elided: &[], presences: &[] })),
         }
     }
 

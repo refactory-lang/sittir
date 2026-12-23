@@ -141,7 +141,7 @@ export declare function arenaBytes(engine: object, least: number): { chunk: numb
  * r" arena: `from` names it past the call (JSON, see
  * r" `query::NamedAddress`), and the batch names each node it
  * r" finds and its start the same way (`query::NamedBatch`), with
- * r" the route from the start to each (`arena::BatchRoutes`), as
+ * r" the route from the start to each (`query::BatchRoutes`), as
  * r" JSON `{ items, resume, origin, prefixes, routes }`. `read` is
  * r" the read the node's route starts at (`supplied_read`).
  * r" Refuses an engine already disposed, a read no longer live, a
@@ -307,9 +307,10 @@ export declare const COUNT_SATURATED: number
  * `kinds` when given and to the `where` plan (JSON, see
  * `query::PlanSpec`) when given, resuming after the path `resume`
  * an earlier batch returned, `depth` levels down (every level
- * when absent). As JSON `{ items, resume, origin }`. Refuses
- * a tree that is not live and a plan whose pattern the native
- * matcher cannot compile.
+ * when absent), with the route from `from` to each
+ * (`query::BatchRoutes`). As JSON `{ items, resume, origin,
+ * prefixes, routes }`. Refuses a tree that is not live and a plan
+ * whose pattern the native matcher cannot compile.
  */
 export declare function descendants(from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
 

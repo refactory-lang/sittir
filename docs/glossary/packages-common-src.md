@@ -200,7 +200,7 @@ The tree handle of the parse a node was read from, through the token the node ho
 
 ### `packages/common/src/query.ts::queryFacet`
 
-Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says to parse the node's text and query the root that gives. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written. In arena storage each hit carries the queried node's link (`linkUnder`), so it names the same read, with no step of its own recorded.
+Makes a parsed node's query facet, for a node with structure and for a leaf alike (a leaf's kind has no slots, and nothing lies below it): a Proxy over the node, its address, its kind and its tree, with one handler shared by every facet (`FACET`). It refuses a node that holds no tree or has no address, and says to parse the node's text and query the root that gives. The facet answers `$children`, `$descendants` and the accessor names in the kind's `querySlots` row, each with a new lazy view, and refuses any other string key except `then`. `then` and a symbol key read as `undefined`: an async function that returns a facet resolves its value by reading `then`, so refusing it would make that return reject. A slot named `then` would still read as its view. The facet cannot be written. It keeps the link the queried node had when the query was made (`startAt`): a root's handle comes to stand for the tree an `$update` made, and a hit of the tree before it must never be routed into that one.
 
 ### `packages/common/src/query.ts::TreeQuery`
 
@@ -208,7 +208,7 @@ The two native query calls a tree handle carries: a batch of a descendant walk, 
 
 ### `packages/common/src/query.ts::BatchRoutes`
 
-The routes from a walk's start to the nodes of one batch, as an arena's native walk writes them (`arena::BatchRoutes`), so a hit carries the same route its accessors would give it. `prefixes` holds `PREFIX_LENGTH` numbers for each record on the way: the entry of the record that holds it, its address, and the word and item of the cell naming it there. `routes` holds one entry for each item of the batch: a record's own, or for a leaf the one of the record that holds it. -1 stands for the walk's start, and -2 for an item that is no node. Every holder is there, those an accessor flattens too.
+The routes from a walk's start to the nodes of one batch, as the native walk writes them (`query::BatchRoutes`), so a hit carries the same route its accessors would give it. `prefixes` holds `PREFIX_LENGTH` numbers for each step, first the entry of the step before it, -1 for the walk's start. In arena storage a step leads to a record: its address, and the word and item of the cell naming it in its holder. In object storage it leads to any node a slot stores: the holder's kind, the slot's number, and the item, -1 in a slot that holds one value. `routes` holds one entry for each item of the batch: its own step, or for an arena's leaf the one of the record that holds it. -2 (`NO_ROUTE`) stands for an item no route leads to: a unit, or a node no slot stores. Every holder is there, those an accessor flattens too.
 
 ### `packages/common/src/query.ts::BATCH_LIMITS`
 
@@ -266,15 +266,23 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, with batch sizes growing along `BATCH_LIMITS`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`.
+Calls the native walk repeatedly, with batch sizes growing along `BATCH_LIMITS`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
 
 ### `packages/common/src/query.ts::entriesOf`
 
-The entries of one batch: the bare id of a node its read stores as a unit through `entryOfItem`, as a slot's item is; in object storage a coordinate through `entryOfCoordinate`. In arena storage each node's entry holds its kind, its address and the last step of its route (`BatchRoutes`) from the receiver's link (`linkUnder`), and its `hydrate` makes the view through `Arena.named` under the tree's engine (`inTreeEngine`), so a match is read only when the caller asks for it. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps its own link alone, never the batch, so a view that outlives the query keeps no other hit's route. Refuses an arena's batch that names nodes and no routes.
+The entries of one batch, by the storage the query started in: `treeEntries` or `recordEntries`. The bare id of a node its read stores as a unit goes through `entryOfItem`, as a slot's item does. Any other entry holds a node's kind, its address and its own link, never the batch, so a view that outlives the query keeps no other hit's route. Its `hydrate` makes the view under the tree's engine (`inTreeEngine`), so a match is read only when the caller asks for it. Refuses a batch without a route for each item.
+
+### `packages/common/src/query.ts::treeEntries`
+
+The entries of an object-storage batch. Each node's coordinate is hydrated under its own link (`viewAt`), so the view has the `$link` its holder's accessor would give it and `$update` finds its way back. Each call makes a new view, `$equals` the one the accessor returns. A node no route leads to, and every node of a query whose receiver has no route itself, is hydrated with none: it reads as any other, and `$update` refuses it. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
+
+### `packages/common/src/query.ts::recordEntries`
+
+The entries of an arena batch, each node made through `Arena.named`. A record's node takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it.
 
 ### `packages/common/src/query.ts::routeLinks`
 
-The link of each entry of a batch's `prefixes`, made when first asked for and shared by every hit under that record, from the link of the entry that holds it up to `start`, the receiver's.
+The link of each entry of a batch's `prefixes`, made by `next` when first asked for and shared by every hit under that step, from the link of the entry before it up to `start`, the receiver's.
 
 ### `packages/common/src/query.ts::find`
 
@@ -842,10 +850,6 @@ The offsets of the lines that begin inside a token spanning lines (a multi-line 
 ### `packages/common/src/delimited-check.ts::checkDelimited`
 
 Refuses a delimited composite whose content would not read back inside its own delimiters. Content free of the spec's excluded characters passes on its own. A delimiter pair a parse has not confirmed is confirmed by parsing the empty composite through the engine in scope, memoized per kind and pair. Anything else is rendered through the engine, so content holding an option's fixed token (Java's text block line terminator) is written as the render writes it, and parsed back in its host. It must parse with no error, show a node of the kind starting where it was rendered and ending where the text ends, and show the same node arms among its children. Extras are found among the root's inner trivia. With no engine in scope, a varying pair that has not been confirmed, or content that needs the parse, is refused ("needs an engine").
-
-### `packages/common/src/query.ts::entryOfCoordinate`
-
-A node an object-storage walk returned as a coordinate, as a query entry: its kind and handle, and a `hydrate` that resolves the coordinate through `hydrateWith` under that tree's engine (`inTreeEngine`), so a match is read only when the caller asks for the node. Each call makes a new view, `$equals` the one its parent's accessor returns. A query yields each parser node once, as its alias envelope where an envelope and its content share one node.
 
 ### `packages/common/src/query.ts::portablePathArgument`
 

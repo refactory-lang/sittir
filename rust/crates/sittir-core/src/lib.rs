@@ -39,6 +39,7 @@ pub mod arena;
 pub mod record;
 pub mod render;
 pub mod slot;
+mod slot_routes;
 pub mod spacing;
 pub mod stack;
 pub mod trivia;

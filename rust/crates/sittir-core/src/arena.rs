@@ -46,7 +46,6 @@ use std::sync::Arc;
 
 use crate::types::KindId;
 
-pub use batch_routes::BatchRoutes;
 pub(crate) use batch_routes::RouteWriter;
 pub use admit::{admit, BodySlot, CellShape, EdgePart, RecordCells, RecordShape};
 pub use borrowed::{ArenaRead, BorrowedArena};

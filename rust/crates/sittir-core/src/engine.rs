@@ -382,7 +382,7 @@ pub struct ReadCaches {
 /// keyword, whose slot has none, and any other node take
 /// `EngineGrammar::unit_id`.
 pub fn unit_under<G: EngineGrammar>(grammar: G, nodes: &mut dyn Nodes<'_>, holder: &Kid, kid: &Kid) -> (Option<KindId>, Option<Result<crate::read::Route, crate::read::ReadError>>) {
-    let Some(crate::read::Router::Children(route, slot_unit, _)) = grammar.router(holder.grammar, holder.display) else { return (grammar.unit_id(nodes, kid), None) };
+    let Some(crate::read::Router::Children(route, slot_unit, ..)) = grammar.router(holder.grammar, holder.display) else { return (grammar.unit_id(nodes, kid), None) };
     let routed = route(kid);
     let in_slot = if let Ok(crate::read::Route::Slot { slot, .. }) = &routed { slot_unit(*slot, nodes, kid) } else { None };
     (in_slot.or_else(|| grammar.unit_id(nodes, kid)), Some(routed))
@@ -739,7 +739,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
         use crate::read::{ReadError, Route, Router};
         let origin = ctx.origin_of_kid(&at);
         match router {
-            Some(Router::Children(route, _, routes)) => {
+            Some(Router::Children(route, _, routes, _)) => {
                 let Some(routed) = seating.navigated(|nodes| routes(nodes, &at)) else {
                     return Err(seating.navigated(|nodes| nodes.kids(at.index)).iter().find_map(|child| route(child).err()).unwrap_or(ReadError::Unadmitted { kind: at.grammar, index: at.index }));
                 };
@@ -824,10 +824,30 @@ pub trait Backing<G: EngineGrammar>: Sized {
         limit: u32,
         depth: Option<u32>,
     ) -> Result<(Vec<Descendant>, Option<Vec<ChildPosition>>), String> {
+        let mut items = Vec::new();
+        let resume = self.each_descendant_under(nodes, index, kinds, plan, resume, limit, depth, &mut |_, _, item| items.push(item))?;
+        Ok((items, resume))
+    }
+
+    /// The walk `descendants_under` makes, giving `found` each item as the
+    /// walk stands on it, with the children of each node the walk is inside
+    /// and where it is among them, and answering the path to resume after.
+    #[allow(clippy::too_many_arguments, reason = "the walk's start, then its filters, then where it stops, then what takes its items")]
+    fn each_descendant_under(
+        &self,
+        nodes: &mut Navigation<'_>,
+        index: NodeIndex,
+        kinds: &[KindId],
+        plan: Option<&Plan>,
+        resume: Option<&[ChildPosition]>,
+        limit: u32,
+        depth: Option<u32>,
+        found: &mut dyn FnMut(&mut Navigation<'_>, &[Level], Descendant),
+    ) -> Result<Option<Vec<ChildPosition>>, String> {
         let depth = depth.map_or(usize::MAX, |levels| levels as usize);
         let start = nodes.kid(index);
-        let mut levels: Vec<(crate::nodes::Kids, usize)> = Vec::new();
-        let mut items = Vec::new();
+        let mut levels: Vec<Level> = Vec::new();
+        let mut items = 0;
         let ctx = self.read_ctx();
         let stamp = |at: &Kid| ctx.stamped_kind(at.grammar, at.display);
         let router = |at: &Kid| self.grammar().router(at.grammar, at.display);
@@ -846,9 +866,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
             }
             levels.push((kids, at));
         }
-        let path = |levels: &[(crate::nodes::Kids, usize)]| levels.iter().map(|&(_, at)| ChildPosition(crate::types::narrow(at))).collect();
+        let path = |levels: &[Level]| levels.iter().map(|&(_, at)| ChildPosition(crate::types::narrow(at))).collect();
         if start.error() {
-            return Ok((items, None));
+            return Ok(None);
         }
         while let Some(kid) = Self::advance(nodes, start, &mut levels, depth, own_text) {
             let held_unit = nodes.is_unit(kid.index);
@@ -864,13 +884,14 @@ pub trait Backing<G: EngineGrammar>: Sized {
                 }
             }
             if (kinds.is_empty() || kinds.contains(&unit.unwrap_or_else(|| ctx.stamped_kind(kid.grammar, kid.display)))) && plan.is_none_or(|plan| plan.holds(nodes, &kid, &query)) {
-                items.push(unit.map_or(Descendant::Node(kid), Descendant::Unit));
-                if crate::types::narrow(items.len()) >= limit {
-                    return Ok((items, Some(path(&levels))));
+                found(nodes, &levels, unit.map_or(Descendant::Node(kid), Descendant::Unit));
+                items += 1;
+                if items >= limit {
+                    return Ok(Some(path(&levels)));
                 }
             }
         }
-        Ok((items, None))
+        Ok(None)
     }
 
     /// The node after the walk's last in pre-order below `start`, at most
@@ -878,7 +899,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// is one token, its own text, `levels` holding the children of each node
     /// the walk is inside and where it is among them; `None` once the walk is
     /// done.
-    fn advance(nodes: &mut Navigation<'_>, start: Kid, levels: &mut Vec<(crate::nodes::Kids, usize)>, depth: usize, own_text: impl Fn(&Kid) -> bool) -> Option<Kid> {
+    fn advance(nodes: &mut Navigation<'_>, start: Kid, levels: &mut Vec<Level>, depth: usize, own_text: impl Fn(&Kid) -> bool) -> Option<Kid> {
         let current = levels.last().map_or(start, |(kids, at)| kids[*at]);
         if levels.len() < depth && !current.extra && nodes.has_children(current.index) && !own_text(&current) {
             let kids = nodes.kids(current.index);
@@ -1014,6 +1035,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
         node(&mut nodes, index).is_some() && crate::trivia_table::is_empty(&mut nodes, index, &|kind| self.options().token_seam(kind).is_some())
     }
 }
+
+/// The children of a node a walk is inside, and where it is among them.
+pub(crate) type Level = (crate::nodes::Kids, usize);
 
 /// What a walk of a node's descendants found (`Backing::descendants_under`).
 #[derive(Debug, Clone, Copy)]
@@ -1796,7 +1820,8 @@ impl<G: EngineGrammar> ParsedTree<G> {
 
     /// One batch of the walk under the node `from` names
     /// (`Backing::descendants_under`), each node it finds as the item a read
-    /// hands out for it (`QueryItem`).
+    /// hands out for it (`QueryItem`), with the route from the start to each
+    /// (`BatchRoutes`).
     ///
     /// # Errors
     ///
@@ -1805,16 +1830,23 @@ impl<G: EngineGrammar> ParsedTree<G> {
     pub fn descendants(&self, from: Address, kinds: &[KindId], plan: Option<&Plan>, resume: Option<&[ChildPosition]>, limit: u32, depth: Option<u32>) -> Result<DescendantBatch, String> {
         let mut nodes = Backing::nodes(self);
         let index = self.index_in(&mut nodes, from)?;
-        let (found, resume) = self.descendants_under(&mut nodes, index, kinds, plan, resume, limit, depth)?;
         let ctx = self.read_ctx();
-        let items = found
-            .into_iter()
-            .map(|item| match item {
-                Descendant::Node(kid) => QueryItem::Node(QueryCoordinate::from(ctx.coordinate_of(&nodes.counted(kid)))),
-                Descendant::Unit(kind) => QueryItem::Unit(kind),
-            })
-            .collect();
-        Ok(DescendantBatch { items, resume, origin: encode_handle(self.tree_id, index) })
+        let mut routes = crate::slot_routes::SlotRoutes::new(self.grammar(), nodes.kid(index));
+        let mut items = Vec::new();
+        let resume = self.each_descendant_under(&mut nodes, index, kinds, plan, resume, limit, depth, &mut |nodes, levels, item| {
+            items.push(match item {
+                Descendant::Node(kid) => {
+                    routes.node(levels);
+                    QueryItem::Node(QueryCoordinate::from(ctx.coordinate_of(&nodes.counted(kid))))
+                }
+                Descendant::Unit(kind) => {
+                    routes.unit();
+                    QueryItem::Unit(kind)
+                }
+            });
+        })?;
+        let crate::query::BatchRoutes { prefixes, routes } = routes.finish();
+        Ok(DescendantBatch { items, resume, origin: encode_handle(self.tree_id, index), prefixes, routes })
     }
 
     /// Whether a table the tree counts grew since the last call, and so
@@ -3755,7 +3787,10 @@ mod tests {
         assert_eq!(claim_on(None), None);
     }
 
-    /// A test `function_item`'s slots: `name` 0, `return_type` 1.
+    const FUNCTION_ITEM_SLOTS: crate::read::KindSlots = crate::read::KindSlots { keys: &["_name", "_return_type", "_parameters", "_body"], lists: &[false; 4], elided: &[false; 4], presences: &[None; 4] };
+    const ITEM_SLOTS: crate::read::KindSlots = crate::read::KindSlots { keys: &["_items"], lists: &[true], elided: &[false], presences: &[None] };
+
+    /// A test `function_item`'s slots, by number (`FUNCTION_ITEM_SLOTS`).
     #[allow(clippy::unnecessary_wraps, reason = "a `Router::Children` route, whose type returns a `Result`")]
     fn function_item_route(child: &crate::read::Kid) -> Result<crate::read::Route, crate::read::ReadError> {
         let language: tree_sitter::Language = tree_sitter_rust::LANGUAGE.into();
@@ -3812,8 +3847,8 @@ mod tests {
         fn router(self, grammar: KindId, _display: KindId) -> Option<crate::read::Router> {
             let language: tree_sitter::Language = tree_sitter_rust::LANGUAGE.into();
             match crate::read::kind_name(&language, grammar)? {
-                "function_item" => Some(crate::read::Router::Children(function_item_route, |_, _, _| None, |_, _| None)),
-                "declaration_list" | "block" => Some(crate::read::Router::Children(item_route, |_, _, _| None, |_, _| None)),
+                "function_item" => Some(crate::read::Router::Children(function_item_route, |_, _, _| None, |_, _| None, &FUNCTION_ITEM_SLOTS)),
+                "declaration_list" | "block" => Some(crate::read::Router::Children(item_route, |_, _, _| None, |_, _| None, &ITEM_SLOTS)),
                 _ => None,
             }
         }

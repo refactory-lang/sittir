@@ -1,5 +1,5 @@
 //! The routes a batch of a descendant walk gives its nodes
-//! (`arena::BatchRoutes`), on every fixture of the grammars and on
+//! (`query::BatchRoutes`), on every fixture of the grammars and on
 //! malformed sources: each entry's cell, in the record its prefix names,
 //! holds the entry's record, each record has one entry, and each item's
 //! entry is its own record's or the one of the record that holds it,
@@ -9,12 +9,9 @@
 use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, ReadIdentity, RecordCells, RecordGrammar};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
-use sittir_core::query::{NamedAddress, NamedBatch, NamedItem};
+use sittir_core::query::{BatchRoutes, NamedAddress, NamedBatch, NamedItem};
 use sittir_core::types::NodeId;
 use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, slot_cells};
-
-const START: i64 = -1;
-const NO_NODE: i64 = -2;
 
 /// The record the cell at word `word` and item `item` of the record at
 /// `holder` names.
@@ -34,12 +31,12 @@ fn named_record<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, word: i6
 fn check<N: RecordCells>(arena: &dyn ArenaRead, batch: &NamedBatch, start: Address, source: &str) -> (usize, usize) {
     let entries: Vec<&[i64]> = batch.prefixes.chunks(4).collect();
     let record_of = |entry: i64| match entry {
-        START => start,
+        BatchRoutes::START => start,
         entry => Address(u32::try_from(entries[usize::try_from(entry).expect("an entry")][1]).expect("an address")),
     };
     for (at, entry) in entries.iter().enumerate() {
         let &[prefix, record, word, item] = *entry else { panic!("an entry of four numbers") };
-        assert!(prefix == START || (0..i64::try_from(at).expect("few entries")).contains(&prefix), "entry {at}'s prefix {prefix} comes before it in {source:?}");
+        assert!(prefix == BatchRoutes::START || (0..i64::try_from(at).expect("few entries")).contains(&prefix), "entry {at}'s prefix {prefix} comes before it in {source:?}");
         assert_eq!(named_record::<N>(arena, record_of(prefix), word, item).map(|at| i64::from(at.0)), Some(record), "the cell at {word}.{item} of {:?} in {source:?}", record_of(prefix));
     }
     let records: std::collections::HashSet<i64> = entries.iter().map(|entry| entry[1]).collect();
@@ -50,12 +47,12 @@ fn check<N: RecordCells>(arena: &dyn ArenaRead, batch: &NamedBatch, start: Addre
             NamedItem::Node(node) => node.name,
             NamedItem::Leaf(leaf) => leaf.name,
             NamedItem::Unit(_) => {
-                assert_eq!(route, NO_NODE, "a unit of {source:?} has no route");
+                assert_eq!(route, BatchRoutes::NO_ROUTE, "a unit of {source:?} has no route");
                 continue;
             }
         };
         assert_eq!(record_of(route).0, name.address(), "the route of {name:?} in {source:?}");
-        assert!(name.site().is_some() || route != START, "the walk of {source:?} returns its start");
+        assert!(name.site().is_some() || route != BatchRoutes::START, "the walk of {source:?} returns its start");
     }
     (entries.len(), batch.items.len())
 }

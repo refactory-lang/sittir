@@ -19,7 +19,9 @@ import { inTreeEngine } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
 import type { ReadIdentity, TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import type { Link } from './handle.ts';
+import { refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
+import { linkOf } from './object-route.ts';
+import { viewAt } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
@@ -44,7 +46,7 @@ export interface NamedLeaf {
 	readonly $textRef: number;
 }
 
-export interface DescendantBatch extends Partial<BatchRoutes> {
+export interface DescendantBatch extends BatchRoutes {
 	readonly items: readonly (NodeCoordinate | NamedLeaf | number)[];
 	readonly resume: readonly number[] | null;
 	readonly origin: NodeAddress;
@@ -81,15 +83,21 @@ export function queryFacet(node: object, hooks: QueryHooks): object {
 	const from = nodeAddressOf(node as AnyUntypedNode);
 	if (tree?.query === undefined || from === undefined) throw new Error(NO_TREE);
 	const kind = (node as AnyUntypedNode).$type;
-	const context: Context = { tree, query: tree.query, hooks, receiver: node, read: routeReadOf(node) };
+	const context: Context = { tree, query: tree.query, hooks, start: startAt(node, tree.arena), read: routeReadOf(node) };
 	return new Proxy<Facet>({ node, kind: typeof kind === 'number' ? kind : -1, from, context }, FACET);
+}
+
+type Start = { readonly arena: undefined; readonly link: ObjectLink | undefined } | { readonly arena: Arena; readonly link: Link | null };
+
+function startAt(node: object, arena: Arena | undefined): Start {
+	return arena === undefined ? { arena, link: linkOf(node) } : { arena, link: linkUnder(node, arena) };
 }
 
 interface Context {
 	readonly tree: TreeHandle;
 	readonly query: TreeQuery;
 	readonly hooks: QueryHooks;
-	readonly receiver: object;
+	readonly start: Start;
 	readonly read: ReadIdentity | undefined;
 }
 
@@ -397,11 +405,12 @@ function* batches(
 	kinds: readonly number[],
 	plan: QueryPlan | undefined
 ): Iterable<readonly Entry[]> {
-	const { query } = context;
+	const { query, start } = context;
 	let from = source.from;
 	let resume: readonly number[] | undefined;
 	for (let call = 0; ; call++) {
 		const limit = BATCH_LIMITS[Math.min(call, BATCH_LIMITS.length - 1)]!;
+		if (start.arena !== undefined) refuseExpiredLink(start.link);
 		const batch = query.descendants(
 			{
 				from,
@@ -484,15 +493,41 @@ function entryOfItem(item: unknown): Entry {
 }
 
 function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
-	const { tree, hooks } = context;
-	const { arena } = tree;
-	if (arena === undefined)
-		return batch.items.map((item) => (typeof item === 'number' ? entryOfItem(item) : entryOfCoordinate(item as NodeCoordinate, context)));
-	const { prefixes, routes } = batch;
-	const start = linkUnder(context.receiver, arena);
-	if (prefixes === undefined || routes === undefined || routes.length !== batch.items.length || start === null) throw new Error('a query over an arena answered nodes with no route to them');
-	const linkOf = routeLinks(arena, start, prefixes);
-	return batch.items.map((item, index) => {
+	const { prefixes, routes, items } = batch as Partial<DescendantBatch>;
+	if (prefixes === undefined || routes === undefined || routes.length !== items?.length) throw new Error(NO_ROUTES);
+	return context.start.arena === undefined ? treeEntries(batch, context.start.link, context) : recordEntries(batch, context.start, context);
+}
+
+const NO_ROUTES = 'a query answered nodes with no route to them';
+const NO_ROUTE = -2;
+
+function treeEntries({ items, prefixes, routes }: DescendantBatch, start: ObjectLink | undefined, { tree, hooks }: Context): readonly Entry[] {
+	const linkTo = start && routeLinks(start, prefixes, (link, step) => ({ link, key: storageKeyOf(hooks.querySlots, prefixes[step + 1]!, prefixes[step + 2]!), item: prefixes[step + 3]!, root: link.root }));
+	const hydrate = (held: unknown): unknown => hydrateWith(held, tree, hooks.wrap);
+	return items.map((item, index) => {
+		if (typeof item === 'number') return entryOfItem(item);
+		const coordinate = item as NodeCoordinate;
+		const route = routes[index]!;
+		const link = route === NO_ROUTE ? undefined : linkTo?.(route);
+		return {
+			kind: coordinate.$type,
+			address: coordinateAddress(coordinate),
+			node: undefined,
+			hydrate: () => inTreeEngine(tree, () => (link === undefined ? hydrate(coordinate) : viewAt(link, coordinate, coordinate, hydrate)))
+		};
+	});
+}
+
+function storageKeyOf(slots: QuerySlots, kind: number, slot: number): string {
+	const row = slots[kind]?.find(([, number]) => number === slot);
+	if (row === undefined) throw new Error(NO_ROUTES);
+	return row[3];
+}
+
+function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, link: start }: { readonly arena: Arena; readonly link: Link | null }, { tree, hooks }: Context): readonly Entry[] {
+	if (start === null) throw new Error(NO_ROUTES);
+	const linkOf = routeLinks(start, prefixes, (link, step) => arena.linkTo(link, prefixes[step + 2]!, prefixes[step + 3]!, prefixes[step + 1]!));
+	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const route = routes[index]!;
 		const named = item as Parameters<Arena['named']>[0];
@@ -512,8 +547,8 @@ function entriesOf(batch: DescendantBatch, context: Context): readonly Entry[] {
 
 const PREFIX_LENGTH = 4;
 
-function routeLinks(arena: Arena, start: Link, prefixes: readonly number[]): (entry: number) => Link {
-	const links: (Link | undefined)[] = [];
+function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, step: number) => L): (entry: number) => L {
+	const links: (L | undefined)[] = [];
 	return (entry) => {
 		const known = entry < 0 ? start : links[entry];
 		if (known !== undefined) return known;
@@ -524,16 +559,9 @@ function routeLinks(arena: Arena, start: Link, prefixes: readonly number[]): (en
 			at = prefixes[at * PREFIX_LENGTH]!;
 		}
 		let link = at < 0 ? start : links[at]!;
-		for (let next = climbed.pop(); next !== undefined; next = climbed.pop()) {
-			const from = next * PREFIX_LENGTH;
-			link = links[next] = arena.linkTo(link, prefixes[from + 2]!, prefixes[from + 3]!, prefixes[from + 1]!);
-		}
+		for (let entry = climbed.pop(); entry !== undefined; entry = climbed.pop()) link = links[entry] = next(link, entry * PREFIX_LENGTH);
 		return link;
 	};
-}
-
-function entryOfCoordinate(coordinate: NodeCoordinate, { tree, hooks }: Context): Entry {
-	return { kind: coordinate.$type, address: coordinateAddress(coordinate), node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(coordinate, tree, hooks.wrap)) };
 }
 
 function* hydrated(batches: Iterable<readonly Entry[]>): Iterable<unknown> {

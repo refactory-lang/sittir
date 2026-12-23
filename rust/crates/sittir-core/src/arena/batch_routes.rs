@@ -1,32 +1,12 @@
-//! The routes from a walk's start to the nodes one batch of it found, each
-//! the cells its records are named by on the way down
-//! (`crate::query::NamedBatch`).
+//! The routes from a walk's start to the nodes one batch of it found among
+//! records, each the cells its records are named by on the way down
+//! (`crate::query::BatchRoutes`).
 
 use super::run_nodes::{cell_naming, holder_of, MetNode, NodeSite, RunTable};
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, ReadShape};
+use crate::query::BatchRoutes;
 use crate::types::{NodeId, NodeIndex};
-
-/// The entry of the walk's start: no step from it.
-const START: i64 = -1;
-
-/// The route of an item that is no node: a unit.
-const NO_NODE: i64 = -2;
-
-/// The routes of a batch's items, their common prefixes once.
-///
-/// `prefixes` holds four numbers for each record below the walk's start that
-/// a returned node lies in or is: the entry of the record that holds it, its
-/// own address, and the word and the item of the cell naming it there.
-/// `routes` holds one entry for each item, in order: a record's node its own
-/// record's, a leaf the entry of the record that holds it, whose cell its
-/// name spells, and a unit `NO_NODE`. `START` stands for the record of the
-/// walk's start.
-#[derive(Debug, Default, Clone, PartialEq, Eq)]
-pub struct BatchRoutes {
-    pub prefixes: Vec<i64>,
-    pub routes: Vec<i64>,
-}
 
 /// Builds the routes of one batch over the nodes its walk met: `table`, the
 /// walk's, holds each node's parent and the step to each record it listed.
@@ -50,8 +30,7 @@ impl<'t> RouteWriter<'t> {
     /// `table` met below it, a table no other batch's routes were written
     /// over.
     pub(crate) fn new(arena: &'t dyn ArenaRead, table: &'t RunTable, shape: ReadShape, start: NodeId, items: usize) -> Self {
-        let written = BatchRoutes { prefixes: Vec::with_capacity(items * 4), routes: Vec::with_capacity(items) };
-        Self { arena, table, shape, start: Address(start.address()), written, climbed: Vec::new() }
+        Self { arena, table, shape, start: Address(start.address()), written: BatchRoutes::with_capacity(items), climbed: Vec::new() }
     }
 
     /// The routes written.
@@ -61,7 +40,7 @@ impl<'t> RouteWriter<'t> {
 
     /// Writes the route of an item that is no node.
     pub(crate) fn unit(&mut self) {
-        self.written.routes.push(NO_NODE);
+        self.written.routes.push(BatchRoutes::NO_ROUTE);
     }
 
     /// Writes the route of the node at `index`, which `name` names.
@@ -74,7 +53,7 @@ impl<'t> RouteWriter<'t> {
     pub(crate) fn node(&mut self, index: NodeIndex, name: NodeId) -> Result<(), ArenaError> {
         let record = Address(name.address());
         let entry = if record == self.start {
-            START
+            BatchRoutes::START
         } else {
             let node = self.record_node(index, record)?;
             self.entry(node, record)?
@@ -118,15 +97,14 @@ impl<'t> RouteWriter<'t> {
             };
             self.climbed.push((index, record, holder));
             if holder == self.start {
-                break START;
+                break BatchRoutes::START;
             }
             index = self.record_node(above, holder)?;
             record = holder;
         };
         while let Some((index, record, holder)) = self.climbed.pop() {
             let CellSite { word, item } = self.step(index, record, holder)?;
-            let entry = crate::types::narrow(self.written.prefixes.len() / 4);
-            self.written.prefixes.extend([prefix, i64::from(record.0), i64::from(word), i64::from(item)]);
+            let entry = self.written.step([prefix, i64::from(record.0), i64::from(word), i64::from(item)]);
             self.table.keep_entry(index, entry);
             prefix = i64::from(entry);
         }

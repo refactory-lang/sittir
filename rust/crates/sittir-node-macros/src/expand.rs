@@ -1114,10 +1114,10 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 let children = nodes.kids(at.index).to_vec();
                 let routes = children.iter().map(__route).collect::<::core::result::Result<::std::vec::Vec<__rt::Route>, __rt::ReadError>>().ok()?;
-                ::core::option::Option::Some(__rt::Routed { children, routes, keys: __KEYS, elided: __ELIDED, presences: __PRESENCES })
+                ::core::option::Option::Some(__rt::Routed { children, routes, slots: __SLOTS })
             }
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
-                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes))
+                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes, __SLOTS))
             }
             #delimiter
         },
@@ -1125,6 +1125,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             const __KEYS: &[&str] = &[#(#keys),*];
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
             const __PRESENCES: &[::core::option::Option<__rt::Presence>] = &[#(#presences),*];
+            const __SLOTS: &__rt::KindSlots = &__rt::KindSlots { keys: __KEYS, lists: &[#(<#tys as ::sittir_core::record::RecordCell>::LIST),*], elided: __ELIDED, presences: __PRESENCES };
             #[allow(unused_variables)]
             fn __unit(slot: ::sittir_core::types::SlotId, nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                 match slot {

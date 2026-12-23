@@ -1133,7 +1133,7 @@ impl<'t> Placer<'t, '_, '_> {
     /// gaps hold.
     fn siblings(&mut self, shape: &Shape) -> Siblings {
         let mut kept: Vec<(NodeIndex, Option<Presence>)> = (self.routes)(&mut *self.nodes, &shape.node).map_or_else(Vec::new, |routed| {
-            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.presences)).map(|(kid, route)| (kid.index, route.presence(routed.presences))).collect()
+            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.slots.presences)).map(|(kid, route)| (kid.index, route.presence(routed.slots.presences))).collect()
         });
         kept.sort_unstable_by_key(|&(index, _)| index);
         let kept_as = |kid: usize| kept.binary_search_by_key(&shape.kids[kid].index, |&(index, _)| index).ok().map(|at| kept[at].1);

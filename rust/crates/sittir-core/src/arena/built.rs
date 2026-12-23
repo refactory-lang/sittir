@@ -49,7 +49,7 @@ impl<G: RecordGrammar> Engine<G> {
         let malformed = |what| ArenaError::Malformed { what, word: name.address() };
         let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
         let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
-        let Some(crate::read::Router::Children(_, _, routes)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
+        let Some(crate::read::Router::Children(_, _, routes, _)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
         let mut parser = crate::tree_sitter::Parser::new();
         self.grammar().configure_parser(&mut parser).map_err(|_| malformed("unit parser"))?;
         let tree = parser.parse(source, None).ok_or(malformed("unit parse"))?;
@@ -64,7 +64,7 @@ impl<G: RecordGrammar> Engine<G> {
             .children
             .iter()
             .zip(&routed.routes)
-            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.keys.get(slot.index()) == Some(&key)))
+            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.slots.keys.get(slot.index()) == Some(&key)))
             .nth(item as usize)
             .map(|(child, _)| child.span())
             .ok_or(malformed("unit site item"))
@@ -122,7 +122,7 @@ impl<G: RecordGrammar> Engine<G> {
     /// One batch of the walk `ParsedTree::descendants` makes under the node
     /// `from` names among the records the read `read` left in the engine's
     /// built arena, each node it finds and its start named past the call,
-    /// with the route from the start to each (`super::BatchRoutes`).
+    /// with the route from the start to each (`crate::query::BatchRoutes`).
     ///
     /// # Errors
     ///
@@ -167,7 +167,7 @@ impl<G: RecordGrammar> Engine<G> {
                 }
             })
             .collect::<Result<_, String>>()?;
-        let crate::arena::BatchRoutes { prefixes, routes } = routes.finish();
+        let crate::query::BatchRoutes { prefixes, routes } = routes.finish();
         Ok(NamedBatch { items, resume, origin, prefixes, routes })
     }
 
