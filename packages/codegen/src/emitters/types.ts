@@ -353,11 +353,11 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'import', source: '@sittir/common/utils', typeOnly: false, specifiers: [{ name: 'Delimiter' }] },
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			...(internalNames.length > 0 ? [{ kind: 'import' as const, source: './types-internal.js', typeOnly: true, specifiers: internalNames.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : []),
-			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T' },
+			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'import', source: '@sittir/common/portable', typeOnly: true, specifiers: [{ name: 'PortableQueryIds' }] },
-			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$' },
+			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
 			...(referencedBitflagConsts.size > 0 ? [{ kind: 'import' as const, source: './consts.js', typeOnly: false, specifiers: [...referencedBitflagConsts].sort().map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : [])
 		],
 		used

@@ -3,7 +3,6 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	buildPattern,
 	buildAlternation,
@@ -60,7 +59,6 @@ export {
 	buildDoubleBlankline,
 	buildUnicodePropertyName
 } from './raw.js';
-
 export const term$seated: Seat<T.Term.BuildArgs, ReturnType<typeof F.buildTerm>> = K.term$termGroups(
 	F.buildTerm,
 	F.buildTermGroup
