@@ -1224,11 +1224,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Writes the held trailing runs where the output stands, ahead of any
     /// held seam, each after a space. The seam the last run ended on (its
     /// entry's after edge) then meets the held seam under the seam law, as it
-    /// would have had the run been written in place. A line-terminated
-    /// entry's break is held as such. At the render's end (nothing is written
-    /// after, `more` is false) only the held break remains. Text that ended in a
-    /// line-terminated token holds a break no run may share: one break of the
-    /// held seam is written first, and the runs start the next line.
+    /// would have had the run been written in place, save that a line break
+    /// leaves a wider seam standing: the gap takes the larger of the two. A
+    /// line-terminated entry's break is held as such. At the render's end
+    /// (nothing is written after, `more` is false) only the held break
+    /// remains. Text that ended in a line-terminated token holds a break no
+    /// run may share: one break of the held seam is written first, and the
+    /// runs start the next line.
     fn write_deferred(&mut self, more: bool) {
         if self.deferring.is_some() || self.deferred.is_empty() {
             return;
@@ -1268,7 +1270,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         if let Some(DeferredRun { end: Some((strength, payload, entry)), line_end, .. }) = last {
             if payload.pick != LayoutKinds::NONE && payload.pick != LayoutKinds::TIGHT {
-                if self.merge_payload(payload, strength, false) && entry {
+                let wider_held = payload.pick.breaks() && self.seam.is_some_and(|held| held > Self::payload_rank(payload));
+                if !wider_held && self.merge_payload(payload, strength, false) && entry {
                     self.seam_token = Some(SeamToken::Whitespace);
                 }
                 if let Some(hold) = line_end {
@@ -3435,6 +3438,53 @@ mod strength_tests {
             w.text("b").unwrap();
         });
         assert_eq!(two, "/// c\n\n\nb", "two blank lines");
+    }
+
+    #[test]
+    fn a_line_break_a_trailing_run_ends_with_leaves_a_wider_gap_standing() {
+        use crate::render::LineHold;
+        type Run<'w> = &'w dyn Fn(&mut dyn RenderSink) -> crate::render::RenderResult;
+        let runs: [(&str, Run<'_>); 4] = [
+            ("// c", &|w| {
+                w.text("// c")?;
+                w.hold_line_end(LineHold::Terminated);
+                Ok(())
+            }),
+            ("/// c", &|w| {
+                w.text("/// c\n")?;
+                w.hold_line_end(LineHold::Terminated);
+                Ok(())
+            }),
+            ("a;", &|w| {
+                w.text("a;")?;
+                w.hold_line_end(LineHold::Break);
+                Ok(())
+            }),
+            ("// c", &|w| {
+                w.text("// c")?;
+                w.hold_line_end(LineHold::Terminated);
+                w.trivia_seam(LayoutKinds::NEWLINE);
+                Ok(())
+            }),
+        ];
+        let gaps = [
+            (LayoutKinds::NONE, "\n"),
+            (LayoutKinds::SPACE, "\n"),
+            (LayoutKinds::NEWLINE, "\n"),
+            (LayoutKinds::BLANKLINE, "\n\n"),
+        ];
+        for (text, run) in runs {
+            for (gap, written) in gaps {
+                let seated = render(|w| {
+                    w.text("a").unwrap();
+                    w.seam(gap);
+                    w.defer_trailing(&mut |w| run(w)).unwrap();
+                    w.seat_trailing().unwrap();
+                    w.text("b").unwrap();
+                });
+                assert_eq!(seated, format!("a {text}{written}b"), "{text} before {gap:?}");
+            }
+        }
     }
 
     #[test]
