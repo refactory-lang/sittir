@@ -138,6 +138,10 @@ node, or a `$with` draft of one, which keeps `$nodeHandle`.
   - **Fixed per slot:** the retyped accessor comes from the slot's
     declared input type, never from `typeof v`. Per-call inference of the
     argument is what made type-checking unbounded.
+    One kind of node is the exception: one read where the grammar holds
+    something narrower than its kind. Its setter starts from the same
+    declared read and narrows it to the value given (the authoring DSL
+    design, "Setters follow the narrowing").
   - **Why `this` is passed in:** `this` is not allowed inside the nested
     setter type literal, so it enters at the member (`WithOf<this>`).
   - **Remap, not intersect:** `Remap` (key-remapping) drops the slot's

@@ -4,13 +4,7 @@ import { AssembledSupertype, concreteKindsOf, isNodeRef, kindsOf, storageKindOfR
 import { rustTypeIdent } from '../../util/rust-identifier.ts';
 
 export function slotKindNames(slot: { values: readonly NodeOrTerminal[] }): string[] {
-	const out: string[] = [];
-	for (const v of slot.values) {
-		if (!isNodeRef(v)) continue;
-		const name = storageKindOfRef(v.node);
-		out.push(name);
-	}
-	return out;
+	return [...new Set(slot.values.flatMap((value) => (isNodeRef(value) ? [storageKindOfRef(value.node)] : [])))];
 }
 
 export function expandAndDedupeContentTypes(
