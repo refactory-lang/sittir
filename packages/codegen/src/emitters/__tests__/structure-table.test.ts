@@ -86,7 +86,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'integer_hex_long',
 			config: ['radixPrefix', 'content', 'marker'],
 			required: [['_content', 'content']],
-			single: [['_content', 'IntegerHexLong.content']],
+			single: [
+				['_radix_prefix', 'IntegerHexLong.radixPrefix'],
+				['_content', 'IntegerHexLong.content'],
+				['_marker', 'IntegerHexLong.marker']
+			],
 			texts: [
 				['_radix_prefix', 'IntegerHexLong.radixPrefix', ['0x', '0X']],
 				['_marker', 'IntegerHexLong.marker', ['L', 'l']]
