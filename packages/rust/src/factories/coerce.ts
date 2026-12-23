@@ -361,11 +361,10 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
-function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, string>, where: string): _LooseFieldInput {
-	if (typeof v === 'string' || typeof v === 'number') {
+function _admit(v: _LooseFieldInput, refused: ReadonlyMap<number, string>, where: string): _LooseFieldInput {
+	if (typeof v === 'number') {
 		const reason = refused.get(v);
-		if (reason !== undefined)
-			throw new Error(`${where}: ${typeof v === 'number' ? `kind id ${v}` : `'${v}'`} ${reason}`);
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 	} else if (Array.isArray(v)) {
 		for (const item of v) _admit(item, refused, where);
 	}
@@ -375,19 +374,50 @@ function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, strin
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
-function _resolveKindEnum<T>(v: _LooseFieldInput, stored: readonly number[], resolve: () => T): T {
-	return typeof v === 'number' && stored.includes(v) ? (v as T) : resolve();
+function _memberRefusal(
+	v: _LooseFieldInput,
+	error: unknown,
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
+): unknown {
+	if (where !== undefined && error instanceof Error && error.message.startsWith(`${where}: `)) return error;
+	const member = typeof v === 'string' ? members?.().find(([text]) => text === v) : undefined;
+	return member === undefined
+		? error
+		: new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`, { cause: error });
+}
+
+function _resolveKindEnum<T>(
+	v: _LooseFieldInput,
+	stored: readonly number[],
+	resolve: () => T,
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
+): T {
+	if (typeof v === 'number' && stored.includes(v)) return v as T;
+	try {
+		return resolve();
+	} catch (error) {
+		throw _memberRefusal(v, error, members, where);
+	}
 }
 
 function _resolveKindEnumItems<T>(
 	v: _LooseFieldInput,
 	stored: readonly number[],
-	resolve: (v: _LooseFieldInput) => readonly T[]
+	resolve: (v: _LooseFieldInput) => readonly T[],
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
-	return v.flatMap((item: _LooseFieldInput) =>
-		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
-	);
+	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v), members, where);
+	return v.flatMap((item: _LooseFieldInput) => {
+		if (typeof item === 'number' && stored.includes(item)) return [item as T];
+		try {
+			return resolve([item]);
+		} catch (error) {
+			throw _memberRefusal(item, error, members, where);
+		}
+	});
 }
 
 function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
@@ -2536,17 +2566,13 @@ const _K75: readonly string[] = [
 	'generic_type'
 ];
 const _K76: readonly string[] = ['identifier', 'super'];
-const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S0: ReadonlyMap<number, string> = new Map<number, string>([
 	[335, 'is the enum itself, not one of its members'],
 	[2, "is not the id this slot holds for ';'"]
 ]);
-const _S1: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[335, 'is the enum itself, not one of its members']
-]);
-const _S2: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[186, 'is the enum itself, not one of its members']
-]);
-const _S3: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S1: ReadonlyMap<number, string> = new Map<number, string>([[335, 'is the enum itself, not one of its members']]);
+const _S2: ReadonlyMap<number, string> = new Map<number, string>([[186, 'is the enum itself, not one of its members']]);
+const _S3: ReadonlyMap<number, string> = new Map<number, string>([
 	[335, 'is the enum itself, not one of its members'],
 	[340, 'is the enum itself, not one of its members'],
 	[360, 'is the enum itself, not one of its members'],
@@ -2604,53 +2630,7 @@ const _S4: ReadonlyMap<string, string> = new Map<string, string>([
 	['where', "is this slot's keyword"],
 	['while', "is this slot's keyword"]
 ]);
-const _S5: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['true', 'is an enum member, given by its kind id'],
-	['false', 'is an enum member, given by its kind id'],
-	['+', 'is an enum member, given by its kind id'],
-	['-', 'is an enum member, given by its kind id'],
-	['*', 'is an enum member, given by its kind id'],
-	['/', 'is an enum member, given by its kind id'],
-	['%', 'is an enum member, given by its kind id'],
-	['^', 'is an enum member, given by its kind id'],
-	['!', 'is an enum member, given by its kind id'],
-	['&', 'is an enum member, given by its kind id'],
-	['|', 'is an enum member, given by its kind id'],
-	['&&', 'is an enum member, given by its kind id'],
-	['||', 'is an enum member, given by its kind id'],
-	['<<', 'is an enum member, given by its kind id'],
-	['>>', 'is an enum member, given by its kind id'],
-	['+=', 'is an enum member, given by its kind id'],
-	['-=', 'is an enum member, given by its kind id'],
-	['*=', 'is an enum member, given by its kind id'],
-	['/=', 'is an enum member, given by its kind id'],
-	['%=', 'is an enum member, given by its kind id'],
-	['^=', 'is an enum member, given by its kind id'],
-	['&=', 'is an enum member, given by its kind id'],
-	['|=', 'is an enum member, given by its kind id'],
-	['<<=', 'is an enum member, given by its kind id'],
-	['>>=', 'is an enum member, given by its kind id'],
-	['=', 'is an enum member, given by its kind id'],
-	['==', 'is an enum member, given by its kind id'],
-	['!=', 'is an enum member, given by its kind id'],
-	['>', 'is an enum member, given by its kind id'],
-	['<', 'is an enum member, given by its kind id'],
-	['>=', 'is an enum member, given by its kind id'],
-	['<=', 'is an enum member, given by its kind id'],
-	['@', 'is an enum member, given by its kind id'],
-	['.', 'is an enum member, given by its kind id'],
-	['..', 'is an enum member, given by its kind id'],
-	['...', 'is an enum member, given by its kind id'],
-	['..=', 'is an enum member, given by its kind id'],
-	[',', 'is an enum member, given by its kind id'],
-	[';', 'is an enum member, given by its kind id'],
-	[':', 'is an enum member, given by its kind id'],
-	['::', 'is an enum member, given by its kind id'],
-	['->', 'is an enum member, given by its kind id'],
-	['=>', 'is an enum member, given by its kind id'],
-	['#', 'is an enum member, given by its kind id'],
-	['?', 'is an enum member, given by its kind id'],
-	["'", 'is an enum member, given by its kind id'],
+const _S5: ReadonlyMap<number, string> = new Map<number, string>([
 	[335, 'is the enum itself, not one of its members'],
 	[340, 'is the enum itself, not one of its members'],
 	[360, 'is the enum itself, not one of its members'],
@@ -2669,43 +2649,15 @@ const _S6: ReadonlyMap<string, string> = new Map<string, string>([
 	['super', "is this slot's keyword"],
 	['crate', "is this slot's keyword"]
 ]);
-const _S7: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[128, "is not the id this slot holds for 'self'"]
-]);
-const _S8: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[2, "is not the id this slot holds for ';'"]
-]);
-const _S9: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[340, 'is the enum itself, not one of its members']
-]);
-const _S10: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['true', 'is an enum member, given by its kind id'],
-	['false', 'is an enum member, given by its kind id'],
-	[335, 'is the enum itself, not one of its members']
-]);
-const _S11: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['u8', 'is an enum member, given by its kind id'],
-	['i8', 'is an enum member, given by its kind id'],
-	['u16', 'is an enum member, given by its kind id'],
-	['i16', 'is an enum member, given by its kind id'],
-	['u32', 'is an enum member, given by its kind id'],
-	['i32', 'is an enum member, given by its kind id'],
-	['u64', 'is an enum member, given by its kind id'],
-	['i64', 'is an enum member, given by its kind id'],
-	['u128', 'is an enum member, given by its kind id'],
-	['i128', 'is an enum member, given by its kind id'],
-	['isize', 'is an enum member, given by its kind id'],
-	['usize', 'is an enum member, given by its kind id'],
-	['f32', 'is an enum member, given by its kind id'],
-	['f64', 'is an enum member, given by its kind id'],
-	['bool', 'is an enum member, given by its kind id'],
-	['str', 'is an enum member, given by its kind id'],
-	['char', 'is an enum member, given by its kind id'],
+const _S7: ReadonlyMap<number, string> = new Map<number, string>([[128, "is not the id this slot holds for 'self'"]]);
+const _S8: ReadonlyMap<number, string> = new Map<number, string>([[2, "is not the id this slot holds for ';'"]]);
+const _S9: ReadonlyMap<number, string> = new Map<number, string>([[340, 'is the enum itself, not one of its members']]);
+const _S10: ReadonlyMap<number, string> = new Map<number, string>([
 	[340, 'is the enum itself, not one of its members'],
 	[30, "is not the id this slot holds for '!'"],
 	[123, "is not the id this slot holds for '!'"]
 ]);
-const _S12: ReadonlyMap<string, string> = new Map<string, string>([
+const _S11: ReadonlyMap<string, string> = new Map<string, string>([
 	['u8', "is this slot's keyword"],
 	['i8', "is this slot's keyword"],
 	['u16', "is this slot's keyword"],
@@ -2724,59 +2676,136 @@ const _S12: ReadonlyMap<string, string> = new Map<string, string>([
 	['str', "is this slot's keyword"],
 	['char', "is this slot's keyword"]
 ]);
-const _S13: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['true', 'is an enum member, given by its kind id'],
-	['false', 'is an enum member, given by its kind id'],
+const _S12: ReadonlyMap<number, string> = new Map<number, string>([
 	[335, 'is the enum itself, not one of its members'],
 	[101, "is not the id this slot holds for '..'"],
 	[389, "is not the id this slot holds for '..'"],
 	[136, "is not the id this slot holds for '_'"]
 ]);
-const _S14: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S13: ReadonlyMap<number, string> = new Map<number, string>([
 	[340, 'is the enum itself, not one of its members'],
 	[335, 'is the enum itself, not one of its members']
 ]);
-const _S15: ReadonlyMap<string, string> = new Map<string, string>([['self', "is this slot's keyword"]]);
-const _S16: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['u8', 'is an enum member, given by its kind id'],
-	['i8', 'is an enum member, given by its kind id'],
-	['u16', 'is an enum member, given by its kind id'],
-	['i16', 'is an enum member, given by its kind id'],
-	['u32', 'is an enum member, given by its kind id'],
-	['i32', 'is an enum member, given by its kind id'],
-	['u64', 'is an enum member, given by its kind id'],
-	['i64', 'is an enum member, given by its kind id'],
-	['u128', 'is an enum member, given by its kind id'],
-	['i128', 'is an enum member, given by its kind id'],
-	['isize', 'is an enum member, given by its kind id'],
-	['usize', 'is an enum member, given by its kind id'],
-	['f32', 'is an enum member, given by its kind id'],
-	['f64', 'is an enum member, given by its kind id'],
-	['bool', 'is an enum member, given by its kind id'],
-	['str', 'is an enum member, given by its kind id'],
-	['char', 'is an enum member, given by its kind id'],
-	['true', 'is an enum member, given by its kind id'],
-	['false', 'is an enum member, given by its kind id'],
+const _S14: ReadonlyMap<string, string> = new Map<string, string>([['self', "is this slot's keyword"]]);
+const _S15: ReadonlyMap<number, string> = new Map<number, string>([
 	[340, 'is the enum itself, not one of its members'],
 	[335, 'is the enum itself, not one of its members'],
 	[30, "is not the id this slot holds for '!'"],
 	[123, "is not the id this slot holds for '!'"]
 ]);
-const _S17: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S16: ReadonlyMap<number, string> = new Map<number, string>([
 	[101, "is not the id this slot holds for '..'"],
 	[389, "is not the id this slot holds for '..'"]
 ]);
-const _S18: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	['true', 'is an enum member, given by its kind id'],
-	['false', 'is an enum member, given by its kind id'],
+const _S17: ReadonlyMap<number, string> = new Map<number, string>([
 	[335, 'is the enum itself, not one of its members'],
 	[128, "is not the id this slot holds for 'self'"]
 ]);
-const _S19: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S18: ReadonlyMap<number, string> = new Map<number, string>([
 	[340, 'is the enum itself, not one of its members'],
 	[128, "is not the id this slot holds for 'self'"]
 ]);
-const _S20: ReadonlyMap<string, string> = new Map<string, string>([['super', "is this slot's keyword"]]);
+const _S19: ReadonlyMap<string, string> = new Map<string, string>([['super', "is this slot's keyword"]]);
+function _members0(): readonly (readonly [string, number])[] {
+	return [
+		['true', 118],
+		['false', 119],
+		['+', 8],
+		['-', 76],
+		['*', 9],
+		['/', 87],
+		['%', 88],
+		['^', 80],
+		['!', 30],
+		['&', 55],
+		['|', 79],
+		['&&', 77],
+		['||', 78],
+		['<<', 85],
+		['>>', 86],
+		['+=', 89],
+		['-=', 90],
+		['*=', 91],
+		['/=', 92],
+		['%=', 93],
+		['^=', 96],
+		['&=', 94],
+		['|=', 95],
+		['<<=', 97],
+		['>>=', 98],
+		['=', 38],
+		['==', 81],
+		['!=', 82],
+		['>', 44],
+		['<', 43],
+		['>=', 84],
+		['<=', 83],
+		['@', 116],
+		['.', 110],
+		['..', 101],
+		['...', 49],
+		['..=', 137],
+		[',', 134],
+		[';', 2],
+		[':', 4],
+		['::', 47],
+		['->', 135],
+		['=>', 3],
+		['#', 27],
+		['?', 10],
+		["'", 50]
+	];
+}
+function _members1(): readonly (readonly [string, number])[] {
+	return [
+		['true', 118],
+		['false', 119]
+	];
+}
+function _members2(): readonly (readonly [string, number])[] {
+	return [
+		['u8', 59],
+		['i8', 60],
+		['u16', 61],
+		['i16', 62],
+		['u32', 63],
+		['i32', 64],
+		['u64', 65],
+		['i64', 66],
+		['u128', 67],
+		['i128', 68],
+		['isize', 69],
+		['usize', 70],
+		['f32', 71],
+		['f64', 72],
+		['bool', 73],
+		['str', 74],
+		['char', 75]
+	];
+}
+function _members3(): readonly (readonly [string, number])[] {
+	return [
+		['u8', 59],
+		['i8', 60],
+		['u16', 61],
+		['i16', 62],
+		['u32', 63],
+		['i32', 64],
+		['u64', 65],
+		['i64', 66],
+		['u128', 67],
+		['i128', 68],
+		['isize', 69],
+		['usize', 70],
+		['f32', 71],
+		['f64', 72],
+		['bool', 73],
+		['str', 74],
+		['char', 75],
+		['true', 118],
+		['false', 119]
+	];
+}
 
 export function resolveSourceFile_shebang(value: T.SourceFile.LooseConfig['shebang']): Admit<T.SourceFile['_shebang']> {
 	return _resolveOneBranch<T.Shebang>(value, 'shebang', undefined, true);
@@ -3294,7 +3323,9 @@ export function resolveNonSpecialToken_content(
 							| TSKindId.UseKeyword
 							| TSKindId.WhereKeyword
 							| TSKindId.WhileKeyword
-						>(value, _K6, _K7, undefined, _S4, 'NonSpecialToken.content')
+						>(value, _K6, _K7, undefined, _S4, 'NonSpecialToken.content'),
+					_members0,
+					'NonSpecialToken.content'
 				),
 				[
 					['mut', TSKindId.MutableSpecifier] as const,
@@ -3673,7 +3704,9 @@ export function coerceToNonSpecialToken(input: T.NonSpecialToken.Loose): ReturnT
 								undefined,
 								_S4,
 								'NonSpecialToken.content'
-							)
+							),
+						_members0,
+						'NonSpecialToken.content'
 					),
 					[
 						['mut', TSKindId.MutableSpecifier] as const,
@@ -4067,7 +4100,13 @@ export function resolveEnumVariant_body(value: T.EnumVariant.LooseConfig['body']
 
 export function resolveEnumVariant_value(value: T.EnumVariant.LooseConfig['value']): Admit<T.EnumVariant['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'EnumVariant.value'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'EnumVariant.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'EnumVariant.value'
+		),
 		[]
 	);
 }
@@ -4151,7 +4190,13 @@ export function resolveFieldDeclaration_type(
 	value: T.FieldDeclaration.LooseConfig['type']
 ): Admit<T.FieldDeclaration['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'FieldDeclaration.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'FieldDeclaration.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'FieldDeclaration.type'
+		),
 		[]
 	);
 }
@@ -4287,14 +4332,26 @@ export function resolveConstItem_name(value: T.ConstItem.LooseConfig['name']): A
 
 export function resolveConstItem_type(value: T.ConstItem.LooseConfig['type']): Admit<T.ConstItem['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ConstItem.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ConstItem.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ConstItem.type'
+		),
 		[]
 	);
 }
 
 export function resolveConstItem_value(value: T.ConstItem.LooseConfig['value']): Admit<T.ConstItem['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ConstItem.value'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'ConstItem.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ConstItem.value'
+		),
 		[]
 	);
 }
@@ -4340,14 +4397,26 @@ export function resolveStaticItem_name(value: T.StaticItem.LooseConfig['name']):
 
 export function resolveStaticItem_type(value: T.StaticItem.LooseConfig['type']): Admit<T.StaticItem['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'StaticItem.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'StaticItem.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'StaticItem.type'
+		),
 		[]
 	);
 }
 
 export function resolveStaticItem_value(value: T.StaticItem.LooseConfig['value']): Admit<T.StaticItem['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'StaticItem.value'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'StaticItem.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'StaticItem.value'
+		),
 		[]
 	);
 }
@@ -4406,7 +4475,13 @@ export function resolveTypeItem_whereClause(
 
 export function resolveTypeItem_value(value: T.TypeItem.LooseConfig['value']): Admit<T.TypeItem['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'TypeItem.value'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'TypeItem.value'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'TypeItem.value'
+		),
 		[]
 	);
 }
@@ -4506,7 +4581,13 @@ export function resolveFunctionItem_returnType(
 	value: T.FunctionItem.LooseConfig['returnType']
 ): Admit<T.FunctionItem['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'FunctionItem.returnType'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'FunctionItem.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'FunctionItem.returnType'
+		),
 		[]
 	);
 }
@@ -4623,8 +4704,12 @@ export function resolveFunctionSignatureItem_returnType(
 	value: T.FunctionSignatureItem.LooseConfig['returnType']
 ): Admit<T.FunctionSignatureItem['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'FunctionSignatureItem.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'FunctionSignatureItem.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'FunctionSignatureItem.returnType'
 		),
 		[]
 	);
@@ -4773,7 +4858,7 @@ export function resolveWherePredicate_left(
 							| TSKindId.BoolKeyword
 							| TSKindId.StrKeyword
 							| TSKindId.CharKeyword
-						>(value, _K18, _K19, undefined, _S12, 'WherePredicate.left')
+						>(value, _K18, _K19, undefined, _S11, 'WherePredicate.left')
 				),
 				[
 					['u8', TSKindId.U8Keyword] as const,
@@ -4963,8 +5048,12 @@ export function coerceToTraitBounds(...input: T.TraitBounds.LooseArgs): ReturnTy
 	const _elems = restItems(input, 'bounds');
 	return F.buildTraitBounds(
 		...(listStorage(
-			_resolveKindEnumItems(_admit(_elems, _S11, 'TraitBounds.bounds'), [], (_v) =>
-				_resolveMany<T.Type | T.Lifetime | T.HigherRankedTraitBound>(_v, _K14, _K20)
+			_resolveKindEnumItems(
+				_admit(_elems, _S10, 'TraitBounds.bounds'),
+				[],
+				(_v) => _resolveMany<T.Type | T.Lifetime | T.HigherRankedTraitBound>(_v, _K14, _K20),
+				_members2,
+				'TraitBounds.bounds'
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildTraitBounds>)
@@ -4988,8 +5077,12 @@ export function resolveHigherRankedTraitBound_type(
 	value: T.HigherRankedTraitBound.LooseConfig['type']
 ): Admit<T.HigherRankedTraitBound['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'HigherRankedTraitBound.type'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'HigherRankedTraitBound.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'HigherRankedTraitBound.type'
 		),
 		[]
 	);
@@ -5014,7 +5107,13 @@ export function resolveRemovedTraitBound_type(
 	value: T.RemovedTraitBound.LooseConfig['type']
 ): Admit<T.RemovedTraitBound['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'RemovedTraitBound.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'RemovedTraitBound.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'RemovedTraitBound.type'
+		),
 		[]
 	);
 }
@@ -5037,7 +5136,7 @@ export function coerceToRemovedTraitBound(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'type', () => input, TSKindId.RemovedTraitBound),
-					_S11,
+					_S10,
 					'RemovedTraitBound.type'
 				),
 				[],
@@ -5046,7 +5145,9 @@ export function coerceToRemovedTraitBound(
 						configFieldOr(input, 'type', () => input, TSKindId.RemovedTraitBound),
 						_K14,
 						_K15
-					)
+					),
+				_members2,
+				'RemovedTraitBound.type'
 			),
 			[]
 		)
@@ -5097,7 +5198,13 @@ export function resolveConstParameter_type(
 	value: T.ConstParameter.LooseConfig['type']
 ): Admit<T.ConstParameter['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ConstParameter.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ConstParameter.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ConstParameter.type'
+		),
 		[]
 	);
 }
@@ -5106,8 +5213,12 @@ export function resolveConstParameter_default(
 	value: T.ConstParameter.LooseConfig['default']
 ): Admit<T.ConstParameter['_default']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ConstParameter.default'), [], () =>
-			_resolveOne<T.Block | T.Identifier | T.Literal | T.NegativeLiteral>(value, _K21, _K22)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ConstParameter.default'),
+			[],
+			() => _resolveOne<T.Block | T.Identifier | T.Literal | T.NegativeLiteral>(value, _K21, _K22),
+			_members1,
+			'ConstParameter.default'
 		),
 		[]
 	);
@@ -5148,7 +5259,13 @@ export function resolveTypeParameter_default(
 	value: T.TypeParameter.LooseConfig['default']
 ): Admit<T.TypeParameter['_default']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'TypeParameter.default'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'TypeParameter.default'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'TypeParameter.default'
+		),
 		[]
 	);
 }
@@ -5211,7 +5328,13 @@ export function resolveLetDeclaration_name(
 	value: T.LetDeclaration.LooseConfig['name']
 ): Admit<T.LetDeclaration['_name']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'LetDeclaration.name'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'LetDeclaration.name'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'LetDeclaration.name'
+		),
 		[]
 	);
 }
@@ -5220,7 +5343,13 @@ export function resolveLetDeclaration_type(
 	value: T.LetDeclaration.LooseConfig['type']
 ): Admit<T.LetDeclaration['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'LetDeclaration.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'LetDeclaration.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'LetDeclaration.type'
+		),
 		[]
 	);
 }
@@ -5229,8 +5358,12 @@ export function resolveLetDeclaration_value(
 	value: T.LetDeclaration.LooseConfig['value']
 ): Admit<T.LetDeclaration['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'LetDeclaration.value'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'LetDeclaration.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'LetDeclaration.value'
 		),
 		[]
 	);
@@ -5526,8 +5659,12 @@ export function resolveVariadicParameter_pattern(
 	value: T.VariadicParameter.LooseConfig['pattern']
 ): Admit<T.VariadicParameter['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'VariadicParameter.pattern'), [], () =>
-			_resolveOne<T.PatternNoTopAlt>(value, _K23, _K27)
+		_resolveKindEnum(
+			_admit(value, _S12, 'VariadicParameter.pattern'),
+			[],
+			() => _resolveOne<T.PatternNoTopAlt>(value, _K23, _K27),
+			_members1,
+			'VariadicParameter.pattern'
 		),
 		[]
 	);
@@ -5555,8 +5692,12 @@ export function resolveParameter_mutable(value: T.Parameter.LooseConfig['mutable
 
 export function resolveParameter_name(value: T.Parameter.LooseConfig['name']): Admit<T.Parameter['_name']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'Parameter.name'), [], () =>
-			_resolveOne<T.PatternNoTopAlt>(value, _K23, _K27)
+		_resolveKindEnum(
+			_admit(value, _S12, 'Parameter.name'),
+			[],
+			() => _resolveOne<T.PatternNoTopAlt>(value, _K23, _K27),
+			_members1,
+			'Parameter.name'
 		),
 		[]
 	);
@@ -5564,7 +5705,13 @@ export function resolveParameter_name(value: T.Parameter.LooseConfig['name']): A
 
 export function resolveParameter_type(value: T.Parameter.LooseConfig['type']): Admit<T.Parameter['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'Parameter.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'Parameter.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'Parameter.type'
+		),
 		[]
 	);
 }
@@ -5652,8 +5799,12 @@ export function coerceToVisibilityModifier(
 
 export function resolveBracketedType_type(value: T.BracketedType.LooseConfig['type']): Admit<T.BracketedType['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'BracketedType.type'), [], () =>
-			_resolveOne<T.Type | T.QualifiedType>(value, _K14, _K30)
+		_resolveKindEnum(
+			_admit(value, _S10, 'BracketedType.type'),
+			[],
+			() => _resolveOne<T.Type | T.QualifiedType>(value, _K14, _K30),
+			_members2,
+			'BracketedType.type'
 		),
 		[]
 	);
@@ -5674,7 +5825,7 @@ export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'type', () => input, TSKindId.BracketedType),
-					_S11,
+					_S10,
 					'BracketedType.type'
 				),
 				[],
@@ -5683,7 +5834,9 @@ export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<
 						configFieldOr(input, 'type', () => input, TSKindId.BracketedType),
 						_K14,
 						_K30
-					)
+					),
+				_members2,
+				'BracketedType.type'
 			),
 			[]
 		)
@@ -5692,7 +5845,13 @@ export function coerceToBracketedType(input: T.BracketedType.Loose): ReturnType<
 
 export function resolveQualifiedType_type(value: T.QualifiedType.LooseConfig['type']): Admit<T.QualifiedType['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'QualifiedType.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'QualifiedType.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'QualifiedType.type'
+		),
 		[]
 	);
 }
@@ -5701,7 +5860,13 @@ export function resolveQualifiedType_alias(
 	value: T.QualifiedType.LooseConfig['alias']
 ): Admit<T.QualifiedType['_alias']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'QualifiedType.alias'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'QualifiedType.alias'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'QualifiedType.alias'
+		),
 		[]
 	);
 }
@@ -5745,14 +5910,26 @@ export function coerceToLifetime(input: T.Lifetime.Loose): ReturnType<typeof F.b
 
 export function resolveArrayType_element(value: T.ArrayType.LooseConfig['element']): Admit<T.ArrayType['_element']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ArrayType.element'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ArrayType.element'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ArrayType.element'
+		),
 		[]
 	);
 }
 
 export function resolveArrayType_length(value: T.ArrayType.LooseConfig['length']): Admit<T.ArrayType['_length']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ArrayType.length'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'ArrayType.length'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ArrayType.length'
+		),
 		[]
 	);
 }
@@ -5850,7 +6027,7 @@ export function resolveGenericFunction_typeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
 		: _resolveOneBranch<T.TypeArguments>(
-				_admit(value, _S14, 'GenericFunction.typeArguments'),
+				_admit(value, _S13, 'GenericFunction.typeArguments'),
 				'type_arguments'
 			)) as unknown as T.GenericFunction.Config['typeArguments'];
 }
@@ -5880,7 +6057,7 @@ export function resolveGenericType_typeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
 		: _resolveOneBranch<T.TypeArguments>(
-				_admit(value, _S14, 'GenericType.typeArguments'),
+				_admit(value, _S13, 'GenericType.typeArguments'),
 				'type_arguments'
 			)) as unknown as T.GenericType.Config['typeArguments'];
 }
@@ -5912,7 +6089,7 @@ export function resolveGenericTypeWithTurbofish_typeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
 		: _resolveOneBranch<T.TypeArguments>(
-				_admit(value, _S14, 'GenericTypeWithTurbofish.typeArguments'),
+				_admit(value, _S13, 'GenericTypeWithTurbofish.typeArguments'),
 				'type_arguments'
 			)) as unknown as T.GenericTypeWithTurbofish.Config['typeArguments'];
 }
@@ -5934,8 +6111,12 @@ export function coerceToGenericTypeWithTurbofish(
 
 export function resolveBoundedType_left(value: T.BoundedType.LooseConfig['left']): Admit<T.BoundedType['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'BoundedType.left'), [], () =>
-			_resolveOne<T.Lifetime | T.Type | T.UseBounds>(value, _K14, _K33)
+		_resolveKindEnum(
+			_admit(value, _S10, 'BoundedType.left'),
+			[],
+			() => _resolveOne<T.Lifetime | T.Type | T.UseBounds>(value, _K14, _K33),
+			_members2,
+			'BoundedType.left'
 		),
 		[]
 	);
@@ -5943,8 +6124,12 @@ export function resolveBoundedType_left(value: T.BoundedType.LooseConfig['left']
 
 export function resolveBoundedType_right(value: T.BoundedType.LooseConfig['right']): Admit<T.BoundedType['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'BoundedType.right'), [], () =>
-			_resolveOne<T.Lifetime | T.Type | T.UseBounds>(value, _K14, _K33)
+		_resolveKindEnum(
+			_admit(value, _S10, 'BoundedType.right'),
+			[],
+			() => _resolveOne<T.Lifetime | T.Type | T.UseBounds>(value, _K14, _K33),
+			_members2,
+			'BoundedType.right'
 		),
 		[]
 	);
@@ -6006,7 +6191,7 @@ export function resolveTypeArguments_elements(
 	return (Array.isArray(value) && value.length > 0
 		? coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 		: _resolveOneBranch<T.TypeArgumentsElements>(
-				_admit(value, _S14, 'TypeArguments.elements'),
+				_admit(value, _S13, 'TypeArguments.elements'),
 				'type_arguments_elements'
 			)) as unknown as T.TypeArguments.Config['elements'];
 }
@@ -6033,7 +6218,7 @@ export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.b
 		_resolveOneBranch<T.TypeArgumentsElements>(
 			_admit(
 				configFieldOr(input, 'elements', () => input, TSKindId.TypeArguments),
-				_S14,
+				_S13,
 				'TypeArguments.elements'
 			),
 			'type_arguments_elements'
@@ -6053,7 +6238,7 @@ export function resolveTypeBinding_typeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
 		: _resolveOneBranch<T.TypeArguments>(
-				_admit(value, _S14, 'TypeBinding.typeArguments'),
+				_admit(value, _S13, 'TypeBinding.typeArguments'),
 				'type_arguments',
 				undefined,
 				true
@@ -6062,7 +6247,13 @@ export function resolveTypeBinding_typeArguments(
 
 export function resolveTypeBinding_type(value: T.TypeBinding.LooseConfig['type']): Admit<T.TypeBinding['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'TypeBinding.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'TypeBinding.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'TypeBinding.type'
+		),
 		[]
 	);
 }
@@ -6095,7 +6286,13 @@ export function resolveReferenceType_exclusive(
 
 export function resolveReferenceType_type(value: T.ReferenceType.LooseConfig['type']): Admit<T.ReferenceType['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ReferenceType.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ReferenceType.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ReferenceType.type'
+		),
 		[]
 	);
 }
@@ -6228,8 +6425,12 @@ export function resolveUnaryExpression_argument(
 	value: T.UnaryExpression.LooseConfig['argument']
 ): Admit<T.UnaryExpression['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'UnaryExpression.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'UnaryExpression.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'UnaryExpression.argument'
 		),
 		[]
 	);
@@ -6252,8 +6453,12 @@ export function resolveTryExpression_argument(
 	value: T.TryExpression.LooseConfig['argument']
 ): Admit<T.TryExpression['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'TryExpression.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'TryExpression.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'TryExpression.argument'
 		),
 		[]
 	);
@@ -6273,7 +6478,7 @@ export function coerceToTryExpression(input: T.TryExpression.Loose): ReturnType<
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'argument', () => input, TSKindId.TryExpression),
-					_S10,
+					_S1,
 					'TryExpression.argument'
 				),
 				[],
@@ -6282,7 +6487,9 @@ export function coerceToTryExpression(input: T.TryExpression.Loose): ReturnType<
 						configFieldOr(input, 'argument', () => input, TSKindId.TryExpression),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'TryExpression.argument'
 			),
 			[]
 		)
@@ -6293,8 +6500,12 @@ export function resolveBinaryExpression_left(
 	value: T.BinaryExpression.LooseConfig['left']
 ): Admit<T.BinaryExpression['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'BinaryExpression.left'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'BinaryExpression.left'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'BinaryExpression.left'
 		),
 		[]
 	);
@@ -6372,8 +6583,12 @@ export function resolveBinaryExpression_right(
 	value: T.BinaryExpression.LooseConfig['right']
 ): Admit<T.BinaryExpression['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'BinaryExpression.right'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'BinaryExpression.right'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'BinaryExpression.right'
 		),
 		[]
 	);
@@ -6397,8 +6612,12 @@ export function resolveAssignmentExpression_left(
 	value: T.AssignmentExpression.LooseConfig['left']
 ): Admit<T.AssignmentExpression['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'AssignmentExpression.left'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'AssignmentExpression.left'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'AssignmentExpression.left'
 		),
 		[]
 	);
@@ -6408,8 +6627,12 @@ export function resolveAssignmentExpression_right(
 	value: T.AssignmentExpression.LooseConfig['right']
 ): Admit<T.AssignmentExpression['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'AssignmentExpression.right'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'AssignmentExpression.right'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'AssignmentExpression.right'
 		),
 		[]
 	);
@@ -6434,8 +6657,12 @@ export function resolveCompoundAssignmentExpr_left(
 	value: T.CompoundAssignmentExpr.LooseConfig['left']
 ): Admit<T.CompoundAssignmentExpr['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'CompoundAssignmentExpr.left'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'CompoundAssignmentExpr.left'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'CompoundAssignmentExpr.left'
 		),
 		[]
 	);
@@ -6478,8 +6705,12 @@ export function resolveCompoundAssignmentExpr_right(
 	value: T.CompoundAssignmentExpr.LooseConfig['right']
 ): Admit<T.CompoundAssignmentExpr['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'CompoundAssignmentExpr.right'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'CompoundAssignmentExpr.right'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'CompoundAssignmentExpr.right'
 		),
 		[]
 	);
@@ -6505,8 +6736,12 @@ export function resolveTypeCastExpression_expression(
 	value: T.TypeCastExpression.LooseConfig['expression']
 ): Admit<T.TypeCastExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'TypeCastExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'TypeCastExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'TypeCastExpression.expression'
 		),
 		[]
 	);
@@ -6516,7 +6751,13 @@ export function resolveTypeCastExpression_type(
 	value: T.TypeCastExpression.LooseConfig['type']
 ): Admit<T.TypeCastExpression['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'TypeCastExpression.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'TypeCastExpression.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'TypeCastExpression.type'
+		),
 		[]
 	);
 }
@@ -6540,8 +6781,12 @@ export function resolveReturnExpression_expression(
 	value: T.ReturnExpression.LooseConfig['expression']
 ): Admit<T.ReturnExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ReturnExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ReturnExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ReturnExpression.expression'
 		),
 		[]
 	);
@@ -6564,7 +6809,7 @@ export function coerceToReturnExpression(input?: T.ReturnExpression.Loose): Retu
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'expression', () => input, TSKindId.ReturnExpression),
-					_S10,
+					_S1,
 					'ReturnExpression.expression'
 				),
 				[],
@@ -6573,7 +6818,9 @@ export function coerceToReturnExpression(input?: T.ReturnExpression.Loose): Retu
 						configFieldOr(input, 'expression', () => input, TSKindId.ReturnExpression),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ReturnExpression.expression'
 			),
 			[]
 		)
@@ -6584,8 +6831,12 @@ export function resolveYieldExpression_expression(
 	value: T.YieldExpression.LooseConfig['expression']
 ): Admit<T.YieldExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'YieldExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'YieldExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'YieldExpression.expression'
 		),
 		[]
 	);
@@ -6608,7 +6859,7 @@ export function coerceToYieldExpression(input?: T.YieldExpression.Loose): Return
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'expression', () => input, TSKindId.YieldExpression),
-					_S10,
+					_S1,
 					'YieldExpression.expression'
 				),
 				[],
@@ -6617,7 +6868,9 @@ export function coerceToYieldExpression(input?: T.YieldExpression.Loose): Return
 						configFieldOr(input, 'expression', () => input, TSKindId.YieldExpression),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'YieldExpression.expression'
 			),
 			[]
 		)
@@ -6629,48 +6882,53 @@ export function resolveCallExpression_function(
 ): Admit<T.CallExpression['_function']> {
 	return _keywordOr(value, [['self', TSKindId.Self] as const], () =>
 		coerceMixedEnumStorage(
-			_resolveKindEnum(_admit(value, _S10, 'CallExpression.function'), [TSKindId.Self, TSKindId.UnitExpression], () =>
-				_resolveOne<
-					| T.UnaryExpression
-					| T.ReferenceExpression
-					| T.TryExpression
-					| T.BinaryExpression
-					| T.AssignmentExpression
-					| T.CompoundAssignmentExpr
-					| T.TypeCastExpression
-					| T.CallExpression
-					| T.ReturnExpression
-					| T.YieldExpression
-					| T.Literal
-					| T.Identifier
-					| TSKindId.Self
-					| T.ScopedIdentifier
-					| T.GenericFunction
-					| T.AwaitExpression
-					| T.FieldExpression
-					| T.ArrayExpression
-					| T.TupleExpression
-					| T.MacroInvocation
-					| TSKindId.UnitExpression
-					| T.BreakExpression
-					| T.ContinueExpression
-					| T.IndexExpression
-					| T.Metavariable
-					| T.ClosureExpression
-					| T.ParenthesizedExpression
-					| T.StructExpression
-					| T.UnsafeBlock
-					| T.AsyncBlock
-					| T.GenBlock
-					| T.TryBlock
-					| T.Block
-					| T.IfExpression
-					| T.MatchExpression
-					| T.WhileExpression
-					| T.LoopExpression
-					| T.ForExpression
-					| T.ConstBlock
-				>(value, _K12, _K36, undefined, _S15, 'CallExpression.function')
+			_resolveKindEnum(
+				_admit(value, _S1, 'CallExpression.function'),
+				[TSKindId.Self, TSKindId.UnitExpression],
+				() =>
+					_resolveOne<
+						| T.UnaryExpression
+						| T.ReferenceExpression
+						| T.TryExpression
+						| T.BinaryExpression
+						| T.AssignmentExpression
+						| T.CompoundAssignmentExpr
+						| T.TypeCastExpression
+						| T.CallExpression
+						| T.ReturnExpression
+						| T.YieldExpression
+						| T.Literal
+						| T.Identifier
+						| TSKindId.Self
+						| T.ScopedIdentifier
+						| T.GenericFunction
+						| T.AwaitExpression
+						| T.FieldExpression
+						| T.ArrayExpression
+						| T.TupleExpression
+						| T.MacroInvocation
+						| TSKindId.UnitExpression
+						| T.BreakExpression
+						| T.ContinueExpression
+						| T.IndexExpression
+						| T.Metavariable
+						| T.ClosureExpression
+						| T.ParenthesizedExpression
+						| T.StructExpression
+						| T.UnsafeBlock
+						| T.AsyncBlock
+						| T.GenBlock
+						| T.TryBlock
+						| T.Block
+						| T.IfExpression
+						| T.MatchExpression
+						| T.WhileExpression
+						| T.LoopExpression
+						| T.ForExpression
+						| T.ConstBlock
+					>(value, _K12, _K36, undefined, _S14, 'CallExpression.function'),
+				_members1,
+				'CallExpression.function'
 			),
 			[['self', TSKindId.Self] as const, ['()', TSKindId.UnitExpression] as const]
 		)
@@ -6749,8 +7007,12 @@ export function resolveParenthesizedExpression_expression(
 	value: T.ParenthesizedExpression.LooseConfig['expression']
 ): Admit<T.ParenthesizedExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ParenthesizedExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ParenthesizedExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ParenthesizedExpression.expression'
 		),
 		[]
 	);
@@ -6774,7 +7036,7 @@ export function coerceToParenthesizedExpression(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'expression', () => input, TSKindId.ParenthesizedExpression),
-					_S10,
+					_S1,
 					'ParenthesizedExpression.expression'
 				),
 				[],
@@ -6783,7 +7045,9 @@ export function coerceToParenthesizedExpression(
 						configFieldOr(input, 'expression', () => input, TSKindId.ParenthesizedExpression),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ParenthesizedExpression.expression'
 			),
 			[]
 		)
@@ -6970,8 +7234,12 @@ export function resolveFieldInitializer_value(
 	value: T.FieldInitializer.LooseConfig['value']
 ): Admit<T.FieldInitializer['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'FieldInitializer.value'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'FieldInitializer.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'FieldInitializer.value'
 		),
 		[]
 	);
@@ -6995,8 +7263,12 @@ export function resolveBaseFieldInitializer_value(
 	value: T.BaseFieldInitializer.LooseConfig['value']
 ): Admit<T.BaseFieldInitializer['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'BaseFieldInitializer.value'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'BaseFieldInitializer.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'BaseFieldInitializer.value'
 		),
 		[]
 	);
@@ -7022,7 +7294,7 @@ export function coerceToBaseFieldInitializer(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'value', () => input, TSKindId.BaseFieldInitializer),
-					_S10,
+					_S1,
 					'BaseFieldInitializer.value'
 				),
 				[],
@@ -7031,7 +7303,9 @@ export function coerceToBaseFieldInitializer(
 						configFieldOr(input, 'value', () => input, TSKindId.BaseFieldInitializer),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'BaseFieldInitializer.value'
 			),
 			[]
 		)
@@ -7042,8 +7316,12 @@ export function resolveIfExpression_condition(
 	value: T.IfExpression.LooseConfig['condition']
 ): Admit<T.IfExpression['_condition']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'IfExpression.condition'), [], () =>
-			_resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38)
+		_resolveKindEnum(
+			_admit(value, _S1, 'IfExpression.condition'),
+			[],
+			() => _resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38),
+			_members1,
+			'IfExpression.condition'
 		),
 		[]
 	);
@@ -7084,14 +7362,26 @@ export function resolveLetCondition_pattern(
 	value: T.LetCondition.LooseConfig['pattern']
 ): Admit<T.LetCondition['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'LetCondition.pattern'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'LetCondition.pattern'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'LetCondition.pattern'
+		),
 		[]
 	);
 }
 
 export function resolveLetCondition_value(value: T.LetCondition.LooseConfig['value']): Admit<T.LetCondition['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'LetCondition.value'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'LetCondition.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'LetCondition.value'
+		),
 		[]
 	);
 }
@@ -7111,8 +7401,12 @@ export function coerceToLetCondition(input: T.LetCondition.Loose): ReturnType<ty
 
 export function resolveLetChain_left(value: T.LetChain.LooseConfig['left']): Admit<T.LetChain['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'LetChain.left'), [], () =>
-			_resolveOne<T.LetChain | T.LetCondition | T.Expression>(value, _K12, _K39)
+		_resolveKindEnum(
+			_admit(value, _S1, 'LetChain.left'),
+			[],
+			() => _resolveOne<T.LetChain | T.LetCondition | T.Expression>(value, _K12, _K39),
+			_members1,
+			'LetChain.left'
 		),
 		[]
 	);
@@ -7120,8 +7414,12 @@ export function resolveLetChain_left(value: T.LetChain.LooseConfig['left']): Adm
 
 export function resolveLetChain_rights(value: T.LetChain.LooseConfig['rights']): Admit<T.LetChain['_right']> {
 	return listStorage(
-		_resolveKindEnumItems(_admit(value, _S10, 'LetChain.rights'), [], (_v) =>
-			_resolveMany<T.LetCondition | T.Expression>(_v, _K12, _K40)
+		_resolveKindEnumItems(
+			_admit(value, _S1, 'LetChain.rights'),
+			[],
+			(_v) => _resolveMany<T.LetCondition | T.Expression>(_v, _K12, _K40),
+			_members1,
+			'LetChain.rights'
 		),
 		(item) => coerceMixedEnumStorage(item, [])
 	);
@@ -7163,8 +7461,12 @@ export function resolveMatchExpression_subject(
 	value: T.MatchExpression.LooseConfig['subject']
 ): Admit<T.MatchExpression['_subject']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'MatchExpression.subject'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'MatchExpression.subject'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'MatchExpression.subject'
 		),
 		[]
 	);
@@ -7235,7 +7537,13 @@ export function resolveLastMatchArm_match(value: T.LastMatchArm.LooseConfig['mat
 
 export function resolveLastMatchArm_body(value: T.LastMatchArm.LooseConfig['body']): Admit<T.LastMatchArm['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'LastMatchArm.body'), [], () => _resolveOne<T.Expression>(value, _K12, _K13)),
+		_resolveKindEnum(
+			_admit(value, _S1, 'LastMatchArm.body'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'LastMatchArm.body'
+		),
 		[]
 	);
 }
@@ -7276,7 +7584,13 @@ export function resolveMatchPattern_pattern(
 	value: T.MatchPattern.LooseConfig['pattern']
 ): Admit<T.MatchPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'MatchPattern.pattern'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'MatchPattern.pattern'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'MatchPattern.pattern'
+		),
 		[]
 	);
 }
@@ -7285,8 +7599,12 @@ export function resolveMatchPattern_condition(
 	value: T.MatchPattern.LooseConfig['condition']
 ): Admit<T.MatchPattern['_condition']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'MatchPattern.condition'), [], () =>
-			_resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38)
+		_resolveKindEnum(
+			_admit(value, _S1, 'MatchPattern.condition'),
+			[],
+			() => _resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38),
+			_members1,
+			'MatchPattern.condition'
 		),
 		[]
 	);
@@ -7315,8 +7633,12 @@ export function resolveWhileExpression_condition(
 	value: T.WhileExpression.LooseConfig['condition']
 ): Admit<T.WhileExpression['_condition']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'WhileExpression.condition'), [], () =>
-			_resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38)
+		_resolveKindEnum(
+			_admit(value, _S1, 'WhileExpression.condition'),
+			[],
+			() => _resolveOne<T.Expression | T.LetCondition | T.LetChain>(value, _K12, _K38),
+			_members1,
+			'WhileExpression.condition'
 		),
 		[]
 	);
@@ -7378,7 +7700,13 @@ export function resolveForExpression_target(
 	value: T.ForExpression.LooseConfig['target']
 ): Admit<T.ForExpression['_target']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'ForExpression.target'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'ForExpression.target'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'ForExpression.target'
+		),
 		[]
 	);
 }
@@ -7387,8 +7715,12 @@ export function resolveForExpression_iterable(
 	value: T.ForExpression.LooseConfig['iterable']
 ): Admit<T.ForExpression['_iterable']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ForExpression.iterable'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ForExpression.iterable'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ForExpression.iterable'
 		),
 		[]
 	);
@@ -7490,8 +7822,12 @@ export function resolveBreakExpression_expression(
 	value: T.BreakExpression.LooseConfig['expression']
 ): Admit<T.BreakExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'BreakExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'BreakExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'BreakExpression.expression'
 		),
 		[]
 	);
@@ -7542,8 +7878,12 @@ export function resolveIndexExpression_object(
 	value: T.IndexExpression.LooseConfig['object']
 ): Admit<T.IndexExpression['_object']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'IndexExpression.object'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'IndexExpression.object'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'IndexExpression.object'
 		),
 		[]
 	);
@@ -7553,8 +7893,12 @@ export function resolveIndexExpression_index(
 	value: T.IndexExpression.LooseConfig['index']
 ): Admit<T.IndexExpression['_index']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'IndexExpression.index'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'IndexExpression.index'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'IndexExpression.index'
 		),
 		[]
 	);
@@ -7577,8 +7921,12 @@ export function resolveAwaitExpression_expression(
 	value: T.AwaitExpression.LooseConfig['expression']
 ): Admit<T.AwaitExpression['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'AwaitExpression.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'AwaitExpression.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'AwaitExpression.expression'
 		),
 		[]
 	);
@@ -7600,7 +7948,7 @@ export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnT
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'expression', () => input, TSKindId.AwaitExpression),
-					_S10,
+					_S1,
 					'AwaitExpression.expression'
 				),
 				[],
@@ -7609,7 +7957,9 @@ export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnT
 						configFieldOr(input, 'expression', () => input, TSKindId.AwaitExpression),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'AwaitExpression.expression'
 			),
 			[]
 		)
@@ -7620,8 +7970,12 @@ export function resolveFieldExpression_object(
 	value: T.FieldExpression.LooseConfig['object']
 ): Admit<T.FieldExpression['_object']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'FieldExpression.object'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'FieldExpression.object'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'FieldExpression.object'
 		),
 		[]
 	);
@@ -7751,8 +8105,12 @@ export function resolveBlock_trailingExpression(
 	value: T.Block.LooseConfig['trailingExpression']
 ): Admit<T.Block['_trailing_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'Block.trailingExpression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'Block.trailingExpression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'Block.trailingExpression'
 		),
 		[]
 	);
@@ -7788,7 +8146,7 @@ export function resolveGenericPattern_typeArguments(
 				coerceToTypeArgumentsElements(...(value as unknown as Parameters<typeof coerceToTypeArgumentsElements>))
 			)
 		: _resolveOneBranch<T.TypeArguments>(
-				_admit(value, _S14, 'GenericPattern.typeArguments'),
+				_admit(value, _S13, 'GenericPattern.typeArguments'),
 				'type_arguments'
 			)) as unknown as T.GenericPattern.Config['typeArguments'];
 }
@@ -8015,8 +8373,12 @@ export function resolveCapturedPattern_pattern(
 	value: T.CapturedPattern.LooseConfig['pattern']
 ): Admit<T.CapturedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'CapturedPattern.pattern'), [], () =>
-			_resolveOne<T.PatternNoTopAlt>(value, _K23, _K27)
+		_resolveKindEnum(
+			_admit(value, _S12, 'CapturedPattern.pattern'),
+			[],
+			() => _resolveOne<T.PatternNoTopAlt>(value, _K23, _K27),
+			_members1,
+			'CapturedPattern.pattern'
 		),
 		[]
 	);
@@ -8045,8 +8407,12 @@ export function resolveReferencePattern_pattern(
 	value: T.ReferencePattern.LooseConfig['pattern']
 ): Admit<T.ReferencePattern['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'ReferencePattern.pattern'), [], () =>
-			_resolveOne<Exclude<T.Pattern, T.OrPattern | T.RangePattern>>(value, _K23, _K47)
+		_resolveKindEnum(
+			_admit(value, _S12, 'ReferencePattern.pattern'),
+			[],
+			() => _resolveOne<Exclude<T.Pattern, T.OrPattern | T.RangePattern>>(value, _K23, _K47),
+			_members1,
+			'ReferencePattern.pattern'
 		),
 		[]
 	);
@@ -8452,8 +8818,12 @@ export function coerceToOrderedFieldDeclarationListElements(
 			'attributed_ordered_field',
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S11, 'OrderedFieldDeclarationListElements.type'), [], (_v) =>
-						_resolveMany<T.AttributedOrderedField | T.Type>(_v, _K14, _K15)
+					_resolveKindEnumItems(
+						_admit(els, _S10, 'OrderedFieldDeclarationListElements.type'),
+						[],
+						(_v) => _resolveMany<T.AttributedOrderedField | T.Type>(_v, _K14, _K15),
+						_members2,
+						'OrderedFieldDeclarationListElements.type'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -8683,12 +9053,17 @@ export function coerceToParametersElements(
 					(_e: _LooseFieldInput) =>
 						_keywordOf(_e, [['_', TSKindId.Underscore] as const]) ??
 						coerceMixedEnumStorage(
-							_resolveKindEnum(_admit(_e, _S11, 'ParametersElements.content'), [TSKindId.Underscore], () =>
-								_resolveOne<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(
-									_e,
-									_K14,
-									_K55
-								)
+							_resolveKindEnum(
+								_admit(_e, _S10, 'ParametersElements.content'),
+								[TSKindId.Underscore],
+								() =>
+									_resolveOne<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(
+										_e,
+										_K14,
+										_K55
+									),
+								_members2,
+								'ParametersElements.content'
 							),
 							[['_', TSKindId.Underscore] as const]
 						)
@@ -8794,7 +9169,13 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S11, 'Types.items'), [], (_v) => _resolveMany<T.Type>(_v, _K14, _K15)),
+					_resolveKindEnumItems(
+						_admit(els, _S10, 'Types.items'),
+						[],
+						(_v) => _resolveMany<T.Type>(_v, _K14, _K15),
+						_members2,
+						'Types.items'
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -8878,8 +9259,13 @@ export function coerceToTypeArgumentsElements(
 			'type_argument',
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S16, 'TypeArgumentsElements.content'), [], (_v) =>
-						_resolveMany<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(_v, _K57, _K58)
+					_resolveKindEnumItems(
+						_admit(els, _S15, 'TypeArgumentsElements.content'),
+						[],
+						(_v) =>
+							_resolveMany<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(_v, _K57, _K58),
+						_members3,
+						'TypeArgumentsElements.content'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -8985,8 +9371,12 @@ export function coerceToArgumentsElements(
 			'argument',
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S10, 'ArgumentsElements.expression'), [], (_v) =>
-						_resolveMany<T.Argument | T.Expression>(_v, _K12, _K13)
+					_resolveKindEnumItems(
+						_admit(els, _S1, 'ArgumentsElements.expression'),
+						[],
+						(_v) => _resolveMany<T.Argument | T.Expression>(_v, _K12, _K13),
+						_members1,
+						'ArgumentsElements.expression'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -9183,8 +9573,12 @@ export function coerceToTuplePatternElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S13, 'TuplePatternElements.items'), [], (_v) =>
-						_resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K60)
+					_resolveKindEnumItems(
+						_admit(els, _S12, 'TuplePatternElements.items'),
+						[],
+						(_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K60),
+						_members1,
+						'TuplePatternElements.items'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -9256,8 +9650,12 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S13, 'Patterns.items'), [], (_v) =>
-						_resolveMany<T.Pattern>(_v, _K23, _K24)
+					_resolveKindEnumItems(
+						_admit(els, _S12, 'Patterns.items'),
+						[],
+						(_v) => _resolveMany<T.Pattern>(_v, _K23, _K24),
+						_members1,
+						'Patterns.items'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -9330,7 +9728,7 @@ export function coerceToStructPatternElements(
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(
-						_admit(els, _S17, 'StructPatternElements.items'),
+						_admit(els, _S16, 'StructPatternElements.items'),
 						[TSKindId.RemainingFieldPattern],
 						(_v) => _resolveMany<T.FieldPattern | TSKindId.RemainingFieldPattern>(_v, _K61, _super_field_pattern)
 					),
@@ -9424,8 +9822,12 @@ export function resolveAttributedElement_expression(
 	value: T.AttributedElement.LooseConfig['expression']
 ): Admit<T.AttributedElement['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'AttributedElement.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'AttributedElement.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'AttributedElement.expression'
 		),
 		[]
 	);
@@ -9478,8 +9880,12 @@ export function coerceToArrayExpressionListElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S10, 'ArrayExpressionListElements.items'), [], (_v) =>
-						_resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62)
+					_resolveKindEnumItems(
+						_admit(els, _S1, 'ArrayExpressionListElements.items'),
+						[],
+						(_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62),
+						_members1,
+						'ArrayExpressionListElements.items'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -9578,8 +9984,12 @@ export function coerceToTupleExpressionElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S10, 'TupleExpressionElements.items'), [], (_v) =>
-						_resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62)
+					_resolveKindEnumItems(
+						_admit(els, _S1, 'TupleExpressionElements.items'),
+						[],
+						(_v) => _resolveMany<T.AttributedElement | T.Expression>(_v, _K12, _K62),
+						_members1,
+						'TupleExpressionElements.items'
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -10067,8 +10477,12 @@ export function resolveAttributeInput_value(
 	value: T.AttributeInput.LooseConfig['value']
 ): Admit<T.AttributeInput['_value']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'AttributeInput.value'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'AttributeInput.value'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'AttributeInput.value'
 		),
 		[]
 	);
@@ -10127,8 +10541,12 @@ export function resolveClosureExpressionBlock_returnType(
 	value: T.ClosureExpressionBlock.LooseConfig['returnType']
 ): Admit<T.ClosureExpressionBlock['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ClosureExpressionBlock.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'ClosureExpressionBlock.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ClosureExpressionBlock.returnType'
 		),
 		[]
 	);
@@ -10194,8 +10612,12 @@ export function resolveClosureExpressionExpr_body(
 ): Admit<T.ClosureExpressionExpr['_body']> {
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
-			_resolveKindEnum(_admit(value, _S10, 'ClosureExpressionExpr.body'), [TSKindId.Underscore], () =>
-				_resolveOne<T.Expression | TSKindId.Underscore>(value, _K12, _K13)
+			_resolveKindEnum(
+				_admit(value, _S1, 'ClosureExpressionExpr.body'),
+				[TSKindId.Underscore],
+				() => _resolveOne<T.Expression | TSKindId.Underscore>(value, _K12, _K13),
+				_members1,
+				'ClosureExpressionExpr.body'
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -10224,8 +10646,12 @@ export function resolveReferenceExpressionRawConst_argument(
 	value: T.ReferenceExpressionRawConst.LooseConfig['argument']
 ): Admit<T.ReferenceExpressionRawConst['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ReferenceExpressionRawConst.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ReferenceExpressionRawConst.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ReferenceExpressionRawConst.argument'
 		),
 		[]
 	);
@@ -10249,7 +10675,7 @@ export function coerceToReferenceExpressionRawConst(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionRawConst),
-					_S10,
+					_S1,
 					'ReferenceExpressionRawConst.argument'
 				),
 				[],
@@ -10258,7 +10684,9 @@ export function coerceToReferenceExpressionRawConst(
 						configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionRawConst),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ReferenceExpressionRawConst.argument'
 			),
 			[]
 		)
@@ -10269,8 +10697,12 @@ export function resolveReferenceExpressionRawMut_argument(
 	value: T.ReferenceExpressionRawMut.LooseConfig['argument']
 ): Admit<T.ReferenceExpressionRawMut['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ReferenceExpressionRawMut.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ReferenceExpressionRawMut.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ReferenceExpressionRawMut.argument'
 		),
 		[]
 	);
@@ -10294,7 +10726,7 @@ export function coerceToReferenceExpressionRawMut(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionRawMut),
-					_S10,
+					_S1,
 					'ReferenceExpressionRawMut.argument'
 				),
 				[],
@@ -10303,7 +10735,9 @@ export function coerceToReferenceExpressionRawMut(
 						configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionRawMut),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ReferenceExpressionRawMut.argument'
 			),
 			[]
 		)
@@ -10314,8 +10748,12 @@ export function resolveReferenceExpressionMut_argument(
 	value: T.ReferenceExpressionMut.LooseConfig['argument']
 ): Admit<T.ReferenceExpressionMut['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ReferenceExpressionMut.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ReferenceExpressionMut.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ReferenceExpressionMut.argument'
 		),
 		[]
 	);
@@ -10339,7 +10777,7 @@ export function coerceToReferenceExpressionMut(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionMut),
-					_S10,
+					_S1,
 					'ReferenceExpressionMut.argument'
 				),
 				[],
@@ -10348,7 +10786,9 @@ export function coerceToReferenceExpressionMut(
 						configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionMut),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ReferenceExpressionMut.argument'
 			),
 			[]
 		)
@@ -10359,8 +10799,12 @@ export function resolveReferenceExpressionBare_argument(
 	value: T.ReferenceExpressionBare.LooseConfig['argument']
 ): Admit<T.ReferenceExpressionBare['_argument']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ReferenceExpressionBare.argument'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ReferenceExpressionBare.argument'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ReferenceExpressionBare.argument'
 		),
 		[]
 	);
@@ -10384,7 +10828,7 @@ export function coerceToReferenceExpressionBare(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionBare),
-					_S10,
+					_S1,
 					'ReferenceExpressionBare.argument'
 				),
 				[],
@@ -10393,7 +10837,9 @@ export function coerceToReferenceExpressionBare(
 						configFieldOr(input, 'argument', () => input, TSKindId.ReferenceExpressionBare),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ReferenceExpressionBare.argument'
 			),
 			[]
 		)
@@ -10484,7 +10930,13 @@ export function resolveImplItemBody_traitClause(
 
 export function resolveImplItemBody_type(value: T.ImplItemBody.LooseConfig['type']): Admit<T.ImplItemBody['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ImplItemBody.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ImplItemBody.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ImplItemBody.type'
+		),
 		[]
 	);
 }
@@ -10555,7 +11007,13 @@ export function resolveImplItemSemi_traitClause(
 
 export function resolveImplItemSemi_type(value: T.ImplItemSemi.LooseConfig['type']): Admit<T.ImplItemSemi['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ImplItemSemi.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'ImplItemSemi.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ImplItemSemi.type'
+		),
 		[]
 	);
 }
@@ -10787,8 +11245,12 @@ export function resolveFunctionTypeTraitForm_returnType(
 	value: T.FunctionTypeTraitForm.LooseConfig['returnType']
 ): Admit<T.FunctionTypeTraitForm['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'FunctionTypeTraitForm.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'FunctionTypeTraitForm.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'FunctionTypeTraitForm.returnType'
 		),
 		[]
 	);
@@ -10853,8 +11315,12 @@ export function resolveFunctionTypeFnForm_returnType(
 	value: T.FunctionTypeFnForm.LooseConfig['returnType']
 ): Admit<T.FunctionTypeFnForm['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'FunctionTypeFnForm.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'FunctionTypeFnForm.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'FunctionTypeFnForm.returnType'
 		),
 		[]
 	);
@@ -10948,7 +11414,13 @@ export function resolveOrPatternBinary_left(
 	value: T.OrPatternBinary.LooseConfig['left']
 ): Admit<T.OrPatternBinary['_left']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'OrPatternBinary.left'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'OrPatternBinary.left'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'OrPatternBinary.left'
+		),
 		[]
 	);
 }
@@ -10957,7 +11429,13 @@ export function resolveOrPatternBinary_right(
 	value: T.OrPatternBinary.LooseConfig['right']
 ): Admit<T.OrPatternBinary['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'OrPatternBinary.right'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'OrPatternBinary.right'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'OrPatternBinary.right'
+		),
 		[]
 	);
 }
@@ -10979,7 +11457,13 @@ export function resolveOrPatternPrefix_right(
 	value: T.OrPatternPrefix.LooseConfig['right']
 ): Admit<T.OrPatternPrefix['_right']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'OrPatternPrefix.right'), [], () => _resolveOne<T.Pattern>(value, _K23, _K24)),
+		_resolveKindEnum(
+			_admit(value, _S12, 'OrPatternPrefix.right'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'OrPatternPrefix.right'
+		),
 		[]
 	);
 }
@@ -10998,7 +11482,7 @@ export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnT
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'right', () => input, TSKindId.OrPatternPrefix),
-					_S13,
+					_S12,
 					'OrPatternPrefix.right'
 				),
 				[],
@@ -11007,7 +11491,9 @@ export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnT
 						configFieldOr(input, 'right', () => input, TSKindId.OrPatternPrefix),
 						_K23,
 						_K24
-					)
+					),
+				_members1,
+				'OrPatternPrefix.right'
 			),
 			[]
 		)
@@ -11018,7 +11504,13 @@ export function resolvePointerTypeConst_type(
 	value: T.PointerTypeConst.LooseConfig['type']
 ): Admit<T.PointerTypeConst['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'PointerTypeConst.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'PointerTypeConst.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'PointerTypeConst.type'
+		),
 		[]
 	);
 }
@@ -11037,7 +11529,7 @@ export function coerceToPointerTypeConst(input: T.PointerTypeConst.Loose): Retur
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'type', () => input, TSKindId.PointerTypeConst),
-					_S11,
+					_S10,
 					'PointerTypeConst.type'
 				),
 				[],
@@ -11046,7 +11538,9 @@ export function coerceToPointerTypeConst(input: T.PointerTypeConst.Loose): Retur
 						configFieldOr(input, 'type', () => input, TSKindId.PointerTypeConst),
 						_K14,
 						_K15
-					)
+					),
+				_members2,
+				'PointerTypeConst.type'
 			),
 			[]
 		)
@@ -11057,7 +11551,13 @@ export function resolvePointerTypeMut_type(
 	value: T.PointerTypeMut.LooseConfig['type']
 ): Admit<T.PointerTypeMut['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'PointerTypeMut.type'), [], () => _resolveOne<T.Type>(value, _K14, _K15)),
+		_resolveKindEnum(
+			_admit(value, _S10, 'PointerTypeMut.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'PointerTypeMut.type'
+		),
 		[]
 	);
 }
@@ -11076,7 +11576,7 @@ export function coerceToPointerTypeMut(input: T.PointerTypeMut.Loose): ReturnTyp
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'type', () => input, TSKindId.PointerTypeMut),
-					_S11,
+					_S10,
 					'PointerTypeMut.type'
 				),
 				[],
@@ -11085,7 +11585,9 @@ export function coerceToPointerTypeMut(input: T.PointerTypeMut.Loose): ReturnTyp
 						configFieldOr(input, 'type', () => input, TSKindId.PointerTypeMut),
 						_K14,
 						_K15
-					)
+					),
+				_members2,
+				'PointerTypeMut.type'
 			),
 			[]
 		)
@@ -11096,8 +11598,12 @@ export function resolveRangeExpressionBounded_start(
 	value: T.RangeExpressionBounded.LooseConfig['start']
 ): Admit<T.RangeExpressionBounded['_start']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'RangeExpressionBounded.start'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'RangeExpressionBounded.start'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'RangeExpressionBounded.start'
 		),
 		[]
 	);
@@ -11116,8 +11622,12 @@ export function resolveRangeExpressionBounded_end(
 	value: T.RangeExpressionBounded.LooseConfig['end']
 ): Admit<T.RangeExpressionBounded['_end']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'RangeExpressionBounded.end'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'RangeExpressionBounded.end'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'RangeExpressionBounded.end'
 		),
 		[]
 	);
@@ -11143,8 +11653,12 @@ export function resolveRangeExpressionLowerBounded_start(
 	value: T.RangeExpressionLowerBounded.LooseConfig['start']
 ): Admit<T.RangeExpressionLowerBounded['_start']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'RangeExpressionLowerBounded.start'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'RangeExpressionLowerBounded.start'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'RangeExpressionLowerBounded.start'
 		),
 		[]
 	);
@@ -11168,7 +11682,7 @@ export function coerceToRangeExpressionLowerBounded(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'start', () => input, TSKindId.RangeExpressionLowerBounded),
-					_S10,
+					_S1,
 					'RangeExpressionLowerBounded.start'
 				),
 				[],
@@ -11177,7 +11691,9 @@ export function coerceToRangeExpressionLowerBounded(
 						configFieldOr(input, 'start', () => input, TSKindId.RangeExpressionLowerBounded),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'RangeExpressionLowerBounded.start'
 			),
 			[]
 		)
@@ -11188,8 +11704,12 @@ export function resolveRangeExpressionUpperBounded_end(
 	value: T.RangeExpressionUpperBounded.LooseConfig['end']
 ): Admit<T.RangeExpressionUpperBounded['_end']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'RangeExpressionUpperBounded.end'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'RangeExpressionUpperBounded.end'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'RangeExpressionUpperBounded.end'
 		),
 		[]
 	);
@@ -11213,7 +11733,7 @@ export function coerceToRangeExpressionUpperBounded(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'end', () => input, TSKindId.RangeExpressionUpperBounded),
-					_S10,
+					_S1,
 					'RangeExpressionUpperBounded.end'
 				),
 				[],
@@ -11222,7 +11742,9 @@ export function coerceToRangeExpressionUpperBounded(
 						configFieldOr(input, 'end', () => input, TSKindId.RangeExpressionUpperBounded),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'RangeExpressionUpperBounded.end'
 			),
 			[]
 		)
@@ -11245,8 +11767,12 @@ export function resolveExpressionStatementWithSemi_expression(
 	value: T.ExpressionStatementWithSemi.LooseConfig['expression']
 ): Admit<T.ExpressionStatementWithSemi['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ExpressionStatementWithSemi.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ExpressionStatementWithSemi.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ExpressionStatementWithSemi.expression'
 		),
 		[]
 	);
@@ -11275,7 +11801,7 @@ export function coerceToExpressionStatementWithSemi(
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatementWithSemi),
-					_S10,
+					_S1,
 					'ExpressionStatementWithSemi.expression'
 				),
 				[],
@@ -11284,7 +11810,9 @@ export function coerceToExpressionStatementWithSemi(
 						configFieldOr(input, 'expression', () => input, TSKindId.ExpressionStatementWithSemi),
 						_K12,
 						_K13
-					)
+					),
+				_members1,
+				'ExpressionStatementWithSemi.expression'
 			),
 			[]
 		)
@@ -11381,8 +11909,12 @@ export function resolveMatchArmWithComma_body(
 	value: T.MatchArmWithComma.LooseConfig['body']
 ): Admit<T.MatchArmWithComma['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'MatchArmWithComma.body'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'MatchArmWithComma.body'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'MatchArmWithComma.body'
 		),
 		[]
 	);
@@ -11815,8 +12347,12 @@ export function resolveFieldPatternNamed_pattern(
 	value: T.FieldPatternNamed.LooseConfig['pattern']
 ): Admit<T.FieldPatternNamed['_pattern']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'FieldPatternNamed.pattern'), [], () =>
-			_resolveOne<T.Pattern>(value, _K23, _K24)
+		_resolveKindEnum(
+			_admit(value, _S12, 'FieldPatternNamed.pattern'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'FieldPatternNamed.pattern'
 		),
 		[]
 	);
@@ -11959,7 +12495,7 @@ export function resolveRangePatternUpperBounded_end(
 		() =>
 			coerceMixedEnumStorage(
 				_resolveKindEnum(
-					_admit(value, _S18, 'RangePatternUpperBounded.end'),
+					_admit(value, _S17, 'RangePatternUpperBounded.end'),
 					[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
 					() =>
 						_resolveOne<
@@ -11970,7 +12506,9 @@ export function resolveRangePatternUpperBounded_end(
 							| TSKindId.Crate
 							| T.Identifier
 							| T.ScopedIdentifier
-						>(value, _K69, _K70, undefined, _S6, 'RangePatternUpperBounded.end')
+						>(value, _K69, _K70, undefined, _S6, 'RangePatternUpperBounded.end'),
+					_members1,
+					'RangePatternUpperBounded.end'
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -12001,7 +12539,7 @@ export function resolveRangePatternBounded_start(
 		() =>
 			coerceMixedEnumStorage(
 				_resolveKindEnum(
-					_admit(value, _S18, 'RangePatternBounded.start'),
+					_admit(value, _S17, 'RangePatternBounded.start'),
 					[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
 					() =>
 						_resolveOne<
@@ -12012,7 +12550,9 @@ export function resolveRangePatternBounded_start(
 							| TSKindId.Crate
 							| T.Identifier
 							| T.ScopedIdentifier
-						>(value, _K69, _K70, undefined, _S6, 'RangePatternBounded.start')
+						>(value, _K69, _K70, undefined, _S6, 'RangePatternBounded.start'),
+					_members1,
+					'RangePatternBounded.start'
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -12037,7 +12577,7 @@ export function resolveRangePatternBounded_end(
 		() =>
 			coerceMixedEnumStorage(
 				_resolveKindEnum(
-					_admit(value, _S18, 'RangePatternBounded.end'),
+					_admit(value, _S17, 'RangePatternBounded.end'),
 					[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
 					() =>
 						_resolveOne<
@@ -12048,7 +12588,9 @@ export function resolveRangePatternBounded_end(
 							| TSKindId.Crate
 							| T.Identifier
 							| T.ScopedIdentifier
-						>(value, _K69, _K70, undefined, _S6, 'RangePatternBounded.end')
+						>(value, _K69, _K70, undefined, _S6, 'RangePatternBounded.end'),
+					_members1,
+					'RangePatternBounded.end'
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -12080,7 +12622,7 @@ export function resolveRangePatternLowerBounded_start(
 		() =>
 			coerceMixedEnumStorage(
 				_resolveKindEnum(
-					_admit(value, _S18, 'RangePatternLowerBounded.start'),
+					_admit(value, _S17, 'RangePatternLowerBounded.start'),
 					[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
 					() =>
 						_resolveOne<
@@ -12091,7 +12633,9 @@ export function resolveRangePatternLowerBounded_start(
 							| TSKindId.Crate
 							| T.Identifier
 							| T.ScopedIdentifier
-						>(value, _K69, _K70, undefined, _S6, 'RangePatternLowerBounded.start')
+						>(value, _K69, _K70, undefined, _S6, 'RangePatternLowerBounded.start'),
+					_members1,
+					'RangePatternLowerBounded.start'
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -12122,7 +12666,7 @@ export function coerceToRangePatternLowerBounded(
 					_resolveKindEnum(
 						_admit(
 							configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
-							_S18,
+							_S17,
 							'RangePatternLowerBounded.start'
 						),
 						[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
@@ -12142,7 +12686,9 @@ export function coerceToRangePatternLowerBounded(
 								undefined,
 								_S6,
 								'RangePatternLowerBounded.start'
-							)
+							),
+						_members1,
+						'RangePatternLowerBounded.start'
 					),
 					[
 						['self', TSKindId.SelfModule] as const,
@@ -12414,8 +12960,12 @@ export function resolveAttributedParameter_content(
 ): Admit<T.AttributedParameter['_content']> {
 	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
 		coerceMixedEnumStorage(
-			_resolveKindEnum(_admit(value, _S11, 'AttributedParameter.content'), [TSKindId.Underscore], () =>
-				_resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K55)
+			_resolveKindEnum(
+				_admit(value, _S10, 'AttributedParameter.content'),
+				[TSKindId.Underscore],
+				() => _resolveOne<T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>(value, _K14, _K55),
+				_members2,
+				'AttributedParameter.content'
 			),
 			[['_', TSKindId.Underscore] as const]
 		)
@@ -12477,8 +13027,12 @@ export function resolveArgument_expression(
 	value: T.Argument.LooseConfig['expression']
 ): Admit<T.Argument['_expression']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'Argument.expression'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'Argument.expression'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'Argument.expression'
 		),
 		[]
 	);
@@ -12520,8 +13074,12 @@ export function resolveAttributedOrderedField_type(
 	value: T.AttributedOrderedField.LooseConfig['type']
 ): Admit<T.AttributedOrderedField['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'AttributedOrderedField.type'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'AttributedOrderedField.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'AttributedOrderedField.type'
 		),
 		[]
 	);
@@ -12547,8 +13105,12 @@ export function resolveTypeArgument_content(
 	value: T.TypeArgument.LooseConfig['content']
 ): Admit<T.TypeArgument['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S16, 'TypeArgument.content'), [], () =>
-			_resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K57, _K58)
+		_resolveKindEnum(
+			_admit(value, _S15, 'TypeArgument.content'),
+			[],
+			() => _resolveOne<T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>(value, _K57, _K58),
+			_members3,
+			'TypeArgument.content'
 		),
 		[]
 	);
@@ -12603,8 +13165,12 @@ export function resolveArrayExpressionSemi_element(
 	value: T.ArrayExpressionSemi.LooseConfig['element']
 ): Admit<T.ArrayExpressionSemi['_element']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ArrayExpressionSemi.element'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ArrayExpressionSemi.element'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ArrayExpressionSemi.element'
 		),
 		[]
 	);
@@ -12614,8 +13180,12 @@ export function resolveArrayExpressionSemi_length(
 	value: T.ArrayExpressionSemi.LooseConfig['length']
 ): Admit<T.ArrayExpressionSemi['_length']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S10, 'ArrayExpressionSemi.length'), [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13)
+		_resolveKindEnum(
+			_admit(value, _S1, 'ArrayExpressionSemi.length'),
+			[],
+			() => _resolveOne<T.Expression>(value, _K12, _K13),
+			_members1,
+			'ArrayExpressionSemi.length'
 		),
 		[]
 	);
@@ -12834,8 +13404,12 @@ export function resolveReceiverParameterDeclaration_type(
 	value: T.ReceiverParameterDeclaration.LooseConfig['type']
 ): Admit<T.ReceiverParameterDeclaration['_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'ReceiverParameterDeclaration.type'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'ReceiverParameterDeclaration.type'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'ReceiverParameterDeclaration.type'
 		),
 		[]
 	);
@@ -12993,7 +13567,7 @@ export function resolveQualifiedIdentifier_qualifier(
 		() =>
 			coerceMixedEnumStorage(
 				_resolveKindEnum(
-					_admit(value, _S19, 'QualifiedIdentifier.qualifier'),
+					_admit(value, _S18, 'QualifiedIdentifier.qualifier'),
 					[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate],
 					() =>
 						_resolveOne<
@@ -13019,7 +13593,7 @@ export function resolveQualifiedIdentifier_name(
 	return _keywordOr(value, [['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Super], () =>
-				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S20, 'QualifiedIdentifier.name')
+				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S19, 'QualifiedIdentifier.name')
 			),
 			[['super', TSKindId.Super] as const]
 		)
@@ -13071,8 +13645,12 @@ export function resolveClosureParameter_content(
 	value: T.ClosureParameter.LooseConfig['content']
 ): Admit<T.ClosureParameter['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S13, 'ClosureParameter.content'), [], () =>
-			_resolveOne<T.Pattern>(value, _K23, _K24)
+		_resolveKindEnum(
+			_admit(value, _S12, 'ClosureParameter.content'),
+			[],
+			() => _resolveOne<T.Pattern>(value, _K23, _K24),
+			_members1,
+			'ClosureParameter.content'
 		),
 		[]
 	);
@@ -13096,7 +13674,7 @@ export function coerceToClosureParameter(input: T.ClosureParameter.Loose): Retur
 			_resolveKindEnum(
 				_admit(
 					configFieldOr(input, 'content', () => input, TSKindId.ClosureParameter),
-					_S13,
+					_S12,
 					'ClosureParameter.content'
 				),
 				[],
@@ -13105,7 +13683,9 @@ export function coerceToClosureParameter(input: T.ClosureParameter.Loose): Retur
 						configFieldOr(input, 'content', () => input, TSKindId.ClosureParameter),
 						_K23,
 						_K24
-					)
+					),
+				_members1,
+				'ClosureParameter.content'
 			),
 			[]
 		)
@@ -13191,8 +13771,12 @@ export function resolveMethodDeclaration_returnType(
 	value: T.MethodDeclaration.LooseConfig['returnType']
 ): Admit<T.MethodDeclaration['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'MethodDeclaration.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'MethodDeclaration.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'MethodDeclaration.returnType'
 		),
 		[]
 	);
@@ -13314,8 +13898,12 @@ export function resolveSignatureMethodDeclaration_returnType(
 	value: T.SignatureMethodDeclaration.LooseConfig['returnType']
 ): Admit<T.SignatureMethodDeclaration['_return_type']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S11, 'SignatureMethodDeclaration.returnType'), [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15)
+		_resolveKindEnum(
+			_admit(value, _S10, 'SignatureMethodDeclaration.returnType'),
+			[],
+			() => _resolveOne<T.Type>(value, _K14, _K15),
+			_members2,
+			'SignatureMethodDeclaration.returnType'
 		),
 		[]
 	);

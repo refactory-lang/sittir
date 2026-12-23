@@ -389,11 +389,10 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
-function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, string>, where: string): _LooseFieldInput {
-	if (typeof v === 'string' || typeof v === 'number') {
+function _admit(v: _LooseFieldInput, refused: ReadonlyMap<number, string>, where: string): _LooseFieldInput {
+	if (typeof v === 'number') {
 		const reason = refused.get(v);
-		if (reason !== undefined)
-			throw new Error(`${where}: ${typeof v === 'number' ? `kind id ${v}` : `'${v}'`} ${reason}`);
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 	} else if (Array.isArray(v)) {
 		for (const item of v) _admit(item, refused, where);
 	}
@@ -403,19 +402,50 @@ function _admit(v: _LooseFieldInput, refused: ReadonlyMap<string | number, strin
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
-function _resolveKindEnum<T>(v: _LooseFieldInput, stored: readonly number[], resolve: () => T): T {
-	return typeof v === 'number' && stored.includes(v) ? (v as T) : resolve();
+function _memberRefusal(
+	v: _LooseFieldInput,
+	error: unknown,
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
+): unknown {
+	if (where !== undefined && error instanceof Error && error.message.startsWith(`${where}: `)) return error;
+	const member = typeof v === 'string' ? members?.().find(([text]) => text === v) : undefined;
+	return member === undefined
+		? error
+		: new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`, { cause: error });
+}
+
+function _resolveKindEnum<T>(
+	v: _LooseFieldInput,
+	stored: readonly number[],
+	resolve: () => T,
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
+): T {
+	if (typeof v === 'number' && stored.includes(v)) return v as T;
+	try {
+		return resolve();
+	} catch (error) {
+		throw _memberRefusal(v, error, members, where);
+	}
 }
 
 function _resolveKindEnumItems<T>(
 	v: _LooseFieldInput,
 	stored: readonly number[],
-	resolve: (v: _LooseFieldInput) => readonly T[]
+	resolve: (v: _LooseFieldInput) => readonly T[],
+	members?: () => readonly (readonly [string, number])[],
+	where?: string
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
-	return v.flatMap((item: _LooseFieldInput) =>
-		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
-	);
+	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v), members, where);
+	return v.flatMap((item: _LooseFieldInput) => {
+		if (typeof item === 'number' && stored.includes(item)) return [item as T];
+		try {
+			return resolve([item]);
+		} catch (error) {
+			throw _memberRefusal(item, error, members, where);
+		}
+	});
 }
 
 function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
@@ -2097,7 +2127,7 @@ const _K55: readonly string[] = [
 	'case_pattern'
 ];
 const _K56: readonly string[] = ['subscript', 'attribute'];
-const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S0: ReadonlyMap<number, string> = new Map<number, string>([
 	[8, "is not the id this slot holds for '*'"],
 	[29, "is not the id this slot holds for '*'"],
 	[264, "is not the id this slot holds for '*'"]
@@ -2139,19 +2169,15 @@ const _S1: ReadonlyMap<string, string> = new Map<string, string>([
 	['or', 'is a reserved word'],
 	['yield', 'is a reserved word']
 ]);
-const _S2: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[89, "is not the id this slot holds for '_'"]
-]);
-const _S3: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S2: ReadonlyMap<number, string> = new Map<number, string>([[89, "is not the id this slot holds for '_'"]]);
+const _S3: ReadonlyMap<number, string> = new Map<number, string>([
 	[8, "is not the id this slot holds for '*'"],
 	[29, "is not the id this slot holds for '*'"],
 	[143, "is not the id this slot holds for '*'"],
 	[53, "is not the id this slot holds for '/'"]
 ]);
-const _S4: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[64, "is not the id this slot holds for '\\'"]
-]);
-const _S5: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S4: ReadonlyMap<number, string> = new Map<number, string>([[64, "is not the id this slot holds for '\\'"]]);
+const _S5: ReadonlyMap<number, string> = new Map<number, string>([
 	[15, "is not the id this slot holds for 'pass'"],
 	[16, "is not the id this slot holds for 'break'"],
 	[17, "is not the id this slot holds for 'continue'"]

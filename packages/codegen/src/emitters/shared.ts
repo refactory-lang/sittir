@@ -309,11 +309,13 @@ export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMa
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
 }
 
-export function slotRefusalsOf(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<string | number, string> {
-	const refused = new Map<string | number, string>();
-	for (const text of shadowedMemberTexts(field, nodeMap, kindEntries)) {
-		refused.set(text, field.reservedWords?.includes(text) ? 'is a reserved word' : 'is an enum member, given by its kind id');
-	}
+export function shadowedTextIdPairs(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [string, number])[] {
+	const shadowed = new Set(shadowedMemberTexts(field, nodeMap, kindEntries));
+	return kindEnumTextIdPairs(field, nodeMap, kindEntries).filter(([text]) => shadowed.has(text));
+}
+
+export function slotRefusalsOf(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<number, string> {
+	const refused = new Map<number, string>();
 	const { ownSymbolIds, arms, sawNodeArm } = enumArmsOf(field, nodeMap);
 	const { leafKinds, branchKinds } = slotResolverKinds(field, nodeMap);
 	const enumIds = new Set(ownSymbolIds);

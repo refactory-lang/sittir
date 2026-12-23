@@ -6,14 +6,13 @@ import rust from '../src/index.ts';
 describe.each(['object', 'arena'] as const)('values a slot refuses on entry, %s storage', async (nodeStorage) => {
 	const rs = await sharedEngine(() => createEngine(rust, { nodeStorage }));
 
-	it('refuses an enum member given by its text, and builds no identifier from it', () => {
-		expect(() => rs.build.nonSpecialToken({ content: 'true' as never })).toThrow("NonSpecialToken.content: 'true' is an enum member, given by its kind id");
-		expect(() => rs.build.nonSpecialToken({ content: '+' as never })).toThrow("NonSpecialToken.content: '+' is an enum member, given by its kind id");
+	it('names the slot and the member kind id for a member text no arm builds', () => {
+		expect(() => rs.build.nonSpecialToken({ content: '+' as never })).toThrow(`NonSpecialToken.content: '+' is an enum member, given by its kind id ${rs.kinds.Plus}`);
 	});
 
-	it('still takes a text the slot type takes', () => {
+	it('builds a member text some leaf matches as that leaf, and takes a keyword the slot holds', () => {
+		expect(rs.render(rs.build.nonSpecialToken({ content: 'true' as never })).toString()).toBe('true');
 		expect(rs.render(rs.build.nonSpecialToken({ content: 'bool' })).toString()).toBe('bool');
-		expect(rs.render(rs.build.nonSpecialToken({ content: 'foo' })).toString()).toBe('foo');
 	});
 
 	it("refuses an enum's own kind id where the slot holds its members", () => {
