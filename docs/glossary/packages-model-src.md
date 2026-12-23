@@ -12,7 +12,7 @@ Whether a choice's arms require a slot: no node an arm admits with the slot fill
 
 ### `packages/model/src/arms.ts::armAdmits`
 
-Whether an arm admits a node that fills `filled`: the arm holds every filled slot, and every slot the arm needs is filled. The run-time arm check (`armMisfit`) and `armsLostBy` both ask it.
+Whether an arm admits every node that fills at least `least` and at most `most`: the arm's needed slots are all in `least`, and it holds every slot in `most`. With `least` alone it answers for the one node that fills exactly those slots, as the run-time arm check (`armMisfit`) asks. `armsLostBy` asks it for all the nodes of an arm at once, whatever optional slots they fill.
 
 ### `packages/model/src/arms.ts::armsAfter`
 
@@ -20,7 +20,9 @@ The slots a node fills once a setter has set one of them. Emptying a slot takes 
 
 ### `packages/model/src/arms.ts::armsLostBy`
 
-Whether setting a slot can take a node from an arm to no arm: `emptied` by a value that does not fill it, `filled` by one that does. It tries every set of slots an arm admits (`armsAfter`, `armAdmits`), so a setter that cannot lose the arm needs no check. `beside` is the one other slot that tells, where there is one: the node keeps an arm when it fills that slot, and only then. go's field declaration keeps an arm on `type` when `names` is filled.
+Whether setting a slot can take a node from an arm to no arm: `emptied` by a value that does not fill it, `filled` by one that does. A node of an arm fills at least the slots the arm needs and at most the slots it holds, so the rule asks whether one arm admits that whole range once the slot is set (`armsAfter`, `armAdmits`). Emptying is safe for an arm that does not need the slot, and filling for an arm that holds it. A setter for which this answers no needs no check. Where several arms admit the range only between them it answers yes, and the setter then has a check that never refuses.
+
+`beside` names the one other slot that tells: every arm holding the slot needs it, and a node of another arm that fills it still has an arm once the slot is set. A node that fills `beside` therefore keeps an arm. go's field declaration keeps an arm on `type` when `names` is filled. It is absent where no one slot tells.
 
 ### `packages/model/src/arms.ts::ArmLoss`
 

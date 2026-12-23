@@ -17,8 +17,8 @@ export function armsRequireSlot<K>(arms: readonly ArmRow<K>[], slot: K): boolean
 	);
 }
 
-export function armAdmits<K>(filled: readonly K[], needs: readonly K[], holds: (key: K) => boolean): boolean {
-	return filled.every(holds) && within(needs, filled);
+export function armAdmits<K>(needs: readonly K[], holds: (key: K) => boolean, least: readonly K[], most: readonly K[] = least): boolean {
+	return within(needs, least) && most.every(holds);
 }
 
 export function armsAfter<K>(arms: readonly ArmRow<K>[], filled: readonly K[], slot: K, fills: boolean): readonly K[] {
@@ -34,18 +34,16 @@ export interface ArmLoss<K> {
 	readonly beside?: K;
 }
 
-const fillingsOf = <K>([holds, needs]: ArmRow<K>): readonly (readonly K[])[] =>
-	holds.filter((key) => !needs.includes(key)).reduce<readonly (readonly K[])[]>((fillings, key) => [...fillings, ...fillings.map((filling) => [...filling, key])], [needs]);
-
 export function armsLostBy<K>(arms: readonly ArmRow<K>[], slot: K): ArmLoss<K> {
-	const fillings = arms.flatMap(fillingsOf);
-	const keeps = (fills: boolean) => (filled: readonly K[]) => {
-		const after = armsAfter(arms, filled, slot, fills);
-		return arms.some(([holds, needs]) => armAdmits(after, needs, (key) => holds.includes(key)));
+	const keeps = (fills: boolean, least: readonly K[], most: readonly K[]): boolean => {
+		const after = (filled: readonly K[]): readonly K[] => armsAfter(arms, filled, slot, fills);
+		return arms.some(([holds, needs]) => armAdmits(needs, (key) => holds.includes(key), after(least), after(most)));
 	};
-	const emptied = !fillings.every(keeps(false));
-	const kept = fillings.filter(keeps(true));
-	if (kept.length === fillings.length) return { emptied, filled: false };
-	const beside = arms.flatMap(([holds]) => holds).find((key) => key !== slot && fillings.every((filling) => filling.includes(key) === kept.includes(filling)));
+	const holding = arms.filter(([holds]) => holds.includes(slot));
+	const others = arms.filter(([holds]) => !holds.includes(slot));
+	const emptied = holding.some(([holds, needs]) => needs.includes(slot) && !keeps(false, needs, holds));
+	if (others.every(([holds, needs]) => keeps(true, needs, holds))) return { emptied, filled: false };
+	const told = (key: K): boolean => holding.every(([, needs]) => needs.includes(key)) && others.every(([holds, needs]) => !holds.includes(key) || keeps(true, [...needs, key], holds));
+	const beside = holding.flatMap(([, needs]) => needs).find((key) => key !== slot && told(key));
 	return { emptied, filled: true, ...(beside === undefined ? {} : { beside }) };
 }

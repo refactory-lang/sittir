@@ -10,7 +10,7 @@ export function fillsSlot(value: unknown): boolean {
 }
 
 function armMisfit(filled: readonly string[], kind: string, arms: Arms): string | undefined {
-	if (arms.some(([holds, needs]) => armAdmits(filled, needs, (storage) => holds.some(([held]) => held === storage)))) return undefined;
+	if (arms.some(([holds, needs]) => armAdmits(needs, (storage) => holds.some(([held]) => held === storage), filled))) return undefined;
 	const slots = new Map(arms.flatMap(([holds]) => holds));
 	const named = (keys: readonly string[]): string => keys.map((key) => `'${slots.get(key)}'`).join(', ');
 	const fills = filled.length === 0 ? `none of ${named([...slots.keys()])}` : named(filled);

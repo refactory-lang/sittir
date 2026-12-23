@@ -76,6 +76,16 @@ describe('what setting a slot does to the forms of a choice', () => {
 		expect(armsLostBy<string>(slice, 'start')).toEqual({ emptied: false, filled: false });
 	});
 
+	it('answers for an arm of many optional slots without trying each set of them', () => {
+		const optional = Array.from({ length: 60 }, (_, at) => `option${at}`);
+		const wide = [
+			[['name', 'type', ...optional], ['name', 'type']],
+			[['embedded', ...optional], ['embedded']]
+		] as const;
+		expect(armsLostBy<string>(wide, 'type')).toEqual({ emptied: true, filled: true, beside: 'name' });
+		expect(armsLostBy<string>(wide, 'option7')).toEqual({ emptied: false, filled: false });
+	});
+
 	it('names no slot where no one slot tells', () => {
 		const either = [
 			[['a', 'x'], ['a', 'x']],

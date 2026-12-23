@@ -8137,10 +8137,15 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.RecursivePattern['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapRecursivePattern(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
-						tree
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(v) || refuseLostArm(node, handle, '_type', false),
+						wrapRecursivePattern(
+							{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
+							tree
+						)
 					)
 				)
 			);

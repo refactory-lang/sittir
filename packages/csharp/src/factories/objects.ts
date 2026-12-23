@@ -10537,7 +10537,14 @@ function buildRecursivePattern$with(node: Held, setter: string, args: readonly u
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (value?: Admit<NonNullable<T.RecursivePattern.Config>['type']>) =>
-				rebuilt(node, handle, () => buildRecursivePattern({ ...config, type: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) || refuseLostArm(node, handle, '_type', false),
+						buildRecursivePattern({ ...config, type: value })
+					)
+				)
 			);
 		case 'positionalPatternClause':
 			return applySetter(args, (...args: unknown[]) =>
