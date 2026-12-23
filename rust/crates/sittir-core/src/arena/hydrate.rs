@@ -1162,8 +1162,8 @@ impl<'a> Hydration<'a> {
 
     /// Notes each of `items`, the list of `draft` as its run holds them,
     /// that the source sets apart from the item after it with a blank line
-    /// (`list_slots::sets_apart`), the extras and `ERROR`s between the two
-    /// among the run's entries: the node the item passes its trailing side
+    /// (`list_slots::sets_apart`), the children between the two being the
+    /// run's entries there: the node the item passes its trailing side
     /// to (`OpenRun::target`), the item itself or the element its wrapper
     /// exposes, ends that side with the blank line's kind, which the
     /// record's end writes (`end_apart`).
@@ -1180,8 +1180,8 @@ impl<'a> Hydration<'a> {
             let Some(entry) = entry else { continue };
             unsearched = unsearched.max(entry + 1);
             let Some(last) = before.replace(entry) else { continue };
-            let extras = (last + 1..entry).filter(|&at| open.beside[at].aside).map(|at| open.beside[at].span);
-            if let Some(kind) = crate::list_slots::sets_apart(self.text, open.beside[last].span.end, open.beside[entry].span.start, extras) {
+            let between = open.beside[last + 1..entry].iter().map(|child| (child.span, child.aside));
+            if let Some(kind) = crate::list_slots::sets_apart(self.text, open.beside[last].span.end, open.beside[entry].span.start, between) {
                 let site = open.target(last, false, self.kinds);
                 let end = open.beside[last].span.end;
                 open.apart.push((site, kind, end));
