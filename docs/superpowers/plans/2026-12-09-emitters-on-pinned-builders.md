@@ -494,6 +494,8 @@ The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
 
 ### Task 14: The factory modules
 
+**Status:** the coercer signatures are data, except the fold coercers'. `FactorySurface` and `RefusingParams` hold parameter lists, the signature helpers return signatures, and the coercer module's seat, keyword, string-leaf, field-resolver, spelled, refusing and options functions are function items whose types are type expressions, with no `verbatimType` leaf in any grammar. A labelled tuple member is its own form, `tupleParameter`. Left as text: the fold coercers and the strict factories' `foldBuiltType`, which wait for the change that replaces the conditional type a fold result is written with; the fixed and per-grammar helpers; the leaf registry and optioned-rows values; and everything else this task lists.
+
 The recipe, for:
 - `src/factories/objects.ts` and `src/factories/records.ts`: `emitters/factories.ts`, `record-construction.ts`, `boundary-arms.ts`, `built-from-text.ts`, `envelope-claims.ts`, `factory-map.ts`, `surface/*`;
 - then `src/factories/raw.ts`.
