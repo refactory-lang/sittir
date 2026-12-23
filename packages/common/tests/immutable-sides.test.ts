@@ -128,6 +128,14 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 		expect(String(body)).toBe('{ /* only */ }');
 	});
 
+	it.each([
+		['whose last item a separator follows', '() => {};', '() => {}; /* c */'],
+		['whose last item ends it', '() => {}', '() => {} /* c */']
+	])('past the bracket of a list %s stay with the list', (_, rules, kept) => {
+		const made = statement(`macro_rules! m [\n    ${rules}\n]/* c */;\n`);
+		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual([`macro_rules! g[${kept}];`, `macro_rules! m[${kept}];`]);
+	});
+
 	describe('a new list in the place of the one it held', () => {
 		it('has the comments and the last separator of the one it replaces', () => {
 			expect(String(array().$with.elements(list(nine())))).toBe('/* 1 */ [9, /* end */] /* 7 */');

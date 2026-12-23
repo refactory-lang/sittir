@@ -1092,10 +1092,9 @@ impl<'t> Placer<'t, '_, '_> {
 
     /// Where `entry`, an extra or `ERROR` of the gap, goes (`trivia_table::owner`),
     /// the segments before and after the gap its siblings. A child is a holder
-    /// beside the gap only where its tokens reach the gap; one the answer
-    /// reaches beside the gap passes the entry to a list's
-    /// item at its edge (`side_holder`), and one it reaches across other
-    /// children to a list's first or last item (`through_lists`).
+    /// beside the gap only where its tokens reach the gap; a list or wrapper
+    /// the answer reaches, beside the gap or across other children, passes
+    /// the entry to its item at that edge (`through_lists`).
     fn owned(&mut self, shape: &Shape, gap: usize, entry: &Kid, siblings: &mut Option<Siblings>) -> Place {
         if !shape.holds {
             return Place::Side(shape.node.index, TriviaSide::Inner);
@@ -1110,7 +1109,7 @@ impl<'t> Placer<'t, '_, '_> {
                 let node = if at + 1 == gap {
                     self.side_holder(shape, segment.kid, true, TriviaSide::Trailing, segment.last.end)
                 } else {
-                    kid(at).map(|kid| self.through_lists(&kid, TriviaSide::Trailing))
+                    kid(at).map(|kid| self.through_lists(kid, TriviaSide::Trailing))
                 };
                 node.map_or(Place::Unowned, |node| Place::Side(node, TriviaSide::Trailing))
             }
@@ -1119,7 +1118,7 @@ impl<'t> Placer<'t, '_, '_> {
                 let node = if at == 0 {
                     self.side_holder(shape, segment.kid, true, TriviaSide::Leading, segment.first.start)
                 } else {
-                    kid(gap + at).map(|kid| self.through_lists(&kid, TriviaSide::Leading))
+                    kid(gap + at).map(|kid| self.through_lists(kid, TriviaSide::Leading))
                 };
                 node.map_or(Place::Unowned, |node| Place::Side(node, TriviaSide::Leading))
             }
@@ -1166,13 +1165,7 @@ impl<'t> Placer<'t, '_, '_> {
         if !kid.holder() || !at_edge {
             return None;
         }
-        let mut child = kid;
-        if through {
-            while let Some(inner) = self.edge_item(&child, side) {
-                child = inner;
-            }
-        }
-        Some(child.index)
+        Some(if through { self.through_lists(kid, side) } else { kid.index })
     }
 
     /// The item a list node passes the extras and `ERROR`s of its `side`
@@ -1181,18 +1174,13 @@ impl<'t> Placer<'t, '_, '_> {
         super::edge_item_of(&self.kids(list.index), list, self.kinds, side)
     }
 
-    /// `kid`, or, while it is a list or wrapper node
-    /// (`SurfaceKinds::exposes_in_place`), its first (for a `Leading` side)
-    /// or last item that holds trivia and is not a unit kind.
-    fn through_lists(&mut self, kid: &Kid, side: TriviaSide) -> NodeIndex {
-        let mut child = *kid;
-        while !child.leaf() && self.kinds.exposes_in_place(child.grammar) {
-            let kids = self.kids(child.index);
-            let mut items = kids.iter().filter(|kid| kid.holder() && !self.kinds.units.contains(&kid.grammar));
-            match if side == TriviaSide::Leading { items.next() } else { items.next_back() } {
-                Some(&inner) => child = inner,
-                None => break,
-            }
+    /// `kid`, or, while it is a list or wrapper node, the item it passes the
+    /// extras and `ERROR`s of its `side` to (`edge_item`), where a render of
+    /// the list looks for them.
+    fn through_lists(&mut self, kid: Kid, side: TriviaSide) -> NodeIndex {
+        let mut child = kid;
+        while let Some(inner) = self.edge_item(&child, side) {
+            child = inner;
         }
         child.index
     }
