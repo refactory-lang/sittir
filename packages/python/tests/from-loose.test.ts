@@ -25,13 +25,13 @@ describe('loose from() — string input for leaf-typed fields (T052d-i)', () => 
 		expect(result.$type).toBe(py.kinds.DottedName);
 	});
 
-	it('aliased_import accepts string for both name and alias', () => {
-		// aliased_import: { name: dotted_name, alias: identifier }
-		// Loose: `name` needs at least one identifier for its dotted_name
-		// field; `rename` is a bare-string leaf field.
+	it('aliased_import accepts string for both export and name', () => {
+		// aliased_import: { export: dotted_name, name: identifier }
+		// Loose: `export` needs at least one identifier for its dotted_name
+		// field; `name` is a bare-string leaf field.
 		const result = py.build.aliasedImport({
-			name: { names: ['os'] } as any,
-			rename: 'system' as any
+			export: { names: ['os'] } as any,
+			name: 'system' as any
 		}) as any;
 		expect(result.$type).toBe(py.kinds.AliasedImport);
 	});

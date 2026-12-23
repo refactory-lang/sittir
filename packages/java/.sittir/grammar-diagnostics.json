@@ -780,22 +780,6 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "attribute.arguments: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "attribute.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
     "message": "clause.bounds.types: routed, but its interface does not declare it"
   },
   {
@@ -1109,6 +1093,102 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.annotations: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.body: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public.throws: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.throws: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1596,6 +1676,14 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
+    "message": "pattern.element.struct.field.content: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
     "message": "pattern.expression.call.construct.content: routed, but its interface does not declare it"
   },
   {
@@ -1605,14 +1693,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "pattern.expression.call.construct.recordPatternBody: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.struct.field.content: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1780,15 +1860,7 @@
     "code": "vocabulary-disagreement",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.array.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.generic.content: routed, but its interface does not declare it"
+    "message": "type.expression.collection.list.dimensions: routed, but its interface does not declare it"
   },
   {
     "scope": "grammar",
@@ -1917,7 +1989,7 @@
     "canProceed": false,
     "ownerKind": "annotated_type",
     "slotName": "types",
-    "message": "clause.bounds.types: annotated_type is seated here and at 27 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "clause.bounds.types: annotated_type is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -1995,26 +2067,6 @@
     "code": "portable-kind-unclaimed",
     "severity": "error",
     "canProceed": false,
-    "ownerKind": "element_value_array_initializer",
-    "slotName": "arguments",
-    "message": "attribute.arguments: element_value_array_initializer is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "element_value_pair",
-    "slotName": "arguments",
-    "message": "attribute.arguments: element_value_pair is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
     "ownerKind": "enum_body",
     "slotName": "body",
     "message": "declaration.type.enum.body: enum_body is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
@@ -2037,7 +2089,7 @@
     "canProceed": false,
     "ownerKind": "formal_parameters_list",
     "slotName": "parameters",
-    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 11 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 15 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2087,7 +2139,7 @@
     "canProceed": false,
     "ownerKind": "record_pattern_component_arm",
     "slotName": "content",
-    "message": "pattern.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
+    "message": "pattern.element.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -2168,14 +2220,6 @@
     "ownerKind": "wildcard",
     "slotName": "typeArguments",
     "message": "expression.call.construct.typeArguments: wildcard is seated here and at 3 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "attribute: name has no exact set"
   },
   {
     "scope": "grammar",
@@ -2295,7 +2339,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field: flag static's preset is not one keyword"
+    "message": "declaration.member.field: modifier static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2303,7 +2347,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.private: flag static's preset is not one keyword"
+    "message": "declaration.member.field.private: modifier static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2311,7 +2355,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.protected: flag static's preset is not one keyword"
+    "message": "declaration.member.field.protected: modifier static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2319,7 +2363,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.field.public: flag static's preset is not one keyword"
+    "message": "declaration.member.field.public: modifier static's preset is not one keyword"
   },
   {
     "scope": "grammar",
@@ -2368,6 +2412,38 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.member.method.signature.abstract: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.private: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.protected: annotations has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "java",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.method.static.public: annotations has no exact set"
   },
   {
     "scope": "grammar",
@@ -2599,7 +2675,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.expression.call.construct: content has no exact set"
+    "message": "pattern.element.struct.field: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -2607,7 +2683,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.struct.field: content has no exact set"
+    "message": "pattern.expression.call.construct: content has no exact set"
   },
   {
     "scope": "grammar",
@@ -2687,14 +2763,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.array: dimensions has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.generic: content has no exact set"
+    "message": "type.expression.collection.list: dimensions has no exact set"
   }
 ]

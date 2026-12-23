@@ -25,10 +25,13 @@ describe('the kinds whose last token can join what is written after them', () =>
 	it('joins every kind a joining token is spelled as, the twins a lexical state keeps apart included', () => {
 		const twins: Readonly<Record<string, readonly string[]>> = {
 			rust: ['slash', 'slash2', 'bang', 'bang2'],
-			typescript: ['slash', 'slash2'],
-			python: ['star', 'star2']
+			typescript: ['slash', 'slash2']
 		};
 		for (const [grammar, kinds] of Object.entries(twins)) for (const kind of kinds) expect(kindsJoiningNext(grammar).has(kind), `${grammar} ${kind}`).toBe(true);
+	});
+
+	it('python: a star joins nothing, since no expression after a `*` opens with another', () => {
+		for (const kind of ['star', 'star2']) expect(kindsJoiningNext('python').has(kind), kind).toBe(false);
 	});
 
 	it("python: the brace opening an interpolation joins what follows it at its own member, so `f\"{ {1} }\"` keeps the space a following brace needs", () => {

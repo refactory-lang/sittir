@@ -2289,12 +2289,14 @@ export namespace Term {
 	export type Loose = LooseFor<TSKindId.Term>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Term>;
 	export type BuildArgs =
-		| [...children: NonEmptyArgs<Admit<T.TermGroup>>]
+		| [...children: NonEmptyArgs<Admit<T.TermGroup> | T.TermGroup.BuildArgs[0]>]
 		| [children: ListItems<NonEmptyArgs<Admit<T.TermGroup>>>];
 	export type LooseArgs =
 		| [
 				...children:
-					| NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| NonEmptyArgs<
+							LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap> | T.TermGroup.LooseArgs[0]
+					  >
 					| [Admit<T.Term> | T.Term.LooseConfig]
 		  ]
 		| [children: ListItems<NonEmptyArgs<LooseValue<T.TermGroup, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];

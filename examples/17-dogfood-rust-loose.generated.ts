@@ -48,8 +48,8 @@ export function rebuildSpliceLoose() {
 					type: rs.kinds.U32Keyword,
 				})),
 			}).$trivia.leading(rs.build.lineComment.docOuter(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n"))],
-		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.qualifiedIdentifier({
+		}), rs.build.implItem.positiveClause({
+			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "fmt",
@@ -97,14 +97,14 @@ export function rebuildSpliceLoose() {
 									name: "InvalidRange",
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: "start",
+									member: "start",
 								}), rs.build.fieldPatternShorthand({
-									name: "end",
+									member: "end",
 								})],
 							}),
 							body: rs.build.block({
 								trailingExpression: rs.build.macroInvocation({
-									function: "write",
+									callee: "write",
 									arguments: rs.build.delimTokenTreeParen(rs.build.identifier("f"), rs.kinds.Comma, rs.build.stringLiteral({
 										stringOpen: "\"",
 										elements: ["invalid edit range: start={start}, end={end}"],
@@ -118,13 +118,13 @@ export function rebuildSpliceLoose() {
 									name: "OutOfBounds",
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: "end",
+									member: "end",
 								}), rs.build.fieldPatternShorthand({
-									name: "source_len",
+									member: "source_len",
 								})],
 							}),
 							body: rs.build.macroInvocation({
-								function: "write",
+								callee: "write",
 								arguments: rs.build.delimTokenTreeParen(rs.build.identifier("f"), rs.kinds.Comma, rs.build.stringLiteral({
 									stringOpen: "\"",
 									elements: ["edit out of bounds: end={end} > source length={source_len}"],
@@ -137,13 +137,13 @@ export function rebuildSpliceLoose() {
 									name: "NonCharBoundary",
 								}),
 								fields: [rs.build.fieldPatternShorthand({
-									name: "start",
+									member: "start",
 								}), rs.build.fieldPatternShorthand({
-									name: "end",
+									member: "end",
 								})],
 							}),
 							body: rs.build.macroInvocation({
-								function: "write",
+								callee: "write",
 								arguments: rs.build.delimTokenTreeParen(rs.build.identifier("f"), rs.kinds.Comma, rs.build.stringLiteral({
 									stringOpen: "\"",
 									elements: ["edit range not at UTF-8 char boundary: start={start}, end={end}"],
@@ -155,8 +155,8 @@ export function rebuildSpliceLoose() {
 					})],
 				}),
 			}),
-		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.qualifiedIdentifier({
+		}), rs.build.implItem.positiveClause({
+			trait: rs.build.qualifiedIdentifier({
 				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "error",
@@ -215,7 +215,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "InvalidRange",
 										}),
@@ -251,7 +251,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "OutOfBounds",
 										}),
@@ -307,7 +307,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.qualifiedIdentifier({
+										type: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "NonCharBoundary",
 										}),

@@ -40,7 +40,7 @@ const FACTS: BindingFacts = {
 		claim('declaration.variable', 'let_item'),
 		claim('expression.call', 'call'),
 		claim('expression.call.method', 'call', { tokens: ['.'] }),
-		claim('type.unit', 'nope')
+		claim('type.expression.unit', 'nope')
 	],
 	slots: [{ route: 'rename', owner: 'let_item', name: 'name', field: 'left', kind: null, after: null, anchor: null }],
 	containers: [],
@@ -90,7 +90,7 @@ const ROUTES = {
 	vocabOf: new Map([
 		['let_item', 'declaration.variable'],
 		['call', 'expression.call'],
-		['nope', 'type.unit']
+		['nope', 'type.expression.unit']
 	])
 };
 const VOCABULARY = new Map([
@@ -104,12 +104,12 @@ let base: RawGrammar;
 
 // The fixture's layer is its own evaluated rules; a case that needs a different layer passes `layerRules` itself.
 const bind = (
-	input: Omit<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'routes' | 'shortened'> & { readonly routes: Omit<GrammarBindingsInput['routes'], 'claims'> } & Partial<Pick<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'shortened'>>
+	input: Omit<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'routes' | 'naming'> & { readonly routes: Omit<GrammarBindingsInput['routes'], 'claims'> } & Partial<Pick<GrammarBindingsInput, 'layerRules' | 'wordMatcher' | 'naming'>>
 ) =>
 	deriveGrammarBindings({
 		layerRules: input.base.rules,
 		wordMatcher: compileWordMatcher(input.base.word, input.base.rules),
-		shortened: new Set<string>(),
+		naming: { shortened: new Set<string>(), subNamespaces: new Set<string>() },
 		...input,
 		routes: { ...input.routes, claims: refineClaims(input.facts.claims, (kind) => formsOf(input.model, kind), (kind) => mountHoldersOf(input.model, kind).map(({ holder }) => holder), new Set<string>()) }
 	} as GrammarBindingsInput);
@@ -206,7 +206,7 @@ describe('deriveGrammarBindings', () => {
 		const { report } = bind({ file: FILE, facts: FACTS, base, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL });
 		expect(report.residue).toEqual([
 			{ cause: 'token refinement', row: 'call → expression.call.method' },
-			{ cause: 'not a base rule', row: 'nope → type.unit' }
+			{ cause: 'not a base rule', row: 'nope → type.expression.unit' }
 		]);
 	});
 
@@ -354,18 +354,101 @@ describe('deriveGrammarBindings', () => {
 			}
 		});
 
-		it('keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in slot names', () => {
-			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+		it("keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in a slot name the derivation's own edit makes one", () => {
+			const slots = (name: string): ModelSlot[] => ['qualifier', name].map((each) => ({ name: each, propertyName: each, required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] }));
 			const layout = (separator: string, name: string) => ({ SEQ: [{ slot: 'qualifier', multiplicity: 'one' }, { STRING: separator }, { slot: name, multiplicity: 'one' }] });
-			const modelOf = (call: unknown, letItem: unknown): SlotModel =>
+			const modelOf = (call: unknown, letItem: unknown, letName = 'name'): SlotModel =>
 				new Map([
-					['call', node('call', { slots: [slot], templateLayout: call })],
-					['let_item', node('let_item', { slots: [slot], templateLayout: letItem })]
+					['call', node('call', { slots: slots('name'), templateLayout: call })],
+					['let_item', node('let_item', { slots: slots(letName), templateLayout: letItem })]
 				]);
 			const apart = derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('.', 'name')));
 			expect(apart.bindings.merges).toEqual([]);
 			expect(apart.report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
-			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			const renamed = sharing([{ route: 'rename', owner: 'let_item', name: 'name', field: 'left', kind: null, after: null, anchor: null }]);
+			expect(derive(renamed, routed([], []), modelOf(layout('::', 'name'), layout('::', 'left'), 'left')).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'left'), 'left')).bindings.merges).toEqual([]);
+		});
+
+		it('keeps apart two kinds whose lists sit in swapped slots, as the compile does', () => {
+			const items = (name: string): ModelSlot => ({ name, propertyName: name, required: true, multiple: true, storage: 'verbatim', kinds: ['word'], terminals: [] });
+			const list = (slot: string, separator: string, modes: Readonly<Record<string, string>> = {}) => ({ slot, multiplicity: 'nonEmptyArray', separator: { STRING: separator }, ...modes });
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [items('left'), items('right')], templateLayout: { SEQ: [list('left', '|'), { STRING: ';' }, list('right', ',')] } })],
+				['let_item', node('let_item', { slots: [items('left'), items('right')], templateLayout: { SEQ: [list('right', '|', { leading: 'mandatory' }), { STRING: ';' }, list('left', ',')] } })]
+			]);
+			expect(derive(sharing([]), routed([], []), model).bindings.merges).toEqual([]);
+		});
+
+		it('folds two kinds whose lists differ only in a separator one leads with, over the same kinds, and keeps them apart over other kinds or a separator one ends with', () => {
+			const items = (kinds: readonly string[], minimum: 1 | 2): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, minimum, storage: 'verbatim', kinds, terminals: [] });
+			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
+			const modelOf = (letKinds: readonly string[], letModes: Readonly<Record<string, string>>): SlotModel =>
+				new Map([
+					['call', node('call', { slots: [items(['word'], 2)], templateLayout: list() })],
+					['let_item', node('let_item', { slots: [items(letKinds, 1)], templateLayout: list(letModes) })]
+				]);
+			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory' })).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			expect(derive(sharing([]), routed([], []), modelOf(['digit'], { leading: 'mandatory' })).bindings.merges).toEqual([]);
+			expect(derive(sharing([]), routed([], []), modelOf(['word'], { leading: 'mandatory', trailing: 'mandatory' })).bindings.merges).toEqual([]);
+		});
+
+		it('folds a kind into a group only when it agrees with every kind already there, as the compile checks every pair', () => {
+			const items = (kinds: readonly string[], minimum: 1 | 2): ModelSlot => ({ name: 'items', propertyName: 'items', required: true, multiple: true, minimum, storage: 'verbatim', kinds, terminals: [] });
+			const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
+			const KINDS = ['call', 'let_item', 'new_item'];
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [items(['word'], 2)], templateLayout: list() })],
+				['let_item', node('let_item', { slots: [items(['word'], 1)], templateLayout: list({ leading: 'mandatory' }) })],
+				['new_item', node('new_item', { slots: [items(['digit'], 2)], templateLayout: list() })]
+			]);
+			const facts: BindingFacts = { ...FACTS, claims: KINDS.map((kind) => claim('expression.call', kind)), slots: [] };
+			const routes = { slots: new Map(KINDS.map((kind) => [kind, named()] as const)), vocabOf: new Map(KINDS.map((kind) => [kind, 'expression.call'] as const)) };
+			const withNewItem: RawGrammar = { ...base, rules: { ...base.rules, new_item: base.rules.let_item! } };
+			expect(bind({ file: FILE, facts, base: withNewItem, vocabSlots: vocab, routes, model }).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
+		});
+
+		it('keeps apart kinds whose field edits split a slot, since no name the bound grammar gives says what the split slot holds', () => {
+			type GrammarRule = RawGrammar['rules'][string];
+			const symbol = (name: string): GrammarRule => ({ type: 'SYMBOL', name });
+			const body: GrammarRule = { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'CHOICE', members: [symbol('word'), symbol('digit')] }, { type: 'STRING', value: ')' }] };
+			const pattern = (value: string): GrammarRule => ({ type: 'PATTERN', value });
+			const withPair: RawGrammar = { ...base, rules: { ...base.rules, a: body, b: body, word: pattern('[a-z]+'), digit: pattern('[0-9]+') } };
+			const content = (): ModelSlot => ({ name: 'content', propertyName: 'content', required: true, multiple: false, storage: 'verbatim', kinds: ['word', 'digit'], terminals: [] });
+			const layout = { SEQ: [{ STRING: '(' }, { slot: 'content', multiplicity: 'one' }, { STRING: ')' }] };
+			const model: SlotModel = new Map([
+				['a', node('a', { slots: [content()], templateLayout: layout })],
+				['b', node('b', { slots: [content()], templateLayout: layout })]
+			]);
+			const capture = (owner: string, name: string, kind: string) => ({ route: 'rename', owner, name, field: null, kind, after: null, anchor: null }) as const;
+			const facts: BindingFacts = { ...FACTS, claims: [claim('expression.call', 'a'), claim('expression.call', 'b')], slots: [capture('a', 'content', 'digit'), capture('b', 'word', 'word'), capture('b', 'content', 'digit')] };
+			const routes = { slots: new Map([['a', named()], ['b', named()]] as const), vocabOf: new Map([['a', 'expression.call'], ['b', 'expression.call']]) };
+			const { bindings, report } = bind({ file: FILE, facts, base: withPair, vocabSlots: new Map([['expression.call', new Set(['word', 'digit', 'content'])]]), routes, model });
+			expect(report.fieldWraps.map(({ owner, field }) => `${owner}.${field}`).sort()).toEqual(['a.digit', 'a.word', 'b.digit']);
+			expect(bindings.merges).toEqual([]);
+		});
+
+		it('keeps apart a kind one of whose field edits wraps a child two of its slots hold, since the edit splits both', () => {
+			type GrammarRule = RawGrammar['rules'][string];
+			const symbol = (name: string): GrammarRule => ({ type: 'SYMBOL', name });
+			const string = (value: string): GrammarRule => ({ type: 'STRING', value });
+			const body: GrammarRule = { type: 'SEQ', members: [string('('), symbol('digit'), string(':'), { type: 'CHOICE', members: [symbol('digit'), symbol('word')] }, string(')')] };
+			const pattern = (value: string): GrammarRule => ({ type: 'PATTERN', value });
+			const withPair: RawGrammar = { ...base, rules: { ...base.rules, a: body, b: body, word: pattern('[a-z]+'), digit: pattern('[0-9]+') } };
+			const slots = (): ModelSlot[] => [
+				{ name: 'digit', propertyName: 'digit', required: true, multiple: false, storage: 'verbatim', kinds: ['digit'], terminals: [] },
+				{ name: 'content', propertyName: 'content', required: true, multiple: false, storage: 'verbatim', kinds: ['digit', 'word'], terminals: [] }
+			];
+			const layout = { SEQ: [{ STRING: '(' }, { slot: 'digit', multiplicity: 'one' }, { STRING: ':' }, { slot: 'content', multiplicity: 'one' }, { STRING: ')' }] };
+			const model: SlotModel = new Map([
+				['a', node('a', { slots: slots(), templateLayout: layout })],
+				['b', node('b', { slots: slots(), templateLayout: layout })]
+			]);
+			const facts: BindingFacts = { ...FACTS, claims: [claim('expression.call', 'a'), claim('expression.call', 'b')], slots: [{ route: 'rename', owner: 'b', name: 'digit', field: null, kind: 'digit', after: null, anchor: null }] };
+			const routes = { slots: new Map([['a', named()], ['b', named()]] as const), vocabOf: new Map([['a', 'expression.call'], ['b', 'expression.call']]) };
+			const { bindings, report } = bind({ file: FILE, facts, base: withPair, vocabSlots: new Map([['expression.call', new Set(['digit'])]]), routes, model });
+			expect(report.fieldWraps.map(({ owner, field }) => `${owner}.${field}`)).toEqual(['a.digit']);
+			expect(bindings.merges).toEqual([]);
 		});
 
 		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
@@ -484,7 +567,7 @@ describe('deriveGrammarBindings', () => {
 			});
 		});
 
-		it('keeps the further kind apart when a flag reads it', () => {
+		it('keeps the further kind apart when a modifier reads it', () => {
 			const facts = sharing([{ route: 'kind', owner: 'call', name: 'private', slot: 'callee', kind: 'let_item' }]);
 			const { bindings, report } = derive(facts, routed([], []));
 			expect(report.aliases).toEqual({});
@@ -495,7 +578,7 @@ describe('deriveGrammarBindings', () => {
 			});
 		});
 
-		it('realizes a flag without a field edit', () => {
+		it('realizes a modifier without a field edit', () => {
 			const facts = sharing([{ route: 'kind', owner: 'call', name: 'private', slot: 'callee', kind: 'let_item' }]);
 			const { bindings, report } = derive(facts, routed([], []));
 			expect(bindings.patches.size).toBe(0);
@@ -514,7 +597,7 @@ describe('deriveGrammarBindings', () => {
 	it('refuses a kind whose shortened name another kind already has, naming both', () => {
 		const kinds = ['declaration', 'declaration.variable', 'declaration.type.method', 'declaration.member.method', 'expression', 'expression.call'];
 		const vocabSlots = new Map(kinds.map((path) => [path, VOCABULARY.get(path) ?? new Set<string>()]));
-		const { diagnostics } = bind({ file: FILE, facts: FACTS, base, vocabSlots, shortened: vocabularyShortened(kinds), routes: ROUTES, model: NO_MODEL });
+		const { diagnostics } = bind({ file: FILE, facts: FACTS, base, vocabSlots, naming: { shortened: vocabularyShortened(kinds), subNamespaces: new Set() }, routes: ROUTES, model: NO_MODEL });
 		expect(diagnostics).toContainEqual(
 			expect.objectContaining({ code: 'bound-name-collision', canProceed: false, ownerKind: 'declaration.member.method', details: { name: 'method_declaration', kind: 'declaration.member.method', other: 'declaration.type.method' } })
 		);
@@ -867,7 +950,7 @@ const EDITS: GrammarBindings['patches'] = new Map([
 	['call', [[{ path: '0/0', edit: { field: 'callee' } }]]]
 ]);
 
-describe('a flag claimed by its token on a field that holds only the token', () => {
+describe('a modifier claimed by its token on a field that holds only the token', () => {
 	let flagBase: RawGrammar;
 	beforeAll(async () => {
 		const module = join(dir, 'flagged.mjs');
@@ -895,27 +978,27 @@ describe('a flag claimed by its token on a field that holds only the token', () 
 	const patchesOf = (owner: string, model: SlotModel) =>
 		bind({
 			file: FILE,
-			facts: { claims: [claim('declaration.function', owner)], slots: [{ route: 'presence', owner, name: 'default', token: 'default', via: [], flag: true }], containers: [], templates: [], unclaimed: [] },
+			facts: { claims: [claim('declaration.function', owner)], slots: [{ route: 'presence', owner, name: 'default', token: 'default', via: [], modifier: true }], containers: [], templates: [], unclaimed: [] },
 			base: flagBase,
 			vocabSlots: new Map([['declaration.function', new Set(['default'])]]),
 			routes: { slots: NO_MEMBERS, vocabOf: new Map([[owner, 'declaration.function']]) },
 			model
 		}).bindings.patches;
 
-	it("names the field by the flag when no slot holds the flag's name", () => {
+	it("names the field by the modifier when no slot holds the modifier's name", () => {
 		expect(patchesOf('fn_item', new Map([['fn_item', fnItem]])).get('fn_item')).toEqual([[{ path: '0/0', edit: { field: 'default' } }]]);
 	});
 
-	it("keeps the layer's name for the field when a slot of another value class holds the flag's name", () => {
+	it("keeps the layer's name for the field when a slot of another value class holds the modifier's name", () => {
 		expect(patchesOf('fn_item', new Map([['fn_item', fnItem], ['param', param]])).get('fn_item')).toBeUndefined();
 	});
 
-	it("keeps the layer's name for a field holding the token through a hidden keyword rule, when a slot of another value class holds the flag's name", () => {
+	it("keeps the layer's name for a field holding the token through a hidden keyword rule, when a slot of another value class holds the modifier's name", () => {
 		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw]])).get('_kw_defaultness')).toEqual([[{ path: '.', edit: { field: 'default' } }]]);
 		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw], ['param', param]])).get('_kw_defaultness')).toBeUndefined();
 	});
 
-	it("keeps the committed flag renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
+	it("keeps the committed modifier renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
 		const bindingsOf = (grammar: string): string => readFileSync(join(grammarPackageDir(grammar), BINDINGS_MODULE), 'utf-8');
 		expect(bindingsOf('typescript')).toContain('method_definition_plain: { "5/0": field("generator") }');
 		expect(bindingsOf('rust')).not.toContain('_kw_defaultness');

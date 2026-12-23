@@ -31,7 +31,7 @@ describe.each(engines)('the bodies in braces take their members ($nodeStorage st
 		const forms = [
 			['bare', body, '{', '}', '{}'],
 			['curly', body.curly!, '{', '}', '{}'],
-			['flow', body.flow!, '{|', '|}', '{| |}']
+			['flow', body.flow!, '{|', '|}', '{||}']
 		] as const;
 
 		it.each(forms)('%s takes the members one by one, as an array, as the built content, or none', (_, form, open, close, empty) => {
@@ -50,7 +50,7 @@ describe.each(engines)('the bodies in braces take their members ($nodeStorage st
 
 		it('takes the full config, with the fields the default sets, on the bare builder', () => {
 			expect(text(body({ members: [member('a')], opening: '{|', closing: '|}' }))).toBe('{| a; |}');
-			expect(text(body({ opening: '{|', closing: '|}' }))).toBe('{| |}');
+			expect(text(body({ opening: '{|', closing: '|}' }))).toBe('{||}');
 		});
 
 		it('takes the members on the strict surface', () => {

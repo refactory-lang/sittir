@@ -7,10 +7,10 @@ afterAll(disposeNativeEngines);
 describe('findSpanNode', () => {
 	it('picks a folded display node by its storage kind, not the parent that spans the same text', async () => {
 		using parser = treeParser(await loadLanguageForGrammar('rust'));
-		const source = 'unsafe impl Trait for dyn (::std::any::Any) + Send { }\n';
+		const source = 'unsafe impl Trait for dyn ::std::any::Any { }\n';
 		using tree = parser.parse(source);
 		const start = source.indexOf('::std');
-		const end = source.indexOf(')');
+		const end = source.indexOf(' {');
 		const storageKindOf = await loadStorageKindNameFromId('rust');
 		const found = findSpanNode(tree.root, start, end, 'scoped_type_identifier', storageKindOf);
 		expect(found?.type).toBe('qualified_identifier');

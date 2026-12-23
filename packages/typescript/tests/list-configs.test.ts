@@ -45,8 +45,8 @@ describe.each(engines)('a hole in a list that has them ($nodeStorage storage)', 
 		expect(String(build.array('a', null, 'b'))).toBe('[a,, b]');
 		expect(String(build.arguments(['a', null, 'b']))).toBe('(a,, b)');
 		expect(String(build.arrayPattern({ elements: ['a', null, 'b'] }))).toBe('[a,, b]');
-		expect(String(build.newExpression({ function: 'a', arguments: ['b', null, 'c'] }))).toBe('new a(b,, c)');
-		expect(String(build.newExpression({ function: 'a', arguments: { elements: ['b', null, 'c'] } }))).toBe('new a(b,, c)');
+		expect(String(build.newExpression({ callee: 'a', arguments: ['b', null, 'c'] }))).toBe('new a(b,, c)');
+		expect(String(build.newExpression({ callee: 'a', arguments: { elements: ['b', null, 'c'] } }))).toBe('new a(b,, c)');
 	});
 
 	it('read from a parse builds the text again', () => {
@@ -77,7 +77,13 @@ describe.each(engines)('an array where one of several forms goes ($nodeStorage s
 		expect(String(clause)).toBe('{ a, b }');
 	});
 
+	it('is refused where a class takes what it extends or what it implements', () => {
+		// @ts-expect-error the array says neither
+		expect(() => build.classDeclaration({ name: 'A', heritage: ['B'], body: [] })).toThrow('cannot resolve value');
+		expect(String(build.classDeclaration({ name: 'A', heritage: build.implementsClause('B'), body: [] }))).toContain('class A implements B');
+	});
+
 	it('is the list itself when the list is all it holds', () => {
-		expect(String(build.newExpression({ function: 'a', arguments: [build.arguments('b')] as never }))).toBe('new a(b)');
+		expect(String(build.newExpression({ callee: 'a', arguments: [build.arguments('b')] as never }))).toBe('new a(b)');
 	});
 });

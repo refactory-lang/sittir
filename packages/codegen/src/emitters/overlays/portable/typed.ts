@@ -5,7 +5,7 @@ import { tsname } from '../../../bindings/names.ts';
 import { textValued } from '../../../bindings/vocabulary.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { PORTABLE_MAP_FILE, PORTABLE_TYPE_TESTS } from '@sittir/model/grammars';
-import { capturedKinds, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry } from '../../../bindings/routes.ts';
+import { capturedKinds, comparedText, concreteKinds, exceptOf, guaranteedBy, modelNode, portableClaims, readsList, spelledMemberText, type GrammarInput, type GrammarRoutes, type Guaranteed, type SlotRoute, type ReadEntry } from '../../../bindings/routes.ts';
 import { type ContainerUnwrap } from '@sittir/model/node-model-portable';
 import { type SlotStep } from '@sittir/model/node-model-portable';
 import type { PortableBuildTable, PortableCondition } from '@sittir/types';
@@ -29,7 +29,7 @@ export interface PortableTypedInput {
 	readonly covered: ReadonlySet<ReadEntry>;
 	readonly totalIntegerReads: ReadonlySet<number>;
 	readonly freeTextClosedBy: ReadonlyMap<ReadEntry, readonly string[]>;
-	readonly flags: ReadonlyMap<string, readonly string[]>;
+	readonly modifiers: ReadonlyMap<string, readonly string[]>;
 }
 
 export interface PortableTypedUnemitted {
@@ -50,10 +50,11 @@ export interface PortableTypedOutput {
 	readonly reads: Pick<ExactReads, 'viewed' | 'textPaths'>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
-	readonly flags: readonly (readonly [path: string, flags: readonly string[]])[];
+	readonly modifiers: readonly (readonly [path: string, flags: readonly string[]])[];
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
+	readonly copies: readonly string[];
 }
 
 export const PORTABLE_TYPED_FILE = 'portable.typed.ts';
@@ -231,7 +232,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			case 'never':
 				return { type: 'never' };
 			case 'varies':
-				return { type: `{ readonly $type: ${idOf(node.kind)}; readonly $value: () => string }` };
+				return { type: 'string' };
 			case 'container':
 				return containerView(node, unwrap!);
 			case 'unmapped':
@@ -373,12 +374,12 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 	const readOf = (kind: string, route: SlotRoute, sure: Guaranteed, closed: ReadonlySet<string>, refined: (path: readonly SlotStep[]) => readonly string[]): RouteRead | { readonly reason: string } | null => {
 		const spelled = spelledMemberText(model, route);
 		if (spelled !== undefined) return route.list === true ? { body: `listed(${q(spelled)})`, list: true, optional: false, present: [] } : { body: q(spelled), list: false, optional: false, present: [] };
-		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a flag' : `no path for its ${route.route} route` };
+		if (route.path === undefined) return { reason: route.route === 'presence' ? 'a presence route that is not a modifier' : `no path for its ${route.route} route` };
 		const chain = chainOf(kind, route.path, sure);
 		if (chain === null) return null;
 		if (typeof chain === 'string') return { reason: chain };
 		const { present } = chain;
-		if (route.route === 'presence') return chain.last.storage === 'count' ? { body: chain.expr, list: false, optional: false, present } : { reason: 'a presence route that is not a flag' };
+		if (route.route === 'presence') return chain.last.storage === 'count' ? { body: chain.expr, list: false, optional: false, present } : { reason: 'a presence route that is not a modifier' };
 		const reader = admitsEnum(chain.last) ? 'readEnum' : 'read';
 		const one = route.route === 'nested' ? capturedKinds(route) : null;
 		const selected = route.route === 'kind' ? route.kind : one?.length === 1 && !chain.last.multiple && admitsBeside(chain.last, one[0]!) ? one[0] : undefined;
@@ -433,15 +434,19 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 			const declared = vocabulary.slots(entry.vocab);
 			const fields: string[] = [];
 			const written = new Set<string>();
-			const pins = new Map(entry.pins.map((pin) => [pin.name, pin.text]));
+			const compared = entry.claim.predicates.flatMap((predicate) => {
+				const text = comparedText(predicate);
+				return text === undefined || predicate.capture === null ? [] : [[predicate.capture, text] as const];
+			});
+			const pins = new Map([...compared, ...entry.pins.map((pin) => [pin.name, pin.text] as const)]);
 			const readsByName = new Map<string, RouteRead[]>();
 			const sure = guaranteedBy(model, entry);
 			const closed = new Set(freeTextClosedBy.get(entry) ?? []);
 			const refined = refinedBy(model, list, entry);
 			for (const route of token(kind) ? [] : entry.slots) {
-				if (route.flag === true) continue;
+				if (route.modifier === true) continue;
 				const pin = pins.get(route.name);
-				const read = pin !== undefined ? { body: q(pin), list: false, optional: false, present: [] } : readOf(kind, route, sure, closed, refined);
+				const read = pin !== undefined ? { body: `${q(pin)} as const`, list: false, optional: false, present: [] } : readOf(kind, route, sure, closed, refined);
 				if (read === null) continue;
 				if ('reason' in read) {
 					unemitted.push({ kind, vocab: entry.vocab, slot: route.name, reason: read.reason });
@@ -459,7 +464,7 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 				fields.push(`${slot}: ${fn}`);
 				written.add(slot);
 			}
-			for (const [slot, facts] of declared) if (!facts.flag && facts.optional && !written.has(slot) && !never(entry.vocab, slot)) fields.push(`${slot}: none`);
+			for (const [slot, facts] of declared) if (!facts.modifier && facts.optional && !written.has(slot) && !never(entry.vocab, slot)) fields.push(`${slot}: none`);
 			const value = valueOf(entry.vocab, kind) ?? (textValued(vocabulary, entry.vocab) ? 'text' : undefined);
 			if (value !== undefined && (value !== 'text' || textValued(vocabulary, entry.vocab))) fields.push(`$value: ${VALUE_READERS[value]}`);
 			emit(
@@ -472,5 +477,5 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 	}
 	emit('', ...unmappedKindsBlock(VOCABULARY_INDEX, input.grammar, nodeMap, unmappedViews));
 	const grammarMap = emitGrammarMap(typedInput, exact);
-	return { source: `${lines.join('\n').trimEnd()}\n`, map: grammarMap.source, fits: grammarMap.fits, unemitted, exact, unformed: grammarMap.unformed, slots: grammarMap.slots, reads, textInputs: grammarMap.textInputs, textValues: grammarMap.textValues, flags: grammarMap.flags, facts: grammarMap.facts, decided: grammarMap.decided, tails: grammarMap.tails };
+	return { source: `${lines.join('\n').trimEnd()}\n`, map: grammarMap.source, fits: grammarMap.fits, unemitted, exact, unformed: grammarMap.unformed, slots: grammarMap.slots, reads, textInputs: grammarMap.textInputs, textValues: grammarMap.textValues, modifiers: grammarMap.modifiers, facts: grammarMap.facts, decided: grammarMap.decided, tails: grammarMap.tails, copies: grammarMap.copies };
 }

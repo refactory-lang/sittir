@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import typescript from '@sittir/typescript';
 import type { PortableBuildTable } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
-import { classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
+import { classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
 import { portableReader, type PortableCarry } from '../src/portable/read.ts';
 import { sharedEngine } from '../src/testing.ts';
 
@@ -20,13 +20,13 @@ const read = portableReader({
 	kindName: (kind) => engine.trivia.kindName(kind),
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),
-	flagHolds: (value, flag) => flagHolds(rows, value, flag),
-	flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+	modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+	modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 	textOf: (value) => portableTextOf(rows, value),
 	slotsOf: (node) => slotsOf(rows, node),
 	readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 	otherTested: (node, path) => otherTested(rows, node, path),
-	flagHolders: (node, flags) => flagHolders(rows, node, flags)
+	modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 });
 
 const carriedFrom = (source: string): { readonly text: string; readonly carry: PortableCarry }[] => {

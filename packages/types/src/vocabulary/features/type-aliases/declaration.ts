@@ -11,7 +11,6 @@ export namespace Declaration {
 				G,
 				K,
 				'value',
-				| V.Clause.Bounds.Removed<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
 				| V.Type.AnyWithExpression<G>

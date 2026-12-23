@@ -1,5 +1,5 @@
 import type { Formed, GrammarMap, NodesAt, Paths, Read, Valued } from './map.ts';
-import type { Missing, NamedFlags } from './utils.ts';
+import type { Missing, NamedModifiers } from './utils.ts';
 
 type Extra<G extends GrammarMap, P> = P extends keyof G['inputs'] ? G['inputs'][P] : never;
 
@@ -47,11 +47,11 @@ type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P }
 
 type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path: S } : never;
 
-export type InputOf<R, G extends GrammarMap> = Inputs<NamedFlags<G, Formed<G, R>>, G> | Valued<G, R>;
+export type InputOf<R, G extends GrammarMap> = Inputs<NamedModifiers<G, Formed<G, R>>, G> | Valued<G, R>;
 
 export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>> = InputOf<Paths<G>[P], G>;
 
-export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S> = Tailed<NamedFlags<G, Formed<G, Paths<G>[P]>>, G, S>;
+export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S> = Tailed<NamedModifiers<G, Formed<G, Paths<G>[P]>>, G, S>;
 
 type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
@@ -71,7 +71,7 @@ export type ArmInput<I, S> = I extends { readonly $type: unknown } ? I : { reado
 
 export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never> =
 	| BuildInput<G, P>
-	| Pathless<NamedFlags<G, Formed<G, Paths<G>[P]>>, G>
+	| Pathless<NamedModifiers<G, Formed<G, Paths<G>[P]>>, G>
 	| TailInput<G, P, S>
 	| TextRead<G, P>;
 

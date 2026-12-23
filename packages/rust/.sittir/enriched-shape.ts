@@ -8742,10 +8742,17 @@ export const rustEnrichedShape = {
 					type: 'CHOICE',
 					members: [
 						{
-							type: 'SYMBOL',
-							name: 'tuple_pattern_elements',
+							type: 'FIELD',
+							name: 'elements',
+							content: {
+								type: 'SYMBOL',
+								name: 'tuple_pattern_elements',
+								annotations: {
+									symbolSource: 'group-lift'
+								}
+							},
 							annotations: {
-								symbolSource: 'group-lift'
+								fieldSource: 'enriched'
 							}
 						},
 						{

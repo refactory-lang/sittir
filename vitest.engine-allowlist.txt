@@ -191,7 +191,6 @@ packages/rust/tests/parsed-side-entry.test.ts
 packages/rust/tests/parsed-with.test.ts
 packages/rust/tests/portable-build.test.ts
 packages/rust/tests/portable-guards.test.ts
-packages/rust/tests/portable-kind-id-unloaded.test.ts
 packages/rust/tests/portable-kind-ids.test.ts
 packages/rust/tests/portable-read.test.ts
 packages/rust/tests/portable-rows.test.ts

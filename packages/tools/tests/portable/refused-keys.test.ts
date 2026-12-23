@@ -9,14 +9,14 @@ const escaped = (text: string): string => text.replace(/[.$]/g, (c) => `\\${c}`)
 
 describe('a build refuses a key its arm routes no slot for, by what the key names', () => {
 	it.each([
-		['typescript', 'optionalChain', { $path: 'expression.call', function: 'f', arguments: [], optionalChain: true }],
+		['typescript', 'optionalChain', { $path: 'expression.call', callee: 'f', arguments: [], optionalChain: true }],
 		['typescript', 'abstract', { $path: 'declaration.type.class', name: 'C', members: [], abstract: true }],
 		['python', 'async', { $path: 'declaration.function', name: 'f', parameters: [], statements: [{ $path: 'statement.pass' }], async: true }]
-	] as const)('%s: %s, a flag the path declares, is stated in $flags', async (grammar, flag, structure) => {
+	] as const)('%s: %s, a modifier the path declares, is stated in $modifiers', async (grammar, flag, structure) => {
 		using engine = await engineOf(grammar);
 		const runtime = await portableRuntime(engine);
 		const path = escaped(structure.$path);
-		expect(() => runtime.build(structure as never)).toThrow(new RegExp(`^portable build: ${path}: ${flag} is a flag of ${path}; state it in \\$flags$`));
+		expect(() => runtime.build(structure as never)).toThrow(new RegExp(`^portable build: ${path}: ${flag} is a modifier of ${path}; state it in \\$modifiers$`));
 	});
 
 	it.each([
@@ -37,6 +37,6 @@ describe('a build refuses a key its arm routes no slot for, by what the key name
 	] as const)('%s: any other key names no slot of the kind', async (grammar, kind) => {
 		using engine = await engineOf(grammar);
 		const runtime = await portableRuntime(engine);
-		expect(() => runtime.build({ $path: 'expression.call', function: 'f', arguments: [], colour: 'red' } as never)).toThrow(new RegExp(`^portable build: expression\\.call: ${kind} has no slot colour$`));
+		expect(() => runtime.build({ $path: 'expression.call', callee: 'f', arguments: [], colour: 'red' } as never)).toThrow(new RegExp(`^portable build: expression\\.call: ${kind} has no slot colour$`));
 	});
 });

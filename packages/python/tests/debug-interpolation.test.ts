@@ -8,7 +8,7 @@ const withDebug = (value: unknown): unknown => {
 	if (Array.isArray(value)) return value.map(withDebug);
 	if (value === null || typeof value !== 'object' || typeof (value as { $type?: unknown }).$type === 'number') return value;
 	const copy = Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withDebug(item)]));
-	return copy.$path === 'expression.interpolation' ? { ...copy, $flags: ['debug'] } : copy;
+	return copy.$path === 'expression.interpolation' ? { ...copy, $modifiers: ['debug'] } : copy;
 };
 
 describe.each(['object', 'arena'] as const)('the portable read of an interpolation on %s storage', async (nodeStorage) => {
@@ -25,7 +25,7 @@ describe.each(['object', 'arena'] as const)('the portable read of an interpolati
 		expect(rebuilt('x = f"{a+b}"\n')).toBe('x = f"{a + b}"');
 	});
 
-	it('still builds the debug flag from a structure', () => {
+	it('still builds the debug modifier from a structure', () => {
 		expect(built(withDebug(runtime.read(engine.parse('x = f"{a}"\n'))))).toBe('x = f"{a=}"');
 	});
 });

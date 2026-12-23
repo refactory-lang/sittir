@@ -49,6 +49,8 @@ export interface FieldWrap {
 	readonly target: FieldWrapTarget;
 }
 
+export type FieldRequest = FieldRename | FieldWrap;
+
 export function lead(list: string, item: string, field: string, ...admits: LeadMatch[]): Lead {
 	return { list, item, field, admits };
 }
@@ -61,14 +63,23 @@ export function fieldHosts(rules: GrammarRecord, owner: string, field: string, s
 	return [...transparentReach(rules, owner, stop)].filter((name) => fieldNames(rules[name]).has(field));
 }
 
-export function fieldRenameIssue(grammar: GrammarRecord, rename: FieldRename, batch: readonly FieldRename[] = [rename]): string | undefined {
+export function renamedField(renames: readonly FieldRename[], field: string): string {
+	return renames.find((rename) => rename.from === field)?.to ?? field;
+}
+
+function fieldTaken(rules: GrammarRecord, owner: string, field: string, stop: ReadonlySet<string>, batch: readonly FieldRequest[]): boolean {
+	const ownRenames = batch.filter((edit): edit is FieldRename => 'from' in edit && edit.owner === owner);
+	return renamedField(ownRenames, field) === field && fieldHosts(rules, owner, field, stop).length > 0;
+}
+
+export function fieldRenameIssue(grammar: GrammarRecord, rename: FieldRename, batch: readonly FieldRequest[] = [rename]): string | undefined {
 	const rules = isRecord(grammar.rules) ? grammar.rules : {};
 	if (!(rename.owner in rules)) return 'owner is not a rule';
 	const stop = supertypesOf(grammar);
 	const hosts = fieldHosts(rules, rename.owner, rename.from, stop);
 	if (hosts.length === 0) return 'field is not on the owner';
 	if (hosts.some((host) => host !== rename.owner && !sharersAgree(rules, host, stop, rename, batch))) return 'field sits in a hidden rule another kind shares';
-	if (fieldHosts(rules, rename.owner, rename.to, stop).length > 0) return 'slot name is already a field of the owner';
+	if (fieldTaken(rules, rename.owner, rename.to, stop, batch)) return 'slot name is already a field of the owner';
 	return undefined;
 }
 
@@ -95,7 +106,7 @@ export function wrapHosts(rules: GrammarRecord, wrap: FieldWrap, stop: ReadonlyS
 	return [...transparentReach(rules, wrap.owner, stop)].filter((name) => hasWrapTarget(rules[name], wrap.target));
 }
 
-export function fieldWrapIssue(grammar: GrammarRecord, wrap: FieldWrap, batch: readonly FieldWrap[] = [wrap]): string | undefined {
+export function fieldWrapIssue(grammar: GrammarRecord, wrap: FieldWrap, batch: readonly FieldRequest[] = [wrap]): string | undefined {
 	const rules = isRecord(grammar.rules) ? grammar.rules : {};
 	if (!(wrap.owner in rules)) return 'owner is not a rule';
 	if ('symbol' in wrap.target && listedNames(grammar.inline).has(wrap.target.symbol) && fieldNames(rules[wrap.target.symbol]).size > 0)
@@ -104,7 +115,7 @@ export function fieldWrapIssue(grammar: GrammarRecord, wrap: FieldWrap, batch: r
 	const hosts = wrapHosts(rules, wrap, stop);
 	if (hosts.length === 0) return 'token' in wrap.target ? 'token is not on the owner outside a field or token' : 'child is not an unfielded reference of the owner';
 	if (hosts.some((host) => host !== wrap.owner && !sharersAgree(rules, host, stop, wrap, batch))) return 'field sits in a hidden rule another kind shares';
-	if (fieldHosts(rules, wrap.owner, wrap.field, stop).length > 0) return 'slot name is already a field of the owner';
+	if (fieldTaken(rules, wrap.owner, wrap.field, stop, batch)) return 'slot name is already a field of the owner';
 	return undefined;
 }
 
@@ -179,14 +190,14 @@ export function fieldHoldsOnly(grammar: GrammarRecord, owner: string, field: str
 	return sites.every(only);
 }
 
-export function sharedHosts(grammar: GrammarRecord, request: FieldRename | FieldWrap, batch: readonly (FieldRename | FieldWrap)[] = [request]): string[] {
+export function sharedHosts(grammar: GrammarRecord, request: FieldRequest, batch: readonly FieldRequest[] = [request]): string[] {
 	const rules = isRecord(grammar.rules) ? grammar.rules : {};
 	const stop = supertypesOf(grammar);
 	const hosts = 'from' in request ? fieldHosts(rules, request.owner, request.from, stop) : wrapHosts(rules, request, stop);
 	return hosts.filter((host) => host !== request.owner && !sharersAgree(rules, host, stop, request, batch));
 }
 
-const sameEdit = (a: FieldRename | FieldWrap, b: FieldRename | FieldWrap): boolean =>
+const sameEdit = (a: FieldRequest, b: FieldRequest): boolean =>
 	'from' in a
 		? 'from' in b && a.from === b.from && a.to === b.to
 		: !('from' in b) && a.field === b.field && JSON.stringify(a.target) === JSON.stringify(b.target);
@@ -195,8 +206,8 @@ function sharersAgree(
 	rules: GrammarRecord,
 	host: string,
 	stop: ReadonlySet<string>,
-	request: FieldRename | FieldWrap,
-	batch: readonly (FieldRename | FieldWrap)[]
+	request: FieldRequest,
+	batch: readonly FieldRequest[]
 ): boolean {
 	const sharers = Object.keys(rules).filter((name) => !isParserHiddenName(name) && transparentReach(rules, name, stop).has(host));
 	return sharers.every((owner) => batch.some((edit) => edit.owner === owner && sameEdit(edit, request)));

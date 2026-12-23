@@ -1,5 +1,7 @@
-import { byCodepoint, camel, compositionOf, declaredFlags, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR } from '@sittir/codegen/bindings';
-import type { GrammarName } from '@sittir/model/grammars';
+import { byCodepoint, camel, compositionOf, declaredModifiers, derive, envelopeTargets, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR, type Vocabulary } from '@sittir/codegen/bindings';
+import { PORTABLE_TABLE_FILE, type GrammarName } from '@sittir/model/grammars';
+import type { PortableBuildTable } from '@sittir/types';
+import { requireGrammarModule } from '../grammar-internals.ts';
 import { loadInputs } from '../inventory/index.ts';
 import { plan, under, type Plan } from '../vocabulary/plan.ts';
 
@@ -18,8 +20,6 @@ export interface Held {
 const slotKey = (path: string, slot: string): string => `${path}.${slot}`;
 
 export const UNHELD_SLOTS: readonly string[] = [
-	'declaration.member.property.definite',
-	'declaration.member.property.optionality',
 	'declaration.type_parameter.parameters.bounds',
 	'declaration.type_parameter.value.bounds',
 	'declaration.type_parameter.variadic.bounds'
@@ -33,7 +33,10 @@ export const holdsSlot = (held: Held, path: string, slot: string): boolean =>
 		return key.slice(at.length + 1) === slot && under(at, path);
 	});
 
-export function guardRows(p: Plan, composed: ReadonlySet<string>, held: Held): GuardRow[] {
+const splitCountsOf = (table: PortableBuildTable): string[] =>
+	Object.entries(table.paths).flatMap(([path, { arms }]) => arms.flatMap(({ slots }) => slots.flatMap(({ split }) => (split === undefined ? [] : [slotKey(path, split)]))));
+
+export function guardRows(p: Plan, vocabulary: Pick<Vocabulary, 'slots'>, composed: ReadonlySet<string>, held: Held): GuardRow[] {
 	const rows: GuardRow[] = [];
 	const ownerOf = (path: string, slot: string): string | undefined => {
 		const at = lineageOf(path, (line) => p.kinds.get(line)).find((line) => p.owned.get(line)?.has(slot));
@@ -49,20 +52,24 @@ export function guardRows(p: Plan, composed: ReadonlySet<string>, held: Held): G
 		const feature = ownerOf(path, slot);
 		if (feature !== undefined && !composed.has(feature)) rows.push({ feature, path, slot, side: 'claimed-not-composed' });
 	}
+	const reached = (path: string): boolean => {
+		const feature = p.kinds.get(path)?.feature?.name;
+		return feature === undefined || composed.has(feature);
+	};
 	for (const feature of [...composed].sort(byCodepoint)) {
 		for (const kind of p.kinds.values())
 			if (kind.feature?.name === feature && !holdsPath(held, kind.path)) rows.push({ feature, path: kind.path, side: 'composed-not-claimed' });
 		for (const alias of p.aliases) if (alias.feature === feature && !holdsPath(held, alias.target)) rows.push({ feature, path: alias.path, side: 'composed-not-claimed' });
 		for (const [path, slots] of p.owned)
 			for (const [slot, o] of slots)
-				if (o.feature.name === feature && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
+				if (o.feature.name === feature && reached(path) && vocabulary.slots(path).has(slot) && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
 					rows.push({ feature, path, slot, side: 'composed-not-claimed' });
 	}
 	return rows;
 }
 
 export async function heldBy(grammar: GrammarName): Promise<Held> {
-	const [input] = await loadInputs([grammar]);
+	const [[input], { build: table }] = await Promise.all([loadInputs([grammar]), requireGrammarModule(grammar, PORTABLE_TABLE_FILE)]);
 	const d = derive([input!]);
 	const { readEntries } = resolveRoutes(input!);
 	const entries = [...readEntries.values()].flat();
@@ -72,8 +79,8 @@ export async function heldBy(grammar: GrammarName): Promise<Held> {
 		...[...d.slots].flatMap(([path, at]) => [...at.keys()].map((slot) => slotKey(path, slot))),
 		...entries.flatMap((entry) => entry.slots.map((route) => slotKey(entry.vocab, route.name))),
 		...[...readEntries.values()].flatMap((onKind) =>
-			onKind.flatMap(({ claim: { flag } }) =>
-				flag === undefined ? [] : onKind.filter((other) => other.claim.flag === flag || declaredFlags(input!.vocabulary, other.vocab).includes(flag)).map((other) => slotKey(other.vocab, flag))
+			onKind.flatMap(({ claim: { modifier: flag } }) =>
+				flag === undefined ? [] : onKind.filter((other) => other.claim.modifier === flag || declaredModifiers(input!.vocabulary, other.vocab).includes(flag)).map((other) => slotKey(other.vocab, flag))
 			)
 		),
 		...input!.bindings.containers.flatMap((container) =>
@@ -81,12 +88,13 @@ export async function heldBy(grammar: GrammarName): Promise<Held> {
 				(readEntries.get(kind) ?? []).flatMap((entry) => container.captures.map((capture) => slotKey(entry.vocab, camel(capture.name))))
 			)
 		),
-		...[...d.holes].flatMap(([path, at]) => [...at.keys()].map((slot) => slotKey(path, slot)))
+		...[...d.holes].flatMap(([path, at]) => [...at.keys()].map((slot) => slotKey(path, slot))),
+		...splitCountsOf(table)
 	]);
 	return { paths, slots };
 }
 
 export async function featureGuard(grammar: GrammarName): Promise<GuardRow[]> {
 	const [source, vocabulary, held] = await Promise.all([readVocabularySource(VOCABULARY_DIR), readVocabulary(VOCABULARY_DIR), heldBy(grammar)]);
-	return guardRows(plan(source), vocabulary.featuresOf(compositionOf(grammar)), held);
+	return guardRows(plan(source), vocabulary, vocabulary.featuresOf(compositionOf(grammar)), held);
 }

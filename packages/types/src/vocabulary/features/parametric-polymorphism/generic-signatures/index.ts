@@ -1,5 +1,6 @@
 export type * from './declaration.ts';
 export type * from './expression.ts';
+export type * from './type.ts';
 
 import type { ParametricPolymorphism } from '../index.ts';
 import type { FunctionSignatures } from '../../function-signatures/index.ts';

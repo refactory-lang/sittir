@@ -71,17 +71,19 @@ describe('python dynamic precedence', () => {
 		python = await evaluatePackage(grammarPackage('python'));
 	}, FULL_PIPELINE_TIMEOUT);
 
-	it('loses nothing upstream declared, and records the authored list_splat_pattern addition', () => {
+	it('loses nothing upstream declared, and records the authored generic_type and union_type additions', () => {
 		expect(python.derivationRecords?.upstreamDynamicPrecedence).toEqual({ print_statement: [-1], type_alias_statement: [1], with_item: [1] });
 		expect(dynamicPrecedenceRecords(python)).toMatchObject([
-			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'list_splat_pattern', upstream: [], landed: [-1] } }
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'generic_type', upstream: [], landed: [1] } },
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'union_type', upstream: [], landed: [1] } }
 		]);
 	});
 
-	it('blocks once a carried value goes missing', () => {
+	it('blocks once a value a rule nobody authored carries goes missing', () => {
 		const records = python.derivationRecords!;
 		const { with_item: _dropped, ...dynamicPrecedence } = records.dynamicPrecedence;
-		const lost = dynamicPrecedenceRecords({ ...python, derivationRecords: { ...records, dynamicPrecedence } });
+		const { with_item: _cause, ...ruleCauses } = python.ruleCauses!;
+		const lost = dynamicPrecedenceRecords({ ...python, ruleCauses, derivationRecords: { ...records, dynamicPrecedence } });
 		expect(lost.filter((record) => record.code === 'conflict-dynamic-precedence-lost').map((record) => record.ownerKind)).toEqual(['with_item']);
 	});
 });

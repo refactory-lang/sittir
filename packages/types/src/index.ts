@@ -11,11 +11,11 @@ export type {
 	KindMembership,
 	PresenceRef,
 	QueryFacet,
-	QueryFlags,
-	QuerySlotFlags,
-	SlotFlagRefusal,
-	SlotFlagTest,
-	FlagOf,
+	QueryModifiers,
+	QuerySlotModifiers,
+	SlotModifierRefusal,
+	SlotModifierTest,
+	ModifierNameOf,
 	QueryPlan,
 	QuerySlotEntry,
 	NativeSlotReader,
@@ -41,7 +41,7 @@ export type {
 	PortableCallShape,
 	PortableCondition,
 	PortableFact,
-	PortableFlagStep,
+	PortableModifierStep,
 	PortableGuard,
 	PortableKind,
 	PortableNamespace,
@@ -812,13 +812,7 @@ export type WidenSlots<C, W, E = {}> = {
 	[P in keyof C]: P extends keyof W ? C[P] | W[P] : P extends keyof E ? WidenElements<C[P], E[P]> : C[P];
 };
 
-type WidenElements<A, X> = A extends readonly [infer F, infer G, ...infer R]
-	? readonly [F | X, G | X, ...(R[number] | X)[]]
-	: A extends readonly [infer F, ...infer R]
-	? readonly [F | X, ...(R[number] | X)[]]
-	: A extends readonly (infer I)[]
-		? readonly (I | X)[]
-		: A;
+type WidenElements<A, X> = A extends readonly unknown[] ? { readonly [I in keyof A]: A[I] | X } : A;
 
 type NumericRefusal<M extends string, V> = { readonly [K in M]: V };
 

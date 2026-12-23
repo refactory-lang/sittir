@@ -20,7 +20,7 @@ describe('a route takes the parent keys that can be present beside its arm', () 
 	it('keeps the keys that share a seq with the arm', async () => {
 		const python = await nodeMapOf('python');
 		const entry = routeOf(python, 'keyword_pattern', 'dottedName');
-		expect(entry.residual.map((slot) => slot.name)).toEqual(['name']);
-		expect(entry.merges).toBe(false);
+		expect(entry.residual.map((slot) => slot.name)).toEqual(['member']);
+		expect(entry.merges).toBe(true);
 	}, COMPILE_TIMEOUT);
 });

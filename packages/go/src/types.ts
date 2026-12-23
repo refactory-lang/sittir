@@ -1741,10 +1741,10 @@ export interface ImportDeclaration {
 export interface ImportSpec {
 	readonly $type: TSKindId.ImportSpec;
 	readonly _name?: TSKindId.Dot | TSKindId.BlankIdentifier | Identifier;
-	readonly _path: RawStringLiteral | InterpretedStringLiteral;
+	readonly _module: RawStringLiteral | InterpretedStringLiteral;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
-		readonly _path: 'path';
+		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
 		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier | TSKindId.DotPunctuation> | Identifier;
@@ -1754,10 +1754,10 @@ export interface ImportSpec {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.ImportSpec.Config>['name'], true>;
-		readonly path: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral>;
+		readonly module: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral>;
 	};
 	readonly name: () => TSKindId.Dot | TSKindId.BlankIdentifier | Identifier | undefined;
-	readonly path: () => RawStringLiteral | InterpretedStringLiteral;
+	readonly module: () => RawStringLiteral | InterpretedStringLiteral;
 }
 
 export interface ImportSpecList {

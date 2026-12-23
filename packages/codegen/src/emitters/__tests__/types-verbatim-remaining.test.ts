@@ -11,7 +11,7 @@ import { verbatimValueTexts } from '../value-expression.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType, verbatimTypeTexts } from '../type-expression.ts';
 
-const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm'];
+const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
 
 const SURFACE_MAIN_TYPE_SITES = [
 	'$type/member',

@@ -106,6 +106,7 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'enum_body',
 	'export_clause',
 	'formal_parameters',
+	'import_type_attributes',
 	'named_imports',
 	'object',
 	'object_pattern',

@@ -38,10 +38,11 @@ describe('separatedListFactoryOptions', () => {
 	it("reads a built record view's delimiter from the record its builder wrote", async () => {
 		const records = await createEngine(rust, { nodeStorage: 'arena' });
 		const b = records.build;
-		const lifetimes = b.lifetimes({ delimiter: Delimiter.Trailing }, b.lifetime(b.identifier('a')));
-		expect(recordOf(lifetimes)).toBeTypeOf('number');
-		expect(separatedListFactoryOptions(lifetimes as never, list)).toEqual({ delimiter: Delimiter.Trailing });
-		expect(separatedListFactoryOptions(b.lifetimes(b.lifetime(b.identifier('a'))) as never, list)).toBeUndefined();
+		const predicate = () => b.wherePredicateTypeBound({ bounded: 'T', bounds: b.traitBounds(b.identifier('Copy')) });
+		const predicates = b.wherePredicates({ delimiter: Delimiter.Trailing }, predicate());
+		expect(recordOf(predicates)).toBeTypeOf('number');
+		expect(separatedListFactoryOptions(predicates as never, list)).toEqual({ delimiter: Delimiter.Trailing });
+		expect(separatedListFactoryOptions(b.wherePredicates(predicate()) as never, list)).toBeUndefined();
 		records.dispose();
 	});
 

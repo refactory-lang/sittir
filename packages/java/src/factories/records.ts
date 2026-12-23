@@ -2791,11 +2791,11 @@ function withArgumentList(node: object, setter: string, args: readonly unknown[]
 export function buildMethodReference<
 	ContentSlot extends T.MethodReference.Config['content'],
 	TypeArgumentsSlot extends T.MethodReference.Config['typeArguments'],
-	NameSlot extends T.MethodReference.Config['name']
+	MethodSlot extends T.MethodReference.Config['method']
 >(
 	config: RefusingConfig<
 		T.MethodReference.Config,
-		{ content: ContentSlot; typeArguments: TypeArgumentsSlot; name: NameSlot },
+		{ content: ContentSlot; typeArguments: TypeArgumentsSlot; method: MethodSlot },
 		T.MethodReference
 	>
 ): T.MethodReference.Bound;
@@ -2803,17 +2803,17 @@ export function buildMethodReference(config: T.MethodReference.Config): T.Method
 	currentHandle()?.admit?.(TSKindId.MethodReference, [config]);
 	const _content = kindIdStorage<NonNullable<T.MethodReference['_content']>>(config.content);
 	const _type_arguments = config.typeArguments;
-	const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
+	const _method = kindIdStorage<NonNullable<T.MethodReference['_method']>>(config.method);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, name: _name });
+		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, method: _method });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MethodReference as const, { _content, _type_arguments, _name });
+	handle?.verifyStored?.(TSKindId.MethodReference as const, { _content, _type_arguments, _method });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodReference as const);
 		storeCell(arena, record, 2, _content);
 		storeCell(arena, record, 3, _type_arguments);
-		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 4, _method);
 		const node = arena.view(record);
 		return node as unknown as T.MethodReference.Bound;
 	});
@@ -2823,17 +2823,17 @@ function buildMethodReference$patch(source: object, config: T.MethodReference.Co
 	currentHandle()?.admit?.(TSKindId.MethodReference, [config]);
 	const _content = kindIdStorage<NonNullable<T.MethodReference['_content']>>(config.content);
 	const _type_arguments = config.typeArguments;
-	const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
+	const _method = kindIdStorage<NonNullable<T.MethodReference['_method']>>(config.method);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, name: _name });
+		admitChildren(handle, 'method_reference', { content: _content, typeArguments: _type_arguments, method: _method });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MethodReference as const, { _content, _type_arguments, _name });
+	handle?.verifyStored?.(TSKindId.MethodReference as const, { _content, _type_arguments, _method });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodReference as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'method', _method));
 		const node = arena.view(record);
 		return node as unknown as T.MethodReference.Bound;
 	});
@@ -2843,14 +2843,14 @@ function buildMethodReference$set(
 	...[slot, input]:
 		| ['content', Partial<T.MethodReference.Config>]
 		| ['typeArguments', Partial<T.MethodReference.Config>]
-		| ['name', Partial<T.MethodReference.Config>]
+		| ['method', Partial<T.MethodReference.Config>]
 ): T.MethodReference.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'content':
 			case 'typeArguments':
-			case 'name':
+			case 'method':
 				return buildMethodReference$patch(source, { ...(inputs.config as T.MethodReference.Config), ...input });
 		}
 	}
@@ -2879,16 +2879,16 @@ function buildMethodReference$set(
 				_type_arguments
 			) as unknown as T.MethodReference.Bound;
 		}
-		case 'name': {
+		case 'method': {
 			const config = input;
-			const _name = kindIdStorage<NonNullable<T.MethodReference['_name']>>(config.name);
+			const _method = kindIdStorage<NonNullable<T.MethodReference['_method']>>(config.method);
 			return setSlot(
 				source,
 				TSKindId.MethodReference as const,
 				'method_reference',
 				2,
-				'name',
-				_name
+				'method',
+				_method
 			) as unknown as T.MethodReference.Bound;
 		}
 	}
@@ -2911,9 +2911,9 @@ function withMethodReference(node: object, setter: string, args: readonly unknow
 					)
 				)
 			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.MethodReference.Config>['name']>) =>
-				rebuilt(node, handle, () => buildMethodReference$set(node, 'name', { name: value }))
+		case 'method':
+			return applySetter(args, (value: Admit<NonNullable<T.MethodReference.Config>['method']>) =>
+				rebuilt(node, handle, () => buildMethodReference$set(node, 'method', { method: value }))
 			);
 	}
 	throw new Error(`method_reference has no $with.${setter}`);
@@ -6514,17 +6514,17 @@ function withEnhancedForStatement(node: object, setter: string, args: readonly u
 }
 
 export function buildMarkerAnnotation<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MarkerAnnotation, 'name'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.MarkerAnnotation, 'path'>>
 ): T.MarkerAnnotation.Bound;
 export function buildMarkerAnnotation(value: Admit<T.Identifier | T.ScopedIdentifier>): T.MarkerAnnotation.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { path: _path });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MarkerAnnotation as const, { _name });
+	handle?.verifyStored?.(TSKindId.MarkerAnnotation as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MarkerAnnotation as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.MarkerAnnotation.Bound;
 	});
@@ -6534,14 +6534,14 @@ function buildMarkerAnnotation$patch(
 	source: object,
 	value: Admit<T.Identifier | T.ScopedIdentifier>
 ): T.MarkerAnnotation.Bound {
-	const _name = value;
+	const _path = value;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { name: _name });
+	if (handle !== undefined) admitChildren(handle, 'marker_annotation', { path: _path });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MarkerAnnotation as const, { _name });
+	handle?.verifyStored?.(TSKindId.MarkerAnnotation as const, { _path });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MarkerAnnotation as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'path', _path));
 		const node = arena.view(record);
 		return node as unknown as T.MarkerAnnotation.Bound;
 	});
@@ -6549,7 +6549,7 @@ function buildMarkerAnnotation$patch(
 function withMarkerAnnotation(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildMarkerAnnotation$patch(node, value))
 			);
@@ -6558,14 +6558,14 @@ function withMarkerAnnotation(node: object, setter: string, args: readonly unkno
 }
 
 export function buildAnnotation<
-	NameSlot extends T.Annotation.Config['name'],
+	PathSlot extends T.Annotation.Config['path'],
 	ArgumentsSlot extends T.Annotation.Config['arguments']
 >(
-	config: RefusingConfig<T.Annotation.Config, { name: NameSlot; arguments: ArgumentsSlot }, T.Annotation>
+	config: RefusingConfig<T.Annotation.Config, { path: PathSlot; arguments: ArgumentsSlot }, T.Annotation>
 ): T.Annotation.Bound;
 export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound {
 	currentHandle()?.admit?.(TSKindId.Annotation, [config]);
-	const _name = config.name;
+	const _path = config.path;
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -6578,12 +6578,12 @@ export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound
 		() => buildAnnotationArgumentList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'annotation', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'annotation', { path: _path, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Annotation as const, { _name, _arguments });
+	handle?.verifyStored?.(TSKindId.Annotation as const, { _path, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Annotation as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _path);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.Annotation.Bound;
@@ -6592,7 +6592,7 @@ export function buildAnnotation(config: T.Annotation.Config): T.Annotation.Bound
 
 function buildAnnotation$patch(source: object, config: T.Annotation.Config): T.Annotation.Bound {
 	currentHandle()?.admit?.(TSKindId.Annotation, [config]);
-	const _name = config.name;
+	const _path = config.path;
 	const _arguments = orDefault(
 		wrapHoisted(
 			config.arguments,
@@ -6605,12 +6605,12 @@ function buildAnnotation$patch(source: object, config: T.Annotation.Config): T.A
 		() => buildAnnotationArgumentList()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'annotation', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'annotation', { path: _path, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Annotation as const, { _name, _arguments });
+	handle?.verifyStored?.(TSKindId.Annotation as const, { _path, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Annotation as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'path', _path));
 		patchCell(arena, record, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.Annotation.Bound;
@@ -6618,27 +6618,27 @@ function buildAnnotation$patch(source: object, config: T.Annotation.Config): T.A
 }
 function buildAnnotation$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.Annotation.Config>] | ['arguments', Partial<T.Annotation.Config>]
+	...[slot, input]: ['path', Partial<T.Annotation.Config>] | ['arguments', Partial<T.Annotation.Config>]
 ): T.Annotation.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'path':
 			case 'arguments':
 				return buildAnnotation$patch(source, { ...(inputs.config as T.Annotation.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'path': {
 			const config = input;
-			const _name = config.name;
+			const _path = config.path;
 			return setSlot(
 				source,
 				TSKindId.Annotation as const,
 				'annotation',
 				0,
-				'name',
-				_name
+				'path',
+				_path
 			) as unknown as T.Annotation.Bound;
 		}
 		case 'arguments': {
@@ -6668,9 +6668,9 @@ function buildAnnotation$set(
 function withAnnotation(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'path':
 			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
-				rebuilt(node, handle, () => buildAnnotation$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAnnotation$set(node, 'path', { path: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -6780,22 +6780,22 @@ function withAnnotationArgumentList(node: object, setter: string, args: readonly
 }
 
 export function buildElementValuePair<
-	KeySlot extends T.ElementValuePair.Config['key'],
+	ParameterSlot extends T.ElementValuePair.Config['parameter'],
 	ValueSlot extends T.ElementValuePair.Config['value']
 >(
-	config: RefusingConfig<T.ElementValuePair.Config, { key: KeySlot; value: ValueSlot }, T.ElementValuePair>
+	config: RefusingConfig<T.ElementValuePair.Config, { parameter: ParameterSlot; value: ValueSlot }, T.ElementValuePair>
 ): T.ElementValuePair.Bound;
 export function buildElementValuePair(config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [config]);
-	const _key = config.key;
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.ElementValuePair['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { key: _key, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { parameter: _parameter, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ElementValuePair as const, { _key, _value });
+	handle?.verifyStored?.(TSKindId.ElementValuePair as const, { _parameter, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElementValuePair as const);
-		storeCell(arena, record, 2, _key);
+		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _value);
 		const node = arena.view(record);
 		return node as unknown as T.ElementValuePair.Bound;
@@ -6804,15 +6804,15 @@ export function buildElementValuePair(config: T.ElementValuePair.Config): T.Elem
 
 function buildElementValuePair$patch(source: object, config: T.ElementValuePair.Config): T.ElementValuePair.Bound {
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [config]);
-	const _key = config.key;
+	const _parameter = config.parameter;
 	const _value = kindIdStorage<NonNullable<T.ElementValuePair['_value']>>(config.value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { key: _key, value: _value });
+	if (handle !== undefined) admitChildren(handle, 'element_value_pair', { parameter: _parameter, value: _value });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ElementValuePair as const, { _key, _value });
+	handle?.verifyStored?.(TSKindId.ElementValuePair as const, { _parameter, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ElementValuePair as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'key', _key));
+		patchCell(arena, record, 2, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.ElementValuePair.Bound;
@@ -6820,27 +6820,27 @@ function buildElementValuePair$patch(source: object, config: T.ElementValuePair.
 }
 function buildElementValuePair$set(
 	source: object,
-	...[slot, input]: ['key', Partial<T.ElementValuePair.Config>] | ['value', Partial<T.ElementValuePair.Config>]
+	...[slot, input]: ['parameter', Partial<T.ElementValuePair.Config>] | ['value', Partial<T.ElementValuePair.Config>]
 ): T.ElementValuePair.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'key':
+			case 'parameter':
 			case 'value':
 				return buildElementValuePair$patch(source, { ...(inputs.config as T.ElementValuePair.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'key': {
+		case 'parameter': {
 			const config = input;
-			const _key = config.key;
+			const _parameter = config.parameter;
 			return setSlot(
 				source,
 				TSKindId.ElementValuePair as const,
 				'element_value_pair',
 				0,
-				'key',
-				_key
+				'parameter',
+				_parameter
 			) as unknown as T.ElementValuePair.Bound;
 		}
 		case 'value': {
@@ -6860,9 +6860,9 @@ function buildElementValuePair$set(
 function withElementValuePair(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'key':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildElementValuePair$set(node, 'key', { key: value }))
+				rebuilt(node, handle, () => buildElementValuePair$set(node, 'parameter', { parameter: value }))
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.ElementValuePair.Config>['value']>) =>
@@ -20430,7 +20430,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		194: [
 			[2, false, '_content'],
 			[3, false, '_type_arguments'],
-			[4, false, '_name']
+			[4, false, '_method']
 		],
 		195: [[2, true, '_element']],
 		196: [
@@ -20529,14 +20529,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_value'],
 			[7, false, '_body']
 		],
-		235: [[2, false, '_name']],
+		235: [[2, false, '_path']],
 		236: [
-			[2, false, '_name'],
+			[2, false, '_path'],
 			[3, false, '_arguments']
 		],
 		237: [[2, true, '_content']],
 		238: [
-			[2, false, '_key'],
+			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
 		240: [[2, false, '_element_values']],

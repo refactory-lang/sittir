@@ -11,25 +11,30 @@ const places = <P extends string>(put: Record<P, (value: never) => unknown>): Re
 
 const FOLDS = {
 	rest: {
-		given: ({ build: ir, kinds: { RestPattern, Underscore } }: Engine) => ({
-			'*a': () => ir.restPattern('a'),
-			'*_': () => ir.restPattern('_'),
-			'*_ by kind id': () => ir.restPattern(Underscore),
-			'* over an identifier named _': () => ir.restPattern(ir.identifier('_')),
-			'*_ as a config of its own kind': () => ir.restPattern({ $type: RestPattern, pattern: '_' })
+		given: ({ build: ir, kinds: { SpreadPattern, Underscore } }: Engine) => ({
+			'*a': () => ir.spreadPattern('a'),
+			'*_': () => ir.spreadPattern('_'),
+			'*_ by kind id': () => ir.spreadPattern(Underscore),
+			'* over an identifier named _': () => ir.spreadPattern(ir.identifier('_')),
+			'*_ as a config of its own kind': () => ir.spreadPattern({ $type: SpreadPattern, pattern: '_' })
 		}),
 		places: ({ build: ir }: Engine) =>
 			places({
 				parameter: (value) => ir.typedParameter({ name: value, type: 'int' }),
-				casePattern: (value) => ir.simplePattern(value),
-				expression: (value) => ir.assertStatement({ condition: value })
+				caseItem: (value) => ir.caseListPattern({ elements: value }),
+				targetItem: (value) => ir.listPattern({ elements: value })
 			})
 	},
 	tuple: {
-		given: ({ build: ir, kinds: { RestPattern } }: Engine) => ({
-			'a, *b': () => ir.bareTuplePattern('a', ir.restPattern('b')),
-			'a, *b, the rest a config': () => ir.bareTuplePattern('a', { $type: RestPattern, pattern: 'b' }),
-			'two case patterns': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.casePattern(ir.simplePattern(6)))
+		given: ({ build: ir, kinds: { SpreadPattern } }: Engine) => ({
+			'a, *b': () => ir.bareTuplePattern('a', ir.spreadPattern('b')),
+			'a, *b, the rest a config': () => ir.bareTuplePattern('a', { $type: SpreadPattern, pattern: 'b' }),
+			'a, *_': () => ir.bareTuplePattern('a', ir.spreadPattern('_')),
+			'a, *_, the rest a config': () => ir.bareTuplePattern('a', { $type: SpreadPattern, pattern: '_' }),
+			'a, *_ in an array': () => ir.bareTuplePattern(['a', ir.spreadPattern('_')]),
+			'two case patterns': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.casePattern(ir.simplePattern(6))),
+			'a case pattern, *b': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.spreadPattern('b')),
+			'a case pattern, *_': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.spreadPattern('_'))
 		}),
 		places: ({ build: ir }: Engine) =>
 			places({
@@ -40,7 +45,7 @@ const FOLDS = {
 };
 
 interface Places {
-	rest: { parameter: T.TypedParameter.LooseConfig['name']; casePattern: T.SimplePattern.LooseConfig['content']; expression: T.AssertStatement.LooseConfig['condition'] };
+	rest: { parameter: T.TypedParameter.LooseConfig['name']; caseItem: T.CaseListPattern.LooseConfig['elements']; targetItem: T.ListPattern.LooseConfig['elements'] };
 	tuple: { target: T.ForInClause.LooseConfig['target']; casePattern: T.CaseClause.LooseConfig['pattern'] };
 }
 type Given<F extends keyof typeof FOLDS> = ReturnType<(typeof FOLDS)[F]['given']>;
@@ -49,29 +54,23 @@ type Grids = { readonly [F in keyof typeof FOLDS]: { readonly [G in keyof Given<
 
 const GRIDS: Grids = {
 	rest: {
-		'*a': { parameter: true, casePattern: true, expression: true },
-		'*_': { parameter: false, casePattern: true, expression: false },
-		'*_ by kind id': { parameter: false, casePattern: true, expression: false },
-		'* over an identifier named _': { parameter: true, casePattern: true, expression: true },
-		'*_ as a config of its own kind': { parameter: false, casePattern: true, expression: false }
+		'*a': { parameter: true, caseItem: true, targetItem: true },
+		'*_': { parameter: false, caseItem: true, targetItem: false },
+		'*_ by kind id': { parameter: false, caseItem: true, targetItem: false },
+		'* over an identifier named _': { parameter: true, caseItem: true, targetItem: true },
+		'*_ as a config of its own kind': { parameter: false, caseItem: true, targetItem: false }
 	},
 	tuple: {
 		'a, *b': { target: true, casePattern: false },
 		'a, *b, the rest a config': { target: true, casePattern: false },
-		'two case patterns': { target: false, casePattern: true }
+		'a, *_': { target: false, casePattern: false },
+		'a, *_, the rest a config': { target: false, casePattern: false },
+		'a, *_ in an array': { target: false, casePattern: false },
+		'two case patterns': { target: false, casePattern: true },
+		'a case pattern, *b': { target: false, casePattern: true },
+		'a case pattern, *_': { target: false, casePattern: true }
 	}
 };
-
-const tuplesNoPlaceHolds = ({ build: ir, kinds: { RestPattern } }: Engine) => ({
-	// @ts-expect-error a wildcard rest is an item of a tuple only inside a case pattern
-	'a wildcard rest': () => ir.bareTuplePattern('a', ir.restPattern('_')),
-	// @ts-expect-error nor is one given as a config
-	'a wildcard rest as a config': () => ir.bareTuplePattern('a', { $type: RestPattern, pattern: '_' }),
-	// @ts-expect-error nor one in an array
-	'a wildcard rest in an array': () => ir.bareTuplePattern(['a', ir.restPattern('_')]),
-	// @ts-expect-error nor one beside a case pattern
-	'a wildcard rest beside a case pattern': () => ir.bareTuplePattern(ir.casePattern(ir.simplePattern(5)), ir.restPattern('_'))
-});
 
 const engines = await Promise.all((['object', 'arena'] as const).map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => open(nodeStorage)) })));
 
@@ -95,9 +94,13 @@ describe.each(engines)('a node of a fold fits a place in the types exactly where
 	});
 });
 
-describe.each(engines)('a tuple holds no bare wildcard rest, in the types and when it is built ($nodeStorage storage)', ({ engine }) => {
-	it.each(Object.entries(tuplesNoPlaceHolds(engine)))('%s', (_name, make) => {
-		expect(make).toThrow(/bare_tuple_pattern.elements: holds list_splat_pattern, which this rest_pattern is not: its pattern holds underscore/);
+describe.each(engines)('a rest is no expression and no case pattern of its own ($nodeStorage storage)', ({ engine: { build: ir } }) => {
+	it('is refused as a condition', () => {
+		// @ts-expect-error a rest is no expression
+		expect(() => ir.assertStatement({ condition: ir.spreadPattern('a') })).toThrow(/AssertStatement\.condition: .*takes a built Expression, not a node of kind/);
+	});
+	it('is refused as the whole pattern of a case', () => {
+		expect(() => ir.caseClause({ pattern: ir.spreadPattern('a'), body: ir.suiteEmpty() as never })).toThrow(/CaseClause\.pattern: .*takes a built CasePattern/);
 	});
 });
 

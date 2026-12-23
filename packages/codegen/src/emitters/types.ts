@@ -5,7 +5,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isWordOrBuilderTextLeaf, nodeOfRef, surfaceNodeOf, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isWordOrBuilderTextLeaf, nodeOfRef, slotMinimum, surfaceNodeOf, withoutMinimum, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, delimiterPreferenceOf, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -514,7 +514,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 				structNodes.push(node as StructuralNode);
 				break;
 			case 'supertype':
-				if (!isSupertypeCopy(node)) supertypes.push({ kind, subtypes: subtypesThroughCopies(storage.subtypeNames, nodeMap) });
+				if (node.splitFrom === undefined) supertypes.push({ kind, subtypes: subtypesThroughCopies(storage.subtypeNames, nodeMap) });
 				break;
 			case 'pattern':
 				leafKinds.push(kind);
@@ -1014,6 +1014,10 @@ export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
 const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]>>();
 const settlingFoldNarrowings = new WeakSet<NodeMap>();
 
+export function foldNarrowingNameOf(member: AssembledNode): string {
+	return isFoldedCopy(member) ? `${member.foldedInto!.typeName}$${member.kindId}` : member.typeName;
+}
+
 export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]> {
 	const cached = foldNarrowings.get(nodeMap);
 	if (cached !== undefined) return cached;
@@ -1042,7 +1046,8 @@ function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 	const memberStorage = storageNodeOf(member);
 	if (!isSlotBearingCompound(foldStorage) || !isSlotBearingCompound(memberStorage)) return [];
 	return foldStorage.slots.flatMap((slot) => {
-		const own = memberStorage.slots.find((held) => held.name === slot.name);
+		const held = memberStorage.slots.find((each) => each.name === slot.name);
+		const own = held === undefined || slotMinimum(slot) === 2 ? held : held.with({ values: withoutMinimum(held.values) });
 		const read = own === undefined ? 'undefined' : readTypeOf(foldStorage, own, nodeMap, kindEntries, narrowing);
 		if (read === readTypeOf(foldStorage, slot, nodeMap, kindEntries, narrowing)) return [];
 		return [[slot.propertyName, own === undefined ? predefinedType('undefined') : readType(foldStorage, own, nodeMap, kindEntries, narrowing, prefix)] as const];

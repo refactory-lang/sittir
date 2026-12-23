@@ -13,7 +13,7 @@
 #define ALIAS_COUNT 1
 #define TOKEN_COUNT 159
 #define EXTERNAL_TOKEN_COUNT 8
-#define FIELD_COUNT 80
+#define FIELD_COUNT 81
 #define MAX_ALIAS_SEQUENCE_LENGTH 9
 #define MAX_RESERVED_WORD_SET_SIZE 51
 #define PRODUCTION_ID_COUNT 255
@@ -2700,10 +2700,10 @@ enum ts_field_identifiers {
   field_init = 31,
   field_interfaces = 32,
   field_item = 33,
-  field_key = 34,
-  field_label = 35,
-  field_left = 36,
-  field_message = 37,
+  field_label = 34,
+  field_left = 35,
+  field_message = 36,
+  field_method = 37,
   field_modifiers = 38,
   field_module = 39,
   field_module_directives = 40,
@@ -2713,40 +2713,41 @@ enum ts_field_identifiers {
   field_operand = 44,
   field_operator = 45,
   field_package = 46,
-  field_parameters = 47,
-  field_parenthesized_expression = 48,
-  field_path = 49,
-  field_permits = 50,
-  field_primary_expression = 51,
-  field_property = 52,
-  field_provided = 53,
-  field_provider = 54,
-  field_qualifier = 55,
-  field_record_pattern_body = 56,
-  field_reflective = 57,
-  field_resources = 58,
-  field_return_type = 59,
-  field_right = 60,
-  field_scope = 61,
-  field_statement = 62,
-  field_statements = 63,
-  field_static = 64,
-  field_switch_label = 65,
-  field_template_argument = 66,
-  field_template_processor = 67,
-  field_this = 68,
-  field_throws = 69,
-  field_toplevel_statements = 70,
-  field_type = 71,
-  field_type_arguments = 72,
-  field_type_list = 73,
-  field_type_parameter = 74,
-  field_type_parameters = 75,
-  field_unannotated_type = 76,
-  field_update = 77,
-  field_value = 78,
-  field_variable_declarator = 79,
-  field_white_space = 80,
+  field_parameter = 47,
+  field_parameters = 48,
+  field_parenthesized_expression = 49,
+  field_path = 50,
+  field_permits = 51,
+  field_primary_expression = 52,
+  field_property = 53,
+  field_provided = 54,
+  field_provider = 55,
+  field_qualifier = 56,
+  field_record_pattern_body = 57,
+  field_reflective = 58,
+  field_resources = 59,
+  field_return_type = 60,
+  field_right = 61,
+  field_scope = 62,
+  field_statement = 63,
+  field_statements = 64,
+  field_static = 65,
+  field_switch_label = 66,
+  field_template_argument = 67,
+  field_template_processor = 68,
+  field_this = 69,
+  field_throws = 70,
+  field_toplevel_statements = 71,
+  field_type = 72,
+  field_type_arguments = 73,
+  field_type_list = 74,
+  field_type_parameter = 75,
+  field_type_parameters = 76,
+  field_unannotated_type = 77,
+  field_update = 78,
+  field_value = 79,
+  field_variable_declarator = 80,
+  field_white_space = 81,
 };
 
 static const char * const ts_field_names[] = {
@@ -2784,10 +2785,10 @@ static const char * const ts_field_names[] = {
   [field_init] = "init",
   [field_interfaces] = "interfaces",
   [field_item] = "item",
-  [field_key] = "key",
   [field_label] = "label",
   [field_left] = "left",
   [field_message] = "message",
+  [field_method] = "method",
   [field_modifiers] = "modifiers",
   [field_module] = "module",
   [field_module_directives] = "module_directives",
@@ -2797,6 +2798,7 @@ static const char * const ts_field_names[] = {
   [field_operand] = "operand",
   [field_operator] = "operator",
   [field_package] = "package",
+  [field_parameter] = "parameter",
   [field_parameters] = "parameters",
   [field_parenthesized_expression] = "parenthesized_expression",
   [field_path] = "path",
@@ -3110,7 +3112,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_operand, 1},
     {field_operator, 0},
   [12] =
-    {field_name, 1},
+    {field_path, 1},
   [13] =
     {field_dimensions, 1, .inherited = true},
     {field_name, 1, .inherited = true},
@@ -3216,7 +3218,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_consequence, 2},
   [80] =
     {field_arguments, 2},
-    {field_name, 1},
+    {field_path, 1},
   [82] =
     {field_argument, 1},
   [83] =
@@ -3226,7 +3228,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_object, 0},
     {field_property, 2},
   [87] =
-    {field_name, 2},
+    {field_method, 2},
   [88] =
     {field_left, 0},
     {field_operator, 1},
@@ -3414,7 +3416,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_property, 3},
     {field_type_arguments, 2},
   [221] =
-    {field_name, 3},
+    {field_method, 3},
     {field_type_arguments, 2},
   [223] =
     {field_annotations, 2},
@@ -3719,7 +3721,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [446] =
     {field_body, 5},
   [447] =
-    {field_key, 0},
+    {field_parameter, 0},
     {field_value, 2},
   [449] =
     {field_element_value_pair, 1},

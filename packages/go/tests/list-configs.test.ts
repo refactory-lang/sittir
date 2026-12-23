@@ -39,7 +39,7 @@ describe.each(engines)("a group given under its own key, without a tag ($nodeSto
 		const group = { fieldDeclarations: [field] } as const;
 		expect(String(build.fieldDeclarationList({ fieldDeclarationListGroup: group }))).toBe(String(build.fieldDeclarationList(group)));
 		expect(String(build.structType({ fieldDeclarationListGroup: group }))).toBe('struct { i int }');
-		const specs = { importSpecs: [{ path: build.rawStringLiteral('fmt') }] } as const;
+		const specs = { importSpecs: [{ module: build.rawStringLiteral('fmt') }] } as const;
 		expect(String(build.importSpecList({ importSpecListGroup: specs }))).toBe(String(build.importSpecList(specs)));
 	});
 });

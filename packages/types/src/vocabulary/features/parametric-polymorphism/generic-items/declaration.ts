@@ -8,7 +8,6 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter<G>
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>
@@ -21,24 +20,10 @@ export namespace Declaration {
 			G,
 			K,
 			'typeParameters',
-			| V.Identifier.Metavariable<G>
 			| V.Declaration.TypeParameter<G>
 			| V.Declaration.TypeParameter.Lifetime<G>
 			| V.Declaration.TypeParameter.Value<G>
 		>[];
-	}
-	export namespace Extension {
-		export interface Conformance<G extends GrammarMap, K extends Under<'declaration.extension.conformance'> = 'declaration.extension.conformance'> {
-			readonly typeParameters?: Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Identifier.Metavariable<G>
-				| V.Declaration.TypeParameter<G>
-				| V.Declaration.TypeParameter.Lifetime<G>
-				| V.Declaration.TypeParameter.Value<G>
-			>[];
-		}
 	}
 	export namespace Type {
 		export namespace Interface {
@@ -47,7 +32,6 @@ export namespace Declaration {
 					G,
 					K,
 					'typeParameters',
-					| V.Identifier.Metavariable<G>
 					| V.Declaration.TypeParameter<G>
 					| V.Declaration.TypeParameter.Lifetime<G>
 					| V.Declaration.TypeParameter.Value<G>
@@ -60,7 +44,6 @@ export namespace Declaration {
 					G,
 					K,
 					'typeParameters',
-					| V.Identifier.Metavariable<G>
 					| V.Declaration.TypeParameter<G>
 					| V.Declaration.TypeParameter.Lifetime<G>
 					| V.Declaration.TypeParameter.Value<G>
@@ -72,7 +55,6 @@ export namespace Declaration {
 				G,
 				K,
 				'typeParameters',
-				| V.Identifier.Metavariable<G>
 				| V.Declaration.TypeParameter<G>
 				| V.Declaration.TypeParameter.Lifetime<G>
 				| V.Declaration.TypeParameter.Value<G>

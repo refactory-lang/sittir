@@ -13,9 +13,9 @@ interface FlagView extends Iterable<unknown> {
 }
 
 const SLOTS = Object.freeze({ 7: [['declarations', 0, undefined, '_declarations']], 42: [] }) as QuerySlots;
-const FLAGS = { queryFlags: { 42: { static: null } }, querySlotFlags: { 7: { declarations: { static: { kind: 42 } } } } };
+const FLAGS = { queryModifiers: { 42: { static: null } }, querySlotModifiers: { 7: { declarations: { static: { kind: 42 } } } } };
 
-describe("a flag that depends on the node's context", () => {
+describe("a modifier that depends on the node's context", () => {
 	it('is refused by name on the kind that declares it, before any walk', () => {
 		const { view, walks } = queryContext<FlagView>(SLOTS, undefined, FLAGS);
 		expect(() => [...view.ofType(42).where((c) => c.is('static'))]).toThrow("query: static on kind_42 depends on the node's context");

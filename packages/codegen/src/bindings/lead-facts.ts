@@ -3,6 +3,7 @@ import type { LeadMatch } from '@sittir/model/effects';
 import { bindFacts, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type SlotFact, type SlotModel } from './facts.ts';
 import { type SlotSelector } from '@sittir/model/node-model-portable';
 import { concreteKinds, formsOf, heldInto, heldSteps, holdsCapture, holdsContainer, reachedBy, shownSlots } from './routes.ts';
+import type { BoundNaming } from './vocabulary.ts';
 
 const selector = (kind: string, field: string | null = null): SlotSelector => ({
 	field,
@@ -241,7 +242,7 @@ function projectedSlots(facts: BindingFacts, variants: BindingFacts, effect: Lea
 		}
 		if (fact.owner in effect.variants) {
 			const copy = variants.slots[index]!;
-			const held = !((copy.route === 'rename' && copy.flag !== true) || copy.route === 'dropped') || holdsCapture(model, copy);
+			const held = !((copy.route === 'rename' && copy.modifier !== true) || copy.route === 'dropped') || holdsCapture(model, copy);
 			return [slotWithClaims(fact, indices, 'plain'), held ? slotWithClaims(copy, indices, 'head') : undefined].filter((slot) => slot !== undefined);
 		}
 		const unchanged = slotWithClaims(fact, indices, 'both');
@@ -249,8 +250,8 @@ function projectedSlots(facts: BindingFacts, variants: BindingFacts, effect: Lea
 	});
 }
 
-function projectLead(facts: BindingFacts, effect: LeadEffect, model: SlotModel, shortened: ReadonlySet<string>): BindingFacts {
-	const variants = bindFacts(facts, (kind) => effect.variants[kind] ?? kind, shortened);
+function projectLead(facts: BindingFacts, effect: LeadEffect, model: SlotModel, naming: BoundNaming): BindingFacts {
+	const variants = bindFacts(facts, (kind) => effect.variants[kind] ?? kind, naming);
 	const claims: ClaimFact[] = [];
 	const indices = new Map<number, ClaimIndices>();
 	const receiverClaims = new Set(
@@ -279,6 +280,6 @@ function projectLead(facts: BindingFacts, effect: LeadEffect, model: SlotModel, 
 	};
 }
 
-export function projectLeadFacts(facts: BindingFacts, effects: readonly LeadEffect[], model: SlotModel, shortened: ReadonlySet<string>): BindingFacts {
-	return effects.reduce((projected, effect) => projectLead(projected, effect, model, shortened), facts);
+export function projectLeadFacts(facts: BindingFacts, effects: readonly LeadEffect[], model: SlotModel, naming: BoundNaming): BindingFacts {
+	return effects.reduce((projected, effect) => projectLead(projected, effect, model, naming), facts);
 }

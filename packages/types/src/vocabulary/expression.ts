@@ -38,7 +38,7 @@ export namespace Expression {
 			// claimed by prt
 			readonly $path: K;
 			readonly left: Slot<G, K, 'left', V.Pattern.AnyWithExpression<G> | string>;
-			readonly right: Slot<G, K, 'right', V.Expression.Any<G> | V.Pattern.Tuple.Bare<G>>;
+			readonly right: Slot<G, K, 'right', V.Expression.Any<G> | V.Pattern.Expression.Collection.Tuple.Bare<G>>;
 		}
 		export namespace Compound {
 			export interface Add<G extends GrammarMap, K extends Under<'expression.assignment.compound.add'> = 'expression.assignment.compound.add'> extends SubKindOf<V.Expression.Assignment.Compound<G, K>> {
@@ -180,22 +180,27 @@ export namespace Expression {
 		// claimed by prt
 		readonly $path: K;
 		readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-		readonly function?: Slot<G, K, 'function', V.Expression.Any<G> | string>;
+		readonly callee?: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 	}
 	export namespace Call {
-		export interface Member<G extends GrammarMap, K extends Under<'expression.call.member'> = 'expression.call.member'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'function' | 'typeArguments'> {
+		export interface Member<G extends GrammarMap, K extends Under<'expression.call.member'> = 'expression.call.member'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'callee' | 'typeArguments'> {
 			// claimed by prt
 			readonly $path: K;
 			readonly arguments:
 				Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-			readonly function: Slot<G, K, 'function', V.Expression.Any<G> | string>;
+			readonly callee: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 		}
 	}
 	export namespace Collection {
 		export interface List<G extends GrammarMap, K extends Under<'expression.collection.list'> = 'expression.collection.list'> extends SubKindOf<V.Expression<G, K>> {
 			// claimed by prt
 			readonly $path: K;
-			readonly elements?: Slot<G, K, 'elements', V.Expression.AnyWithSpread<G> | gate.In<G, features.Elisions, null>>[];
+			readonly elements?: Slot<
+				G,
+				K,
+				'elements',
+				V.Expression.AnyWithSpread<G> | gate.In<G, features.Elisions, null> | gate.In<G, features.JavaExpressions, V.Attribute.Any<G>>
+			>[];
 		}
 	}
 	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> extends SubKindOf<V.Expression<G, K>> {
@@ -203,36 +208,7 @@ export namespace Expression {
 		readonly $path: K;
 		readonly body?: Slot<G, K, 'body', V.Expression.Any<G> | string>;
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-		readonly parameters?:
-			Slot<
-			G,
-			K,
-			'parameters',
-			| V.Identifier.Any<G>
-			| V.Pattern.Any<G>
-			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Defaulted<G>
-			| V.Declaration.Parameter.Private<G>
-			| V.Declaration.Parameter.Protected<G>
-			| V.Declaration.Parameter.Public<G>
-			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Typed<G>
-			| V.Declaration.Parameter.TypedDefault<G>
-		> | Slot<
-			G,
-			K,
-			'parameters',
-			| V.Identifier.Any<G>
-			| V.Pattern.Any<G>
-			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Defaulted<G>
-			| V.Declaration.Parameter.Private<G>
-			| V.Declaration.Parameter.Protected<G>
-			| V.Declaration.Parameter.Public<G>
-			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Typed<G>
-			| V.Declaration.Parameter.TypedDefault<G>
-		>[];
+		readonly parameters?: Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>> | Slot<G, K, 'parameters', V.Identifier.Any<G> | V.Declaration.Parameter.AnyWithPattern<G>>[];
 	}
 	export interface Member<G extends GrammarMap, K extends Under<'expression.member'> = 'expression.member'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt
@@ -257,7 +233,7 @@ export namespace Expression {
 	export interface Subscript<G extends GrammarMap, K extends Under<'expression.subscript'> = 'expression.subscript'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt
 		readonly $path: K;
-		readonly index?: Slot<G, K, 'index', V.Expression.Any<G>>;
+		readonly index?: Slot<G, K, 'index', V.Element.Spread<G> | V.Expression.Any<G>>;
 		readonly object: Slot<G, K, 'object', V.Expression.Any<G>>;
 	}
 	export interface Unary<G extends GrammarMap, K extends Under<'expression.unary'> = 'expression.unary'> extends SubKindOf<V.Expression<G, K>> {

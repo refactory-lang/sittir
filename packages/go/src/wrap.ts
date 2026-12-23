@@ -280,7 +280,7 @@ export function wrapImportSpec(data: T.ImportSpec, tree: TreeHandle): T.ImportSp
 		$type: TSKindId.ImportSpec as const,
 		$with: undefined as unknown as object,
 		name: O.objectImportSpec$name,
-		path: O.objectImportSpec$path,
+		module: O.objectImportSpec$module,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -297,7 +297,7 @@ export function wrapImportSpec(data: T.ImportSpec, tree: TreeHandle): T.ImportSp
 		[WITH]: wrapImportSpec$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: O.objectImportSpec$with$name, path: O.objectImportSpec$with$path, [RECEIVER]: node };
+	node.$with = { name: O.objectImportSpec$with$name, module: O.objectImportSpec$with$module, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpec.Parsed;
 }
@@ -312,10 +312,10 @@ function wrapImportSpec$with(node: Held, setter: string, args: readonly unknown[
 					wrapImportSpec({ ...$edited(data), _name: admitSlot(handle, TSKindId.ImportSpec, 'name', v) }, tree)
 				)
 			);
-		case 'path':
-			return applySetter(args, (v: NonNullable<T.ImportSpec['_path']>) =>
+		case 'module':
+			return applySetter(args, (v: NonNullable<T.ImportSpec['_module']>) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpec({ ...$edited(data), _path: admitSlot(handle, TSKindId.ImportSpec, 'path', v) }, tree)
+					wrapImportSpec({ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportSpec, 'module', v) }, tree)
 				)
 			);
 	}
@@ -7918,7 +7918,7 @@ function wrapSourceFileArm2$with(node: Held, setter: string, args: readonly unkn
 
 const wrapImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
-	content: 'path',
+	content: 'module',
 	decorations: [{ accessor: 'name', storage: '_name', many: false }]
 };
 function wrapImportSpecs$listRead(this: object): readonly unknown[] {
@@ -7999,7 +7999,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 				rebuilt(node, handle, () =>
 					elementsWith(
 						args,
-						{ slot: 'items', make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } },
+						{ slot: 'items', make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } },
 						(...v: NonEmptyArray<NonNullable<T.ImportSpecs['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
 							v[0] !== null &&
@@ -9426,7 +9426,7 @@ function wrapImportSpecListGroup$with(node: Held, setter: string, args: readonly
 									kind: TSKindId.ImportSpecs as const,
 									optional: false,
 									make: RAW.buildImportSpecs,
-									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'path' } }
+									element: { make: RAW.buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }
 								},
 								(v: NonNullable<T.ImportSpecListGroup['_import_specs']>) =>
 									wrapImportSpecListGroup(
@@ -11069,7 +11069,7 @@ function viewImportDeclaration(data: RecordPosition, tree: TreeHandle): T.Import
 function viewImportSpec$name(this: RecordHandle) {
 	return viewSlot<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier | undefined>(this, 2);
 }
-function viewImportSpec$path(this: RecordHandle) {
+function viewImportSpec$module(this: RecordHandle) {
 	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral>(this, 3);
 }
 function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Parsed {
@@ -11081,7 +11081,7 @@ function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Pa
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		name: viewImportSpec$name,
-		path: viewImportSpec$path,
+		module: viewImportSpec$module,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -11093,7 +11093,7 @@ function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, path: $with$path, [RECEIVER]: node };
+	node.$with = { name: $with$name, module: $with$module, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpec.Parsed;
 }
@@ -15092,7 +15092,7 @@ function viewImportSpecs$items(this: RecordHandle) {
 }
 const viewImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
-	content: 'path',
+	content: 'module',
 	decorations: [{ accessor: 'name', storage: '_name', many: false }]
 };
 function viewImportSpecs$listRead(this: object): readonly unknown[] {
@@ -16854,6 +16854,9 @@ function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown
 function $with$length(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.length'), _wrap, 'length', args);
 }
+function $with$module(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.module'), _wrap, 'module', args);
+}
 function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.name'), _wrap, 'name', args);
 }
@@ -16871,9 +16874,6 @@ function $with$package(this: Received<RecordPosition>, ...args: unknown[]): unkn
 }
 function $with$parameters(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.parameters'), _wrap, 'parameters', args);
-}
-function $with$path(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.path'), _wrap, 'path', args);
 }
 function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.prefix'), _wrap, 'prefix', args);

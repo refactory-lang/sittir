@@ -6980,8 +6980,8 @@ impl ::sittir_core::render::Render for MethodInvocationContentNodeSlotRecord<'_>
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = MethodReferenceNameNodeSlotRecord)]
-pub enum MethodReferenceNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = MethodReferenceMethodNodeSlotRecord)]
+pub enum MethodReferenceMethodNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::NEW_KEYWORD)]
@@ -6990,33 +6990,33 @@ pub enum MethodReferenceNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for MethodReferenceNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for MethodReferenceMethodNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            MethodReferenceNameNodeSlot::NewKeyword => Ok(()),
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.prepare(ctx),
+            MethodReferenceMethodNodeSlot::NewKeyword => Ok(()),
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.gap_edges(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.gap_edges(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.snapshot_edge(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            MethodReferenceNameNodeSlot::NewKeyword => None,
-            MethodReferenceNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            MethodReferenceMethodNodeSlot::Identifier(t) => t.source_coordinate(),
+            MethodReferenceMethodNodeSlot::NewKeyword => None,
+            MethodReferenceMethodNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -7027,7 +7027,7 @@ impl ::sittir_core::prepare::Prepare for MethodReferenceNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlot {
+impl ::sittir_core::view::KindOf for MethodReferenceMethodNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -7037,18 +7037,18 @@ impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for MethodReferenceNameNodeSlot {
+impl ::sittir_core::render::Render for MethodReferenceMethodNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MethodReferenceNameNodeSlot::Identifier(inner) => inner.render(w),
-            MethodReferenceNameNodeSlot::NewKeyword => render_new_keyword(w),
-            MethodReferenceNameNodeSlot::Verbatim(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlot::Identifier(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlot::NewKeyword => render_new_keyword(w),
+            MethodReferenceMethodNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for MethodReferenceMethodNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -7058,12 +7058,12 @@ impl ::sittir_core::view::KindOf for MethodReferenceNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for MethodReferenceNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for MethodReferenceMethodNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MethodReferenceNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            MethodReferenceNameNodeSlotRecord::NewKeyword => render_new_keyword(w),
-            MethodReferenceNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlotRecord::Identifier(inner) => inner.render(w),
+            MethodReferenceMethodNodeSlotRecord::NewKeyword => render_new_keyword(w),
+            MethodReferenceMethodNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -9211,8 +9211,8 @@ impl ::sittir_core::render::Render for ForStatementContentNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = MarkerAnnotationNameNodeSlotRecord)]
-pub enum MarkerAnnotationNameNodeSlot {
+#[node(choice, stamp = kind::decided_kind, view = MarkerAnnotationPathNodeSlotRecord)]
+pub enum MarkerAnnotationPathNodeSlot {
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::SCOPED_IDENTIFIER)]
@@ -9221,33 +9221,33 @@ pub enum MarkerAnnotationNameNodeSlot {
     Verbatim(VerbatimNode),
 }
 
-impl ::sittir_core::prepare::Prepare for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::prepare::Prepare for MarkerAnnotationPathNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.prepare(ctx),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.prepare(ctx),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.prepare(ctx),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.gap_edges(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.gap_edges(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.gap_edges(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.snapshot_edge(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.snapshot_edge(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(t) => t.source_coordinate(),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(t) => t.source_coordinate(),
-            MarkerAnnotationNameNodeSlot::Verbatim(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::Identifier(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(t) => t.source_coordinate(),
+            MarkerAnnotationPathNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -9258,7 +9258,7 @@ impl ::sittir_core::prepare::Prepare for MarkerAnnotationNameNodeSlot {
     }
 }
 
-impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::view::KindOf for MarkerAnnotationPathNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9268,18 +9268,18 @@ impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlot {
     }
 }
 
-impl ::sittir_core::render::Render for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::render::Render for MarkerAnnotationPathNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MarkerAnnotationNameNodeSlot::Identifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlot::ScopedIdentifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlot::Verbatim(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::Identifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::ScopedIdentifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlotRecord<'_> {
+impl ::sittir_core::view::KindOf for MarkerAnnotationPathNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
             Self::Identifier(inner) => inner.kind_in(kinds),
@@ -9289,12 +9289,12 @@ impl ::sittir_core::view::KindOf for MarkerAnnotationNameNodeSlotRecord<'_> {
     }
 }
 
-impl ::sittir_core::render::Render for MarkerAnnotationNameNodeSlotRecord<'_> {
+impl ::sittir_core::render::Render for MarkerAnnotationPathNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            MarkerAnnotationNameNodeSlotRecord::Identifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlotRecord::ScopedIdentifier(inner) => inner.render(w),
-            MarkerAnnotationNameNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::Identifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::ScopedIdentifier(inner) => inner.render(w),
+            MarkerAnnotationPathNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -15518,7 +15518,7 @@ fn prepare_argument_list<N: ArgumentListPrepare + ?Sized>(node: &mut N, overlay:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METHOD_REFERENCE, layout = [kind::COLON_COLON], words = 5, order = [content, type_arguments, name], edges = ([slot(content)], [slot(name)]), fields = MethodReferenceFields, prepare = MethodReferencePrepare, view = MethodReferenceNodeRecord, prepare_fn = prepare_method_reference)]
+#[node(kind = kind::METHOD_REFERENCE, layout = [kind::COLON_COLON], words = 5, order = [content, type_arguments, method], edges = ([slot(content)], [slot(method)]), fields = MethodReferenceFields, prepare = MethodReferencePrepare, view = MethodReferenceNodeRecord, prepare_fn = prepare_method_reference)]
 pub struct MethodReferenceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -15531,9 +15531,9 @@ pub struct MethodReferenceNode {
     #[wire(key = "_type_arguments")]
     #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 4)]
-    pub name: ::sittir_core::SlotValue<MethodReferenceNameNodeSlot>,
+    #[wire(key = "_method")]
+    #[slot(field = field::METHOD, word = 4)]
+    pub method: ::sittir_core::SlotValue<MethodReferenceMethodNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for MethodReferenceNode {
@@ -15596,7 +15596,7 @@ fn prepare_method_reference<N: MethodReferencePrepare + ?Sized>(node: &mut N, ov
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(194), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.method, overlay, ctx)?;
     Ok(())
 }
 
@@ -18582,16 +18582,16 @@ fn prepare_enhanced_for_statement<N: EnhancedForStatementPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::MARKER_ANNOTATION, layout = [kind::AT], words = 3, order = [name], edges = ([token(kind::AT)], [slot(name)]), fields = MarkerAnnotationFields, prepare = MarkerAnnotationPrepare, view = MarkerAnnotationNodeRecord, prepare_fn = prepare_marker_annotation)]
+#[node(kind = kind::MARKER_ANNOTATION, layout = [kind::AT], words = 3, order = [path], edges = ([token(kind::AT)], [slot(path)]), fields = MarkerAnnotationFields, prepare = MarkerAnnotationPrepare, view = MarkerAnnotationNodeRecord, prepare_fn = prepare_marker_annotation)]
 pub struct MarkerAnnotationNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2)]
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for MarkerAnnotationNode {
@@ -18652,21 +18652,21 @@ fn prepare_marker_annotation<N: MarkerAnnotationPrepare + ?Sized>(node: &mut N, 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(235), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ANNOTATION, layout = [kind::AT], words = 4, order = [name, arguments], edges = ([token(kind::AT)], [slot(arguments)]), fields = AnnotationFields, prepare = AnnotationPrepare, view = AnnotationNodeRecord, prepare_fn = prepare_annotation)]
+#[node(kind = kind::ANNOTATION, layout = [kind::AT], words = 4, order = [path, arguments], edges = ([token(kind::AT)], [slot(arguments)]), fields = AnnotationFields, prepare = AnnotationPrepare, view = AnnotationNodeRecord, prepare_fn = prepare_annotation)]
 pub struct AnnotationNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    #[wire(key = "_path")]
+    #[slot(field = field::PATH, word = 2)]
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_arguments")]
     #[slot(field = field::ARGUMENTS, word = 3)]
     pub arguments: ::sittir_core::SlotValue<AnnotationArgumentListNode>,
@@ -18730,7 +18730,7 @@ fn prepare_annotation<N: AnnotationPrepare + ?Sized>(node: &mut N, overlay: &mut
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(236), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.path, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.arguments, overlay, ctx)?;
     Ok(())
 }
@@ -18819,16 +18819,16 @@ fn prepare_annotation_argument_list<N: AnnotationArgumentListPrepare + ?Sized>(n
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, order = [key, value], edges = ([slot(key)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
+#[node(kind = kind::ELEMENT_VALUE_PAIR, layout = [kind::EQ], words = 4, order = [parameter, value], edges = ([slot(parameter)], [slot(value)]), fields = ElementValuePairFields, prepare = ElementValuePairPrepare, view = ElementValuePairNodeRecord, prepare_fn = prepare_element_value_pair)]
 pub struct ElementValuePairNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2)]
-    pub key: ::sittir_core::SlotValue<IdentifierNode>,
+    #[wire(key = "_parameter")]
+    #[slot(field = field::PARAMETER, word = 2)]
+    pub parameter: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
     #[slot(field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<ElementValuePairValueNodeSlot>,
@@ -18892,7 +18892,7 @@ fn prepare_element_value_pair<N: ElementValuePairPrepare + ?Sized>(node: &mut N,
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(238), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.key, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameter, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
 }
@@ -18988,7 +18988,7 @@ pub struct ModuleDeclarationNode {
     pub reflective: bool,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 4)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub name: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_body")]
     #[slot(field = field::BODY, word = 5)]
     pub body: ::sittir_core::SlotValue<ModuleBodyNode>,
@@ -19156,7 +19156,7 @@ pub struct RequiresModuleDirectiveNode {
     pub modifiers: Vec<::sittir_core::SlotValue<RequiresModifierEnum>>,
     #[wire(key = "_module")]
     #[slot(field = field::MODULE, word = 3)]
-    pub module: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub module: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modifiers_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_REQUIRES_MODULE_DIRECTIVE_MODIFIERS_SEPARATOR_SPACE)]
     pub modifiers_separator_space: Option<KindId>,
@@ -19275,10 +19275,10 @@ pub struct ExportsModuleDirectiveNode {
     height: u16,
     #[wire(key = "_package")]
     #[slot(field = field::PACKAGE, word = 2)]
-    pub package: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub package: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modules")]
     #[slot(field = field::MODULES, separator = kind::COMMA, word = 3, run, seated)]
-    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_modules_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE)]
     pub modules_separator_space_before: Option<KindId>,
@@ -19362,10 +19362,10 @@ pub struct OpensModuleDirectiveNode {
     height: u16,
     #[wire(key = "_package")]
     #[slot(field = field::PACKAGE, word = 2)]
-    pub package: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub package: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_modules")]
     #[slot(field = field::MODULES, separator = kind::COMMA, word = 3, run, seated)]
-    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub modules: Vec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_modules_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE)]
     pub modules_separator_space_before: Option<KindId>,
@@ -19449,7 +19449,7 @@ pub struct UsesModuleDirectiveNode {
     height: u16,
     #[wire(key = "_type")]
     #[slot(field = field::TYPE, word = 2)]
-    pub type_: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub type_: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for UsesModuleDirectiveNode {
@@ -19524,10 +19524,10 @@ pub struct ProvidesModuleDirectiveNode {
     height: u16,
     #[wire(key = "_provided")]
     #[slot(field = field::PROVIDED, word = 2)]
-    pub provided: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub provided: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_provider")]
     #[slot(field = field::PROVIDER, separator = kind::COMMA, word = 3, run, seated)]
-    pub provider: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>>,
+    pub provider: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_provider_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_SEPARATOR_SPACE_BEFORE)]
     pub provider_separator_space_before: Option<KindId>,
@@ -19614,7 +19614,7 @@ pub struct PackageDeclarationNode {
     pub annotations: Vec<::sittir_core::SlotValue<ArrayCreationExpressionAnnotationsNodeSlot>>,
     #[wire(key = "_name")]
     #[slot(word = 3)]
-    pub name: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub name: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
     #[wire(key = "_annotations_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_PACKAGE_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE)]
     pub annotations_separator_space: Option<KindId>,
@@ -19773,7 +19773,7 @@ pub struct AsteriskNode {
     height: u16,
     #[wire(key = "_path")]
     #[slot(field = field::PATH, word = 2)]
-    pub path: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub path: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for AsteriskNode {
@@ -21335,7 +21335,7 @@ pub struct ScopedIdentifierNode {
     height: u16,
     #[wire(key = "_scope")]
     #[slot(field = field::SCOPE, word = 2)]
-    pub scope: ::sittir_core::SlotValue<Box<MarkerAnnotationNameNodeSlot>>,
+    pub scope: ::sittir_core::SlotValue<Box<MarkerAnnotationPathNodeSlot>>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
@@ -26340,7 +26340,7 @@ pub struct QualifiedSuperNode {
     height: u16,
     #[wire(key = "_object")]
     #[slot(field = field::OBJECT, word = 2)]
-    pub object: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub object: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for QualifiedSuperNode {
@@ -26415,7 +26415,7 @@ pub struct QualifiedThisNode {
     height: u16,
     #[wire(key = "_object")]
     #[slot(field = field::OBJECT, word = 2)]
-    pub object: ::sittir_core::SlotValue<MarkerAnnotationNameNodeSlot>,
+    pub object: ::sittir_core::SlotValue<MarkerAnnotationPathNodeSlot>,
 }
 
 impl ::sittir_core::view::KindOf for QualifiedThisNode {
@@ -32422,7 +32422,7 @@ impl ::sittir_core::prepare::SeatTarget for ForStatementContentNodeSlot {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for MarkerAnnotationNameNodeSlot {
+impl ::sittir_core::prepare::SeatTarget for MarkerAnnotationPathNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
             Self::ScopedIdentifier(t) => t.seat_target(table, ctx),
@@ -32820,7 +32820,7 @@ fn render_program<N: ProgramFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.toplevel_statements_separator_space(), site: Some(options::SITE_PROGRAM_TOPLEVEL_STATEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_PROGRAM_TOPLEVEL_STATEMENTS_START),
         tail: Some(options::SITE_PROGRAM_TOPLEVEL_STATEMENTS_END),
@@ -32926,7 +32926,7 @@ fn render_cast_expression<N: CastExpressionFields + ?Sized>(node: &N, w: &mut dy
         token: "&",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_CAST_EXPRESSION_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_CAST_EXPRESSION_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CAST_EXPRESSION_TYPE_START),
         tail: Some(options::SITE_CAST_EXPRESSION_TYPE_END),
@@ -33011,7 +33011,7 @@ fn render_inferred_parameters<N: InferredParametersFields + ?Sized>(node: &N, w:
         token: ",",
         before: SeparatorSpacing { stamped: node.element_separator_space_before(), site: Some(options::SITE_INFERRED_PARAMETERS_ELEMENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.element_separator_space_after(), site: Some(options::SITE_INFERRED_PARAMETERS_ELEMENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_INFERRED_PARAMETERS_ELEMENT_START),
         tail: Some(options::SITE_INFERRED_PARAMETERS_ELEMENT_END),
@@ -33067,7 +33067,7 @@ fn render_array_creation_expression<N: ArrayCreationExpressionFields + ?Sized>(n
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ANNOTATIONS_START),
         tail: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ANNOTATIONS_END),
@@ -33093,7 +33093,7 @@ fn render_dimensions_expr<N: DimensionsExprFields + ?Sized>(node: &N, w: &mut dy
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_DIMENSIONS_EXPR_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_DIMENSIONS_EXPR_ANNOTATIONS_START),
         tail: Some(options::SITE_DIMENSIONS_EXPR_ANNOTATIONS_END),
@@ -33153,7 +33153,7 @@ fn render_unqualified_object_creation_expression<N: UnqualifiedObjectCreationExp
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_START),
         tail: Some(options::SITE__UNQUALIFIED_OBJECT_CREATION_EXPRESSION_ANNOTATIONS_END),
@@ -33235,7 +33235,7 @@ fn render_argument_list<N: ArgumentListFields + ?Sized>(node: &N, w: &mut dyn ::
         token: ",",
         before: SeparatorSpacing { stamped: node.expression_separator_space_before(), site: Some(options::SITE_ARGUMENT_LIST_EXPRESSION_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.expression_separator_space_after(), site: Some(options::SITE_ARGUMENT_LIST_EXPRESSION_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ARGUMENT_LIST_EXPRESSION_START),
         tail: Some(options::SITE_ARGUMENT_LIST_EXPRESSION_END),
@@ -33256,7 +33256,7 @@ fn render_argument_list<N: ArgumentListFields + ?Sized>(node: &N, w: &mut dyn ::
 
 fn render_method_reference<N: MethodReferenceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let content = node.content();
-    let name = node.name();
+    let method = node.method();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
@@ -33264,8 +33264,8 @@ fn render_method_reference<N: MethodReferenceFields + ?Sized>(node: &N, w: &mut 
     w.text("::")?;
     w.site_at(options::SITE_METHOD_REFERENCE_COLON_COLON_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
-    if name.kind_in(&*w, &[::sittir_core::types::KindId(57)]) { w.site_at(options::SITE_METHOD_REFERENCE_NEW_KEYWORD_BEFORE); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    if method.kind_in(&*w, &[::sittir_core::types::KindId(57)]) { w.site_at(options::SITE_METHOD_REFERENCE_NEW_KEYWORD_BEFORE); }
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_method", ::sittir_core::types::ItemIndex(0), w, |w| method.render(w))?;
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
@@ -33277,7 +33277,7 @@ fn render_type_arguments<N: TypeArgumentsFields + ?Sized>(node: &N, w: &mut dyn 
         token: ",",
         before: SeparatorSpacing { stamped: node.element_separator_space_before(), site: Some(options::SITE_TYPE_ARGUMENTS_ELEMENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.element_separator_space_after(), site: Some(options::SITE_TYPE_ARGUMENTS_ELEMENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_ARGUMENTS_ELEMENT_START),
         tail: Some(options::SITE_TYPE_ARGUMENTS_ELEMENT_END),
@@ -33302,7 +33302,7 @@ fn render_wildcard<N: WildcardFields + ?Sized>(node: &N, w: &mut dyn ::sittir_co
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_WILDCARD_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_WILDCARD_ANNOTATIONS_START),
         tail: Some(options::SITE_WILDCARD_ANNOTATIONS_END),
@@ -33337,7 +33337,7 @@ fn render_dimensions<N: DimensionsFields + ?Sized>(node: &N, w: &mut dyn ::sitti
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_DIMENSIONS_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_DIMENSIONS_ANNOTATIONS_START),
         tail: Some(options::SITE_DIMENSIONS_ANNOTATIONS_END),
@@ -33374,7 +33374,7 @@ fn render_switch_block<N: SwitchBlockFields + ?Sized>(node: &N, w: &mut dyn ::si
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.content_separator_space(), site: Some(options::SITE_SWITCH_BLOCK_CONTENT_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -33398,7 +33398,7 @@ fn render_switch_block_statement_group<N: SwitchBlockStatementGroupFields + ?Siz
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.statements_separator_space(), site: Some(options::SITE_SWITCH_BLOCK_STATEMENT_GROUP_STATEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -33411,7 +33411,7 @@ fn render_switch_block_statement_group<N: SwitchBlockStatementGroupFields + ?Siz
         token: ":",
         before: SeparatorSpacing { stamped: node.switch_label_separator_space_before(), site: Some(options::SITE_SWITCH_BLOCK_STATEMENT_GROUP_SWITCH_LABEL_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.switch_label_separator_space_after(), site: Some(options::SITE_SWITCH_BLOCK_STATEMENT_GROUP_SWITCH_LABEL_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::Always,
         head: None,
         tail: None,
@@ -33484,7 +33484,7 @@ fn render_record_pattern_body<N: RecordPatternBodyFields + ?Sized>(node: &N, w: 
         token: ",",
         before: SeparatorSpacing { stamped: node.element_separator_space_before(), site: Some(options::SITE_RECORD_PATTERN_BODY_ELEMENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.element_separator_space_after(), site: Some(options::SITE_RECORD_PATTERN_BODY_ELEMENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_RECORD_PATTERN_BODY_ELEMENT_START),
         tail: Some(options::SITE_RECORD_PATTERN_BODY_ELEMENT_END),
@@ -33526,7 +33526,7 @@ fn render_block<N: BlockFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::re
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.statements_separator_space(), site: Some(options::SITE_BLOCK_STATEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_BLOCK_STATEMENTS_START),
         tail: Some(options::SITE_BLOCK_STATEMENTS_END),
@@ -33719,7 +33719,7 @@ fn render_catch_type<N: CatchTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir
         token: "|",
         before: SeparatorSpacing { stamped: node.unannotated_type_separator_space_before(), site: Some(options::SITE_CATCH_TYPE_UNANNOTATED_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.unannotated_type_separator_space_after(), site: Some(options::SITE_CATCH_TYPE_UNANNOTATED_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CATCH_TYPE_UNANNOTATED_TYPE_START),
         tail: Some(options::SITE_CATCH_TYPE_UNANNOTATED_TYPE_END),
@@ -33750,7 +33750,7 @@ fn render_try_with_resources_statement<N: TryWithResourcesStatementFields + ?Siz
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.catch_clause_separator_space(), site: Some(options::SITE_TRY_WITH_RESOURCES_STATEMENT_CATCH_CLAUSE_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TRY_WITH_RESOURCES_STATEMENT_CATCH_CLAUSE_START),
         tail: Some(options::SITE_TRY_WITH_RESOURCES_STATEMENT_CATCH_CLAUSE_END),
@@ -33832,7 +33832,7 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
         token: ",",
         before: SeparatorSpacing { stamped: node.update_separator_space_before(), site: Some(options::SITE_FOR_STATEMENT_UPDATE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.update_separator_space_after(), site: Some(options::SITE_FOR_STATEMENT_UPDATE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FOR_STATEMENT_UPDATE_START),
         tail: Some(options::SITE_FOR_STATEMENT_UPDATE_END),
@@ -33895,22 +33895,22 @@ fn render_enhanced_for_statement<N: EnhancedForStatementFields + ?Sized>(node: &
 }
 
 fn render_marker_annotation<N: MarkerAnnotationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let name = node.name();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(235), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_MARKER_ANNOTATION_AT_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     w.edge(::sittir_core::types::KindId(235), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
 fn render_annotation<N: AnnotationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let arguments = node.arguments();
-    let name = node.name();
+    let path = node.path();
     w.edge(::sittir_core::types::KindId(236), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("@")?;
     w.site_at(options::SITE_ANNOTATION_AT_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_path", ::sittir_core::types::ItemIndex(0), w, |w| path.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.edge(::sittir_core::types::KindId(236), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -33923,7 +33923,7 @@ fn render_annotation_argument_list<N: AnnotationArgumentListFields + ?Sized>(nod
         token: ",",
         before: SeparatorSpacing { stamped: node.content_separator_space_before(), site: Some(options::SITE_ANNOTATION_ARGUMENT_LIST_CONTENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.content_separator_space_after(), site: Some(options::SITE_ANNOTATION_ARGUMENT_LIST_CONTENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ANNOTATION_ARGUMENT_LIST_CONTENT_START),
         tail: Some(options::SITE_ANNOTATION_ARGUMENT_LIST_CONTENT_END),
@@ -33942,10 +33942,10 @@ fn render_annotation_argument_list<N: AnnotationArgumentListFields + ?Sized>(nod
 }
 
 fn render_element_value_pair<N: ElementValuePairFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let key = node.key();
+    let parameter = node.parameter();
     let value = node.value();
     w.edge(::sittir_core::types::KindId(238), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_key", ::sittir_core::types::ItemIndex(0), w, |w| key.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameter", ::sittir_core::types::ItemIndex(0), w, |w| parameter.render(w))?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ELEMENT_VALUE_PAIR_EQ_AFTER);
@@ -33976,7 +33976,7 @@ fn render_module_declaration<N: ModuleDeclarationFields + ?Sized>(node: &N, w: &
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_MODULE_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_MODULE_DECLARATION_ANNOTATIONS_START),
         tail: Some(options::SITE_MODULE_DECLARATION_ANNOTATIONS_END),
@@ -34009,7 +34009,7 @@ fn render_module_body<N: ModuleBodyFields + ?Sized>(node: &N, w: &mut dyn ::sitt
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.module_directives_separator_space(), site: Some(options::SITE_MODULE_BODY_MODULE_DIRECTIVES_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_MODULE_BODY_MODULE_DIRECTIVES_START),
         tail: Some(options::SITE_MODULE_BODY_MODULE_DIRECTIVES_END),
@@ -34034,7 +34034,7 @@ fn render_requires_module_directive<N: RequiresModuleDirectiveFields + ?Sized>(n
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.modifiers_separator_space(), site: Some(options::SITE_REQUIRES_MODULE_DIRECTIVE_MODIFIERS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_REQUIRES_MODULE_DIRECTIVE_MODIFIERS_START),
         tail: Some(options::SITE_REQUIRES_MODULE_DIRECTIVE_MODIFIERS_END),
@@ -34064,7 +34064,7 @@ fn render_exports_module_directive<N: ExportsModuleDirectiveFields + ?Sized>(nod
         token: ",",
         before: SeparatorSpacing { stamped: node.modules_separator_space_before(), site: Some(options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.modules_separator_space_after(), site: Some(options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_START),
         tail: Some(options::SITE_EXPORTS_MODULE_DIRECTIVE_MODULES_END),
@@ -34095,7 +34095,7 @@ fn render_opens_module_directive<N: OpensModuleDirectiveFields + ?Sized>(node: &
         token: ",",
         before: SeparatorSpacing { stamped: node.modules_separator_space_before(), site: Some(options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.modules_separator_space_after(), site: Some(options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_START),
         tail: Some(options::SITE_OPENS_MODULE_DIRECTIVE_MODULES_END),
@@ -34139,7 +34139,7 @@ fn render_provides_module_directive<N: ProvidesModuleDirectiveFields + ?Sized>(n
         token: ",",
         before: SeparatorSpacing { stamped: node.provider_separator_space_before(), site: Some(options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.provider_separator_space_after(), site: Some(options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_START),
         tail: Some(options::SITE_PROVIDES_MODULE_DIRECTIVE_PROVIDER_END),
@@ -34167,7 +34167,7 @@ fn render_package_declaration<N: PackageDeclarationFields + ?Sized>(node: &N, w:
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_PACKAGE_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_PACKAGE_DECLARATION_ANNOTATIONS_START),
         tail: Some(options::SITE_PACKAGE_DECLARATION_ANNOTATIONS_END),
@@ -34257,7 +34257,7 @@ fn render_enum_body_declarations<N: EnumBodyDeclarationsFields + ?Sized>(node: &
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.class_body_declarations_separator_space(), site: Some(options::SITE_ENUM_BODY_DECLARATIONS_CLASS_BODY_DECLARATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ENUM_BODY_DECLARATIONS_CLASS_BODY_DECLARATIONS_START),
         tail: Some(options::SITE_ENUM_BODY_DECLARATIONS_CLASS_BODY_DECLARATIONS_END),
@@ -34316,7 +34316,7 @@ fn render_modifiers<N: ModifiersFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_MODIFIERS_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_MODIFIERS_ELEMENTS_START),
         tail: Some(options::SITE_MODIFIERS_ELEMENTS_END),
@@ -34336,7 +34336,7 @@ fn render_type_parameters<N: TypeParametersFields + ?Sized>(node: &N, w: &mut dy
         token: ",",
         before: SeparatorSpacing { stamped: node.type_parameter_separator_space_before(), site: Some(options::SITE_TYPE_PARAMETERS_TYPE_PARAMETER_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_parameter_separator_space_after(), site: Some(options::SITE_TYPE_PARAMETERS_TYPE_PARAMETER_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_PARAMETERS_TYPE_PARAMETER_START),
         tail: Some(options::SITE_TYPE_PARAMETERS_TYPE_PARAMETER_END),
@@ -34360,7 +34360,7 @@ fn render_type_parameter<N: TypeParameterFields + ?Sized>(node: &N, w: &mut dyn 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_TYPE_PARAMETER_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_PARAMETER_ANNOTATIONS_START),
         tail: Some(options::SITE_TYPE_PARAMETER_ANNOTATIONS_END),
@@ -34384,7 +34384,7 @@ fn render_type_bound<N: TypeBoundFields + ?Sized>(node: &N, w: &mut dyn ::sittir
         token: "&",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_TYPE_BOUND_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_TYPE_BOUND_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_BOUND_TYPE_START),
         tail: Some(options::SITE_TYPE_BOUND_TYPE_END),
@@ -34426,7 +34426,7 @@ fn render_type_list<N: TypeListFields + ?Sized>(node: &N, w: &mut dyn ::sittir_c
         token: ",",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_TYPE_LIST_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_TYPE_LIST_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TYPE_LIST_TYPE_START),
         tail: Some(options::SITE_TYPE_LIST_TYPE_END),
@@ -34456,7 +34456,7 @@ fn render_class_body<N: ClassBodyFields + ?Sized>(node: &N, w: &mut dyn ::sittir
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.class_body_declarations_separator_space(), site: Some(options::SITE_CLASS_BODY_CLASS_BODY_DECLARATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CLASS_BODY_CLASS_BODY_DECLARATIONS_START),
         tail: Some(options::SITE_CLASS_BODY_CLASS_BODY_DECLARATIONS_END),
@@ -34510,7 +34510,7 @@ fn render_constructor_body<N: ConstructorBodyFields + ?Sized>(node: &N, w: &mut 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.statements_separator_space(), site: Some(options::SITE_CONSTRUCTOR_BODY_STATEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CONSTRUCTOR_BODY_STATEMENTS_START),
         tail: Some(options::SITE_CONSTRUCTOR_BODY_STATEMENTS_END),
@@ -34563,7 +34563,7 @@ fn render_field_declaration<N: FieldDeclarationFields + ?Sized>(node: &N, w: &mu
         token: ",",
         before: SeparatorSpacing { stamped: node.declarator_separator_space_before(), site: Some(options::SITE_FIELD_DECLARATION_DECLARATOR_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.declarator_separator_space_after(), site: Some(options::SITE_FIELD_DECLARATION_DECLARATOR_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FIELD_DECLARATION_DECLARATOR_START),
         tail: Some(options::SITE_FIELD_DECLARATION_DECLARATOR_END),
@@ -34625,7 +34625,7 @@ fn render_annotation_type_body<N: AnnotationTypeBodyFields + ?Sized>(node: &N, w
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_ANNOTATION_TYPE_BODY_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ANNOTATION_TYPE_BODY_ELEMENTS_START),
         tail: Some(options::SITE_ANNOTATION_TYPE_BODY_ELEMENTS_END),
@@ -34711,7 +34711,7 @@ fn render_interface_body<N: InterfaceBodyFields + ?Sized>(node: &N, w: &mut dyn 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.elements_separator_space(), site: Some(options::SITE_INTERFACE_BODY_ELEMENTS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_INTERFACE_BODY_ELEMENTS_START),
         tail: Some(options::SITE_INTERFACE_BODY_ELEMENTS_END),
@@ -34736,7 +34736,7 @@ fn render_constant_declaration<N: ConstantDeclarationFields + ?Sized>(node: &N, 
         token: ",",
         before: SeparatorSpacing { stamped: node.declarator_separator_space_before(), site: Some(options::SITE_CONSTANT_DECLARATION_DECLARATOR_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.declarator_separator_space_after(), site: Some(options::SITE_CONSTANT_DECLARATION_DECLARATOR_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_CONSTANT_DECLARATION_DECLARATOR_START),
         tail: Some(options::SITE_CONSTANT_DECLARATION_DECLARATOR_END),
@@ -34794,7 +34794,7 @@ fn render_annotated_type<N: AnnotatedTypeFields + ?Sized>(node: &N, w: &mut dyn 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_ANNOTATED_TYPE_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ANNOTATED_TYPE_ANNOTATIONS_START),
         tail: Some(options::SITE_ANNOTATED_TYPE_ANNOTATIONS_END),
@@ -34816,7 +34816,7 @@ fn render_scoped_type_identifier<N: ScopedTypeIdentifierFields + ?Sized>(node: &
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_SCOPED_TYPE_IDENTIFIER_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SCOPED_TYPE_IDENTIFIER_ANNOTATIONS_START),
         tail: Some(options::SITE_SCOPED_TYPE_IDENTIFIER_ANNOTATIONS_END),
@@ -34885,7 +34885,7 @@ fn render_receiver_parameter<N: ReceiverParameterFields + ?Sized>(node: &N, w: &
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_RECEIVER_PARAMETER_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -34898,7 +34898,7 @@ fn render_receiver_parameter<N: ReceiverParameterFields + ?Sized>(node: &N, w: &
         token: ".",
         before: SeparatorSpacing { stamped: node.identifier_separator_space_before(), site: Some(options::SITE_RECEIVER_PARAMETER_IDENTIFIER_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.identifier_separator_space_after(), site: Some(options::SITE_RECEIVER_PARAMETER_IDENTIFIER_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::Always,
         head: None,
         tail: None,
@@ -34923,7 +34923,7 @@ fn render_spread_parameter<N: SpreadParameterFields + ?Sized>(node: &N, w: &mut 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_SPREAD_PARAMETER_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SPREAD_PARAMETER_ANNOTATIONS_START),
         tail: Some(options::SITE_SPREAD_PARAMETER_ANNOTATIONS_END),
@@ -34952,7 +34952,7 @@ fn render_throws<N: ThrowsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::
         token: ",",
         before: SeparatorSpacing { stamped: node.type_separator_space_before(), site: Some(options::SITE_THROWS_TYPE_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.type_separator_space_after(), site: Some(options::SITE_THROWS_TYPE_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_THROWS_TYPE_START),
         tail: Some(options::SITE_THROWS_TYPE_END),
@@ -34974,7 +34974,7 @@ fn render_local_variable_declaration<N: LocalVariableDeclarationFields + ?Sized>
         token: ",",
         before: SeparatorSpacing { stamped: node.declarator_separator_space_before(), site: Some(options::SITE_LOCAL_VARIABLE_DECLARATION_DECLARATOR_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.declarator_separator_space_after(), site: Some(options::SITE_LOCAL_VARIABLE_DECLARATION_DECLARATOR_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_LOCAL_VARIABLE_DECLARATION_DECLARATOR_START),
         tail: Some(options::SITE_LOCAL_VARIABLE_DECLARATION_DECLARATOR_END),
@@ -35000,7 +35000,7 @@ fn render_method_declaration<N: MethodDeclarationFields + ?Sized>(node: &N, w: &
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_METHOD_DECLARATION_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_METHOD_DECLARATION_ANNOTATIONS_START),
         tail: Some(options::SITE_METHOD_DECLARATION_ANNOTATIONS_END),
@@ -35196,7 +35196,7 @@ fn render_array_creation_expression_arm1<N: ArrayCreationExpressionArm1Fields + 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.dimensions_separator_space(), site: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ARM1_DIMENSIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ARM1_DIMENSIONS_START),
         tail: Some(options::SITE_ARRAY_CREATION_EXPRESSION_ARM1_DIMENSIONS_END),
@@ -35226,7 +35226,7 @@ fn render_resources<N: ResourcesFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
         token: ";",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_RESOURCES_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_RESOURCES_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_RESOURCES_ITEM_START),
         tail: Some(options::SITE_RESOURCES_ITEM_END),
@@ -35246,7 +35246,7 @@ fn render_element_values<N: ElementValuesFields + ?Sized>(node: &N, w: &mut dyn 
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_ELEMENT_VALUES_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_ELEMENT_VALUES_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_ELEMENT_VALUES_ITEM_START),
         tail: Some(options::SITE_ELEMENT_VALUES_ITEM_END),
@@ -35267,7 +35267,7 @@ fn render_enum_constants<N: EnumConstantsFields + ?Sized>(node: &N, w: &mut dyn 
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_ENUM_CONSTANTS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_ENUM_CONSTANTS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_ENUM_CONSTANTS_ITEM_START),
         tail: Some(options::SITE_ENUM_CONSTANTS_ITEM_END),
@@ -35312,7 +35312,7 @@ fn render_variable_initializers<N: VariableInitializersFields + ?Sized>(node: &N
         token: ",",
         before: SeparatorSpacing { stamped: node.item_separator_space_before(), site: Some(options::SITE_VARIABLE_INITIALIZERS_ITEM_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.item_separator_space_after(), site: Some(options::SITE_VARIABLE_INITIALIZERS_ITEM_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::of(node.delimiter()),
         head: Some(options::SITE_VARIABLE_INITIALIZERS_ITEM_START),
         tail: Some(options::SITE_VARIABLE_INITIALIZERS_ITEM_END),
@@ -35349,7 +35349,7 @@ fn render_object_creation_expression_arm<N: ObjectCreationExpressionArmFields + 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.annotations_separator_space(), site: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_START),
         tail: Some(options::SITE_OBJECT_CREATION_EXPRESSION_ARM_ANNOTATIONS_END),
@@ -35409,7 +35409,7 @@ fn render_switch_label_arm<N: SwitchLabelArmFields + ?Sized>(node: &N, w: &mut d
         token: ",",
         before: SeparatorSpacing { stamped: node.content_separator_space_before(), site: Some(options::SITE_SWITCH_LABEL_ARM_CONTENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.content_separator_space_after(), site: Some(options::SITE_SWITCH_LABEL_ARM_CONTENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_SWITCH_LABEL_ARM_CONTENT_START),
         tail: Some(options::SITE_SWITCH_LABEL_ARM_CONTENT_END),
@@ -35483,7 +35483,7 @@ fn render_for_statement_arm<N: ForStatementArmFields + ?Sized>(node: &N, w: &mut
         token: ",",
         before: SeparatorSpacing { stamped: node.init_separator_space_before(), site: Some(options::SITE_FOR_STATEMENT_ARM_INIT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.init_separator_space_after(), site: Some(options::SITE_FOR_STATEMENT_ARM_INIT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FOR_STATEMENT_ARM_INIT_START),
         tail: Some(options::SITE_FOR_STATEMENT_ARM_INIT_END),
@@ -35549,7 +35549,7 @@ fn render_formal_parameters_list<N: FormalParametersListFields + ?Sized>(node: &
         token: ",",
         before: SeparatorSpacing { stamped: node.element_separator_space_before(), site: Some(options::SITE_FORMAL_PARAMETERS_LIST_ELEMENT_SEPARATOR_SPACE_BEFORE) },
         after: SeparatorSpacing { stamped: node.element_separator_space_after(), site: Some(options::SITE_FORMAL_PARAMETERS_LIST_ELEMENT_SEPARATOR_SPACE_AFTER) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_FORMAL_PARAMETERS_LIST_ELEMENT_START),
         tail: Some(options::SITE_FORMAL_PARAMETERS_LIST_ELEMENT_END),
@@ -35581,7 +35581,7 @@ fn render_string_literal_line<N: StringLiteralLineFields + ?Sized>(node: &N, w: 
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: None, site: None },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -35604,7 +35604,7 @@ fn render_string_literal_text_block<N: StringLiteralTextBlockFields + ?Sized>(no
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: None, site: None },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -35630,7 +35630,7 @@ fn render_try_statement_catches<N: TryStatementCatchesFields + ?Sized>(node: &N,
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.catch_clause_separator_space(), site: Some(options::SITE_TRY_STATEMENT_CATCHES_CATCH_CLAUSE_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TRY_STATEMENT_CATCHES_CATCH_CLAUSE_START),
         tail: Some(options::SITE_TRY_STATEMENT_CATCHES_CATCH_CLAUSE_END),
@@ -35654,7 +35654,7 @@ fn render_try_statement_finally<N: TryStatementFinallyFields + ?Sized>(node: &N,
         token: "",
         before: SeparatorSpacing { stamped: None, site: None },
         after: SeparatorSpacing { stamped: node.catch_clause_separator_space(), site: Some(options::SITE_TRY_STATEMENT_FINALLY_CATCH_CLAUSE_SEPARATOR_SPACE) },
-        leading: false,
+        leading: ::sittir_core::view::Leading::No,
         trailing: ::sittir_core::view::Trailing::No,
         head: Some(options::SITE_TRY_STATEMENT_FINALLY_CATCH_CLAUSE_START),
         tail: Some(options::SITE_TRY_STATEMENT_FINALLY_CATCH_CLAUSE_END),
@@ -38219,7 +38219,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundsNode>() <= 256, "Wild
 const _: () = assert!(::core::mem::size_of::<WildcardNode>() <= 256, "WildcardNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceNameNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationNameNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalIntegerLiteralNode, DecimalFloatingPointLiteralNode, HexFloatingPointLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, StatementNode, TryStatementNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, FormalParametersNode, DecimalFloatingPointLiteralArm3Node, DecimalFloatingPointLiteralArm4Node, ProgramToplevelStatementsNodeSlot, MultilineStringLiteralArm1ContentNodeSlot, CastExpressionValueNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, ArrayCreationExpressionAnnotationsNodeSlot, ArrayCreationExpressionContentNodeSlot, ClassLiteralContentNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationContentNodeSlot, MethodReferenceMethodNodeSlot, MethodReferenceContentNodeSlot, TypeArgumentsElementNodeSlot, WildcardBoundsContentNodeSlot, SwitchBlockContentNodeSlot, SwitchRuleContentNodeSlot, SwitchLabelSwitchLabelArmNodeSlot, PatternContentNodeSlot, RecordPatternContentNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, AssertStatementContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementContentNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ExplicitConstructorInvocationContentNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, GenericTypeContentNodeSlot, ArrayCreationExpressionArm1DimensionsNodeSlot, ExplicitConstructorInvocationArm1ConstructorNodeSlot, SwitchLabelArmContentNodeSlot, FormalParametersListElementNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, ProgramNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, TrueNode, FalseNode, CharacterLiteralNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, MultilineStringLiteralArm1Node, EscapeSequenceTextNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, ArrayCreationExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, WildcardBoundsNode, DimensionsNode, SwitchExpressionNode, SwitchBlockNode, SwitchBlockStatementGroupNode, SwitchRuleNode, SwitchLabelNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, CatchTypeNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ExplicitConstructorInvocationNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, DecimalIntegerLiteralArm1Node, DecimalIntegerLiteralArm2Node, DecimalFloatingPointLiteralArm1Node, DecimalFloatingPointLiteralArm2Node, DecimalFloatingPointLiteralArm3Arm1Node, DecimalFloatingPointLiteralArm3Arm2Node, DecimalFloatingPointLiteralArm4Arm1Node, DecimalFloatingPointLiteralArm4Arm2Node, HexFloatingPointLiteralArm1Node, HexFloatingPointLiteralArm2Node, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, ArrayCreationExpressionArm1Node, ArrayCreationExpressionArm2Node, ResourcesNode, ElementValuesNode, EnumConstantsNode, ExplicitConstructorInvocationArm1Node, ExplicitConstructorInvocationArm2Node, VariableInitializersNode, CastExpressionArmNode, ObjectCreationExpressionArmNode, MethodInvocationArmNode, WildcardBoundsArmNode, SwitchLabelArmNode, RecordPatternComponentArmNode, AssertStatementArmNode, ResourceArmNode, ForStatementArmNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, FormalParametersReceiverNode, FormalParametersListNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, NewKeywordNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, ColonColonNode, ExtendsKeywordNode, SwitchKeywordNode, LbraceNode, DefaultKeywordNode, FinalKeywordNode, WhenKeywordNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38617,9 +38617,9 @@ const _: () = assert!(::core::mem::size_of::<LtLtNode>() == 0, "LtLtNode is not 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LtNode>() == 0, "LtNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNameNodeSlot>() == 96, "MarkerAnnotationNameNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MarkerAnnotationNode>() == 112, "MarkerAnnotationNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<MarkerAnnotationPathNodeSlot>() == 96, "MarkerAnnotationPathNodeSlot is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 688, "MethodDeclarationNode is not the 688 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -38631,7 +38631,7 @@ const _: () = assert!(::core::mem::size_of::<MethodInvocationNode>() == 104, "Me
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodReferenceContentNodeSlot>() == 168, "MethodReferenceContentNodeSlot is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodReferenceNameNodeSlot>() == 40, "MethodReferenceNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodReferenceMethodNodeSlot>() == 40, "MethodReferenceMethodNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodReferenceNode>() == 152, "MethodReferenceNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

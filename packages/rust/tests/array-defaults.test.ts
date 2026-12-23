@@ -32,15 +32,15 @@ describe.each(engines)("an array where a macro's arguments go ($nodeStorage stor
 
 	it('is the parenthesized token tree of its tokens', () => {
 		const tokens = [build.identifier('a'), build.identifier('b')];
-		const macro = build.macroInvocation({ function: 'm', arguments: tokens as never });
+		const macro = build.macroInvocation({ callee: 'm', arguments: tokens as never });
 		expect(macro.arguments().$type).toBe(kinds.DelimTokenTreeParen);
-		expect(String(macro)).toBe(String(build.macroInvocation({ function: 'm', arguments: build.delimTokenTreeParen(...tokens) })));
+		expect(String(macro)).toBe(String(build.macroInvocation({ callee: 'm', arguments: build.delimTokenTreeParen(...tokens) })));
 	});
 
 	it('keeps a token tree in it nested, as a node and as a config', () => {
-		const inner = { $type: kinds.DelimTokenTreeParen, delimTokens: [build.identifier('x')] } as const;
+		const inner = { $type: kinds.DelimTokenTreeParen, tokens: [build.identifier('x')] } as const;
 		for (const given of [[inner], [build.delimTokenTreeParen(inner)]]) {
-			expect(String(build.macroInvocation({ function: 'm', arguments: given as never }))).toBe('m!((x))');
+			expect(String(build.macroInvocation({ callee: 'm', arguments: given as never }))).toBe('m!((x))');
 		}
 	});
 });

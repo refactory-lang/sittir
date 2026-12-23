@@ -25,12 +25,12 @@ describe('the portable read', () => {
 
 	it('reads a delegating yield at its holder and a negative literal type in its seat, and builds the delegate only with its operand', () => {
 		expect(firstOf('function* f() {\n  yield* x;\n}\n')).toMatchObject({ statements: [{ $path: 'expression.yield.delegate', expression: 'x' }] });
-		expect(firstOf('type T = -1;\n')).toMatchObject({ value: { $path: 'type.literal', value: { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } } } });
+		expect(firstOf('type T = -1;\n')).toMatchObject({ value: { $path: 'literal.number.negative', value: { $path: 'literal.number.integer', $value: 1 } } });
 		expect(() => runtime.build({ $path: 'expression.yield.delegate' } as never)).toThrow('it needs expression');
 	});
 
 	it('reads the slots a binding captures from its grammar slot, and builds an import back', () => {
-		const clause = { $path: 'clause.import.names', specifiers: [{ $path: 'clause.import.specifier', name: 'a' }, { $path: 'clause.import.specifier', name: 'b', alias: 'c' }] };
+		const clause = { $path: 'declaration.import.clause', specifiers: [{ $path: 'declaration.import.specifier', name: 'a' }, { $path: 'declaration.import.specifier', export: 'b', name: 'c' }] };
 		expect(firstOf('import {a, b as c} from "x";')).toMatchObject({ importClause: clause });
 		expect(roundTrip('import {a, b as c} from "x";')).toBe('import { a, b as c } from "x";\n');
 	});
@@ -52,9 +52,9 @@ describe('the portable read', () => {
 		expect(roundTrip('try {} catch (e: unknown) {}')).toBe('try {} catch (e: unknown) {}\n');
 	});
 
-	it('reads a static readonly field as a value with both flags, each set through the slot that holds its token, and builds it back', () => {
+	it('reads a static readonly field as a value with both modifiers, each set through the slot that holds its token, and builds it back', () => {
 		const field = (firstOf('class C { static readonly x = 1; }') as { readonly members: readonly unknown[] }).members[0];
-		expect(field).toEqual({ $path: 'declaration.member.field', $flags: ['static', 'readonly'], decorators: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
+		expect(field).toEqual({ $path: 'declaration.member.field', $modifiers: ['static', 'readonly'], attributes: [], name: 'x', value: { $path: 'literal.number.integer', $value: 1 } });
 		expect(roundTrip('class C { static readonly x = 1; }')).toBe('class C {\n  static readonly x = 1;\n}\n');
 	});
 
@@ -81,8 +81,8 @@ describe('the portable read', () => {
 	});
 
 	it('reads a construct call without parentheses as the bare refinement with no arguments, and one with empty parentheses as the call with none, and builds each back', () => {
-		expect(firstOf('new X;')).toEqual({ $path: 'expression.call.construct.bare', function: 'X', typeArguments: [] });
-		expect(firstOf('new X();')).toEqual({ $path: 'expression.call.construct', function: 'X', arguments: [], typeArguments: [] });
+		expect(firstOf('new X;')).toEqual({ $path: 'expression.call.construct.bare', callee: 'X', typeArguments: [] });
+		expect(firstOf('new X();')).toEqual({ $path: 'expression.call.construct', callee: 'X', arguments: [], typeArguments: [] });
 		for (const source of ['new X;', 'new X();', 'new X(a);', 'new X<T>;', 'new X<T>();', 'new new X()();']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
@@ -108,13 +108,13 @@ describe('the portable read', () => {
 	});
 
 	it('leaves out a slot whose route needs a grammar slot the node does not have', () => {
-		expect(firstOf('import x = require("y");')).not.toHaveProperty('source');
-		expect(roundTrip('import x = require("y");')).toBe('import x = require("y");\n');
+		expect(firstOf('class C {}')).not.toHaveProperty('extends');
+		expect(roundTrip('class C {}')).toBe('class C {}\n');
 	});
 
 	it('reads a method decorator onto the method, and builds it back', () => {
 		const source = 'class C {\n  @d\n  m() {}\n}\n';
-		expect(firstOf(source)).toMatchObject({ members: [{ $path: 'declaration.member.method', name: 'm', decorators: ['d'] }] });
+		expect(firstOf(source)).toMatchObject({ members: [{ $path: 'declaration.member.method', name: 'm', attributes: [{ $path: 'attribute', path: 'd' }] }] });
 		expect(roundTrip(source)).toBe(source);
 	});
 
@@ -136,14 +136,6 @@ describe('the portable read', () => {
 		for (const source of ['interface I {\n  a: string;\n  m(): void;\n}', 'interface I {}', 'interface J extends I {\n  b: number;\n}']) {
 			expect(roundTrip(source)).toBe(`${source}\n`);
 		}
-	});
-
-	it("keeps an interface with a Flow exact body whole: its claim tests the opening brace", () => {
-		const source = 'interface I {| a: string |}';
-		const carried: unknown[] = [];
-		runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
-		expect(carried).toEqual([{ reason: 'unclaimed' }]);
-		expect(roundTrip(source)).toBe(source);
 	});
 
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
@@ -188,49 +180,38 @@ describe('the portable read', () => {
 	});
 
 	it('reads the `default` keyword as an identifier where a specifier names it, and builds it back as the keyword', () => {
-		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).exportSpecifiers;
+		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).specifiers;
 		expect(exported('export { x as default };')).toEqual([{ $path: 'clause.export.specifier', name: 'x', alias: 'default' }]);
 		expect(exported('export { default } from "y";')).toEqual([{ $path: 'clause.export.specifier', name: 'default' }]);
-		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'clause.import.specifier', name: 'default', alias: 'z' }]);
+		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'declaration.import.specifier', export: 'default', name: 'z' }]);
 		for (const source of ['export { x as default };', 'export { default } from "y";', 'import { default as z } from "y";']) expect(roundTrip(source)).toBe(`${source}\n`);
 		expect(typescript.is.portable.identifier('default')).toBe(true);
 	});
 
-	it('reads an import type as its one source string, a member of it as a qualified name, and builds each back', () => {
+	it('reads an import type as one node that holds its source string, its attributes and the name after it, and builds each back', () => {
 		const typeOf = (source: string) => ((firstOf(source) as Read).declarators as readonly Read[])[0]!.type;
-		const imported = { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] } };
+		const imported = { $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['./m'] }, typeArguments: [] };
 		expect(typeOf('let a: import("./m");')).toEqual(imported);
-		expect(typeOf('let b: import("./m").T;')).toEqual({ $path: 'identifier.qualified', qualifier: imported, name: 'T' });
-		expect(typeOf('let c: import("./m").A.B;')).toEqual({ $path: 'identifier.qualified', qualifier: { $path: 'identifier.qualified', qualifier: imported, name: 'A' }, name: 'B' });
-		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.query', expression: imported });
-		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");']) expect(roundTrip(source)).toBe(`${source}\n`);
+		expect(typeOf('let b: import("./m").T;')).toEqual({ ...imported, qualifier: 'T' });
+		expect(typeOf('let c: import("./m").A.B;')).toEqual({ ...imported, qualifier: { $path: 'identifier.qualified', qualifier: 'A', name: 'B' } });
+		expect(typeOf('let d: typeof import("./m");')).toEqual({ $path: 'type.expression.unary.typeof', expression: imported });
+		expect(typeOf('let e: typeof import("./m", { with: {} });')).toEqual({ $path: 'type.expression.unary.typeof', expression: { ...imported, attributes: { $path: 'clause.import.attributes', elements: [] } } });
+		for (const source of ['let a: import("./m");', 'let b: import("./m").T;', 'let c: import("./m").A.B;', 'let d: typeof import("./m");', 'let e: typeof import("./m", { with: {} });']) expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
-	it('carries an import type whose argument is not one string', () => {
-		for (const source of ['let f: import(x);', 'let g: typeof import("./m", { with: {} });']) {
-			const carried: unknown[] = [];
-			runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
-			expect(carried).toEqual([{ reason: 'unclaimed' }]);
-		}
-	});
-
-	it('reads a typeof operand as the entity name it is, a qualified name over an identifier, this or an import type, and builds each back', () => {
+	it('reads a typeof operand as the entity name it is, a qualified name over an identifier or this, or an import type, and builds each back', () => {
 		const queried = (source: string) => (((firstOf(source) as Read).declarators as readonly Read[])[0]!.type as Read).expression;
 		expect(queried('let a: typeof Person.P;')).toEqual({ $path: 'identifier.qualified', qualifier: 'Person', name: 'P' });
 		expect(queried('let b: typeof this.colors;')).toEqual({ $path: 'identifier.qualified', qualifier: 'this', name: 'colors' });
 		expect(queried('let c: typeof f<T>;')).toEqual({ $path: 'expression.instantiation', function: 'f', typeArguments: ['T'] });
-		expect(queried('let d: typeof import("./m").T;')).toEqual({
-			$path: 'identifier.qualified',
-			qualifier: { $path: 'type.import', source: { $path: 'literal.string', elements: ['./m'] } },
-			name: 'T'
-		});
+		expect(queried('let d: typeof import("./m").T;')).toEqual({ $path: 'type.expression.call.import', source: { $path: 'literal.string', elements: ['./m'] }, qualifier: 'T', typeArguments: [] });
 		for (const source of ['let a: typeof Person.P;', 'let b: typeof this.colors;', 'let c: typeof f<T>;', 'let d: typeof import("./m").T;', 'let e: A.B;', 'let f: import("./m").T;'])
 			expect(roundTrip(source)).toBe(`${source}\n`);
 	});
 
 	it('carries a node a parse error sits beside, or a node whose read passes through one, so the error text survives the round trip', () => {
 		for (const [source, rendered] of [
-			['let x: 2 | +4;', 'let x: 2 | + 4;\n'],
+			['let x: 2 | +4;', 'let x: 2 | +4;\n'],
 			['export class A { set y(a: number, b: number) {} }', 'export class A {\n  set y(a: number, b: number) {}\n}\n']
 		] as const) {
 			const carried: unknown[] = [];
@@ -240,20 +221,20 @@ describe('the portable read', () => {
 		}
 	});
 
-	it('keeps a private name whole where no flag of its holder writes its #, and reads it as the flag where one does', () => {
+	it('keeps a private name whole where no modifier of its holder writes its #, and reads it as the modifier where one does', () => {
 		for (const source of ['class C {\n  #x = 1;\n  f(o) {\n    return #x in o;\n  }\n}\n', 'class C {\n  #x = 1;\n  f() {\n    let y: typeof this.#x;\n  }\n}\n']) {
 			const carried: unknown[] = [];
 			runtime.read(runtime.engine.parse(source), (_, carry) => carried.push(carry));
 			expect(carried, source).toEqual([{ reason: 'unclaimed' }]);
 			expect(roundTrip(source)).toBe(source);
 		}
-		expect(firstOf('let y = this.#x;')).toMatchObject({ declarators: [{ value: { $path: 'expression.member', $flags: ['privateName'], object: 'this', property: 'x' } }] });
+		expect(firstOf('let y = this.#x;')).toMatchObject({ declarators: [{ value: { $path: 'expression.member', $modifiers: ['privateName'], object: 'this', property: 'x' } }] });
 		expect(roundTrip('let y = this.#x;')).toBe('let y = this.#x;\n');
 	});
 
 	it('carries the node a parser-inserted token sits in, so its rebuild writes no token the source lacks', () => {
 		for (const [source, rendered] of [
-			["let x: import('a')();", "let x: import('a') ();\n"],
+			["let x: import('a').b();", "let x: import('a').b ();\n"],
 			['export class A { set y() {} }\n', 'export class A {\n  set y() {}\n}\n'],
 			['export class A { set y(a = 1) {} }\n', 'export class A {\n  set y(a = 1) {}\n}\n']
 		] as const) {
@@ -297,7 +278,7 @@ describe('the portable read', () => {
 	it('reads an instantiation by its function, as rust does, in an expression and in a type query, and builds each back', () => {
 		const instantiation = { $path: 'expression.instantiation', function: 'f', typeArguments: ['T'] };
 		expect(firstOf('f<T>;')).toMatchObject(instantiation);
-		expect(firstOf('type X = typeof f<T>;')).toMatchObject({ value: { $path: 'type.query', expression: instantiation } });
+		expect(firstOf('type X = typeof f<T>;')).toMatchObject({ value: { $path: 'type.expression.unary.typeof', expression: instantiation } });
 		expect(roundTrip('f<T>;')).toBe('f<T>;\n');
 		expect(roundTrip('type X = typeof f<T>;')).toBe('type X = typeof f<T>;\n');
 	});

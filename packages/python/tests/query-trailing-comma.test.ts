@@ -4,7 +4,7 @@ import { nodeAddressOf, treeOf } from '@sittir/common/utils';
 import type { QueryPlan } from '@sittir/types';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryFlags } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/index.ts';
 import { TSKindId } from '../src/types.ts';
 import { querySlots } from '../src/utils.ts';
 
@@ -47,14 +47,14 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 
 	it.each([
 		['subscript', 'Subscripts', 'c[1, 2,]\nc[3, 4]\nc[5,]\nc[6]\n'],
-		['match subject', 'Subjects', 'match a, b,:\n    case _:\n        pass\nmatch c, d:\n    case _:\n        pass\nmatch e,:\n    case _:\n        pass\n']
+		['match subject', 'ExpressionList', 'match a, b,:\n    case _:\n        pass\nmatch c, d:\n    case _:\n        pass\nmatch e,:\n    case _:\n        pass\n']
 	] as const)('selects natively the %s lists the read stamps Trailing with two items or more, where one item\'s comma is the tuple', (_, kind, source) => {
 		const lists = () => py.parse(source).$query().$descendants.ofType(py.kinds[kind]);
 		const trailing = kind === 'Subscripts' ? ['1, 2,'] : ['a, b,'];
 		selects(source, [...lists()], [...lists().where((c) => c.is('trailingComma'))], [...lists().where((c) => c.is('trailingComma').not())], trailing);
 	});
 
-	it('pushes the flag\'s plan down with the kind', () => {
+	it('pushes the modifier\'s plan down with the kind', () => {
 		const { root: data, tree: native } = py.diagnostics.parseAndRead('x = 1, 2,\ny = 3, 4\n');
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
 		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
@@ -64,7 +64,7 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 			return walk(step);
 		};
 		expect([...hooks.wrap(data, native).$query().$descendants.ofType(py.kinds.ExpressionList).where((c) => c.is('trailingComma'))]).toHaveLength(1);
-		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryFlags[TSKindId.ExpressionList]!['trailingComma'] }));
+		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.ExpressionList], plan: queryModifiers[TSKindId.ExpressionList]!['trailingComma'] }));
 	});
 });
 

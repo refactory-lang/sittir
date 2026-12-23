@@ -6,7 +6,7 @@ const rs = await createEngine(rust);
 
 describe('a kind id among a list slot’s items', () => {
 	it('stays the token it names', () => {
-		const built = rs.build.delimTokenTreeParen({ delimTokens: [rs.kinds.Dollar, rs.build.identifier('a')] } as never);
+		const built = rs.build.delimTokenTreeParen({ tokens: [rs.kinds.Dollar, rs.build.identifier('a')] } as never);
 		expect(String(built)).toBe('($ a)');
 	});
 });

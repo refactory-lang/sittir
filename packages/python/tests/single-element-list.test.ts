@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import { Delimiter } from '@sittir/common/utils';
 import { is } from '../src/is.ts';
 import python from '../src/index.ts';
@@ -127,5 +128,30 @@ describe('a pattern list', () => {
 describe('the list kinds that held the further elements', () => {
 	it('are no longer built', () => {
 		expect(Object.keys(build).filter((name) => /^(expressionList|patternList)./.test(name))).toEqual([]);
+	});
+});
+
+interface ReadList {
+	readonly delimiter?: Delimiter;
+	$render(): string;
+	readonly $with: { delimiter(delimiter: Delimiter): ReadList; elements(...elements: readonly unknown[]): ReadList };
+}
+
+describe.each(['object', 'arena'] as const)('an expression list read from source in %s storage', async (nodeStorage) => {
+	const stored = await sharedEngine(() => createEngine(python, { nodeStorage }));
+	const readList = (source: string): ReadList => {
+		const [list] = stored.parse(source).$query().$descendants.ofType(stored.kinds.ExpressionList) as unknown as Iterable<ReadList>;
+		return list!;
+	};
+
+	it('refuses a delimiter that drops the separator its one element always spells', () => {
+		expect(() => readList('a = x,\n').$with.delimiter(Delimiter.None)).toThrow('expression_list: one element always spells its trailing separator, so its delimiter is never None');
+		expect(readList('a = x,\n').$with.delimiter(Delimiter.Trailing).$render()).toBe('x,');
+	});
+
+	it('drops the delimiter it was given when an edit leaves one element', () => {
+		const edited = readList('a = x, y\n').$with.delimiter(Delimiter.None).$with.elements(stored.build.identifier('z'));
+		expect(edited.delimiter).toBeUndefined();
+		expect(edited.$render()).toBe('z,');
 	});
 });

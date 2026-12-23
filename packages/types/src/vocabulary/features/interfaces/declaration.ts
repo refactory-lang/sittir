@@ -8,17 +8,7 @@ export namespace Declaration {
 			readonly $path: K;
 			readonly members: Slot<G, K, 'members', V.Statement.Any<G>>[];
 			// rt only
-			readonly extends?: Slot<
-				G,
-				K,
-				'extends',
-				| V.Identifier<G>
-				| V.Type.Any<G>
-				| V.Expression.Call.Macro<G>
-				| V.Identifier.Any<G>
-				| V.Clause.Bounds.HigherRanked<G>
-				| V.Clause.Bounds.Removed<G>
-			>[];
+			readonly extends?: Slot<G, K, 'extends', V.Identifier<G> | V.Type.Any<G> | V.Identifier.Any<G> | V.Clause.Bounds.HigherRanked<G> | V.Clause.Bounds.Removed<G>>[];
 			// rt only
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 			// rt only

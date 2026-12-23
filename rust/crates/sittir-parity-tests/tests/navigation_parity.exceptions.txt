@@ -509,10 +509,9 @@ python 1ee51c773694b400 #3: python: _simple_statements in a module: the node say
 python ecc9a647055627bd #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 19bd117270aebf25 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 19bd117270aebf25 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 19bd117270aebf25 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 19bd117270aebf25 #3: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 19bd117270aebf25 #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 19bd117270aebf25 #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 19bd117270aebf25 #4: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 19bd117270aebf25 #5: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python a12d73c9a6c23838 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python a12d73c9a6c23838 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python a12d73c9a6c23838 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -531,7 +530,6 @@ python 573d9d4fabab4c81 #2: python: _simple_pattern in a case_pattern: the node 
 python 358265abff7456bd #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 358265abff7456bd #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 358265abff7456bd #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 358265abff7456bd #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 2fda4cbd7b5f4bf1 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 2fda4cbd7b5f4bf1 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 2fda4cbd7b5f4bf1 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -576,7 +574,6 @@ python 46414310dede7ea5 #5: python: _simple_pattern in a case_pattern: the node 
 python 46414310dede7ea5 #6: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 46414310dede7ea5 #7: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 46414310dede7ea5 #8: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 46414310dede7ea5 #9: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 6cde410676b4d383 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 6cde410676b4d383 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 6cde410676b4d383 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -603,7 +600,6 @@ python 5dc21f56883dd449 #10: python: _simple_pattern in a case_pattern: the node
 python 5dc21f56883dd449 #11: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 5dc21f56883dd449 #12: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 1271f47b590258c2 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 1271f47b590258c2 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 82fdf5ab0cfdb540 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 82fdf5ab0cfdb540 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 82fdf5ab0cfdb540 #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -642,7 +638,6 @@ python 3702d38a0d1f8c23 #23: python: _simple_pattern in a case_pattern: the node
 python 9d25a70b61f459f6 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9d25a70b61f459f6 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 9d25a70b61f459f6 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 9d25a70b61f459f6 #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python b9ab361dd26c3c94 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python b9ab361dd26c3c94 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python b9ab361dd26c3c94 #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -771,7 +766,6 @@ python d407144693b14890 #0: python: _simple_statements in a module: the node say
 python d4198c17d7bbf246 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3f2ce5775fc0c98b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python e07ae766863c513a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 22946c976ff84e8f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 5f8417c56a23f3d6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3f15535406d05430 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 0ae48a12fb916e43 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -807,7 +801,6 @@ python 01ddb28b1787bb17 #0: python: _simple_statements in a module: the node say
 python 0432dd57c15f6a89 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 2c88cf218c96b4db #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 95de5f7f6acb29c8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python b5ef807544c2b8d4 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9f0351bcb241f1cb #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3dcba719446a5430 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9f06f7bcb24541b4 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -863,7 +856,6 @@ python b72ed1da52cddd05 #0: python: _simple_statements in a module: the node say
 python ae1f63ab55a10776 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9736dab8438d8ea1 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 973362b8438a8ce2 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 759e988ff3784287 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python ae054e03168ced03 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9ee7b3fa74c75eb5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 572186681a6ecc89 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -889,10 +881,8 @@ python 8fe40bf63be17883 #0: python: _simple_statements in a module: the node say
 python 116e688f0972f214 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python c7156f4d5fa056d0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 4d3882cf2154deba #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 763ec6b2aa70cb98 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 81f36619f7150aca #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3547b9d1b3a6ae56 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 438ae4aebf1b9f1c #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python c10cc7c77140104b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 0aa91517f75edfd2 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3b18b973fc3123d3 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -945,11 +935,25 @@ python b872002738c6a197 #0: python: _simple_statements in a module: the node say
 python e1c7d54389bc5a46 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 2d74f612f582e3da #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 7010d2c72f76365a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a346717ffab88f2 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a3b0c17ffb10cff #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 436259c779d8c057 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a3b3b17ffb15cdc #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python f0f80ef4f2bc698f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python f0f147f4f2b6abbc #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python cb3ef82645aab623 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a3b3817ffb157c3 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a3b3717ffb15610 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1a3b3917ffb15976 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 380cd65816072b55 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 1cf2aa60e4bd2a31 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 1cc1a4d7c3402d9a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python e00487e780242d26 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 201a9008513e4798 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 43ee0ec77a4fc355 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 199f3517ff2d1008 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python b69771c69992928e #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 19951317ff2481bd #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 07e76307b4ab4594 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 45eaebc659bbb807 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 1972fe17ff0777a8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -964,7 +968,6 @@ python 07e76507b4ab48fa #0: python: _simple_statements in a module: the node say
 python 07e76007b4ab407b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 07e75f07b4ab3ec8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 07e76207b4ab43e1 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python c5c08b14d350e8be #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 4b88b9ac4bbfea39 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 5012f2033b513962 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python ddd55e9677b97ade #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -974,6 +977,7 @@ python 5ffe238a4f4f4853 #0: python: _simple_statements in a module: the node say
 python 07d6dd8ed481a3d0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 07e74c07b4ab1e7f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 19248417fec48709 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 19283317fec7e63d #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 7fa0a1e05bd0c85b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 07e44607b4a8de76 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 7d02df3eff1adbe8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1096,7 +1100,6 @@ python 57286b27be281a50 #1: python: _simple_statements in a block: the node says
 python 6f25876d45735519 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python dfa2188bd00d9d0a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python f16a04e756cf21b0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python af63ff4c86022805 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python a56fde42e21d1387 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python c32e9da687ec8ab6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 0312976fe9da5951 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1145,10 +1148,12 @@ python 5395eea8640563fe #0: python: _simple_statements in a module: the node say
 python 843c7eb3940f9831 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python af64094c86023903 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9f9ba3709d40481e #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python edbdfae8d931ba12 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 491e38fa0dfde129 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 491e37fa0dfddf76 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 0934fe07b5c72e43 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 0ccedef4c0927f04 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 00bb586bbe7d964a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 4035ea94d2badd0a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 11ee16061e4add6d #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 85ea99fb52be3385 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1166,7 +1171,6 @@ python 6f214681ac51d182 #0: python: _simple_statements in a module: the node say
 python c6f609a838fa26a2 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3525b88cd284fbfd #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 6313b1892b636786 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 3f6a83a290c02059 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python d83a3166aeebc134 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 032ed059bf6e3616 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python c5eb50b3c2c925fc #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1253,10 +1257,12 @@ python 513c75955fd25440 #0: python: _simple_statements in a module: the node say
 python 5df2f03e3a6c5626 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 59510982701336c6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 7df0353d2c067584 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python d6d31f1d775df199 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python d6e2e044fe119d0f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 7b4d408622d4075b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 584c1aed2e48af35 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 8947726b6acb0406 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python e35aaa1416610abb #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 8e86b9579ab2b2f5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python e6169119046025e6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python e616921904602799 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1286,7 +1292,6 @@ python 802aa142157170e9 #0: python: _simple_statements in a module: the node say
 python 210c0191f5a5f220 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3f3e56540ac23dd9 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3f3e56540ac23dd9 #1: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 6568640b035a56df #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9a0f21715282c814 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 355f1827c99b7271 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python d6a2f4e5c1ce1603 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1370,6 +1375,7 @@ python 769e102c349ab396 #0: python: _simple_statements in a module: the node say
 python 3e465248ed160105 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python bb4873eac3179ad8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3f8530d045f66e36 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python c69f4a083526d413 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python d9f2bb9b2db6040b #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python f6d436190db175a5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 989e9c676dc10c2f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1433,6 +1439,7 @@ python 64a8e854e0ee89f2 #0: python: _simple_statements in a module: the node say
 python bd74c16c332135ca #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python fc72e26895bd96fb #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python b39916d7811607e6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 2c94357c7f0d1bcb #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 1ee5c668a9322a76 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python cb8c1d18f5301f86 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 3efbbbd4db973fb5 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1479,7 +1486,6 @@ python af63d84c8601e5c0 #0: python: _simple_statements in a module: the node say
 python 655c77a71d489798 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 655c77a71d489798 #1: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python a6d6065ecf7fae76 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python 692c0a60f0d034b8 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 6d3845b9d51c59b2 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 38b90cba96054b1f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python c3b4d418f0fa47e3 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1492,8 +1498,10 @@ python 08e992e0fea5a442 #0: python: _simple_statements in a module: the node say
 python 1b935eb3f5e528db #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 24cea7319d66fa8d #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 24cea7319d66fa8d #1: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 84f06c87d1c41c4f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 83c5844f847bda3e #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 6b0a0de006f0f7a5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 8795767c6947d4bd #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python f6dda60e6fafc4ad #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 1ac82a78fe8892d0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 5b1dc9bfc27d31e5 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1629,6 +1637,7 @@ python 8b1730477fde3fb1 #0: python: _simple_statements in a module: the node say
 python 488a9c2ac79a4f85 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python af63e54c8601fbd7 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 1c5d9f5d658b463a #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 936c7dde21a867a0 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 93a333a04c9aaced #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python a24150ac60d75e9e #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python af63e44c8601fa24 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1698,10 +1707,9 @@ python 1894e282f0237886 #0: python: _simple_statements in a module: the node say
 python c3bfe3a4fe4c13f6 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 394b1ff4908d1445 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 394b1ff4908d1445 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 394b1ff4908d1445 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 394b1ff4908d1445 #3: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 394b1ff4908d1445 #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
+python 394b1ff4908d1445 #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 394b1ff4908d1445 #4: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 394b1ff4908d1445 #5: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 23ead97858c7b3aa #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 23ead97858c7b3aa #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 23ead97858c7b3aa #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -1755,7 +1763,6 @@ python e726bc23cca9d235 #19: python: _simple_pattern in a case_pattern: the node
 python 804fec9ad33868bd #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 804fec9ad33868bd #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 804fec9ad33868bd #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 804fec9ad33868bd #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python fad6735f1198d5a9 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python fad6735f1198d5a9 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python fad6735f1198d5a9 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -1800,7 +1807,6 @@ python 9a6768086794e315 #5: python: _simple_pattern in a case_pattern: the node 
 python 9a6768086794e315 #6: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 9a6768086794e315 #7: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 9a6768086794e315 #8: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python 9a6768086794e315 #9: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 4b7984996aea7533 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 4b7984996aea7533 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 4b7984996aea7533 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
@@ -1829,7 +1835,6 @@ python ff49c7d13ae939f1 #12: python: _simple_pattern in a case_pattern: the node
 python bf8946ab0fe581ec #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python bf8946ab0fe581ec #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python f99f2903595c0ea4 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
-python f99f2903595c0ea4 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 80b9bd7e8876ac62 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 80b9bd7e8876ac62 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 80b9bd7e8876ac62 #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -1868,7 +1873,6 @@ python 1cfa29a78706f973 #23: python: _simple_pattern in a case_pattern: the node
 python eaf1b3ceb45bc930 #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python eaf1b3ceb45bc930 #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python eaf1b3ceb45bc930 #2: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
-python eaf1b3ceb45bc930 #3: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 50b881d79a5bdf2e #0: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 50b881d79a5bdf2e #1: python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
 python 50b881d79a5bdf2e #2: python: _simple_statements in a block: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -2094,7 +2098,6 @@ python cbcf9842bbed35f6 #0: python: _simple_statements in a module: the node say
 python bf0d7c197f6277da #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 480323691f9d81e7 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python fad6f6a0b8a38bf1 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
-python bff7b2198029378f #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python af63f44c86021554 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 9569bdcdb53ea533 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
 python 2a9b609f70621e56 #0: python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
@@ -2270,10 +2273,10 @@ typescript 24817a00675478ff #0: typescript: _lhs_expression in a required_parame
 typescript 24817a00675478ff #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 3358f7357fbc2d40 #0: typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 52220f3350639de4 #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
-typescript 867a3a3a113f758c #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
-typescript 867a3a3a113f758c #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
-typescript 867a3a3a113f758c #2: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
-typescript 867a3a3a113f758c #3: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 1a85711c33f3282a #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 1a85711c33f3282a #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 1a85711c33f3282a #2: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 1a85711c33f3282a #3: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 085ecdf4240de312 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 92f924ea7224ec45 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript b37bbbc46de694a6 #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false

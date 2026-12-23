@@ -15,17 +15,17 @@ export function aListSlotTakesItsItemsOrOneArray(): void {
 	const typePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'Y' });
 	const path = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'super' });
 	const tuple = rs.build.tupleType(typePath, typePath);
-	tuple.$with.types(typePath, typePath);
-	tuple.$with.types([typePath, typePath]);
-	tuple.$with.types(tuple.types());
+	tuple.$with.elements(typePath, typePath);
+	tuple.$with.elements([typePath, typePath]);
+	tuple.$with.elements(tuple.elements());
 	// @ts-expect-error a path ending in super names no type
-	tuple.$with.types(path);
+	tuple.$with.elements(path);
 	// @ts-expect-error a path ending in super names no type, inside the array as alone
-	tuple.$with.types([path]);
+	tuple.$with.elements([path]);
 	// @ts-expect-error the item list holds at least one item
-	tuple.$with.types([]);
+	tuple.$with.elements([]);
 	// @ts-expect-error a lone array is the item list, never one item whose own value is a list
-	tuple.$with.types([[typePath]]);
+	tuple.$with.elements([[typePath]]);
 }
 
 export function aSlotWhoseWrapperChainEndsInARepeatedSlotTakesItsItemsOrOneArray(): void {
@@ -45,20 +45,20 @@ export function aListSlotTakesItsItemsWithTheFixedItemFirstOrLast(): void {
 	const typePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'Y' });
 	const tuple = rs.build.tupleType(typePath, typePath);
 	const read: readonly (typeof typePath)[] = [typePath];
-	tuple.$with.types(...tuple.types(), typePath);
-	tuple.$with.types(typePath, ...tuple.types());
-	tuple.$with.types([...read, typePath]);
-	rs.build.types(...read, typePath);
-	rs.build.types([typePath, ...read]);
+	tuple.$with.elements(...tuple.elements(), typePath);
+	tuple.$with.elements(typePath, ...tuple.elements());
+	tuple.$with.elements([...read, typePath]);
+	rs.build.tupleTypeElements(...read, typePath);
+	rs.build.tupleTypeElements([typePath, ...read]);
 	// @ts-expect-error an array of unknown length may hold no item
-	tuple.$with.types(...read);
+	tuple.$with.elements(...read);
 	// @ts-expect-error an array of unknown length may hold no item
-	rs.build.types(...read);
+	rs.build.tupleTypeElements(...read);
 }
 
 export function aKindsOwnRepeatedSlotTakesItsItemsOrOneArray(): void {
 	const typePath = rs.build.qualifiedIdentifier({ qualifier: 'x', name: 'Y' });
-	const types = rs.build.types(typePath, typePath);
+	const types = rs.build.tupleTypeElements(typePath, typePath);
 	types.$with.items(typePath, typePath);
 	types.$with.items([typePath, typePath]);
 	types.$with.items(types.items());

@@ -12,6 +12,14 @@ export declare namespace Argument.Named {
 	}
 }
 
+export declare namespace Declaration.Member.Method.Class {
+	type Child = V.Declaration.Member.Method.Class<PythonMap>;
+	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.class'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
+	}
+}
+
 export declare namespace Declaration.Member.Method.Special {
 	type Child = V.Declaration.Member.Method.Special<PythonMap>;
 	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.special'>;
@@ -20,31 +28,11 @@ export declare namespace Declaration.Member.Method.Special {
 	}
 }
 
-export declare namespace Declaration.Parameter.Defaulted {
-	type Child = V.Declaration.Parameter.Defaulted<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.defaulted'>;
-	interface Restated {
-		readonly default: Fit<Child['default'], Parent['default']>;
-		readonly name: Fit<Child['name'], Parent['name']>;
-	}
-}
-
-export declare namespace Declaration.Parameter.Typed {
-	type Child = V.Declaration.Parameter.Typed<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.typed'>;
+export declare namespace Declaration.Member.Method.Static {
+	type Child = V.Declaration.Member.Method.Static<PythonMap>;
+	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.static'>;
 	interface Restated {
 		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-	}
-}
-
-export declare namespace Declaration.Parameter.TypedDefault {
-	type Child = V.Declaration.Parameter.TypedDefault<PythonMap>;
-	type Parent = V.Declaration.Parameter<PythonMap, 'declaration.parameter.typed_default'>;
-	interface Restated {
-		readonly default: Fit<Child['default'], Parent['default']>;
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
 	}
 }
 
@@ -325,7 +313,7 @@ export declare namespace Expression.Call.Member {
 	type Parent = V.Expression.Call<PythonMap, 'expression.call.member'>;
 	interface Restated {
 		readonly arguments: Fit<Child['arguments'], Parent['arguments']>;
-		readonly function: Fit<Child['function'], Parent['function']>;
+		readonly callee: Fit<Child['callee'], Parent['callee']>;
 	}
 }
 
@@ -455,6 +443,14 @@ export declare namespace Literal.String.Raw {
 	}
 }
 
+export declare namespace Statement.Import.From {
+	type Child = V.Statement.Import.From<PythonMap>;
+	type Parent = V.Statement.Import<PythonMap, 'statement.import.from'>;
+	interface Restated {
+		readonly module: Fit<Child['module'], Parent['module']>;
+	}
+}
+
 export declare namespace Statement.Loop.ForEach {
 	type Child = V.Statement.Loop.ForEach<PythonMap>;
 	type Parent = V.Statement.Loop<PythonMap, 'statement.loop.for_each'>;
@@ -468,5 +464,14 @@ export declare namespace Statement.Loop.While {
 	type Parent = V.Statement.Loop<PythonMap, 'statement.loop.while'>;
 	interface Restated {
 		readonly statements: Fit<Child['statements'], Parent['statements']>;
+	}
+}
+
+export declare namespace Type.Expression.Instantiation.Nullable {
+	type Child = V.Type.Expression.Instantiation.Nullable<PythonMap>;
+	type Parent = V.Type.Expression.Instantiation<PythonMap, 'type.expression.instantiation.nullable'>;
+	interface Restated {
+		readonly type: Fit<Child['type'], Parent['type']>;
+		readonly typeArguments: Fit<Child['typeArguments'], Parent['typeArguments']>;
 	}
 }

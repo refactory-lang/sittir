@@ -25,6 +25,8 @@ interface ListCase {
 	/** The source: the text around the list, `<` where the list starts, its two items, and `>` where it ends. */
 	source: [before: string, first: string, second: string, after: string];
 	separators: string[];
+	/** Whether its separator can't start a line, but after a line comment. */
+	endsLine?: true;
 	comments: Comments;
 }
 
@@ -40,20 +42,27 @@ const LISTS: Record<string, ListCase> = {
 	'a typescript array of keywords': { language: typescript, kind: 'Array', slot: 'elements', source: ['<[', 'true', 'null', ']>;\n'], separators: [','], comments: C },
 	'typescript statements': { language: typescript, kind: 'StatementBlock', slot: 'statements', spread: true, source: ['function f() <{ ', 'a();', 'b();', ' }>\n'], separators: [''], comments: C },
 	'typescript class members': { language: typescript, kind: 'ClassBody', slot: 'members', spread: true, source: ['class C <{\n', 'a;', 'b;', '\n}>\n'], separators: [''], comments: C },
+	'a typescript union': { language: typescript, kind: 'OrTypeExpression', slot: 'types', spread: true, source: ['type A = <', 'a', 'b', '>;\n'], separators: ['|'], comments: C },
+	'a typescript union that starts with its operator': { language: typescript, kind: 'OrTypeExpression', slot: 'types', spread: true, source: ['type A = <| ', 'a', 'b', '>;\n'], separators: ['|'], comments: C },
+	'a typescript intersection': { language: typescript, kind: 'AndTypeExpression', slot: 'types', spread: true, source: ['type A = <', 'a', 'b', '>;\n'], separators: ['&'], comments: C },
+	'a typescript intersection that starts with its operator': { language: typescript, kind: 'AndTypeExpression', slot: 'types', spread: true, source: ['type A = <& ', 'a', 'b', '>;\n'], separators: ['&'], comments: C },
 	'rust arguments': { language: rust, kind: 'Arguments', slot: 'elements', source: ['fn f() { g<(', 'true', 'b', ')>; }\n'], separators: [','], comments: RUST },
 	'rust statements': { language: rust, kind: 'Block', slot: 'statements', spread: true, source: ['fn f() <{ ', 'a();', 'b();', ' }>\n'], separators: [''], comments: RUST },
 	'rust fields': { language: rust, kind: 'FieldDeclarationList', slot: 'elements', source: ['struct S <{\n', 'a: u8', 'b: u8', '\n}>\n'], separators: [','], comments: RUST },
 	'a python list': { language: python, kind: 'List', slot: 'elements', source: ['<[', 'True', 'b', ']>\n'], separators: [','], comments: PYTHON_BRACKETS },
 	'python statements': { language: python, kind: 'Module', slot: 'statements', spread: true, source: ['<', 'x = 1', 'y = 2', '\n>'], separators: ['', ';'], comments: PYTHON },
 	'go arguments': { language: go, kind: 'ArgumentList', slot: 'elements', source: ['package p\n\nfunc f() {\n\tg<(', 'a', 'b', ')>\n}\n'], separators: [','], comments: C },
+	'go arguments after a type': { language: go, kind: 'SpecialArgumentListGroup', slot: 'expressions', source: ['package p\n\nfunc f() {\n\tmake(<[]int, ', 'a', 'b', '>)\n}\n'], separators: [','], endsLine: true, comments: C },
 	'go statements': { language: go, kind: 'Statements', slot: 'items', spread: true, source: ['package p\n\nfunc f() {\n\t<', 'a()', 'b()', '>\n}\n'], separators: ['', ';'], comments: C },
 	'java arguments': { language: java, kind: 'ArgumentList', slot: 'expressions', source: ['class A { void f() { g<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
 	'java statements': { language: java, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void f() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'c# arguments': { language: csharp, kind: 'ArgumentList', slot: 'arguments', source: ['class A { void F() { G<(', 'a', 'b', ')>; } }\n'], separators: [','], comments: C },
+	'c# interfaces after a base class': { language: csharp, kind: 'RecordBasePrimaryConstructor', slot: 'names', source: ['record R(int X) <: B(1), ', 'I', 'J', '>;\n'], separators: [','], endsLine: true, comments: C },
 	'c# statements': { language: csharp, kind: 'Block', slot: 'statements', spread: true, source: ['class A { void F() <{ ', 'a();', 'b();', ' }> }\n'], separators: [''], comments: C },
 	'scm patterns': { language: scm, kind: 'Program', slot: 'definitions', spread: true, source: ['<', '(a)', '(b)', '\n>'], separators: [''], comments: SCM }
 };
 
+const startsLine = (text: string, separators: string[]) => text.split('\n').some((line, at, lines) => at > 0 && separators.some((separator) => line.trimStart().startsWith(separator)) && !lines[at - 1]!.includes('//'));
 const breaks = (text: string) => /^\n+$/.test(text);
 
 /** Every text of up to two parts between two items, with the separator at each place among them. */
@@ -79,7 +88,7 @@ function contentOf(text: string, { mark }: Comments): string[] {
 describe.each(['object', 'arena'] as const)('a list given its own items back (%s storage)', (nodeStorage) => {
 	it.each(Object.entries(LISTS))('%s keep what lies between two of them, whatever it is', async (_, list) => {
 		using engine = (await createEngine(list.language as never, { nodeStorage })) as any;
-		const { slot, spread, source: [before, first, second, after], comments } = list;
+		const { slot, spread, source: [before, first, second, after], separators, endsLine, comments } = list;
 		const [head, open] = before.split('<') as [string, string];
 		const [close, tail] = after.split('>') as [string, string];
 		const parse = (text: string) => {
@@ -106,6 +115,7 @@ describe.each(['object', 'arena'] as const)('a list given its own items back (%s
 			const same = rebuild(node, items);
 			const again = parse(same);
 			if (!reads(same, first, second) || String(between(same)) !== String(between(text)) || rebuild(again.node, again.items) !== same) wrong.push(`${JSON.stringify(gap)} came back as ${JSON.stringify(same)}`);
+			if (endsLine && startsLine(same, separators) && !startsLine(text, separators)) wrong.push(`${JSON.stringify(gap)} came back with its separator on a line of its own, as ${JSON.stringify(same)}`);
 			const turned = rebuild(node, [items[1], items[0]]);
 			if (!reads(turned, second, first) || commentsOf(turned) !== commentsOf(text)) wrong.push(`${JSON.stringify(gap)} came back in reverse order as ${JSON.stringify(turned)}`);
 			const alone = items.map((item) => rebuild(node, [item])) as [string, string];

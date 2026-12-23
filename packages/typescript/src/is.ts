@@ -27,7 +27,8 @@ export interface KindMembers {
 		| TSKindId.TypeAliasDeclaration
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
-		| TSKindId.ImportAlias
+		| TSKindId.ImportAliasEntityName
+		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
 	[TSKindId.ImportSpecifier]: TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierAs;
 	[TSKindId.Statement]:
@@ -51,7 +52,8 @@ export interface KindMembers {
 		| TSKindId.TypeAliasDeclaration
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
-		| TSKindId.ImportAlias
+		| TSKindId.ImportAliasEntityName
+		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration
 		| TSKindId.StatementBlock
 		| TSKindId.IfStatement
@@ -191,7 +193,10 @@ export interface KindMembers {
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.MethodDefinitionGetter
 		| TSKindId.MethodDefinitionSetter;
-	[TSKindId.PublicFieldDefinition]: TSKindId.PublicFieldDefinitionPlain | TSKindId.PublicFieldDefinitionAccessor;
+	[TSKindId.PublicFieldDefinition]:
+		| TSKindId.PublicFieldDefinitionPlain
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
 	[TSKindId.MethodSignature]:
 		| TSKindId.MethodSignaturePlain
 		| TSKindId.MethodSignatureGetter
@@ -200,7 +205,10 @@ export interface KindMembers {
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignatureSetter;
+	[TSKindId.ImportAlias]: TSKindId.ImportAliasEntityName | TSKindId.ImportAliasExternalModuleReference;
 	[TSKindId.Type]:
+		| TSKindId.OrTypeExpression
+		| TSKindId.AndTypeExpression
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ThisType
 		| TSKindId.ParenthesizedType
@@ -219,23 +227,19 @@ export interface KindMembers {
 		| TSKindId.ObjectType
 		| TSKindId.ArrayType
 		| TSKindId.TupleType
-		| TSKindId.FlowMaybeType
 		| TSKindId.TypeQuery
 		| TSKindId.IndexTypeQuery
-		| TSKindId.ExistentialType
 		| TSKindId.LiteralType
 		| TSKindId.LookupType
-		| TSKindId.ConditionalType
 		| TSKindId.TemplateLiteralType
-		| TSKindId.IntersectionType
-		| TSKindId.UnionType
 		| TSKindId.ConstKeyword
-		| TSKindId.FunctionType
+		| TSKindId.MappedType
+		| TSKindId.ImportType
 		| TSKindId.ReadonlyType
-		| TSKindId.ConstructorType
 		| TSKindId.InferType
-		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation
-		| TSKindId.TypeQueryCallExpressionInTypeAnnotation;
+		| TSKindId.ConditionalType
+		| TSKindId.FunctionType
+		| TSKindId.ConstructorType;
 	[TSKindId.PrimaryType]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ThisType
@@ -255,18 +259,16 @@ export interface KindMembers {
 		| TSKindId.ObjectType
 		| TSKindId.ArrayType
 		| TSKindId.TupleType
-		| TSKindId.FlowMaybeType
 		| TSKindId.TypeQuery
 		| TSKindId.IndexTypeQuery
-		| TSKindId.ExistentialType
 		| TSKindId.LiteralType
 		| TSKindId.LookupType
-		| TSKindId.ConditionalType
 		| TSKindId.TemplateLiteralType
-		| TSKindId.IntersectionType
-		| TSKindId.UnionType
-		| TSKindId.ConstKeyword;
-	[TSKindId.IndexSignature]: TSKindId.IndexSignatureColon | TSKindId.IndexSignatureMappedTypeClause;
+		| TSKindId.ConstKeyword
+		| TSKindId.MappedType
+		| TSKindId.ImportType;
+	[TSKindId.UnionType]: TSKindId.OrTypeExpression;
+	[TSKindId.IntersectionType]: TSKindId.AndTypeExpression;
 	[TSKindId.ClassBodyMember]:
 		| TSKindId.ClassBodyMemberMethod
 		| TSKindId.ClassBodyMemberMethodSig
@@ -346,9 +348,32 @@ export interface KindMembers {
 		| TSKindId.TypeAliasDeclaration
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
-		| TSKindId.ImportAlias
+		| TSKindId.ImportAliasEntityName
+		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
 	[462]:
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.LexicalDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.Module
+		| TSKindId.InternalModule
+		| TSKindId.TypeAliasDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.InterfaceDeclaration
+		| TSKindId.ImportAliasEntityName
+		| TSKindId.ImportAliasExternalModuleReference;
+	[463]:
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.InterfaceDeclaration;
+	[464]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -373,7 +398,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[463]:
+	[465]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -397,7 +422,7 @@ export interface KindMembers {
 		| TSKindId.ReturnStatement
 		| TSKindId.ThrowStatement
 		| TSKindId.LabeledStatement;
-	[464]:
+	[466]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -405,7 +430,7 @@ export interface KindMembers {
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.EnumDeclaration;
-	[465]:
+	[467]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.StatementBlock
@@ -423,7 +448,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[483]:
+	[494]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDefinitionGetter
@@ -1683,22 +1708,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.Decorator;
 	};
-	decoratorMemberExpression<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.DecoratorMemberExpression;
-	};
 	decoratorCallExpression<
 		T extends
 			| {
@@ -1939,22 +1948,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.InstantiationExpression;
 	};
-	importRequireClause<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportRequireClause;
-	};
 	extendsClause<
 		T extends
 			| {
@@ -2029,22 +2022,6 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.AmbientDeclaration;
 		};
-		module<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.AmbientDeclarationModule;
-		};
 	};
 	abstractClassDeclaration<
 		T extends
@@ -2093,22 +2070,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.InternalModule;
-	};
-	importAlias<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportAlias;
 	};
 	nestedTypeIdentifier<
 		T extends
@@ -2254,54 +2215,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.OptionalParameter;
 	};
-	omittingTypeAnnotation<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.OmittingTypeAnnotation;
-	};
-	addingTypeAnnotation<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.AddingTypeAnnotation;
-	};
-	optingTypeAnnotation<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.OptingTypeAnnotation;
-	};
 	typeAnnotation<
 		T extends
 			| {
@@ -2318,53 +2231,50 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TypeAnnotation;
 	};
-	typeQueryMemberExpressionInTypeAnnotation<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
-	};
-	typeQueryCallExpressionInTypeAnnotation<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeQueryCallExpressionInTypeAnnotation;
-	};
-	asserts<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.Asserts;
+	readonly asserts: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.Asserts;
+		};
+		typePredicate<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.Asserts;
+		};
+		identifier<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.Asserts;
+		};
+		this<
+			T extends {
+				readonly $type: number;
+			}
+		>(
+			v: T
+		): v is T & {
+			readonly $type: TSKindId.Asserts;
+		};
 	};
 	assertsAnnotation<
 		T extends
@@ -2606,22 +2516,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TypeQuerySubscriptExpression;
 	};
-	typeQueryCallExpression<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.TypeQueryCallExpression;
-	};
 	typeQueryInstantiationExpression<
 		T extends
 			| {
@@ -2686,22 +2580,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.LookupType;
 	};
-	mappedTypeClause<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.MappedTypeClause;
-	};
 	readonly literalType: {
 		<
 			T extends
@@ -2764,22 +2642,6 @@ export interface IsGuards {
 		): v is T & {
 			readonly $type: TSKindId.LiteralType;
 		};
-	};
-	flowMaybeType<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FlowMaybeType;
 	};
 	parenthesizedType<
 		T extends
@@ -2941,6 +2803,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ConstructSignature;
 	};
+	indexSignature<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IndexSignature;
+	};
 	arrayType<
 		T extends
 			| {
@@ -2988,38 +2866,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.ReadonlyType;
-	};
-	unionType<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.UnionType;
-	};
-	intersectionType<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.IntersectionType;
 	};
 	functionType<
 		T extends
@@ -3212,6 +3058,118 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.GetAccessorSignature;
+	};
+	importAttributeElements<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportAttributeElements;
+	};
+	importTypeAttributes<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportTypeAttributes;
+	};
+	importType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportType;
+	};
+	mappedTypeTypeParameter<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.MappedTypeTypeParameter;
+	};
+	mappedTypeReadonlyToken<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.MappedTypeReadonlyToken;
+	};
+	mappedTypeQuestionToken<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.MappedTypeQuestionToken;
+	};
+	mappedType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.MappedType;
 	};
 	forBinding<
 		T extends
@@ -3564,38 +3522,6 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.AmbientDeclarationGlobal;
-	};
-	indexSignatureColon<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.IndexSignatureColon;
-	};
-	indexSignatureMappedTypeClause<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.IndexSignatureMappedTypeClause;
 	};
 	importStatementClauseFrom<
 		T extends
@@ -4176,6 +4102,38 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ForInitializerUsingKind;
 	};
+	unionTypePrefix<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.UnionTypePrefix;
+	};
+	intersectionTypePrefix<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.IntersectionTypePrefix;
+	};
 	setterParameters<
 		T extends
 			| {
@@ -4304,6 +4262,38 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.MethodSignatureSetter;
 	};
+	importAliasEntityName<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportAliasEntityName;
+	};
+	importAliasExternalModuleReference<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportAliasExternalModuleReference;
+	};
 	abstractMethodSignaturePlain<
 		T extends
 			| {
@@ -4383,6 +4373,54 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.PublicFieldDefinitionAccessor;
+	};
+	publicFieldDefinitionAccessorDefinite<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.PublicFieldDefinitionAccessorDefinite;
+	};
+	objectProperties<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ObjectProperties;
+	};
+	objectPatternProperties<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ObjectPatternProperties;
 	};
 	constructorDeclaration<
 		T extends
@@ -4479,6 +4517,38 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.InterfaceBody;
+	};
+	orTypeExpression<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.OrTypeExpression;
+	};
+	andTypeExpression<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.AndTypeExpression;
 	};
 	kind<K extends keyof NamespaceMap>(
 		v: {
@@ -4750,22 +4820,7 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.InterfaceDeclaration;
 		};
-		importAlias<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImportAlias;
-		};
+		importAlias: IsGuards['importAlias'];
 		readonly ambient: {
 			<
 				T extends
@@ -4791,22 +4846,6 @@ export interface IsGuards {
 				v: T
 			): v is T & {
 				readonly $type: TSKindId.AmbientDeclaration;
-			};
-			module<
-				T extends
-					| {
-							readonly $type: number;
-					  }
-					| number
-			>(
-				v: T
-			): v is Extract<
-				T,
-				{
-					readonly $type: number;
-				}
-			> & {
-				readonly $type: TSKindId.AmbientDeclarationModule;
 			};
 		};
 	};
@@ -5819,6 +5858,22 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.PublicFieldDefinitionAccessor;
 		};
+		accessorDefinite<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.PublicFieldDefinitionAccessorDefinite;
+		};
 	};
 	readonly methodSignature: {
 		<
@@ -5938,6 +5993,49 @@ export interface IsGuards {
 			readonly $type: TSKindId.AbstractMethodSignatureSetter;
 		};
 	};
+	readonly importAlias: {
+		<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.ImportAlias]>;
+		entityName<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ImportAliasEntityName;
+		};
+		externalModuleReference<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ImportAliasExternalModuleReference;
+		};
+	};
 	type<
 		T extends
 			| {
@@ -5956,49 +6054,24 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.PrimaryType]>;
-	readonly indexSignature: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.IndexSignature]>;
-		colon<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.IndexSignatureColon;
-		};
-		mappedTypeClause<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.IndexSignatureMappedTypeClause;
-		};
-	};
+	unionType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.UnionType]>;
+	intersectionType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is NarrowTo<T, KindMembers[TSKindId.IntersectionType]>;
 	readonly classBodyMember: {
 		<
 			T extends
@@ -6611,15 +6684,6 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, TSKindId.OverrideModifier>;
-	existentialType<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is NarrowTo<T, TSKindId.ExistentialType>;
 	predefinedType<
 		T extends
 			| {
@@ -6783,71 +6847,74 @@ export interface IsGuards {
 	): v is NarrowTo<T, TSKindId.ThisType>;
 }
 
-const _supertype_exportStatement_ids = new Set<number>([436, 437, 424, 425]);
+const _supertype_exportStatement_ids = new Set<number>([432, 433, 420, 421]);
 const _supertype_declaration_ids = new Set<number>([
-	250, 252, 247, 209, 208, 210, 304, 315, 316, 317, 326, 323, 321, 319, 314
+	247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 478, 479, 309
 ]);
-const _supertype_importSpecifier_ids = new Set<number>([419, 420]);
+const _supertype_importSpecifier_ids = new Set<number>([415, 416]);
 const _supertype_statement_ids = new Set<number>([
-	436, 437, 424, 425, 199, 225, 207, 250, 252, 247, 209, 208, 210, 304, 315, 316, 317, 326, 323, 321, 319, 314, 212,
-	214, 215, 216, 217, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229
+	432, 433, 420, 421, 196, 222, 204, 247, 249, 244, 206, 205, 207, 300, 310, 311, 312, 321, 318, 316, 478, 479, 309,
+	209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
 ]);
-const _supertype_variableDeclarator_ids = new Set<number>([443, 444]);
-const _supertype_parenthesizedExpression_ids = new Set<number>([421, 422]);
+const _supertype_variableDeclarator_ids = new Set<number>([439, 440]);
+const _supertype_parenthesizedExpression_ids = new Set<number>([417, 418]);
 const _supertype_expression_ids = new Set<number>([
-	307, 308, 309, 306, 261, 260, 421, 422, 109, 1, 280, 281, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149,
-	429, 430, 275, 277, 282, 283, 284, 239, 243, 249, 253, 251, 246, 445, 446, 426, 427, 428, 301, 263, 265, 259, 271,
-	406, 405, 269, 431, 432, 258, 238
+	303, 304, 305, 302, 258, 257, 417, 418, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142,
+	425, 426, 272, 274, 279, 280, 281, 236, 240, 246, 250, 248, 243, 441, 442, 422, 423, 424, 297, 260, 262, 256, 268,
+	405, 404, 266, 427, 428, 255, 235
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	261, 260, 421, 422, 109, 1, 280, 281, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 429, 430, 275, 277,
-	282, 283, 284, 239, 243, 249, 253, 251, 246, 445, 446, 426, 427, 428, 301
+	258, 257, 417, 418, 112, 1, 277, 278, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 425, 426, 272, 274,
+	279, 280, 281, 236, 240, 246, 250, 248, 243, 441, 442, 422, 423, 424, 297
 ]);
-const _supertype_callExpression_ids = new Set<number>([426, 427, 428]);
-const _supertype_binaryExpression_ids = new Set<number>([406, 405]);
-const _supertype_updateExpression_ids = new Set<number>([431, 432]);
-const _supertype_string_ids = new Set<number>([429, 430]);
-const _supertype_comment_ids = new Set<number>([136, 137]);
-const _supertype_number_ids = new Set<number>([138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149]);
-const _supertype_metaProperty_ids = new Set<number>([445, 446]);
-const _supertype_pattern_ids = new Set<number>([262, 293]);
-const _supertype_methodDefinition_ids = new Set<number>([466, 467, 468]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([475, 476]);
-const _supertype_methodSignature_ids = new Set<number>([469, 470, 471]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([472, 473, 474]);
+const _supertype_callExpression_ids = new Set<number>([422, 423, 424]);
+const _supertype_binaryExpression_ids = new Set<number>([405, 404]);
+const _supertype_updateExpression_ids = new Set<number>([427, 428]);
+const _supertype_string_ids = new Set<number>([425, 426]);
+const _supertype_comment_ids = new Set<number>([129, 130]);
+const _supertype_number_ids = new Set<number>([131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142]);
+const _supertype_metaProperty_ids = new Set<number>([441, 442]);
+const _supertype_pattern_ids = new Set<number>([259, 289]);
+const _supertype_methodDefinition_ids = new Set<number>([472, 473, 474]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([483, 484, 485]);
+const _supertype_methodSignature_ids = new Set<number>([475, 476, 477]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([480, 481, 482]);
+const _supertype_importAlias_ids = new Set<number>([478, 479]);
 const _supertype_type_ids = new Set<number>([
-	245, 517, 367, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 352, 370, 379, 380, 366, 359, 360, 365, 363, 361, 351,
-	349, 383, 382, 68, 384, 381, 346, 350, 336, 337
+	449, 451, 242, 532, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 339,
+	12, 397, 392, 367, 340, 341, 370, 336
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	245, 517, 367, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 352, 370, 379, 380, 366, 359, 360, 365, 363, 361, 351,
-	349, 383, 382, 68
+	242, 532, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 339, 12, 397, 392
 ]);
-const _supertype_indexSignature_ids = new Set<number>([414, 415]);
-const _supertype_classBodyMember_ids = new Set<number>([409, 410, 291, 411, 408]);
-const _supertype_enumBodyElement_ids = new Set<number>([389, 325]);
-const _supertype_forInitializer_ids = new Set<number>([450, 451, 452]);
-const _supertype_forDeclaration_ids = new Set<number>([447, 448, 449]);
-const _supertype_numberBigint_ids = new Set<number>([146, 147, 148, 149]);
-const _supertype_exportStatementDefault_ids = new Set<number>([436, 437]);
+const _supertype_unionType_ids = new Set<number>([449]);
+const _supertype_intersectionType_ids = new Set<number>([451]);
+const _supertype_classBodyMember_ids = new Set<number>([408, 409, 287, 410, 407]);
+const _supertype_enumBodyElement_ids = new Set<number>([375, 320]);
+const _supertype_forInitializer_ids = new Set<number>([446, 447, 448]);
+const _supertype_forDeclaration_ids = new Set<number>([443, 444, 445]);
+const _supertype_numberBigint_ids = new Set<number>([139, 140, 141, 142]);
+const _supertype_exportStatementDefault_ids = new Set<number>([432, 433]);
 const _supertype_459_ids = new Set<number>([
-	225, 207, 250, 252, 247, 209, 208, 304, 315, 316, 317, 326, 323, 321, 314, 212, 214, 215, 216, 217, 219, 220, 221,
-	222, 223, 224, 226, 227, 228, 229
+	222, 204, 247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 309, 209, 211, 212, 213, 214, 216, 217, 218,
+	219, 220, 221, 223, 224, 225, 226
 ]);
-const _supertype_460_ids = new Set<number>([250, 252, 247, 209, 208, 304, 315, 316, 317, 326, 323, 321, 314]);
-const _supertype_461_ids = new Set<number>([250, 252, 247, 209, 208, 304, 315, 316, 317, 326, 323, 321, 319, 314]);
-const _supertype_462_ids = new Set<number>([
-	225, 207, 250, 252, 247, 208, 304, 315, 323, 212, 214, 215, 216, 217, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229
+const _supertype_460_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 309]);
+const _supertype_461_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 478, 479, 309]);
+const _supertype_462_ids = new Set<number>([247, 249, 244, 206, 205, 300, 310, 311, 312, 321, 318, 316, 478, 479]);
+const _supertype_463_ids = new Set<number>([247, 249, 244, 300, 310, 316]);
+const _supertype_464_ids = new Set<number>([
+	222, 204, 247, 249, 244, 205, 300, 310, 318, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
 ]);
-const _supertype_463_ids = new Set<number>([
-	225, 207, 250, 252, 247, 208, 304, 315, 323, 212, 214, 215, 216, 217, 219, 220, 221, 222, 223, 224, 226, 227, 229
-]);
-const _supertype_464_ids = new Set<number>([250, 252, 247, 208, 304, 315, 323]);
 const _supertype_465_ids = new Set<number>([
-	225, 207, 212, 214, 215, 216, 217, 219, 220, 221, 222, 223, 224, 226, 227, 228, 229
+	222, 204, 247, 249, 244, 205, 300, 310, 318, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 226
 ]);
-const _supertype_layout_ids = new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]);
-const _supertype_483_ids = new Set<number>([466, 481, 467, 468]);
+const _supertype_466_ids = new Set<number>([247, 249, 244, 205, 300, 310, 318]);
+const _supertype_467_ids = new Set<number>([
+	222, 204, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
+]);
+const _supertype_layout_ids = new Set<number>([178, 179, 180, 181, 182, 183, 184, 185]);
+const _supertype_494_ids = new Set<number>([472, 492, 473, 474]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
 	[TSKindId.Declaration, _supertype_declaration_ids],
@@ -6868,9 +6935,11 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.PublicFieldDefinition, _supertype_publicFieldDefinition_ids],
 	[TSKindId.MethodSignature, _supertype_methodSignature_ids],
 	[TSKindId.AbstractMethodSignature, _supertype_abstractMethodSignature_ids],
+	[TSKindId.ImportAlias, _supertype_importAlias_ids],
 	[TSKindId.Type, _supertype_type_ids],
 	[TSKindId.PrimaryType, _supertype_primaryType_ids],
-	[TSKindId.IndexSignature, _supertype_indexSignature_ids],
+	[TSKindId.UnionType, _supertype_unionType_ids],
+	[TSKindId.IntersectionType, _supertype_intersectionType_ids],
 	[TSKindId.ClassBodyMember, _supertype_classBodyMember_ids],
 	[TSKindId.EnumBodyElement, _supertype_enumBodyElement_ids],
 	[TSKindId.ForInitializer, _supertype_forInitializer_ids],
@@ -6884,9 +6953,11 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[463, _supertype_463_ids],
 	[464, _supertype_464_ids],
 	[465, _supertype_465_ids],
-	[483, _supertype_483_ids],
-	[TSKindId.AccessibilityModifier, new Set<number>([33, 34, 35])],
-	[TSKindId.PredefinedType, new Set<number>([39, 40, 41, 42, 43, 124, 78, 125, 126, 45])]
+	[466, _supertype_466_ids],
+	[467, _supertype_467_ids],
+	[494, _supertype_494_ids],
+	[TSKindId.AccessibilityModifier, new Set<number>([52, 53, 54])],
+	[TSKindId.PredefinedType, new Set<number>([58, 59, 60, 61, 62, 123, 39, 124, 125, 63])]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -6959,10 +7030,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TypeAliasDeclaration_guard = _g(TSKindId.TypeAliasDeclaration);
 	const _kind_EnumDeclaration_guard = _g(TSKindId.EnumDeclaration);
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
-	const _kind_ImportAlias_guard = _g(TSKindId.ImportAlias);
 	const _kind_AmbientDeclarationGlobal_guard = _g(TSKindId.AmbientDeclarationGlobal);
 	const _kind_AmbientDeclaration_guard = _g(TSKindId.AmbientDeclaration);
-	const _kind_AmbientDeclarationModule_guard = _g(TSKindId.AmbientDeclarationModule);
 	const _kind_ImportSpecifierName_guard = _g(TSKindId.ImportSpecifierName);
 	const _kind_ImportSpecifierAs_guard = _g(TSKindId.ImportSpecifierAs);
 	const _kind_ImportStatementClauseFrom_guard = _g(TSKindId.ImportStatementClauseFrom);
@@ -7018,14 +7087,15 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_MethodDefinitionSetter_guard = _g(TSKindId.MethodDefinitionSetter);
 	const _kind_PublicFieldDefinitionPlain_guard = _g(TSKindId.PublicFieldDefinitionPlain);
 	const _kind_PublicFieldDefinitionAccessor_guard = _g(TSKindId.PublicFieldDefinitionAccessor);
+	const _kind_PublicFieldDefinitionAccessorDefinite_guard = _g(TSKindId.PublicFieldDefinitionAccessorDefinite);
 	const _kind_MethodSignaturePlain_guard = _g(TSKindId.MethodSignaturePlain);
 	const _kind_MethodSignatureGetter_guard = _g(TSKindId.MethodSignatureGetter);
 	const _kind_MethodSignatureSetter_guard = _g(TSKindId.MethodSignatureSetter);
 	const _kind_AbstractMethodSignaturePlain_guard = _g(TSKindId.AbstractMethodSignaturePlain);
 	const _kind_AbstractMethodSignatureGetter_guard = _g(TSKindId.AbstractMethodSignatureGetter);
 	const _kind_AbstractMethodSignatureSetter_guard = _g(TSKindId.AbstractMethodSignatureSetter);
-	const _kind_IndexSignatureColon_guard = _g(TSKindId.IndexSignatureColon);
-	const _kind_IndexSignatureMappedTypeClause_guard = _g(TSKindId.IndexSignatureMappedTypeClause);
+	const _kind_ImportAliasEntityName_guard = _g(TSKindId.ImportAliasEntityName);
+	const _kind_ImportAliasExternalModuleReference_guard = _g(TSKindId.ImportAliasExternalModuleReference);
 	const _kind_ClassBodyMemberMethod_guard = _g(TSKindId.ClassBodyMemberMethod);
 	const _kind_ClassBodyMemberMethodSig_guard = _g(TSKindId.ClassBodyMemberMethodSig);
 	const _kind_ClassStaticBlock_guard = _g(TSKindId.ClassStaticBlock);
@@ -7103,7 +7173,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_PrivatePropertyIdentifier_guard = _g(TSKindId.PrivatePropertyIdentifier);
 	const _kind_Arguments_guard = _g(TSKindId.Arguments);
 	const _kind_Decorator_guard = _g(TSKindId.Decorator);
-	const _kind_DecoratorMemberExpression_guard = _g(TSKindId.DecoratorMemberExpression);
 	const _kind_DecoratorCallExpression_guard = _g(TSKindId.DecoratorCallExpression);
 	const _kind_ClassBody_guard = _g(TSKindId.ClassBody);
 	const _kind_FormalParameters_guard = _g(TSKindId.FormalParameters);
@@ -7115,7 +7184,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AsExpression_guard = _g(TSKindId.AsExpression);
 	const _kind_SatisfiesExpression_guard = _g(TSKindId.SatisfiesExpression);
 	const _kind_InstantiationExpression_guard = _g(TSKindId.InstantiationExpression);
-	const _kind_ImportRequireClause_guard = _g(TSKindId.ImportRequireClause);
 	const _kind_ExtendsClause_guard = _g(TSKindId.ExtendsClause);
 	const _kind_ExtendsClauseSingle_guard = _g(TSKindId.ExtendsClauseSingle);
 	const _kind_NestedTypeIdentifier_guard = _g(TSKindId.NestedTypeIdentifier);
@@ -7123,13 +7191,11 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_EnumBody_guard = _g(TSKindId.EnumBody);
 	const _kind_RequiredParameter_guard = _g(TSKindId.RequiredParameter);
 	const _kind_OptionalParameter_guard = _g(TSKindId.OptionalParameter);
-	const _kind_OmittingTypeAnnotation_guard = _g(TSKindId.OmittingTypeAnnotation);
-	const _kind_AddingTypeAnnotation_guard = _g(TSKindId.AddingTypeAnnotation);
-	const _kind_OptingTypeAnnotation_guard = _g(TSKindId.OptingTypeAnnotation);
 	const _kind_TypeAnnotation_guard = _g(TSKindId.TypeAnnotation);
-	const _kind_TypeQueryMemberExpressionInTypeAnnotation_guard = _g(TSKindId.TypeQueryMemberExpressionInTypeAnnotation);
-	const _kind_TypeQueryCallExpressionInTypeAnnotation_guard = _g(TSKindId.TypeQueryCallExpressionInTypeAnnotation);
+	const _kind_TypePredicate_guard = _g(TSKindId.TypePredicate);
 	const _kind_Asserts_guard = _g(TSKindId.Asserts);
+	const _kind_Identifier_guard = _g(TSKindId.Identifier);
+	const _kind_This_guard = _mg(TSKindId.This);
 	const _kind_AssertsAnnotation_guard = _g(TSKindId.AssertsAnnotation);
 	const _kind_TupleParameter_guard = _g(TSKindId.TupleParameter);
 	const _kind_OptionalTupleParameter_guard = _g(TSKindId.OptionalTupleParameter);
@@ -7141,23 +7207,19 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_InferType_guard = _g(TSKindId.InferType);
 	const _kind_ConditionalType_guard = _g(TSKindId.ConditionalType);
 	const _kind_GenericType_guard = _g(TSKindId.GenericType);
-	const _kind_TypePredicate_guard = _g(TSKindId.TypePredicate);
 	const _kind_TypePredicateAnnotation_guard = _g(TSKindId.TypePredicateAnnotation);
 	const _kind_TypeQueryMemberExpression_guard = _g(TSKindId.TypeQueryMemberExpression);
 	const _kind_TypeQuerySubscriptExpression_guard = _g(TSKindId.TypeQuerySubscriptExpression);
-	const _kind_TypeQueryCallExpression_guard = _g(TSKindId.TypeQueryCallExpression);
 	const _kind_TypeQueryInstantiationExpression_guard = _g(TSKindId.TypeQueryInstantiationExpression);
 	const _kind_TypeQuery_guard = _g(TSKindId.TypeQuery);
 	const _kind_IndexTypeQuery_guard = _g(TSKindId.IndexTypeQuery);
 	const _kind_LookupType_guard = _g(TSKindId.LookupType);
-	const _kind_MappedTypeClause_guard = _g(TSKindId.MappedTypeClause);
 	const _kind_LiteralTypeNegativeNumber_guard = _g(TSKindId.LiteralTypeNegativeNumber);
 	const _kind_LiteralType_guard = _g(TSKindId.LiteralType);
 	const _kind_True_guard = _mg(TSKindId.True);
 	const _kind_False_guard = _mg(TSKindId.False);
 	const _kind_Null_guard = _mg(TSKindId.Null);
 	const _kind_Undefined_guard = _mg(TSKindId.Undefined);
-	const _kind_FlowMaybeType_guard = _g(TSKindId.FlowMaybeType);
 	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
 	const _kind_TypeArguments_guard = _g(TSKindId.TypeArguments);
 	const _kind_ObjectType_guard = _g(TSKindId.ObjectType);
@@ -7167,11 +7229,10 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_DefaultType_guard = _g(TSKindId.DefaultType);
 	const _kind_Constraint_guard = _g(TSKindId.Constraint);
 	const _kind_ConstructSignature_guard = _g(TSKindId.ConstructSignature);
+	const _kind_IndexSignature_guard = _g(TSKindId.IndexSignature);
 	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
 	const _kind_TupleType_guard = _g(TSKindId.TupleType);
 	const _kind_ReadonlyType_guard = _g(TSKindId.ReadonlyType);
-	const _kind_UnionType_guard = _g(TSKindId.UnionType);
-	const _kind_IntersectionType_guard = _g(TSKindId.IntersectionType);
 	const _kind_FunctionType_guard = _g(TSKindId.FunctionType);
 	const _kind_ExportSpecifiers_guard = _g(TSKindId.ExportSpecifiers);
 	const _kind_ImportSpecifiers_guard = _g(TSKindId.ImportSpecifiers);
@@ -7182,29 +7243,39 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TupleTypeMembers_guard = _g(TSKindId.TupleTypeMembers);
 	const _kind_CatchClauseGroup_guard = _g(TSKindId.CatchClauseGroup);
 	const _kind_GetAccessorSignature_guard = _g(TSKindId.GetAccessorSignature);
+	const _kind_ImportAttributeElements_guard = _g(TSKindId.ImportAttributeElements);
+	const _kind_ImportTypeAttributes_guard = _g(TSKindId.ImportTypeAttributes);
+	const _kind_ImportType_guard = _g(TSKindId.ImportType);
+	const _kind_MappedTypeTypeParameter_guard = _g(TSKindId.MappedTypeTypeParameter);
+	const _kind_MappedTypeReadonlyToken_guard = _g(TSKindId.MappedTypeReadonlyToken);
+	const _kind_MappedTypeQuestionToken_guard = _g(TSKindId.MappedTypeQuestionToken);
+	const _kind_MappedType_guard = _g(TSKindId.MappedType);
 	const _kind_ForBinding_guard = _g(TSKindId.ForBinding);
 	const _kind_ObjectTypeContent_guard = _g(TSKindId.ObjectTypeContent);
 	const _kind_BinaryExpressionDefault_guard = _g(TSKindId.BinaryExpressionDefault);
+	const _kind_UnionTypePrefix_guard = _g(TSKindId.UnionTypePrefix);
+	const _kind_IntersectionTypePrefix_guard = _g(TSKindId.IntersectionTypePrefix);
 	const _kind_SetterParameters_guard = _g(TSKindId.SetterParameters);
 	const _kind_SetterParameter_guard = _g(TSKindId.SetterParameter);
+	const _kind_ObjectProperties_guard = _g(TSKindId.ObjectProperties);
+	const _kind_ObjectPatternProperties_guard = _g(TSKindId.ObjectPatternProperties);
 	const _kind_ConstructorDeclaration_guard = _g(TSKindId.ConstructorDeclaration);
 	const _kind_ReceiverParameterDeclaration_guard = _g(TSKindId.ReceiverParameterDeclaration);
 	const _kind_FormalParametersElementsReceiver_guard = _g(TSKindId.FormalParametersElementsReceiver);
 	const _kind_FormalParametersElementsReceiverGroup_guard = _g(TSKindId.FormalParametersElementsReceiverGroup);
 	const _kind_QualifiedIdentifier_guard = _g(TSKindId.QualifiedIdentifier);
 	const _kind_InterfaceBody_guard = _g(TSKindId.InterfaceBody);
+	const _kind_OrTypeExpression_guard = _g(TSKindId.OrTypeExpression);
+	const _kind_AndTypeExpression_guard = _g(TSKindId.AndTypeExpression);
 	const _kind_Import_guard = _mg(TSKindId.Import);
 	const _kind_OptionalChain_guard = _mg(TSKindId.OptionalChain);
 	const _kind_UnescapedDoubleStringFragment_guard = _g(TSKindId.UnescapedDoubleStringFragment);
 	const _kind_UnescapedSingleStringFragment_guard = _g(TSKindId.UnescapedSingleStringFragment);
 	const _kind_RegexPattern_guard = _g(TSKindId.RegexPattern);
 	const _kind_RegexFlags_guard = _g(TSKindId.RegexFlags);
-	const _kind_Identifier_guard = _g(TSKindId.Identifier);
-	const _kind_This_guard = _mg(TSKindId.This);
 	const _kind_Super_guard = _mg(TSKindId.Super);
 	const _kind_AccessibilityModifier_guard = _mg(TSKindId.AccessibilityModifier);
 	const _kind_OverrideModifier_guard = _mg(TSKindId.OverrideModifier);
-	const _kind_ExistentialType_guard = _mg(TSKindId.ExistentialType);
 	const _kind_PredefinedType_guard = _mg(TSKindId.PredefinedType);
 	const _kind_DefaultCaseLabel_guard = _mg(TSKindId.DefaultCaseLabel);
 	const _kind_OptionalChainMarker_guard = _mg(TSKindId.OptionalChainMarker);
@@ -7217,11 +7288,10 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ErrorRecovery_guard = _g(TSKindId.ErrorRecovery);
 	const _kind_ThisType_guard = _mg(TSKindId.ThisType);
 	const _form_AmbientDeclaration_guard = _vg(_g(TSKindId.AmbientDeclaration), {
-		global: _at(_kind_AmbientDeclaration_guard, 'content', _kind_AmbientDeclarationGlobal_guard),
-		module: _kind_AmbientDeclarationModule_guard
+		global: _at(_kind_AmbientDeclaration_guard, 'content', _kind_AmbientDeclarationGlobal_guard)
 	});
 	const _form_ImportStatement_guard = _vg(_g(TSKindId.ImportStatement), {
-		clauseFrom: _at(_kind_ImportStatement_guard, 'fromClause', _kind_ImportStatementClauseFrom_guard)
+		clauseFrom: _at(_kind_ImportStatement_guard, 'moduleSpecifier', _kind_ImportStatementClauseFrom_guard)
 	});
 	const _form_LhsExpression_guard = _vg(_g(TSKindId.LhsExpression), {
 		memberExpression: _at(_kind_LhsExpression_guard, 'content', _kind_MemberExpression_guard),
@@ -7278,6 +7348,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		parameter: _at(_kind_ArrowFunction_guard, 'content', _kind_ArrowFunctionParameter_guard),
 		callSignature: _at(_kind_ArrowFunction_guard, 'content', _kind_CallSignature_guard)
 	});
+	const _form_Asserts_guard = _vg(_g(TSKindId.Asserts), {
+		typePredicate: _at(_kind_Asserts_guard, 'content', _kind_TypePredicate_guard),
+		identifier: _at(_kind_Asserts_guard, 'content', _kind_Identifier_guard),
+		this: _at(_kind_Asserts_guard, 'content', _kind_This_guard)
+	});
 	const _form_LiteralType_guard = _vg(_g(TSKindId.LiteralType), {
 		negativeNumber: _at(_kind_LiteralType_guard, 'content', _kind_LiteralTypeNegativeNumber_guard),
 		true: _at(_kind_LiteralType_guard, 'content', _kind_True_guard),
@@ -7285,7 +7360,99 @@ export function guardsWith(test: KindTest): IsGuards {
 		null: _at(_kind_LiteralType_guard, 'content', _kind_Null_guard),
 		undefined: _at(_kind_LiteralType_guard, 'content', _kind_Undefined_guard)
 	});
-	const _supertype_declaration_guard = _vg(_mg(197), {
+	const _supertype_importSpecifier_guard = _vg(_mg(201), {
+		name: _kind_ImportSpecifierName_guard,
+		as: _kind_ImportSpecifierAs_guard
+	});
+	const _supertype_variableDeclarator_guard = _vg(_mg(208), {
+		plain: _kind_VariableDeclaratorPlain_guard,
+		definite: _kind_VariableDeclaratorDefinite_guard
+	});
+	const _supertype_parenthesizedExpression_guard = _vg(_mg(232), {
+		typed: _kind_ParenthesizedExpressionTyped_guard,
+		sequence: _kind_ParenthesizedExpressionSequence_guard
+	});
+	const _supertype_callExpression_guard = _vg(_mg(254), {
+		call: _kind_CallExpressionCall_guard,
+		templateCall: _kind_CallExpressionTemplateCall_guard,
+		member: _kind_CallExpressionMember_guard
+	});
+	const _supertype_binaryExpression_guard = _vg(_mg(267), { in: _kind_BinaryExpressionIn_guard });
+	const _supertype_updateExpression_guard = _vg(_mg(269), {
+		postfix: _kind_UpdateExpressionPostfix_guard,
+		prefix: _kind_UpdateExpressionPrefix_guard
+	});
+	const _supertype_string_guard = _vg(_mg(271), { double: _kind_StringDouble_guard, single: _kind_StringSingle_guard });
+	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
+		line: _kind_CommentLine_guard,
+		block: _kind_CommentBlock_guard
+	});
+	const _supertype_metaProperty_guard = _vg(_mg(276), {
+		newTarget: _kind_MetaPropertyNewTarget_guard,
+		importMeta: _kind_MetaPropertyImportMeta_guard
+	});
+	const _supertype_pattern_guard = _vg(_mg(288), { lhs: _form_LhsExpression_guard, rest: _kind_RestPattern_guard });
+	const _supertype_methodDefinition_guard = _vg(_mg(290), {
+		plain: _kind_MethodDefinitionPlain_guard,
+		getter: _kind_MethodDefinitionGetter_guard,
+		setter: _kind_MethodDefinitionSetter_guard
+	});
+	const _supertype_publicFieldDefinition_guard = _vg(_mg(295), {
+		plain: _kind_PublicFieldDefinitionPlain_guard,
+		accessor: _kind_PublicFieldDefinitionAccessor_guard,
+		accessorDefinite: _kind_PublicFieldDefinitionAccessorDefinite_guard
+	});
+	const _supertype_methodSignature_guard = _vg(_mg(298), {
+		plain: _kind_MethodSignaturePlain_guard,
+		getter: _kind_MethodSignatureGetter_guard,
+		setter: _kind_MethodSignatureSetter_guard
+	});
+	const _supertype_abstractMethodSignature_guard = _vg(_mg(299), {
+		plain: _kind_AbstractMethodSignaturePlain_guard,
+		getter: _kind_AbstractMethodSignatureGetter_guard,
+		setter: _kind_AbstractMethodSignatureSetter_guard
+	});
+	const _supertype_importAlias_guard = _vg(_mg(314), {
+		entityName: _kind_ImportAliasEntityName_guard,
+		externalModuleReference: _kind_ImportAliasExternalModuleReference_guard
+	});
+	const _supertype_classBodyMember_guard = _vg(_mg(373), {
+		method: _kind_ClassBodyMemberMethod_guard,
+		methodSig: _kind_ClassBodyMemberMethodSig_guard,
+		staticBlock: _kind_ClassStaticBlock_guard,
+		declaration: _kind_ClassBodyMemberDeclaration_guard,
+		empty: _kind_EmptyMember_guard
+	});
+	const _supertype_enumBodyElement_guard = _vg(_mg(376), {
+		name: _kind_EnumBodyElementName_guard,
+		assignment: _kind_EnumAssignment_guard
+	});
+	const _supertype_forInitializer_guard = _vg(_mg(385), {
+		letConstKind: _kind_ForInitializerLetConstKind_guard,
+		varKind: _kind_ForInitializerVarKind_guard,
+		usingKind: _kind_ForInitializerUsingKind_guard
+	});
+	const _supertype_forDeclaration_guard = _vg(_mg(399), {
+		varKind: _kind_ForDeclarationVarKind_guard,
+		letConstKind: _kind_ForDeclarationLetConstKind_guard,
+		usingKind: _kind_ForDeclarationUsingKind_guard
+	});
+	const _supertype_numberBigint_guard = _vg(_mg(403), {
+		hex: _kind_NumberBigintHex_guard,
+		binary: _kind_NumberBigintBinary_guard,
+		octal: _kind_NumberBigintOctal_guard,
+		decimal: _kind_NumberBigintDecimal_guard
+	});
+	const _supertype_exportStatementDefault_guard = _vg(_mg(419), {
+		from: _form_ExportStatementDefaultFrom_guard,
+		declaration: _form_ExportStatementDefaultDeclaration_guard
+	});
+	const _supertype_exportStatement_guard = _vg(_mg(189), {
+		default: _supertype_exportStatementDefault_guard,
+		equalsExport: _kind_ExportStatementEqualsExport_guard,
+		namespaceExport: _kind_ExportStatementNamespaceExport_guard
+	});
+	const _supertype_declaration_guard = _vg(_mg(194), {
 		function: _kind_FunctionDeclaration_guard,
 		generatorFunction: _kind_GeneratorFunctionDeclaration_guard,
 		class: _kind_ClassDeclaration_guard,
@@ -7299,101 +7466,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeAlias: _kind_TypeAliasDeclaration_guard,
 		enum: _kind_EnumDeclaration_guard,
 		interface: _kind_InterfaceDeclaration_guard,
-		importAlias: _kind_ImportAlias_guard,
+		importAlias: _supertype_importAlias_guard,
 		ambient: _form_AmbientDeclaration_guard
 	});
-	const _supertype_importSpecifier_guard = _vg(_mg(204), {
-		name: _kind_ImportSpecifierName_guard,
-		as: _kind_ImportSpecifierAs_guard
-	});
-	const _supertype_variableDeclarator_guard = _vg(_mg(211), {
-		plain: _kind_VariableDeclaratorPlain_guard,
-		definite: _kind_VariableDeclaratorDefinite_guard
-	});
-	const _supertype_parenthesizedExpression_guard = _vg(_mg(235), {
-		typed: _kind_ParenthesizedExpressionTyped_guard,
-		sequence: _kind_ParenthesizedExpressionSequence_guard
-	});
-	const _supertype_callExpression_guard = _vg(_mg(257), {
-		call: _kind_CallExpressionCall_guard,
-		templateCall: _kind_CallExpressionTemplateCall_guard,
-		member: _kind_CallExpressionMember_guard
-	});
-	const _supertype_binaryExpression_guard = _vg(_mg(270), { in: _kind_BinaryExpressionIn_guard });
-	const _supertype_updateExpression_guard = _vg(_mg(272), {
-		postfix: _kind_UpdateExpressionPostfix_guard,
-		prefix: _kind_UpdateExpressionPrefix_guard
-	});
-	const _supertype_string_guard = _vg(_mg(274), { double: _kind_StringDouble_guard, single: _kind_StringSingle_guard });
-	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
-		line: _kind_CommentLine_guard,
-		block: _kind_CommentBlock_guard
-	});
-	const _supertype_metaProperty_guard = _vg(_mg(279), {
-		newTarget: _kind_MetaPropertyNewTarget_guard,
-		importMeta: _kind_MetaPropertyImportMeta_guard
-	});
-	const _supertype_pattern_guard = _vg(_mg(292), { lhs: _form_LhsExpression_guard, rest: _kind_RestPattern_guard });
-	const _supertype_methodDefinition_guard = _vg(_mg(294), {
-		plain: _kind_MethodDefinitionPlain_guard,
-		getter: _kind_MethodDefinitionGetter_guard,
-		setter: _kind_MethodDefinitionSetter_guard
-	});
-	const _supertype_publicFieldDefinition_guard = _vg(_mg(299), {
-		plain: _kind_PublicFieldDefinitionPlain_guard,
-		accessor: _kind_PublicFieldDefinitionAccessor_guard
-	});
-	const _supertype_methodSignature_guard = _vg(_mg(302), {
-		plain: _kind_MethodSignaturePlain_guard,
-		getter: _kind_MethodSignatureGetter_guard,
-		setter: _kind_MethodSignatureSetter_guard
-	});
-	const _supertype_abstractMethodSignature_guard = _vg(_mg(303), {
-		plain: _kind_AbstractMethodSignaturePlain_guard,
-		getter: _kind_AbstractMethodSignatureGetter_guard,
-		setter: _kind_AbstractMethodSignatureSetter_guard
-	});
-	const _supertype_indexSignature_guard = _vg(_mg(378), {
-		colon: _kind_IndexSignatureColon_guard,
-		mappedTypeClause: _kind_IndexSignatureMappedTypeClause_guard
-	});
-	const _supertype_classBodyMember_guard = _vg(_mg(387), {
-		method: _kind_ClassBodyMemberMethod_guard,
-		methodSig: _kind_ClassBodyMemberMethodSig_guard,
-		staticBlock: _kind_ClassStaticBlock_guard,
-		declaration: _kind_ClassBodyMemberDeclaration_guard,
-		empty: _kind_EmptyMember_guard
-	});
-	const _supertype_enumBodyElement_guard = _vg(_mg(390), {
-		name: _kind_EnumBodyElementName_guard,
-		assignment: _kind_EnumAssignment_guard
-	});
-	const _supertype_forInitializer_guard = _vg(_mg(399), {
-		letConstKind: _kind_ForInitializerLetConstKind_guard,
-		varKind: _kind_ForInitializerVarKind_guard,
-		usingKind: _kind_ForInitializerUsingKind_guard
-	});
-	const _supertype_forDeclaration_guard = _vg(_mg(400), {
-		varKind: _kind_ForDeclarationVarKind_guard,
-		letConstKind: _kind_ForDeclarationLetConstKind_guard,
-		usingKind: _kind_ForDeclarationUsingKind_guard
-	});
-	const _supertype_numberBigint_guard = _vg(_mg(404), {
-		hex: _kind_NumberBigintHex_guard,
-		binary: _kind_NumberBigintBinary_guard,
-		octal: _kind_NumberBigintOctal_guard,
-		decimal: _kind_NumberBigintDecimal_guard
-	});
-	const _supertype_exportStatementDefault_guard = _vg(_mg(423), {
-		from: _form_ExportStatementDefaultFrom_guard,
-		declaration: _form_ExportStatementDefaultDeclaration_guard
-	});
-	const _supertype_exportStatement_guard = _vg(_mg(192), {
-		default: _supertype_exportStatementDefault_guard,
-		equalsExport: _kind_ExportStatementEqualsExport_guard,
-		namespaceExport: _kind_ExportStatementNamespaceExport_guard
-	});
-	const _supertype_statement_guard = _vg(_mg(206), {
+	const _supertype_statement_guard = _vg(_mg(203), {
 		export: _supertype_exportStatement_guard,
 		import: _form_ImportStatement_guard,
 		debugger: _kind_DebuggerStatement_guard,
@@ -7415,7 +7491,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		empty: _kind_EmptyStatement_guard,
 		labeled: _kind_LabeledStatement_guard
 	});
-	const _supertype_number_guard = _vg(_mg(278), {
+	const _supertype_number_guard = _vg(_mg(275), {
 		hex: _kind_NumberHex_guard,
 		floatPoint: _kind_NumberFloatPoint_guard,
 		floatLeadingPoint: _kind_NumberFloatLeadingPoint_guard,
@@ -7495,7 +7571,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		privatePropertyIdentifier: _kind_PrivatePropertyIdentifier_guard,
 		arguments: _kind_Arguments_guard,
 		decorator: _kind_Decorator_guard,
-		decoratorMemberExpression: _kind_DecoratorMemberExpression_guard,
 		decoratorCallExpression: _kind_DecoratorCallExpression_guard,
 		classBody: _kind_ClassBody_guard,
 		formalParameters: _kind_FormalParameters_guard,
@@ -7511,7 +7586,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		asExpression: _kind_AsExpression_guard,
 		satisfiesExpression: _kind_SatisfiesExpression_guard,
 		instantiationExpression: _kind_InstantiationExpression_guard,
-		importRequireClause: _kind_ImportRequireClause_guard,
 		extendsClause: _kind_ExtendsClause_guard,
 		extendsClauseSingle: _kind_ExtendsClauseSingle_guard,
 		implementsClause: _kind_ImplementsClause_guard,
@@ -7519,7 +7593,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractClassDeclaration: _kind_AbstractClassDeclaration_guard,
 		module: _kind_Module_guard,
 		internalModule: _kind_InternalModule_guard,
-		importAlias: _kind_ImportAlias_guard,
 		nestedTypeIdentifier: _kind_NestedTypeIdentifier_guard,
 		interfaceDeclaration: _kind_InterfaceDeclaration_guard,
 		extendsTypeClause: _kind_ExtendsTypeClause_guard,
@@ -7529,13 +7602,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeAliasDeclaration: _kind_TypeAliasDeclaration_guard,
 		requiredParameter: _kind_RequiredParameter_guard,
 		optionalParameter: _kind_OptionalParameter_guard,
-		omittingTypeAnnotation: _kind_OmittingTypeAnnotation_guard,
-		addingTypeAnnotation: _kind_AddingTypeAnnotation_guard,
-		optingTypeAnnotation: _kind_OptingTypeAnnotation_guard,
 		typeAnnotation: _kind_TypeAnnotation_guard,
-		typeQueryMemberExpressionInTypeAnnotation: _kind_TypeQueryMemberExpressionInTypeAnnotation_guard,
-		typeQueryCallExpressionInTypeAnnotation: _kind_TypeQueryCallExpressionInTypeAnnotation_guard,
-		asserts: _kind_Asserts_guard,
+		asserts: _form_Asserts_guard,
 		assertsAnnotation: _kind_AssertsAnnotation_guard,
 		tupleParameter: _kind_TupleParameter_guard,
 		optionalTupleParameter: _kind_OptionalTupleParameter_guard,
@@ -7551,14 +7619,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		typePredicateAnnotation: _kind_TypePredicateAnnotation_guard,
 		typeQueryMemberExpression: _kind_TypeQueryMemberExpression_guard,
 		typeQuerySubscriptExpression: _kind_TypeQuerySubscriptExpression_guard,
-		typeQueryCallExpression: _kind_TypeQueryCallExpression_guard,
 		typeQueryInstantiationExpression: _kind_TypeQueryInstantiationExpression_guard,
 		typeQuery: _kind_TypeQuery_guard,
 		indexTypeQuery: _kind_IndexTypeQuery_guard,
 		lookupType: _kind_LookupType_guard,
-		mappedTypeClause: _kind_MappedTypeClause_guard,
 		literalType: _form_LiteralType_guard,
-		flowMaybeType: _kind_FlowMaybeType_guard,
 		parenthesizedType: _kind_ParenthesizedType_guard,
 		typeArguments: _kind_TypeArguments_guard,
 		objectType: _kind_ObjectType_guard,
@@ -7569,11 +7634,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		defaultType: _kind_DefaultType_guard,
 		constraint: _kind_Constraint_guard,
 		constructSignature: _kind_ConstructSignature_guard,
+		indexSignature: _kind_IndexSignature_guard,
 		arrayType: _kind_ArrayType_guard,
 		tupleType: _kind_TupleType_guard,
 		readonlyType: _kind_ReadonlyType_guard,
-		unionType: _kind_UnionType_guard,
-		intersectionType: _kind_IntersectionType_guard,
 		functionType: _kind_FunctionType_guard,
 		exportSpecifiers: _kind_ExportSpecifiers_guard,
 		importSpecifiers: _kind_ImportSpecifiers_guard,
@@ -7586,6 +7650,13 @@ export function guardsWith(test: KindTest): IsGuards {
 		importClauseGroup: _kind_ImportClauseGroup_guard,
 		catchClauseGroup: _kind_CatchClauseGroup_guard,
 		getAccessorSignature: _kind_GetAccessorSignature_guard,
+		importAttributeElements: _kind_ImportAttributeElements_guard,
+		importTypeAttributes: _kind_ImportTypeAttributes_guard,
+		importType: _kind_ImportType_guard,
+		mappedTypeTypeParameter: _kind_MappedTypeTypeParameter_guard,
+		mappedTypeReadonlyToken: _kind_MappedTypeReadonlyToken_guard,
+		mappedTypeQuestionToken: _kind_MappedTypeQuestionToken_guard,
+		mappedType: _kind_MappedType_guard,
 		forBinding: _kind_ForBinding_guard,
 		objectTypeContent: _kind_ObjectTypeContent_guard,
 		commentLine: _kind_CommentLine_guard,
@@ -7608,8 +7679,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		classBodyMemberMethodSig: _kind_ClassBodyMemberMethodSig_guard,
 		classBodyMemberDeclaration: _kind_ClassBodyMemberDeclaration_guard,
 		ambientDeclarationGlobal: _kind_AmbientDeclarationGlobal_guard,
-		indexSignatureColon: _kind_IndexSignatureColon_guard,
-		indexSignatureMappedTypeClause: _kind_IndexSignatureMappedTypeClause_guard,
 		importStatementClauseFrom: _kind_ImportStatementClauseFrom_guard,
 		yieldExpressionDelegate: _kind_YieldExpressionDelegate_guard,
 		importSpecifierName: _kind_ImportSpecifierName_guard,
@@ -7643,6 +7712,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		forInitializerLetConstKind: _kind_ForInitializerLetConstKind_guard,
 		forInitializerVarKind: _kind_ForInitializerVarKind_guard,
 		forInitializerUsingKind: _kind_ForInitializerUsingKind_guard,
+		unionTypePrefix: _kind_UnionTypePrefix_guard,
+		intersectionTypePrefix: _kind_IntersectionTypePrefix_guard,
 		setterParameters: _kind_SetterParameters_guard,
 		setterParameter: _kind_SetterParameter_guard,
 		methodDefinitionPlain: _kind_MethodDefinitionPlain_guard,
@@ -7651,17 +7722,24 @@ export function guardsWith(test: KindTest): IsGuards {
 		methodSignaturePlain: _kind_MethodSignaturePlain_guard,
 		methodSignatureGetter: _kind_MethodSignatureGetter_guard,
 		methodSignatureSetter: _kind_MethodSignatureSetter_guard,
+		importAliasEntityName: _kind_ImportAliasEntityName_guard,
+		importAliasExternalModuleReference: _kind_ImportAliasExternalModuleReference_guard,
 		abstractMethodSignaturePlain: _kind_AbstractMethodSignaturePlain_guard,
 		abstractMethodSignatureGetter: _kind_AbstractMethodSignatureGetter_guard,
 		abstractMethodSignatureSetter: _kind_AbstractMethodSignatureSetter_guard,
 		publicFieldDefinitionPlain: _kind_PublicFieldDefinitionPlain_guard,
 		publicFieldDefinitionAccessor: _kind_PublicFieldDefinitionAccessor_guard,
+		publicFieldDefinitionAccessorDefinite: _kind_PublicFieldDefinitionAccessorDefinite_guard,
+		objectProperties: _kind_ObjectProperties_guard,
+		objectPatternProperties: _kind_ObjectPatternProperties_guard,
 		constructorDeclaration: _kind_ConstructorDeclaration_guard,
 		receiverParameterDeclaration: _kind_ReceiverParameterDeclaration_guard,
 		formalParametersElementsReceiver: _kind_FormalParametersElementsReceiver_guard,
 		formalParametersElementsReceiverGroup: _kind_FormalParametersElementsReceiverGroup_guard,
 		qualifiedIdentifier: _kind_QualifiedIdentifier_guard,
 		interfaceBody: _kind_InterfaceBody_guard,
+		orTypeExpression: _kind_OrTypeExpression_guard,
+		andTypeExpression: _kind_AndTypeExpression_guard,
 		kind: (
 			v: {
 				readonly $type: number;
@@ -7674,8 +7752,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		statement: _supertype_statement_guard,
 		variableDeclarator: _supertype_variableDeclarator_guard,
 		parenthesizedExpression: _supertype_parenthesizedExpression_guard,
-		expression: _mg(236),
-		primaryExpression: _mg(237),
+		expression: _mg(233),
+		primaryExpression: _mg(234),
 		callExpression: _supertype_callExpression_guard,
 		binaryExpression: _supertype_binaryExpression_guard,
 		updateExpression: _supertype_updateExpression_guard,
@@ -7688,9 +7766,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		publicFieldDefinition: _supertype_publicFieldDefinition_guard,
 		methodSignature: _supertype_methodSignature_guard,
 		abstractMethodSignature: _supertype_abstractMethodSignature_guard,
-		type: _mg(340),
-		primaryType: _mg(347),
-		indexSignature: _supertype_indexSignature_guard,
+		importAlias: _supertype_importAlias_guard,
+		type: _mg(330),
+		primaryType: _mg(337),
+		unionType: _mg(368),
+		intersectionType: _mg(369),
 		classBodyMember: _supertype_classBodyMember_guard,
 		enumBodyElement: _supertype_enumBodyElement_guard,
 		forInitializer: _supertype_forInitializer_guard,
@@ -7714,7 +7794,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		undefined: _kind_Undefined_guard,
 		accessibilityModifier: _kind_AccessibilityModifier_guard,
 		overrideModifier: _kind_OverrideModifier_guard,
-		existentialType: _kind_ExistentialType_guard,
 		predefinedType: _kind_PredefinedType_guard,
 		defaultCaseLabel: _kind_DefaultCaseLabel_guard,
 		emptyMember: _kind_EmptyMember_guard,
