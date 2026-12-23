@@ -332,7 +332,7 @@ function _resolveKindEnumItems<T>(
 	stored: readonly number[],
 	resolve: (v: _LooseFieldInput) => readonly T[]
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
+	if (!_isItems(v)) return _resolveKindEnum(v, stored, () => resolve(v));
 	return v.flatMap((item: _LooseFieldInput) =>
 		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
 	);
@@ -510,6 +510,36 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
 
+function _isItems(v: unknown): v is readonly _LooseFieldInput[] {
+	return Array.isArray(v) && !isNodeValue(v);
+}
+
+function _hasItems(v: unknown): boolean {
+	return _isItems(v) && v.length > 0;
+}
+
+function _isUnfitList(
+	v: unknown,
+	branchKinds: readonly string[],
+	altKinds?: readonly (string | number)[]
+): v is readonly unknown[] {
+	if (!Array.isArray(v)) return false;
+	const kindId = (v as { readonly $type?: number }).$type!;
+	const name = KIND_NAMES.get(kindId);
+	return (
+		altKinds?.includes(kindId) !== true &&
+		!branchKinds.some((kind) => kind === name || _BARE_ACCEPTS[kind]?.has(kindId) === true)
+	);
+}
+
+function _itemsOf(
+	v: _LooseFieldInput,
+	branchKinds: readonly string[],
+	altKinds?: readonly (string | number)[]
+): readonly _LooseFieldInput[] {
+	return _isItems(v) || _isUnfitList(v, branchKinds, altKinds) ? v : [v];
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -532,6 +562,8 @@ function _resolveOne<T>(
 		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
 		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
+		if (arms.length === 0 && Array.isArray(v))
+			return _resolveOne<T>([...v], leafKinds, branchKinds, defaultArm, refused, where);
 		if (isNodeValue(v)) return v as Admit<T>;
 		if (arms.length > 1) {
 			throw new Error(
@@ -621,8 +653,7 @@ function _resolveMany<T>(
 	where?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
-	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return _itemsOf(v, branchKinds).map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
 }
 
 function _listElements(
@@ -632,7 +663,7 @@ function _listElements(
 	tagKinds: readonly string[],
 	bagKinds?: readonly string[]
 ): readonly unknown[] {
-	const elements = input.map((e) => {
+	const elements = _itemsOf(input, tagKinds).map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
@@ -998,7 +1029,7 @@ function _resolveOneBranch<T>(
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (optionalSlot === true && Array.isArray(v) && v.length === 0 && !isNodeValue(v)) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
@@ -1006,6 +1037,8 @@ function _resolveOneBranch<T>(
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
+		if (Array.isArray(v) && _isUnfitList(v, [kind], altKinds))
+			return _resolveOneBranch<T>([...v], kind, altKinds, optionalSlot, options);
 		const wrapId = _wrapKindIds[kind];
 		if (wrapId !== undefined && v.$type !== wrapId) {
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
@@ -1049,8 +1082,7 @@ function _resolveManyBranch<T>(
 	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
-	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
+	return _itemsOf(v, [kind], altKinds).map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -1689,7 +1721,7 @@ export function resolveFunctionDeclaration_name(
 export function resolveFunctionDeclaration_typeParameters(
 	value: T.FunctionDeclaration.LooseConfig['typeParameters']
 ): T.FunctionDeclaration.Config['typeParameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildTypeParameterList(
 				coerceToTypeParameterDeclarations(...(value as unknown as Parameters<typeof coerceToTypeParameterDeclarations>))
 			)
@@ -1704,7 +1736,7 @@ export function resolveFunctionDeclaration_typeParameters(
 export function resolveFunctionDeclaration_parameters(
 	value: T.FunctionDeclaration.LooseConfig['parameters']
 ): T.FunctionDeclaration.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -1754,7 +1786,7 @@ export function coerceToFunctionDeclaration(
 export function resolveMethodDeclaration_receiver(
 	value: T.MethodDeclaration.LooseConfig['receiver']
 ): T.MethodDeclaration.Config['receiver'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -1770,7 +1802,7 @@ export function resolveMethodDeclaration_name(
 export function resolveMethodDeclaration_parameters(
 	value: T.MethodDeclaration.LooseConfig['parameters']
 ): T.MethodDeclaration.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -1813,7 +1845,7 @@ export function coerceToMethodDeclaration(
 export function resolveTypeParameterList_typeParameterDeclarations(
 	value: T.TypeParameterList.LooseConfig['typeParameterDeclarations']
 ): T.TypeParameterList.Config['typeParameterDeclarations'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToTypeParameterDeclarations(...(value as unknown as Parameters<typeof coerceToTypeParameterDeclarations>))
 		: _resolveOneBranch<T.TypeParameterDeclarations>(
 				value,
@@ -1859,7 +1891,7 @@ export function resolveTypeParameterDeclaration_names(
 export function resolveTypeParameterDeclaration_bounds(
 	value: T.TypeParameterDeclaration.LooseConfig['bounds']
 ): T.TypeParameterDeclaration.Config['bounds'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToTypeConstraint(...(value as unknown as Parameters<typeof coerceToTypeConstraint>))
 		: _resolveOneBranch<T.TypeConstraint>(
 				value,
@@ -1885,7 +1917,7 @@ export function coerceToTypeParameterDeclaration(
 export function resolveParameterList_elements(
 	value: T.ParameterList.LooseConfig['elements']
 ): T.ParameterList.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 		: _resolveOneBranch<T.ParameterListElements>(
 				value,
@@ -1984,7 +2016,7 @@ export function resolveTypeAlias_name(value: T.TypeAlias.LooseConfig['name']): A
 export function resolveTypeAlias_typeParameters(
 	value: T.TypeAlias.LooseConfig['typeParameters']
 ): T.TypeAlias.Config['typeParameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildTypeParameterList(
 				coerceToTypeParameterDeclarations(...(value as unknown as Parameters<typeof coerceToTypeParameterDeclarations>))
 			)
@@ -2043,7 +2075,7 @@ export function resolveTypeSpec_name(value: T.TypeSpec.LooseConfig['name']): Adm
 export function resolveTypeSpec_typeParameters(
 	value: T.TypeSpec.LooseConfig['typeParameters']
 ): T.TypeSpec.Config['typeParameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildTypeParameterList(
 				coerceToTypeParameterDeclarations(...(value as unknown as Parameters<typeof coerceToTypeParameterDeclarations>))
 			)
@@ -2123,7 +2155,7 @@ export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']
 export function resolveGenericType_typeArguments(
 	value: T.GenericType.LooseConfig['typeArguments']
 ): T.GenericType.Config['typeArguments'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildTypeArguments(coerceToTypeElems(...(value as unknown as Parameters<typeof coerceToTypeElems>)))
 		: _resolveOneBranch<T.TypeArguments>(value, 'type_arguments')) as unknown as T.GenericType.Config['typeArguments'];
 }
@@ -2144,7 +2176,7 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 export function resolveTypeArguments_typeElems(
 	value: T.TypeArguments.LooseConfig['typeElems']
 ): T.TypeArguments.Config['typeElems'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToTypeElems(...(value as unknown as Parameters<typeof coerceToTypeElems>))
 		: _resolveOneBranch<T.TypeElems>(value, 'type_elems')) as unknown as T.TypeArguments.Config['typeElems'];
 }
@@ -2437,7 +2469,7 @@ export function resolveMethodElem_name(value: T.MethodElem.LooseConfig['name']):
 export function resolveMethodElem_parameters(
 	value: T.MethodElem.LooseConfig['parameters']
 ): T.MethodElem.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -2501,7 +2533,7 @@ export function coerceToMapType(input: T.MapType.Loose): ReturnType<typeof F.bui
 export function resolveFunctionType_parameters(
 	value: T.FunctionType.LooseConfig['parameters'] | undefined
 ): T.FunctionType.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -2770,7 +2802,7 @@ export function coerceToDecStatement(input: T.DecStatement.Loose): ReturnType<ty
 export function resolveAssignmentStatement_left(
 	value: T.AssignmentStatement.LooseConfig['left']
 ): T.AssignmentStatement.Config['left'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.AssignmentStatement.Config['left'];
 }
@@ -2815,7 +2847,7 @@ export function resolveAssignmentStatement_operator(
 export function resolveAssignmentStatement_right(
 	value: T.AssignmentStatement.LooseConfig['right']
 ): T.AssignmentStatement.Config['right'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
@@ -2842,7 +2874,7 @@ export function coerceToAssignmentStatement(
 export function resolveShortVarDeclaration_left(
 	value: T.ShortVarDeclaration.LooseConfig['left']
 ): T.ShortVarDeclaration.Config['left'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ShortVarDeclaration.Config['left'];
 }
@@ -2850,7 +2882,7 @@ export function resolveShortVarDeclaration_left(
 export function resolveShortVarDeclaration_right(
 	value: T.ShortVarDeclaration.LooseConfig['right']
 ): T.ShortVarDeclaration.Config['right'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
@@ -3016,7 +3048,7 @@ export function coerceToGotoStatement(input: T.GotoStatement.Loose): ReturnType<
 export function resolveReturnStatement_expressionList(
 	value: T.ReturnStatement.LooseConfig['expressionList']
 ): T.ReturnStatement.Config['expressionList'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
@@ -3313,7 +3345,7 @@ export function coerceToExpressionSwitchStatement(
 export function resolveExpressionCase_value(
 	value: T.ExpressionCase.LooseConfig['value']
 ): T.ExpressionCase.Config['value'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ExpressionCase.Config['value'];
 }
@@ -3381,7 +3413,7 @@ export function resolveTypeSwitchStatement_initializer(
 export function resolveTypeSwitchStatement_alias(
 	value: T.TypeSwitchStatement.LooseConfig['alias']
 ): T.TypeSwitchStatement.Config['alias'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
@@ -3627,7 +3659,7 @@ export function coerceToSpecialArgumentList(
 	)
 		currentHandle()?.admit?.(TSKindId.SpecialArgumentList, [input], undefined, true);
 	const _rawChild = configFieldOr(input, 'specialArgumentListGroup', () => input, TSKindId.SpecialArgumentList);
-	const _child = Array.isArray(_rawChild) && _rawChild.length === 0 ? undefined : _rawChild;
+	const _child = Array.isArray(_rawChild) && _rawChild.length === 0 && !isNodeValue(_rawChild) ? undefined : _rawChild;
 	if (_child === undefined && options[0] !== undefined)
 		throw new TypeError(
 			'SpecialArgumentList: options were given with no specialArgumentListGroup; they belong to the node that specialArgumentListGroup builds'
@@ -3644,7 +3676,7 @@ export function coerceToSpecialArgumentList(
 export function resolveArgumentList_elements(
 	value: T.ArgumentList.LooseConfig['elements']
 ): T.ArgumentList.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToArgumentListElements(...(value as unknown as Parameters<typeof coerceToArgumentListElements>))
 		: _resolveOneBranch<T.ArgumentListElements>(
 				value,
@@ -3897,7 +3929,7 @@ export function resolveTypeInstantiationExpression_type(
 export function resolveTypeInstantiationExpression_types(
 	value: T.TypeInstantiationExpression.LooseConfig['types']
 ): T.TypeInstantiationExpression.Config['types'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToTypes(...(value as unknown as Parameters<typeof coerceToTypes>))
 		: _resolveOneBranch<T.Types>(value, 'types')) as unknown as T.TypeInstantiationExpression.Config['types'];
 }
@@ -3935,7 +3967,7 @@ export function resolveCompositeLiteral_type(
 export function resolveCompositeLiteral_body(
 	value: T.CompositeLiteral.LooseConfig['body']
 ): T.CompositeLiteral.Config['body'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildLiteralValue(
 				coerceToLiteralValueElements(...(value as unknown as Parameters<typeof coerceToLiteralValueElements>))
 			)
@@ -3958,7 +3990,7 @@ export function coerceToCompositeLiteral(input: T.CompositeLiteral.Loose): Retur
 export function resolveLiteralValue_elements(
 	value: T.LiteralValue.LooseConfig['elements']
 ): T.LiteralValue.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToLiteralValueElements(...(value as unknown as Parameters<typeof coerceToLiteralValueElements>))
 		: _resolveOneBranch<T.LiteralValueElements>(
 				value,
@@ -4035,13 +4067,13 @@ export function coerceToLiteralElement(input: T.LiteralElement.Loose): ReturnTyp
 }
 
 export function resolveKeyedElement_key(value: T.KeyedElement.LooseConfig['key']): T.KeyedElement.Config['key'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildLiteralElement(coerceToLiteralValue(...(value as unknown as Parameters<typeof coerceToLiteralValue>)))
 		: _resolveOneBranch<T.LiteralElement>(value, 'literal_element')) as unknown as T.KeyedElement.Config['key'];
 }
 
 export function resolveKeyedElement_value(value: T.KeyedElement.LooseConfig['value']): T.KeyedElement.Config['value'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildLiteralElement(coerceToLiteralValue(...(value as unknown as Parameters<typeof coerceToLiteralValue>)))
 		: _resolveOneBranch<T.LiteralElement>(value, 'literal_element')) as unknown as T.KeyedElement.Config['value'];
 }
@@ -4062,7 +4094,7 @@ export function coerceToKeyedElement(input: T.KeyedElement.Loose): ReturnType<ty
 export function resolveFuncLiteral_parameters(
 	value: T.FuncLiteral.LooseConfig['parameters'] | undefined
 ): T.FuncLiteral.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildParameterList(
 				coerceToParameterListElements(...(value as unknown as Parameters<typeof coerceToParameterListElements>))
 			)
@@ -5456,7 +5488,7 @@ export function resolveCallExpressionArm2_function(
 export function resolveCallExpressionArm2_typeArguments(
 	value: T.CallExpressionArm2.LooseConfig['typeArguments']
 ): T.CallExpressionArm2.Config['typeArguments'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildTypeArguments(coerceToTypeElems(...(value as unknown as Parameters<typeof coerceToTypeElems>)))
 		: _resolveOneBranch<T.TypeArguments>(
 				value,
@@ -5469,7 +5501,7 @@ export function resolveCallExpressionArm2_typeArguments(
 export function resolveCallExpressionArm2_arguments(
 	value: T.CallExpressionArm2.LooseConfig['arguments']
 ): T.CallExpressionArm2.Config['arguments'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? F.buildArgumentList(
 				coerceToArgumentListElements(...(value as unknown as Parameters<typeof coerceToArgumentListElements>))
 			)
@@ -5667,7 +5699,7 @@ export function coerceToImportSpecListArm(
 export function resolveImportSpecListGroup_importSpecs(
 	value: T.ImportSpecListGroup.LooseConfig['importSpecs']
 ): T.ImportSpecListGroup.Config['importSpecs'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToImportSpecs(...(value as unknown as Parameters<typeof coerceToImportSpecs>))
 		: _resolveOneBranch<T.ImportSpecs>(
 				value,
@@ -5734,7 +5766,7 @@ export function resolveConstSpecGroup_type(
 export function resolveConstSpecGroup_value(
 	value: T.ConstSpecGroup.LooseConfig['value']
 ): T.ConstSpecGroup.Config['value'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(value, 'expression_list')) as unknown as T.ConstSpecGroup.Config['value'];
 }
@@ -5757,7 +5789,7 @@ export function resolveVarSpecArm_type(value: T.VarSpecArm.LooseConfig['type']):
 }
 
 export function resolveVarSpecArm_value(value: T.VarSpecArm.LooseConfig['value']): T.VarSpecArm.Config['value'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,
@@ -5782,7 +5814,7 @@ export function coerceToVarSpecArm(input: T.VarSpecArm.Loose): ReturnType<typeof
 export function resolveTypeDeclarationGroup_elements(
 	value: T.TypeDeclarationGroup.LooseConfig['elements']
 ): T.TypeDeclarationGroup.Config['elements'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToTypeDeclarationElements(...(value as unknown as Parameters<typeof coerceToTypeDeclarationElements>))
 		: _resolveOneBranch<T.TypeDeclarationElements>(
 				value,
@@ -5845,7 +5877,7 @@ export function coerceToTypeDeclarationArm(
 export function resolveFieldDeclarationListGroup_fieldDeclarations(
 	value: T.FieldDeclarationListGroup.LooseConfig['fieldDeclarations']
 ): T.FieldDeclarationListGroup.Config['fieldDeclarations'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToFieldDeclarations(...(value as unknown as Parameters<typeof coerceToFieldDeclarations>))
 		: _resolveOneBranch<T.FieldDeclarations>(
 				value,
@@ -5915,7 +5947,7 @@ export function coerceToFieldDeclarationArm(
 export function resolveInterfaceTypeGroup_interfaceElems(
 	value: T.InterfaceTypeGroup.LooseConfig['interfaceElems']
 ): T.InterfaceTypeGroup.Config['interfaceElems'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToInterfaceElems(...(value as unknown as Parameters<typeof coerceToInterfaceElems>))
 		: _resolveOneBranch<T.InterfaceElems>(
 				value,
@@ -5979,7 +6011,7 @@ export function coerceToStatementListGroup(
 export function resolveStatementListArm_statements(
 	value: T.StatementListArm.LooseConfig['statements']
 ): T.StatementListArm.Config['statements'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToStatements(...(value as unknown as Parameters<typeof coerceToStatements>))
 		: _resolveOneBranch<T.Statements>(value, 'statements')) as unknown as T.StatementListArm.Config['statements'];
 }
@@ -6006,7 +6038,7 @@ export function coerceToStatementListArm(input: T.StatementListArm.Loose): Retur
 export function resolveReceiveStatementGroup_left(
 	value: T.ReceiveStatementGroup.LooseConfig['left']
 ): T.ReceiveStatementGroup.Config['left'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToExpressionList(...(value as unknown as Parameters<typeof coerceToExpressionList>))
 		: _resolveOneBranch<T.ExpressionList>(
 				value,

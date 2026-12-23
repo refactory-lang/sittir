@@ -185,7 +185,7 @@ function _resolveKindEnumItems<T>(
 	stored: readonly number[],
 	resolve: (v: _LooseFieldInput) => readonly T[]
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
+	if (!_isItems(v)) return _resolveKindEnum(v, stored, () => resolve(v));
 	return v.flatMap((item: _LooseFieldInput) =>
 		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
 	);
@@ -216,6 +216,36 @@ const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	19: ['predicate_type']
 };
 
+function _isItems(v: unknown): v is readonly _LooseFieldInput[] {
+	return Array.isArray(v) && !isNodeValue(v);
+}
+
+function _hasItems(v: unknown): boolean {
+	return _isItems(v) && v.length > 0;
+}
+
+function _isUnfitList(
+	v: unknown,
+	branchKinds: readonly string[],
+	altKinds?: readonly (string | number)[]
+): v is readonly unknown[] {
+	if (!Array.isArray(v)) return false;
+	const kindId = (v as { readonly $type?: number }).$type!;
+	const name = KIND_NAMES.get(kindId);
+	return (
+		altKinds?.includes(kindId) !== true &&
+		!branchKinds.some((kind) => kind === name || _BARE_ACCEPTS[kind]?.has(kindId) === true)
+	);
+}
+
+function _itemsOf(
+	v: _LooseFieldInput,
+	branchKinds: readonly string[],
+	altKinds?: readonly (string | number)[]
+): readonly _LooseFieldInput[] {
+	return _isItems(v) || _isUnfitList(v, branchKinds, altKinds) ? v : [v];
+}
+
 function _resolveOne<T>(
 	v: _LooseFieldInput,
 	leafKinds: readonly string[],
@@ -238,6 +268,8 @@ function _resolveOne<T>(
 		const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);
 		const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);
 		if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;
+		if (arms.length === 0 && Array.isArray(v))
+			return _resolveOne<T>([...v], leafKinds, branchKinds, defaultArm, refused, where);
 		if (isNodeValue(v)) return v as Admit<T>;
 		if (arms.length > 1) {
 			throw new Error(
@@ -323,8 +355,7 @@ function _resolveMany<T>(
 	where?: string
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
-	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return _itemsOf(v, branchKinds).map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
 }
 
 function _listElements(
@@ -334,7 +365,7 @@ function _listElements(
 	tagKinds: readonly string[],
 	bagKinds?: readonly string[]
 ): readonly unknown[] {
-	const elements = input.map((e) => {
+	const elements = _itemsOf(input, tagKinds).map((e) => {
 		if (typeof e !== 'object' || e === null || Array.isArray(e) || isNodeValue(e)) return e;
 		const tagged = _splitTag(e);
 		if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);
@@ -435,7 +466,7 @@ function _resolveOneBranch<T>(
 	options?: object
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
-	if (optionalSlot === true && Array.isArray(v) && v.length === 0) return undefined as Admit<T>;
+	if (optionalSlot === true && Array.isArray(v) && v.length === 0 && !isNodeValue(v)) return undefined as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined) {
 		const kn = _fromOfTag(tagged.tag, [kind]);
@@ -443,6 +474,8 @@ function _resolveOneBranch<T>(
 			return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);
 	}
 	if (isNodeValue(v)) {
+		if (Array.isArray(v) && _isUnfitList(v, [kind], altKinds))
+			return _resolveOneBranch<T>([...v], kind, altKinds, optionalSlot, options);
 		const wrapId = _wrapKindIds[kind];
 		if (wrapId !== undefined && v.$type !== wrapId) {
 			if (altKinds !== undefined && altKinds.some((k) => k === v.$type)) return v as Admit<T>;
@@ -486,8 +519,7 @@ function _resolveManyBranch<T>(
 	options?: object
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
-	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
+	return _itemsOf(v, [kind], altKinds).map((e) => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));
 }
 
 function _resolveBooleanKeyword<T>(v: _LooseFieldInput): T {
@@ -647,7 +679,7 @@ export function coerceToCapture(input: T.Capture.Loose): ReturnType<typeof F.bui
 export function resolveString_stringContent(
 	value: T.String.LooseConfig['stringContent']
 ): T.String.Config['stringContent'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToStringContent(...(value as unknown as Parameters<typeof coerceToStringContent>))
 		: _resolveOneBranch<T.StringContent>(
 				value,
@@ -685,7 +717,7 @@ export function coerceToString(...args: unknown[]): ReturnType<typeof F.buildStr
 export function resolveImmediateString_stringContent(
 	value: T.ImmediateString.LooseConfig['stringContent']
 ): T.ImmediateString.Config['stringContent'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToStringContent(...(value as unknown as Parameters<typeof coerceToStringContent>))
 		: _resolveOneBranch<T.StringContent>(
 				value,
@@ -954,7 +986,7 @@ export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): A
 export function resolvePredicate_parameters(
 	value: T.Predicate.LooseConfig['parameters']
 ): T.Predicate.Config['parameters'] {
-	return (Array.isArray(value) && value.length > 0
+	return (_hasItems(value)
 		? coerceToParameters(...(value as unknown as Parameters<typeof coerceToParameters>))
 		: _resolveOneBranch<T.Parameters>(
 				value,

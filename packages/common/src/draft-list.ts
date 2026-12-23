@@ -350,7 +350,7 @@ const LIST_METHODS: ReadonlyMap<string, Method> = new Map(
 );
 
 export function draftArray(list: DraftList, face: DraftArrayFace): { readonly proxy: unknown[]; readonly revoke: () => void } {
-	const named = (key: string | symbol): object | undefined => (face.members !== undefined && typeof key === 'string' && key in face.members ? face.members : undefined);
+	const named = (key: string | symbol): object | undefined => (face.members !== undefined && key in face.members ? face.members : undefined);
 	const { proxy, revoke } = Proxy.revocable<unknown[]>([], {
 		get(array, key, receiver) {
 			const index = indexOf(key);

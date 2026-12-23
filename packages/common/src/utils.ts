@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, admitEngines } from './engine-scope.ts';
@@ -854,7 +854,7 @@ export function describeValue(v: unknown): string {
 
 function describedData(v: unknown): unknown {
 	if (typeof v === 'bigint') return `${v}n`;
-	if (isNode(v)) return String(v);
+	if (isNode(v)) return draftInScope()?.describe(v) ?? String(v);
 	if (Array.isArray(v)) return v.map(describedData);
 	if (v === null || typeof v !== 'object') return v;
 	return Object.fromEntries(Object.entries(v).map(([key, member]) => [key, describedData(member)]));
@@ -862,7 +862,7 @@ function describedData(v: unknown): unknown {
 
 /** Whether `v` is a node value a builder takes as one: a node, or a coordinate naming one past a read's depth. */
 export function isNodeValue(v: unknown): v is AnyUntypedNode | NodeCoordinate {
-	return isNode(v) || isCoordinate(v);
+	return isNode(v) || (!Array.isArray(v) && isCoordinate(v));
 }
 
 export function isNodeOfKind(v: unknown, kind: number): boolean {
@@ -887,8 +887,7 @@ export function orDefault<V>(value: V | undefined, make: () => NoInfer<V>): V {
 
 export function preferredFacet<V>(token: V, facet: string, preference: string | undefined): V {
 	if (preference === undefined) return token;
-	const read = (token as Readonly<Record<string, unknown>>)[facet];
-	if (typeof read === 'function' && (read as () => unknown).call(token) === preference) return token;
+	if (slotOf(token, facet) === preference) return token;
 	return withOptions(token, { [facet]: preference });
 }
 
@@ -1015,7 +1014,7 @@ export function wrapHoisted<R>(value: unknown, wrap: (value: never) => R, kind: 
 
 export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, kind: number): R[] | undefined {
 	if (value === undefined) return undefined;
-	return (Array.isArray(value) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
+	return (Array.isArray(value) && !isNodeOfKind(value, kind) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
 }
 
 export { hydrateSlotsWith, hydrateSlotWith, hydrateWith, isTypedNode, objectSlot, objectSlots, type WrapNode } from './stored-slot.ts';

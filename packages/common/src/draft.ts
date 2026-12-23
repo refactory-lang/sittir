@@ -3,8 +3,11 @@ import { admitEngines, currentHandle, inEngine, isLive, type EngineHandle } from
 import type { DraftKind, DraftKinds, DraftLeaves } from './draft-kinds.ts';
 import { leafLiteral, type LeafLiteral, type LeafView } from './leaf-literal.ts';
 import { optionSetter } from './handle.ts';
+import { nodeText, sidesOf, slotOf } from './node-data.ts';
 import { Source } from './source.ts';
+import type { DraftItem } from './with-draft.ts';
 import { SOURCE } from './source-stamp.ts';
+import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 type Stored = Readonly<Record<string, unknown>>;
 type Member = (...args: unknown[]) => unknown;
@@ -36,6 +39,7 @@ interface DraftHandle extends EngineHandle {
 }
 
 const FOREIGN = 'a draft node is used outside the callback that built it';
+export const GIVEN_ELSEWHERE = 'a part of a draft goes only to the build of its own callback';
 const ENDED = 'this builder belongs to a callback that has ended';
 
 export function draftInScope(): DraftSession | undefined {
@@ -85,6 +89,7 @@ export class DraftSession {
 	readonly #handle: DraftHandle;
 	#engine: EngineHandle | undefined;
 	#nodes: WeakMap<DraftNode, DraftData> | undefined;
+	#parts: WeakMap<object, DraftItem> | undefined;
 	#call = 'build';
 
 	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object) {
@@ -115,6 +120,34 @@ export class DraftSession {
 		}
 	}
 
+	get building(): boolean {
+		const handle = currentHandle();
+		if (handle !== undefined && handle !== this.#handle) throw new TypeError(GIVEN_ELSEWHERE);
+		return handle !== undefined;
+	}
+
+	show(view: object, item: DraftItem): void {
+		(this.#parts ??= new WeakMap()).set(view, item);
+	}
+
+	partOf(value: unknown): DraftItem | undefined {
+		return typeof value === 'object' && value !== null ? this.#parts?.get(value) : undefined;
+	}
+
+	describe(value: AnyUntypedNode): string | undefined {
+		if (!(value instanceof DraftNode) && this.partOf(value) === undefined) return undefined;
+		return nodeText(value) ?? this.#live().current.trivia.kindName(value.$type);
+	}
+
+	sidesOf(value: object): TriviaSides<unknown> | undefined {
+		const part = this.partOf(value);
+		const from = part?.base ?? (value instanceof DraftNode ? this.dataOf(value) : undefined);
+		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : undefined;
+		if (part?.sides === undefined) return stored;
+		const held = TRIVIA_SIDES.map((side) => [side, part.sides![side] ?? stored?.[side] ?? []] as const).filter(([, entries]) => entries.length > 0);
+		return held.length === 0 ? undefined : Object.fromEntries(held);
+	}
+
 	leaf(kind: number, text: string): DraftNode {
 		return this.#keep({ form: 'leaf', kind, text });
 	}
@@ -137,7 +170,11 @@ export class DraftSession {
 		const data = value instanceof DraftNode ? this.dataOf(value) : undefined;
 		if (data?.form === 'slots') return this.#kinds[data.kind]!.build(data.slots, given);
 		const node = data?.form === 'options' ? data.node : (value as AnyUntypedNode);
-		for (const option of Object.keys(given)) optionSetter(node, option);
+		const part = this.partOf(node) !== undefined;
+		for (const option of Object.keys(given)) {
+			if (!part) optionSetter(node, option);
+			else if (!(option in node)) throw new Error(`cannot set the option '${option}': this part of the draft has no such slot or option`);
+		}
 		const staged = data?.form === 'options' ? data : undefined;
 		const calls = Object.fromEntries(Object.keys(given).map((option) => [option, this.#call]));
 		return this.#keep({ form: 'options', kind: node.$type as number, node, options: Object.freeze({ ...staged?.options, ...given }), calls: Object.freeze({ ...staged?.calls, ...calls }) });
@@ -157,13 +194,14 @@ export class DraftSession {
 	end(): void {
 		this.#engine = undefined;
 		this.#nodes = undefined;
+		this.#parts = undefined;
 	}
 
 	#memberIn(data: DraftData, name: string): Member | undefined {
 		if (data.form === 'leaf') return undefined;
 		if (data.form === 'options') {
 			const { node, options } = data;
-			return name in options ? () => options[name] : (node as unknown as Readonly<Record<string, Member | undefined>>)[name]?.bind(node);
+			return name in options ? () => options[name] : name in node ? () => slotOf(node, name) : undefined;
 		}
 		const slot = this.#querySlots[data.kind]?.find(([accessor]) => accessor === name);
 		return slot === undefined ? undefined : () => data.slots[slot[3]];
@@ -187,7 +225,7 @@ export class DraftSession {
 			Object.fromEntries(
 				Object.entries(slots).map(([key, stored]) => {
 					const accessor = rows?.find((row) => row[3] === key)?.[0] ?? key;
-					if (!Array.isArray(stored)) {
+					if (!Array.isArray(stored) || this.partOf(stored) !== undefined) {
 						this.#admitChild(engine, kind, accessor, stored);
 						return [key, stored];
 					}
@@ -200,9 +238,10 @@ export class DraftSession {
 	}
 
 	#admitChild(engine: EngineHandle, kind: number, slot: string, child: unknown): void {
+		if (this.partOf(child) !== undefined) return;
 		if (!(child instanceof DraftNode)) return admitEngines(engine, kind, slot, child);
 		const data = this.dataOf(child);
-		if (data.form === 'options') admitEngines(engine, kind, slot, data.node);
+		if (data.form === 'options') this.#admitChild(engine, kind, slot, data.node);
 	}
 }
 

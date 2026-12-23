@@ -133,7 +133,7 @@ function ownOptionReads(owner: string, keys: readonly string[], config: string, 
 }
 
 function emptyOptionalListTest(value: string): string {
-	return `Array.isArray(${value}) && ${value}.length === 0`;
+	return `Array.isArray(${value}) && ${value}.length === 0 && !isNodeValue(${value})`;
 }
 
 function emitNamespaceImports(lines: string[]): void {
@@ -470,7 +470,7 @@ function emitBranchFrom(
 					: listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${listed.kind.fromFunctionName}(...(value as unknown as Parameters<typeof ${listed.kind.fromFunctionName}>))`);
 			lines.push(
 				`export function ${fieldResolverName(typeName, f)}(value: ${valueType}): T.${typeName}.Config[${key}] {`,
-				`  return ${items === undefined ? body : `(Array.isArray(value) && value.length > 0 ? ${items} : ${body})`} as unknown as T.${typeName}.Config[${key}];`,
+				`  return ${items === undefined ? body : `(_hasItems(value) ? ${items} : ${body})`} as unknown as T.${typeName}.Config[${key}];`,
 				'}',
 				''
 			);
@@ -1134,7 +1134,7 @@ function resolveFieldCall(
 		return `_keywordOr(${prop}, ${keywords}, () => ${resolved})`;
 	}
 	const element = storedFieldCall('_e', field, storageInfo, false, nodeMap, intern, elementTypeOverride, kindEntries, owner);
-	return `listStorage(${prop} == null ? [] : Array.isArray(${prop}) ? ${prop} : [${prop}], (_e: _LooseFieldInput) => _keywordOf(_e, ${keywords}) ?? ${element})`;
+	return `listStorage(${prop} == null ? [] : _itemsOf(${prop}, ${intern(slotResolverKinds(field, nodeMap).branchKinds)}), (_e: _LooseFieldInput) => _keywordOf(_e, ${keywords}) ?? ${element})`;
 }
 
 function takesNumber(kinds: readonly string[], nodeMap: NodeMap): boolean {
@@ -1397,6 +1397,28 @@ function emitScalarFallthrough(lines: string[]): void {
 	lines.push('  }');
 }
 
+function emitGivenListHelpers(lines: string[]): void {
+	lines.push('function _isItems(v: unknown): v is readonly _LooseFieldInput[] {');
+	lines.push('  return Array.isArray(v) && !isNodeValue(v);');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _hasItems(v: unknown): boolean {');
+	lines.push('  return _isItems(v) && v.length > 0;');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _isUnfitList(v: unknown, branchKinds: readonly string[], altKinds?: readonly (string | number)[]): v is readonly unknown[] {');
+	lines.push('  if (!Array.isArray(v)) return false;');
+	lines.push('  const kindId = (v as { readonly $type?: number }).$type!;');
+	lines.push('  const name = KIND_NAMES.get(kindId);');
+	lines.push('  return altKinds?.includes(kindId) !== true && !branchKinds.some((kind) => kind === name || _BARE_ACCEPTS[kind]?.has(kindId) === true);');
+	lines.push('}');
+	lines.push('');
+	lines.push('function _itemsOf(v: _LooseFieldInput, branchKinds: readonly string[], altKinds?: readonly (string | number)[]): readonly _LooseFieldInput[] {');
+	lines.push('  return _isItems(v) || _isUnfitList(v, branchKinds, altKinds) ? v : [v];');
+	lines.push('}');
+	lines.push('');
+}
+
 function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('function _resolveOne<T>(');
 	lines.push('  v: _LooseFieldInput,');
@@ -1423,6 +1445,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('    const arms = branchKinds.filter((b) => _BARE_ACCEPTS[b]?.has(kindId) === true);');
 	lines.push('    const arm = arms.length <= 1 ? arms[0] : arms.find((b) => _KEYWORD_BRANCH_BY_KIND_ID[kindId] === b);');
 	lines.push('    if (arm !== undefined && _isFromKind(arm)) return _resolveByKind(arm, v) as Admit<T>;');
+	lines.push('    if (arms.length === 0 && Array.isArray(v)) return _resolveOne<T>([...v], leafKinds, branchKinds, defaultArm, refused, where);');
 	lines.push('    if (isNodeValue(v)) return v as Admit<T>;');
 	lines.push('    if (arms.length > 1) {');
 	lines.push(
@@ -1730,7 +1753,7 @@ function emitResolverHelpers(
 	lines.push('}');
 	lines.push('');
 	lines.push('function _resolveKindEnumItems<T>(v: _LooseFieldInput, stored: readonly number[], resolve: (v: _LooseFieldInput) => readonly T[]): readonly T[] {');
-	lines.push('  if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));');
+	lines.push('  if (!_isItems(v)) return _resolveKindEnum(v, stored, () => resolve(v));');
 	lines.push('  return v.flatMap((item: _LooseFieldInput) => (typeof item === "number" && stored.includes(item) ? [item as T] : resolve([item])));');
 	lines.push('}');
 	lines.push('');
@@ -1790,6 +1813,7 @@ function emitResolverHelpers(
 	emitBareRoutingTables(lines, nodeMap, kindEntries);
 	lines.push('');
 
+	emitGivenListHelpers(lines);
 	emitResolveOneHelper(lines, scalar.resolves);
 
 	lines.push('function _resolveMany<T>(');
@@ -1801,8 +1825,7 @@ function emitResolverHelpers(
 	lines.push('  where?: string,');
 	lines.push('): readonly Admit<T>[] {');
 	lines.push('  if (v === undefined || v === null) return [];');
-	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));');
+	lines.push('  return _itemsOf(v, branchKinds).map(e => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));');
 	lines.push('}');
 	lines.push('');
 
@@ -1813,7 +1836,7 @@ function emitResolverHelpers(
 	lines.push('  tagKinds: readonly string[],');
 	lines.push('  bagKinds?: readonly string[],');
 	lines.push('): readonly unknown[] {');
-	lines.push('  const elements = input.map((e) => {');
+	lines.push('  const elements = _itemsOf(input, tagKinds).map((e) => {');
 	lines.push('    if (typeof e !== "object" || e === null || Array.isArray(e) || isNodeValue(e)) return e;');
 	lines.push('    const tagged = _splitTag(e);');
 	lines.push('    if (tagged !== undefined) return _resolveByName(_fromOfTag(tagged.tag, tagKinds), tagged.rest);');
@@ -1863,6 +1886,7 @@ function emitResolverHelpers(
 	lines.push('    if (kn !== kind && kind in _wrapKindIds) return _resolveOneBranch<T>(_resolveByName(kn, tagged.rest, options) as _LooseFieldInput, kind, altKinds);');
 	lines.push('  }');
 	lines.push('  if (isNodeValue(v)) {');
+	lines.push('    if (Array.isArray(v) && _isUnfitList(v, [kind], altKinds)) return _resolveOneBranch<T>([...v], kind, altKinds, optionalSlot, options);');
 	lines.push('    const wrapId = _wrapKindIds[kind];');
 	lines.push('    if (wrapId !== undefined && v.$type !== wrapId) {');
 	lines.push('      if (altKinds !== undefined && altKinds.some(k => k === v.$type)) return v as Admit<T>;');
@@ -1904,8 +1928,7 @@ function emitResolverHelpers(
 		'function _resolveManyBranch<T>(v: _LooseFieldInput, kind: string, altKinds?: readonly (string | number)[], options?: object): readonly Admit<T>[] {'
 	);
 	lines.push('  if (v === undefined || v === null) return [];');
-	lines.push('  const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];');
-	lines.push('  return arr.map(e => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));');
+	lines.push('  return _itemsOf(v, [kind], altKinds).map(e => _resolveOneBranch<T>(e, kind, altKinds, undefined, options));');
 	lines.push('}');
 	lines.push('');
 

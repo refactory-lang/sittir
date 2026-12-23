@@ -3,13 +3,13 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs } from '@sittir/types';
-import { restItems } from '@sittir/common/utils';
+import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
 export function buildProgram(...args: unknown[]): T.Program.Bound {
-	const children = restItems(args) as unknown as Admit<T.Definition[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.Definition[]>;
 	const { _definitions } = D.buildProgram$data(children);
 	return stageNode(TSKindId.Program as const, { _definitions }) as unknown as T.Program.Bound;
 }
@@ -98,7 +98,9 @@ function _buildImmediateString(value?: Admit<T.StringContent>): T.ImmediateStrin
 }
 
 export function buildStringContent(...args: unknown[]): T.StringContent.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
+		Admit<T.StringContentText | T.EscapeSequence>
+	>;
 	const { _content } = D.buildStringContent$data(children);
 	return stageNode(TSKindId.StringContent as const, { _content }) as unknown as T.StringContent.Bound;
 }
@@ -110,7 +112,9 @@ export function buildStringContentText(text: string): LeafLiteral<T.StringConten
 }
 
 export function buildParameters(...args: unknown[]): T.Parameters.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Capture | T.String | T.Identifier>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
+		Admit<T.Capture | T.String | T.Identifier>
+	>;
 	const { _elements } = D.buildParameters$data(children);
 	return stageNode(TSKindId.Parameters as const, { _elements }) as unknown as T.Parameters.Bound;
 }

@@ -2,6 +2,7 @@ import type { Arena } from './built-arena.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
+	KindMembership,
 	LanguageAPI,
 	LanguageHooks,
 	NativeSlots,
@@ -41,6 +42,7 @@ export interface TreeEngineHandle extends EngineHandle {
 	readonly querySlots: QuerySlots;
 	readonly nativeSlots?: NativeSlots;
 	readonly structure: StructureTable;
+	readonly membership: KindMembership;
 }
 
 export function sameLanguage(a: EngineIdentity, b: EngineIdentity): boolean {

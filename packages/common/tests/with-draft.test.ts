@@ -7,6 +7,8 @@ import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript, { type TypescriptAPI } from '../../typescript/src/index.ts';
 import { ObjectNode, RecordNode } from '../src/stored-node.ts';
 import { openDraft } from '../src/create-engine.ts';
+import { Delimiter } from '../src/delimiter.ts';
+import { DraftSession } from '../src/draft.ts';
 import { DraftEdit, updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -39,17 +41,19 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	let ts: Engine<TypescriptAPI>;
 	let jv: Engine<JavaAPI>;
 	let cs: Engine<CsharpAPI>;
+	let strict: Engine<TypescriptAPI, 'strict'>;
 	beforeAll(async () => {
-		[engine, other, py, ts, jv, cs] = await Promise.all([
+		[engine, other, py, ts, jv, cs, strict] = await Promise.all([
 			rust.createEngine({ nodeStorage }),
 			rust.createEngine({ nodeStorage }),
 			python.createEngine({ nodeStorage }),
 			typescript.createEngine({ nodeStorage }),
 			java.createEngine({ nodeStorage }),
-			csharp.createEngine({ nodeStorage })
+			csharp.createEngine({ nodeStorage }),
+			typescript.createEngine({ nodeStorage, api: 'strict' })
 		]);
 	});
-	afterAll(() => [engine, other, py, ts, jv, cs].forEach((made) => made.dispose()));
+	afterAll(() => [engine, other, py, ts, jv, cs, strict].forEach((made) => made.dispose()));
 
 	const text = (node: unknown): string => String(engine.render(node as never));
 	const readIn = (reading: { parse(source: string): unknown }, source: string, pick: (statement: any) => any = (statement) => statement): any => {
@@ -579,7 +583,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			['places one twice, each with its comment', '/* a */ true', (draft) => draft.elements.push(draft.elements[0]), '/* a */ true, /* a */ true'],
 			['moves one into another list with its comment', '/* a */ true, [null]', (draft) => draft.elements[0].elements === undefined && draft.elements[1].elements.push(...draft.elements.splice(0, 1)), '[null, /* a */ true]'],
 			['moves one among nodes', 'a, /* t */ true, b', (draft) => draft.elements.reverse(), 'b, /* t */ true, a'],
-			['gives one to a builder', 'true, b', (draft, build) => draft.elements.push(build.array(draft.elements[0])), 'true, b, [true]']
+			['gives one to a builder with its comment', '/* a */ true, b', (draft, build) => draft.elements.push(build.array(draft.elements[0])), '/* a */ true, b, [/* a */ true]']
 		];
 
 		it.each(changes)('%s', (_, before, change, after) => {
@@ -650,6 +654,290 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('refuses a comment inside one, and inside a word a slot stores as a node', () => {
 			for (const items of ['true', 'a']) expect(() => edit(array(items), (draft) => draft.elements[0].$trivia.with({ inner: ['/* i */'] }))).toThrow(/has no inner site; attach to a child with leading\/trailing/);
+		});
+	});
+
+	describe('with a part of it given to a builder', () => {
+		const GIVEN_ELSEWHERE = "a part of a draft goes only to the build of its own callback";
+		const array = (items: string): any => readIn(ts, `x = [${items}];\n`, (statement) => statement.expression().right());
+		const shown = (node: unknown): string => String(ts.render(node as never)).replace(/\s+/g, '');
+		const source = 'fn f(a: u8, /* c */ b: u8,) {\n\t// first\n\tlet  a = 1;\n\n\n\tg(a); // tail\n}\n';
+		const wrapped = (body: unknown, build: any): unknown => build.block({ statements: [build.expressionStatement(build.unsafeBlock(body))] });
+
+		it.each(['/* a */ y', '/* a */ y.z', "'s'", '`a${b}`', 'f(1 /* one */,   2)', '(a) => { /* c */ return a; }', '{ a: 1, /* c */ b }', '[ /* c */ 1,  2, ]', 'a   +   b', 'x as  T', 'new  Foo( )', '/re/g', 'class { /* c */ }'])(
+			'places %s as the ordinary builder places the node',
+			(part) => {
+				const node = array(`${part}, z`);
+				const [own, ordinary] = [String(node.elements()[0]), String((ts.build as any).array(node.elements()[0]))];
+				const edited = edit(node, (draft, build) => void draft.elements.push(build.array(draft.elements[0])));
+				expect([String(edited.elements()[0]), String(edited.elements()[2])]).toEqual([own, ordinary]);
+			}
+		);
+
+		type Of = (slot: string) => any;
+		const makes: readonly (readonly [title: string, slot: string, make: (of: Of, build: any) => unknown])[] = [
+			['its body, in a block of its own', 'body', (of, build) => wrapped(of('body'), build)],
+			['its parameters, in another function', 'body', (of, build) => build.block({ statements: [build.functionItem({ name: 'h', parameters: of('parameters'), body: build.block({}) })] })],
+			['its parameters, one by one', 'body', (of, build) => build.block({ statements: [build.functionItem({ name: 'h', parameters: [...of('parameters')], body: build.block({}) })] })],
+			['one of its parameters', 'parameters', (of, build) => build.parameters(of('parameters')[1])],
+			['its parameters, to the builder of their own kind', 'parameters', (of, build) => build.parameters(of('parameters'))],
+			['a name and a type', 'parameters', (of, build) => build.parameters(build.parameter({ name: of('parameters')[1].content?.name ?? of('name'), type: 'T' }))]
+		];
+		it.each(makes)('places %s, with every comment and the layout the ordinary builder keeps', (_, slot, make) => {
+			const node = read(source);
+			const ordinary = text(node.$with[slot](make((name) => node[name](), engine.build)));
+			expect(text(edit(node, (draft, build) => void (draft[slot] = make((name) => draft[name], build))))).toBe(ordinary);
+		});
+
+		it('takes a list as its items where the list itself does not fit', () => {
+			const call = (): any => readIn(ts, 'x = f(1, /* c */ y);\n', (statement) => statement.expression().right());
+			expect(shown(edit(call(), (draft, build) => void draft.arguments.push(build.array(draft.arguments))))).toBe('f(1,/*c*/y,[1,/*c*/y])');
+			expect(shown(edit(call(), (draft, build) => void (draft.arguments = [build.array({ elements: draft.arguments })])))).toContain('[1,/*c*/y]');
+		});
+
+		it('keeps the comment on the wrapper a draft does not show', () => {
+			const source = '@a /* one */ @b /* two */ class C {}\n@z class D {}\n';
+			const program = (): any => {
+				const root = ts.parse(source);
+				return placed(() => root);
+			};
+			const both = (draft: any): any[] => [...draft.statements[0].decorators];
+			const assigned = edit(program(), (draft) => void (draft.statements[1].decorators = both(draft)));
+			const built = edit(program(), (draft, build) => void (draft.statements[1] = build.classDeclaration({ decorators: both(draft), name: 'D', body: draft.statements[1].body })));
+			expect(shown(built)).toBe(shown(assigned));
+			expect(shown(built)).toBe('@a/*one*/@b/*two*/classC{}@a/*one*/@b/*two*/classD{}');
+		});
+
+		it('sets an option on it for that place alone', () => {
+			const edited = edit(read('fn f(a: A, /* c */ b: B,) {}'), (draft, build) => {
+				const parameters = build.parametersElements({ delimiter: Delimiter.None }, draft.parameters);
+				draft.body = build.block({ statements: [build.functionItem({ name: 'h', parameters, body: build.block({}) })] });
+			});
+			expect(text(edited).replace(/\s+/g, ' ')).toBe('fn f(a: A, /* c */ b: B,) { fn h(a: A, /* c */ b: B) {} }');
+			expect(() => edit(read('fn f(a: A) {}'), (draft, build) => build.parametersElements({ delimiter: Delimiter.None }, draft.parameters[0]))).not.toThrow();
+		});
+
+		it('shows an edit made afterwards in the place where it has an option of its own', () => {
+			const edited = edit(read('impl S { fn a(x: X,) {} fn b(y: Y) {} }'), (draft, build) => {
+				draft.body[1].parameters = build.parametersElements({ delimiter: Delimiter.None }, draft.body[0].parameters);
+				draft.body[0].parameters[0].name = 'z';
+				draft.body[0].parameters.push(build.parameter({ name: 'w', type: 'W' }));
+				draft.body[0].parameters.$trivia.with({ leading: ['/* l */'] });
+			});
+			expect(text(edited).replace(/\s+/g, ' ')).toBe('impl S { fn a(/* l */ z: X, w: W,) {} fn b(/* l */ z: X, w: W) {} }');
+		});
+
+		it('keeps the comments of one given with an option, of its words too, and shows them', () => {
+			const comments = (part: any): string[] => part.$trivia.leading().flatMap((entry: unknown) => (typeof entry === 'number' ? [] : [String(entry)]));
+			const root = cs.parse('b = x is [1, /* t */ _]; b = y is [2];') as any;
+			const edited = edit(placed(() => root), (draft, build) => {
+				const [first, second] = draft.topLevelItems.map((item: any) => item.statement.expressionStatementExpression.right.pattern);
+				first.elements.$trivia.with({ leading: ['/* l */'] });
+				second.elements = build.listPatternElements({ delimiter: Delimiter.Trailing }, first.elements);
+				expect([second.elements, second.elements[1]].map(comments)).toEqual([['/* l */'], ['/* t */']]);
+				first.elements.shift();
+			});
+			expect(String(edited).replace(/\s+/g, '')).toBe('b=xis[/*l*//*t*/_];b=yis[/*l*//*t*/_,];');
+		});
+
+		it('gives a string start the quote its builder prefers', () => {
+			const list = (): any => readIn(py, 'x = ["a"]\n', (line) => line.statements()[0].content().value());
+			const requoted = (string: any, build: any): unknown => build.string({ stringStart: string.stringStart, contents: [...string.contents], stringEnd: string.stringEnd }, { quote: "'" });
+			const node = list();
+			const string = node.elements()[0];
+			const ordinary = String(py.render(requoted({ stringStart: string.stringStart(), contents: string.contents(), stringEnd: string.stringEnd() }, py.build) as never));
+			const edited = edit(node, (draft, build) => void draft.elements.push(requoted(draft.elements[0], build)));
+			expect(String(py.render(edited))).toBe(`["a", ${ordinary}]`);
+		});
+
+		it('refuses a wrapper whose comment would be lost with it, as the ordinary builder does', () => {
+			const pattern = (): any => readIn(py, 'match x:\n    case -1:\n        pass\n', (statement) => statement.body()[0].pattern());
+			const lost = /UnionPattern\.left: takes a simple_pattern's content, and this simple_pattern holds leading trivia of its own/;
+			const union = (left: unknown, build: any): unknown => build.unionPattern({ left, right: build.integerDecimal.plain('2') });
+			expect(() => union(pattern().content().$trivia.leading((py.build as any).comment('# c')), py.build)).toThrow(lost);
+			edit(pattern(), (draft, build) => {
+				expect(union(draft.content, build)).toBeDefined();
+				draft.content.$trivia.with({ leading: ['# c'] });
+				expect(() => union(draft.content, build)).toThrow(lost);
+				draft.content.$trivia.with({ leading: [] });
+				expect(union(draft.content, build)).toBeDefined();
+			});
+		});
+
+		it('gives a list emptied after the call as the empty list its place allows', () => {
+			const node = read('fn f(a: A) {}');
+			const edited = edit(node, (draft, build) => {
+				draft.body = build.block({ statements: [build.functionItem({ name: 'h', parameters: draft.parameters, body: build.block({}) })] });
+				draft.parameters.length = 0;
+			});
+			expect(text(edited).replace(/\s+/g, ' ')).toBe('fn f() { fn h() {} }');
+		});
+
+		it('makes a changed part once for each place it stands in', () => {
+			const literals = vi.spyOn(DraftSession.prototype, 'literal');
+			try {
+				const edited = edit(array('f(1), b'), (draft, build) => {
+					draft.elements[0].function = build.identifier('g');
+					draft.elements = [build.array(draft.elements[0])];
+				});
+				expect(shown(edited)).toBe('[[g(1)]]');
+				expect(literals).toHaveBeenCalledTimes(1);
+			} finally {
+				vi.restoreAllMocks();
+			}
+		});
+
+		it('gives an absent or empty list as no items', () => {
+			const node = read('fn f() {}');
+			const edited = edit(node, (draft, build) => void (draft.body = build.block({ statements: [build.functionItem({ name: 'h', parameters: draft.parameters, body: build.block({}) })] })));
+			expect(text(edited).replace(/\s+/g, ' ')).toBe('fn f() { fn h() {} }');
+		});
+
+		it('wraps a part in its own replacement, and that one again', () => {
+			const node = read(source);
+			const twice = [1, 2].reduce((made) => made.$with.body(wrapped(made.body(), engine.build)), node);
+			const edited = edit(node, (draft, build) => {
+				draft.body = wrapped(draft.body, build);
+				draft.body = wrapped(draft.body, build);
+			});
+			expect(text(edited)).toBe(text(twice));
+			for (const comment of ['// first', '// tail']) expect(text(edited).split(comment)).toHaveLength(2);
+		});
+
+		it('refuses a part put inside itself, and changes nothing', () => {
+			const node = read(source);
+			const before = text(node);
+			expect(() => edit(node, (draft, build) => draft.body.statements.push(build.expressionStatement(build.unsafeBlock(draft.body))))).toThrow('a draft holds itself');
+			expect(text(node)).toBe(before);
+		});
+
+		it('shows an edit made afterwards in both places a part stands in', () => {
+			const edited = edit(array('/* a */ y.z, b'), (draft, build) => {
+				draft.elements.push(build.array(draft.elements[0]));
+				expect(draft.elements[2].elements[0]).toBe(draft.elements[0]);
+				draft.elements[0].object = build.identifier('w');
+			});
+			expect(shown(edited)).toBe('[/*a*/w.z,b,[/*a*/w.z]]');
+		});
+
+		it.each([
+			['unchanged', () => undefined, 'y'],
+			['changed in the callback', (part: any, build: any) => void (part.object = build.identifier('w')), 'w']
+		] as const)('leaves the two places of a part %s independent when the callback has ended', (_, change, object) => {
+			const edited = edit(array('/* a */ y.z, b'), (draft, build) => {
+				draft.elements.push(build.array(draft.elements[0]));
+				change(draft.elements[0], build);
+			});
+			const again = (): any => places.get(edited)?.() ?? edited;
+			updateDraft(again().elements()[0], (draft: any, build: any) => void (draft.object = build.identifier('q')));
+			expect(shown(again())).toBe(`[/*a*/q.z,b,[/*a*/${object}.z]]`);
+			updateDraft(again().elements()[2].elements()[0], (draft: any, build: any) => void (draft.object = build.identifier('r')));
+			expect(shown(again())).toBe('[/*a*/q.z,b,[/*a*/r.z]]');
+		});
+
+		it('counts no write when what the builder made is not placed', () => {
+			const node = array('/* a */ y.z, /* t */ true');
+			expect(edit(node, (draft, build) => build.array(...draft.elements))).toBe(node);
+		});
+
+		it('leaves a draft as it is to code a builder calls', () => {
+			const edited = edit(array('/* a */ y, 1, z'), (draft, build) => {
+				const names = {
+					get elements() {
+						return draft.elements.filter((item: any) => item.$type === typescript.kinds.Identifier && item.text !== '');
+					}
+				};
+				draft.elements.push(build.array(names));
+			});
+			expect(shown(edited)).toBe('[/*a*/y,1,z,[/*a*/y,z]]');
+		});
+
+		it('reads a leaf given as a word by its text, as the ordinary builder does', () => {
+			const source = 'class A { int partial; } class B { }';
+			const program = (): any => {
+				const root = cs.parse(source);
+				return placed(() => root);
+			};
+			const made = (word: unknown, body: unknown, build: any): unknown => build.classDeclaration({ modifiers: [word], name: 'C', declarationListBody: body });
+			const { build } = cs as any;
+			const ordinary = made(build.identifier('partial'), program().topLevelItems()[1].declarationListBody(), build);
+			const edited = edit(program(), (draft, build) => {
+				const { content } = draft.topLevelItems[0].declarationListBody.body[0].variableDeclaration.variableDeclarators[0];
+				expect(content.text).toBe('partial');
+				draft.topLevelItems[1] = made(content, draft.topLevelItems[1].declarationListBody, build);
+			});
+			expect(String(edited.topLevelItems()[1])).toBe(String(ordinary));
+			expect(edited.topLevelItems()[1].modifiers()).toEqual([csharp.kinds.PartialKeyword]);
+		});
+
+		it('names a refused part or construction by its text, or by its kind where it has none', () => {
+			const node = read('fn f(a: A) { g(1); }');
+			edit(node, (draft, build) => {
+				for (const word of [draft.name, build.identifier('f')]) expect(() => build.identifier(word)).toThrow('identifier: text must be a string: "f"');
+				expect(() => build.identifier(draft.body)).toThrow('identifier: text must be a string: "block"');
+				expect(() => build.functionItem({ name: draft.parameters, body: build.block({}) })).toThrow('["parameter"]');
+			});
+		});
+
+		it('refuses it in the engine\'s own build, and in the build of another callback', () => {
+			const node = array('/* a */ y.z, /* t */ true, f(1)');
+			edit(node, (draft) => {
+				for (const part of [...draft.elements, draft.elements[2].arguments]) {
+					expect(() => (ts.build as any).array(part)).toThrow(GIVEN_ELSEWHERE);
+					expect(() => (strict.build as any).array(part)).toThrow(GIVEN_ELSEWHERE);
+					expect(() => node.$with.elements(part)).toThrow(GIVEN_ELSEWHERE);
+				}
+				for (const part of [draft, ...draft.elements]) expect(() => ts.render(part)).toThrow(GIVEN_ELSEWHERE);
+				edit(array('q'), (_, build) => {
+					for (const part of [...draft.elements, draft.elements[2].arguments]) expect(() => build.array(part)).toThrow(GIVEN_ELSEWHERE);
+				});
+			});
+			let kept: any;
+			edit(node, (draft) => void (kept = draft.elements[0]));
+			edit(node, (_, build) => void expect(() => build.array(kept)).toThrow(ENDED));
+		});
+	});
+
+	describe('with a list of it assigned to another slot', () => {
+		const methods = (): any => read('impl S { fn a(&self, /* c */ x: X) {} fn b(y: Y,) {} fn c() {} }');
+		const shown = (node: unknown): string => String(node).replace(/\s+/g, ' ');
+
+		it.each([
+			['with a receiver, into one without', 0, 1, 'fn b(&self, /* c */ x: X) {}'],
+			['without a receiver, into one with', 1, 0, 'fn a(y: Y,) {}'],
+			['into a function without any', 0, 2, 'fn c(&self, /* c */ x: X) {}'],
+			['of a function without any', 2, 0, 'fn a() {}'],
+			['of a function without any, into one without a receiver', 2, 1, 'fn b() {}']
+		] as const)('places a parameter list whole, %s', (_, from, to, expected) => {
+			expect(shown(edit(methods(), (draft) => void (draft.body[to].parameters = draft.body[from].parameters)).body()[to])).toBe(expected);
+		});
+
+		it('sets the items where the slot holds another kind of list, or items of its own', () => {
+			const closure = edit(read('fn f(a: A, /* c */ b: B,) { let g = |x| x; }'), (draft) => void (draft.body.statements[0].value.parameters = draft.parameters));
+			expect(shown(closure)).toBe('fn f(a: A, /* c */ b: B,) { let g = |a: A, /* c */ b: B| x; }');
+			const call = edit(readIn(py, 'x = [(1, f(3)), f(2)]\n', (line) => line.statements()[0].content().value()), (draft) => void (draft.elements[1].arguments = draft.elements[0]));
+			expect(String(py.render(call))).toBe('[(1, f(3)), f(1, f(3))]');
+		});
+
+		it('takes an array where the slot holds the other form of its list, as the direct setter does', () => {
+			const made = (build: any): unknown => build.parameter({ name: 'z', type: 'Z' });
+			const method = methods();
+			const direct = String(methods().body()[0].$with.parameters(made(engine.build)));
+			expect(String(edit(method, (draft, build) => void (draft.body[0].parameters = [made(build)])).body()[0])).toBe(direct);
+			expect(shown(edit(methods(), (draft) => void (draft.body[0].parameters = [])).body()[0])).toBe('fn a() {}');
+		});
+
+		it('refuses an array in a slot that never reads as a list, filled or absent', () => {
+			for (const source of ['try { a; } catch { }', 'try { a; } catch { } finally { q; }']) {
+				const refused = 'try_statement.finalizer holds one value, not a list';
+				expect(() => edit(readIn(ts, source), (draft) => void (draft.finalizer = [draft.body.statements[0]]))).toThrow(refused);
+			}
+		});
+
+		it('refuses it in a slot that holds one value of another kind', () => {
+			const node = read('fn f(a: A) {}');
+			expect(() => edit(node, (draft) => void (draft.name = draft.parameters))).toThrow('function_item.name holds one value, not a list');
+			expect(text(node)).toBe('fn f(a: A) {}');
 		});
 	});
 

@@ -87,6 +87,11 @@ export function nodeText(value: unknown): string | undefined {
 	return typeof read === 'string' ? read : undefined;
 }
 
+export function slotOf(child: unknown, accessor: string): unknown {
+	const held = (child as Readonly<Record<string, unknown>>)[accessor];
+	return typeof held === 'function' ? (held as (this: unknown) => unknown).call(child) : held;
+}
+
 /** The ERROR and MISSING regions of the parse a read node came from: its tree's, or, where its parse kept no tree, its arena's for that parse. `undefined` for a node no parse produced. */
 export function parseErrorsOf(node: object): readonly ErrorRegion[] | undefined {
 	const tree = treeOf(node);

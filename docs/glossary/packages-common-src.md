@@ -116,7 +116,7 @@ Records the engine handle that read a tree (`TreeEngineHandle`), so the wrap lay
 
 ### `packages/common/src/engine-scope.ts::TreeEngineHandle`
 
-The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value.
+The handle a parsed tree is bound to: an `EngineHandle` that also carries the engine's generated `hydrate`. Only `createEngine` binds trees, so only its handle needs it; a handle that only scopes factory calls (a validator's, a test's) has none. `hydrateStored` reads it, so a stored coordinate always hydrates and never falls back to the raw value. An edit reads the slot tables from it, and which kinds a slot takes (`structure`, `membership`).
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
@@ -124,7 +124,7 @@ A coordinate a built node stores, as the parsed node it names: the coordinate's 
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
-Whether a value is a node or a coordinate (`isNode` or `isCoordinate`): the one test every coercer, `isNodeOfKind` and `configFieldOr` ask, so a coordinate a built node stores is taken as the node it names wherever a node is.
+Whether a value is a node or a coordinate (`isNode` or `isCoordinate`): the one test every coercer, `isNodeOfKind` and `configFieldOr` ask, so a coordinate a built node stores is taken as the node it names wherever a node is. The one array that can be a node is a list of a draft, while a builder of its callback runs. No array is a coordinate, so a plain one is told apart without that test, which every list builder would otherwise pay.
 
 ### `packages/common/src/stored-slot.ts::HydrateOne`
 
@@ -551,11 +551,11 @@ A strict builder's storage for a boolean-keyword slot: bare text (a string or a 
 
 ### `packages/common/src/runtime.ts::admitAliasContent`
 
-The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and builds the alias for the first row whose ids contain it.
+The runtime half of `aliasContentAdmission`: it maps an array element-wise unless it is a list of a draft given as a node, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and builds the alias for the first row whose ids contain it.
 
 ### `packages/common/src/runtime.ts::coerceMixedEnumStorage`
 
-Storage for a slot that holds either a fixed text's kind id or a node: text in the slot's table becomes its id, any other text is kept, and a node whose `$type` is one of the table's ids becomes that id. A list slot maps its items through it with `listStorage`.
+Storage for a slot that holds either a fixed text's kind id or a node: text in the slot's table becomes its id, any other text is kept, and a node whose `$type` is one of the table's ids becomes that id. A part of a draft stays as it is, so that the comment beside it is placed with it. A list slot maps its items through it with `listStorage`.
 
 ### `packages/common/src/runtime.ts::coerceKindEnumStorage`
 
@@ -639,7 +639,7 @@ The result holds no tree: the hold is removed from every node and trivia entry, 
 
 ### `packages/common/src/utils.ts::describeValue`
 
-A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), falling back to `String` (a node writes its text) when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
+A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), a part of a draft or a construction by its text or kind (`DraftSession::describe`), falling back to `String` (a node writes its text) when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
 
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
@@ -1020,6 +1020,10 @@ A node's source text, the one path every reader takes to it: the node's own `$te
 ### `packages/common/src/node-data.ts::nodeText`
 
 The text a leaf holds, from either form a value takes: a node's `$text()` method, which makes the string when called, or the `$text` string native node data carries across the boundary. `undefined` for a value with neither. Code that may hold either form, such as the crossing (`toNodeValue`), builder input checks (`rejectKeywordText`, `rejectReservedText`), the delimited check, the portable classifier and the validators, reads text here and nowhere else. Typed code holds nodes only and calls `$text()`.
+
+### `packages/common/src/node-data.ts::slotOf`
+
+What a child holds under an accessor's name: what a node's method returns, or the property itself on a part of a draft. A builder that looks into a child it is given reads it here, so it takes either.
 
 ### `packages/common/src/node-data.ts::hasNodeText`
 
@@ -1861,7 +1865,7 @@ A spliced envelope: a kind id, the content text and the name.
 
 ### `packages/common/src/runtime.ts::admitSplicedEnvelope`
 
-Admits a value against a spliced envelope, refusing with a message that names the site when it does not fit.
+Admits a value against a spliced envelope, refusing with a message that names the site when it does not fit. Only the content is stored, so an envelope with comments of its own is refused rather than stored without them; a callback's session says which ones a part of its draft holds (`DraftSession::sidesOf`).
 
 ### `packages/common/src/runtime.ts::delegate`
 
@@ -2729,15 +2733,21 @@ A compound's or list's kind and its stored slots, under the storage keys a node 
 
 ### `packages/common/src/draft.ts::DraftOptionsData`
 
-An ordinary node a builder was given and set options on. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node. `calls` names, for each option, the builder call that set it (`build.string`), because the option's value is refused only then, after that call has returned.
+A node a builder was given and set options on: an ordinary one, or a part of the draft. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node. `calls` names, for each option, the builder call that set it (`build.string`), because the option's value is refused only then, after that call has returned.
 
 ### `packages/common/src/draft.ts::draftInScope`
 
 The session whose builder is running, or `undefined`: what a helper that ordinary and draft builds share asks before it would make a node (`withOptions` in `utils.ts`).
 
+### `packages/common/src/draft.ts::GIVEN_ELSEWHERE`
+
+The refusal of a part of a draft that reaches anything but the builders of its own callback.
+
 ### `packages/common/src/draft.ts::DraftSession`
 
 The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware, admission or `settle`, which take finished nodes. It reads the engine through the engine's own handle, so disposal reaches it.
+
+It also knows the parts of the draft the callback has been shown, and the item behind each (`show`, `partOf`). Its builders take such a part as a node.
 
 ### `packages/common/src/draft.ts::DraftSession::constructor`
 
@@ -2747,13 +2757,33 @@ Opens a session on an engine's handle with its language's draft builders. It all
 
 Runs one builder call with the session's handle in scope and restores the previous one when it returns or throws. Nothing stays in scope between two calls, and a call the caller's own code makes to `engine.build` meanwhile, from a getter or an iterator, runs under that engine's handle and makes an ordinary node. `call` is the builder's path as the callback wrote it; a builder called from another keeps the outer one's.
 
+### `packages/common/src/draft.ts::DraftSession::building`
+
+Whether a builder of this callback is running, which is when a part of its draft counts as a node. With no engine in scope it is `false`. In the scope of any other handle it throws: an engine's own builder or setter, or a builder of another callback, was given the part.
+
+### `packages/common/src/draft.ts::DraftSession::show`
+
+Records the item behind a view the callback is shown, so that a builder given the view places that item.
+
+### `packages/common/src/draft.ts::DraftSession::partOf`
+
+The item behind a value that is a part of this callback's draft. `undefined` for anything else, a view of another draft included.
+
+### `packages/common/src/draft.ts::DraftSession::describe`
+
+How a refusal message names a part of the draft or a construction: by its text, or by its kind when it has none. `undefined` for any other node, which writes its own text.
+
+### `packages/common/src/draft.ts::DraftSession::sidesOf`
+
+The sides a value given to a builder holds, for a builder that keeps only its content and must refuse to lose them: a part's as the callback left them, those of the node under a value with options set, and `sidesOf` for an ordinary node. A construction holds none until it is placed.
+
 ### `packages/common/src/draft.ts::DraftSession::leaf`
 
 Keeps a leaf and returns the draft node that stands for it.
 
 ### `packages/common/src/draft.ts::DraftSession::node`
 
-Keeps a compound's or list's construction and returns the draft node that stands for it. The slots and each list in them are copied and frozen, so a caller who changes the array it passed changes nothing here. A draft node given as a child is checked to be this session's, and an ordinary one to be of an engine whose nodes the draft can hold (`admitEngines`), named by its slot's accessor as an ordinary build names it.
+Keeps a compound's or list's construction and returns the draft node that stands for it. The slots and each list in them are copied and frozen, so a caller who changes the array it passed changes nothing here. A draft node given as a child is checked to be this session's, and an ordinary one to be of an engine whose nodes the draft can hold (`admitEngines`), named by its slot's accessor as an ordinary build names it. A part of the draft is kept as it is, and a list of the draft as one child, so an edit made to it afterwards still counts.
 
 ### `packages/common/src/draft.ts::DraftSession::literal`
 
@@ -2765,7 +2795,7 @@ The draft facts of a kind, or `undefined` for one no draft builder makes.
 
 ### `packages/common/src/draft.ts::DraftSession::withOptions`
 
-`value` with options set. A value this session made is built again with them, through its kind's `build`. For an ordinary node the node and the options are kept together (`DraftOptionsData`), since its own setter would make a node. An option the value has no setter for is refused at once, and the option's own value when the node is made.
+`value` with options set. A value this session made is built again with them, through its kind's `build`. For an ordinary node or a part of the draft the node and the options are kept together (`DraftOptionsData`): a node's own setter would make a node, and a part's would change the part where it stands. An option the value has no setter for is refused at once, and the option's own value when the node is made.
 
 ### `packages/common/src/draft.ts::DraftSession::dataOf`
 
@@ -2773,11 +2803,11 @@ The data of a draft node this session made. It throws for one of another session
 
 ### `packages/common/src/draft.ts::DraftSession::memberOf`
 
-The accessor `name` of a draft node, by the kind's slot table, or `undefined` when the kind has no such slot. For an ordinary node with options set, the option, else the node's own accessor. A coercer that reads a child's slot reads a draft node's stored one through it. The function it returns looks the member up again when it is called, so one taken out of the callback is refused after it, and holds none of the construction's values.
+The accessor `name` of a draft node, by the kind's slot table, or `undefined` when the kind has no such slot. For a node with options set, the option, else what the node itself holds under that name (`slotOf`). A coercer that reads a child's slot reads a draft node's stored one through it. The function it returns looks the member up again when it is called, so one taken out of the callback is refused after it, and holds none of the construction's values.
 
 ### `packages/common/src/draft.ts::DraftSession::end`
 
-Drops the engine and every draft node's data. A builder kept past it throws, and a draft node kept past it reaches nothing.
+Drops the engine, every draft node's data and the parts it was shown. A builder kept past it throws, and a draft node kept past it reaches nothing.
 
 ### `packages/common/src/handle.ts::optionSetter`
 
@@ -2839,7 +2869,11 @@ One callback's edit of one node: the one it is opened on, or the one its steps l
 
 Reads are lazy: an item reads a stored slot the first time it is asked for, without making a view of the stored child. A view, once shown, is the same object for as long as the item lives, wherever it is placed, so an edit through one place shows in every other. An item displaced from a list or a slot stays usable, and counts again if it is placed again. A node placed from another tree is refused when that tree changed since, unless something else took its place.
 
-A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia` (`DraftUnitView`), whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it.
+A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia`, whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it.
+
+A part given to the callback's own `build` is placed as that part. Its comments, its layout and every edit come along, those made after the call too, and it can stand in several places. While one of those builders runs, the view answers as a node (`isGiven`), so the builder checks, coerces and wraps it as it does an ordinary one, and the construction is made from the item. A part given with an option set stays that part as well: its item points at the part under the option, reads through it, and is put together with it only when the result is made. Anything else that asks a view for its engine is refused (`refuse`).
+
+A list of a draft is an array and may be a node as well. Builders and assignments take it whole where that kind of list goes, with its comments and list options, and as its items everywhere else. A list that must hold an item and holds none is no node, so it counts as an empty array.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::constructor`
 
@@ -2863,7 +2897,15 @@ Whether a value a callback returned is part of a draft, so that no property of i
 
 ### `packages/common/src/with-draft.ts::DraftEdit::itemOf`
 
-The item behind a view of this edit.
+The item behind a view of this edit, which the session keeps for its builders as well.
+
+### `packages/common/src/with-draft.ts::DraftEdit::isGiven`
+
+Whether a view counts as a node just now: while a builder of its own callback runs, unless it is a list that must hold an item and holds none.
+
+### `packages/common/src/with-draft.ts::DraftEdit::refuse`
+
+Refuses a part something asks for its engine, which an ordinary builder, setter, render or query does with the nodes it is given, and the callback's own builders do not.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::textOf`
 
@@ -2875,7 +2917,7 @@ Reads a public name: through its wrappers to the content, as the ordinary access
 
 ### `packages/common/src/with-draft.ts::DraftEdit::set`
 
-Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
+Assigns a public name. The value is checked for its engine and shape at once. Wrappers the slot needs and does not have are made, and filling a slot clears the arms it excludes. An array sets the items of a list, in place of whatever other form the slot held. A list of the draft does the same, unless the slot takes that kind of list, which it then holds whole. A slot that never reads as a list refuses an array. `undefined` clears the outermost wrapper that may be absent, and is refused when none may.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::side`
 
@@ -2897,9 +2939,13 @@ Ends every view, list and builder of the callback, on success and on failure, an
 
 Where a kind id was read: the item that holds it, the slot and its position there. The comments beside it are kept there, so they are found by it when the kind id is read or moved.
 
-### `packages/common/src/with-draft.ts::DraftUnitView`
+### `packages/common/src/with-draft.ts::DraftItem`
 
-The view of a kind id in a slot that can hold a node. It has no text and no slots. It is a node to the callback's builders alone, which take it as the word it stands for.
+One thing in a draft: its kind, what it started from (a stored node, a construction, a part of the draft with options set on it, or a kind id in a slot of nodes), the slots read and written since, and the sides the callback set. `envelope` is the wrapper a list shows it without. `opened` is the place it was made for, when the callback filled something under a slot that was absent. `hopped` marks an item the callback reaches only through another's name, which goes away when it is left without content.
+
+### `packages/common/src/with-draft.ts::DraftItem::constructor`
+
+An item of a kind over what it started from. Nothing of it is read yet.
 
 ### `packages/common/src/draft-list.ts::UNREAD`
 

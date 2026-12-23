@@ -247,6 +247,14 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		for (const value of [list, build.identifier('x')]) expect(() => session.withOptions(value, { nothing: 1 })).toThrow("cannot set the option 'nothing': the node has no $with setter for it");
 	});
 
+	it('hold the comments of the node an option was set on, and none of their own', () => {
+		const { build, session } = draftOf(engine);
+		const commented = engine.build.enumVariantListElements([engine.build.enumVariant({ name: 'A' })]).$trivia.leading('/* c */');
+		const trailing = build.enumVariantListElements({ delimiter: Delimiter.Trailing }, commented);
+		for (const value of [commented, trailing]) expect(Object.keys(session.sidesOf(value as object) ?? {})).toEqual(['leading']);
+		for (const value of [build.identifier('x'), build.parameter({ name: 'x', type: 'X' })]) expect(session.sidesOf(value as object)).toBeUndefined();
+	});
+
 	it("set an option on a value they made as the engine's own $with does", () => {
 		const { build, dataOf, slotsOf } = draftOf(engine);
 		const variants = build.enumVariantListElements([build.enumVariant({ name: 'A' })]);

@@ -294,6 +294,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		querySlots: hooks.querySlots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
+		membership: hooks.membership,
 		settle: keepingBuilt(settlerOf(options?.verifyStructure, hooks.structure, named), records === undefined),
 		verifyStored: storedVerifierOf(options?.verifyStructure, hooks.structure, named),
 		admit: admitterOf(options?.verifyStructure, hooks.structure, named),

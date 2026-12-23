@@ -85,6 +85,10 @@ export type Backend =
 	| { readonly name: 'records'; readonly data: DataConstructors; readonly views: BuiltViewTable }
 	| { readonly name: 'drafts'; readonly data: DataConstructors; readonly kinds: DraftKindTable };
 
+function givenItems(backend: Backend, args: string): string {
+	return backend.name === 'drafts' ? `(isNodeValue(${args}[0]) ? ${args} : restItems(${args}))` : `restItems(${args})`;
+}
+
 function utilsImportLine(names: readonly string[]): string {
 	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
 }
@@ -2615,7 +2619,7 @@ function fieldCarryingFactoryText(
 				];
 	if (takesItems) {
 		if (leadingOptions !== undefined) lines.push(...leadingOptionsSplit(leadingOptions, 'given', 'readonly unknown[]'));
-		lines.push(`  const children = restItems(${leadingOptions === undefined ? 'args' : 'given'}) as unknown as ${strictParamType(surface.param!)};`);
+		lines.push(`  const children = ${givenItems(backend, leadingOptions === undefined ? 'args' : 'given')} as unknown as ${strictParamType(surface.param!)};`);
 	} else if (surface.leadingOptions !== undefined) {
 		lines.push(...leadingOptionsSplit(surface.leadingOptions, 'children', strictParamType(surface.param)));
 	}
@@ -3833,14 +3837,14 @@ function emitSeparatedListFactory(
 		overload(declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elements), elementsBuilt), declaredOverload(`export function ${fn}`, ledByOptions(optionsType, elementsArray), elementsArrayBuilt));
 		lines.push(`export function ${fn}(...args: unknown[]) {`);
 		lines.push(...leadingOptionsSplit({ type: optionsType, keys: listOptionKeys(surface) }, 'given', 'readonly unknown[]'));
-		lines.push(`  const elements = restItems(given) as unknown as ${elementsType};`);
+		lines.push(`  const elements = ${givenItems(backend, 'given')} as unknown as ${elementsType};`);
 		lines.push(`  return _${fn}(elements, options);`);
 		lines.push('}');
 		lines.push(`function _${fn}(elements: ${elementsType}, options: ${optionsType}): ${listBuiltName} {`);
 	} else {
 		overload(`export function ${fn}${elements.typeParams}(${elements.params}): ${elementsNarrowed ?? listBuiltName};`, `export function ${fn}${elementsArray.typeParams}(${elementsArray.params}): ${elementsArrayNarrowed ?? listBuiltName};`);
 		lines.push(`export function ${fn}(...given: unknown[]): ${listBuiltName} {`);
-		lines.push(`  const elements = restItems(given) as unknown as ${elementsType};`);
+		lines.push(`  const elements = ${givenItems(backend, 'given')} as unknown as ${elementsType};`);
 	}
 	if (backend.name !== 'drafts') lines.push(...admitStatement(node.kind, nodeMap, kindEntries, 'elements'));
 	const w = surface.wrapper;
@@ -4309,7 +4313,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	#module(module: BuilderModule, output: readonly string[]): string {
 		const lines = [...this.#preambleLines];
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
-		const utils = module === 'records' ? [...this.#utilsImports, ...RECORD_CONSTRUCTION_IMPORTS] : this.#utilsImports;
+		const utils = [...this.#utilsImports, ...(module === 'records' ? RECORD_CONSTRUCTION_IMPORTS : module === 'drafts' ? ['isNodeValue'] : [])];
 		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module]);
 		for (const source of output) {
 			lines.push(source);

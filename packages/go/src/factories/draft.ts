@@ -4,7 +4,7 @@ import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
-import { checkDelimited, restItems } from '@sittir/common/utils';
+import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -80,7 +80,7 @@ export function buildVarSpecList(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as Admit<T.VarSpec>[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as Admit<T.VarSpec>[];
 	return _buildVarSpecList(elements, options);
 }
 function _buildVarSpecList(
@@ -243,7 +243,7 @@ export function buildTypeSpec(config: T.TypeSpec.Config): T.TypeSpec.Bound {
 }
 
 export function buildExpressionList(...args: unknown[]): T.ExpressionList.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Expression>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<Admit<T.Expression>>;
 	const { _expression } = D.buildExpressionList$data(children);
 	return stageNode(TSKindId.ExpressionList as const, { _expression }) as unknown as T.ExpressionList.Bound;
 }
@@ -384,7 +384,7 @@ export function buildMethodElem(config: T.MethodElem.Config): T.MethodElem.Bound
 }
 
 export function buildTypeElem(...args: unknown[]): T.TypeElem.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	const { _type } = D.buildTypeElem$data(children);
 	return stageNode(TSKindId.TypeElem as const, { _type }) as unknown as T.TypeElem.Bound;
 }
@@ -641,7 +641,9 @@ export function buildTypeCase(config: T.TypeCase.Config): T.TypeCase.Bound {
 }
 
 export function buildSelectStatement(...args: unknown[]): T.SelectStatement.Bound {
-	const children = restItems(args) as unknown as Admit<(T.CommunicationCase | T.DefaultCase)[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.CommunicationCase | T.DefaultCase)[]
+	>;
 	const { _elements } = D.buildSelectStatement$data(children);
 	return stageNode(TSKindId.SelectStatement as const, { _elements }) as unknown as T.SelectStatement.Bound;
 }
@@ -866,7 +868,9 @@ export function buildRawStringLiteral(value: Admit<T.RawStringLiteralContent>): 
 }
 
 export function buildInterpretedStringLiteral(...args: unknown[]): T.InterpretedStringLiteral.Bound {
-	const children = restItems(args) as unknown as Admit<(T.InterpretedStringLiteralContent | T.EscapeSequence)[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.InterpretedStringLiteralContent | T.EscapeSequence)[]
+	>;
 	const { _elements } = D.buildInterpretedStringLiteral$data(children);
 	return stageNode(TSKindId.InterpretedStringLiteral as const, {
 		_elements
@@ -1106,7 +1110,7 @@ export function buildImportSpecs(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
 	>;
 	return _buildImportSpecs(elements, options);
@@ -1130,7 +1134,9 @@ export function buildTypeParameterDeclarations(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeParameterDeclaration>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.TypeParameterDeclaration>
+	>;
 	return _buildTypeParameterDeclarations(elements, options);
 }
 function _buildTypeParameterDeclarations(
@@ -1155,7 +1161,7 @@ export function buildParameterListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>
 	>;
 	return _buildParameterListElements(elements, options);
@@ -1182,7 +1188,9 @@ export function buildTypeDeclarationElements(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.TypeSpec | T.TypeAlias>
+	>;
 	return _buildTypeDeclarationElements(elements, options);
 }
 function _buildTypeDeclarationElements(
@@ -1207,7 +1215,7 @@ export function buildTypeElems(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.TypeElem>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.TypeElem>>;
 	return _buildTypeElems(elements, options);
 }
 function _buildTypeElems(
@@ -1229,7 +1237,9 @@ export function buildFieldDeclarations(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.FieldDeclaration>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.FieldDeclaration>
+	>;
 	return _buildFieldDeclarations(elements, options);
 }
 function _buildFieldDeclarations(
@@ -1251,7 +1261,9 @@ export function buildInterfaceElems(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.MethodElem | T.TypeElem>
+	>;
 	return _buildInterfaceElems(elements, options);
 }
 function _buildInterfaceElems(
@@ -1273,7 +1285,7 @@ export function buildStatements(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Statement>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Statement>>;
 	return _buildStatements(elements, options);
 }
 function _buildStatements(
@@ -1318,7 +1330,9 @@ export function buildArgumentListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Expression | T.VariadicArgument>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.Expression | T.VariadicArgument>
+	>;
 	return _buildArgumentListElements(elements, options);
 }
 function _buildArgumentListElements(
@@ -1343,7 +1357,7 @@ export function buildTypes(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Type>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
@@ -1365,7 +1379,9 @@ export function buildLiteralValueElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.LiteralElement | T.KeyedElement>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.LiteralElement | T.KeyedElement>
+	>;
 	return _buildLiteralValueElements(elements, options);
 }
 function _buildLiteralValueElements(
@@ -1404,7 +1420,7 @@ export function buildConstDeclarationArm(...args: unknown[]) {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as Admit<T.ConstSpec>[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as Admit<T.ConstSpec>[];
 	return _buildConstDeclarationArm(elements, options);
 }
 function _buildConstDeclarationArm(
@@ -1593,7 +1609,7 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTypeConstraint(...args: unknown[]): T.TypeConstraint.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<Admit<T.Type>>;
 	const { _type } = D.buildTypeConstraint$data(children);
 	return stageNode(TSKindId.TypeConstraint as const, { _type }) as unknown as T.TypeConstraint.Bound;
 }

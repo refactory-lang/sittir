@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs } from '@sittir/types';
-import { restItems } from '@sittir/common/utils';
+import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -14,13 +14,13 @@ export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bo
 }
 
 export function buildAlternation(...args: unknown[]): T.Alternation.Bound {
-	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<Admit<T.Term> | null>;
 	const { _terms } = D.buildAlternation$data(children);
 	return stageNode(TSKindId.Alternation as const, { _terms }) as unknown as T.Alternation.Bound;
 }
 
 export function buildTerm(...args: unknown[]): T.Term.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<Admit<T.TermGroup>>;
 	const { _term_group } = D.buildTerm$data(children);
 	return stageNode(TSKindId.Term as const, { _term_group }) as unknown as T.Term.Bound;
 }

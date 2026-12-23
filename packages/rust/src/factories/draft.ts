@@ -4,7 +4,7 @@ import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, NonEmptyArray, WidenSlots } from '@sittir/types';
-import { checkDelimited, restItems } from '@sittir/common/utils';
+import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode, wordAt, type DraftKinds, type DraftLeaves } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -250,7 +250,7 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 }
 
 export function buildDeclarationList(...args: unknown[]): T.DeclarationList.Bound {
-	const children = restItems(args) as unknown as Admit<T.DeclarationStatement[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<T.DeclarationStatement[]>;
 	const { _declarations } = D.buildDeclarationList$data(children);
 	return stageNode(TSKindId.DeclarationList as const, { _declarations }) as unknown as T.DeclarationList.Bound;
 }
@@ -611,7 +611,9 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 }
 
 export function buildTraitBounds(...args: unknown[]): T.TraitBounds.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as NonEmptyArgs<
+		Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>
+	>;
 	const { _bounds } = D.buildTraitBounds$data(children);
 	return stageNode(TSKindId.TraitBounds as const, { _bounds }) as unknown as T.TraitBounds.Bound;
 }
@@ -1403,7 +1405,7 @@ function _buildConstBlock(value?: Admit<T.Block>): T.ConstBlock.Bound {
 }
 
 export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]
 	>;
 	const { _parameters } = D.buildClosureParameters$data(children, buildClosureParameter);
@@ -1709,7 +1711,7 @@ export function buildMacroRules(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.MacroRule>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.MacroRule>>;
 	return _buildMacroRules(elements, options);
 }
 function _buildMacroRules(
@@ -1731,7 +1733,9 @@ export function buildEnumVariantListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.AttributedEnumVariant | T.EnumVariant>
+	>;
 	return _buildEnumVariantListElements(elements, options);
 }
 function _buildEnumVariantListElements(
@@ -1756,7 +1760,7 @@ export function buildFieldDeclarationListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>
 	>;
 	return _buildFieldDeclarationListElements(elements, options);
@@ -1787,7 +1791,9 @@ export function buildOrderedFieldDeclarationListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.AttributedOrderedField | T.Type>
+	>;
 	return _buildOrderedFieldDeclarationListElements(elements, options);
 }
 function _buildOrderedFieldDeclarationListElements(
@@ -1816,7 +1822,9 @@ export function buildWherePredicates(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.WherePredicate>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.WherePredicate>
+	>;
 	return _buildWherePredicates(elements, options);
 }
 function _buildWherePredicates(
@@ -1838,7 +1846,7 @@ export function buildTypeParametersElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.AttributedTypeParameter | T.Metavariable | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>
 	>;
 	return _buildTypeParametersElements(elements, options);
@@ -1867,7 +1875,7 @@ export function buildUseClauses(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<
 			| TSKindId.SelfModule
 			| T.Metavariable
@@ -1915,7 +1923,7 @@ export function buildParametersElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>;
 	return _buildParametersElements(elements, options);
@@ -1944,7 +1952,7 @@ export function buildLifetimes(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Lifetime>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Lifetime>>;
 	return _buildLifetimes(elements, options);
 }
 function _buildLifetimes(
@@ -1966,7 +1974,7 @@ export function buildTypes(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Type>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
@@ -1988,7 +1996,9 @@ export function buildUseBoundsElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Lifetime | T.Identifier>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.Lifetime | T.Identifier>
+	>;
 	return _buildUseBoundsElements(elements, options);
 }
 function _buildUseBoundsElements(
@@ -2010,7 +2020,7 @@ export function buildTypeArgumentsElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>
 	>;
 	return _buildTypeArgumentsElements(elements, options);
@@ -2037,7 +2047,9 @@ export function buildArgumentsElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Argument | T.Expression>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.Argument | T.Expression>
+	>;
 	return _buildArgumentsElements(elements, options);
 }
 function _buildArgumentsElements(
@@ -2059,7 +2071,7 @@ export function buildFieldInitializerListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
 		Admit<T.ShorthandFieldInitializer | T.FieldInitializer | T.BaseFieldInitializer>
 	>;
 	return _buildFieldInitializerListElements(elements, options);
@@ -2086,7 +2098,9 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern | T.ClosureExpression>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.Pattern | T.ClosureExpression>
+	>;
 	return _buildTuplePatternElements(elements, options);
 }
 function _buildTuplePatternElements(
@@ -2111,7 +2125,7 @@ export function buildPatterns(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<Admit<T.Pattern>>;
 	return _buildPatterns(elements, options);
 }
 function _buildPatterns(
@@ -2133,7 +2147,9 @@ export function buildStructPatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.FieldPattern | TSKindId.RemainingFieldPattern>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.FieldPattern | TSKindId.RemainingFieldPattern>
+	>;
 	return _buildStructPatternElements(elements, options);
 }
 function _buildStructPatternElements(
@@ -2175,7 +2191,9 @@ export function buildArrayExpressionListElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.AttributedElement | T.Expression>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.AttributedElement | T.Expression>
+	>;
 	return _buildArrayExpressionListElements(elements, options);
 }
 function _buildArrayExpressionListElements(
@@ -2200,7 +2218,9 @@ export function buildTupleExpressionElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.AttributedElement | T.Expression>>;
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.AttributedElement | T.Expression>
+	>;
 	return _buildTupleExpressionElements(elements, options);
 }
 function _buildTupleExpressionElements(
@@ -2685,7 +2705,7 @@ export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockComme
 }
 
 export function buildTokenTreePatternParen(...args: unknown[]): T.TokenTreePatternParen.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _token_patterns } = D.buildTokenTreePatternParen$data(children);
@@ -2695,7 +2715,7 @@ export function buildTokenTreePatternParen(...args: unknown[]): T.TokenTreePatte
 }
 
 export function buildTokenTreePatternBracket(...args: unknown[]): T.TokenTreePatternBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _token_patterns } = D.buildTokenTreePatternBracket$data(children);
@@ -2705,7 +2725,7 @@ export function buildTokenTreePatternBracket(...args: unknown[]): T.TokenTreePat
 }
 
 export function buildTokenTreePatternBrace(...args: unknown[]): T.TokenTreePatternBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _token_patterns } = D.buildTokenTreePatternBrace$data(children);
@@ -2715,7 +2735,7 @@ export function buildTokenTreePatternBrace(...args: unknown[]): T.TokenTreePatte
 }
 
 export function buildTokenTreeParen(...args: unknown[]): T.TokenTreeParen.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _tokens } = D.buildTokenTreeParen$data(children);
@@ -2723,7 +2743,7 @@ export function buildTokenTreeParen(...args: unknown[]): T.TokenTreeParen.Bound 
 }
 
 export function buildTokenTreeBracket(...args: unknown[]): T.TokenTreeBracket.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _tokens } = D.buildTokenTreeBracket$data(children);
@@ -2731,7 +2751,7 @@ export function buildTokenTreeBracket(...args: unknown[]): T.TokenTreeBracket.Bo
 }
 
 export function buildTokenTreeBrace(...args: unknown[]): T.TokenTreeBrace.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken)[]
 	>;
 	const { _tokens } = D.buildTokenTreeBrace$data(children);
@@ -2739,13 +2759,17 @@ export function buildTokenTreeBrace(...args: unknown[]): T.TokenTreeBrace.Bound 
 }
 
 export function buildDelimTokenTreeParen(...args: unknown[]): T.DelimTokenTreeParen.Bound {
-	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]
+	>;
 	const { _delim_tokens } = D.buildDelimTokenTreeParen$data(children);
 	return stageNode(TSKindId.DelimTokenTreeParen as const, { _delim_tokens }) as unknown as T.DelimTokenTreeParen.Bound;
 }
 
 export function buildDelimTokenTreeBracket(...args: unknown[]): T.DelimTokenTreeBracket.Bound {
-	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]
+	>;
 	const { _delim_tokens } = D.buildDelimTokenTreeBracket$data(children);
 	return stageNode(TSKindId.DelimTokenTreeBracket as const, {
 		_delim_tokens
@@ -2753,7 +2777,9 @@ export function buildDelimTokenTreeBracket(...args: unknown[]): T.DelimTokenTree
 }
 
 export function buildDelimTokenTreeBrace(...args: unknown[]): T.DelimTokenTreeBrace.Bound {
-	const children = restItems(args) as unknown as Admit<(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]>;
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
+		(T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree)[]
+	>;
 	const { _delim_tokens } = D.buildDelimTokenTreeBrace$data(children);
 	return stageNode(TSKindId.DelimTokenTreeBrace as const, { _delim_tokens }) as unknown as T.DelimTokenTreeBrace.Bound;
 }
@@ -2947,7 +2973,10 @@ export function buildTypeArgument(config: T.TypeArgument.Config): T.TypeArgument
 }
 
 export function buildMatchBlockArms(...args: unknown[]): T.MatchBlockArms.Bound {
-	const children = restItems(args) as unknown as [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>];
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as [
+		...Admit<T.MatchArm>[],
+		Admit<T.LastMatchArm>
+	];
 	const { _arms } = D.buildMatchBlockArms$data(children);
 	return stageNode(TSKindId.MatchBlockArms as const, { _arms }) as unknown as T.MatchBlockArms.Bound;
 }
@@ -3068,7 +3097,7 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildTraitInterfaceDeclarationBody(...args: unknown[]): T.TraitInterfaceDeclarationBody.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(
 			| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
 			| T.MethodDeclaration
@@ -3082,7 +3111,7 @@ export function buildTraitInterfaceDeclarationBody(...args: unknown[]): T.TraitI
 }
 
 export function buildExtensionDeclarationBody(...args: unknown[]): T.ExtensionDeclarationBody.Bound {
-	const children = restItems(args) as unknown as Admit<
+	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as Admit<
 		(Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration)[]
 	>;
 	const { _declarations } = D.buildExtensionDeclarationBody$data(children);

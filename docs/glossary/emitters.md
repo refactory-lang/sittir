@@ -2007,6 +2007,12 @@ wrapper's content and a kind-less config there would have no single kind to
 take it; every other element goes to `resolve`, the element slot's resolver
 supplied by `emitSeparatedListFrom`.
 
+### `packages/codegen/src/emitters/from.ts::emitGivenListHelpers`
+
+The helpers by which a coercer tells an array of items from a list of a draft. Such a list is an array and, while its callback's builder runs, a node as well, which no ordinary value is: an ordinary list's node is no array. `_isItems` is an array that is no node, `_hasItems` one with items in it. `_isUnfitList` is a list of a draft whose kind the slot does not take, and `_itemsOf` the items a repeated slot's value stands for: the array itself, an unfit list as its items, anything else as one item.
+
+`_resolveOne` asks whether a list fits only where it has found no route for a node, so a node that fits pays nothing for it, and a plain array only the test that it is no node.
+
 ### `packages/codegen/src/emitters/from.ts::soleElementKindOf`
 
 ```text
@@ -13327,6 +13333,10 @@ The text of `factories/raw.ts`, the module every other module imports builders f
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
 The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
+
+### `packages/codegen/src/emitters/factories.ts::givenItems`
+
+The expression by which a list builder reads its items from the arguments it was called with (`restItems`). A draft builder first keeps a sole argument that is a node: a list of a draft is an array too, and `restItems` would take its items in its place.
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordRefusalLines`
 
