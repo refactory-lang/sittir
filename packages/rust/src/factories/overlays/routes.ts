@@ -357,6 +357,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			};
 		};
 	};
+	readonly boundedTypeElements: Builders['boundedTypeElements$seated'];
+	readonly boundedType: Builders['boundedType$seated'];
+	readonly abstractTypeElements: Builders['abstractTypeElements$seated'];
+	readonly abstractType: Builders['abstractType$seated'];
+	readonly dynamicTypeElements: Builders['dynamicTypeElements$seated'];
+	readonly dynamicType: Builders['dynamicType$seated'];
 	readonly typeArgumentsElements: Builders['typeArgumentsElements$seated'];
 	readonly typeArguments: Builders['typeArguments$seated'];
 	readonly argumentsElements: Builders['argumentsElements$seated'];
@@ -404,9 +410,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly regular: Overlay.Routes<Builders>['blockComment$regular'];
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
-	readonly dynamicTypeElements: Builders['dynamicTypeElements$seated'];
-	readonly abstractTypeElements: Builders['abstractTypeElements$seated'];
-	readonly boundedTypeElements: Builders['boundedTypeElements$seated'];
 	readonly matchArmWithComma: Builders['matchArmWithComma$seated'];
 	readonly matchArmBlockEnding: Builders['matchArmBlockEnding$seated'];
 	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
@@ -1072,6 +1075,69 @@ export const visibilityModifier$pub$scope$inPath$scopedIdentifier =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const boundedTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const boundedType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const abstractTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const abstractType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const dynamicTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const dynamicType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
 export const typeArgumentsElements$items = <
 	PF extends (...args: never[]) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -1195,42 +1261,6 @@ export const parametersElements$items = <
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['attributeItem', 'content']);
-	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
-};
-
-export const dynamicTypeElements$items = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
-	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
-};
-
-export const abstractTypeElements$items = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
-	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
-};
-
-export const boundedTypeElements$items = <
-	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
->(
-	parent: PF,
-	child: CF
-) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };

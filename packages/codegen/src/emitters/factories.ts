@@ -1588,6 +1588,12 @@ function withTrailingOptions(surface: FactorySurface, optionsType: string): Fact
 	};
 }
 
+function seatedElementOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ((row: 'BuildArgs' | 'LooseArgs', own: string, slot: AssembledNonterminal) => string) | undefined {
+	const seated = emittedElementsSeats(node, nodeMap, kindEntries);
+	if (seated.length === 0) return undefined;
+	return (row, own, slot) => `(${[own, ...seated.filter((seat) => slotKindNames(slot).includes(seat.group.kind)).map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+}
+
 function spreadElementType(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	return constructionChildElementType({ children: [slot] }, nodeMap, kindEntries);
 }
@@ -1607,17 +1613,20 @@ function resolveConfigFactorySurface(
 				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map(looseValueOf))].join(' | ');
 			const { nonEmpty } = spreadFacts;
 			const strictOf = (s: AssembledNonterminal): string => spreadElementType(s, nodeMap, kindEntries);
+			const seated = seatedElementOf(node, nodeMap, kindEntries);
+			const rowLooseElement = (s: AssembledNonterminal): string => (seated === undefined ? looseElementOf(s) : seated('LooseArgs', looseElementOf(s), s));
 			const param = refusingWhole(
 				{
 					label: 'children',
 					optional: false,
 					rest: true,
 					strictType: slotItemsTypeOf(spreadFacts.slot, (s) => withHoles(spreadFacts.slot, nonEmpty ? admitNodes(strictOf(s)) : strictOf(s))),
+					...(seated === undefined ? {} : { rowStrictType: slotItemsTypeOf(spreadFacts.slot, (s) => withHoles(spreadFacts.slot, seated('BuildArgs', admitNodes(strictOf(s)), s))) }),
 					looseType: slotItemsTypeOf(spreadFacts.slot, looseElementOf),
 					rowLooseType:
 						slotMinimum(spreadFacts.slot) === 2
-							? `${slotItemsTypeOf(spreadFacts.slot, looseElementOf)} | [T.${node.typeName}.Loose]`
-							: slotItemsTypeOf(spreadFacts.slot, (s) => `T.${node.typeName}.Loose | ${looseElementOf(s)}`),
+							? `${slotItemsTypeOf(spreadFacts.slot, rowLooseElement)} | [T.${node.typeName}.Loose]`
+							: slotItemsTypeOf(spreadFacts.slot, (s) => `T.${node.typeName}.Loose | ${rowLooseElement(s)}`),
 					...(nonEmpty ? {} : { admitsNodes: true as const })
 				},
 				node,
@@ -3554,11 +3563,11 @@ function listBuiltTypeSurface(
 			: []),
 		...(surface.hasDelimiterOption ? [{ name: 'delimiter', input: delimiterUnionFor(nodeStorage), optional: true, rest: false }] : [])
 	];
-	const seated = emittedElementsSeats(node, nodeMap, kindEntries);
+	const seated = seatedElementOf(node, nodeMap, kindEntries);
 	const element =
 		(row: 'BuildArgs' | 'LooseArgs') =>
 		(own: string, slot: AssembledNonterminal): string =>
-			`(${[own, ...seated.filter((seat) => slotKindNames(slot).includes(seat.group.kind)).map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+			seated === undefined ? `(${own})` : seated(row, own, slot);
 	const looseElement = element('LooseArgs');
 	return {
 		mainType: `T.${node.typeName}`,

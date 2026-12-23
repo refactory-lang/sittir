@@ -356,6 +356,36 @@ export const useWildcard$seated: Seat<
 	ReturnType<typeof C.coerceToUseWildcard>
 > = K.useWildcard$flatten$useWildcardGroup(C.coerceToUseWildcard, C.coerceToUseWildcardGroup);
 
+export const boundedTypeElements$seated: Seat<
+	T.BoundedTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToBoundedTypeElements>
+> = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const boundedType$seated: Seat<
+	T.BoundedType.LooseArgs,
+	ReturnType<typeof C.coerceToBoundedType>
+> = K.boundedType$items(C.coerceToBoundedType, C.coerceToFunctionTypeTraitForm);
+
+export const abstractTypeElements$seated: Seat<
+	T.AbstractTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToAbstractTypeElements>
+> = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const abstractType$seated: Seat<
+	T.AbstractType.LooseArgs,
+	ReturnType<typeof C.coerceToAbstractType>
+> = K.abstractType$items(C.coerceToAbstractType, C.coerceToFunctionTypeTraitForm);
+
+export const dynamicTypeElements$seated: Seat<
+	T.DynamicTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToDynamicTypeElements>
+> = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const dynamicType$seated: Seat<
+	T.DynamicType.LooseArgs,
+	ReturnType<typeof C.coerceToDynamicType>
+> = K.dynamicType$items(C.coerceToDynamicType, C.coerceToFunctionTypeTraitForm);
+
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.LooseArgs,
 	ReturnType<typeof C.coerceToTypeArgumentsElements>,
@@ -423,21 +453,6 @@ export const parametersElements$seated: Seat<
 	never,
 	ShadowedTextsAt<T.ParametersElements, 'items'>
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
-
-export const dynamicTypeElements$seated: Seat<
-	T.DynamicTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToDynamicTypeElements>
-> = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTraitForm);
-
-export const abstractTypeElements$seated: Seat<
-	T.AbstractTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToAbstractTypeElements>
-> = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTraitForm);
-
-export const boundedTypeElements$seated: Seat<
-	T.BoundedTypeElements.LooseArgs,
-	ReturnType<typeof C.coerceToBoundedTypeElements>
-> = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTraitForm);
 
 export const matchArmWithComma$seated: Seat<
 	T.MatchArmWithComma.LooseArgs,

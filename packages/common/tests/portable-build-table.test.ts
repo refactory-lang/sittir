@@ -233,6 +233,7 @@ describe('the portable build table', () => {
 					[python.kinds.UnionPattern, 'patterns']
 				]
 			],
+			[python.kinds.SimplePatternNegative, 'keyValuePattern.negative', [[python.kinds.KeyValuePattern, 'key']]],
 			[python.kinds.SimplePatternNegative, 'keywordPattern.negative', [[python.kinds.KeywordPattern, 'pattern']]]
 		]);
 	});

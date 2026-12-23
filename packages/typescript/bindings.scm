@@ -116,6 +116,12 @@
 (public_field_definition_plain (accessibility_modifier "private")) @declaration.member.field.private
 (public_field_definition_plain (accessibility_modifier "protected")) @declaration.member.field.protected
 (public_field_definition_plain (accessibility_modifier "public")) @declaration.member.field.public
+(public_field_definition_plain (accessibility_modifier "private") "?") @declaration.member.field.optional.private
+(public_field_definition_plain (accessibility_modifier "protected") "?") @declaration.member.field.optional.protected
+(public_field_definition_plain (accessibility_modifier "public") "?") @declaration.member.field.optional.public
+(public_field_definition_plain (accessibility_modifier "private") "!") @declaration.member.field.definite.private
+(public_field_definition_plain (accessibility_modifier "protected") "!") @declaration.member.field.definite.protected
+(public_field_definition_plain (accessibility_modifier "public") "!") @declaration.member.field.definite.public
 (public_field_definition_accessor) @declaration.member.property
 (public_field_definition_accessor name: (private_property_identifier) @name @privateName)
 (public_field_definition_accessor name: (computed_property_name) @name @computed)

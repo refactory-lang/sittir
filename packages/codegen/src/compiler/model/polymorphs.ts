@@ -1,5 +1,5 @@
 import type { NodeMap } from '../types.ts';
-import { AssembledList, isAuthoredCompound, storageNodeOf, type AssembledNode, type AssembledAlias } from './node-map.ts';
+import { isAuthoredCompound, storageNodeOf, type AssembledNode } from './node-map.ts';
 import { classifyFactoryShape, classifyFromEmission } from './shared.ts';
 import { coOptionalBranchOfNode, exclusiveArmsOfNode, constructorTargetKind, listSpreadTarget } from './factories.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
@@ -21,7 +21,7 @@ export interface PolymorphWireSet {
 }
 
 export interface ForwardedSeats {
-	readonly list: AssembledList | AssembledAlias<AssembledList>;
+	readonly target: AssembledNode;
 	readonly elements: readonly FlattenSeat[];
 }
 
@@ -55,10 +55,10 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 		if (!isAuthoredCompound(nodeStorage)) return undefined;
 		const target = listSpreadTarget(node as Parameters<typeof listSpreadTarget>[0], nodeMap, kindEntries);
 		if (target === null) return undefined;
-		const list = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
-		if (list === undefined || !(storageNodeOf(list) instanceof AssembledList)) return undefined;
-		const seats = emittedElementsSeats(list, nodeMap, kindEntries);
-		return seats.length === 0 ? undefined : { list: list as ForwardedSeats['list'], elements: seats };
+		const built = nodeMap.nodes.get(constructorTargetKind(target, nodeMap));
+		if (built === undefined) return undefined;
+		const seats = emittedElementsSeats(built, nodeMap, kindEntries);
+		return seats.length === 0 ? undefined : { target: built, elements: seats };
 	}
 
 	function visit(node: AssembledNode): void {
@@ -92,7 +92,7 @@ export function collectPolymorphWires(nodeMap: NodeMap, options: { silent?: bool
 		const tuples = classifyFactoryShape(node, nodeMap) === 'forwarded' ? [] : tupleSeatOf(node, nodeMap).filter((e) => isEmitted(e.group.kind) && !claimed.has(e.slot));
 		visiting.add(node.kind);
 		for (const s of [...flattens, ...elements, ...tuples, ...(forwarded?.elements ?? [])]) visit(s.group);
-		if (forwarded !== undefined) visit(forwarded.list);
+		if (forwarded !== undefined) visit(forwarded.target);
 		for (const alias of aliases) visit(alias.child);
 		visiting.delete(node.kind);
 		if (subs.length > 0 || aliases.length > 0 || flattens.length > 0 || elements.length > 0 || tuples.length > 0 || forwarded !== undefined || branched) {

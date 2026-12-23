@@ -10,10 +10,13 @@ async function parse(source: string): Promise<{ sittir: string; upstream: string
 }
 
 describe('rust reads a parenthesized primitive parameter as a type, as upstream does', () => {
-	it.each(['fn f((u8)) {}', 'fn f((u8,)) {}'])('parses `%s` as a tuple_type over primitive_type', async (source) => {
+	it.each([
+		['fn f((u8)) {}', 'parenthesized_type', '(attributed_parameter (parenthesized_type type: (primitive_type)))'],
+		['fn f((u8,)) {}', 'tuple_type', '(attributed_parameter (tuple_type elements: (tuple_type_elements item: (primitive_type))))']
+	])('parses `%s` as a %s over primitive_type', async (source, _kind, parameter) => {
 		const { sittir, upstream } = await parse(source);
 		expect(upstream).toContain('(parameters (tuple_type (primitive_type)))');
 		expect(sittir).not.toContain('ERROR');
-		expect(sittir).toContain('(attributed_parameter (tuple_type (types item: (primitive_type))))');
+		expect(sittir).toContain(parameter);
 	});
 });

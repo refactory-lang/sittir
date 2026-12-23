@@ -10295,6 +10295,1002 @@ export const build: PortableBuildTable = {
 			],
 			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
 		},
+		'declaration.member.field.definite.private': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 98
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 53
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.definite.protected': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 98
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 54
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.definite.public': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 98
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 52
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
 		'declaration.member.field.optional': {
 			root: true,
 			arms: [
@@ -10510,6 +11506,1002 @@ export const build: PortableBuildTable = {
 								}
 							],
 							kind: 119
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.optional.private': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 119
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 53
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.optional.protected': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 119
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 54
+						}
+					],
+					modifiers: {
+						static: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'static',
+											optional: true
+										}
+									],
+									kind: 68,
+									presence: true
+								}
+							]
+						},
+						abstract: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'abstract',
+											optional: true
+										}
+									],
+									kind: 70,
+									presence: true
+								}
+							]
+						},
+						override: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'override',
+											optional: true
+										}
+									],
+									kind: 323,
+									presence: true
+								}
+							]
+						},
+						readonly: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'readonly',
+											optional: true
+										}
+									],
+									kind: 56,
+									presence: true
+								}
+							]
+						},
+						ambient: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'ambient',
+											optional: true
+										}
+									],
+									kind: 49,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'privatePropertyIdentifier'
+								}
+							]
+						},
+						computed: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'name'
+										}
+									],
+									builder: 'computedPropertyName'
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					]
+				}
+			],
+			modifiers: ['computed', 'privateName', 'abstract', 'override', 'static', 'readonly', 'ambient']
+		},
+		'declaration.member.field.optional.public': {
+			root: true,
+			arms: [
+				{
+					kind: 479,
+					builder: 'publicFieldDefinitionPlain',
+					slots: [
+						{
+							name: 'attributes',
+							steps: [
+								{
+									key: 'attributes',
+									stored: '_attributes',
+									optional: true
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [479, 'attributes'],
+									kinds: [283],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'name'],
+									kinds: [1, 111, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 402, 423, 424],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									contents: {
+										'111': 'content'
+									}
+								},
+								{
+									at: [294, 'expression'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'computedPropertyName',
+											key: 'expression'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'type'],
+									kinds: []
+								},
+								{
+									at: [327, 'type'],
+									kinds: [
+										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349,
+										350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										any: 58,
+										boolean: 60,
+										const: 12,
+										never: 125,
+										number: 59,
+										object: 63,
+										string: 61,
+										symbol: 62,
+										this: 527,
+										'unique symbol': 123,
+										unknown: 124,
+										void: 39
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [351, 'content'],
+									kinds: [
+										112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402,
+										423, 424
+									],
+									within: [
+										{
+											builder: 'typeAnnotation',
+											key: 'type'
+										},
+										{
+											builder: 'literalType',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [479, 'value'],
+									kinds: [
+										1, 112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 232, 233, 234, 235, 236, 240,
+										243, 246, 248, 250, 254, 255, 256, 257, 258, 260, 262, 266, 267, 268, 269, 271, 272, 274, 275, 276,
+										277, 278, 279, 280, 281, 297, 302, 303, 304, 305, 402, 403, 404, 415, 416, 420, 421, 422, 423, 424,
+										425, 426, 439, 440
+									],
+									leaf: 'identifier',
+									texts: [1],
+									tokens: {
+										'import.meta': 440,
+										'new.target': 439,
+										super: 278,
+										this: 277
+									},
+									pattern: {
+										source:
+											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number',
+								float: 'literal.number',
+								bigint: 'literal.number',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator',
+									optional: true
+								}
+							],
+							kind: 119
+						},
+						{
+							steps: [
+								{
+									key: 'accessibilityModifier',
+									optional: true
+								}
+							],
+							kind: 52
 						}
 					],
 					modifiers: {

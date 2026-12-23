@@ -317,7 +317,7 @@ describe('a repeated hoisted group seats as an array of its configs', () => {
 });
 
 describe('a repeated hoisted group on a spread-shaped parent seats through the rest parameters', () => {
-	it('maps each rest argument through the group builder when it is a config', () => {
+	it("maps each rest argument through the group builder when it is a config, on the parent and on an owner that forwards to it", () => {
 		const { nodeMap } = assembledNodeMap({
 			root: { type: SEQ, members: [{ type: STRING, value: 'u' }, { type: SYMBOL, name: 'union' }] },
 			union: {
@@ -347,7 +347,8 @@ describe('a repeated hoisted group on a spread-shaped parent seats through the r
 		});
 		const { combinators } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain('export const union$patterns =');
-		expect(combinators).toContain('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))');
+		expect(combinators).toContain('export const root$patterns =');
+		expect(combinators.split('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))')).toHaveLength(3);
 	});
 });
 

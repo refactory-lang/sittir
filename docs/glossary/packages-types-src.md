@@ -3566,6 +3566,30 @@ The `expression.cast.non_null` node: typescript's postfix `x!`, asserting that a
 
 The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
 
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Private`
+
+The `declaration.member.field.definite.private` node: a class field with a definite assignment assertion and an access level, `private x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Protected`
+
+The `declaration.member.field.definite.protected` node: a class field with a definite assignment assertion and an access level, `protected x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Public`
+
+The `declaration.member.field.definite.public` node: a class field with a definite assignment assertion and an access level, `public x!: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Private`
+
+The `declaration.member.field.optional.private` node: a class field with a optional mark and an access level, `private x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Protected`
+
+The `declaration.member.field.optional.protected` node: a class field with a optional mark and an access level, `protected x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Public`
+
+The `declaration.member.field.optional.public` node: a class field with a optional mark and an access level, `public x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
 ### `packages/types/src/vocabulary/features/type-annotations/optional-members/declaration.ts::Declaration::Member::Field::Optional`
 
 The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.

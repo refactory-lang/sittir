@@ -22,6 +22,34 @@ export namespace Declaration {
 				// claimed by t
 				readonly $path: K;
 			}
+			export namespace Definite {
+				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.field.definite.private'> = 'declaration.member.field.definite.private'> extends RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.Modifier.Visibility.Private<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.field.definite.protected'> = 'declaration.member.field.definite.protected'> extends RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.Modifier.Visibility.Protected<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Public<G extends GrammarMap, K extends Under<'declaration.member.field.definite.public'> = 'declaration.member.field.definite.public'> extends RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.Modifier.Visibility.Public<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+			}
+			export namespace Optional {
+				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.field.optional.private'> = 'declaration.member.field.optional.private'> extends RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.Modifier.Visibility.Private<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.field.optional.protected'> = 'declaration.member.field.optional.protected'> extends RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.Modifier.Visibility.Protected<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Public<G extends GrammarMap, K extends Under<'declaration.member.field.optional.public'> = 'declaration.member.field.optional.public'> extends RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.Modifier.Visibility.Public<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+			}
 			export namespace Signature {
 				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.field.signature.private'> = 'declaration.member.field.signature.private'> extends RefinedBy<V.Declaration.Member.Field.Signature<G, K>, V.Modifier.Visibility.Private<G>> {
 					// claimed by t

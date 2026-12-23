@@ -347,7 +347,7 @@ function seatsOf(wireSet: PolymorphWireSet, wires: PolymorphWires): SeatEmission
 		...(wireSet.elements ?? []).map((e) => seatEmission(wireSet.node, wireSet.parentKey, e, 'elements', wires, wires.nodeMap)),
 		...(wireSet.tuples ?? []).map((e) => seatEmission(wireSet.node, wireSet.parentKey, e, 'tuple', wires, wires.nodeMap)),
 		...(wireSet.forwarded?.elements ?? []).map((e) =>
-			seatEmission(wireSet.node, wireSet.parentKey, e, 'elements', wires, wires.nodeMap, wireSet.forwarded!.list)
+			seatEmission(wireSet.node, wireSet.parentKey, e, 'elements', wires, wires.nodeMap, wireSet.forwarded!.target)
 		)
 	];
 }
@@ -801,10 +801,10 @@ function seatEmission(
 	kind: 'flatten' | 'elements' | 'tuple',
 	wires: PolymorphWires,
 	nodeMap: NodeMap,
-	forwardedList?: ForwardedSeats['list']
+	forwardedTarget?: ForwardedSeats['target']
 ): SeatEmission {
 	const sharedSlot =
-		kind === 'elements' && forwardedList === undefined && (wires.byKind.get(parent.kind)?.elements ?? []).filter((other) => other.slot === seat.slot).length > 1;
+		kind === 'elements' && forwardedTarget === undefined && (wires.byKind.get(parent.kind)?.elements ?? []).filter((other) => other.slot === seat.slot).length > 1;
 	const m = methodName(
 		parentKey,
 		kind === 'flatten' ? `flatten$${seat.slot.propertyName}` : sharedSlot ? `${seat.slot.propertyName}$${seat.group.typeName}` : seat.slot.propertyName
@@ -844,11 +844,11 @@ function seatEmission(
 					seat.slot.propertyName,
 					configKeysOf(seat.group),
 					m,
-					forwardedList !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
+					forwardedTarget !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
 					parentStorage instanceof AssembledList
 						? { nonEmpty: parentStorage.nonEmpty, options: listHasOptions(parentStorage), optionsRequired: separatorRequired(parentStorage) }
 						: undefined,
-					forwardedList === undefined ? undefined : parent.typeName
+					forwardedTarget === undefined ? undefined : parent.typeName
 				);
 	return {
 		method: s.method,

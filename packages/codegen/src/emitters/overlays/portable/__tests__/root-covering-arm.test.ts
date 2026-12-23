@@ -92,6 +92,46 @@ describe('a path whose arms their slots tell apart, each missing from a seat tha
 	});
 });
 
+describe('a path one of whose arms every seat takes, their slots telling the others apart', () => {
+	it('builds each of them at the root, one missing from a seat included', async () => {
+		const held = (content: unknown) => field('item', content);
+		const rules = {
+			program: repeat(choice(sym('lets'), sym('vars'), sym('longs'))),
+			lets: seq(str('let'), held(choice(sym('short'), sym('long')))),
+			vars: seq(str('var'), held(choice(sym('short'), sym('long')))),
+			longs: seq(str('l'), held(choice(sym('long'), sym('identifier')))),
+			short: seq(str('-'), field('name', sym('identifier'))),
+			long: seq(str('+'), field('name', sym('identifier')), str(':'), field('mark', sym('identifier'))),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		} as never;
+		const { root, armOf } = await armsAt('clause.arm', rules, ['lets', 'vars', 'longs'], ['(short) @clause.arm', '(short name: (_) @name)', '(long) @clause.arm', '(long name: (_) @name)', '(long mark: (_) @mark)']);
+		expect(root).toBe(true);
+		expect(armOf('long').holders).toBeUndefined();
+		expect(armOf('short').holders).toBeUndefined();
+	});
+});
+
+describe('a path one of whose arms every seat takes, the other told from it by what its slot holds', () => {
+	it('keeps the other to its holders, since a structure states neither', async () => {
+		const held = (content: unknown) => field('item', content);
+		const rules = {
+			program: repeat(choice(sym('lets'), sym('vars'), sym('longs'))),
+			lets: seq(str('let'), held(choice(sym('words'), sym('wides')))),
+			vars: seq(str('var'), held(choice(sym('words'), sym('wides')))),
+			longs: seq(str('l'), held(choice(sym('words'), sym('identifier')))),
+			words: seq(str('-'), field('body', sym('call'))),
+			wides: seq(str('-'), field('body', choice(sym('call'), sym('group')))),
+			call: seq(str('c'), field('name', sym('identifier'))),
+			group: seq(str('('), field('name', sym('identifier')), str(')')),
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		} as never;
+		const { root, armOf } = await armsAt('clause.arm', rules, ['lets', 'vars', 'longs'], ['(words) @clause.arm', '(words body: (_) @body)', '(wides) @clause.arm', '(wides body: (_) @body)', '(call) @expression.call', '(call name: (_) @name)', '(group) @expression.group', '(group name: (_) @name)']);
+		expect(root).toBe(true);
+		expect(armOf('words').holders).toBeUndefined();
+		expect(armOf('wides').holders?.length).toBe(2);
+	});
+});
+
 describe('a path whose arms a modifier tells apart, each missing from a seat that takes the other', () => {
 	const held = (content: unknown) => field('item', content);
 	const rules = {
@@ -146,13 +186,13 @@ describe('an arm only the last position of a list takes', () => {
 					"block: ($) => seq('{', field('arm', repeat($.plain)), field('arm', choice($.plain, $.tail)), '}')",
 					"goto: ($) => seq('goto', field('to', choice($.plain, $.num)))",
 					"plain: ($) => seq('-', field('name', $.word))",
-					"tail: ($) => seq('+', field('mark', $.num))",
+					"tail: ($) => seq('+', field('name', $.num))",
 					'num: () => /[0-9]+/'
 				].join(', ')
 			},
 			''
 		);
-		const claims = ['(block) @statement.block', '(block arm: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail mark: (_) @mark)'];
+		const claims = ['(block) @statement.block', '(block arm: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail name: (_) @name)'];
 		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 		hydrateSlotRefs(nodeMap);
 		const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model: slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw), textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
@@ -173,13 +213,13 @@ describe('a path one of whose arms a list takes in every place, its last one inc
 					"block: ($) => seq('{', field('arms', repeat($.plain)), field('arms', choice($.plain, $.tail)), '}')",
 					"goto: ($) => seq('goto', field('to', choice($.tail, $.num)))",
 					"plain: ($) => seq('-', field('name', $.word))",
-					"tail: ($) => seq('+', field('mark', $.num))",
+					"tail: ($) => seq('+', field('name', $.num))",
 					'num: () => /[0-9]+/'
 				].join(', ')
 			},
 			''
 		);
-		const claims = ['(block) @statement.block', '(block arms: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail mark: (_) @mark)'];
+		const claims = ['(block) @statement.block', '(block arms: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail name: (_) @name)'];
 		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
 		hydrateSlotRefs(nodeMap);
 		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);

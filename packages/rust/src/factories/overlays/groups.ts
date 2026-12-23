@@ -31,7 +31,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly static: Builders['buildStaticItem'];
 	};
 	readonly type: {
-		readonly abstract: Builders['buildAbstractType'];
+		readonly abstract: Overlay.Routes<Builders>['abstractType'];
 		readonly reference: Builders['buildReferenceType'];
 		readonly pointer: Overlay.Routes<Builders>['pointerType'];
 		readonly generic: Builders['buildGenericType'];
@@ -43,8 +43,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly macro: Builders['buildMacroType'];
 		readonly never: typeof F.buildNeverType;
-		readonly dynamic: Builders['buildDynamicType'];
-		readonly bounded: Builders['buildBoundedType'];
+		readonly dynamic: Overlay.Routes<Builders>['dynamicType'];
+		readonly bounded: Overlay.Routes<Builders>['boundedType'];
 		readonly parenthesized: Builders['buildParenthesizedType'];
 	};
 	readonly expression: {

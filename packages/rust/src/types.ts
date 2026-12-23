@@ -26433,17 +26433,18 @@ export namespace DynamicTypeElements {
 	export type BuildArgs =
 		| [
 				...children: NonEmptyArgs<
-					Admit<
-						| T.Lifetime
-						| T.UseBounds
-						| T.HigherRankedTraitBound
-						| T.RemovedTraitBound
-						| T.Identifier
-						| T.ScopedTypeIdentifier
-						| T.GenericType
-						| T.FunctionTypeTraitForm
-						| T.ParenthesizedTraitBound
-					>
+					| Admit<
+							| T.Lifetime
+							| T.UseBounds
+							| T.HigherRankedTraitBound
+							| T.RemovedTraitBound
+							| T.Identifier
+							| T.ScopedTypeIdentifier
+							| T.GenericType
+							| T.FunctionTypeTraitForm
+							| T.ParenthesizedTraitBound
+					  >
+					| T.FunctionTypeTraitForm.BuildArgs[0]
 				>
 		  ]
 		| [
@@ -26467,20 +26468,23 @@ export namespace DynamicTypeElements {
 		| [
 				...children: NonEmptyArgs<
 					| T.DynamicTypeElements.Loose
-					| LooseValue<
-							| T.Lifetime
-							| T.UseBounds
-							| T.HigherRankedTraitBound
-							| T.RemovedTraitBound
-							| T.Identifier
-							| T.ScopedTypeIdentifier
-							| T.GenericType
-							| T.FunctionTypeTraitForm
-							| T.ParenthesizedTraitBound,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					| (
+							| LooseValue<
+									| T.Lifetime
+									| T.UseBounds
+									| T.HigherRankedTraitBound
+									| T.RemovedTraitBound
+									| T.Identifier
+									| T.ScopedTypeIdentifier
+									| T.GenericType
+									| T.FunctionTypeTraitForm
+									| T.ParenthesizedTraitBound,
+									T.LeafScalarMap,
+									T.LeafStringMap,
+									T.NamespaceMap
+							  >
+							| T.FunctionTypeTraitForm.LooseArgs[0]
+					  )
 				>
 		  ]
 		| [
@@ -26533,17 +26537,18 @@ export namespace AbstractTypeElements {
 	export type BuildArgs =
 		| [
 				...children: NonEmptyArgs<
-					Admit<
-						| T.Lifetime
-						| T.UseBounds
-						| T.HigherRankedTraitBound
-						| T.RemovedTraitBound
-						| T.Identifier
-						| T.ScopedTypeIdentifier
-						| T.GenericType
-						| T.FunctionTypeTraitForm
-						| T.ParenthesizedTraitBound
-					>
+					| Admit<
+							| T.Lifetime
+							| T.UseBounds
+							| T.HigherRankedTraitBound
+							| T.RemovedTraitBound
+							| T.Identifier
+							| T.ScopedTypeIdentifier
+							| T.GenericType
+							| T.FunctionTypeTraitForm
+							| T.ParenthesizedTraitBound
+					  >
+					| T.FunctionTypeTraitForm.BuildArgs[0]
 				>
 		  ]
 		| [
@@ -26567,20 +26572,23 @@ export namespace AbstractTypeElements {
 		| [
 				...children: NonEmptyArgs<
 					| T.AbstractTypeElements.Loose
-					| LooseValue<
-							| T.Lifetime
-							| T.UseBounds
-							| T.HigherRankedTraitBound
-							| T.RemovedTraitBound
-							| T.Identifier
-							| T.ScopedTypeIdentifier
-							| T.GenericType
-							| T.FunctionTypeTraitForm
-							| T.ParenthesizedTraitBound,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					| (
+							| LooseValue<
+									| T.Lifetime
+									| T.UseBounds
+									| T.HigherRankedTraitBound
+									| T.RemovedTraitBound
+									| T.Identifier
+									| T.ScopedTypeIdentifier
+									| T.GenericType
+									| T.FunctionTypeTraitForm
+									| T.ParenthesizedTraitBound,
+									T.LeafScalarMap,
+									T.LeafStringMap,
+									T.NamespaceMap
+							  >
+							| T.FunctionTypeTraitForm.LooseArgs[0]
+					  )
 				>
 		  ]
 		| [
@@ -26633,17 +26641,18 @@ export namespace BoundedTypeElements {
 	export type BuildArgs =
 		| [
 				...children: NonEmptyArgs<
-					Admit<
-						| T.Lifetime
-						| T.UseBounds
-						| T.HigherRankedTraitBound
-						| T.RemovedTraitBound
-						| T.Identifier
-						| T.ScopedTypeIdentifier
-						| T.GenericType
-						| T.FunctionTypeTraitForm
-						| T.ParenthesizedTraitBound
-					>
+					| Admit<
+							| T.Lifetime
+							| T.UseBounds
+							| T.HigherRankedTraitBound
+							| T.RemovedTraitBound
+							| T.Identifier
+							| T.ScopedTypeIdentifier
+							| T.GenericType
+							| T.FunctionTypeTraitForm
+							| T.ParenthesizedTraitBound
+					  >
+					| T.FunctionTypeTraitForm.BuildArgs[0]
 				>
 		  ]
 		| [
@@ -26667,20 +26676,23 @@ export namespace BoundedTypeElements {
 		| [
 				...children: NonEmptyArgs<
 					| T.BoundedTypeElements.Loose
-					| LooseValue<
-							| T.Lifetime
-							| T.UseBounds
-							| T.HigherRankedTraitBound
-							| T.RemovedTraitBound
-							| T.Identifier
-							| T.ScopedTypeIdentifier
-							| T.GenericType
-							| T.FunctionTypeTraitForm
-							| T.ParenthesizedTraitBound,
-							T.LeafScalarMap,
-							T.LeafStringMap,
-							T.NamespaceMap
-					  >
+					| (
+							| LooseValue<
+									| T.Lifetime
+									| T.UseBounds
+									| T.HigherRankedTraitBound
+									| T.RemovedTraitBound
+									| T.Identifier
+									| T.ScopedTypeIdentifier
+									| T.GenericType
+									| T.FunctionTypeTraitForm
+									| T.ParenthesizedTraitBound,
+									T.LeafScalarMap,
+									T.LeafStringMap,
+									T.NamespaceMap
+							  >
+							| T.FunctionTypeTraitForm.LooseArgs[0]
+					  )
 				>
 		  ]
 		| [

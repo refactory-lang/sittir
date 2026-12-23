@@ -60,13 +60,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly genericFunction: Builders['buildGenericFunction'];
 	readonly genericType: Builders['buildGenericType'];
 	readonly genericTypeWithTurbofish: Builders['buildGenericTypeWithTurbofish'];
-	readonly boundedType: Builders['buildBoundedType'];
+	readonly boundedType: Overlay.Routes<Builders>['boundedType'];
 	readonly useBounds: Builders['buildUseBounds'];
 	readonly typeArguments: Overlay.Routes<Builders>['typeArguments'];
 	readonly typeBinding: Builders['buildTypeBinding'];
 	readonly referenceType: Builders['buildReferenceType'];
-	readonly abstractType: Builders['buildAbstractType'];
-	readonly dynamicType: Builders['buildDynamicType'];
+	readonly abstractType: Overlay.Routes<Builders>['abstractType'];
+	readonly dynamicType: Overlay.Routes<Builders>['dynamicType'];
 	readonly macroInvocation: Builders['buildMacroInvocation'];
 	readonly unaryExpression: Builders['buildUnaryExpression'];
 	readonly tryExpression: Builders['buildTryExpression'];
@@ -537,6 +537,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
+	const boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'] = $at('boundedTypeElements$seated');
+	const boundedType: Overlay.Routes<Builders>['boundedType'] = $at('boundedType$seated');
+	const abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'] = $at('abstractTypeElements$seated');
+	const abstractType: Overlay.Routes<Builders>['abstractType'] = $at('abstractType$seated');
+	const dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'] = $at('dynamicTypeElements$seated');
+	const dynamicType: Overlay.Routes<Builders>['dynamicType'] = $at('dynamicType$seated');
 	const typeArgumentsElements: Overlay.Routes<Builders>['typeArgumentsElements'] = $at('typeArgumentsElements$seated');
 	const typeArguments: Overlay.Routes<Builders>['typeArguments'] = $at('typeArguments$seated');
 	const argumentsElements: Overlay.Routes<Builders>['argumentsElements'] = $at('argumentsElements$seated');
@@ -588,9 +594,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const parametersElements: Overlay.Routes<Builders>['parametersElements'] = $at('parametersElements$seated');
-	const dynamicTypeElements: Overlay.Routes<Builders>['dynamicTypeElements'] = $at('dynamicTypeElements$seated');
-	const abstractTypeElements: Overlay.Routes<Builders>['abstractTypeElements'] = $at('abstractTypeElements$seated');
-	const boundedTypeElements: Overlay.Routes<Builders>['boundedTypeElements'] = $at('boundedTypeElements$seated');
 	const matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'] = $at('matchArmWithComma$seated');
 	const matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'] = $at('matchArmBlockEnding$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
@@ -930,13 +933,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		genericFunction: $at('buildGenericFunction'),
 		genericType: $at('buildGenericType'),
 		genericTypeWithTurbofish: $at('buildGenericTypeWithTurbofish'),
-		boundedType: $at('buildBoundedType'),
+		boundedType: boundedType,
 		useBounds: $at('buildUseBounds'),
 		typeArguments: typeArguments,
 		typeBinding: $at('buildTypeBinding'),
 		referenceType: $at('buildReferenceType'),
-		abstractType: $at('buildAbstractType'),
-		dynamicType: $at('buildDynamicType'),
+		abstractType: abstractType,
+		dynamicType: dynamicType,
 		macroInvocation: $at('buildMacroInvocation'),
 		unaryExpression: $at('buildUnaryExpression'),
 		tryExpression: $at('buildTryExpression'),
@@ -1166,7 +1169,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			static: $at('buildStaticItem')
 		} as const),
 		type: Object.freeze({
-			abstract: $at('buildAbstractType'),
+			abstract: abstractType,
 			reference: $at('buildReferenceType'),
 			pointer: pointerType,
 			generic: $at('buildGenericType'),
@@ -1178,8 +1181,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: F.buildIdentifier,
 			macro: $at('buildMacroType'),
 			never: F.buildNeverType,
-			dynamic: $at('buildDynamicType'),
-			bounded: $at('buildBoundedType'),
+			dynamic: dynamicType,
+			bounded: boundedType,
 			parenthesized: $at('buildParenthesizedType')
 		} as const),
 		expression: Object.freeze({

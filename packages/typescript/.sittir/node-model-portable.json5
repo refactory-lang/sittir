@@ -13190,6 +13190,318 @@
       "vocab": "declaration.member.field",
       "read": [
         {
+          "vocab": "declaration.member.field.optional.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.optional.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.optional.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "?"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "?",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.definite.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "!"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "!",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.definite.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "!"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "!",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.field.definite.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "!"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "!",
+                "slots": {
+                  "479": 8
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "479": 2
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "479": 2
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.field.private",
           "toplevel": true,
           "within": [],
@@ -16429,9 +16741,9 @@
       },
       {
         "depth": 5,
-        "paths": 25,
-        "kinds": 16,
-        "refinements": 22
+        "paths": 31,
+        "kinds": 17,
+        "refinements": 28
       },
       {
         "depth": 6,

@@ -3396,8 +3396,7 @@ export const build: PortableBuildTable = {
 							absent: ['types'],
 							required: ['value']
 						}
-					],
-					holders: [[198, 'elements']]
+					]
 				},
 				{
 					kind: 203,
@@ -6532,8 +6531,7 @@ export const build: PortableBuildTable = {
 							absent: ['value'],
 							required: ['types']
 						}
-					],
-					holders: [[201, 'elements']]
+					]
 				}
 			]
 		},

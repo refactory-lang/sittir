@@ -897,7 +897,9 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 			const delimitedFlags = new Set<string>();
 			const filledFlags = new Set<string>();
 			const anchoring = new Set(arm.slots.flatMap((route) => route.anchored ?? []));
-			for (const [name, all] of [...routed].sort(([x, a], [y, b]) => Number(anchoring.has(y)) - Number(anchoring.has(x)) || a.length - b.length)) {
+			const addsNothing = ([name, all]: (typeof routed)[number]): boolean => emptyList(values.get(name)) && all.every((route) => route.emptyContainer !== true);
+			const placingOrder = [...routed].sort((x, y) => Number(anchoring.has(y[0])) - Number(anchoring.has(x[0])) || Number(addsNothing(x)) - Number(addsNothing(y)) || x[1].length - y[1].length);
+			for (const [name, all] of placingOrder) {
 				const value = values.get(name);
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;

@@ -107,7 +107,7 @@ describe('the portable build through the strict table', () => {
 	it("builds a function type with no trait through the fn form, which its sibling arm presets", () => {
 		expect(render(runtime.build({ $path: 'type.expression.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
 		expect(render(runtime.build({ $path: 'type.expression.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
-		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
+		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.expression\.function/);
 	});
 
 	it("writes a fn form's `fn` tight to its parameters whatever precedes it, and leaves a trait form's spacing as it was", () => {

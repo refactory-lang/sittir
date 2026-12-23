@@ -135,4 +135,12 @@ describe('the portable build through the strict table', () => {
 		const declaration = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
 		expect(render(runtime.build({ $path: 'statement.export', declaration }))).toBe('export function f() {}');
 	});
+
+	it.each([
+		{ $path: 'attribute', path: 'bar', typeArguments: [], arguments: [] },
+		{ $path: 'attribute', path: 'bar', arguments: [], typeArguments: [] },
+		{ $path: 'attribute', typeArguments: [], arguments: [], path: 'bar' }
+	])('builds a decorator call from an empty list of type arguments wherever the list is stated: %j', (structure) => {
+		expect(render(runtime.build(structure as never))).toBe('@bar()');
+	});
 });

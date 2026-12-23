@@ -342,6 +342,36 @@ export const useWildcard$seated: Seat<
 	ReturnType<typeof F.buildUseWildcard>
 > = K.useWildcard$flatten$useWildcardGroup(F.buildUseWildcard, F.buildUseWildcardGroup);
 
+export const boundedTypeElements$seated: Seat<
+	T.BoundedTypeElements.BuildArgs,
+	ReturnType<typeof F.buildBoundedTypeElements>
+> = K.boundedTypeElements$items(F.buildBoundedTypeElements, F.buildFunctionTypeTraitForm);
+
+export const boundedType$seated: Seat<
+	T.BoundedType.BuildArgs,
+	ReturnType<typeof F.buildBoundedType>
+> = K.boundedType$items(F.buildBoundedType, F.buildFunctionTypeTraitForm);
+
+export const abstractTypeElements$seated: Seat<
+	T.AbstractTypeElements.BuildArgs,
+	ReturnType<typeof F.buildAbstractTypeElements>
+> = K.abstractTypeElements$items(F.buildAbstractTypeElements, F.buildFunctionTypeTraitForm);
+
+export const abstractType$seated: Seat<
+	T.AbstractType.BuildArgs,
+	ReturnType<typeof F.buildAbstractType>
+> = K.abstractType$items(F.buildAbstractType, F.buildFunctionTypeTraitForm);
+
+export const dynamicTypeElements$seated: Seat<
+	T.DynamicTypeElements.BuildArgs,
+	ReturnType<typeof F.buildDynamicTypeElements>
+> = K.dynamicTypeElements$items(F.buildDynamicTypeElements, F.buildFunctionTypeTraitForm);
+
+export const dynamicType$seated: Seat<
+	T.DynamicType.BuildArgs,
+	ReturnType<typeof F.buildDynamicType>
+> = K.dynamicType$items(F.buildDynamicType, F.buildFunctionTypeTraitForm);
+
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.BuildArgs,
 	ReturnType<typeof F.buildTypeArgumentsElements>
@@ -381,21 +411,6 @@ export const parametersElements$seated: Seat<
 	T.ParametersElements.BuildArgs,
 	ReturnType<typeof F.buildParametersElements>
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);
-
-export const dynamicTypeElements$seated: Seat<
-	T.DynamicTypeElements.BuildArgs,
-	ReturnType<typeof F.buildDynamicTypeElements>
-> = K.dynamicTypeElements$items(F.buildDynamicTypeElements, F.buildFunctionTypeTraitForm);
-
-export const abstractTypeElements$seated: Seat<
-	T.AbstractTypeElements.BuildArgs,
-	ReturnType<typeof F.buildAbstractTypeElements>
-> = K.abstractTypeElements$items(F.buildAbstractTypeElements, F.buildFunctionTypeTraitForm);
-
-export const boundedTypeElements$seated: Seat<
-	T.BoundedTypeElements.BuildArgs,
-	ReturnType<typeof F.buildBoundedTypeElements>
-> = K.boundedTypeElements$items(F.buildBoundedTypeElements, F.buildFunctionTypeTraitForm);
 
 export const matchArmWithComma$seated: Seat<
 	T.MatchArmWithComma.BuildArgs,

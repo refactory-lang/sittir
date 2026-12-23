@@ -212,7 +212,13 @@ export interface PortableIds {
 	'declaration.member.enum_member': TSKindId.EnumAssignment | TSKindId.EnumBodyElementName;
 	'declaration.member.field': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.definite': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.definite.private': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.definite.protected': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.definite.public': TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.optional': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.optional.private': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.optional.protected': TSKindId.PublicFieldDefinitionPlain;
+	'declaration.member.field.optional.public': TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.private': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.protected': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.public': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
@@ -1311,7 +1317,13 @@ export interface PortableTexts {
 	'declaration.member.enum_member': never;
 	'declaration.member.field': never;
 	'declaration.member.field.definite': never;
+	'declaration.member.field.definite.private': never;
+	'declaration.member.field.definite.protected': never;
+	'declaration.member.field.definite.public': never;
 	'declaration.member.field.optional': never;
+	'declaration.member.field.optional.private': never;
+	'declaration.member.field.optional.protected': never;
+	'declaration.member.field.optional.public': never;
 	'declaration.member.field.private': never;
 	'declaration.member.field.protected': never;
 	'declaration.member.field.public': never;
@@ -1819,8 +1831,24 @@ export interface PortableKindsAt {
 		readonly public: PortableKindsAt['declaration.member.field.public'];
 		readonly signature: PortableKindsAt['declaration.member.field.signature'];
 	};
-	'declaration.member.field.definite': { readonly $path: 'declaration.member.field.definite' };
-	'declaration.member.field.optional': { readonly $path: 'declaration.member.field.optional' };
+	'declaration.member.field.definite': {
+		readonly $path: 'declaration.member.field.definite';
+		readonly private: PortableKindsAt['declaration.member.field.definite.private'];
+		readonly protected: PortableKindsAt['declaration.member.field.definite.protected'];
+		readonly public: PortableKindsAt['declaration.member.field.definite.public'];
+	};
+	'declaration.member.field.definite.private': { readonly $path: 'declaration.member.field.definite.private' };
+	'declaration.member.field.definite.protected': { readonly $path: 'declaration.member.field.definite.protected' };
+	'declaration.member.field.definite.public': { readonly $path: 'declaration.member.field.definite.public' };
+	'declaration.member.field.optional': {
+		readonly $path: 'declaration.member.field.optional';
+		readonly private: PortableKindsAt['declaration.member.field.optional.private'];
+		readonly protected: PortableKindsAt['declaration.member.field.optional.protected'];
+		readonly public: PortableKindsAt['declaration.member.field.optional.public'];
+	};
+	'declaration.member.field.optional.private': { readonly $path: 'declaration.member.field.optional.private' };
+	'declaration.member.field.optional.protected': { readonly $path: 'declaration.member.field.optional.protected' };
+	'declaration.member.field.optional.public': { readonly $path: 'declaration.member.field.optional.public' };
 	'declaration.member.field.private': { readonly $path: 'declaration.member.field.private' };
 	'declaration.member.field.protected': { readonly $path: 'declaration.member.field.protected' };
 	'declaration.member.field.public': { readonly $path: 'declaration.member.field.public' };
@@ -2957,12 +2985,56 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.field.definite']
+	> & {
+		readonly private: PortableIsAt['declaration.member.field.definite.private'];
+		readonly protected: PortableIsAt['declaration.member.field.definite.protected'];
+		readonly public: PortableIsAt['declaration.member.field.definite.public'];
+	};
+	'declaration.member.field.definite.private': PortableGuard<
+		PortableIds['declaration.member.field.definite.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.definite.private']
+	> & {};
+	'declaration.member.field.definite.protected': PortableGuard<
+		PortableIds['declaration.member.field.definite.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.definite.protected']
+	> & {};
+	'declaration.member.field.definite.public': PortableGuard<
+		PortableIds['declaration.member.field.definite.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.definite.public']
 	> & {};
 	'declaration.member.field.optional': PortableGuard<
 		PortableIds['declaration.member.field.optional'],
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.field.optional']
+	> & {
+		readonly private: PortableIsAt['declaration.member.field.optional.private'];
+		readonly protected: PortableIsAt['declaration.member.field.optional.protected'];
+		readonly public: PortableIsAt['declaration.member.field.optional.public'];
+	};
+	'declaration.member.field.optional.private': PortableGuard<
+		PortableIds['declaration.member.field.optional.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.optional.private']
+	> & {};
+	'declaration.member.field.optional.protected': PortableGuard<
+		PortableIds['declaration.member.field.optional.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.optional.protected']
+	> & {};
+	'declaration.member.field.optional.public': PortableGuard<
+		PortableIds['declaration.member.field.optional.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.optional.public']
 	> & {};
 	'declaration.member.field.private': PortableGuard<
 		PortableIds['declaration.member.field.private'],
@@ -5187,7 +5259,13 @@ const table: PortableTable = {
 		'declaration.member.enum_member': { ids: [TSKindId.EnumAssignment, TSKindId.EnumBodyElementName], exact: true },
 		'declaration.member.field': { ids: [TSKindId.PropertySignature, TSKindId.PublicFieldDefinitionPlain], exact: true },
 		'declaration.member.field.definite': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.definite.private': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.definite.protected': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.definite.public': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
 		'declaration.member.field.optional': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.optional.private': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.optional.protected': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
+		'declaration.member.field.optional.public': { ids: [TSKindId.PublicFieldDefinitionPlain], exact: false },
 		'declaration.member.field.private': {
 			ids: [TSKindId.PropertySignature, TSKindId.PublicFieldDefinitionPlain],
 			exact: false
@@ -7612,6 +7690,66 @@ const table: PortableTable = {
 			{ path: 'declaration.member.property', within: [], test: [] }
 		],
 		[TSKindId.PublicFieldDefinitionPlain]: [
+			{
+				path: 'declaration.member.field.optional.private',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.private', 'declaration.member.field.optional', 'declaration.member.field']
+			},
+			{
+				path: 'declaration.member.field.optional.protected',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.protected', 'declaration.member.field.optional', 'declaration.member.field']
+			},
+			{
+				path: 'declaration.member.field.optional.public',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.public', 'declaration.member.field.optional', 'declaration.member.field']
+			},
+			{
+				path: 'declaration.member.field.definite.private',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.private', 'declaration.member.field.definite', 'declaration.member.field']
+			},
+			{
+				path: 'declaration.member.field.definite.protected',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.protected', 'declaration.member.field.definite', 'declaration.member.field']
+			},
+			{
+				path: 'declaration.member.field.definite.public',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '479': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '479': 2 } } }
+				],
+				refines: ['declaration.member.field.public', 'declaration.member.field.definite', 'declaration.member.field']
+			},
 			{
 				path: 'declaration.member.field.private',
 				within: [],

@@ -6456,22 +6456,6 @@ export const build: PortableBuildTable = {
 							absent: ['extends', 'permits'],
 							required: ['body', 'name', 'parameters']
 						}
-					],
-					holders: [
-						[159, 'toplevelStatements'],
-						[201, 'statements'],
-						[211, 'statements'],
-						[213, 'statement'],
-						[215, 'body'],
-						[230, 'consequence'],
-						[230, 'alternative'],
-						[231, 'body'],
-						[232, 'body'],
-						[233, 'body'],
-						[256, 'classBodyDeclarations'],
-						[267, 'classBodyDeclarations'],
-						[271, 'statements'],
-						[282, 'elements']
 					]
 				}
 			],

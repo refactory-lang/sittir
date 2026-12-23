@@ -1531,10 +1531,54 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.definite'> = 'declaration.member.field.definite'
 				> extends nonNullAssertions.Declaration.Member.Field.Definite<G, K> {}
+				namespace Definite {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.definite.private'> =
+							'declaration.member.field.definite.private'
+					> extends classVisibility.Declaration.Member.Field.Definite.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.definite.protected'> =
+							'declaration.member.field.definite.protected'
+					> extends classVisibility.Declaration.Member.Field.Definite.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.definite.public'> =
+							'declaration.member.field.definite.public'
+					> extends classVisibility.Declaration.Member.Field.Definite.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Field.Definite<G>
+						| V.Declaration.Member.Field.Definite.Private<G>
+						| V.Declaration.Member.Field.Definite.Protected<G>
+						| V.Declaration.Member.Field.Definite.Public<G>;
+				}
 				interface Optional<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.optional'> = 'declaration.member.field.optional'
 				> extends optionalMembers.Declaration.Member.Field.Optional<G, K> {}
+				namespace Optional {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.optional.private'> =
+							'declaration.member.field.optional.private'
+					> extends classVisibility.Declaration.Member.Field.Optional.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.optional.protected'> =
+							'declaration.member.field.optional.protected'
+					> extends classVisibility.Declaration.Member.Field.Optional.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.optional.public'> =
+							'declaration.member.field.optional.public'
+					> extends classVisibility.Declaration.Member.Field.Optional.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Field.Optional<G>
+						| V.Declaration.Member.Field.Optional.Private<G>
+						| V.Declaration.Member.Field.Optional.Protected<G>
+						| V.Declaration.Member.Field.Optional.Public<G>;
+				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.private'> = 'declaration.member.field.private'
@@ -1623,7 +1667,13 @@ declare module './declaration.ts' {
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Field<G>
 					| V.Declaration.Member.Field.Definite<G>
+					| V.Declaration.Member.Field.Definite.Private<G>
+					| V.Declaration.Member.Field.Definite.Protected<G>
+					| V.Declaration.Member.Field.Definite.Public<G>
 					| V.Declaration.Member.Field.Optional<G>
+					| V.Declaration.Member.Field.Optional.Private<G>
+					| V.Declaration.Member.Field.Optional.Protected<G>
+					| V.Declaration.Member.Field.Optional.Public<G>
 					| V.Declaration.Member.Field.Private<G>
 					| V.Declaration.Member.Field.Protected<G>
 					| V.Declaration.Member.Field.Public<G>
@@ -2240,7 +2290,13 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 				| V.Declaration.Member.Field<G>
 				| V.Declaration.Member.Field.Definite<G>
+				| V.Declaration.Member.Field.Definite.Private<G>
+				| V.Declaration.Member.Field.Definite.Protected<G>
+				| V.Declaration.Member.Field.Definite.Public<G>
 				| V.Declaration.Member.Field.Optional<G>
+				| V.Declaration.Member.Field.Optional.Private<G>
+				| V.Declaration.Member.Field.Optional.Protected<G>
+				| V.Declaration.Member.Field.Optional.Public<G>
 				| V.Declaration.Member.Field.Private<G>
 				| V.Declaration.Member.Field.Protected<G>
 				| V.Declaration.Member.Field.Public<G>
@@ -3255,7 +3311,13 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 			| V.Declaration.Member.Field<G>
 			| V.Declaration.Member.Field.Definite<G>
+			| V.Declaration.Member.Field.Definite.Private<G>
+			| V.Declaration.Member.Field.Definite.Protected<G>
+			| V.Declaration.Member.Field.Definite.Public<G>
 			| V.Declaration.Member.Field.Optional<G>
+			| V.Declaration.Member.Field.Optional.Private<G>
+			| V.Declaration.Member.Field.Optional.Protected<G>
+			| V.Declaration.Member.Field.Optional.Public<G>
 			| V.Declaration.Member.Field.Private<G>
 			| V.Declaration.Member.Field.Protected<G>
 			| V.Declaration.Member.Field.Public<G>
@@ -6739,10 +6801,40 @@ declare module './map.ts' {
 			features.NonNullAssertions,
 			V.Declaration.Member.Field.Definite<G>
 		>;
+		readonly 'declaration.member.field.definite.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Definite.Private<G>
+		>;
+		readonly 'declaration.member.field.definite.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Definite.Protected<G>
+		>;
+		readonly 'declaration.member.field.definite.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Definite.Public<G>
+		>;
 		readonly 'declaration.member.field.optional': gate.In<
 			G,
 			features.OptionalMembers,
 			V.Declaration.Member.Field.Optional<G>
+		>;
+		readonly 'declaration.member.field.optional.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Optional.Private<G>
+		>;
+		readonly 'declaration.member.field.optional.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Optional.Protected<G>
+		>;
+		readonly 'declaration.member.field.optional.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Field.Optional.Public<G>
 		>;
 		readonly 'declaration.member.field.private': gate.In<G, features.Visibility, V.Declaration.Member.Field.Private<G>>;
 		readonly 'declaration.member.field.protected': gate.In<
@@ -8448,7 +8540,73 @@ declare module './utils.ts' {
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
+		readonly 'declaration.member.field.definite.private': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.definite.protected': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.definite.public': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
 		readonly 'declaration.member.field.optional': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.private': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.protected': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.JavaScriptClasses;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.public': {
 			readonly abstract: features.AbstractClasses;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
