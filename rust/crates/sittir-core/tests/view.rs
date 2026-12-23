@@ -4,6 +4,7 @@
 
 use sittir_core::spacing::SeamStrength;
 use sittir_core::KindId;
+use sittir_core::layout_kinds::LayoutKinds;
 
 use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::options::{ResolvedOptions, SiteSpec};
@@ -203,6 +204,30 @@ fn both_flanks_are_independent() {
     let items = [node("a")];
     assert_eq!(rt(&list(&items, TIGHT, ";", TIGHT, true, true)), ";a;");
     assert_eq!(rt(&list(&items, TIGHT, ",", SPACE, true, true)), ", a,");
+}
+
+/// A list between two quotes, on an indented line of its own.
+struct Quoted<'a>(ListView<'a, &'a [SlotValue<Word>]>);
+impl Render for Quoted<'_> {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text("{")?;
+        w.indent();
+        w.seam(LayoutKinds::NEWLINE);
+        w.text("\"")?;
+        self.0.render(w)?;
+        w.text("\"")?;
+        w.dedent(LayoutKinds::NEWLINE);
+        w.text("}")
+    }
+}
+
+#[test]
+fn items_with_no_gap_between_them_keep_their_line_breaks_as_content() {
+    let none = SeparatorSpacing { stamped: None, site: None };
+    let quoted = |items: &[SlotValue<Word>], after: SeparatorSpacing| rt(&Quoted(ListView { before: none, after, ..list(items, TIGHT, "", TIGHT, false, false) }));
+    assert_eq!(quoted(&[node("a\n"), node("b")], none), "{\n    \"a\nb\"\n}");
+    assert_eq!(quoted(&[node("\n"), node("b\n")], none), "{\n    \"\nb\n\"\n}", "an item that is only a line break, and one before the closing quote");
+    assert_eq!(quoted(&[node("a\n"), node("b")], stamped(NEWLINE)), "{\n    \"a\n    b\"\n}", "with a gap of its own, the next item starts an indented line");
 }
 
 #[test]

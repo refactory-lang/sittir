@@ -885,15 +885,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// dedent between the newline and a closing delimiter puts the delimiter
     /// at the outer depth and blank lines carry no trailing spaces. While a
     /// trailing run defers, the indentation is written into the run as text,
-    /// which the writer writes later (`write_deferred`).
+    /// which the writer writes later (`write_deferred`). Text that takes no
+    /// layout before it (`leaf_edges`) pays none: the newline before it is
+    /// content, a string's for example.
     fn pay_indent(&mut self, first: char) {
         if first == '\n' {
             return;
         }
-        if !self.indent_pending {
+        if !std::mem::take(&mut self.indent_pending) || self.leaf_lexed {
             return;
         }
-        self.indent_pending = false;
         self.line_depth = self.levels();
         if let Some(last) = self.emit_indent(self.line_depth) {
             self.last = Some(last);
@@ -2819,6 +2820,28 @@ mod sink_tests {
             }),
             "let s = a;\nb"
         );
+    }
+
+    #[test]
+    fn a_leaf_that_takes_no_layout_before_it_is_never_indented() {
+        use crate::layout_kinds::LayoutKinds as K;
+        let after_a_line_break = |leading: Option<K>| {
+            run(|w| {
+                w.text("{").unwrap();
+                w.indent();
+                w.seam(K::NEWLINE);
+                w.text("a\n").unwrap();
+                if let Some(leading) = leading {
+                    w.leaf_edges(leading, K::ALL);
+                }
+                w.text("b").unwrap();
+                w.dedent(K::NEWLINE);
+                w.text("}").unwrap();
+            })
+        };
+        assert_eq!(after_a_line_break(None), "{\n  a\n  b\n}");
+        assert_eq!(after_a_line_break(Some(K::ALL)), "{\n  a\n  b\n}");
+        assert_eq!(after_a_line_break(Some(K::TIGHT)), "{\n  a\nb\n}");
     }
 
     #[test]
