@@ -6,6 +6,8 @@ import { format as oxfmtFormat } from 'oxfmt';
 import { OXFMT_EFFECTIVE_CONFIG } from '../oxfmt-config.ts';
 import { grammarPackages, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
 import { BASE_ENTRY } from '@sittir/model/grammars';
+import { emitGenerated } from '../emit-generated.ts';
+import type { GrammarShapeEmitInput } from '../emitters/inputs/grammar-shape.ts';
 
 const SHAPES_DIR = dirname(fileURLToPath(import.meta.url));
 const BASE_IMPORT = /^import raw from '([^']+)';$/m;
@@ -61,16 +63,15 @@ export function upstreamGrammarJson(pkg: GrammarPackage): string {
 	return realpathSync(join(dirname(grammarJs), 'src', 'grammar.json'));
 }
 
+export function grammarShapeEmitInput(name: string, upstream: { readonly name: string; readonly rules: GrammarShapeEmitInput['shape']['rules']; readonly supertypes?: readonly string[] }): GrammarShapeEmitInput {
+	const constName = `${name}GrammarShape`;
+	return { constName, typeName: capitalized(constName), shape: { name: upstream.name, rules: upstream.rules, supertypes: upstream.supertypes ?? [] } };
+}
+
 export async function emitGrammarShapeSource(pkg: GrammarPackage): Promise<string> {
-	const gj = JSON.parse(readFileSync(upstreamGrammarJson(pkg), 'utf8')) as {
-		name: string;
-		rules: Record<string, unknown>;
-		supertypes?: string[];
-	};
-	const slim = { name: gj.name, rules: gj.rules, supertypes: gj.supertypes ?? [] };
-	const constName = `${pkg.name}GrammarShape`;
-	const source = `import type { GrammarJson } from '@sittir/model/grammar-json';\n\nexport const ${constName} = ${asciiJson(slim, 1)} as const satisfies GrammarJson;\n\nexport type ${capitalized(constName)} = typeof ${constName};\n`;
-	return formattedSource(grammarShapeFile(pkg.name), source);
+	const upstream = JSON.parse(readFileSync(upstreamGrammarJson(pkg), 'utf8')) as Parameters<typeof grammarShapeEmitInput>[1];
+	const { text } = await emitGenerated(pkg.name, { module: 'grammar-shape.ts', input: grammarShapeEmitInput(pkg.name, upstream) });
+	return formattedSource(grammarShapeFile(pkg.name), text);
 }
 
 export function emitEnrichedShapeSource(pkg: GrammarPackage, rules: Readonly<Record<string, unknown>>): Promise<string> {

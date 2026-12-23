@@ -5,13 +5,15 @@ import { isDeepStrictEqual } from 'node:util';
 import { byteLength, sourceSpans, type ByteSpan } from '@sittir/common';
 
 export const UNRESOLVED_REASONS = [
-	'dynamic',
-	'external',
-	'member',
 	'undeclared',
-	'unclassified',
+	'inaccessible',
 	'ambiguous',
-	'missing context'
+	'dynamic',
+	'member',
+	'missing-context',
+	'retired-target',
+	'parse-error',
+	'unclassified'
 ] as const;
 
 type UnresolvedReason = (typeof UNRESOLVED_REASONS)[number];
@@ -21,10 +23,21 @@ export interface Site {
 	readonly span: ByteSpan;
 }
 
-type Expectation =
-	| { readonly declares: string }
-	| { readonly uses: string }
-	| { readonly unresolved: UnresolvedReason };
+interface Access {
+	readonly reads: boolean;
+	readonly writes: boolean;
+}
+
+export type UsageSite = Site & Access;
+
+interface Targeted {
+	readonly target: string;
+	readonly namespaces?: readonly string[];
+	readonly declares: boolean;
+	readonly usage?: Access;
+}
+
+type Expectation = Targeted | { readonly unresolved: UnresolvedReason };
 
 export type LabeledSite = Site & Expectation & { readonly label: string };
 
@@ -40,6 +53,9 @@ interface WrittenSite {
 	readonly at: readonly [start: number, end: number];
 	readonly declares?: string;
 	readonly uses?: string;
+	readonly reads?: boolean;
+	readonly writes?: boolean;
+	readonly namespaces?: readonly string[];
 	readonly unresolved?: string;
 }
 
@@ -49,19 +65,26 @@ interface WrittenRoot {
 	readonly sites: readonly WrittenSite[];
 }
 
-interface Bound {
+interface WrittenCase {
+	readonly supplied?: readonly string[];
+	readonly roots: readonly WrittenRoot[];
+}
+
+interface Found {
+	readonly reference: NonNullable<unknown>;
 	readonly declarations: readonly Site[];
-	readonly uses: readonly Site[];
+	readonly usages: readonly UsageSite[];
 	readonly unresolved?: never;
 }
 
-interface Unbound {
+interface NotFound {
 	readonly unresolved: UnresolvedReason;
+	readonly reference?: never;
 	readonly declarations?: never;
-	readonly uses?: never;
+	readonly usages?: never;
 }
 
-export type ResolvedSite = Site & (Bound | Unbound);
+export type ResolvedSite = Site & (Found | NotFound);
 
 export interface ServedSite extends Site {
 	readonly definitions: readonly Site[] | undefined;
@@ -88,45 +111,66 @@ interface ServerRange {
 	readonly end: ServerPosition;
 }
 
-interface Binding {
-	readonly declarations: Site[];
-	readonly uses: Site[];
+interface Related {
+	readonly declarations: readonly Site[];
+	readonly usages: readonly UsageSite[];
 }
 
 const NAMES = new Intl.ListFormat('en-GB', { type: 'conjunction' });
+const ACCESS = [' (neither reads nor writes)', '', ' (writes)', ' (reads and writes)'];
 
 const isReason = (text: string): text is UnresolvedReason => (UNRESOLVED_REASONS as readonly string[]).includes(text);
 const placeText = ({ root, span }: Site): string => `${root} ${span.start}..${span.end}`;
 const placesOf = (sites: readonly Site[]): string[] => sites.map(placeText).sort();
+const accessText = ({ reads, writes }: Access): string => ACCESS[Number(reads) + 2 * Number(writes)]!;
+const accessesOf = (usages: readonly UsageSite[]): string[] =>
+	usages.map((usage) => placeText(usage) + accessText(usage)).sort();
 const directoriesIn = (directory: string): string[] =>
 	readdirSync(directory, { withFileTypes: true })
 		.filter((entry) => entry.isDirectory())
 		.map((entry) => entry.name)
 		.sort();
 
-function expectationOf(site: string, { declares, uses, unresolved }: WrittenSite): Expectation {
-	if ([declares, uses, unresolved].filter((given) => given !== undefined).length !== 1)
-		throw new Error(`${site}: give one of declares, uses and unresolved`);
-	if (declares !== undefined) return { declares };
-	if (uses !== undefined) return { uses };
-	if (!isReason(unresolved!)) throw new Error(`${site}: ${unresolved} is not a reason a name stays unresolved`);
-	return { unresolved };
-}
-
-function bindingsOf(sites: readonly LabeledSite[]): Map<string, Binding> {
-	const bindings = new Map<string, Binding>();
-	const of = (name: string): Binding => {
-		if (!bindings.has(name)) bindings.set(name, { declarations: [], uses: [] });
-		return bindings.get(name)!;
-	};
-	for (const site of sites) {
-		if ('declares' in site) of(site.declares).declarations.push(site);
-		else if ('uses' in site) of(site.uses).uses.push(site);
+function expectationOf(
+	site: string,
+	{ declares, uses, reads, writes, namespaces, unresolved }: WrittenSite
+): Expectation {
+	const target = declares ?? uses;
+	if ((target === undefined) === (unresolved === undefined) || (uses !== undefined && uses !== target))
+		throw new Error(`${site}: give the target it declares or uses, or the reason it has none`);
+	if (target === undefined) {
+		if (!isReason(unresolved!)) throw new Error(`${site}: ${unresolved} is not a reason a name stays unresolved`);
+		return { unresolved };
 	}
-	return bindings;
+	if (uses === undefined && (reads !== undefined || writes !== undefined))
+		throw new Error(`${site}: only a usage reads or writes`);
+	const access = { reads: reads ?? true, writes: writes ?? false };
+	if (!access.reads && !access.writes) throw new Error(`${site}: a usage reads, writes or does both`);
+	return {
+		target,
+		declares: declares !== undefined,
+		...(namespaces === undefined ? {} : { namespaces }),
+		...(uses === undefined ? {} : { usage: access })
+	};
 }
 
-export function projectCase(name: string, roots: readonly WrittenRoot[], read: (file: string) => string): ProjectCase {
+function relatedTo({ target, namespaces }: Targeted, sites: readonly LabeledSite[]): Related {
+	const related = sites.flatMap((site) => {
+		if ('unresolved' in site || site.target !== target) return [];
+		const apart = namespaces !== undefined && site.namespaces?.every((name) => !namespaces.includes(name));
+		return apart ? [] : [site];
+	});
+	return {
+		declarations: related.filter(({ declares }) => declares),
+		usages: related.flatMap(({ root, span, usage }) => (usage === undefined ? [] : [{ root, span, ...usage }]))
+	};
+}
+
+export function projectCase(
+	name: string,
+	{ supplied = [], roots }: WrittenCase,
+	read: (file: string) => string
+): ProjectCase {
 	const sources = new Map<string, string>();
 	const sites: LabeledSite[] = [];
 	const labels = new Map<string, string>();
@@ -151,10 +195,11 @@ export function projectCase(name: string, roots: readonly WrittenRoot[], read: (
 			sites.push({ root, span: { start, end }, label, ...expectationOf(named, site) });
 		}
 	}
-	const bindings = bindingsOf(sites);
 	for (const site of sites) {
-		if ('uses' in site && bindings.get(site.uses)!.declarations.length === 0)
-			throw new Error(`${name} "${site.label}": nothing declares ${site.uses}`);
+		if ('unresolved' in site || supplied.includes(site.target) || relatedTo(site, sites).declarations.length > 0)
+			continue;
+		const side = site.namespaces === undefined ? '' : ` (${NAMES.format(site.namespaces)})`;
+		throw new Error(`${name} "${site.label}": nothing declares ${site.target}${side}`);
 	}
 	return { name, sources, sites };
 }
@@ -163,7 +208,7 @@ export function projectCases(directory: string): ProjectCase[] {
 	return directoriesIn(directory).flatMap((grammar) =>
 		directoriesIn(join(directory, grammar)).map((name) => {
 			const read = (file: string): string => readFileSync(join(directory, grammar, name, file), 'utf8');
-			return projectCase(`${grammar}/${name}`, JSON.parse(read('expected.json')).roots, read);
+			return projectCase(`${grammar}/${name}`, JSON.parse(read('expected.json')), read);
 		})
 	);
 }
@@ -180,18 +225,21 @@ function isPartOf(some: readonly Site[], all: readonly Site[]): boolean {
 
 function comparing<A extends Site>({ name, sites }: ProjectCase, answers: readonly A[]) {
 	const labels = new Map(sites.map((site) => [placeText(site), `"${site.label}"`]));
-	const bindings = bindingsOf(sites);
 	const given = Map.groupBy(answers, placeText);
-	const named = (places: readonly Site[]): string =>
+	const named = (places: readonly (Site & Partial<Access>)[]): string =>
 		places.length === 0
 			? 'none'
-			: NAMES.format(places.map((place) => labels.get(placeText(place)) ?? placeText(place)));
+			: NAMES.format(
+					places.map(
+						(place) =>
+							(labels.get(placeText(place)) ?? placeText(place)) +
+							('reads' in place ? accessText(place as UsageSite) : '')
+					)
+				);
 	return {
 		named,
 		wanted: (what: string, places: readonly Site[]): string =>
 			places.length === 0 ? `no ${what}s` : `the ${what}${places.length === 1 ? '' : 's'} ${named(places)}`,
-		bindingAt: (site: Exclude<LabeledSite, { readonly unresolved: UnresolvedReason }>): Binding =>
-			bindings.get('declares' in site ? site.declares : site.uses)!,
 		bySite: sites.map((site) => ({ site, at: `${name} "${site.label}"`, found: given.get(placeText(site)) ?? [] })),
 		misplaced: [...given.keys()]
 			.filter((place) => !labels.has(place))
@@ -200,21 +248,34 @@ function comparing<A extends Site>({ name, sites }: ProjectCase, answers: readon
 }
 
 export function compareResolver(project: ProjectCase, answers: readonly ResolvedSite[]): readonly string[] {
-	const { named, wanted, bindingAt, bySite, misplaced } = comparing(project, answers);
+	const { named, wanted, bySite, misplaced } = comparing(project, answers);
+	const addresses = new Map<string, { readonly label: string; readonly reference: unknown }>();
+	const wrongAddress = ({ label, target }: LabeledSite & Targeted, reference: unknown): string | undefined => {
+		const beside = addresses.get(target);
+		if (beside?.reference === reference) return undefined;
+		const holder = addresses.values().find((other) => other.reference === reference);
+		const got = holder === undefined ? 'one no other site has' : `the one of "${holder.label}"`;
+		if (beside !== undefined) return `expected the address of "${beside.label}", got ${got}`;
+		if (holder !== undefined) return `expected an address of its own, got ${got}`;
+		addresses.set(target, { label, reference });
+		return undefined;
+	};
 	const wrongAt = (site: LabeledSite, [answer, ...more]: readonly ResolvedSite[]): string | undefined => {
 		if (answer === undefined || more.length > 0) return timesAnswered(answer === undefined ? 0 : more.length + 1);
 		const got = [
 			...(answer.declarations === undefined ? [] : [named(answer.declarations)]),
-			...(answer.unresolved === undefined ? [] : [`no binding (${answer.unresolved})`])
+			...(answer.unresolved === undefined ? [] : [`no target (${answer.unresolved})`])
 		].join(' beside ');
 		if ('unresolved' in site)
 			return answer.declarations === undefined && answer.unresolved === site.unresolved
 				? undefined
-				: `expected no binding (${site.unresolved}), got ${got}`;
-		const { declarations, uses } = bindingAt(site);
+				: `expected no target (${site.unresolved}), got ${got}`;
+		const { declarations, usages } = relatedTo(site, project.sites);
 		if (answer.unresolved !== undefined || !samePlaces(answer.declarations, declarations))
 			return `expected ${wanted('declaration', declarations)}, got ${got}`;
-		return samePlaces(answer.uses, uses) ? undefined : `expected ${wanted('use', uses)}, got ${named(answer.uses)}`;
+		if (!isDeepStrictEqual(accessesOf(answer.usages), accessesOf(usages)))
+			return `expected ${wanted('usage', usages)}, got ${named(answer.usages)}`;
+		return wrongAddress(site, answer.reference);
 	};
 	const wrong = bySite.flatMap(({ site, at, found }) => {
 		const why = wrongAt(site, found);
@@ -224,7 +285,9 @@ export function compareResolver(project: ProjectCase, answers: readonly Resolved
 }
 
 export function compareServer(project: ProjectCase, answers: readonly ServedSite[]): ServerComparison {
-	const { named, wanted, bindingAt, bySite, misplaced } = comparing(project, answers);
+	const { named, wanted, bySite, misplaced } = comparing(project, answers);
+	const outside = (definitions: readonly Site[]): boolean =>
+		definitions.every(({ root }) => !project.sources.has(root));
 	const unresolved: Partial<Record<UnresolvedReason, number>> = {};
 	const unanswered: string[] = [];
 	const partial: string[] = [];
@@ -238,12 +301,12 @@ export function compareServer(project: ProjectCase, answers: readonly ServedSite
 		else if ('unresolved' in site) {
 			const reason = site.unresolved;
 			if (definitions.length === 0) unresolved[reason] = (unresolved[reason] ?? 0) + 1;
-			else if (reason === 'external' && definitions.every(({ root }) => !project.sources.has(root))) agreements++;
-			else disagreements.push(`${at}: expected no binding (${reason}), got ${named(definitions)}`);
+			else if (reason === 'missing-context' && outside(definitions)) agreements++;
+			else disagreements.push(`${at}: expected no target (${reason}), got ${named(definitions)}`);
 		} else {
-			const { declarations } = bindingAt(site);
+			const { declarations } = relatedTo(site, project.sites);
 			if (definitions.length === 0) unanswered.push(at);
-			else if (samePlaces(definitions, declarations)) agreements++;
+			else if (declarations.length === 0 ? outside(definitions) : samePlaces(definitions, declarations)) agreements++;
 			else if (isPartOf(definitions, declarations))
 				partial.push(`${at}: got ${named(definitions)}, of ${declarations.length} declarations`);
 			else disagreements.push(`${at}: expected ${wanted('declaration', declarations)}, got ${named(definitions)}`);

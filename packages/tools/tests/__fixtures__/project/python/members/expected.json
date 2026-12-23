@@ -1,0 +1,18 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.py",
+			"sites": [
+				{ "label": "scale, declared", "text": "scale", "at": [4, 9], "declares": "scale" },
+				{ "label": "box, declared", "text": "box", "at": [10, 13], "declares": "box" },
+				{ "label": "by, declared", "text": "by", "at": [15, 17], "declares": "by" },
+				{ "label": "box, read", "text": "box", "at": [31, 34], "uses": "box" },
+				{ "label": "size, read off box", "text": "size", "at": [35, 39], "unresolved": "member" },
+				{ "label": "by, read", "text": "by", "at": [42, 44], "uses": "by" },
+				{ "label": "scale, called", "text": "scale", "at": [47, 52], "uses": "scale" },
+				{ "label": "by, given by name", "text": "by", "at": [56, 58], "unresolved": "member" }
+			]
+		}
+	]
+}

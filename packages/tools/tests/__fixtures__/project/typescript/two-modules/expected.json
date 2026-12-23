@@ -1,0 +1,18 @@
+{
+	"roots": [
+		{
+			"label": "left",
+			"file": "helper.ts",
+			"sites": [
+				{ "label": "helper, in left", "text": "helper", "at": [16, 22], "declares": "helper, left" }
+			]
+		},
+		{
+			"label": "right",
+			"file": "helper.ts",
+			"sites": [
+				{ "label": "helper, in right", "text": "helper", "at": [16, 22], "declares": "helper, right" }
+			]
+		}
+	]
+}

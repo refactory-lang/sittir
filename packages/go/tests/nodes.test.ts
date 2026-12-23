@@ -1106,7 +1106,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.statementListGroup.semi builds the parent', () => {
 			const node = ir.statementList.arm.statementListGroup.semi({
 				statements: [TSKindId.FallthroughStatement as never],
-				statementListGroup: [{}]
+				statementListGroup: []
 			});
 			expect(node.$type).toBe(TSKindId.StatementList);
 			expect((node as any).content()?.$type).toBe(TSKindId.StatementListArm);
@@ -1115,7 +1115,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.statementListGroup.null builds the parent', () => {
 			const node = ir.statementList.arm.statementListGroup.null({
 				statements: [TSKindId.FallthroughStatement as never],
-				statementListGroup: [{}]
+				statementListGroup: []
 			});
 			expect(node.$type).toBe(TSKindId.StatementList);
 			expect((node as any).content()?.$type).toBe(TSKindId.StatementListArm);
@@ -1189,7 +1189,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('group.eq builds the parent', () => {
 			const node = ir.receiveStatement.group.eq({
 				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+				receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 			});
 			expect(node.$type).toBe(TSKindId.ReceiveStatement);
 			expect((node as any).receiveStatementGroup()?.$type).toBe(TSKindId.ReceiveStatementGroup);
@@ -1198,7 +1198,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('group.colonEq builds the parent', () => {
 			const node = ir.receiveStatement.group.colonEq({
 				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+				receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 			});
 			expect(node.$type).toBe(TSKindId.ReceiveStatement);
 			expect((node as any).receiveStatementGroup()?.$type).toBe(TSKindId.ReceiveStatementGroup);
@@ -1466,7 +1466,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						right: { $type: TSKindId.Identifier, text: 'test' } as never,
-						receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+						receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 					}
 				]
 			});
@@ -1480,7 +1480,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						right: { $type: TSKindId.Identifier, text: 'test' } as never,
-						receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+						receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 					}
 				]
 			});
@@ -1529,7 +1529,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('receiveStatementGroup.eq builds the parent', () => {
 			const node = ir.rangeClause.receiveStatementGroup.eq({
 				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+				receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 			});
 			expect(node.$type).toBe(TSKindId.RangeClause);
 			expect((node as any).receiveStatementGroup()?.$type).toBe(TSKindId.ReceiveStatementGroup);
@@ -1538,7 +1538,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('receiveStatementGroup.colonEq builds the parent', () => {
 			const node = ir.rangeClause.receiveStatementGroup.colonEq({
 				right: { $type: TSKindId.Identifier, text: 'test' } as never,
-				receiveStatementGroup: [{ left: [{ $type: TSKindId.Identifier, text: 'test' } as never] }]
+				receiveStatementGroup: [[{ $type: TSKindId.Identifier, text: 'test' } as never]]
 			});
 			expect(node.$type).toBe(TSKindId.RangeClause);
 			expect((node as any).receiveStatementGroup()?.$type).toBe(TSKindId.ReceiveStatementGroup);
