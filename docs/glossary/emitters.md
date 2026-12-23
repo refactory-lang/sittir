@@ -5734,7 +5734,7 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 
 ### `packages/codegen/src/emitters/from.ts::KindInterner`
 
-The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a refusal map (`_S<n>`): a slot's refused words (`wordSiteOf`) and refused kind ids (`slotRefusalsOf`); its `members` returns the name of the function giving a slot's shadowed texts and their ids (`shadowedTextIdPairs`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
+The module's interner, passed through every resolver emitter call: called with a kind list it returns that list's constant (`_K<n>`, or a supertype's `_super_<name>`); its `site` returns the constant of a refusal map (`_S<n>`): a slot's refused words (`wordSiteOf`); its `members` returns the name of the function giving a slot's shadowed texts and their ids (`shadowedTextIdPairs`). One closure owns both tables, so every emitter that can resolve a slot can name its site without another parameter.
 
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig::generatedIdTables`
 
@@ -6587,10 +6587,6 @@ The member texts of the enum arms of a slot that also admits an arm of another s
 ### `packages/codegen/src/emitters/shared.ts::shadowedTextIdPairs`
 
 Each shadowed member text of a slot with that member's kind id. The coercer emits them as a function, not a constant, and passes it to the resolvers, which call it only on a line that is about to throw, to say which slot refused the text and which kind id names the member. An accepted input builds none of it.
-
-### `packages/codegen/src/emitters/shared.ts::slotRefusalsOf`
-
-The kind ids a slot refuses, each with the reason its error gives. A number goes wrong where it is about to be read as a literal, so the resolvers look it up there, in the same map as the slot's refused words, and nowhere else. These are the ids the slot's members explain: the id of each visible enum whose members the slot takes, directly (`enumArmsOf`'s `ownSymbolIds`) or through a wrapper arm's bare value (`bareAccepts`), since an enum's own id is never a stored value; and, only where the slot also has a node arm, each other kind id that has the text of a member the slot holds, unless one of the slot's arms takes that id. A slot holding only an enum passes a number straight through, so its coercer compares the enum's own id there instead, and keeps the other ids. An id that names no member of the slot is not listed, because run time cannot tell it from a number.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 

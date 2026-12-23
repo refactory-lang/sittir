@@ -184,7 +184,7 @@ function _refuseMember(
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
-	refused: ReadonlyMap<string | number, string>,
+	refused: ReadonlyMap<string, string>,
 	where: string | undefined
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
@@ -195,7 +195,7 @@ function _wordAt(
 function _buildGuardedText(
 	v: string,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
@@ -236,7 +236,7 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -274,7 +274,7 @@ function _resolveByName(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options, refused, where);
@@ -317,7 +317,7 @@ function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
@@ -362,9 +362,7 @@ function _resolveKindEnumItems<T>(
 	);
 }
 
-function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T, enumId?: number, where?: string): T {
-	if (enumId !== undefined && v === enumId)
-		throw new Error(`${where}: kind id ${enumId} is the enum itself, not one of its members`);
+function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
 	return typeof v === 'number' || typeof v === 'string' ? (v as T) : resolve();
 }
 
@@ -541,7 +539,7 @@ function _resolveOne<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
@@ -567,8 +565,6 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
-		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
@@ -650,7 +646,7 @@ function _resolveMany<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
@@ -691,15 +687,13 @@ function _listElements(
 function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
-		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
@@ -1071,7 +1065,7 @@ function _resolveOneBranch<T>(
 function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
@@ -1393,7 +1387,7 @@ const _K33: readonly string[] = [
 ];
 const _K34: readonly string[] = ['literal_element', 'keyed_element'];
 const _K35: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
-const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S0: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
 	['func', 'is a reserved word'],
@@ -1420,7 +1414,7 @@ const _S0: ReadonlyMap<string | number, string> = new Map<string | number, strin
 	['return', 'is a reserved word'],
 	['var', 'is a reserved word']
 ]);
-const _S1: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+const _S1: ReadonlyMap<string, string> = new Map([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
 	['func', 'is a reserved word'],
@@ -1446,15 +1440,7 @@ const _S1: ReadonlyMap<string | number, string> = new Map<string | number, strin
 	['import', 'is a reserved word'],
 	['return', 'is a reserved word'],
 	['var', 'is a reserved word'],
-	['_', "is this slot's keyword"],
-	[5, "is not the id this slot holds for '.'"]
-]);
-const _S2: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[33, "is not the id this slot holds for 'fallthrough'"],
-	[13, "is not the id this slot holds for ';'"]
-]);
-const _S3: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[176, "is not the id this slot holds for ';'"]
+	['_', "is this slot's keyword"]
 ]);
 
 export function resolveSourceFile_elements(
@@ -2929,9 +2915,7 @@ export function resolveLabeledStatement_statement(
 	value: T.LabeledStatement.LooseConfig['statement']
 ): Admit<T.LabeledStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Statement>(value, _K17, _K18, undefined, _S2, 'LabeledStatement.statement')
-		),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K17, _K18)),
 		[]
 	);
 }
@@ -5135,9 +5119,7 @@ export function resolveSourceFileArm1_statement(
 	value: T.SourceFileArm1.LooseConfig['statement']
 ): Admit<T.SourceFileArm1['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Statement>(value, _K17, _K18, undefined, _S2, 'SourceFileArm1.statement')
-		),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Statement>(value, _K17, _K18)),
 		[]
 	);
 }
@@ -5147,12 +5129,7 @@ export function resolveSourceFileArm1_terminator(
 ): Admit<T.SourceFileArm1['_terminator']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
-				value,
-				'source_file_text',
-				_S3,
-				'SourceFileArm1.terminator'
-			)
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);
@@ -5186,12 +5163,7 @@ export function resolveSourceFileArm2_terminator(
 ): Admit<T.SourceFileArm2['_terminator']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
-				value,
-				'source_file_text',
-				_S3,
-				'SourceFileArm2.terminator'
-			)
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);
@@ -5439,9 +5411,7 @@ export function coerceToStatements(...input: T.Statements.LooseArgs): ReturnType
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.Statement>(_v, _K17, _K18, undefined, _S2, 'Statements.items')
-					),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Statement>(_v, _K17, _K18)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6011,12 +5981,7 @@ export function resolveStatementListGroup_sourceFileText(
 ): Admit<T.StatementListGroup['_source_file_text']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
-				value,
-				'source_file_text',
-				_S3,
-				'StatementListGroup.sourceFileText'
-			)
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);

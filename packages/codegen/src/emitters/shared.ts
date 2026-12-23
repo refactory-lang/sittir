@@ -314,34 +314,6 @@ export function shadowedTextIdPairs(field: AssembledNonterminal, nodeMap: NodeMa
 	return kindEnumTextIdPairs(field, nodeMap, kindEntries).filter(([text]) => shadowed.has(text));
 }
 
-export function slotRefusalsOf(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<number, string> {
-	const refused = new Map<number, string>();
-	const { ownSymbolIds, arms, sawNodeArm } = enumArmsOf(field, nodeMap);
-	const { leafKinds, branchKinds } = slotResolverKinds(field, nodeMap);
-	const enumIds = new Set(ownSymbolIds);
-	for (const branch of branchKinds) {
-		for (const name of nodeMap.nodes.get(branch)?.bareAccepts ?? []) {
-			const held = nodeMap.nodes.get(name);
-			if (held === undefined || !(storageNodeOf(held) instanceof AssembledEnum) || held.hidden) continue;
-			const id = findOwnKindEntry(kindEntries, name)?.id;
-			if (id !== undefined) enumIds.add(id);
-		}
-	}
-	for (const id of enumIds) refused.set(id, 'is the enum itself, not one of its members');
-	if (!sawNodeArm) return refused;
-	const taken = new Set([
-		...arms.map((arm) => arm.id ?? findOwnKindEntry(kindEntries, arm.kind)?.id),
-		...leafKinds.map((kind) => findOwnKindEntry(kindEntries, kind)?.id),
-		...branchKinds.flatMap((branch) => [findOwnKindEntry(kindEntries, branch)?.id, ...[...(nodeMap.nodes.get(branch)?.bareAccepts ?? [])].map((name) => findOwnKindEntry(kindEntries, name)?.id)])
-	]);
-	for (const [text, stored] of kindEnumTextIdPairs(field, nodeMap, kindEntries)) {
-		for (const entry of kindEntries) {
-			if (entry.literalText === text && entry.id !== stored && !taken.has(entry.id)) refused.set(entry.id, `is not the id this slot holds for '${text}'`);
-		}
-	}
-	return refused;
-}
-
 function routedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	if (slot.bareRoutes.size === 0) return [];
 	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);

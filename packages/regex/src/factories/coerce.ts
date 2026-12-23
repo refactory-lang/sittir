@@ -99,7 +99,7 @@ function _refuseMember(
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
-	refused: ReadonlyMap<string | number, string>,
+	refused: ReadonlyMap<string, string>,
 	where: string | undefined
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
@@ -110,7 +110,7 @@ function _wordAt(
 function _buildGuardedText(
 	v: string,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
@@ -151,7 +151,7 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -189,7 +189,7 @@ function _resolveByName(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options, refused, where);
@@ -232,7 +232,7 @@ function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
@@ -277,9 +277,7 @@ function _resolveKindEnumItems<T>(
 	);
 }
 
-function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T, enumId?: number, where?: string): T {
-	if (enumId !== undefined && v === enumId)
-		throw new Error(`${where}: kind id ${enumId} is the enum itself, not one of its members`);
+function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
 	return typeof v === 'number' || typeof v === 'string' ? (v as T) : resolve();
 }
 
@@ -332,7 +330,7 @@ function _resolveOne<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
@@ -358,8 +356,6 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
-		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
@@ -441,7 +437,7 @@ function _resolveMany<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
@@ -482,15 +478,13 @@ function _listElements(
 function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
-		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
@@ -633,7 +627,7 @@ function _resolveOneBranch<T>(
 function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string | number, string>,
+	refused?: ReadonlyMap<string, string>,
 	where?: string,
 	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
@@ -717,9 +711,6 @@ const _K12: readonly string[] = [
 	'inline_flags_group_disable'
 ];
 const _K13: readonly string[] = ['zero_or_more', 'one_or_more', 'optional', 'count_quantifier'];
-const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
-	[3, "is not the id this slot holds for '^'"]
-]);
 
 export function resolvePattern_content(value: T.Pattern.LooseConfig['content']): Admit<T.Pattern['_content']> {
 	return _resolveOne<T.Alternation | T.Term>(value, _K0, _K1);
@@ -1443,7 +1434,7 @@ export function resolveTermGroup_content(value: T.TermGroup.LooseConfig['content
 					| T.NamedCapturingGroup
 					| T.NonCapturingGroup
 					| T.InlineFlagsGroup
-				>(value, _K11, _K12, undefined, _S0, 'TermGroup.content')
+				>(value, _K11, _K12)
 		),
 		[
 			['^', TSKindId.StartAssertion] as const,
