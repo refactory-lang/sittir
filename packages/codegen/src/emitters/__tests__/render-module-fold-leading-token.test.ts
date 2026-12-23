@@ -52,7 +52,7 @@ describe('a fold whose forms differ by a leading token', () => {
 	])('writes the token before one item always, and before more where the node carries it, displayed as %s, and drops no token', async (_, merged) => {
 		const { dropped, listView } = await emitted(merged);
 		expect(listView).toContain(
-			'leading: ::sittir_core::view::SlotItems::count(&node.item()) == 1 || node.delimiter().is_some_and(|d| d.has(::sittir_core::types::Delimiter::LEADING)),'
+			'leading: if ::sittir_core::view::SlotItems::count(&node.item()) == 1 { ::sittir_core::view::Leading::OpensItems } else { ::sittir_core::view::Leading::OpensItems.if_asked(node.delimiter()) },'
 		);
 		expect(dropped).not.toContain('|');
 	});

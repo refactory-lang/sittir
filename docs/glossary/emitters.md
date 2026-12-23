@@ -13391,7 +13391,11 @@ A slot of a kind's native node struct: the model slot, the node that owns it (th
 
 ### `packages/codegen/src/emitters/render-module.ts::leadingExprOf`
 
-The Rust expression a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has. For a slot stamped `singleElementNeedsLeading` the list's `leading` is that expression or the item count test `SlotItems::count(&items) == 1`.
+The Rust `Leading` a `ListView`'s `leading` takes for a delimiter mode (`ListDelimiters`): `written` for `mandatory`, `No` for `none`, and for `optional` `written.if_asked(node.delimiter())`, which reads the node's `delimiter` field, a field only a list kind has. `written` is the `Leading` the list writes when it writes one. A slot stamped `singleElementNeedsLeading` takes `OpensItems`: a list whose one item always spells the separator is one whose separators open their items, as a union's operators do, so a blank line between two items stays before the separator. Such a slot writes it for one item whatever its delimiter says. Every other list takes `Written`: its first item sits after one in another slot (Go's `make(T, a, b)`), or an optional separator opens it (typescript's `{; a; b }`), and each separator still ends the item before it, so a blank line goes after it.
+
+### `packages/codegen/src/emitters/render-module.ts::LEADING`
+
+The path of the core's `Leading` enum in generated code.
 
 ### `packages/codegen/src/emitters/render-module.ts::trailingExprOf`
 

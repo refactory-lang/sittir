@@ -293,6 +293,28 @@ impl SeparatorSpacing {
     }
 }
 
+/// Whether a list writes its separator before its first item, and which item
+/// each separator belongs to: a blank line between two items goes on the
+/// side of the separator away from that item.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Leading {
+    No,
+    /// Written, and it ends the item before it, as every other separator of
+    /// the list does: that item sits in another slot, or there is none.
+    Written,
+    /// Written, and each separator opens the item after it, as a union's
+    /// operator does.
+    OpensItems,
+}
+
+impl Leading {
+    /// This, where a list's delimiter flags ask for a leading separator.
+    #[must_use]
+    pub fn if_asked(self, delimiter: Option<crate::types::Delimiter>) -> Self {
+        if delimiter.is_some_and(|flags| flags.has(crate::types::Delimiter::LEADING)) { self } else { Self::No }
+    }
+}
+
 /// Whether a list writes its separator after its last item.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Trailing {
@@ -333,7 +355,7 @@ pub struct ListView<'a, L: SlotItems> {
     pub token: &'a str,
     /// The spacing after the separator token.
     pub after: SeparatorSpacing,
-    pub leading: bool,
+    pub leading: Leading,
     pub trailing: Trailing,
     /// Spacing site read from the resolved options inside the template, before the first item.
     pub head: Option<crate::types::SiteId>,
@@ -425,13 +447,13 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         if let Some(head) = self.head {
             w.flank_at(head);
         }
-        if self.leading {
+        if self.leading != Leading::No {
             w.text(self.token)?;
             self.after.write(w);
         }
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
-                let blank = if self.leading { None } else { w.take_blank_seam() };
+                let blank = if self.leading == Leading::OpensItems { None } else { w.take_blank_seam() };
                 self.before.write(w);
                 w.text(self.token)?;
                 if followed {
