@@ -47,6 +47,17 @@ describe.each(engines)("an array where a call's arguments go ($nodeStorage stora
 	});
 });
 
+describe.each(engines)('an array where a name or a tuple of names goes ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+
+	it('is the tuple of its names, and text is still the name', () => {
+		const parameter = build.defaultParameter({ name: ['x', 'y'], default: 'v' });
+		expect(parameter.name()).toMatchObject({ $type: kinds.TuplePattern });
+		expect(String(parameter)).toBe('(x, y)=v');
+		expect(String(build.defaultParameter({ name: 'x', default: 'v' }))).toBe('x=v');
+	});
+});
+
 describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({ engine }) => {
 	const { build } = engine;
 	const rest = { name: 'f', parameters: [], body: [build.returnStatement('a')] } as const;

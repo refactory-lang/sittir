@@ -233,7 +233,7 @@ and is never re-interpreted.
 | 1 | string | a text leaf | the slot admits leaf kinds; matched by the leaf's own pattern |
 | ~~2~~ | ~~string / number / boolean~~ | ~~a keyword or enum member~~ | **retired**: an enum member is given by its kind id, never by its text. A string literal equal to the text of a member of an enum the slot admits is a type error, so `typeAnnotation('string')` does not compile and `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type. The guard is generated from the enum's members and costs nothing at run time; a string held in a variable typed `string` passes it and goes through rule 1 like any other (the user, 2026-12-15: "Add the type guard") |
 | 3 | plain object | a kind's config; its options, if any, are keys of that config beside its slots, each optional | the kind is `$type:` (a kind id), else the slot's only kind, else an error |
-| 4 | array, or one bare element | a list envelope, one entry per array item (a non-array value is one entry), each coerced recursively | the slot's only kind is a list, or `arm.default` names one; at any other slot the types refuse an array and the build throws. A kind of one child takes the arrays its child's slot takes. A `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** list slot is the slot absent: no elements node is built and the presence gate renders nothing (`ir.arguments([])` and `f()` render `()`); at a **required** list slot the list factory's non-empty guard throws, naming the slot |
+| 4 | array, or one bare element | a list envelope, one entry per array item (a non-array value is one entry), each coerced recursively | a list is the slot's only kind, or the only one beside plain text (a name, a keyword, a `;`), or `arm.default` names one; at any other slot the types refuse an array and the build throws. A kind of one child takes the arrays its child's slot takes. A `repeat` slot coerces per element. An empty array (or empty spread) at an **optional** list slot is the slot absent: no elements node is built and the presence gate renders nothing (`ir.arguments([])` and `f()` render `()`); at a **required** list slot the list factory's non-empty guard throws, naming the slot |
 | 5 | kind-identified value (node data, a `$type:` object, or a bare kind id) | wrapped by a single-slot wrapper | the slot's kind is a wrapper whose sole required slot admits the value — the same `forwarded` classification the strict factory's target overload uses; a wrapper's admitted set includes the members of any enum its slot reaches, so `returnType: TSKindId.StringKeyword` builds the `type_annotation` |
 | 6 | bare non-object (string / number / boolean / array) | the field's declared `arm.default` | the slot has one candidate or declares a default; else an error |
 | 7 | omission | nothing | whatever strict lets you omit; all slots omittable ⇒ callable with no argument |
@@ -354,10 +354,10 @@ exist: `ir.fieldDeclarationListElements({ delimiter: Delimiter.None }, …)` typ
 
 Where a slot accepts either of two list kinds, the coercer resolves neither from
 an array; the list node must be built explicitly. Under rule 4 the array
-builds the list that is the slot's only kind, or the one `arm.default` names.
-A slot of several kinds with no declared default takes no array, in the types
-and at run time, also where only one of its kinds is a list. The fix is to
-declare the default in the grammar, not to pick one.
+builds the list that is the slot's only kind, or its only kind beside plain
+text, or the one `arm.default` names. Any other slot of several kinds takes no
+array, in the types and at run time, also where only one of its kinds is a
+list. The fix is to declare the default in the grammar, not to pick one.
 
 ```ts
 ir.enumVariant({ name: 'V', body: [ir.fieldDeclaration({ … })] })              // → "V{a:u32}"
