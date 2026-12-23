@@ -117,4 +117,9 @@ describe('looseResolvers', () => {
 		expect(() => resolveOne(',', ['identifier'], ['point'], undefined, undefined, 'slot.separator', members)).toThrow(refusal);
 		expect(() => wordAt(',', (text) => text as never, new Map([[',', 'is reserved']]), 'slot.separator', members)).toThrow(refusal);
 	});
+
+	it('reads any text as a set boolean keyword and keeps every other value', () => {
+		const { resolveBooleanKeyword } = looseResolvers<FromMap>(tables());
+		expect(['static', '', true, false, undefined, null].map((v) => resolveBooleanKeyword(v))).toEqual([true, true, true, false, undefined, null]);
+	});
 });

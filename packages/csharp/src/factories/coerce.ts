@@ -38,7 +38,6 @@ const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
 /** Runtime-narrowed field input bag for generated from() helpers. */
 type _LooseFieldInput = unknown;
 
-// --- Loose-input resolver helpers (see C6-prereq) ---
 interface _LeafEntry {
 	readonly values?: readonly string[];
 	readonly pattern?: RegExp;

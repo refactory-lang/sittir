@@ -167,7 +167,7 @@ const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;
 type ResolverName = keyof ReturnType<typeof looseResolvers>;
 
 const RESOLVER_NAMES: readonly ResolverName[] = [
-	'buildWithOptions', 'isConfigBag', 'isLooseConfig', 'keywordOf', 'keywordOr', 'listElements', 'resolveBitflag', 'resolveBooleanKeyword',
+	'buildWithOptions', 'isConfigBag', 'isLooseConfig', 'keywordOf', 'keywordOr', 'listElements', 'resolveBooleanKeyword',
 	'resolveByKind', 'resolveKindEnum', 'resolveKindEnumItems', 'resolveKindEnumScalar', 'resolveMany', 'resolveManyBranch', 'resolveManyLeaf',
 	'resolveOne', 'resolveOneBranch', 'resolveOneLeaf', 'wrapArray'
 ];
@@ -1375,9 +1375,7 @@ function keywordPresenceResolverCall(
 ): string | undefined {
 	const kw = keywordPresenceKind(field as AssembledNonterminal, nodeMap);
 	if (kw === null) return undefined;
-	if (kw === 'boolean') return `_resolveBooleanKeyword(${prop})`;
-	if (kw === 'count') return prop;
-	return `_resolveBitflag(${prop})`;
+	return kw === 'boolean' ? `_resolveBooleanKeyword(${prop})` : prop;
 }
 
 interface LeafRegistry {
@@ -1606,7 +1604,6 @@ function emitResolverHelpers(
 ): void {
 	const { entries: registryEntries, textChecks } = buildLeafRegistryEntries(nodeMap, kindEntries);
 
-	lines.push('// --- Loose-input resolver helpers (see C6-prereq) ---');
 	lines.push('interface _LeafEntry {');
 	lines.push('  readonly values?: readonly string[];');
 	lines.push('  readonly pattern?: RegExp;');

@@ -481,21 +481,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 	}
 
 	function resolveBooleanKeyword<T>(v: LooseInput): T {
-		if (v === undefined || v === null) return v as T;
-		if (v === true || v === false) return v as T;
-		if (typeof v === 'string') return true as T;
-		if (isNodeValue(v)) return v as T;
-		if (Array.isArray(v)) return v as T;
-		return v as T;
-	}
-
-	function resolveBitflag<T>(v: LooseInput): T {
-		if (v === undefined || v === null) return v as T;
-		if (typeof v === 'number') return v as T;
-		if (typeof v === 'string') return v as T;
-		if (Array.isArray(v)) return v as T;
-		if (isNodeValue(v)) return v as T;
-		return v as T;
+		return (typeof v === 'string' ? true : v) as T;
 	}
 
 	function isLooseConfig<C>(v: C | AnyUntypedNode): v is C {
@@ -529,7 +515,6 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		resolveManyLeaf,
 		resolveManyBranch,
 		resolveBooleanKeyword,
-		resolveBitflag,
 		isLooseConfig,
 	};
 }
