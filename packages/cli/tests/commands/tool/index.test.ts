@@ -13,6 +13,7 @@ const EXPECTED = [
 	'check-perf',
 	'classify',
 	'codemod-corpus',
+	'compare-parsers',
 	'corpus-coverage-census',
 	'default-diff',
 	'defect-histogram',

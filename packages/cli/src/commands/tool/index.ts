@@ -3,6 +3,7 @@ import type { CommandModule } from '../../framework/command-module.ts';
 import { registerNamespace } from '../../framework/command-module.ts';
 
 import { astDiff } from './ast-diff.ts';
+import { compareParsers } from './compare-parsers.ts';
 import { assembleShapeCensus } from './assemble-shape-census.ts';
 import { pairedReference } from './paired-reference.ts';
 import { pairedDecide } from './paired-decide.ts';
@@ -68,6 +69,7 @@ import { walk } from './walk.ts';
 export const toolModules: readonly CommandModule[] = [
 	assembleShapeCensus,
 	astDiff,
+	compareParsers,
 	bootstrapGrammar,
 	fetchCorpus,
 	checkBaseline,
