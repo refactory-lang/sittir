@@ -3,7 +3,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule } from '@sittir/model/grammar-json';
-import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
 
@@ -252,7 +252,9 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	edits: {
+		_element_value: { '(element_value_array_initializer)': arm.default },
 		_method_header: { '1/0': orVoid },
+		_variable_initializer: { '(array_initializer)': arm.default },
 		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
 		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
 		primary_expression: { 2: ($, original) => choice(original, $.qualified_this) },

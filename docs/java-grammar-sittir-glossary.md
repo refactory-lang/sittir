@@ -92,6 +92,12 @@ does the form with a class body and the qualified `a.new <B> @C Inner()`, whose
 arm takes the same rule. With one form, neither the unqualified creation nor
 the qualified arm raises `unclassifiable-shape`.
 
+### `_variable_initializer` / `_element_value` (`packages/java/grammar.sittir.ts`, `edits:`)
+
+A variable's value is an expression or an array initializer, and an annotation's is an expression, an annotation or an
+array of values. An array can only mean the braces, so each group's braced arm is its default: `int[] x = { 1, 2 }`,
+`@A(k = { "a", "b" })`.
+
 ### `expectDiagnostics` (`packages/java/grammar.sittir.ts`)
 
 The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: `package_declaration`, the module directives (`exports`, `opens`, `provides`, `requires`, `uses`), `annotation_type_declaration`, `annotated_type`, `variable_declarator`, `formal_parameters_list`, `constructor_body`, `enum_body`, `synchronized_statement`, `try_statement_catches`, `catch_formal_parameter`, the annotation element forms (`element_value_pair`, `element_value_array_initializer`), `wildcard`, and the arms of array and object creation, assert, cast, record pattern components, resources and switch labels. Each leaves when a claim reads it.

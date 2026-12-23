@@ -4507,7 +4507,8 @@
             "annotations": {
               "variant": "array_initializer",
               "variantOf": "_element_value",
-              "definedBy": "enrich"
+              "definedBy": "enrich",
+              "default": true
             }
           },
           {
@@ -6762,7 +6763,8 @@
           "annotations": {
             "variant": "array_initializer",
             "variantOf": "_variable_initializer",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         }
       ]

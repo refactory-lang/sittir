@@ -4556,7 +4556,7 @@ export function resolveElementValuePair_value(
 				value,
 				_K2,
 				_K40,
-				undefined,
+				'element_value_array_initializer',
 				_S0,
 				'ElementValuePair.value'
 			)
@@ -5926,7 +5926,7 @@ export function resolveAnnotationTypeElementDeclaration_value(
 				value,
 				_K2,
 				_K40,
-				undefined,
+				'element_value_array_initializer',
 				_S0,
 				'AnnotationTypeElementDeclaration.value'
 			)
@@ -6168,7 +6168,14 @@ export function resolveVariableDeclarator_value(
 ): Admit<T.VariableDeclarator['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ArrayInitializer>(value, _K2, _K46, undefined, _S0, 'VariableDeclarator.value')
+			_resolveOne<T.Expression | T.ArrayInitializer>(
+				value,
+				_K2,
+				_K46,
+				'array_initializer',
+				_S0,
+				'VariableDeclarator.value'
+			)
 		),
 		[]
 	);
