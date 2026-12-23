@@ -72,7 +72,7 @@ const STRINGS: Record<string, StringCase> = {
 	'a c# verbatim string': { ...CSHARP, kind: 'VerbatimStringLiteral', slot: 'content', literals: ['@"a\n"', '@"\n"'] },
 	'a c# interpolated verbatim string': { ...CSHARP, kind: 'InterpolatedStringExpression', slot: 'interpolatedVerbatimStringContents', literals: ['$@"a\n{x}\nb"', '$@"{x}\n{y}"', '$@"a\n"'] },
 	'a c# interpolated raw string': { ...CSHARP, kind: 'InterpolatedStringExpression', slot: 'interpolatedRawStringContents', literals: ['$"""\n   a\n   {x}\n   """'] },
-	'a java text block': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', literals: ['"""\n   a\n   """', '"""\n\\n\n"""', '"""\n\n"""', '"""\n\n   a"""', '"""\n   a \\\n   b"""'] },
+	'a java text block': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', literals: ['"""\n   a\n   """', '"""\n        a\n          b\n        """', '"""\n\\n\n"""', '"""\n\n"""', '"""\n\n   a"""', '"""\n   a \\\n   b"""'] },
 	'a java text block, its escapes set again too': { ...JAVA, kind: 'StringLiteralTextBlock', slot: 'elements', inside: ['content'], literals: ['"""\n   a \\\n   b"""', '"""\n   a\\\n"""'] }
 };
 
@@ -84,12 +84,31 @@ function setAgain(value: any, slots: string[]): any {
 	return value.$with[slot](Array.isArray(held) ? held.map((item) => setAgain(item, rest)) : setAgain(held, rest));
 }
 
-describe('a string over several lines, set to its own pieces in an indented block, keeps its text', () => {
-	for (const nodeStorage of ['object', 'arena'] as const)
-		for (const [name, { language, render, kind, slot, inside = [], literals, source, block, before }] of Object.entries(STRINGS))
-			it.each(literals)(`${name}, ${nodeStorage}: %j`, async (text) => {
+for (const nodeStorage of ['object', 'arena'] as const)
+	for (const [name, { language, render, kind, slot, inside = [], literals, source, block, before }] of Object.entries(STRINGS))
+		describe(`${name}, ${nodeStorage}, in an indented block`, () => {
+			const written = async (text: string, change: (literal: any) => unknown): Promise<string> => {
 				using engine = (await createEngine(language as never, { nodeStorage, render } as never)) as any;
 				const [literal] = engine.parse(source(text)).$query().$descendants.ofType(engine.kinds[kind]);
-				expect(String(block(engine.build, setAgain(literal, [slot, ...inside])))).toContain(before + text);
+				return String(block(engine.build, change(literal)));
+			};
+			it.each(literals)('keeps its text when set to its own pieces: %j', async (text) => {
+				expect(await written(text, (literal) => setAgain(literal, [slot, ...inside]))).toContain(before + text);
 			});
+			if (inside.length === 0)
+				it.each(literals)('keeps its text as it was read: %j', async (text) => {
+					expect(await written(text, (literal) => literal)).toContain(before + text);
+				});
+		});
+
+describe('a java text block', () => {
+	for (const nodeStorage of ['object', 'arena'] as const)
+		it(`keeps its text when its statement moves to another block, ${nodeStorage}`, async () => {
+			const text = '"""\n            a\n              b\n            """';
+			using engine = (await createEngine(java as never, { nodeStorage } as never)) as any;
+			const root = engine.parse(`class A {\n    void f() {\n        g(${text});\n    }\n    void h() {\n        if (a) {\n            z();\n        }\n    }\n}\n`);
+			const [statement] = root.$query().$descendants.ofType(engine.kinds.ExpressionStatement);
+			const target = [...root.$query().$descendants.ofType(engine.kinds.Block)].at(-1);
+			expect(String(target.$with.statements(statement))).toContain(text);
+		});
 });

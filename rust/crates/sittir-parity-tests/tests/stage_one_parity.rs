@@ -147,6 +147,16 @@ macro_rules! each_grammar {
     };
 }
 
+/// `each_grammar`, and the three grammars it leaves out.
+macro_rules! every_grammar {
+    ($check:ident) => {
+        each_grammar!($check);
+        $check::<_, sittir_csharp::render::AnyNode>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults);
+        $check::<_, sittir_go::render::AnyNode>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults);
+        $check::<_, sittir_java::render::AnyNode>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults);
+    };
+}
+
 #[test]
 fn edge_levels_agree_from_render_bodies() {
     fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
@@ -380,7 +390,7 @@ fn line_starts_agree<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, gramma
         let mut nodes = tree.nodes();
         for (same, kid) in same_nodes::<G, _>(tree, records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
-            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source.as_bytes());
+            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source.as_bytes(), G::WHITESPACE);
             assert_eq!(by_position, held.line_starts_inside_tokens(NodeIdOrCoordinate::of(id)), "{name} {source:?}: at {kid:?}");
             compared += 1;
         }
@@ -416,7 +426,38 @@ fn line_starts_agree_from_the_stamped_bit() {
         let compared: usize = read_fixtures(name).iter().map(|source| line_starts_agree::<G, N>(name, grammar, options, source)).sum();
         eprintln!("{name}: {compared} nodes' line starts equal");
     }
-    each_grammar!(check);
+    every_grammar!(check);
+}
+
+/// The lines of `source` that start inside a token, as its tree and its
+/// records both answer for its root.
+fn lines_inside_tokens<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<&str> {
+    let mut lines = Vec::new();
+    over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
+        let starts = tree.line_starts_inside_tokens(NodeIndex::ROOT).expect("the root's line starts");
+        let root = records.node_names().and_then(|names| names.name(NodeIndex::ROOT)).expect("the root's name");
+        assert_eq!(starts, records.seating().line_starts_inside_tokens(NodeIdOrCoordinate::of(root)), "{source:?}");
+        lines = starts.iter().map(|&at| source[at as usize..].lines().next().unwrap_or_default()).collect();
+    });
+    lines
+}
+
+#[test]
+fn a_line_after_a_token_s_line_break_starts_inside_a_token_only_where_text_goes_on() {
+    let java = |source| lines_inside_tokens::<_, sittir_java::render::AnyNode>(sittir_java::JavaGrammar, sittir_java::render::options::defaults, source);
+    assert_eq!(java("class C {\nString s = \"\"\"\na\n  b\n\"\"\";\n}\n"), ["a", "  b", "\"\"\";"], "a text block's lines, its closing quotes' too");
+    assert_eq!(java("class C {\nString s = \"\"\"\n\\t a\n\"\"\";\n}\n"), ["\\t a", "\"\"\";"], "a text block that starts with an escape");
+    assert_eq!(java("class C {\nString s = \"\"\"\n\"\"\";\n}\n"), ["\"\"\";"], "an empty text block");
+    assert_eq!(java("class C {\n// c\nint a;\n}\n"), [""; 0], "a comment");
+    let go = |source| lines_inside_tokens::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, source);
+    assert_eq!(go("package p\n\nconst (\na = 1\nb = 2\n)\n\nfunc f() {\na()\nl:\nb()\n}\n"), [""; 0], "what a statement's line break ends");
+    assert_eq!(go("package p\n\nvar x = `a\n b\n`\n"), [" b", "`"], "a raw string");
+    let csharp = |source| lines_inside_tokens::<_, sittir_csharp::render::AnyNode>(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, source);
+    assert_eq!(csharp("#define A\n#undef B\n#if A\n#endif\nclass C { string s = @\"a\n b\n\"; }\n"), [" b", "\"; }"], "directives, and a verbatim string");
+    let rust = |source| lines_inside_tokens::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source);
+    assert_eq!(rust("mod m {\n/// c\nfn f() {}\n//! d\n/** e\nf */\nfn g() { h(\"a\\\nb\"); }\n}\n"), ["f */", "b\"); }"], "comments, and a string's escaped line break");
+    let python = |source| lines_inside_tokens::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, source);
+    assert_eq!(python("x = f\"\"\"a\n{b}\n\"\"\"\ny = \\\n1\n"), ["{b}", "\"\"\""], "an interpolated string, and a continued line");
 }
 
 #[test]
@@ -442,7 +483,7 @@ fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
         assert!(line_starts_agree::<G, N>(name, grammar, options, source) > 0, "{name}: the source holds nodes");
         over_tree_and_records::<G, N>(grammar, options, source, |tree, _| {
             let nodes = &mut tree.nodes();
-            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source.as_bytes()).is_empty(), "{name}: a line starts inside the token");
+            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source.as_bytes(), G::WHITESPACE).is_empty(), "{name}: a line starts inside the token");
         });
     }
     each_grammar!(check);
