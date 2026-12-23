@@ -30,8 +30,8 @@ const emptied = (value: unknown, path: string, stated: boolean, found: { count: 
 
 const holders = [
 	['declaration.function', 'declaration.function', 'def f():\n', 'built'],
-	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n', 'not generated'],
-	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n', 'not generated'],
+	['declaration.member.method', 'declaration.member.method', 'class A:\n    def f(self):\n', 'built'],
+	['declaration.member.method.special', 'declaration.member.method.special', 'class A:\n    def __eq__(self, other):\n', 'built'],
 	['declaration.member.constructor', 'declaration.member.constructor', 'class A:\n    def __init__(self):\n', 'built'],
 	['declaration.member.accessor.getter', 'declaration.member.accessor.getter', 'class A:\n    @property\n    def x(self):\n', 'not generated'],
 	['declaration.member.accessor.setter', 'declaration.member.accessor.setter', 'class A:\n    @x.setter\n    def x(self, value):\n', 'not generated'],

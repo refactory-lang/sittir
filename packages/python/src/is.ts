@@ -2655,22 +2655,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TupleElements;
 	};
-	exceptClauseExceptionAs<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ExceptClauseExceptionAs;
-	};
 	caseTuplePatternElements<
 		T extends
 			| {
@@ -3102,6 +3086,22 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.SimplePatternNegative;
+	};
+	exceptClauseExceptionAs<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ExceptClauseExceptionAs;
 	};
 	exceptClauseExceptionList<
 		T extends
@@ -6459,23 +6459,23 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
 	});
-	const _supertype_integerHex_guard = _vg(_mg(292), {
+	const _supertype_integerHex_guard = _vg(_mg(291), {
 		long: _kind_IntegerHexLong_guard,
 		plain: _kind_IntegerHexPlain_guard
 	});
-	const _supertype_integerOctal_guard = _vg(_mg(293), {
+	const _supertype_integerOctal_guard = _vg(_mg(292), {
 		long: _kind_IntegerOctalLong_guard,
 		plain: _kind_IntegerOctalPlain_guard
 	});
-	const _supertype_integerBinary_guard = _vg(_mg(294), {
+	const _supertype_integerBinary_guard = _vg(_mg(293), {
 		long: _kind_IntegerBinaryLong_guard,
 		plain: _kind_IntegerBinaryPlain_guard
 	});
-	const _supertype_integerLegacyOctal_guard = _vg(_mg(295), {
+	const _supertype_integerLegacyOctal_guard = _vg(_mg(294), {
 		long: _kind_IntegerLegacyOctalLong_guard,
 		plain: _kind_IntegerLegacyOctalPlain_guard
 	});
-	const _supertype_integerDecimal_guard = _vg(_mg(296), {
+	const _supertype_integerDecimal_guard = _vg(_mg(295), {
 		long: _kind_IntegerDecimalLong_guard,
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard
@@ -6645,7 +6645,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		tuplePatternElements: _kind_TuplePatternElements_guard,
 		casePatternList: _kind_CasePatternList_guard,
 		tupleElements: _kind_TupleElements_guard,
-		exceptClauseExceptionAs: _kind_ExceptClauseExceptionAs_guard,
 		caseTuplePatternElements: _kind_CaseTuplePatternElements_guard,
 		printArguments: _kind_PrintArguments_guard,
 		printChevronArguments: _kind_PrintChevronArguments_guard,
@@ -6673,6 +6672,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		escapeSequenceSimple: _kind_EscapeSequenceSimple_guard,
 		escapeSequenceNamed: _kind_EscapeSequenceNamed_guard,
 		simplePatternNegative: _kind_SimplePatternNegative_guard,
+		exceptClauseExceptionAs: _kind_ExceptClauseExceptionAs_guard,
 		exceptClauseExceptionList: _kind_ExceptClauseExceptionList_guard,
 		exceptClauseException: _kind_ExceptClauseException_guard,
 		parenthesizedImportList: _kind_ParenthesizedImportList_guard,

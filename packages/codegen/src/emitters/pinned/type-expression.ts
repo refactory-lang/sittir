@@ -82,6 +82,8 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 			return t.restType(typeNodeOf(t, type.type, verbatim));
 		case 'readonlyType':
 			return t.readonlyType(typeNodeOf(t, type.type, verbatim));
+		case 'keyofType':
+			return t.indexTypeQuery(operandOf(t, type.type, 'element', verbatim));
 		case 'objectType':
 			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
 	}

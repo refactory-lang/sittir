@@ -136,38 +136,38 @@ pub const NEVER_KEYWORD: KindId = KindId(125);
 pub const LBRACE_PIPE: KindId = KindId(126);
 pub const PIPE_RBRACE: KindId = KindId(127);
 pub const OF_KEYWORD: KindId = KindId(128);
-pub const GLOBAL_KEYWORD: KindId = KindId(129);
-pub const COMMENT_LINE: KindId = KindId(130);
-pub const COMMENT_BLOCK: KindId = KindId(131);
-pub const NUMBER_HEX: KindId = KindId(132);
-pub const NUMBER_FLOAT_POINT: KindId = KindId(133);
-pub const NUMBER_FLOAT_LEADING_POINT: KindId = KindId(134);
-pub const NUMBER_FLOAT_SCIENTIFIC: KindId = KindId(135);
-pub const NUMBER_LEGACY_OCTAL: KindId = KindId(136);
-pub const NUMBER_DECIMAL: KindId = KindId(137);
-pub const NUMBER_BINARY: KindId = KindId(138);
-pub const NUMBER_OCTAL: KindId = KindId(139);
-pub const NUMBER_BIGINT_HEX: KindId = KindId(140);
-pub const NUMBER_BIGINT_BINARY: KindId = KindId(141);
-pub const NUMBER_BIGINT_OCTAL: KindId = KindId(142);
-pub const NUMBER_BIGINT_DECIMAL: KindId = KindId(143);
-pub const AMP_AMP: KindId = KindId(144);
-pub const PIPE_PIPE: KindId = KindId(145);
-pub const GT_GT: KindId = KindId(146);
-pub const GT_GT_GT: KindId = KindId(147);
-pub const LT_LT: KindId = KindId(148);
-pub const AMP: KindId = KindId(149);
-pub const CARET: KindId = KindId(150);
-pub const PIPE: KindId = KindId(151);
-pub const PERCENT: KindId = KindId(152);
-pub const STAR_STAR: KindId = KindId(153);
-pub const LT_EQ: KindId = KindId(154);
-pub const EQ_EQ: KindId = KindId(155);
-pub const EQ_EQ_EQ: KindId = KindId(156);
-pub const BANG_EQ: KindId = KindId(157);
-pub const BANG_EQ_EQ: KindId = KindId(158);
-pub const GT_EQ: KindId = KindId(159);
-pub const QMARK_QMARK: KindId = KindId(160);
+pub const COMMENT_LINE: KindId = KindId(129);
+pub const COMMENT_BLOCK: KindId = KindId(130);
+pub const NUMBER_HEX: KindId = KindId(131);
+pub const NUMBER_FLOAT_POINT: KindId = KindId(132);
+pub const NUMBER_FLOAT_LEADING_POINT: KindId = KindId(133);
+pub const NUMBER_FLOAT_SCIENTIFIC: KindId = KindId(134);
+pub const NUMBER_LEGACY_OCTAL: KindId = KindId(135);
+pub const NUMBER_DECIMAL: KindId = KindId(136);
+pub const NUMBER_BINARY: KindId = KindId(137);
+pub const NUMBER_OCTAL: KindId = KindId(138);
+pub const NUMBER_BIGINT_HEX: KindId = KindId(139);
+pub const NUMBER_BIGINT_BINARY: KindId = KindId(140);
+pub const NUMBER_BIGINT_OCTAL: KindId = KindId(141);
+pub const NUMBER_BIGINT_DECIMAL: KindId = KindId(142);
+pub const AMP_AMP: KindId = KindId(143);
+pub const PIPE_PIPE: KindId = KindId(144);
+pub const GT_GT: KindId = KindId(145);
+pub const GT_GT_GT: KindId = KindId(146);
+pub const LT_LT: KindId = KindId(147);
+pub const AMP: KindId = KindId(148);
+pub const CARET: KindId = KindId(149);
+pub const PIPE: KindId = KindId(150);
+pub const PERCENT: KindId = KindId(151);
+pub const STAR_STAR: KindId = KindId(152);
+pub const LT_EQ: KindId = KindId(153);
+pub const EQ_EQ: KindId = KindId(154);
+pub const EQ_EQ_EQ: KindId = KindId(155);
+pub const BANG_EQ: KindId = KindId(156);
+pub const BANG_EQ_EQ: KindId = KindId(157);
+pub const GT_EQ: KindId = KindId(158);
+pub const QMARK_QMARK: KindId = KindId(159);
+pub const GLOBAL_KEYWORD: KindId = KindId(160);
 pub const DQUOTE: KindId = KindId(161);
 pub const DQUOTE2: KindId = KindId(162);
 pub const SQUOTE: KindId = KindId(163);
@@ -404,19 +404,19 @@ pub const MAPPED_TYPE_READONLY_TOKEN: KindId = KindId(393);
 pub const MAPPED_TYPE_QUESTION_TOKEN: KindId = KindId(394);
 pub const MAPPED_TYPE: KindId = KindId(395);
 pub const _IDENTIFIER_NAME: KindId = KindId(396);
-pub const AMBIENT_DECLARATION_GLOBAL: KindId = KindId(397);
-pub const FOR_DECLARATION: KindId = KindId(398);
-pub const FOR_BINDING: KindId = KindId(399);
-pub const OBJECT_TYPE_CONTENT: KindId = KindId(400);
-pub const LITERAL_TYPE_NEGATIVE_NUMBER: KindId = KindId(401);
-pub const NUMBER_BIGINT: KindId = KindId(402);
-pub const BINARY_EXPRESSION_IN: KindId = KindId(403);
-pub const BINARY_EXPRESSION_DEFAULT: KindId = KindId(404);
-pub const _DEFAULT_CASE_LABEL: KindId = KindId(405);
-pub const _EMPTY_MEMBER: KindId = KindId(406);
-pub const CLASS_BODY_MEMBER_METHOD: KindId = KindId(407);
-pub const CLASS_BODY_MEMBER_METHOD_SIG: KindId = KindId(408);
-pub const CLASS_BODY_MEMBER_DECLARATION: KindId = KindId(409);
+pub const FOR_DECLARATION: KindId = KindId(397);
+pub const FOR_BINDING: KindId = KindId(398);
+pub const OBJECT_TYPE_CONTENT: KindId = KindId(399);
+pub const LITERAL_TYPE_NEGATIVE_NUMBER: KindId = KindId(400);
+pub const NUMBER_BIGINT: KindId = KindId(401);
+pub const BINARY_EXPRESSION_IN: KindId = KindId(402);
+pub const BINARY_EXPRESSION_DEFAULT: KindId = KindId(403);
+pub const _DEFAULT_CASE_LABEL: KindId = KindId(404);
+pub const _EMPTY_MEMBER: KindId = KindId(405);
+pub const CLASS_BODY_MEMBER_METHOD: KindId = KindId(406);
+pub const CLASS_BODY_MEMBER_METHOD_SIG: KindId = KindId(407);
+pub const CLASS_BODY_MEMBER_DECLARATION: KindId = KindId(408);
+pub const AMBIENT_DECLARATION_GLOBAL: KindId = KindId(409);
 pub const IMPORT_STATEMENT_CLAUSE_FROM: KindId = KindId(410);
 pub const YIELD_EXPRESSION_DELEGATE: KindId = KindId(411);
 pub const _OPTIONAL_CHAIN_MARKER: KindId = KindId(412);
@@ -542,9 +542,9 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(371), KindId(372), KindId(374), KindId(377), KindId(378), KindId(379), KindId(380), KindId(386), KindId(400), KindId(482), KindId(483)],
+    lists: &[KindId(371), KindId(372), KindId(374), KindId(377), KindId(378), KindId(379), KindId(380), KindId(386), KindId(399), KindId(482), KindId(483)],
     wrappers: &[],
-    units: &[KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(105), KindId(106), KindId(107), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(125), KindId(126), KindId(127), KindId(128), KindId(129), KindId(144), KindId(145), KindId(146), KindId(147), KindId(148), KindId(149), KindId(150), KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158), KindId(159), KindId(160), KindId(161), KindId(163), KindId(165), KindId(166), KindId(167), KindId(168), KindId(169), KindId(170), KindId(171), KindId(176), KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185), KindId(187), KindId(195), KindId(225), KindId(253), KindId(277), KindId(278), KindId(279), KindId(280), KindId(281), KindId(323), KindId(405), KindId(406), KindId(412), KindId(439), KindId(440), KindId(452), KindId(528)],
+    units: &[KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(29), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(65), KindId(66), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(72), KindId(73), KindId(74), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(90), KindId(91), KindId(92), KindId(93), KindId(94), KindId(95), KindId(96), KindId(97), KindId(98), KindId(99), KindId(100), KindId(101), KindId(105), KindId(106), KindId(107), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(124), KindId(125), KindId(126), KindId(127), KindId(128), KindId(143), KindId(144), KindId(145), KindId(146), KindId(147), KindId(148), KindId(149), KindId(150), KindId(151), KindId(152), KindId(153), KindId(154), KindId(155), KindId(156), KindId(157), KindId(158), KindId(159), KindId(160), KindId(161), KindId(163), KindId(165), KindId(166), KindId(167), KindId(168), KindId(169), KindId(170), KindId(171), KindId(176), KindId(178), KindId(179), KindId(180), KindId(181), KindId(182), KindId(183), KindId(184), KindId(185), KindId(187), KindId(195), KindId(225), KindId(253), KindId(277), KindId(278), KindId(279), KindId(280), KindId(281), KindId(323), KindId(404), KindId(405), KindId(412), KindId(439), KindId(440), KindId(452), KindId(528)],
     layout: &[],
     indent: KindId(184),
     dedent: KindId(185),
@@ -702,38 +702,38 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         126 => "{|", // "lbrace_pipe"
         127 => "|}", // "pipe_rbrace"
         128 => "of", // "of_keyword"
-        129 => "global", // "global_keyword"
-        130 => "comment_line", // "comment_line"
-        131 => "comment_block", // "comment_block"
-        132 => "number_hex", // "number_hex"
-        133 => "number_float_point", // "number_float_point"
-        134 => "number_float_leading_point", // "number_float_leading_point"
-        135 => "number_float_scientific", // "number_float_scientific"
-        136 => "number_legacy_octal", // "number_legacy_octal"
-        137 => "number_decimal", // "number_decimal"
-        138 => "number_binary", // "number_binary"
-        139 => "number_octal", // "number_octal"
-        140 => "number_bigint_hex", // "number_bigint_hex"
-        141 => "number_bigint_binary", // "number_bigint_binary"
-        142 => "number_bigint_octal", // "number_bigint_octal"
-        143 => "number_bigint_decimal", // "number_bigint_decimal"
-        144 => "&&", // "amp_amp"
-        145 => "||", // "pipe_pipe"
-        146 => ">>", // "gt_gt"
-        147 => ">>>", // "gt_gt_gt"
-        148 => "<<", // "lt_lt"
-        149 => "&", // "amp"
-        150 => "^", // "caret"
-        151 => "|", // "pipe"
-        152 => "%", // "percent"
-        153 => "**", // "star_star"
-        154 => "<=", // "lt_eq"
-        155 => "==", // "eq_eq"
-        156 => "===", // "eq_eq_eq"
-        157 => "!=", // "bang_eq"
-        158 => "!==", // "bang_eq_eq"
-        159 => ">=", // "gt_eq"
-        160 => "??", // "qmark_qmark"
+        129 => "comment_line", // "comment_line"
+        130 => "comment_block", // "comment_block"
+        131 => "number_hex", // "number_hex"
+        132 => "number_float_point", // "number_float_point"
+        133 => "number_float_leading_point", // "number_float_leading_point"
+        134 => "number_float_scientific", // "number_float_scientific"
+        135 => "number_legacy_octal", // "number_legacy_octal"
+        136 => "number_decimal", // "number_decimal"
+        137 => "number_binary", // "number_binary"
+        138 => "number_octal", // "number_octal"
+        139 => "number_bigint_hex", // "number_bigint_hex"
+        140 => "number_bigint_binary", // "number_bigint_binary"
+        141 => "number_bigint_octal", // "number_bigint_octal"
+        142 => "number_bigint_decimal", // "number_bigint_decimal"
+        143 => "&&", // "amp_amp"
+        144 => "||", // "pipe_pipe"
+        145 => ">>", // "gt_gt"
+        146 => ">>>", // "gt_gt_gt"
+        147 => "<<", // "lt_lt"
+        148 => "&", // "amp"
+        149 => "^", // "caret"
+        150 => "|", // "pipe"
+        151 => "%", // "percent"
+        152 => "**", // "star_star"
+        153 => "<=", // "lt_eq"
+        154 => "==", // "eq_eq"
+        155 => "===", // "eq_eq_eq"
+        156 => "!=", // "bang_eq"
+        157 => "!==", // "bang_eq_eq"
+        158 => ">=", // "gt_eq"
+        159 => "??", // "qmark_qmark"
+        160 => "global", // "global_keyword"
         161 => "\"", // "dquote"
         162 => "\"", // "dquote2"
         163 => "'", // "squote"
@@ -971,19 +971,19 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         394 => "mapped_type_question_token", // "mapped_type_question_token"
         395 => "mapped_type", // "mapped_type"
         396 => "_identifier_name", // "_identifier_name"
-        397 => "ambient_declaration_global", // "ambient_declaration_global"
-        398 => "for_declaration", // "for_declaration"
-        399 => "for_binding", // "for_binding"
-        400 => "object_type_content", // "object_type_content"
-        401 => "literal_type_negative_number", // "literal_type_negative_number"
-        402 => "number_bigint", // "number_bigint"
-        403 => "binary_expression_in", // "binary_expression_in"
-        404 => "binary_expression_default", // "binary_expression_default"
-        405 => "default_case_label", // "_default_case_label"
-        406 => "empty_member", // "_empty_member"
-        407 => "class_body_member_method", // "class_body_member_method"
-        408 => "class_body_member_method_sig", // "class_body_member_method_sig"
-        409 => "class_body_member_declaration", // "class_body_member_declaration"
+        397 => "for_declaration", // "for_declaration"
+        398 => "for_binding", // "for_binding"
+        399 => "object_type_content", // "object_type_content"
+        400 => "literal_type_negative_number", // "literal_type_negative_number"
+        401 => "number_bigint", // "number_bigint"
+        402 => "binary_expression_in", // "binary_expression_in"
+        403 => "binary_expression_default", // "binary_expression_default"
+        404 => "default_case_label", // "_default_case_label"
+        405 => "empty_member", // "_empty_member"
+        406 => "class_body_member_method", // "class_body_member_method"
+        407 => "class_body_member_method_sig", // "class_body_member_method_sig"
+        408 => "class_body_member_declaration", // "class_body_member_declaration"
+        409 => "ambient_declaration_global", // "ambient_declaration_global"
         410 => "import_statement_clause_from", // "import_statement_clause_from"
         411 => "yield_expression_delegate", // "yield_expression_delegate"
         412 => "optional_chain_marker", // "_optional_chain_marker"

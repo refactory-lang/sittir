@@ -23,6 +23,7 @@ export function anchored<T>(items: readonly T[], anchor: StepAnchor | undefined)
 	if (anchor === undefined) return items;
 	if (anchor === 'first') return items.slice(0, 1);
 	if (anchor === 'last') return items.slice(-1);
+	if (anchor === 'rest') return items.slice(1);
 	return items.length === 1 ? items : [];
 }
 

@@ -696,22 +696,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: modifier privateName spells text, a delimiter of a list in a slot or an unset preset"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.special: name has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "element.comparator.comparison.equal: arm 313 builds through its holder"
   },
   {
@@ -904,14 +888,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: modifier privateName spells text, a delimiter of a list in a slot or an unset preset"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.slice: a flattened container at expression"
   },
   {
@@ -1032,7 +1008,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.print: modifier suppressNewline spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "statement.print: modifier suppressNewline spells a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",

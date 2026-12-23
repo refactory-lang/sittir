@@ -12456,59 +12456,6 @@ function wrapMappedType$members$native(this: object) {
 	return hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree);
 }
 
-export function wrapAmbientDeclarationGlobal(
-	data: T.AmbientDeclarationGlobal,
-	tree: TreeHandle
-): T.AmbientDeclarationGlobal.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.AmbientDeclarationGlobal as const,
-		$with: undefined as unknown as object,
-		body: O.objectAmbientDeclarationGlobal$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapAmbientDeclarationGlobal$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { body: O.objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
-}
-function wrapAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.AmbientDeclarationGlobal;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.StatementBlock as const, optional: false, make: RAW.buildStatementBlock },
-						(v: NonNullable<T.AmbientDeclarationGlobal['_body']>) =>
-							wrapAmbientDeclarationGlobal(
-								{ ...$edited(data), _body: admitSlot(handle, TSKindId.AmbientDeclarationGlobal, 'body', v) },
-								tree
-							)
-					)
-				)
-			);
-	}
-	throw new Error(`ambient_declaration_global has no $with.${setter}`);
-}
-
 export function wrapForBinding(data: T.ForBinding, tree: TreeHandle): T.ForBinding.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -13861,6 +13808,59 @@ function wrapClassBodyMemberDeclaration$with(node: Held, setter: string, args: r
 			);
 	}
 	throw new Error(`class_body_member_declaration has no $with.${setter}`);
+}
+
+export function wrapAmbientDeclarationGlobal(
+	data: T.AmbientDeclarationGlobal,
+	tree: TreeHandle
+): T.AmbientDeclarationGlobal.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.AmbientDeclarationGlobal as const,
+		$with: undefined as unknown as object,
+		body: O.objectAmbientDeclarationGlobal$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapAmbientDeclarationGlobal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { body: O.objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
+}
+function wrapAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.AmbientDeclarationGlobal;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.StatementBlock as const, optional: false, make: RAW.buildStatementBlock },
+						(v: NonNullable<T.AmbientDeclarationGlobal['_body']>) =>
+							wrapAmbientDeclarationGlobal(
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.AmbientDeclarationGlobal, 'body', v) },
+								tree
+							)
+					)
+				)
+			);
+	}
+	throw new Error(`ambient_declaration_global has no $with.${setter}`);
 }
 
 export function wrapImportStatementClauseFrom(
@@ -26372,34 +26372,6 @@ function viewMappedType(data: RecordPosition, tree: TreeHandle): T.MappedType.Pa
 	return node as unknown as T.MappedType.Parsed;
 }
 
-function viewAmbientDeclarationGlobal$body(this: RecordHandle) {
-	return viewSlot<T.StatementBlock>(this, 2);
-}
-function viewAmbientDeclarationGlobal(data: RecordPosition, tree: TreeHandle): T.AmbientDeclarationGlobal.Parsed {
-	const node = {
-		$type: TSKindId.AmbientDeclarationGlobal as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		body: viewAmbientDeclarationGlobal$body,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
-}
-
 function viewForBinding$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2);
 }
@@ -27173,6 +27145,34 @@ function viewClassBodyMemberDeclaration(data: RecordPosition, tree: TreeHandle):
 	node.$with = { member: $with$member, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClassBodyMemberDeclaration.Parsed;
+}
+
+function viewAmbientDeclarationGlobal$body(this: RecordHandle) {
+	return viewSlot<T.StatementBlock>(this, 2);
+}
+function viewAmbientDeclarationGlobal(data: RecordPosition, tree: TreeHandle): T.AmbientDeclarationGlobal.Parsed {
+	const node = {
+		$type: TSKindId.AmbientDeclarationGlobal as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		body: viewAmbientDeclarationGlobal$body,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { body: $with$body, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.AmbientDeclarationGlobal.Parsed;
 }
 
 function viewImportStatementClauseFrom$importClause(this: RecordHandle) {
@@ -30652,8 +30652,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.MappedTypeQuestionToken]: (d, t) =>
 		wrapMappedTypeQuestionToken(d as unknown as T.MappedTypeQuestionToken, t),
 	[TSKindId.MappedType]: (d, t) => wrapMappedType(d as unknown as T.MappedType, t),
-	[TSKindId.AmbientDeclarationGlobal]: (d, t) =>
-		wrapAmbientDeclarationGlobal(d as unknown as T.AmbientDeclarationGlobal, t),
 	[TSKindId.ForBinding]: (d, t) => wrapForBinding(d as unknown as T.ForBinding, t),
 	[TSKindId.ObjectTypeContent]: (d, t) => wrapObjectTypeContent(d as unknown as T.ObjectTypeContent, t),
 	[TSKindId.CommentLine]: (d, t) => wrapCommentLine(d as unknown as T.CommentLine, t),
@@ -30680,6 +30678,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapClassBodyMemberMethodSig(d as unknown as T.ClassBodyMemberMethodSig, t),
 	[TSKindId.ClassBodyMemberDeclaration]: (d, t) =>
 		wrapClassBodyMemberDeclaration(d as unknown as T.ClassBodyMemberDeclaration, t),
+	[TSKindId.AmbientDeclarationGlobal]: (d, t) =>
+		wrapAmbientDeclarationGlobal(d as unknown as T.AmbientDeclarationGlobal, t),
 	[TSKindId.ImportStatementClauseFrom]: (d, t) =>
 		wrapImportStatementClauseFrom(d as unknown as T.ImportStatementClauseFrom, t),
 	[TSKindId.YieldExpressionDelegate]: (d, t) =>
@@ -30946,7 +30946,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.MappedTypeReadonlyToken]: viewMappedTypeReadonlyToken,
 	[TSKindId.MappedTypeQuestionToken]: viewMappedTypeQuestionToken,
 	[TSKindId.MappedType]: viewMappedType,
-	[TSKindId.AmbientDeclarationGlobal]: viewAmbientDeclarationGlobal,
 	[TSKindId.ForBinding]: viewForBinding,
 	[TSKindId.ObjectTypeContent]: viewObjectTypeContent,
 	[TSKindId.CommentLine]: viewCommentLine,
@@ -30968,6 +30967,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ClassBodyMemberMethod]: viewClassBodyMemberMethod,
 	[TSKindId.ClassBodyMemberMethodSig]: viewClassBodyMemberMethodSig,
 	[TSKindId.ClassBodyMemberDeclaration]: viewClassBodyMemberDeclaration,
+	[TSKindId.AmbientDeclarationGlobal]: viewAmbientDeclarationGlobal,
 	[TSKindId.ImportStatementClauseFrom]: viewImportStatementClauseFrom,
 	[TSKindId.YieldExpressionDelegate]: viewYieldExpressionDelegate,
 	[TSKindId.ImportSpecifierName]: viewImportSpecifierName,

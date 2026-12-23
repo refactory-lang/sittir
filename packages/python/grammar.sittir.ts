@@ -233,14 +233,13 @@ export default grammar(enrich(base), wire({
 		role($._newline, 'newline');
 		return prev ?? [];
 	},
-	inline: ($, previous) => [...(previous ?? []), $._except_clause_exception_as_optional1],
 
 	// See docs/python-grammar-sittir-glossary.md::renderAs
 	renderAs: ($) => ({
 		string_start: token(seq(field('prefix', optional(spellings(STRING_PREFIXES))), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
 		_string_content: alias(token.immediate(/[\s\S]+/), $.string_fragment),
 		escape_interpolation: token.immediate(/\{\{|\}\}/),
-		string_end: token.immediate(seq(field('content', /(?:\\[\s\S])*/), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
+		string_end: token.immediate(seq(field('content', /(?:\\[\s\S]\r?\n?)*/), field('quote', spellings(STRING_QUOTES, STRING_ESCAPE)))),
 		_indent: indent(),
 		_dedent: dedent()
 	}),
@@ -717,10 +716,6 @@ export default grammar(enrich(base), wire({
 		),
 		// See docs/python-grammar-sittir-glossary.md::list_splat_pattern
 		list_splat_pattern: reauthored('alias-shape', ($, original) => prec.dynamic(-1, original)),
-		except_clause_exception_as: vocabulary(($) =>
-			seq(field('value', $.expression), optional($._except_clause_exception_as_optional1))
-		),
-		_except_clause_exception_as_optional1: vocabulary(($) => seq('as', field('alias', $.expression))),
 
 		// See docs/python-grammar-sittir-glossary.md::string_content
 		string_content: reauthored('alias-shape', ($) =>

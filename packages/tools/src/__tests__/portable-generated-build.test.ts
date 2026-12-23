@@ -11,7 +11,13 @@ const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
 const STORAGES = ['object', 'arena'] as const;
 
-const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.accessor.getter', 'declaration.member.method.static'] };
+const INTERPRETER_REFUSES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+	python: {
+		'declaration.member.accessor.getter': "getter is spelled in its container's decorators",
+		'declaration.member.method': 'method_declaration has no slot decorators',
+		'declaration.member.method.static': "static is spelled in its container's decorators"
+	}
+};
 
 const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 593, typescript: 511 };
 
@@ -857,7 +863,7 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 				const missing = 'error' in built ? NOT_GENERATED.exec(built.error)?.[1] : undefined;
 				if ('text' in interpreted && missing !== undefined) {
 					if (counts) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
-				} else if ('error' in interpreted && (INTERPRETER_REFUSES[grammar] ?? []).includes(path)) rows.push(`${name}: ${path}`);
+				} else if ('error' in interpreted && interpreted.error.includes(INTERPRETER_REFUSES[grammar]?.[path] ?? '\0')) rows.push(`${name}: ${path}`);
 				else differences.push(`${name}: ${path}: interpreter ${JSON.stringify(interpreted)}, generated ${JSON.stringify(built)}`);
 			}
 		}

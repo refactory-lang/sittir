@@ -18,7 +18,7 @@ import type { Body } from '@sittir/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface } from './surface.ts';
 import { emitPortableTyped, type PortableTypedOutput } from './typed.ts';
-import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE, type ScalarInput } from './grammar-map.ts';
+import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import { readsEmptyWhenAbsent } from '@sittir/common/engine';
@@ -51,7 +51,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			kind,
 			slots: routes.slots.get(kind) ?? [],
 			claimModifiers: (routes.readEntries.get(kind) ?? []).flatMap((entry) =>
-				entry.claim.modifier === undefined ? [] : [{ modifier: entry.claim.modifier, test: readTest(entry), placed: entry.claim.within.length > 0 }]
+				entry.claim.modifier === undefined ? [] : [{ modifier: entry.claim.modifier, test: readTest({ ...entry, guards: undefined }), placed: entry.claim.within.length > 0 }]
 			),
 			subjectOf: slotSubjectOf(nodeMap),
 			presenceOf: presenceKeywordOf(nodeMap),
@@ -109,7 +109,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			node: grammarNodeTypeName(nodeMap.name),
 			imports: { vocabulary: VOCABULARY_MODULE, builders: moduleSpecifier(PORTABLE_BUILD_FILE, 'ir-strict.ts'), map: moduleSpecifier(PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE), utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: moduleSpecifier(PORTABLE_BUILD_FILE, 'types.ts'), internal: moduleSpecifier(PORTABLE_BUILD_FILE, 'types-internal.ts'), surface: '@sittir/types' },
 			table: build.table,
-			slots: emitSlotsOf(typed.slots, scalarInputsOf(build.table), (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
+			slots: emitSlotsOf(typed.slots, typed.exact, build.table, (path, slot) => input.vocabulary.slots(path).get(slot)?.optional === true),
 			viewed: typed.reads.viewed,
 			textPaths: typed.reads.textPaths,
 			textInputs: typed.textInputs,
@@ -170,12 +170,20 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 }
 
 function emitSlotsOf(
+	mapped: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>,
 	exact: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>,
-	scalars: ReadonlyMap<string, readonly ScalarInput[]>,
+	table: PortableBuildTable,
 	optional: (path: string, slot: string) => boolean
 ): PortableEmitInput<PortableBuildTable>['slots'] {
+	const scalars = scalarInputsOf(table);
+	const routed = new Map(mapped);
+	for (const [path, row] of Object.entries(table.paths))
+		for (const { name } of row.arms.flatMap((arm) => arm.slots)) {
+			const set = exact.get(path)?.get(name);
+			if (set !== undefined && routed.get(path)?.has(name) !== true) routed.set(path, new Map(routed.get(path)).set(name, set));
+		}
 	return Object.fromEntries(
-		[...exact].map(([path, slots]) => [
+		[...routed].map(([path, slots]) => [
 			path,
 			Object.fromEntries([...slots].map(([slot, set]): [string, PortableEmitSlot] => [
 				slot,

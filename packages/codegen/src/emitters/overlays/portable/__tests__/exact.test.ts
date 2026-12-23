@@ -3,6 +3,7 @@ import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableTypedInput } from '../typed.ts';
 import { tmpdir } from 'node:os';
+import { SHARED_HOOK_MS } from './shared-generated.ts';
 
 const typedInputs = new Map<string, PortableTypedInput>();
 
@@ -17,7 +18,7 @@ let python: ExactSlots;
 beforeAll(async () => {
 	exact = await exactOf('rust');
 	python = await exactOf('python');
-}, 240_000);
+}, SHARED_HOOK_MS);
 
 const setIn = (slots: ExactSlots, path: string, slot: string) => {
 	const set = slots.get(path)?.get(slot);
@@ -33,10 +34,17 @@ const reasonsAt = (slots: ExactSlots, path: string, slot: string, kind: string):
 	return arm.reasons;
 };
 
-const exactOf = async (grammar: string): Promise<ExactSlots> => {
-	const generated = await generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` });
-	if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
-	return generated.portableTyped.exact;
+const exacts = new Map<string, Promise<ExactSlots>>();
+
+const exactOf = (grammar: string): Promise<ExactSlots> => {
+	const held = exacts.get(grammar);
+	if (held !== undefined) return held;
+	const made = generate({ grammar, outputDir: `${tmpdir()}/sittir-portable-exact-${grammar}/src` }).then((generated) => {
+		if (generated.portableTyped === undefined) throw new Error(`${grammar} emitted no typed module`);
+		return generated.portableTyped.exact;
+	});
+	exacts.set(grammar, made);
+	return made;
 };
 
 describe('exactSlotsOf', () => {
@@ -99,7 +107,7 @@ describe('exactSlotsOf, python', () => {
 
 	beforeAll(async () => {
 		python = await exactOf('python');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it("gives no preset reason to a name its read entry tests with eq: __init__ reads as a constructor", () => {
 		expect(setIn(python, 'statement.block', 'statements').raw.map((arm) => arm.kind)).not.toContain('method_declaration');
@@ -125,7 +133,7 @@ describe('exactSlotsOf, typescript', () => {
 
 	beforeAll(async () => {
 		typescript = await exactOf('typescript');
-	}, 120_000);
+	}, SHARED_HOOK_MS);
 
 	it('gives no preset reason to a keyword its read entry pins: let or const, export default', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);

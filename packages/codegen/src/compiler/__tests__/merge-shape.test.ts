@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '@sittir/model/rule';
-import { foldDifference, layoutOf, leadsDiffer, mergeDifference, slotKindsInLayout, type MergeShape } from '../merge-shape.ts';
+import { copyDifference, foldDifference, layoutOf, mergeDifference, slotKindsInLayout, type MergeShape } from '../merge-shape.ts';
 
 const slot = (name: string, required = true, multiple = false, minimum?: 2) => ({ name, required, multiple, ...(minimum === undefined ? {} : { minimum }) });
 const shape = (kind: string, slots: ReturnType<typeof slot>[], extra: Partial<MergeShape> = {}): MergeShape => ({ kind, slots, ...extra });
@@ -40,8 +40,6 @@ describe('mergeDifference', () => {
 		it('agrees when both lists hold the same kinds, since a fold writes the separator for one item', () => {
 			const prefix = shape('prefix', items, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] });
 			expect(mergeDifference(bare, prefix)).toBeUndefined();
-			expect(leadsDiffer(bare, prefix)).toBe(true);
-			expect(leadsDiffer(bare, bare)).toBe(false);
 		});
 
 		it('differs when the list without the separator takes one item, or the list led by it needs two, since a fold tells the two apart by one item', () => {
@@ -88,6 +86,24 @@ describe('mergeDifference', () => {
 	});
 });
 
+describe('copyDifference', () => {
+	const list = (modes: Readonly<Record<string, string>> = {}) => ({ slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: '|' }, ...modes });
+	const items = [slot('items', true, true)];
+	const twoItems = [slot('items', true, true, 2)];
+
+	it('names the counts where one list needs two items and the other takes one, which a merge does not compare', () => {
+		const [source, copy] = [shape('source', items, { template: list() }), shape('copy', twoItems, { template: list() })];
+		expect(copyDifference(source, copy)).toBe("'source' has slot 'items' (required, several) where 'copy' has slot 'items' (required, two or more)");
+		expect(mergeDifference(source, copy)).toBeUndefined();
+	});
+
+	it('refuses a lead the source does not write, which a merge may take, since a copy is written by its source template', () => {
+		const [source, copy] = [shape('source', items, { template: list(), slotKinds: [['type']] }), shape('copy', items, { template: list({ leading: 'mandatory' }), slotKinds: [['type']] })];
+		expect(copyDifference(source, copy)).toBe("'source' and 'copy' have different templates");
+		expect(copyDifference(source, source)).toBeUndefined();
+	});
+});
+
 describe('layoutOf', () => {
 	const separated = (name: string, fieldName?: string) =>
 		({ type: 'SYMBOL', name, multiplicity: 'array', separator: { value: { type: 'STRING', value: ';' } }, ...(fieldName === undefined ? {} : { fieldName }) }) as unknown as RenderRule;
@@ -95,6 +111,23 @@ describe('layoutOf', () => {
 	it("keeps a separated element's kind and multiplicity beside its separator, so lists of different elements differ", () => {
 		expect(layoutOf(separated('var_spec'))).toEqual({ SYMBOL: 'var_spec', multiplicity: 'array', separator: { STRING: ';' } });
 		expect(layoutOf(separated('var_spec'))).not.toEqual(layoutOf(separated('const_spec')));
+	});
+
+	it('lays out a choice whose arms each write one slot alone as that slot, holding what any arm holds', () => {
+		const arm = (fieldName: string, multiplicity?: string, value = ';') => ({ type: 'SYMBOL', name: 'x', fieldName, ...(multiplicity === undefined ? {} : { multiplicity, separator: { value: { type: 'STRING', value } } }) });
+		const choice = (...members: unknown[]) => layoutOf({ type: 'CHOICE', members } as unknown as RenderRule);
+		const list = { slot: 'items', multiplicity: 'nonEmptyArray', separator: { STRING: ';' } };
+		expect(choice(arm('items', 'nonEmptyArray'), arm('items'))).toEqual(list);
+		expect(choice(arm('items'), arm('items', 'array'))).toEqual({ ...list, multiplicity: 'array' });
+		expect(choice(arm('items'), arm('items'))).toEqual({ slot: 'items', multiplicity: 'one' });
+		expect(choice(arm('items', 'nonEmptyArray'), arm('items', 'nonEmptyArray', ','))).toEqual({ CHOICE: [list, { ...list, separator: { STRING: ',' } }] });
+		expect(choice(arm('items', 'nonEmptyArray'), arm('others'))).toEqual({ CHOICE: [list, { slot: 'others', multiplicity: 'one' }] });
+	});
+
+	it('says how a separator stands at the edges of a list, since that changes what a lone item is written with', () => {
+		const flanked = (flank: object) => layoutOf({ type: 'SYMBOL', name: 'x', fieldName: 'items', multiplicity: 'array', separator: { value: { type: 'STRING', value: ',' }, ...flank } } as unknown as RenderRule);
+		expect(flanked({ trailing: 'optional', terminated: true })).toEqual({ slot: 'items', multiplicity: 'array', separator: { STRING: ',' }, trailing: 'optional', terminated: true });
+		expect(flanked({ leading: 'mandatory' })).not.toEqual(flanked({}));
 	});
 
 	it('lays out a separated field by its slot name and multiplicity, with its separator', () => {

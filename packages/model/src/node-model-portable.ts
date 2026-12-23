@@ -1,4 +1,5 @@
-import type { PortableCondition, PortableMountCall, StepAnchor } from '@sittir/types';
+import type { PortableCondition, PortableMountCall } from '@sittir/types';
+import type { StepAnchor } from '@sittir/types/portable-build';
 import type { Delimiter } from './delimiter.ts';
 import type { NodeModelSlot } from './node-model.ts';
 

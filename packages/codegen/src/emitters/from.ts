@@ -24,12 +24,12 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { finalSeatOf, DELIMITER_IMPORT, LIST_ROW_TYPES, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsText, heldNodeCast, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { refineDefaultOf } from './refine-emit.ts';
@@ -143,7 +143,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, memberStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -160,7 +160,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -555,9 +555,9 @@ function emitBranchFrom(
 			});
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
-		const row = refusingParam('input', `T.${spreadNode.typeName}.LooseArgs`, { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const row = refusingParam('input', heldArgumentsText(nodeStorage.soleSlot!, spreadNode, 'LooseArgs', nodeMap, kindEntries), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
 		const prelude = [
-			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>)));`,
+			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
 		declare =
@@ -1182,15 +1182,17 @@ function storedFieldCall(
 		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap), site);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
-	const coercion = slotStorageCoercion(field as AssembledNonterminal, nodeMap, kindEntries, true, storageInfo);
+	const coercion =
+		storageInfo.kind === 'kindEnum' && !storageInfo.spelled
+			? { helper: 'memberStorage', args: `, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)}`, typed: true }
+			: slotStorageCoercion(field as AssembledNonterminal, nodeMap, kindEntries, true, storageInfo);
 	const tokenIds = takesNumber([...leafKinds, ...branchKinds], nodeMap) ? [] : altKindDiscriminants(tokenKinds, field.values, nodeMap, kindEntries);
 	const stored = `[${[...new Set([...kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries), ...tokenIds])].join(', ')}]`;
-	const resolved =
-		storageInfo.kind === 'kindEnum'
+	const resolved = fieldMultiple
+		? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
+		: storageInfo.kind === 'kindEnum'
 			? `_resolveKindEnumScalar(${prop}, () => ${baseCall})`
-			: fieldMultiple
-				? `_resolveKindEnumItems(${prop}, ${stored}, (_v) => ${callFor('_v')})`
-				: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
+			: `_resolveKindEnum(${prop}, ${stored}, () => ${baseCall})`;
 	const storedKind =
 		storageInfo.kind === 'kindEnum' && !fieldMultiple ? kindEnumMemberDiscriminants(field as AssembledNonterminal, nodeMap, kindEntries).join(' | ') : undefined;
 	return storageCallExpr(resolved, coercion, fieldMultiple, storedKind, fieldMultiple && hasOptionalElements(field));
@@ -1356,7 +1358,8 @@ function emitBareRoutingTables(
 	const idOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const idStored: number[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		if (storageNodeOf(node).storage !== 'kindId') continue;
+		const stored = storageNodeOf(node);
+		if (stored.storage !== 'kindId' || stored instanceof AssembledEnum) continue;
 		const id = idOf(kind);
 		if (id !== undefined) idStored.push(id);
 	}
@@ -1371,6 +1374,9 @@ function emitBareRoutingTables(
 		const names = node.bareAccepts;
 		if (names === undefined) continue;
 		const ids = [...names].flatMap((name) => {
+			const held = nodeMap.nodes.get(name);
+			const storage = held === undefined ? undefined : storageNodeOf(held);
+			if (storage instanceof AssembledEnum) return [...storage.resolvedKindIds];
 			const id = idOf(name);
 			return id === undefined ? [] : [id];
 		});
@@ -2047,6 +2053,6 @@ export class FromEmitter implements CodegenEmitter<string> {
 			}
 			return [l];
 		});
-		return pruneUnusedImports(pruned, ['Delimiter', 'describeValue', 'listStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]).join('\n');
+		return pruneUnusedImports(pruned, ['Delimiter', 'describeValue', 'listStorage', 'memberStorage', 'numberRefusal', 'withOptions', ...TYPES_IMPORT_OPTIONAL]).join('\n');
 	}
 }

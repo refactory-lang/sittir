@@ -39,16 +39,6 @@ The callback returns `prev` directly rather than spreading it alongside the
 list, so a spread would emit every token twice and the generated `parser.c`
 would fail to compile.
 
-### `inline` (`packages/python/grammar.sittir.ts:69`)
-
-```text
-			// EXPERIMENT (see `_except_clause_as` in `rules`). The real fix is enrich
-			// auto-hoisting inline-safe groups nested inside variant arms — FOLLOWUP.
-			// Inline the hoisted group into tree-sitter so the `as_pattern` LR overlap
-			// dissolves exactly as the base grammar resolves it (no extra conflict
-			// needed — the `as` is inline in `_except_clause_as` at parse time).
-```
-
 ### `expression_statement` (`packages/python/grammar.sittir.ts:88`)
 
 ```text
@@ -287,19 +277,6 @@ every keyword reservation outside the context.
 				// unwrapped, and $fields only has left/right. The spec-008-US7
 				// regression test (python type_alias_statement collision)
 				// assumes the wrapped form.
-```
-
-### `_except_clause_as` (`packages/python/grammar.sittir.ts:397`)
-
-```text
-				// EXPERIMENT (manual; real fix = enrich should auto-hoist an inline-safe
-				// group nested inside a variant arm). The `except_clause` polymorph split
-				// auto-creates `_except_clause_as` = seq(value, optional(seq('as', alias)));
-				// enrich does NOT recurse into the variant arm to hoist the inner
-				// inline-safe group, so the emitter leaks `as` ungated
-				// (`except E:` -> `except E as:`). Redefine it with the inner group
-				// explicitly hoisted to `_except_clause_as_optional1` so the emitter
-				// inline+gates the `as`.
 ```
 
 ### `parameters` (`packages/python/grammar.sittir.ts:408`)

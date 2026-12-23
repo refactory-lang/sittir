@@ -154,7 +154,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly mappedTypeReadonlyToken: Builders['buildMappedTypeReadonlyToken'];
 	readonly mappedTypeQuestionToken: Builders['buildMappedTypeQuestionToken'];
 	readonly mappedType: Builders['buildMappedType'];
-	readonly ambientDeclarationGlobal: Builders['buildAmbientDeclarationGlobal'];
 	readonly forBinding: Builders['buildForBinding'];
 	readonly objectTypeContent: Builders['buildObjectTypeContent'];
 	readonly numberHex: Builders['buildNumberHex'];
@@ -1499,7 +1498,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		mappedTypeReadonlyToken: $at('buildMappedTypeReadonlyToken'),
 		mappedTypeQuestionToken: $at('buildMappedTypeQuestionToken'),
 		mappedType: $at('buildMappedType'),
-		ambientDeclarationGlobal: $at('buildAmbientDeclarationGlobal'),
 		forBinding: $at('buildForBinding'),
 		objectTypeContent: $at('buildObjectTypeContent'),
 		numberHex: $at('buildNumberHex'),

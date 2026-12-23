@@ -313,7 +313,7 @@ What the mirror is:
 The user's answers on the census (2026-12-03):
 - **`identifier` and `literal` keep their aliases.** Each belongs to no level, and the compilers reuse the host's node: tsc's `LiteralType` wraps the expression literal, and syn's `Pat::Lit` holds an `Expr::Lit`. So `type.identifier`, `type.literal`, `pattern.identifier` and `pattern.literal` are the base's aliases (§4.5), and typescript's `literal_type` is a container.
 - **A kind with no host construct sits directly beneath its root,** as the sub-grammar's own level: `type.dynamic`, `type.abstract`, `type.bounded`, `type.predicate`, `type.receiver` (tsc's `ThisType`), `type.template` (tsc's `TemplateLiteralType`), go's `type.channel`, `pattern.wildcard`, `macro.token_tree`, `macro.group` and `macro.repetition`.
-- **`type.primitive` follows each compiler.** A keyword type, typescript's `number` or java's `int`, stays `type.primitive.*` beneath the root. A predeclared name, rust's `i32` or go's `int`, reads as `identifier`, since syn and go/ast read a name there and the name can be shadowed.
+- **A built-in primitive type is claimed as `type.primitive.*` in every language that has one** (the user, 2026-12-22: "We want to claim these in bindings - if for no other reason than to normalization"). That covers a keyword type, typescript's `string` or java's `int`, and a predeclared name in a type position, rust's `i32` or go's `int32`. It replaces the 2026-12-03 rule that a predeclared name reads as `identifier`. In a type position a redefined name is misread, which the user accepted. A declaration or a value of that name reads as `identifier`. Python's `str`, `bool`, `int` and `float` are claimed in an annotation too, and every union there reads as `type.union` (the user, 2026-12-22, "Primitives, and all unions as types"). CPython reads any annotation as an ordinary expression, so this follows what an annotation means, as the generic and nullable types already do.
 - **A union, an intersection and an or-pattern** are the kinds `type.expression.binary.logical.or` and `.and` (`{types}`) and `pattern.expression.binary.logical.or` (`{patterns}`), named for their meaning. `type.union`, `type.intersection` and `pattern.or` are aliases of them beneath the same roots (the user: "Kind at binary.logical, alias"). An alias inside one sub-grammar crosses no boundary (rule 2), and it may take the construct's own word rather than its target's last segment (§3.2). Every language's or-pattern holds its alternatives in that one list, as rustc, syn and `ast` do, and a union its types, as tsc does; a leading `|` is never a member (the user, 2026-12-12: "One list, `patterns`"). How the bar is kept is the grammar's: rust's or-pattern holds it as a preference over the list, and typescript's union and intersection fold their forms into one kind, whose template writes the bar only when the list holds one member, as a one-member union needs (the user, 2026-12-19: "Lead token for one item"). Either way a portable read states only the members, and a portable build of two or more writes no bar. A lone leading bar follows the compiler: rust's `| A` reads as `A`, since rustc drops the bar, and typescript's `| B` as a one-member union, since tsc keeps one.
 - **A pointer type mirrors the expression that makes its value.** Rust's `*const T` is `type.expression.reference.raw{type}`, mirroring `&raw const x`, and `*mut T` sets `writable`, a raw pointer's mutability (§3.3). Go's `*T` is `type.expression.reference{type}`, since Go's `&x` is a plain `expression.reference` and go/ast has one pointer kind. A pointer type and a dereference mean opposite things, so neither is `unary.deref`.
 - **A function type is `type.expression.function`**, and a qualified path type (`<T as Tr>::Item`) is `type.expression.member`.
@@ -380,6 +380,7 @@ The segment a bare binding declares is a fact of its holder's path, which the re
 | export namespace | `declaration.export.namespace` | `name` | `name`, among the module's exports | the source module |
 
 A statement that is itself one binding is a declaration by the same rule:
+- `declaration.import` is itself a kind, which each form refines, so `is.declaration.import` holds for every binding an import declares (the user, 2026-12-22). A wildcard declares no name, so it stays outside, at `clause.import.wildcard`. `declaration.export` becomes one the same way when the exports move. Each form's bound name keeps its `import` or `export` (`specifier_import_declaration`), approved with it;
 - `declaration.import.package` is rust's `extern crate` (an item in rustc; `crate` is rust's synonym of `package`), with `{module, name?}`;
 - `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`, two forms of one kind in the grammar as in tsc, so either may be exported. Only the first may be type-only (TS1392).
 
@@ -720,6 +721,37 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
   - No grammar has a rule for the member kind-set: rust's trait and impl lists reuse the module's `_declaration_statement`, typescript's class body spells its members in place, and python's class body is a block. A grammar gains `_member_declaration` where its layer writes the rule, which is where rust's trait and impl lists are narrowed to what rustc accepts.
   - How a slot's own rule references its kind-set's rule is the rule library's.
 
+#### Declarations and reference-bearing slots
+
+**Project amendment · 2026-12-22.** The vocabulary owns the declaration and slot facts used for symbol resolution. A declaration path specifies where it introduces names, their namespaces, scope, visibility and repetition rules. The holding slot says whether a name there is a declaration, a use or something else. Follow its role through transparent wrappers and qualified names. The [resolver](2026-12-10-portable-resolver-design.md#the-facts) defines what these facts mean for lookup.
+
+**Use the existing vocabulary.** The base declares shared roles. The feature that introduces a form declares its differences. A refinement can narrow an inherited slot. As in §3.4, a parent admits the alternatives of its children. A portable author can use `Contract<F>` before choosing a language. The grammar map narrows the forms and syntax it realizes. Its bindings supply routes. Neither a second hierarchy of semantic kinds nor a per-language table of targets is required.
+
+**Give the slot a target kind-set.** In `Slot<G, P, M, Syntax, Target = never>`, `Syntax` describes what a concrete reader sees and a printer can emit. `Target` names the declarations a direct symbolic use can denote. The four-argument form from §3.4 keeps its meaning. A syntax override can narrow an expression to an identifier while preserving the admissible declaration kinds.
+
+For example, a call restricted to direct function targets alongside ordinary expressions could use this type.
+
+```ts
+type Callee<G extends GrammarMap> = Slot<
+  G, 'expression.call', 'callee',
+  V.Expression.Any<G>,
+  V.Declaration.Function.Any<G>
+>
+```
+
+The general call admits other value bindings too. Use the existing vocabulary kind-sets and compose the target set just as for other slot types. Neither type argument needs to name a project API. A declaration’s own `name` and a noncomputed property key gain no target merely because they admit identifier syntax.
+
+| Position | What the type can say |
+| --- | --- |
+| `expression.call.callee` | A direct reference to a function preserves its function kind. A parameter or variable can also supply a value in a call. The expression arm still admits `obj.m` and `getFn()`. |
+| `expression.call.macro.callee` | The macro feature narrows the inherited slot to a name and the target to a macro. The form selects the macro namespace. |
+| `argument.named.parameter` | The named argument feature restricts a direct target to a parameter. Establishing which parameter it denotes can require knowledge of the callee. |
+
+The [slot census](../plans/2026-12-03-vocabulary-compiler-names.md#d-a-slots-name-says-its-role-the-user-2026-12-10) supplies the examples. The December 14 ruling above supersedes D3's proposed spelling for the macro slot. A role name documents intent. The type carries the constraint. The holding slot and active form determine the namespace of each occurrence. Check it against the binding’s available namespaces. Import and export forms may carry several or narrow them explicitly.
+
+**Read both arguments before reducing the slot.** The vocabulary reader must distinguish declaration kinds in `Target` from concrete kinds in `Syntax`. An ordinary map can erase `Target`, so inferring it later from a concrete read loses the contract. Check syntax overrides with the existing `Fits` rules. Check target refinements against the parent alternatives separately. For a chosen path and form, compose features and apply slot restrictions before projecting each element. A disabled slot stays disabled. An empty target set contributes no reference arm. Preserve requiredness and list shape. Keep the existing route-gap policy of §4.4. A missing route cannot authorize a project use.
+
+Ordinary reads and builds retain their syntax types. Only the [project projection](2026-12-22-project-context-design.md#typed-references) wraps an admitted target set as `RefTo<Target>` alongside syntax. For a project-bound declaration with a single target, derive its read-only `$reference` field from the declaration facts. Its type is `RefTo<Kind>` for the particular declaration kind. The field is outside the grammar’s slots, child walk and text storage. Generate project input and read types, runtime checks and native resolver roles from the same declarations. Reject contradictory facts and malformed routes during generation. The project owns the particular binding and its lifetime. No concrete kind, serialized field or parallel schema in `@sittir/model` is added.
 ## 5. The map
 
 The map is what the generator makes of a grammar's bindings and its slot model. It is generated with the grammar package, like its factories, and never hand-edited.

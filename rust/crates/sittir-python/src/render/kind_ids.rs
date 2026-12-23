@@ -290,21 +290,21 @@ pub const TYPE_PARAMS_ITEMS: KindId = KindId(279);
 pub const _TUPLE_PATTERN_ELEMENTS: KindId = KindId(280);
 pub const CASE_PATTERN_LIST: KindId = KindId(281);
 pub const _TUPLE_ELEMENTS: KindId = KindId(282);
-pub const EXCEPT_CLAUSE_EXCEPTION_AS: KindId = KindId(283);
-pub const CASE_TUPLE_PATTERN_ELEMENTS: KindId = KindId(284);
-pub const _PRINT_ARGUMENTS: KindId = KindId(285);
-pub const _PRINT_CHEVRON_ARGUMENTS: KindId = KindId(286);
-pub const PRINT_STATEMENT_CHEVRON: KindId = KindId(287);
-pub const PRINT_STATEMENT_PLAIN: KindId = KindId(288);
-pub const _WILDCARD_PATTERN: KindId = KindId(289);
-pub const CLASS_PATTERN_ARGUMENTS: KindId = KindId(290);
-pub const COMPREHENSION_CLAUSES: KindId = KindId(291);
-pub const INTEGER_HEX: KindId = KindId(292);
-pub const INTEGER_OCTAL: KindId = KindId(293);
-pub const INTEGER_BINARY: KindId = KindId(294);
-pub const INTEGER_LEGACY_OCTAL: KindId = KindId(295);
-pub const INTEGER_DECIMAL: KindId = KindId(296);
-pub const SIMPLE_PATTERN_NEGATIVE: KindId = KindId(297);
+pub const CASE_TUPLE_PATTERN_ELEMENTS: KindId = KindId(283);
+pub const _PRINT_ARGUMENTS: KindId = KindId(284);
+pub const _PRINT_CHEVRON_ARGUMENTS: KindId = KindId(285);
+pub const PRINT_STATEMENT_CHEVRON: KindId = KindId(286);
+pub const PRINT_STATEMENT_PLAIN: KindId = KindId(287);
+pub const _WILDCARD_PATTERN: KindId = KindId(288);
+pub const CLASS_PATTERN_ARGUMENTS: KindId = KindId(289);
+pub const COMPREHENSION_CLAUSES: KindId = KindId(290);
+pub const INTEGER_HEX: KindId = KindId(291);
+pub const INTEGER_OCTAL: KindId = KindId(292);
+pub const INTEGER_BINARY: KindId = KindId(293);
+pub const INTEGER_LEGACY_OCTAL: KindId = KindId(294);
+pub const INTEGER_DECIMAL: KindId = KindId(295);
+pub const SIMPLE_PATTERN_NEGATIVE: KindId = KindId(296);
+pub const EXCEPT_CLAUSE_EXCEPTION_AS: KindId = KindId(297);
 pub const EXCEPT_CLAUSE_EXCEPTION_LIST: KindId = KindId(298);
 pub const EXCEPT_CLAUSE_EXCEPTION: KindId = KindId(299);
 pub const _PARENTHESIZED_IMPORT_LIST: KindId = KindId(300);
@@ -389,9 +389,9 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(279), KindId(280), KindId(281), KindId(282), KindId(284), KindId(285), KindId(286), KindId(290), KindId(306), KindId(307), KindId(326)],
+    lists: &[KindId(141), KindId(186), KindId(197), KindId(198), KindId(222), KindId(222), KindId(247), KindId(264), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(279), KindId(280), KindId(281), KindId(282), KindId(283), KindId(284), KindId(285), KindId(289), KindId(306), KindId(307), KindId(326)],
     wrappers: &[],
-    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(215), KindId(216), KindId(257), KindId(262), KindId(263), KindId(289)],
+    units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(215), KindId(216), KindId(257), KindId(262), KindId(263), KindId(288)],
     layout: &[KindId(111), KindId(112)],
     indent: KindId(122),
     dedent: KindId(123),
@@ -702,21 +702,21 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         280 => "tuple_pattern_elements", // "_tuple_pattern_elements"
         281 => "bare_tuple_pattern", // "case_pattern_list"
         282 => "tuple_elements", // "_tuple_elements"
-        283 => "except_clause_exception_as", // "except_clause_exception_as"
-        284 => "case_tuple_pattern_elements", // "case_tuple_pattern_elements"
-        285 => "print_arguments", // "_print_arguments"
-        286 => "print_chevron_arguments", // "_print_chevron_arguments"
-        287 => "print_statement_chevron", // "print_statement_chevron"
-        288 => "print_statement_plain", // "print_statement_plain"
-        289 => "wildcard_pattern", // "_wildcard_pattern"
-        290 => "class_pattern_arguments", // "class_pattern_arguments"
-        291 => "comprehension_clauses", // "comprehension_clauses"
-        292 => "integer_hex", // "integer_hex"
-        293 => "integer_octal", // "integer_octal"
-        294 => "integer_binary", // "integer_binary"
-        295 => "integer_legacy_octal", // "integer_legacy_octal"
-        296 => "integer_decimal", // "integer_decimal"
-        297 => "simple_pattern_negative", // "simple_pattern_negative"
+        283 => "case_tuple_pattern_elements", // "case_tuple_pattern_elements"
+        284 => "print_arguments", // "_print_arguments"
+        285 => "print_chevron_arguments", // "_print_chevron_arguments"
+        286 => "print_statement_chevron", // "print_statement_chevron"
+        287 => "print_statement_plain", // "print_statement_plain"
+        288 => "wildcard_pattern", // "_wildcard_pattern"
+        289 => "class_pattern_arguments", // "class_pattern_arguments"
+        290 => "comprehension_clauses", // "comprehension_clauses"
+        291 => "integer_hex", // "integer_hex"
+        292 => "integer_octal", // "integer_octal"
+        293 => "integer_binary", // "integer_binary"
+        294 => "integer_legacy_octal", // "integer_legacy_octal"
+        295 => "integer_decimal", // "integer_decimal"
+        296 => "simple_pattern_negative", // "simple_pattern_negative"
+        297 => "except_clause_exception_as", // "except_clause_exception_as"
         298 => "except_clause_exception_list", // "except_clause_exception_list"
         299 => "except_clause_exception", // "except_clause_exception"
         300 => "parenthesized_import_list", // "_parenthesized_import_list"

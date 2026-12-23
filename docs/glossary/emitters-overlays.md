@@ -254,7 +254,7 @@ Whether a flag plan always holds: `and` over no plans.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::ClaimModifier`
 
-A claim that declares a flag (`ClaimFact.flag`), as `flagPlansOf` reads it: the flag, its entry's read test, and whether the entry is placed under other kinds.
+A claim that declares a flag (`ClaimFact.modifier`), as `flagPlansOf` reads it: the flag, its entry's read test, and whether the entry is placed under other kinds.
 
 ### `packages/codegen/src/emitters/overlays/portable/index.ts::emitPortable`
 
@@ -463,7 +463,7 @@ The pinned builders' single-quoted string of `text`: a backslash, a quote, a new
 
 ### `packages/codegen/src/emitters/pinned/code.ts::codeKit`
 
-The syntax helpers every emitter that writes a module through the pinned builders shares, over the builders it is given (`pinnedGapsOf` of the pinned engine's): identifiers, member and call expressions, a builder reference under `b`, strings (`stringOf`), numbers, object literals with quoted keys only where a key is no identifier, binary, typeof and ternary expressions, `return`, blocks, `if`, `const` declarations, generic, union and `ReturnType` types, single-parameter arrow functions, `?? []` lists, `$flags` tests, one-member object types, `throw new Error`, and a value's kind (`number` or its `$type`). Each writes exactly the node its name says, so two emitters writing the same construct write the same text. Helpers that read an emitter's own input (a path's input type, the `uses` record) stay in that emitter.
+The syntax helpers every emitter that writes a module through the pinned builders shares, over the builders it is given (`pinnedGapsOf` of the pinned engine's): identifiers, member and call expressions, a builder reference under `b`, strings (`stringOf`), numbers, object literals with quoted keys only where a key is no identifier, binary, typeof and ternary expressions, `return`, blocks, `if`, `const` declarations, generic, union and `ReturnType` types, single-parameter arrow functions, `?? []` lists, `$modifiers` tests, one-member object types, `throw new Error`, and a value's kind (`number` or its `$type`). Each writes exactly the node its name says, so two emitters writing the same construct write the same text. Helpers that read an emitter's own input (a path's input type, the `uses` record) stay in that emitter.
 
 ### `packages/codegen/src/emitters/pinned/code.ts::Unfit`
 

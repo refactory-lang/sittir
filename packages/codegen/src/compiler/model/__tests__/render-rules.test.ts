@@ -4,7 +4,7 @@ import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 import type { NodeMap } from '../../types.ts';
 import type { RenderRule } from '@sittir/model/rule';
 import { flanksOf, isSeamChoice, mixedSeamChoices, resolveRenderRules, seamChoiceDefault, seamPartOf, seamRenderRules, spaceRenderRules, spacedSeparatorOf, spacingSitesOf } from '../render-rules.ts';
-import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledSupertype, AssembledPunctuation } from '../node-map.ts';
+import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledPattern, AssembledSupertype, AssembledPunctuation } from '../node-map.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';
 import { formatPreferencePath } from '../../../dsl/primitives/preference-path.ts';
 import { stampDisplay } from '../display-name.ts';
@@ -877,5 +877,26 @@ describe('the options block reaches a site', () => {
 
 	it('passes over an address no render-rule site answers, which a later site may', () => {
 		expect(() => resolved({ options: { block: { '"("/after': preference('newline') } } })).not.toThrow();
+	});
+});
+
+describe('seamRenderRules, text leaves', () => {
+	const spelled = (): RenderRule => seq(sym('head'), str('('), sym('tail'));
+	const sitesOf = (rules: Record<string, RenderRule>, leaves: readonly string[]) => {
+		const config = { nodeMap: nodeMapOf(rules, {}), kindEntries };
+		for (const kind of leaves) config.nodeMap.nodes.set(kind, new AssembledPattern(kind, rules[kind]!, { kindEntries } as never));
+		return spacingSitesOf(seamRenderRules(spaceRenderRules(config), config), config.nodeMap).map((site) => `${site.kind}.${site.slot}`);
+	};
+
+	it('takes a site at a token written between slots of a kind the model holds as a structure', () => {
+		expect(sitesOf({ call: spelled() }, [])).toEqual(['call.lparen', 'call.lparen']);
+	});
+
+	it('takes no site inside a kind the model holds as a text leaf, whatever its rule spells', () => {
+		expect(sitesOf({ number: spelled() }, ['number'])).toEqual([]);
+	});
+
+	it('still takes the sites of the kinds around a text leaf', () => {
+		expect(sitesOf({ number: spelled(), call: spelled() }, ['number'])).toEqual(['call.lparen', 'call.lparen']);
 	});
 });

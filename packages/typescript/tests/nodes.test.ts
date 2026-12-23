@@ -3300,27 +3300,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('ambient_declaration_global', () => {
-		it('factory produces correct type', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			expect(node.$type).toBe(TSKindId.AmbientDeclarationGlobal);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.ambientDeclarationGlobal({
-				$type: TSKindId.StatementBlock,
-				statements: [],
-				terminator: TSKindId.AutomaticSemicolon
-			} as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('for_binding', () => {
 		it('factory produces correct type', () => {
 			const node = ir.forBinding({ $type: TSKindId.Identifier, text: 'test' } as never);

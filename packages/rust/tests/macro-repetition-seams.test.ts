@@ -22,14 +22,14 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('a macro_rules t
 	});
 
 	it('holds a pattern repetition operator to the closing paren', () => {
-		expect(rendered(build.tokenRepetitionPattern({ tokens: [build.tokenBindingPattern({ name: build.metavariable('y'), fragment: 'expr' })], kleene: '*' }))).toBe('$($y:expr)*');
+		expect(rendered(build.tokenRepetitionPattern({ tokens: [build.tokenBindingPattern({ name: build.metavariable('y'), fragment: rust.kinds.ExprKeyword })], kleene: '*' }))).toBe('$($y:expr)*');
 	});
 
 	it('spaces two bindings of a pattern repetition', () => {
 		expect(
 			rendered(
 				build.tokenRepetitionPattern({
-					tokens: [build.tokenBindingPattern({ name: build.metavariable('a'), fragment: 'expr' }), build.tokenBindingPattern({ name: build.metavariable('b'), fragment: 'ident' })],
+					tokens: [build.tokenBindingPattern({ name: build.metavariable('a'), fragment: rust.kinds.ExprKeyword }), build.tokenBindingPattern({ name: build.metavariable('b'), fragment: rust.kinds.IdentKeyword })],
 					kleene: '?'
 				})
 			)

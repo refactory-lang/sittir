@@ -15886,109 +15886,6 @@ export function objectMappedType$with$members(this: WithMembers, ...args: unknow
 	return callSetter(this, 'members', args);
 }
 
-export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildAmbientDeclarationGlobal(
-			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildAmbientDeclarationGlobal
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
-		: _buildAmbientDeclarationGlobal(
-				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildAmbientDeclarationGlobal
-				>[0]
-			);
-}
-function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
-	const _body = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
-	const node = {
-		$type: TSKindId.AmbientDeclarationGlobal as const,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		body: objectAmbientDeclarationGlobal$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildAmbientDeclarationGlobal$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { body: objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.AmbientDeclarationGlobal.Bound;
-}
-
-function buildAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
-						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal(value)
-					)
-				)
-			);
-	}
-	throw new Error(`ambient_declaration_global has no $with.${setter}`);
-}
-export function objectAmbientDeclarationGlobal$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
 export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ForBinding, 'name'>>
 ): T.ForBinding.Bound;
@@ -17930,6 +17827,109 @@ export function objectClassBodyMemberDeclaration$with$member(this: WithMembers, 
 }
 export function objectClassBodyMemberDeclaration$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
+}
+
+export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal(...args: unknown[]) {
+	if (args.length === 0 || args[0] === undefined) {
+		return _buildAmbientDeclarationGlobal(
+			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
+				typeof _buildAmbientDeclarationGlobal
+			>[0]
+		);
+	}
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
+		: _buildAmbientDeclarationGlobal(
+				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildAmbientDeclarationGlobal
+				>[0]
+			);
+}
+function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
+	const _body = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
+	const node = {
+		$type: TSKindId.AmbientDeclarationGlobal as const,
+		_body,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		body: objectAmbientDeclarationGlobal$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildAmbientDeclarationGlobal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { body: objectAmbientDeclarationGlobal$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.AmbientDeclarationGlobal.Bound;
+}
+
+function buildAmbientDeclarationGlobal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
+						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal(value)
+					)
+				)
+			);
+	}
+	throw new Error(`ambient_declaration_global has no $with.${setter}`);
+}
+export function objectAmbientDeclarationGlobal$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_body');
+}
+export function objectAmbientDeclarationGlobal$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
 }
 
 export function buildImportStatementClauseFrom<
@@ -25644,7 +25644,6 @@ export type FluentKindMap = {
 	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
 	mapped_type: T.MappedType.Bound;
-	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
@@ -25669,6 +25668,7 @@ export type FluentKindMap = {
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
+	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
@@ -25918,7 +25918,6 @@ export const _factoryMap = {
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
-	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -25943,6 +25942,7 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
+	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	import_statement_clause_from: buildImportStatementClauseFrom,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,

@@ -179,7 +179,6 @@ export const buildMappedTypeTypeParameter = dispatched(() => backend().buildMapp
 export const buildMappedTypeReadonlyToken = dispatched(() => backend().buildMappedTypeReadonlyToken);
 export const buildMappedTypeQuestionToken = dispatched(() => backend().buildMappedTypeQuestionToken);
 export const buildMappedType = dispatched(() => backend().buildMappedType);
-export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
 export const buildForBinding = dispatched(() => backend().buildForBinding);
 export const buildObjectTypeContent = dispatched(() => backend().buildObjectTypeContent);
 export const buildCommentLine = dispatched(() => backend().buildCommentLine);
@@ -204,6 +203,7 @@ export const buildEmptyMember = O.buildEmptyMember;
 export const buildClassBodyMemberMethod = dispatched(() => backend().buildClassBodyMemberMethod);
 export const buildClassBodyMemberMethodSig = dispatched(() => backend().buildClassBodyMemberMethodSig);
 export const buildClassBodyMemberDeclaration = dispatched(() => backend().buildClassBodyMemberDeclaration);
+export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
 export const buildImportStatementClauseFrom = dispatched(() => backend().buildImportStatementClauseFrom);
 export const buildYieldExpressionDelegate = dispatched(() => backend().buildYieldExpressionDelegate);
 export const buildOptionalChainMarker = O.buildOptionalChainMarker;
@@ -470,7 +470,6 @@ export const _factoryMap = {
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
-	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -495,6 +494,7 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
+	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	import_statement_clause_from: buildImportStatementClauseFrom,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,

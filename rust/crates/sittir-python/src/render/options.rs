@@ -2291,10 +2291,10 @@ pub static EDGE_SITES: &[::sittir_core::options::EdgeSite] = &[
     ::sittir_core::options::EdgeSite { before: Some(SiteId(74)), after: Some(SiteId(75)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(789)), after: Some(SiteId(790)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[::sittir_core::options::BoundaryArm { next: KindId(19), field: None, marks: &[::sittir_core::options::BoundaryMark::Site(SiteId(788))] }] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(948)), after: Some(SiteId(949)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
-    ::sittir_core::options::EdgeSite { before: Some(SiteId(311)), after: Some(SiteId(312)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(705)), after: Some(SiteId(706)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(708)), after: Some(SiteId(709)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(729)), after: Some(SiteId(730)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
+    ::sittir_core::options::EdgeSite { before: Some(SiteId(311)), after: Some(SiteId(312)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(626)), after: Some(SiteId(627)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(53)), after: Some(SiteId(54)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
     ::sittir_core::options::EdgeSite { before: Some(SiteId(57)), after: Some(SiteId(58)), before_arms: &[], after_arms: &[], before_bounds: &[], after_bounds: &[] },
@@ -2337,8 +2337,8 @@ pub static EDGE_ROWS: &[Option<EdgeRow>] = &[
     Some(EdgeRow(61)), Some(EdgeRow(62)), Some(EdgeRow(63)), Some(EdgeRow(64)), Some(EdgeRow(65)), Some(EdgeRow(66)), None, Some(EdgeRow(67)), Some(EdgeRow(68)), None, Some(EdgeRow(69)), Some(EdgeRow(70)), Some(EdgeRow(71)), Some(EdgeRow(72)), Some(EdgeRow(73)), Some(EdgeRow(74)),
     Some(EdgeRow(75)), Some(EdgeRow(76)), Some(EdgeRow(77)), Some(EdgeRow(78)), Some(EdgeRow(79)), Some(EdgeRow(80)), Some(EdgeRow(81)), None, Some(EdgeRow(82)), Some(EdgeRow(83)), Some(EdgeRow(84)), Some(EdgeRow(85)), Some(EdgeRow(86)), None, None, None,
     None, None, Some(EdgeRow(87)), None, None, Some(EdgeRow(88)), None, None, None, None, None, None, None, None, None, None,
-    None, Some(EdgeRow(89)), None, None, None, None, Some(EdgeRow(90)), None, None, None, None, Some(EdgeRow(91)), None, None, None, Some(EdgeRow(92)),
-    Some(EdgeRow(93)), None, None, None, None, None, None, None, None, Some(EdgeRow(94)), None, None, Some(EdgeRow(95)), None, None, Some(EdgeRow(96)),
+    None, Some(EdgeRow(89)), None, None, None, None, Some(EdgeRow(90)), None, None, None, None, None, None, None, Some(EdgeRow(91)), Some(EdgeRow(92)),
+    None, None, None, None, None, None, None, None, Some(EdgeRow(93)), Some(EdgeRow(94)), None, None, Some(EdgeRow(95)), None, None, Some(EdgeRow(96)),
     Some(EdgeRow(97)), Some(EdgeRow(98)), None, None, Some(EdgeRow(99)), Some(EdgeRow(100)), Some(EdgeRow(101)), None, Some(EdgeRow(102)), Some(EdgeRow(103)), Some(EdgeRow(104)), None, Some(EdgeRow(105)), Some(EdgeRow(106)), Some(EdgeRow(107)), None,
     None, Some(EdgeRow(108)), Some(EdgeRow(109)), Some(EdgeRow(110)), None, Some(EdgeRow(111)), None, Some(EdgeRow(112)), None, Some(EdgeRow(113)), Some(EdgeRow(114)), Some(EdgeRow(115)),
 ];
@@ -2354,7 +2354,7 @@ pub static KIND_FLAGS: &[KindFlags] = &[
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(8), KindFlags(24), KindFlags(16), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
-    KindFlags(0), KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(4), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
+    KindFlags(8), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(4), KindFlags(4), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0),
     KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(0), KindFlags(4), KindFlags(0), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
     KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1), KindFlags(1),
 ];
@@ -4073,8 +4073,8 @@ pub static SEATS_SIMPLE_STATEMENTS_ELEMENTS_ITEM: &[Option<SiteId>] = &[
     Some(SiteId(781)), Some(SiteId(737)), Some(SiteId(776)), None, Some(SiteId(743)), None, None, None, None, None, None, None, None, Some(SiteId(760)), Some(SiteId(772)), Some(SiteId(778)),
     Some(SiteId(749)), None, Some(SiteId(761)), Some(SiteId(750)), Some(SiteId(773)), Some(SiteId(755)), Some(SiteId(766)), None, None, None, Some(SiteId(746)), Some(SiteId(745)), Some(SiteId(775)), None, None, None,
     None, None, None, None, None, Some(SiteId(739)), None, None, None, None, None, None, None, None, None, None,
-    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(768)),
-    Some(SiteId(769)), None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(734)),
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(768)), Some(SiteId(769)),
+    None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(734)),
     Some(SiteId(735)), Some(SiteId(736)),
 ];
 
@@ -4247,7 +4247,7 @@ pub static SEATS_UNION_PATTERN_PATTERNS: &[Option<SiteId>] = &[
     None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1010)), Some(SiteId(1016)), None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None,
-    None, Some(SiteId(1018)), None, None, None, None, None, None, None, Some(SiteId(1015)), None, None, None, None, None, None,
+    Some(SiteId(1018)), None, None, None, None, None, None, None, Some(SiteId(1015)), None, None, None, None, None, None, None,
     None, None, None, None, None, None, None, None, None, None, None, None, Some(SiteId(1005)), Some(SiteId(1007)), Some(SiteId(1006)),
 ];
 

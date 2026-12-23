@@ -15,6 +15,8 @@ import {
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { isDelimiterArm } from '../dsl/primitives/spacing.ts';
 import type { HintAlias, HintBody, HintLeaf, OptionArm, OptionsEmitInput } from './inputs/consts-options.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { literalType, objectType, printTypeExpression, propertyName, qualifiedIdentifier, typeIdentifier, unionType } from './type-expression.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
 import { addressSegments, addressSites, matchAddress, optionSlotsOf, type AddressedSite } from '../compiler/model/site-addresses.ts';
 import { formatPreferencePath, parsePreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
@@ -44,18 +46,22 @@ export function optionArmOf(kindEntries: readonly KindEnumEntry[]): ArmResolver 
 	};
 }
 
-export function optionArmText(arm: OptionArm): string {
+export function optionArmType(arm: OptionArm): TypeExpression {
 	switch (arm.form) {
 		case 'kind':
-			return `TSKindId.${arm.member}`;
+			return qualifiedIdentifier('TSKindId', arm.member);
 		case 'nameless':
-			return String(arm.id);
+			return literalType(arm.id);
 		case 'blank':
-			return 'null';
+			return literalType(null);
 		default:
-			return arm.text;
+			return qualifiedIdentifier(arm.text.slice(0, arm.text.lastIndexOf('.')), arm.text.slice(arm.text.lastIndexOf('.') + 1));
 	}
 }
+
+export const optionArmsType = (arms: readonly OptionArm[]): TypeExpression => unionType(arms.map(optionArmType));
+
+export const optionArmText = (arm: OptionArm): string => printTypeExpression(optionArmType(arm));
 
 export const optionArmsText = (arms: readonly OptionArm[]): string => arms.map(optionArmText).join(' | ');
 
@@ -139,21 +145,22 @@ export function childIndexOf(addresses: AddressTables, kindEntries: readonly Kin
 }
 
 export interface LayoutKindAliases {
-	readonly whitespaceType: string;
-	readonly layoutType: string;
+	readonly whitespace: readonly OptionArm[];
+	readonly layout: readonly OptionArm[];
 }
 
 export function layoutKindAliasesOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], sites: readonly SitePreference[] | undefined): LayoutKindAliases {
 	const armOf = optionArmOf(kindEntries);
-	const typeOf = (arms: readonly string[]): string => optionArmsText(arms.map((arm) => armOf({ value: arm, kind: arm })));
-	const spacingType = typeOf(whitespaceKindsOf(nodeMap));
+	const armsOf = (arms: readonly string[]): OptionArm[] => arms.map((arm) => armOf({ value: arm, kind: arm }));
+	const whitespace = armsOf(whitespaceKindsOf(nodeMap));
 	const depth = sites?.some((s) => admitsDepth({ arms: s.arms.map((arm) => arm.value) })) ?? false;
-	return { whitespaceType: spacingType, layoutType: depth ? typeOf(layoutKindsOf(nodeMap)) : spacingType };
+	return { whitespace, layout: depth ? armsOf(layoutKindsOf(nodeMap)) : whitespace };
 }
 
 export function layoutKindAliasOf(aliases: LayoutKindAliases | undefined, arms: readonly OptionArm[]): HintAlias | undefined {
 	const text = optionArmsText(arms);
-	return text === aliases?.whitespaceType ? 'WhitespaceKindId' : text === aliases?.layoutType ? 'LayoutKindId' : undefined;
+	if (aliases === undefined) return undefined;
+	return text === optionArmsText(aliases.whitespace) ? 'WhitespaceKindId' : text === optionArmsText(aliases.layout) ? 'LayoutKindId' : undefined;
 }
 
 export interface HintRoot {
@@ -191,10 +198,12 @@ export function hintEmitterOf(addresses: AddressTables, kindEntries: readonly Ki
 	return { roots };
 }
 
-export function hintText(hint: HintBody | HintLeaf): string {
-	if ('members' in hint) return `{ ${hint.members.map((member) => `readonly ${member.key}?: ${hintText(member.hint)}`).join('; ')} }`;
-	return 'alias' in hint ? hint.alias : optionArmsText(hint.arms);
+export function hintType(hint: HintBody | HintLeaf): TypeExpression {
+	if ('members' in hint) return objectType(hint.members.map((member) => ({ name: propertyName(member.key), readonly: true, optional: true, type: hintType(member.hint) })));
+	return 'alias' in hint ? typeIdentifier(hint.alias) : optionArmsType(hint.arms);
 }
+
+export const hintText = (hint: HintBody | HintLeaf): string => printTypeExpression(hintType(hint));
 
 export function deriveAddressTables(
 	sites: readonly SitePreference[],

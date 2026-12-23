@@ -83,6 +83,11 @@ export function kindIdStorage<T = unknown>(value: unknown): T {
 	return (value === null ? undefined : value) as T;
 }
 
+export function memberStorage<T = unknown>(value: unknown, where: string): T {
+	if (typeof value === 'string') throw new Error(`${where}: an enum member is given by its kind id, never by its spelling (${JSON.stringify(value)})`);
+	return kindIdStorage<T>(value);
+}
+
 export function coerceMixedEnumStorage<T = unknown>(
 	value: unknown,
 	byText: readonly (readonly [string, number])[] = []

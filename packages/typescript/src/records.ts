@@ -341,7 +341,6 @@ export const records = {
 		terminator: { word: 7 },
 		members: { word: 8 }
 	},
-	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
 	CommentLineNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
@@ -391,6 +390,7 @@ export const records = {
 	},
 	ClassBodyMemberMethodSigNode: { words: 4, method_signature: { word: 2 }, terminator: { word: 3 } },
 	ClassBodyMemberDeclarationNode: { words: 4, member: { word: 2 }, terminator: { word: 3 } },
+	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
 	ImportStatementClauseFromNode: { words: 4, import_clause: { word: 2 }, source: { word: 3 } },
 	YieldExpressionDelegateNode: { words: 3, expression: { word: 2 } },
 	ImportSpecifierNameNode: { words: 4, type_only: { word: 2, bit: 0 }, name: { word: 3 } },

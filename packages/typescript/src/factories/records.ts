@@ -19671,107 +19671,6 @@ function withMappedType(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`mapped_type has no $with.${setter}`);
 }
 
-export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	options: ListOptions<T.StatementBlock.Options>,
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
-	children: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildAmbientDeclarationGlobal>;
-export function buildAmbientDeclarationGlobal(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildAmbientDeclarationGlobal(
-			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildAmbientDeclarationGlobal
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
-		: _buildAmbientDeclarationGlobal(
-				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildAmbientDeclarationGlobal
-				>[0]
-			);
-}
-function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
-	const _body = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AmbientDeclarationGlobal as const, { _body });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.AmbientDeclarationGlobal as const);
-		storeCell(arena, record, 2, _body);
-		const node = arena.view(record);
-		return node as unknown as T.AmbientDeclarationGlobal.Bound;
-	});
-}
-
-function _buildAmbientDeclarationGlobal$patch(
-	source: object,
-	value?: Admit<T.StatementBlock>
-): T.AmbientDeclarationGlobal.Bound {
-	const _body = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.AmbientDeclarationGlobal as const, { _body });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.AmbientDeclarationGlobal as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
-		const node = arena.view(record);
-		return node as unknown as T.AmbientDeclarationGlobal.Bound;
-	});
-}
-function withAmbientDeclarationGlobal(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
-						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal$patch(node, value)
-					)
-				)
-			);
-	}
-	throw new Error(`ambient_declaration_global has no $with.${setter}`);
-}
-
 export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ForBinding, 'name'>>
 ): T.ForBinding.Bound;
@@ -22429,6 +22328,107 @@ function withClassBodyMemberDeclaration(node: object, setter: string, args: read
 			);
 	}
 	throw new Error(`class_body_member_declaration has no $with.${setter}`);
+}
+
+export function buildAmbientDeclarationGlobal<V extends Admit<T.StatementBlock>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<A extends Admit<T.Statement[]>>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	options: ListOptions<T.StatementBlock.Options>,
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildAmbientDeclarationGlobal>;
+export function buildAmbientDeclarationGlobal(...args: unknown[]) {
+	if (args.length === 0 || args[0] === undefined) {
+		return _buildAmbientDeclarationGlobal(
+			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
+				typeof _buildAmbientDeclarationGlobal
+			>[0]
+		);
+	}
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
+		: _buildAmbientDeclarationGlobal(
+				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildAmbientDeclarationGlobal
+				>[0]
+			);
+}
+function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
+	const _body = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.AmbientDeclarationGlobal as const, { _body });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.AmbientDeclarationGlobal as const);
+		storeCell(arena, record, 2, _body);
+		const node = arena.view(record);
+		return node as unknown as T.AmbientDeclarationGlobal.Bound;
+	});
+}
+
+function _buildAmbientDeclarationGlobal$patch(
+	source: object,
+	value?: Admit<T.StatementBlock>
+): T.AmbientDeclarationGlobal.Bound {
+	const _body = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'ambient_declaration_global', { body: _body });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.AmbientDeclarationGlobal as const, { _body });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.AmbientDeclarationGlobal as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
+		const node = arena.view(record);
+		return node as unknown as T.AmbientDeclarationGlobal.Bound;
+	});
+}
+function withAmbientDeclarationGlobal(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						args,
+						{ kind: TSKindId.StatementBlock as const, optional: false, make: buildStatementBlock },
+						(value: Admit<T.StatementBlock>) => _buildAmbientDeclarationGlobal$patch(node, value)
+					)
+				)
+			);
+	}
+	throw new Error(`ambient_declaration_global has no $with.${setter}`);
 }
 
 export function buildImportStatementClauseFrom<
@@ -32808,7 +32808,6 @@ export type FluentKindMap = {
 	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
 	mapped_type: T.MappedType.Bound;
-	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
@@ -32833,6 +32832,7 @@ export type FluentKindMap = {
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
 	class_body_member_declaration: T.ClassBodyMemberDeclaration.Bound;
+	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	import_statement_clause_from: T.ImportStatementClauseFrom.Bound;
 	yield_expression_delegate: T.YieldExpressionDelegate.Bound;
 	optional_chain_marker: T.OptionalChainMarker;
@@ -33082,7 +33082,6 @@ export const _factoryMap = {
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
-	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -33107,6 +33106,7 @@ export const _factoryMap = {
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
 	class_body_member_declaration: buildClassBodyMemberDeclaration,
+	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	import_statement_clause_from: buildImportStatementClauseFrom,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
@@ -33193,19 +33193,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: withHashBangLine,
 		104: withEscapeSequence,
 		111: withPrivatePropertyIdentifier,
-		130: withCommentLine,
-		131: withCommentBlock,
-		132: withNumberHex,
-		133: withNumberFloatPoint,
-		134: withNumberFloatLeadingPoint,
-		135: withNumberFloatScientific,
-		136: withNumberLegacyOctal,
-		138: withNumberBinary,
-		139: withNumberOctal,
-		140: withNumberBigintHex,
-		141: withNumberBigintBinary,
-		142: withNumberBigintOctal,
-		143: withNumberBigintDecimal,
+		129: withCommentLine,
+		130: withCommentBlock,
+		131: withNumberHex,
+		132: withNumberFloatPoint,
+		133: withNumberFloatLeadingPoint,
+		134: withNumberFloatScientific,
+		135: withNumberLegacyOctal,
+		137: withNumberBinary,
+		138: withNumberOctal,
+		139: withNumberBigintHex,
+		140: withNumberBigintBinary,
+		141: withNumberBigintOctal,
+		142: withNumberBigintDecimal,
 		188: withProgram,
 		190: withNamespaceExport,
 		191: withExportClause,
@@ -33357,15 +33357,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		393: withMappedTypeReadonlyToken,
 		394: withMappedTypeQuestionToken,
 		395: withMappedType,
-		397: withAmbientDeclarationGlobal,
-		399: withForBinding,
-		400: withObjectTypeContent,
-		401: withLiteralTypeNegativeNumber,
-		403: withBinaryExpressionIn,
-		404: withBinaryExpressionDefault,
-		407: withClassBodyMemberMethod,
-		408: withClassBodyMemberMethodSig,
-		409: withClassBodyMemberDeclaration,
+		398: withForBinding,
+		399: withObjectTypeContent,
+		400: withLiteralTypeNegativeNumber,
+		402: withBinaryExpressionIn,
+		403: withBinaryExpressionDefault,
+		406: withClassBodyMemberMethod,
+		407: withClassBodyMemberMethodSig,
+		408: withClassBodyMemberDeclaration,
+		409: withAmbientDeclarationGlobal,
 		410: withImportStatementClauseFrom,
 		411: withYieldExpressionDelegate,
 		413: withImportSpecifierName,
@@ -33429,19 +33429,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: 4,
 		104: 4,
 		111: 4,
+		129: 4,
 		130: 4,
-		131: 4,
-		132: 5,
-		133: 8,
+		131: 5,
+		132: 8,
+		133: 7,
 		134: 7,
-		135: 7,
-		136: 4,
+		135: 4,
+		137: 5,
 		138: 5,
-		139: 5,
+		139: 4,
 		140: 4,
 		141: 4,
 		142: 4,
-		143: 4,
 		188: 4,
 		190: 3,
 		191: 3,
@@ -33593,15 +33593,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		393: 3,
 		394: 3,
 		395: 9,
-		397: 3,
+		398: 3,
 		399: 3,
 		400: 3,
-		401: 3,
-		403: 4,
-		404: 5,
-		407: 5,
+		402: 4,
+		403: 5,
+		406: 5,
+		407: 4,
 		408: 4,
-		409: 4,
+		409: 3,
 		410: 4,
 		411: 3,
 		413: 4,
@@ -33665,19 +33665,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: 2,
 		104: 2,
 		111: 2,
+		129: 2,
 		130: 2,
 		131: 2,
 		132: 2,
 		133: 2,
 		134: 2,
 		135: 2,
-		136: 2,
+		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
-		143: 2,
 		188: 2,
 		190: 2,
 		191: 2,
@@ -33829,12 +33829,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		393: 2,
 		394: 2,
 		395: 2,
-		397: 2,
+		398: 2,
 		399: 2,
 		400: 2,
-		401: 2,
+		402: 2,
 		403: 2,
-		404: 2,
+		406: 2,
 		407: 2,
 		408: 2,
 		409: 2,
@@ -33901,44 +33901,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: [[2, false, '_content']],
 		104: [[2, false, '_content']],
 		111: [[2, false, '_content']],
+		129: [[2, false, '_content']],
 		130: [[2, false, '_content']],
-		131: [[2, false, '_content']],
-		132: [
+		131: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		133: [
+		132: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent']
 		],
-		134: [
+		133: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		135: [
+		134: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		136: [[2, false, '_content']],
+		135: [[2, false, '_content']],
+		137: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
 		138: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		139: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
-		],
+		139: [[2, false, '_content']],
 		140: [[2, false, '_content']],
 		141: [[2, false, '_content']],
 		142: [[2, false, '_content']],
-		143: [[2, false, '_content']],
 		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
@@ -34463,35 +34463,35 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_terminator'],
 			[8, false, '_members']
 		],
-		397: [[2, false, '_body']],
-		399: [[2, false, '_name']],
-		400: [
+		398: [[2, false, '_name']],
+		399: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		401: [[2, false, '_value']],
-		403: [
+		400: [[2, false, '_value']],
+		402: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		404: [
+		403: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		407: [
+		406: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		408: [
+		407: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		409: [
+		408: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
+		409: [[2, false, '_body']],
 		410: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
@@ -34776,7 +34776,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		103: leafUnescapedSingleStringFragment,
 		109: leafRegexPattern,
 		110: leafRegexFlags,
-		137: leafNumberDecimal,
+		136: leafNumberDecimal,
 		172: leafTemplateChars,
 		173: leafTernaryQmark,
 		174: leafHtmlComment,

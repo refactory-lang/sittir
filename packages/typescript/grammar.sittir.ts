@@ -715,6 +715,7 @@ export default grammar(enrich(base), wire({
 		ambient_declaration: {
 			'1/1': variant('global')
 		},
+		ambient_declaration_global: { 1: field('body') },
 
 		jsx_namespace_name: { 0: field('namespace'), 2: field('name') },
 
@@ -1297,7 +1298,6 @@ export default grammar(enrich(base), wire({
 				)
 		),
 
-		ambient_declaration_global: vocabulary(($) => seq('global', field('body', $.statement_block))),
 		object_type: reauthored('alias-shape', ($) =>
 			refine(
 				seq(

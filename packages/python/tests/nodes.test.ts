@@ -3787,19 +3787,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('except_clause_exception_as', () => {
-		it('factory produces correct type', () => {
-			const node = ir.exceptClauseExceptionAs({ value: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ExceptClauseExceptionAs);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.exceptClauseExceptionAs({ value: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('case_tuple_pattern_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.caseTuplePatternElements(

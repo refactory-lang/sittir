@@ -8,6 +8,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
+	surfaceNodeOf,
 	foldedKindOf,
 	isFoldedCopy,
 	concreteKindsOf,
@@ -37,6 +38,7 @@ import {
 	isMultiple,
 	isNonEmpty,
 	slotMinimum,
+	slotMaximum,
 	hasOptionalElements,
 	deriveSlotCardinality,
 	deriveChildrenCardinality,
@@ -100,10 +102,11 @@ import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, classifyParserSymbolEmission, forwardedTargetKind, slotLiteralValues, type FactoryDispatchContext, type FromDispatchContext, type ParserSymbolDispatchContext, type ParserSymbolEmission } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
-import { bareContentSlot, isAffixedLeaf, wordConstructibleText } from '../compiler/model/bare-text.ts';
+import { bareContentSlot, bareTextTables, isAffixedLeaf } from '../compiler/model/bare-text.ts';
+import { slotResolverKinds } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, soleSlotFacts } from '../compiler/model/shared.ts';
 
-export { isRequired, isMultiple, isNonEmpty, slotMinimum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
+export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
 
 export function collectAliasTargetToSourceMap(nodeMap: NodeMap): Map<string, string> {
 	const out = new Map<string, string>();
@@ -289,22 +292,9 @@ export function kindEnumAltIdPairs(
 	return out;
 }
 
-const branchTextsCache = new WeakMap<NodeMap, ReadonlySet<string>>();
-
-function keywordBranchTexts(nodeMap: NodeMap): ReadonlySet<string> {
-	let texts = branchTextsCache.get(nodeMap);
-	if (texts === undefined) {
-		texts = new Set(
-			[...nodeMap.nodes.values()].flatMap((node) => {
-				if (node.rawFactoryName === undefined) return [];
-				const storage = storageNodeOf(node);
-				const text = storage instanceof AssembledKeyword ? storage.text : isAuthoredCompound(node) ? wordConstructibleText(node, nodeMap) : undefined;
-				return text === undefined ? [] : [text];
-			})
-		);
-		branchTextsCache.set(nodeMap, texts);
-	}
-	return texts;
+function slotKeywordBranchTexts(field: AssembledNonterminal, nodeMap: NodeMap): ReadonlySet<string> {
+	const { branchKinds } = slotResolverKinds(field, nodeMap);
+	return new Set(bareTextTables(nodeMap).keywordBranches.filter(({ kind }) => branchKinds.includes(kind)).map(({ text }) => text));
 }
 
 function slotKeywordTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlySet<string> {
@@ -314,7 +304,7 @@ function slotKeywordTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEnt
 export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
 	const { memberTexts, keywordTexts, sawNodeArm } = enumArmsOf(field, nodeMap);
 	if (!sawNodeArm) return [];
-	const branches = keywordBranchTexts(nodeMap);
+	const branches = slotKeywordBranchTexts(field, nodeMap);
 	const keywordRoutes = slotKeywordTexts(field, nodeMap, kindEntries);
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
 }
@@ -338,10 +328,25 @@ function routedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEnt
 	return out;
 }
 
-export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+function forwardedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
+	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
+	const via = branchKinds[0];
+	if (leafKinds.length !== 0 || branchKinds.length !== 1 || via === undefined || seen.has(via)) return [];
+	const node = nodeMap.nodes.get(via);
+	if (node?.fromFunctionName === undefined) return [];
+	const target = soleSlotFacts(node, nodeMap)?.slot ?? bareValueSlot(node, nodeMap);
+	return target === undefined ? [] : shadowedTextsOf(via, target, nodeMap, kindEntries, new Set([...seen, via]));
+}
+
+function shadowedTextsOf(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	const chain = wrapperChainFor(nodeMap, holder, field.name);
 	const slot = chain === undefined ? field : chain.slots[chain.slots.length - 1]!;
-	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set())])];
+	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
+	return [...new Set([...shadowedMemberTexts(slot, nodeMap, kindEntries), ...routedShadowTexts(slot, nodeMap, kindEntries, new Set()), ...forwardedShadowTexts(slot, nodeMap, kindEntries, seen).filter((text) => !claimed.has(text))])];
+}
+
+export function shadowedSlotTexts(holder: string, field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	return shadowedTextsOf(holder, field, nodeMap, kindEntries, new Set());
 }
 
 export function shadowedWordsAt(holder: { readonly kind: string; readonly typeName: string }, slot: AssembledNonterminal | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): string | undefined {
@@ -394,20 +399,24 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
+export const LIST_ROW_TYPES = ['ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs'] as const;
+
 export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
 	if (minimum === 2) return `TwoOrMoreArgs<${element}>`;
 	return minimum === 1 ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;
 }
 
 export function slotItemsTypeOf(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string): string {
-	return finalSeatOf(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
+	return finalSeatOf(slot) === undefined && slotMaximum(slot) === undefined ? itemsTypeOf(slotMinimum(slot), element(slot)) : slotListTypeOf(slot, element, 'mutable');
 }
 
 export function slotListType(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression, form: 'readonly' | 'mutable', armRequired: boolean = false): TypeExpression {
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return arrayTypeExpression(armRequired ? Math.max(1, slotMinimum(slot)) as 1 | 2 : slotMinimum(slot), element(slot), form);
-	const seated = tupleType([restType(arrayType(element(seat.rest))), element(seat.last)]);
-	return form === 'readonly' ? readonlyType(seated) : seated;
+	const minimum = armRequired ? (Math.max(1, slotMinimum(slot)) as 1 | 2) : slotMinimum(slot);
+	const tuple = (items: readonly TypeExpression[]): TypeExpression => (form === 'readonly' ? readonlyType(tupleType(items)) : tupleType(items));
+	if (seat !== undefined) return tuple([restType(arrayType(element(seat.rest))), element(seat.last)]);
+	if (slotMaximum(slot) !== 1) return arrayTypeExpression(minimum, element(slot), form);
+	return minimum === 0 ? unionType([tuple([element(slot)]), tuple([])]) : tuple([element(slot)]);
 }
 
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
@@ -650,13 +659,15 @@ export interface LeadingOptions {
 	readonly keys: readonly string[];
 }
 
+export const optionsTypeOf = (node: AssembledNode): string => `T.${surfaceNodeOf(node).typeName}.Options`;
+
 export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): LeadingOptions | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound) || classifyFactoryShape(node, nodeMap) !== 'spread') return undefined;
 	const registered = registeredSlots(nodeStorage);
 	return registered.length === 0
 		? undefined
-		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
+		: { type: optionsTypeOf(node), keys: registered.map((slot) => slot.propertyName) };
 }
 
 export function reportSkippedParserSymbol(

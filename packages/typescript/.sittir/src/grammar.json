@@ -13120,26 +13120,6 @@
       },
       "context_name": "properties"
     },
-    "ambient_declaration_global": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "global"
-        },
-        {
-          "type": "FIELD",
-          "name": "body",
-          "content": {
-            "type": "SYMBOL",
-            "name": "statement_block"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        }
-      ]
-    },
     "for_declaration": {
       "type": "CHOICE",
       "members": [
@@ -15258,6 +15238,29 @@
                 "value": ","
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "ambient_declaration_global": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "global"
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "statement_block"
           },
           "annotations": {
             "fieldSource": "override"

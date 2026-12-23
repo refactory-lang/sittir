@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ErrorRegion, StepAnchor } from '@sittir/types';
+import type { ErrorRegion } from '@sittir/types';
+import type { StepAnchor } from '@sittir/types/portable-build';
 import { bindMatch } from '../dsl/verbs/effects.ts';
 import { type LeadMatch } from '@sittir/model/effects';
 import type { LiteralSplit, SitedName } from '../dsl/bind.ts';

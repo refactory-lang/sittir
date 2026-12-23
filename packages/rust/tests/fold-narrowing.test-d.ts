@@ -72,3 +72,44 @@ export function aSuperPathFillsNoTypePosition(): void {
 	// @ts-expect-error a path ending in super names no type
 	rs.build.referenceType({ type: path });
 }
+
+type HeldPath<Held> = Extract<Held, { readonly $type: T.QualifiedIdentifier['$type'] }>;
+
+export function aSetterOnAPathHeldAsATypeKeepsWhatItIsGiven(
+	built: HeldPath<ReturnType<T.FieldDeclaration.Bound['type']>>,
+	parsed: HeldPath<ReturnType<T.FieldDeclaration.Parsed['type']>>
+): void {
+	const ir = rsStrict.build;
+	const field = (type: T.FieldDeclaration.BuildArgs[0]['type']): unknown => ir.fieldDeclaration({ name: ir.identifier('a'), type });
+	const name = ir.identifier('Y');
+	const free = ir.qualifiedIdentifier({ qualifier: ir.identifier('x'), name: rsStrict.kinds.Super });
+	field(built.$with.name(name));
+	field(parsed.$with.name(name));
+	field(free.$with.name(name));
+	field(built.$with.name(rsStrict.kinds.Super).$with.name(name));
+	field(built.$with.qualifier(ir.identifier('z')));
+	field(built.$with.qualifier());
+	// @ts-expect-error a built path held as a type, set to end in super
+	field(built.$with.name(rsStrict.kinds.Super));
+	// @ts-expect-error a parsed path held as a type, set to end in super
+	field(parsed.$with.name(rsStrict.kinds.Super));
+	// @ts-expect-error setting its qualifier leaves its name super
+	field(free.$with.qualifier(ir.identifier('z')));
+	const wide: T.QualifiedIdentifier.Bound[] = [built, free, free.$with.name(name)];
+	void wide;
+}
+
+type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
+function expectTrue<_T extends true>(): void {}
+
+export function aReplacedChildOfAParsedPathIsNotParsed(parsed: HeldPath<ReturnType<T.FieldDeclaration.Parsed['type']>>, other: T.Identifier.Parsed): void {
+	const set = parsed.$with.name(rsStrict.build.identifier('Y'));
+	expectTrue<Equals<ReturnType<typeof set.name>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof set.qualifier>, ReturnType<typeof parsed.qualifier>>>();
+	const qualified = set.$with.qualifier(rsStrict.build.identifier('z'));
+	expectTrue<Equals<ReturnType<typeof qualified.name>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof qualified.qualifier>, T.Identifier.Bound>>();
+	const moved = parsed.$with.name(other);
+	expectTrue<Equals<ReturnType<typeof moved.name>, T.Identifier.Bound>>();
+	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: moved });
+}

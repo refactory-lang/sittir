@@ -13720,113 +13720,6 @@ function withTupleElements(node: object, setter: string, args: readonly unknown[
 	throw new Error(`tuple_elements has no $with.${setter}`);
 }
 
-export function buildExceptClauseExceptionAs<
-	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
-	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
->(
-	config: RefusingConfig<
-		T.ExceptClauseExceptionAs.Config,
-		{ value: ValueSlot; alias: AliasSlot },
-		T.ExceptClauseExceptionAs
-	>
-): T.ExceptClauseExceptionAs.Bound;
-export function buildExceptClauseExceptionAs(
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ExceptClauseExceptionAs as const);
-		storeCell(arena, record, 2, _value);
-		storeCell(arena, record, 3, _alias);
-		const node = arena.view(record);
-		return node as unknown as T.ExceptClauseExceptionAs.Bound;
-	});
-}
-
-function buildExceptClauseExceptionAs$patch(
-	source: object,
-	config: T.ExceptClauseExceptionAs.Config
-): T.ExceptClauseExceptionAs.Bound {
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
-	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ExceptClauseExceptionAs as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, carriedSlot(source, 'alias', _alias));
-		const node = arena.view(record);
-		return node as unknown as T.ExceptClauseExceptionAs.Bound;
-	});
-}
-function buildExceptClauseExceptionAs$set(
-	source: object,
-	...[slot, input]:
-		| ['value', Partial<T.ExceptClauseExceptionAs.Config>]
-		| ['alias', Partial<T.ExceptClauseExceptionAs.Config>]
-): T.ExceptClauseExceptionAs.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'value':
-			case 'alias':
-				return buildExceptClauseExceptionAs$patch(source, {
-					...(inputs.config as T.ExceptClauseExceptionAs.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'value': {
-			const config = input;
-			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
-			return setSlot(
-				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
-				0,
-				'value',
-				_value
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
-		}
-		case 'alias': {
-			const config = input;
-			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
-			return setSlot(
-				source,
-				TSKindId.ExceptClauseExceptionAs as const,
-				'except_clause_exception_as',
-				1,
-				'alias',
-				_alias
-			) as unknown as T.ExceptClauseExceptionAs.Bound;
-		}
-	}
-}
-function withExceptClauseExceptionAs(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'value', { value: value }))
-			);
-		case 'alias':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
-				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'alias', { alias: value }))
-			);
-	}
-	throw new Error(`except_clause_exception_as has no $with.${setter}`);
-}
-
 export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
@@ -17421,6 +17314,113 @@ function withSimplePatternNegative(node: object, setter: string, args: readonly 
 			);
 	}
 	throw new Error(`simple_pattern_negative has no $with.${setter}`);
+}
+
+export function buildExceptClauseExceptionAs<
+	ValueSlot extends T.ExceptClauseExceptionAs.Config['value'],
+	AliasSlot extends T.ExceptClauseExceptionAs.Config['alias']
+>(
+	config: RefusingConfig<
+		T.ExceptClauseExceptionAs.Config,
+		{ value: ValueSlot; alias: AliasSlot },
+		T.ExceptClauseExceptionAs
+	>
+): T.ExceptClauseExceptionAs.Bound;
+export function buildExceptClauseExceptionAs(
+	config: T.ExceptClauseExceptionAs.Config
+): T.ExceptClauseExceptionAs.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ExceptClauseExceptionAs as const);
+		storeCell(arena, record, 2, _value);
+		storeCell(arena, record, 3, _alias);
+		const node = arena.view(record);
+		return node as unknown as T.ExceptClauseExceptionAs.Bound;
+	});
+}
+
+function buildExceptClauseExceptionAs$patch(
+	source: object,
+	config: T.ExceptClauseExceptionAs.Config
+): T.ExceptClauseExceptionAs.Bound {
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionAs, [config]);
+	const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+	const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'except_clause_exception_as', { value: _value, alias: _alias });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ExceptClauseExceptionAs as const, { _value, _alias });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ExceptClauseExceptionAs as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'alias', _alias));
+		const node = arena.view(record);
+		return node as unknown as T.ExceptClauseExceptionAs.Bound;
+	});
+}
+function buildExceptClauseExceptionAs$set(
+	source: object,
+	...[slot, input]:
+		| ['value', Partial<T.ExceptClauseExceptionAs.Config>]
+		| ['alias', Partial<T.ExceptClauseExceptionAs.Config>]
+): T.ExceptClauseExceptionAs.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'value':
+			case 'alias':
+				return buildExceptClauseExceptionAs$patch(source, {
+					...(inputs.config as T.ExceptClauseExceptionAs.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'value': {
+			const config = input;
+			const _value = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_value']>>(config.value);
+			return setSlot(
+				source,
+				TSKindId.ExceptClauseExceptionAs as const,
+				'except_clause_exception_as',
+				0,
+				'value',
+				_value
+			) as unknown as T.ExceptClauseExceptionAs.Bound;
+		}
+		case 'alias': {
+			const config = input;
+			const _alias = kindIdStorage<NonNullable<T.ExceptClauseExceptionAs['_alias']>>(config.alias);
+			return setSlot(
+				source,
+				TSKindId.ExceptClauseExceptionAs as const,
+				'except_clause_exception_as',
+				1,
+				'alias',
+				_alias
+			) as unknown as T.ExceptClauseExceptionAs.Bound;
+		}
+	}
+}
+function withExceptClauseExceptionAs(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'value', { value: value }))
+			);
+		case 'alias':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExceptClauseExceptionAs.Config>['alias']>) =>
+				rebuilt(node, handle, () => buildExceptClauseExceptionAs$set(node, 'alias', { alias: value }))
+			);
+	}
+	throw new Error(`except_clause_exception_as has no $with.${setter}`);
 }
 
 export function buildExceptClauseExceptionList<A extends NonEmptyArgs<Admit<T.Expression>>>(
@@ -22129,7 +22129,6 @@ export type FluentKindMap = {
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
 	tuple_elements: T.TupleElements.Bound;
-	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	case_tuple_pattern_elements: T.CaseTuplePatternElements.Bound;
 	print_arguments: T.PrintArguments.Bound;
 	print_chevron_arguments: T.PrintChevronArguments.Bound;
@@ -22161,6 +22160,7 @@ export type FluentKindMap = {
 	escape_sequence_named: T.EscapeSequenceNamed.Bound;
 	line_continuation_newline: T.LineContinuationNewline;
 	simple_pattern_negative: T.SimplePatternNegative.Bound;
+	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
@@ -22343,7 +22343,6 @@ export const _factoryMap = {
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
 	tuple_elements: buildTupleElements,
-	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern_elements: buildCaseTuplePatternElements,
 	print_arguments: buildPrintArguments,
 	print_chevron_arguments: buildPrintChevronArguments,
@@ -22375,6 +22374,7 @@ export const _factoryMap = {
 	escape_sequence_named: buildEscapeSequenceNamed,
 	line_continuation_newline: buildLineContinuationNewline,
 	simple_pattern_negative: buildSimplePatternNegative,
+	except_clause_exception_as: buildExceptClauseExceptionAs,
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
@@ -22570,15 +22570,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		279: withTypeParamsItems,
 		280: withTuplePatternElements,
 		282: withTupleElements,
-		283: withExceptClauseExceptionAs,
-		284: withCaseTuplePatternElements,
-		285: withPrintArguments,
-		286: withPrintChevronArguments,
-		287: withPrintStatementChevron,
-		288: withPrintStatementPlain,
-		290: withClassPatternArguments,
-		291: withComprehensionClauses,
-		297: withSimplePatternNegative,
+		283: withCaseTuplePatternElements,
+		284: withPrintArguments,
+		285: withPrintChevronArguments,
+		286: withPrintStatementChevron,
+		287: withPrintStatementPlain,
+		289: withClassPatternArguments,
+		290: withComprehensionClauses,
+		296: withSimplePatternNegative,
+		297: withExceptClauseExceptionAs,
 		298: withExceptClauseExceptionList,
 		299: withExceptClauseException,
 		300: withParenthesizedImportList,
@@ -22755,15 +22755,15 @@ export const builtViews: BuiltViews = Object.freeze({
 		279: 3,
 		280: 3,
 		282: 3,
-		283: 4,
+		283: 3,
 		284: 3,
 		285: 3,
-		286: 3,
-		287: 4,
-		288: 3,
+		286: 4,
+		287: 3,
+		289: 3,
 		290: 3,
-		291: 3,
-		297: 3,
+		296: 3,
+		297: 4,
 		298: 3,
 		299: 3,
 		300: 3,
@@ -22945,9 +22945,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		285: 2,
 		286: 2,
 		287: 2,
-		288: 2,
+		289: 2,
 		290: 2,
-		291: 2,
+		296: 2,
 		297: 2,
 		298: 2,
 		299: 2,
@@ -23424,8 +23424,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		283: [
-			[2, false, '_value'],
-			[3, false, '_alias']
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		284: [
 			[2, true, '_item'],
@@ -23436,20 +23436,20 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		286: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		287: [
 			[2, false, '_chevron'],
 			[3, false, '_arguments']
 		],
-		288: [[2, false, '_arguments']],
-		290: [
+		287: [[2, false, '_arguments']],
+		289: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		291: [[2, true, '_content']],
-		297: [[2, false, '_value']],
+		290: [[2, true, '_content']],
+		296: [[2, false, '_value']],
+		297: [
+			[2, false, '_value'],
+			[3, false, '_alias']
+		],
 		298: [[2, true, '_value']],
 		299: [[2, false, '_content']],
 		300: [[2, false, '_import_list']],

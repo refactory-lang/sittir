@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { containerSlots, projectionFactsOf, readableEntries, readableModifiers, textBuilt } from '@sittir/common/engine';
+import { containerSlots, projectionFactsOf, readableEntries, readableModifiers, textBuilt, textPickOf } from '@sittir/common/engine';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import type { PortableBuildArm, PortableBuildTable, PortableRows, PortableSeat } from '@sittir/types';
@@ -30,11 +30,12 @@ const readTogether = (arms: readonly PortableBuildArm[]): PortableBuildArm => {
 const armsOf = (rows: PortableRows, table: PortableBuildTable): ProjectionEmitInput['arms'] => {
 	const facts = projectionFactsOf(rows);
 	return Object.entries(table.paths).flatMap(([path, { arms: found }]) => {
-		const arms = [...Map.groupBy(found, (arm) => arm.kind).values()].map(readTogether);
+		const arms = [...Map.groupBy(found, (arm) => JSON.stringify([arm.kind, textPickOf(arm) ?? null])).values()].map(readTogether);
 		return arms.map((arm) => ({
 			path,
 			kind: arm.kind,
 			arm,
+			...(textPickOf(arm) === undefined ? {} : { pick: textPickOf(arm)! }),
 			readable: readableModifiers(arm),
 			modifiers: Object.fromEntries(Object.entries(rows.modifiers[arm.kind] ?? {}).flatMap(([modifier, plan]) => (plan === null ? [] : [[modifier, plan]]))),
 			facts: rows.table.facts?.[arm.kind] ?? [],

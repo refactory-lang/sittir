@@ -24,6 +24,30 @@ export function atLeast<T>(owner: string, minimum: number, items: readonly T[]):
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
+export const statedTextOf = (value: unknown): unknown => {
+	if (typeof value !== 'object' || value === null) return value;
+	if ('$value' in value) return value.$value;
+	const text = '$text' in value ? value.$text : undefined;
+	return typeof text === 'function' ? text.call(value) : text;
+};
+
+export const textIsOneOf = (value: unknown, texts: readonly string[]): boolean => (texts as readonly unknown[]).includes(statedTextOf(value));
+
+export type TextPick = Extract<PortablePickTest, { readonly texts: readonly string[] }>;
+
+export const textPickOf = (arm: PortableBuildArm): TextPick | undefined => arm.when.find((test): test is TextPick => 'texts' in test);
+
+export const armsHeld = (arms: readonly PortableBuildArm[], holds: (arm: PortableBuildArm, pick: TextPick) => boolean): readonly PortableBuildArm[] => {
+	const unpicked = arms.filter((arm) => textPickOf(arm) === undefined);
+	if (unpicked.length === arms.length) return arms;
+	const held = arms.filter((arm) => {
+		const pick = textPickOf(arm);
+		return pick !== undefined && holds(arm, pick);
+	});
+	if (held.length > 0) return held;
+	return unpicked.length > 0 ? unpicked : arms;
+};
+
 export const portablePathHasFacts = (path: string, read: string | undefined): boolean => pathHasFacts(namespaces, path, read);
 
 export const portableRowHasFacts = (path: string, targets: readonly string[] | undefined, read: string | undefined): boolean =>
@@ -73,6 +97,9 @@ export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
 	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
 ];
 
+export const respelledModifiers = (table: PortableBuildTable): ReadonlySet<string> =>
+	new Set(Object.values(table.paths).flatMap(({ arms }) => arms.flatMap((arm) => Object.entries(arm.modifiers).flatMap(([flag, step]) => (step.template === undefined ? [] : [`${arm.kind} ${flag}`])))));
+
 export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
@@ -101,6 +128,8 @@ export const containerSlots = (table: PortableBuildTable): ReadonlyMap<number, r
 		for (const seat of slot.seats) if (seat.many !== true && (seat.within ?? []).length > 0) (out.get(seat.at[0]) ?? out.set(seat.at[0], new Set()).get(seat.at[0])!).add(slot);
 	return new Map([...out].map(([kind, slots]) => [kind, [...slots]]));
 };
+
+export const takesOneAfterFirst = (slot: PortableSlotRoute): boolean => slot.steps.at(-1)?.anchor === 'rest' && !slot.multiple && slot.list !== true;
 
 export const isNumberSlots = (numeric: PortableBuildArm['numeric']): numeric is readonly string[] => Array.isArray(numeric);
 

@@ -11,6 +11,7 @@ export interface ProjectionArm {
 	readonly path: string;
 	readonly kind: number;
 	readonly arm: PortableBuildArm;
+	readonly pick?: { readonly slot: string; readonly texts: readonly string[] };
 	readonly readable: readonly string[];
 	readonly modifiers: Readonly<Record<string, QueryPlan<QuerySubject>>>;
 	readonly facts: readonly PortableFact[];

@@ -2,7 +2,7 @@ import { engineOf, isLive } from '../engine-scope.ts';
 import { slotItems } from '../query-holds.ts';
 import { integerValue } from '../number.ts';
 import { treeOfNode } from '../record-view.ts';
-import type { ErrorRegion, NodeTrivia, UnitSidesWire } from '@sittir/types';
+import type { ErrorRegion, NodeTrivia, StepAnchor, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, sourceTextOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
@@ -65,10 +65,10 @@ export const delimitersOf = (item: unknown): readonly number[] => {
 	return typeof stamped === 'number' ? [stamped] : [];
 };
 
-export function anchoredValues<T>(items: readonly T[], anchor: 'first' | 'last' | 'only' | undefined): readonly T[];
-export function anchoredValues<T>(items: T, anchor: 'first' | 'last' | 'only' | undefined): T;
-export function anchoredValues(items: unknown, anchor: 'first' | 'last' | 'only' | undefined): unknown {
-	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : items.length === 1 ? items : [];
+export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
+export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;
+export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): unknown {
+	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : anchor === 'rest' ? items.slice(1) : items.length === 1 ? items : [];
 }
 
 export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);

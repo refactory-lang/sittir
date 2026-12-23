@@ -3945,14 +3945,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "file: shebang has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "pattern.element.pair: modifier computed's preset is not one keyword"
   },
   {
@@ -4002,5 +3994,21 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.expression.function.constructor: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:175978: TS2345 Argument of type 'Bound' is not assignable to parameter of type 'Admit<AbstractClassDeclaration | AmbientDeclarationGlobal | ClassDeclaration | EnumDeclaration | ... 9 more ... | ImportAlias>'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:175980: TS2345 Argument of type 'Bound' is not assignable to parameter of type 'Admit<AbstractClassDeclaration | AmbientDeclarationGlobal | ClassDeclaration | EnumDeclaration | ... 9 more ... | ImportAlias>'."
   }
 ]

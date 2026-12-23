@@ -19,6 +19,7 @@ import {
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { Lead } from '../dsl/verbs/effects.ts';
 import { fieldThrough, isEnrichedField, OPAQUE_RULES, optionalContentOf, supertypesOf, symbolNames, unwrapPrec } from '../dsl/rule-patterns.ts';
+import { copyBaseOf } from '../dsl/automatic-variants.ts';
 import { fieldRules, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
@@ -464,6 +465,15 @@ function fieldRequestsOf(
 		}
 	}
 
+	const copiesShownAs = shownCopiesByKind(model);
+	candidates.push(
+		...candidates.flatMap((candidate) =>
+			(copiesShownAs.get(candidate.request.owner) ?? []).map((owner) => ({ ...candidate, request: { ...candidate.request, owner }, group: candidate.group ?? candidate.row }))
+		)
+	);
+	const copied = new Set(candidates.flatMap(({ row, group }) => (group === undefined ? [] : [row])));
+	for (const candidate of candidates) if (candidate.group === undefined && copied.has(candidate.row)) candidate.group = candidate.row;
+
 	const renamedTo = slotNamesOf(model, candidates.map(({ request }) => request));
 	const storagesByAccessor = new Map<string, Set<string>>();
 	for (const node of model.values())
@@ -597,6 +607,8 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	};
 	const claims = routes.claims;
 	const placed = (c: RefinedClaim): boolean => c.within.length > 0;
+	const placesByTest = (c: RefinedClaim): boolean =>
+		placed(c) && c.refines === null && c.refinement === 'predicate' && !claims.some((other) => other.kind === c.kind && other.refinement === null && other.within.join('/') === c.within.join('/'));
 	const naming = new Map<string, RefinedClaim>();
 	for (const c of claims)
 		if (
@@ -721,7 +733,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			});
 			continue;
 		}
-		if (c.refinement !== null) {
+		if (c.refinement !== null && !placesByTest(c)) {
 			left(`${c.refinement} refinement`, row);
 			continue;
 		}
@@ -748,7 +760,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 				left('placement container has no slot name', row);
 				continue;
 			}
-			placedSplits.push({ kind: c.kind, within: c.within, as: to, steps });
+			if (!placedSplits.some((split) => split.kind === c.kind && split.as === to && split.within.join('/') === c.within.join('/'))) placedSplits.push({ kind: c.kind, within: c.within, as: to, steps });
 			realizedKinds.push(row);
 			continue;
 		}
@@ -895,6 +907,16 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			residue
 		}
 	};
+}
+
+function shownCopiesByKind(model: SlotModel): ReadonlyMap<string, readonly string[]> {
+	const copyBase = copyBaseOf(Object.fromEntries([...model.values()].flatMap((node) => (node.splitFrom == null ? [] : [[node.kind, node.splitFrom] as const]))));
+	const copies = new Map<string, string[]>();
+	for (const { kind, shownAs } of model.values()) {
+		const source = copyBase(kind);
+		if (source !== kind && shownAs.includes(source)) (copies.get(source) ?? copies.set(source, []).get(source)!).push(kind);
+	}
+	return copies;
 }
 
 function mergesOf(aliases: Readonly<Record<string, string>>): readonly GrammarBindingsMerge[] {

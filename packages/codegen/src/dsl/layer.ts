@@ -30,7 +30,7 @@ import { shownDisplaysOf } from './rule-transforms.ts';
 import type { AnyRule } from '@sittir/model/rule';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect, type Provenance } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, splitFromOf, type Effect, type Provenance } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -509,7 +509,7 @@ function evaluatedLayer(base: PendingBase<unknown>, source: GrammarResult, confi
 	applyNarrows(layer.narrows, ctx);
 	applyLeads(layer.leads, ctx);
 	refuseChangedBaseCopyMints(wire, ctx.rules);
-	if (layer.merges.length > 0) applyMerges(layer.merges, ctx);
+	if (layer.merges.length > 0) applyMerges(layer.merges, ctx, { ...inherited?.projections.splitFrom, ...splitFromOf(ctx.effects) });
 	if (layer.renames.length > 0) applyRenames(layer.renames, ctx, { depth, factoryInline: factoryInlineNames(source, config) });
 	return { evaluated, ctx };
 }

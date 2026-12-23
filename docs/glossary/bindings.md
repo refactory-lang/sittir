@@ -319,7 +319,7 @@ Reads a claim path whose last segment is a flag of the path before it as that pa
 
 ### `packages/codegen/src/bindings/vocabulary.ts::resolveModifiers`
 
-The facts with their flags resolved against the vocabulary. Each flag claim (`flagSegment`) claims the parent path with its flag (`ClaimFact.flag`). Each named member whose name is a flag at a path its owner's claims carry, a claim on the owner or on a kind whose forms include it (`routes.ts::formsOf`), is marked a flag (`SlotFact.flag`): a rename capture is then routed as a fact rather than as the slot it captures (`routes.ts::flagRouteOf`), and every flag's route carries the mark (`SlotRoute.flag`), which the query flag table reads. A capture that is a flag at one of those paths and data at another is refused: one name names one thing. It also stamps `BindingFacts.flagsByPath`: a slot read under its own member name, with no capture, is a flag too when that name is a flag at a path the kind is read under, and its slot route carries the mark (`routes.ts::slotsOf`).
+The facts with their flags resolved against the vocabulary. Each flag claim (`modifierSegment`) claims the parent path with its flag (`ClaimFact.modifier`). Each named member whose name is a flag at a path its owner's claims carry, a claim on the owner or on a kind whose forms include it (`routes.ts::formsOf`), is marked a flag (`SlotFact.flag`): a rename capture is then routed as a fact rather than as the slot it captures (`routes.ts::flagRouteOf`), and every flag's route carries the mark (`SlotRoute.flag`), which the query flag table reads. A capture that is a flag at one of those paths and data at another is refused: one name names one thing. It also stamps `BindingFacts.flagsByPath`: a slot read under its own member name, with no capture, is a flag too when that name is a flag at a path the kind is read under, and its slot route carries the mark (`routes.ts::slotsOf`).
 
 ### `packages/codegen/src/bindings/pinned-vocabulary.ts::vocabularyDeclaredInProcess`
 
@@ -609,6 +609,10 @@ The model slots the given field edits split: a slot two edits name, and, for an 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::slotsHolding`
 
 The owner's model slots that hold a field edit's target: by the slot's terminals for a token, by its kinds for a child kind, in record order.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::shownCopiesByKind`
+
+The copies each kind has that are shown under its name, by the kind. A field rename or a wrap the derivation writes for a kind is written for these too, in the same row, since a copy whose fields keep their upstream names no longer has its source's slots and is refused as a fold.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
@@ -1266,7 +1270,7 @@ Whether a claim's tests of the node's own text admit `text`: each token equals i
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and the copies split from it, which the fold shows under its display, so `routes.ts::formsOf` takes them as its forms), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`propertyName`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`, not hidden, not a clone), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than itself and the copies of a kind the fold has too, which the fold shows under its display as forms of that kind (`routes.ts::formsOf`), so a copy fold's source stays a concrete kind and a merge lists only the kinds it merges, and a compound's `templateLayout` as the record holds it. A list's `elementKinds` here are the bound names of its repeated slot's written values (a value's `name`, else its parse kind), which differ from the record's own `elementKinds` (parse kinds) at aliased values; the model's `elementKinds` is a different fact and is not read here.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1412,7 +1416,7 @@ Every wildcard claim that lands on a list kind or a declared container, one line
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact`
 
-A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`flag`, `vocabulary.ts::flagSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
+A vocabulary capture on a node: its path, its grammar kind (`_` for a wildcard), the field it sits under in its enclosing node (`null` for none), its predicates, whether it is top-level, the kinds enclosing it nearest first (`within`), the field literals and tokens it pins, the conditions its pattern states on the nodes below the claimed node (`children`, `ChildFact`), the flag of its path it sets when its last segment is one (`modifier`, `vocabulary.ts::modifierSegment`), and, when its pattern restricts the claimed node in a way `match` can say, that restriction as a match tree (`match`, `pinned-reader.ts::matchOf`): the fact the lead derivation joins a narrowed kind to, to name its variant. A wildcard claim's kinds are read from its enclosing kind and field (`routes.ts::admittedKinds`).
 
 ### `packages/codegen/src/bindings/facts.ts::ChildFact`
 
@@ -2224,6 +2228,14 @@ The walk down a capture site's selectors from `holder`: for each selector the st
 ### `packages/codegen/src/bindings/routes.ts::HeldDown`
 
 What `heldStepsDown` gives for a site it holds: `held`, one list of held steps per selector (two steps where the holder is an envelope), and `kind`, the kind the last selector names, absent when it names none.
+
+### `packages/codegen/src/bindings/routes.ts::ReadGuards`
+
+The tests a read entry holds because it inherits another claim's route: a route to the items after a tested first item is only sound where that item's test holds. They are kept beside the entry's own claim, which flag planning reads without them.
+
+### `packages/codegen/src/bindings/routes.ts::guardedOf`
+
+The entry with its guards merged into its claim's predicates and child tests, which is what a test of the entry has to hold.
 
 ### `packages/codegen/src/bindings/routes.ts::testedFactsOf`
 

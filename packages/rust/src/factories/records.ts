@@ -31993,29 +31993,29 @@ export const builtViews: BuiltViews = Object.freeze({
 		361: withBoundedTypeElements,
 		362: withParenthesizedType,
 		363: withTupleTypeElements,
-		369: withAttributedElement,
-		370: withArrayExpressionListElements,
-		371: withTupleExpressionElements,
-		374: withAttributeInput,
-		375: withClosureExpressionBlock,
-		376: withClosureExpressionExpr,
-		377: withReferenceExpressionRawConst,
-		378: withReferenceExpressionRawMut,
-		379: withReferenceExpressionMut,
-		380: withReferenceExpressionBare,
-		381: withImplItemPositiveClause,
-		382: withImplItemNegativeClause,
-		383: withVisibilityModifierPubScopeInPath,
-		384: withVisibilityModifierPubScope,
-		385: withVisibilityModifierPub,
-		386: withFunctionTypeTraitForm,
-		387: withFunctionTypeFnForm,
-		388: withWherePredicateLifetime,
-		389: withWherePredicateTypeBound,
-		390: withModItemExternal,
-		391: withModItemInline,
-		392: withPointerTypeConst,
-		393: withPointerTypeMut,
+		368: withAttributedElement,
+		369: withArrayExpressionListElements,
+		370: withTupleExpressionElements,
+		373: withAttributeInput,
+		374: withClosureExpressionBlock,
+		375: withClosureExpressionExpr,
+		376: withReferenceExpressionRawConst,
+		377: withReferenceExpressionRawMut,
+		378: withReferenceExpressionMut,
+		379: withReferenceExpressionBare,
+		380: withImplItemPositiveClause,
+		381: withImplItemNegativeClause,
+		382: withVisibilityModifierPubScopeInPath,
+		383: withVisibilityModifierPubScope,
+		384: withVisibilityModifierPub,
+		385: withFunctionTypeTraitForm,
+		386: withFunctionTypeFnForm,
+		387: withWherePredicateLifetime,
+		388: withWherePredicateTypeBound,
+		389: withModItemExternal,
+		390: withModItemInline,
+		391: withPointerTypeConst,
+		392: withPointerTypeMut,
 		394: withRangeExpressionBounded,
 		395: withRangeExpressionLowerBounded,
 		396: withRangeExpressionUpperBounded,
@@ -32232,12 +32232,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		361: 3,
 		362: 3,
 		363: 3,
-		369: 4,
+		368: 4,
+		369: 3,
 		370: 3,
-		371: 3,
-		374: 4,
-		375: 6,
-		376: 5,
+		373: 4,
+		374: 6,
+		375: 5,
+		376: 3,
 		377: 3,
 		378: 3,
 		379: 3,
@@ -32246,15 +32247,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: 3,
 		383: 3,
 		384: 3,
-		385: 3,
-		386: 5,
-		387: 7,
-		388: 4,
-		389: 5,
-		390: 4,
-		391: 5,
+		385: 5,
+		386: 7,
+		387: 4,
+		388: 5,
+		389: 4,
+		390: 5,
+		391: 3,
 		392: 3,
-		393: 3,
 		394: 5,
 		395: 3,
 		396: 3,
@@ -32471,12 +32471,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		361: 2,
 		362: 2,
 		363: 2,
+		368: 2,
 		369: 2,
 		370: 2,
-		371: 2,
-		374: 2,
+		373: 2,
+		374: 3,
 		375: 3,
-		376: 3,
+		376: 2,
 		377: 2,
 		378: 2,
 		379: 2,
@@ -32486,14 +32487,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		383: 2,
 		384: 2,
 		385: 2,
-		386: 2,
-		387: 3,
+		386: 3,
+		387: 2,
 		388: 2,
 		389: 2,
 		390: 2,
 		391: 2,
 		392: 2,
-		393: 2,
 		394: 2,
 		395: 2,
 		396: 2,
@@ -33071,23 +33071,23 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		369: [
+		368: [
 			[2, true, '_attributes'],
 			[3, false, '_expression']
+		],
+		369: [
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		370: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		371: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
-		374: [
+		373: [
 			[2, false, '_value'],
 			[3, false, '_arguments']
 		],
-		375: [
+		374: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
@@ -33095,54 +33095,54 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_return_type'],
 			[5, false, '_body']
 		],
-		376: [
+		375: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
+		376: [[2, false, '_argument']],
 		377: [[2, false, '_argument']],
 		378: [[2, false, '_argument']],
 		379: [[2, false, '_argument']],
-		380: [[2, false, '_argument']],
+		380: [[2, false, '_trait']],
 		381: [[2, false, '_trait']],
-		382: [[2, false, '_trait']],
-		383: [[2, false, '_path']],
-		384: [[2, false, '_content']],
-		385: [[2, false, '_visibility_modifier_pub_scope']],
-		386: [
+		382: [[2, false, '_path']],
+		383: [[2, false, '_content']],
+		384: [[2, false, '_visibility_modifier_pub_scope']],
+		385: [
 			[2, false, '_trait'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		387: [
+		386: [
 			[3, false, '_type_parameters'],
 			[2, 0, '_unsafe'],
 			[4, false, '_extern'],
 			[5, false, '_parameters'],
 			[6, false, '_return_type']
 		],
-		388: [
+		387: [
 			[2, false, '_bounded'],
 			[3, false, '_bounds']
 		],
-		389: [
+		388: [
 			[2, false, '_type_parameters'],
 			[3, false, '_bounded'],
 			[4, false, '_bounds']
 		],
-		390: [
+		389: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name']
 		],
-		391: [
+		390: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
+		391: [[2, false, '_type']],
 		392: [[2, false, '_type']],
-		393: [[2, false, '_type']],
 		394: [
 			[2, false, '_start'],
 			[3, false, '_operator'],

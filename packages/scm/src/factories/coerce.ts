@@ -15,6 +15,7 @@ import {
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
+	memberStorage,
 	restItems
 } from '@sittir/common/utils';
 
@@ -212,14 +213,14 @@ const _KEYWORD_BRANCH_BUILD: Record<string, (() => AnyUntypedNode | number) | un
 const _KEYWORD_BRANCH_BY_KIND_ID: Record<number, string | undefined> = {};
 const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(['capture', 'negated_field']);
 const _KIND_ID_STORED: ReadonlySet<number> = new Set([
-	2, 3, 4, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 37, 53, 60
+	2, 3, 4, 7, 8, 9, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 60
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	capture: new Set([6]),
 	string: new Set([42]),
 	immediate_string: new Set([42]),
 	negated_field: new Set([5]),
-	list_element_quantifier: new Set([2, 3, 4, 37])
+	list_element_quantifier: new Set([2, 3, 4])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
 	2: ['quantifier'],
@@ -957,9 +958,9 @@ export function resolvePredicate_name(value: T.Predicate.LooseConfig['name']): A
 }
 
 export function resolvePredicate_type(value: T.Predicate.LooseConfig['type']): Admit<T.Predicate['_type']> {
-	return coerceKindEnumStorage<TSKindId.Qmark | TSKindId.Bang>(
+	return memberStorage<TSKindId.Qmark | TSKindId.Bang>(
 		_resolveKindEnumScalar(value, () => _resolveOneLeaf<TSKindId.Qmark | TSKindId.Bang>(value, 'predicate_type')),
-		[['?', TSKindId.Qmark] as const, ['!', TSKindId.Bang] as const]
+		'Predicate.type'
 	);
 }
 
@@ -993,11 +994,11 @@ export function coerceToPredicate(input: T.Predicate.Loose): ReturnType<typeof F
 export function resolveListElementQuantifier_quantifier(
 	value: T.ListElementQuantifier.LooseConfig['quantifier']
 ): Admit<T.ListElementQuantifier['_quantifier']> {
-	return coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
+	return memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 		_resolveKindEnumScalar(value, () =>
 			_resolveOneLeaf<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(value, 'quantifier')
 		),
-		[['*', TSKindId.Star] as const, ['+', TSKindId.Plus] as const, ['?', TSKindId.Qmark] as const]
+		'ListElementQuantifier.quantifier'
 	);
 }
 
@@ -1012,7 +1013,7 @@ export function coerceToListElementQuantifier(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'quantifier', TSKindId.ListElementQuantifier))
 		currentHandle()?.admit?.(TSKindId.ListElementQuantifier, [input], undefined, true);
 	return F.buildListElementQuantifier(
-		coerceKindEnumStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
+		memberStorage<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>(
 			_resolveKindEnumScalar(
 				configFieldOr(input, 'quantifier', () => input, TSKindId.ListElementQuantifier),
 				() =>
@@ -1021,7 +1022,7 @@ export function coerceToListElementQuantifier(
 						'quantifier'
 					)
 			),
-			[['*', TSKindId.Star] as const, ['+', TSKindId.Plus] as const, ['?', TSKindId.Qmark] as const]
+			'ListElementQuantifier.quantifier'
 		)
 	);
 }

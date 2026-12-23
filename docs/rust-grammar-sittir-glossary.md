@@ -587,8 +587,8 @@ parent itself is a supertype with no node of its own.
 
 Three patch sets in order. `{ '-1': alias('range_expression_unbounded') }` first:
 the bare `..` arm (RangeFull, `let x = ..;`) is a lone literal, so it becomes
-`alias($._range_expression_unbounded, $.range_expression_unbounded)` with
-`_range_expression_unbounded` authored in `rules:`. Then the field labels of the
+`alias($._range_expression_unbounded, $.range_expression_unbounded)` over the
+hidden rule the alias mints. Then the field labels of the
 three sequence arms (`start`, `operator`, `end`), which land on the
 base-shape choice arms; the bare arm is left unfielded. Then the `variant()`
 splits `'0'..'3'`.
@@ -598,6 +598,14 @@ arm, so a fielded bare arm would stay a label-routed arm of the parent beside
 three union arms, and the parent would not flatten. The alias must stay too:
 a `variant()` on the plain literal makes the bare kind a token with no slot,
 which is a different kind class from its three siblings.
+
+The rule itself is reauthored to drop upstream's `prec.left(1)` from the bare
+arm. With it, a `..` before an operator that can also start an expression is
+reduced first, so `a[..*n]`, `a[..-1]` and `a[..&n]` parse as a binary
+expression on a bare range; rustc reads each as a range up to the operand. An
+entry on the minted hidden rule can't drop it, because the precedence wraps the
+arm from outside and a path passes through it. A bare `..` before a block still
+takes the block as its end, which rustc doesn't.
 
 ### `reference_pattern` (`packages/rust/grammar.sittir.ts:681`)
 

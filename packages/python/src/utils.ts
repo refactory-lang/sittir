@@ -26,12 +26,12 @@ export const triviaFacts = Object.freeze({
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
 		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268, 269,
-		270, 271, 272, 273, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 313, 314, 321, 322,
-		323, 330, 371
+		270, 271, 272, 273, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 313, 314, 321,
+		322, 323, 330, 371
 	]),
 	listKinds: new Set<number>([
-		141, 186, 197, 198, 222, 222, 247, 264, 265, 266, 267, 268, 269, 270, 271, 272, 279, 280, 281, 282, 284, 285, 286,
-		290, 306, 307, 326
+		141, 186, 197, 198, 222, 222, 247, 264, 265, 266, 267, 268, 269, 270, 271, 272, 279, 280, 281, 282, 283, 284, 285,
+		289, 306, 307, 326
 	]),
 	layout: new Set<number>([111, 112, 121, 122, 123, 128, 129, 130, 131, 132]),
 	innerRegions: new Map<number, readonly string[]>([
@@ -48,7 +48,7 @@ export const triviaFacts = Object.freeze({
 		[316, ['_elements']],
 		[317, ['_elements']]
 	]),
-	namedUnits: new Set<number>([63, 68, 69, 70, 112, 120, 121, 122, 123, 143, 153, 154, 155, 257, 262, 263, 289]),
+	namedUnits: new Set<number>([63, 68, 69, 70, 112, 120, 121, 122, 123, 143, 153, 154, 155, 257, 262, 263, 288]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B]+)$/u,
 		kindIdByText: Object.freeze({ '': 128, ' ': 129, '\t': 130, '\n': 121, '\n\n': 131, '\n\n\n': 132 })
@@ -487,21 +487,21 @@ export const querySlots: QuerySlots = Object.freeze({
 	280: [['items', 0, undefined, '_item']],
 	281: [['elements', 0, undefined, '_elements']],
 	282: [['items', 0, undefined, '_item']],
-	283: [
-		['value', 0, undefined, '_value'],
-		['alias', 1, undefined, '_alias']
-	],
+	283: [['items', 0, undefined, '_item']],
 	284: [['items', 0, undefined, '_item']],
 	285: [['items', 0, undefined, '_item']],
-	286: [['items', 0, undefined, '_item']],
-	287: [
+	286: [
 		['chevron', 0, undefined, '_chevron'],
 		['arguments', 1, undefined, '_arguments']
 	],
-	288: [['arguments', 0, undefined, '_arguments']],
-	290: [['items', 0, undefined, '_item']],
-	291: [['contents', 0, undefined, '_content']],
-	297: [['value', 0, undefined, '_value']],
+	287: [['arguments', 0, undefined, '_arguments']],
+	289: [['items', 0, undefined, '_item']],
+	290: [['contents', 0, undefined, '_content']],
+	296: [['value', 0, undefined, '_value']],
+	297: [
+		['value', 0, undefined, '_value'],
+		['alias', 1, undefined, '_alias']
+	],
 	298: [['values', 0, undefined, '_value']],
 	299: [['content', 0, undefined, '_content']],
 	300: [['importList', 0, undefined, '_import_list']],
@@ -903,7 +903,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_content', 'content']],
 		single: [['_content', 'PrintStatement.content']],
 		nodeOnly: [
-			['_content', 'PrintStatement.content', 'a built PrintStatementChevron / PrintStatementPlain', [287, 288]]
+			['_content', 'PrintStatement.content', 'a built PrintStatementChevron / PrintStatementPlain', [286, 287]]
 		],
 		config: ['content']
 	},
@@ -1196,7 +1196,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ExceptClause.body', 'a built Suite', [309, 310, 311]]
 		],
 		booleans: [['_group', 'ExceptClause.group']],
-		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [209, 283, 298, 299]]],
+		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [209, 297, 298, 299]]],
 		config: ['group', 'exception', 'body']
 	},
 	166: {
@@ -1476,7 +1476,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'SimplePattern.content',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 289, 297, 316, 317, 318]
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 288, 296, 316, 317, 318]
 			]
 		],
 		narrowings: [
@@ -1485,7 +1485,7 @@ export const structure: StructureTable = Object.freeze({
 				[
 					[
 						'content',
-						[68, 69, 70, 187, 196, 251, 252, 259, 260, 297],
+						[68, 69, 70, 187, 196, 251, 252, 259, 260, 296],
 						true,
 						[[187, ['a dotted_name whose qualifier is dotted_name']]]
 					]
@@ -1519,7 +1519,7 @@ export const structure: StructureTable = Object.freeze({
 				'_patterns',
 				'UnionPattern.patterns',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 289, 297, 316, 317, 318]
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 288, 296, 316, 317, 318]
 			]
 		],
 		lists: [['patterns', false, 0]]
@@ -1546,7 +1546,7 @@ export const structure: StructureTable = Object.freeze({
 				'_key',
 				'KeyValuePattern.key',
 				'a built String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 196, 251, 252, 259, 260, 297]
+				[68, 69, 70, 187, 196, 251, 252, 259, 260, 296]
 			],
 			['_value', 'KeyValuePattern.value', 'a built CasePattern', [188]]
 		],
@@ -1570,7 +1570,7 @@ export const structure: StructureTable = Object.freeze({
 				'_pattern',
 				'KeywordPattern.pattern',
 				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName / CaseParenthesizedPattern',
-				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 289, 297, 316, 317, 318]
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 288, 296, 316, 317, 318]
 			]
 		],
 		config: ['member', 'pattern']
@@ -1584,9 +1584,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_type', 'ClassPattern.type', 'a built DottedName', [187]],
-			['_arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [290]]
+			['_arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [289]]
 		],
-		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [188, 189, 190, 194, 290]]],
+		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [188, 189, 190, 194, 289]]],
 		config: ['type', 'arguments']
 	},
 	196: {
@@ -2135,9 +2135,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_body', 'ListComprehension.body', 'a built Expression', [209]],
-			['_clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [291]]
+			['_clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [290]]
 		],
-		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 291]]],
+		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 290]]],
 		folds: [
 			['_body', 'list_comprehension.body', 218, ['lambda']],
 			['_body', 'list_comprehension.body', 205, ['list_splat_pattern']]
@@ -2156,9 +2156,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_body', 'DictionaryComprehension.body', 'a built Pair', [241]],
-			['_clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [291]]
+			['_clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [290]]
 		],
-		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 291]]],
+		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 290]]],
 		config: ['body', 'clauses']
 	},
 	244: {
@@ -2173,9 +2173,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_body', 'SetComprehension.body', 'a built Expression', [209]],
-			['_clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [291]]
+			['_clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [290]]
 		],
-		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 291]]],
+		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 290]]],
 		folds: [
 			['_body', 'set_comprehension.body', 218, ['lambda']],
 			['_body', 'set_comprehension.body', 205, ['list_splat_pattern']]
@@ -2194,9 +2194,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_body', 'GeneratorExpression.body', 'a built Expression', [209]],
-			['_clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [291]]
+			['_clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [290]]
 		],
-		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [248, 249, 291]]],
+		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [248, 249, 290]]],
 		folds: [
 			['_body', 'generator_expression.body', 218, ['lambda']],
 			['_body', 'generator_expression.body', 205, ['list_splat_pattern']]
@@ -2497,6 +2497,77 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['items', false, 0]]
 	},
 	283: {
+		kind: 'case_tuple_pattern_elements',
+		nonEmpty: [['_item', 'case_tuple_pattern_elements.elements']],
+		nodeOnly: [['_item', 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern', [188, 205]]],
+		folds: [['_item', 'case_tuple_pattern_elements.elements', 205, ['splat_pattern_list']]],
+		lists: [['items', false, 0]]
+	},
+	284: {
+		kind: 'print_arguments',
+		nonEmpty: [['_item', 'print_arguments.elements']],
+		nodeOnly: [['_item', 'PrintArguments.items', 'a built Expression', [209]]],
+		folds: [
+			['_item', 'print_arguments.elements', 218, ['lambda']],
+			['_item', 'print_arguments.elements', 205, ['list_splat_pattern']]
+		],
+		lists: [['items', false, 0]]
+	},
+	285: {
+		kind: 'print_chevron_arguments',
+		nonEmpty: [['_item', 'print_chevron_arguments.elements']],
+		nodeOnly: [['_item', 'PrintChevronArguments.items', 'a built Expression', [209]]],
+		folds: [
+			['_item', 'print_chevron_arguments.elements', 218, ['lambda']],
+			['_item', 'print_chevron_arguments.elements', 205, ['list_splat_pattern']]
+		],
+		lists: [['items', false, 0]]
+	},
+	286: {
+		kind: 'print_statement_chevron',
+		required: [['_chevron', 'chevron']],
+		single: [
+			['_chevron', 'PrintStatementChevron.chevron'],
+			['_arguments', 'PrintStatementChevron.arguments']
+		],
+		nodeOnly: [
+			['_chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145]],
+			['_arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [285]]
+		],
+		hoisted: [
+			['chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145, 209]],
+			['arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [209, 285]]
+		],
+		config: ['chevron', 'arguments']
+	},
+	287: {
+		kind: 'print_statement_plain',
+		required: [['_arguments', 'arguments']],
+		single: [['_arguments', 'PrintStatementPlain.arguments']],
+		nodeOnly: [['_arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [284]]],
+		hoisted: [['arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [209, 284]]],
+		config: ['arguments']
+	},
+	289: {
+		kind: 'class_pattern_arguments',
+		nonEmpty: [['_item', 'class_pattern_arguments.elements']],
+		nodeOnly: [['_item', 'ClassPatternArguments.items', 'a built CasePattern', [188]]],
+		lists: [['items', false, 0]]
+	},
+	290: {
+		kind: 'comprehension_clauses',
+		nonEmpty: [['_content', 'comprehension_clauses.children']],
+		nodeOnly: [['_content', 'ComprehensionClauses.contents', 'a built ForInClause / IfClause', [248, 249]]],
+		lists: [['contents', false, 0]]
+	},
+	296: {
+		kind: 'simple_pattern_negative',
+		required: [['_value', 'value']],
+		single: [['_value', 'SimplePatternNegative.value']],
+		nodeOnly: [['_value', 'SimplePatternNegative.value', 'a built Integer / Float', [259, 260]]],
+		config: ['value']
+	},
+	297: {
 		kind: 'except_clause_exception_as',
 		required: [['_value', 'value']],
 		single: [
@@ -2514,77 +2585,6 @@ export const structure: StructureTable = Object.freeze({
 			['_alias', 'except_clause_exception_as.alias', 205, ['list_splat_pattern']]
 		],
 		config: ['value', 'alias']
-	},
-	284: {
-		kind: 'case_tuple_pattern_elements',
-		nonEmpty: [['_item', 'case_tuple_pattern_elements.elements']],
-		nodeOnly: [['_item', 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern', [188, 205]]],
-		folds: [['_item', 'case_tuple_pattern_elements.elements', 205, ['splat_pattern_list']]],
-		lists: [['items', false, 0]]
-	},
-	285: {
-		kind: 'print_arguments',
-		nonEmpty: [['_item', 'print_arguments.elements']],
-		nodeOnly: [['_item', 'PrintArguments.items', 'a built Expression', [209]]],
-		folds: [
-			['_item', 'print_arguments.elements', 218, ['lambda']],
-			['_item', 'print_arguments.elements', 205, ['list_splat_pattern']]
-		],
-		lists: [['items', false, 0]]
-	},
-	286: {
-		kind: 'print_chevron_arguments',
-		nonEmpty: [['_item', 'print_chevron_arguments.elements']],
-		nodeOnly: [['_item', 'PrintChevronArguments.items', 'a built Expression', [209]]],
-		folds: [
-			['_item', 'print_chevron_arguments.elements', 218, ['lambda']],
-			['_item', 'print_chevron_arguments.elements', 205, ['list_splat_pattern']]
-		],
-		lists: [['items', false, 0]]
-	},
-	287: {
-		kind: 'print_statement_chevron',
-		required: [['_chevron', 'chevron']],
-		single: [
-			['_chevron', 'PrintStatementChevron.chevron'],
-			['_arguments', 'PrintStatementChevron.arguments']
-		],
-		nodeOnly: [
-			['_chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145]],
-			['_arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [286]]
-		],
-		hoisted: [
-			['chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145, 209]],
-			['arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [209, 286]]
-		],
-		config: ['chevron', 'arguments']
-	},
-	288: {
-		kind: 'print_statement_plain',
-		required: [['_arguments', 'arguments']],
-		single: [['_arguments', 'PrintStatementPlain.arguments']],
-		nodeOnly: [['_arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [285]]],
-		hoisted: [['arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [209, 285]]],
-		config: ['arguments']
-	},
-	290: {
-		kind: 'class_pattern_arguments',
-		nonEmpty: [['_item', 'class_pattern_arguments.elements']],
-		nodeOnly: [['_item', 'ClassPatternArguments.items', 'a built CasePattern', [188]]],
-		lists: [['items', false, 0]]
-	},
-	291: {
-		kind: 'comprehension_clauses',
-		nonEmpty: [['_content', 'comprehension_clauses.children']],
-		nodeOnly: [['_content', 'ComprehensionClauses.contents', 'a built ForInClause / IfClause', [248, 249]]],
-		lists: [['contents', false, 0]]
-	},
-	297: {
-		kind: 'simple_pattern_negative',
-		required: [['_value', 'value']],
-		single: [['_value', 'SimplePatternNegative.value']],
-		nodeOnly: [['_value', 'SimplePatternNegative.value', 'a built Integer / Float', [259, 260]]],
-		config: ['value']
 	},
 	298: {
 		kind: 'except_clause_exception_list',
@@ -2605,7 +2605,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ExceptClauseException.content',
 				'a built ExceptClauseExceptionAs / ExceptClauseExceptionList',
-				[283, 298]
+				[297, 298]
 			]
 		],
 		config: ['content']
@@ -2797,8 +2797,8 @@ export const structure: StructureTable = Object.freeze({
 	317: {
 		kind: 'case_tuple_pattern',
 		single: [['_elements', 'CaseTuplePattern.elements']],
-		nodeOnly: [['_elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [284]]],
-		hoisted: [['elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [188, 205, 284]]],
+		nodeOnly: [['_elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [283]]],
+		hoisted: [['elements', 'CaseTuplePattern.elements', 'a built CaseTuplePatternElements', [188, 205, 283]]],
 		config: ['elements']
 	},
 	318: {

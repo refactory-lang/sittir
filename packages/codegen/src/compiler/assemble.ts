@@ -72,8 +72,7 @@ import {
 	AssembledLexedPattern,
 	isLexedRule,
 	branchClassFor,
-	aliasEnvelopeOf,
-	aliasEnvelopeStorageIdOf,
+	displayRefOf,
 	compoundModelTypeFor,
 	type ClassifyCompoundCtx,
 	type CompoundModelTypeCtx,
@@ -356,7 +355,13 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	for (const node of nodes.values()) {
 		markUserFacing(node, userFacingCtx);
 	}
-	linkFolds(nodes, new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })), normalized.generatedIdTables.folds);
+	linkFolds({
+		nodes,
+		rules: normalized.normalizedRules,
+		derive: { kindEntries, simplifiedRules: normalized.rules, displayLexemes: normalized.displayLexemes },
+		folds: new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })),
+		idFolds: normalized.generatedIdTables.folds
+	});
 	refuseDroppedFoldKinds(nodes, droppedSubtypes);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
@@ -479,10 +484,10 @@ function resolveSupertypeSubtypes(
 ): SubtypeRef[] {
 	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
-		const display = aliasEnvelopeOf(s, compoundCtx);
+		const display = displayRefOf(s, compoundCtx);
 		const armFacts = armOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
 		return display !== undefined
-			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts }
+			? { ...display, ...armFacts }
 			: { name: s.name, storageKindId: s.kindId, ...parseFactsOf(s), ...relaxedFactsOf(s), ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
@@ -617,9 +622,9 @@ function resolveHiddenSubtypes(
 			const nestedParseNames = subtypeParseNamesOf(rule);
 			const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 			for (const subRef of rule.subtypes) {
-				const display = aliasEnvelopeOf(subRef, compoundCtx);
+				const display = displayRefOf(subRef, compoundCtx);
 				if (display !== undefined) {
-					add({ name: display, storageKindId: aliasEnvelopeStorageIdOf(subRef, compoundCtx) });
+					add(display);
 					continue;
 				}
 				const sub = subRef.name;

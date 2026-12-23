@@ -1,5 +1,5 @@
-/** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
-export type StepAnchor = 'first' | 'last' | 'only';
+/** Which of the nodes a step's slot holds it reaches: the first, the last, the one node when the slot holds exactly one, or all those after the first. */
+export type StepAnchor = 'first' | 'last' | 'only' | 'rest';
 
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */
 export interface PortablePlace {
@@ -206,12 +206,13 @@ export interface PortableModifierStep {
 	readonly carriesNode?: true;
 }
 
-/** A test a build arm passes for its input: a structure that states every `required` slot and none of the `absent` ones, the slots the path's other arms have and this one lacks (arms with fewer slots come first); a structure whose `empty` list slots are each left out or empty, for an arm whose kind holds only layout and reads with those lists empty; a flag stated or not; a slot's value of one of `kinds`; a fixed literal's text; the value a binding declares for a literal kind; a member `spelled` whose text is `value`, the one word the arm's kind spells in its own form, which a read of that kind states and a build of it writes nothing for; or the form chosen at a supertype's variant site: the render options' choice at `<variant>/variant`, the `default` form when they make none. */
+/** A test a build arm passes for its input: a structure that states every `required` slot and none of the `absent` ones, the slots the path's other arms have and this one lacks (arms with fewer slots come first); a structure whose `empty` list slots are each left out or empty, for an arm whose kind holds only layout and reads with those lists empty; a flag stated or not; a slot's value of one of `kinds`; a slot's value whose text is one of `texts`; a fixed literal's text; the value a binding declares for a literal kind; a member `spelled` whose text is `value`, the one word the arm's kind spells in its own form, which a read of that kind states and a build of it writes nothing for; or the form chosen at a supertype's variant site: the render options' choice at `<variant>/variant`, the `default` form when they make none. */
 export type PortablePickTest =
 	| { readonly absent: readonly string[]; readonly required: readonly string[] }
 	| { readonly empty: readonly string[] }
 	| { readonly modifier: string; readonly set: boolean }
 	| { readonly slot: string; readonly kinds: readonly number[] }
+	| { readonly slot: string; readonly texts: readonly string[] }
 	| { readonly text: string }
 	| { readonly literal: boolean | number }
 	| { readonly spelled: string; readonly value: string; readonly list?: true }

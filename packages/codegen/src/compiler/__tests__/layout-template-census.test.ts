@@ -6,7 +6,7 @@ import type { Body, BodyNode, IfNode } from '@sittir/model/render-body';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '@sittir/model/rule';
-import { STRING, SYMBOL } from '@sittir/model/rule-types';
+import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { AbstractAssembledCompound, isMergeDisplay, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { shapeOf } from '../alias-envelopes.ts';
 import { mergeDifference, withoutLeading } from '../merge-shape.ts';
@@ -15,11 +15,13 @@ import type { NodeMap } from '../types.ts';
 const FIXED_TOKEN = 'a fixed token written as its text';
 const GATED_SEAM = 'a seam gated by the kinds a slot holds';
 const LEAD_TOKEN = "a token before a list's first item written only when the list holds one item";
-type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM | typeof LEAD_TOKEN;
+const EDGE_SEAM = "the seams at a kind's own edges, which a kind whose rule is a choice doesn't take";
+type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM | typeof LEAD_TOKEN | typeof EDGE_SEAM;
 
 interface Side {
 	readonly node: AbstractAssembledCompound;
 	readonly fixed: ReadonlyMap<string, string>;
+	readonly choice: boolean;
 }
 
 interface Census {
@@ -100,6 +102,8 @@ function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string,
 	if (left.fallback !== undefined) compareBodies(a, left.fallback, b, right.fallback!, `${at}.fallback`, census);
 }
 
+const ownEdges = (side: Side, gap: readonly BodyNode[]): boolean => gap.length > 0 && gap.every((part) => part.kind === 'seam' && ['before', 'after'].some((edge) => part.field === `${stemOf(side.node.kind)}_${edge}`));
+
 function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, census: Census): void {
 	const skeleton = (body: Body) => {
 		const parts: BodyNode[] = [];
@@ -134,6 +138,7 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 		if (sameParts(a, gap, b, r.gaps[k]!)) return;
 		const beside = [slots[k - 1], slots[k]].filter((slot): slot is string => slot !== undefined);
 		if (beside.some((slot) => heldOf(a, slot) !== heldOf(b, slot))) census.causes.add(GATED_SEAM);
+		else if ((a.choice && gap.length === 0 && ownEdges(b, r.gaps[k]!)) || (b.choice && r.gaps[k]!.length === 0 && ownEdges(a, gap))) census.causes.add(EDGE_SEAM);
 		else census.others.push(`${at} before part ${k}: seams ${gap.map((part) => normalized(a, part)).join(' ')} against ${r.gaps[k]!.map((part) => normalized(b, part)).join(' ')}`);
 	});
 }
@@ -147,7 +152,7 @@ async function censusOf(grammar: string): Promise<Census> {
 		const node = storageNodeOf(kind);
 		if (!(node instanceof AbstractAssembledCompound)) continue;
 		const key = JSON.stringify(withoutLeading(node.templateLayout));
-		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap) }]);
+		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap), choice: nodeMap.normalizedRules[node.kind]!.type === CHOICE }]);
 	}
 	const census: Census = { causes: new Set(), others: [] };
 	const ctx = { nodes: nodeMap.nodes };
@@ -174,11 +179,11 @@ async function censusOf(grammar: string): Promise<Census> {
 	return census;
 }
 
-describe('kinds that agree by structure have templates that agree, once join stamps and the three specializations are taken together', () => {
+describe('kinds that agree by structure have templates that agree, once join stamps and the four specializations are taken together', () => {
 	const causes = new Set<Cause>();
 	for (const grammar of allGrammars()) {
 		it(
-			`${grammar}: every difference between two templates of one structure is one of the three specializations`,
+			`${grammar}: every difference between two templates of one structure is one of the four specializations`,
 			async () => {
 				const census = await censusOf(grammar);
 				for (const cause of census.causes) causes.add(cause);
@@ -188,7 +193,7 @@ describe('kinds that agree by structure have templates that agree, once join sta
 		);
 	}
 
-	it('meets the three specializations across the grammars', () => {
-		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM, LEAD_TOKEN].sort());
+	it('meets the four specializations across the grammars', () => {
+		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM, LEAD_TOKEN, EDGE_SEAM].sort());
 	});
 });

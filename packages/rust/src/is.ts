@@ -6786,38 +6786,38 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	179, 205, 256, 420, 421, 422, 178, 190, 191, 390, 391, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213,
+	179, 205, 256, 420, 421, 422, 178, 190, 191, 389, 390, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213,
 	214, 222, 223, 204, 206
 ]);
 const _supertype_declarationStatement_ids = new Set<number>([
-	205, 256, 420, 421, 422, 178, 190, 191, 390, 391, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213, 214,
+	205, 256, 420, 421, 422, 178, 190, 191, 389, 390, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213, 214,
 	222, 223, 204, 206
 ]);
 const _supertype_macroDefinition_ids = new Set<number>([420, 421, 422]);
 const _supertype_tokenTreePattern_ids = new Set<number>([409, 410, 411]);
 const _supertype_tokenTree_ids = new Set<number>([409, 410, 411]);
-const _supertype_modItem_ids = new Set<number>([390, 391]);
+const _supertype_modItem_ids = new Set<number>([389, 390]);
 const _supertype_foreignModItem_ids = new Set<number>([399, 400]);
 const _supertype_structItem_ids = new Set<number>([426, 427, 428]);
-const _supertype_wherePredicate_ids = new Set<number>([388, 389]);
+const _supertype_wherePredicate_ids = new Set<number>([387, 388]);
 const _supertype_type_ids = new Set<number>([
-	260, 494, 252, 249, 392, 393, 243, 240, 241, 444, 445, 386, 387, 1, 251, 253, 245, 60, 61, 62, 63, 64, 65, 66, 67, 68,
+	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 386, 1, 251, 253, 245, 60, 61, 62, 63, 64, 65, 66, 67, 68,
 	69, 70, 71, 72, 73, 74, 75, 76, 362
 ]);
 const _supertype_arrayType_ids = new Set<number>([444, 445]);
-const _supertype_functionType_ids = new Set<number>([386, 387]);
-const _supertype_pointerType_ids = new Set<number>([392, 393]);
+const _supertype_functionType_ids = new Set<number>([385, 386]);
+const _supertype_pointerType_ids = new Set<number>([391, 392]);
 const _supertype_expression_ids = new Set<number>([
-	260, 264, 377, 378, 379, 380, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 118,
-	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 447, 448, 277, 256, 278, 301, 302, 303, 375, 376, 276, 279, 306,
+	260, 264, 376, 377, 378, 379, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 118,
+	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 447, 448, 277, 256, 278, 301, 302, 303, 374, 375, 276, 279, 306,
 	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 394, 395, 396, 397
 ]);
 const _supertype_delimTokenTree_ids = new Set<number>([415, 416, 417]);
 const _supertype_rangeExpression_ids = new Set<number>([394, 395, 396, 397]);
-const _supertype_referenceExpression_ids = new Set<number>([377, 378, 379, 380]);
+const _supertype_referenceExpression_ids = new Set<number>([376, 377, 378, 379]);
 const _supertype_arrayExpression_ids = new Set<number>([447, 448]);
 const _supertype_matchArm_ids = new Set<number>([401, 402]);
-const _supertype_closureExpression_ids = new Set<number>([375, 376]);
+const _supertype_closureExpression_ids = new Set<number>([374, 375]);
 const _supertype_pattern_ids = new Set<number>([
 	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
 	321, 314, 322, 323, 318, 319, 439, 440, 424, 425, 423, 442, 443
@@ -6841,7 +6841,7 @@ const _supertype_patternNoTopAlt_ids = new Set<number>([
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_437_ids = new Set<number>([
-	260, 494, 252, 249, 392, 393, 243, 240, 241, 444, 445, 386, 1, 251, 253, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 1, 251, 253, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
 	71, 72, 73, 74, 75, 76, 362
 ]);
 const _supertype_438_ids = new Set<number>([
@@ -7395,7 +7395,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineComment: _form_LineComment_guard,
 		blockComment: _form_BlockComment_guard
 	});
-	const _supertype_charLiteralEscaped_guard = _vg(_mg(373), {
+	const _supertype_charLiteralEscaped_guard = _vg(_mg(372), {
 		simple: _kind_CharLiteralEscapedSimple_guard,
 		unicodeFixed: _kind_CharLiteralEscapedUnicodeFixed_guard,
 		unicodeBraced: _kind_CharLiteralEscapedUnicodeBraced_guard,
