@@ -224,7 +224,10 @@ describe('FoldRead', () => {
 	it('reads what it cannot tell as the slot does', () => {
 		expectTypeOf<FoldRead<'a', { readonly texts: {}; readonly leaf: never }, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
 		expectTypeOf<FoldRead<{ readonly name: 'a' }, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
-		expectTypeOf<FoldRead<any, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
+	});
+	it('reads a value typed any as any, given for the slot or as an item of its list', () => {
+		expectTypeOf<FoldRead<any, SuperSlot, Param.Bound | K.Kw, Facts>>().toBeAny();
+		expectTypeOf<FoldRead<[any, 'super'], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [any, K.Kw]>();
 	});
 	it('reads a kind id as itself, and a plain number as an id or nothing the slot holds', () => {
 		expectTypeOf<FoldRead<K.Kw, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<K.Kw>();

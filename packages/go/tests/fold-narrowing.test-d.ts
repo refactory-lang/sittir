@@ -106,3 +106,9 @@ export function anyInputABuilderTakesBuildsItsKind(input: PointerType.Loose, str
 	const wide: PointerType.Bound[] = [engine.build.pointerType(input), strict.build.pointerType(...strictArgs)];
 	void wide;
 }
+
+export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
+	engine.build.fieldDeclarationArm(engine.build.pointerType({ type: unchecked }));
+	engine.build.fieldDeclarationArm(engine.build.pointerType(unchecked));
+	strict.build.fieldDeclarationArm(strict.build.pointerType(unchecked));
+}

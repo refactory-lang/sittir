@@ -1042,7 +1042,7 @@ A builder's parameter takes only what the slot holds, a node or a config alike a
 
 What text and scalars build depends on the grammar and not on the builder, so it is not spelled at each builder: `Facts` is the grammar's one table (the generated `FoldFacts`), and a config nested in a slot is read from the same table as the outer one. `Depth` counts the configs of folds opened on the way down. A fold's loose config holds its own kind again, so without a limit TypeScript would expand it without end; past `MaxFoldDepth` a config reads as the slot's node of its fold.
 
-A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` says nothing about what was given, so it reads as `Read`.
+A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
 
 ### `packages/types/src/node-surface.ts::FoldList`
 
@@ -1050,7 +1050,7 @@ What a list slot reads from the value given for it. A tuple keeps its length and
 
 ### `packages/types/src/node-surface.ts::FoldItem`
 
-One item of a list slot, read from the value given for it. An item that is or may be `undefined` builds no kind then, and the list has a gap in its place, so `undefined` stays in the read and a slot whose items are nodes doesn't take the list. An item typed `any` reads as any item of the list. Any other reads as `FoldValue` reads it.
+One item of a list slot, read from the value given for it. An item that is or may be `undefined` builds no kind then, and the list has a gap in its place, so `undefined` stays in the read and a slot whose items are nodes doesn't take the list. An item typed `any` reads as `any`. Any other reads as `FoldValue` reads it.
 
 ### `packages/types/src/node-surface.ts::FoldArray`
 
@@ -1102,7 +1102,7 @@ The type-level side of how a generated list builder finds its items: after a lea
 
 The arguments of a list builder as its items. An argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. `FoldArguments` has read a call of one argument already, so here such a node stands among others, where the list doesn't hold it, or in a call that may turn out to have no other. Either way the arguments read as an array of any length, which may be empty (`FoldArray`), and a slot that needs an item doesn't take it.
 
-Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. Each argument is looked at in its own place, because one typed `any` would hide the others in a union.
+Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when the first is in place and is an item on its own (`ItemArgument`), when two of them are always there with the first in place, or when each would be an item on its own. Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. Each argument is looked at in its own place, because one typed `any` would hide the others in a union.
 
 ### `packages/types/src/node-surface.ts::ItemArgument`
 
