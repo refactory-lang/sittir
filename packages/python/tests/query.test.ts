@@ -118,7 +118,7 @@ describe('traversal', () => {
 		).toBe(true);
 	});
 
-	it('pulls batches of 1, 4, 16, 64, then 256, and only as many as a terminal needs', () => {
+	it('pulls batches that grow four times at each call, and only as many as a terminal needs', () => {
 		const { root: data, tree } = py.diagnostics.parseAndRead(SOURCE.repeat(40));
 		const limits: number[] = [];
 		const query = (tree as { query?: { descendants(step: { limit: number }): unknown } }).query!;
@@ -132,7 +132,7 @@ describe('traversal', () => {
 		expect(limits).toEqual([1]);
 		limits.length = 0;
 		const all = [...wrapped.$query().$descendants];
-		expect(limits.slice(0, 6)).toEqual([1, 4, 16, 64, 256, 256]);
+		expect(limits.slice(0, 6)).toEqual([1, 4, 16, 64, 256, 1024]);
 		const nodes = all.filter((item) => typeof item === 'object');
 		expect(all.filter((item) => typeof item !== 'object').every((item) => typeof item === 'number')).toBe(true);
 		expect(new Set(nodes.map(occurrence)).size).toBe(nodes.length);
