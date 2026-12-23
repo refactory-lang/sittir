@@ -1063,7 +1063,7 @@ function refuseReleased(node: object): void {
 function run(edit: DraftEdit, build: object, callback: DraftCallback): void {
 	if (typeof callback !== 'function' || ASYNC.test(Object.prototype.toString.call(callback))) throw new TypeError('a draft callback is a synchronous function');
 	const result = callback(edit.draft, build);
-	if (typeof result !== 'object' || result === null || edit.owns(result) || isNode(result)) return;
+	if ((typeof result !== 'object' && typeof result !== 'function') || result === null || edit.owns(result) || isNode(result)) return;
 	if (typeof (result as { readonly then?: unknown }).then === 'function') throw new TypeError('a draft callback is synchronous; it returned a promise');
 }
 

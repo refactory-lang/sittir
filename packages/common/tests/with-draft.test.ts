@@ -298,8 +298,13 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(() => edit(node, async () => undefined)).toThrow(waits);
 			expect(() => edit(node, function* () {})).toThrow(waits);
 			expect(() => edit(node, async function* () {})).toThrow(waits);
-			expect(() => edit(node, (draft) => ((draft.name = 'bar'), Promise.resolve()))).toThrow('a draft callback is synchronous; it returned a promise');
+			const later = { then: (resolve: (value: number) => void): void => resolve(42) };
+			for (const result of [Promise.resolve(), later, Object.assign(() => 42, later)]) expect(() => edit(node, (draft) => ((draft.name = 'bar'), result))).toThrow('a draft callback is synchronous; it returned a promise');
 			expect(text(node)).toBe(source);
+		});
+
+		it('takes no notice of any other result, a function and a list among them', () => {
+			for (const result of [() => 42, class {}, [1], { then: 'later' }, 'then', 42, null]) expect(text(edit(fn(), (draft) => ((draft.name = 'bar'), result))), String(result)).toBe(source.replace('foo', 'bar'));
 		});
 
 		it('passes both arguments whatever the callback declares', () => {
