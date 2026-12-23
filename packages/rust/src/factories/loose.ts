@@ -6,7 +6,6 @@ import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
-
 export {
 	coerceToSourceFile as buildSourceFile,
 	coerceToEmptyStatement as buildEmptyStatement,
@@ -275,7 +274,6 @@ export {
 	coerceToMethodDeclaration as buildMethodDeclaration,
 	coerceToSignatureMethodDeclaration as buildSignatureMethodDeclaration
 } from './coerce.js';
-
 export const rawStringLiteral$seated: Seat<
 	T.RawStringLiteral.LooseArgs,
 	ReturnType<typeof C.coerceToRawStringLiteral>

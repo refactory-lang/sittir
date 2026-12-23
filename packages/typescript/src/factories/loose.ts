@@ -4,7 +4,6 @@ import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
-
 export {
 	coerceToProgram as buildProgram,
 	coerceToHashBangLine as buildHashBangLine,
@@ -277,7 +276,6 @@ export {
 	coerceToInterfaceBody as buildInterfaceBody,
 	coerceToThisType as buildThisType
 } from './coerce.js';
-
 export const catchClause$seated: Seat<
 	T.CatchClause.LooseArgs,
 	ReturnType<typeof C.coerceToCatchClause>
