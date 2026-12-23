@@ -2187,7 +2187,7 @@
     "severity": "warning",
     "canProceed": true,
     "slotName": "length integer",
-    "message": "type.expression.collection.list.repeat: a length integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
+    "message": "type.expression.collection.list.sized: a length integer value builds as any of imaginary_literal_arm1, int_literal_arm1, int_literal_arm4, int_literal_arm5, and the grammar declares no default arm among them"
   },
   {
     "scope": "grammar",
@@ -3101,7 +3101,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.expression.collection.list.repeat: 5 arms of literal.number.integer fit length's seats, and nothing picks arm 83 among them"
+    "message": "type.expression.collection.list.sized: 5 arms of literal.number.integer fit length's seats, and nothing picks arm 83 among them"
   },
   {
     "scope": "grammar",

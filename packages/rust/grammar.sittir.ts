@@ -517,7 +517,7 @@ export default grammar(enrich(base), wire({
 		or_pattern_list: { 'leading_vert:': preference('blank'), '"|"/after': preference('space') },
 		or_pattern_prefix: { '"|"/after': preference('space') },
 		_let_chain: { '"&&"/after': preference('space') },
-		array_expression_semi: { '";"/after': preference('space') },
+		array_expression_repeat: { '";"/after': preference('space') },
 		captured_pattern: { '"@"/after': preference('space') },
 		mut_pattern: { '"@"/after': preference('space') },
 		ref_pattern: { '"@"/after': preference('space') },
@@ -1029,16 +1029,8 @@ export default grammar(enrich(base), wire({
 		),
 		parenthesized_type: vocabulary(($) => seq('(', field('type', $._type), ')')),
 		_tuple_type_elements: vocabulary(($) => tupleElements(field('item', $._type))),
-		array_type: reauthored('semantic-gap', ARRAY_TYPE_GAP, ($) =>
-			seq(
-				'[',
-				choice(
-					variant('semi', seq(field('element', $._type), ';', field('length', $._expression))),
-					variant('list', field('element', $._type), { default: true })
-				),
-				']'
-			)
-		),
+		array_type: reauthored('semantic-gap', ARRAY_TYPE_GAP, ($) => seq('[', field('element', $._type), ';', field('length', $._expression), ']')),
+		slice_type: vocabulary(($) => seq('[', field('element', $._type), ']')),
 		tuple_type: reauthored('semantic-gap', PARENTHESIZED_TYPE_GAP, ($) => seq('(', field('elements', alias($._tuple_type_elements, $.tuple_type_elements)), ')')),
 		abstract_type: reauthored('semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.abstract, ($) =>
 			seq('impl', field('elements', alias($._abstract_type_elements, $.abstract_type_elements)))
@@ -1306,7 +1298,7 @@ export default grammar(enrich(base), wire({
 			seq(
 				'[',
 				choice(
-					variant('semi', seq(field('element', $._expression), ';', field('length', $._expression))),
+					variant('repeat', seq(field('element', $._expression), ';', field('length', $._expression))),
 					variant('list', seq(optional(field('elements', alias($._array_expression_list_elements, $.array_expression_list_elements)))), { default: true })
 				),
 				']'
@@ -1337,7 +1329,7 @@ export default grammar(enrich(base), wire({
 				['accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES],
 				['semantic-gap', TRAIT_OBJECT_BOUNDS_GAP.relaxed]
 			],
-			($, original) => choice(...edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) }).members, $.parenthesized_type)
+			($, original) => choice(...edit(original, { '.': narrow.except(match('metavariable'), match('removed_trait_bound')) }).members, $.slice_type, $.parenthesized_type)
 		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),

@@ -145,7 +145,7 @@
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (pointer_type) @type.expression.reference
-(array_type) @type.expression.collection.list.repeat
+(array_type) @type.expression.collection.list.sized
 (slice_type) @type.expression.collection.list
 (implicit_length_array_type) @type.expression.collection.list
 (function_type) @type.expression.function

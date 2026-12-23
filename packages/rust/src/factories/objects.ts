@@ -6675,6 +6675,71 @@ export function objectLifetime$with$name(this: WithMembers, ...args: unknown[]):
 	return callSetter(this, 'name', args);
 }
 
+export function buildArrayType<
+	ElementSlot extends T.ArrayType.Config['element'],
+	LengthSlot extends T.ArrayType.Config['length']
+>(
+	config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; length: LengthSlot }, T.ArrayType>
+): T.ArrayType.Bound;
+export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
+	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
+	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
+	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, length: _length });
+	const node = {
+		$type: TSKindId.ArrayType as const,
+		_element,
+		_length,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		element: objectArrayType$element,
+		length: objectArrayType$length,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildArrayType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { element: objectArrayType$with$element, length: objectArrayType$with$length, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ArrayType.Bound;
+}
+
+function buildArrayType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ArrayType.Config;
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayType.Config>['element']>) =>
+				rebuilt(node, handle, () => buildArrayType({ ...config, element: value }))
+			);
+		case 'length':
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayType.Config>['length']>) =>
+				rebuilt(node, handle, () => buildArrayType({ ...config, length: value }))
+			);
+	}
+	throw new Error(`array_type has no $with.${setter}`);
+}
+export function objectArrayType$element(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_element');
+}
+export function objectArrayType$length(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_length');
+}
+export function objectArrayType$with$element(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'element', args);
+}
+export function objectArrayType$with$length(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'length', args);
+}
+
 export function buildTupleType<V extends Admit<T.TupleTypeElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
@@ -10840,7 +10905,7 @@ export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 490, 493, 439, 440, 424, 425, 423, 442, 443
+					321, 314, 322, 323, 318, 319, 489, 492, 440, 441, 425, 426, 424, 443, 444
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -15913,6 +15978,52 @@ export function objectTupleTypeElements$with$items(this: WithMembers, ...args: u
 }
 export function objectTupleTypeElements$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'delimiter', args);
+}
+
+export function buildSliceType<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.SliceType, 'element'>>
+): T.SliceType.Bound;
+export function buildSliceType(value: Admit<T.Type>): T.SliceType.Bound {
+	const _element = kindIdStorage<NonNullable<T.SliceType['_element']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'slice_type', { element: _element });
+	const node = {
+		$type: TSKindId.SliceType as const,
+		_element,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		element: objectSliceType$element,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildSliceType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { element: objectSliceType$with$element, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SliceType.Bound;
+}
+
+function buildSliceType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+				rebuilt(node, handle, () => buildSliceType(value))
+			);
+	}
+	throw new Error(`slice_type has no $with.${setter}`);
+}
+export function objectSliceType$element(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_element');
+}
+export function objectSliceType$with$element(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'element', args);
 }
 
 export function buildAttributedElement<
@@ -22828,117 +22939,6 @@ export function objectOrPatternPrefix$with$pattern(this: WithMembers, ...args: u
 	return callSetter(this, 'pattern', args);
 }
 
-export function buildArrayTypeSemi<
-	ElementSlot extends T.ArrayTypeSemi.Config['element'],
-	LengthSlot extends T.ArrayTypeSemi.Config['length']
->(
-	config: RefusingConfig<T.ArrayTypeSemi.Config, { element: ElementSlot; length: LengthSlot }, T.ArrayTypeSemi>
-): T.ArrayTypeSemi.Bound;
-export function buildArrayTypeSemi(config: T.ArrayTypeSemi.Config): T.ArrayTypeSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ArrayTypeSemi, [config]);
-	const _element = kindIdStorage<NonNullable<T.ArrayTypeSemi['_element']>>(config.element);
-	const _length = kindIdStorage<NonNullable<T.ArrayTypeSemi['_length']>>(config.length);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type_semi', { element: _element, length: _length });
-	const node = {
-		$type: TSKindId.ArrayTypeSemi as const,
-		_element,
-		_length,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		element: objectArrayTypeSemi$element,
-		length: objectArrayTypeSemi$length,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildArrayTypeSemi$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { element: objectArrayTypeSemi$with$element, length: objectArrayTypeSemi$with$length, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeSemi.Bound;
-}
-
-function buildArrayTypeSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ArrayTypeSemi.Config;
-	switch (setter) {
-		case 'element':
-			return applySetter(args, (value: Admit<NonNullable<T.ArrayTypeSemi.Config>['element']>) =>
-				rebuilt(node, handle, () => buildArrayTypeSemi({ ...config, element: value }))
-			);
-		case 'length':
-			return applySetter(args, (value: Admit<NonNullable<T.ArrayTypeSemi.Config>['length']>) =>
-				rebuilt(node, handle, () => buildArrayTypeSemi({ ...config, length: value }))
-			);
-	}
-	throw new Error(`array_type_semi has no $with.${setter}`);
-}
-export function objectArrayTypeSemi$element(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_element');
-}
-export function objectArrayTypeSemi$length(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_length');
-}
-export function objectArrayTypeSemi$with$element(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'element', args);
-}
-export function objectArrayTypeSemi$with$length(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'length', args);
-}
-
-export function buildArrayTypeList<V extends Admit<T.Type>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayTypeList, 'element'>>
-): T.ArrayTypeList.Bound;
-export function buildArrayTypeList(value: Admit<T.Type>): T.ArrayTypeList.Bound {
-	const _element = kindIdStorage<NonNullable<T.ArrayTypeList['_element']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type_list', { element: _element });
-	const node = {
-		$type: TSKindId.ArrayTypeList as const,
-		_element,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		element: objectArrayTypeList$element,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildArrayTypeList$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { element: objectArrayTypeList$with$element, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeList.Bound;
-}
-
-function buildArrayTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'element':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
-				rebuilt(node, handle, () => buildArrayTypeList(value))
-			);
-	}
-	throw new Error(`array_type_list has no $with.${setter}`);
-}
-export function objectArrayTypeList$element(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_element');
-}
-export function objectArrayTypeList$with$element(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'element', args);
-}
-
 export function buildTuplePatternElements<A extends NonEmptyArgs<Admit<T.Pattern>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TuplePatternElements, 'items'>>
 ): ReturnType<typeof _buildTuplePatternElements>;
@@ -23087,30 +23087,30 @@ export function objectTuplePatternElements$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildArrayExpressionSemi<
-	ElementSlot extends T.ArrayExpressionSemi.Config['element'],
-	LengthSlot extends T.ArrayExpressionSemi.Config['length']
+export function buildArrayExpressionRepeat<
+	ElementSlot extends T.ArrayExpressionRepeat.Config['element'],
+	LengthSlot extends T.ArrayExpressionRepeat.Config['length']
 >(
 	config: RefusingConfig<
-		T.ArrayExpressionSemi.Config,
+		T.ArrayExpressionRepeat.Config,
 		{ element: ElementSlot; length: LengthSlot },
-		T.ArrayExpressionSemi
+		T.ArrayExpressionRepeat
 	>
-): T.ArrayExpressionSemi.Bound;
-export function buildArrayExpressionSemi(config: T.ArrayExpressionSemi.Config): T.ArrayExpressionSemi.Bound {
-	currentHandle()?.admit?.(TSKindId.ArrayExpressionSemi, [config]);
-	const _element = kindIdStorage<NonNullable<T.ArrayExpressionSemi['_element']>>(config.element);
-	const _length = kindIdStorage<NonNullable<T.ArrayExpressionSemi['_length']>>(config.length);
+): T.ArrayExpressionRepeat.Bound;
+export function buildArrayExpressionRepeat(config: T.ArrayExpressionRepeat.Config): T.ArrayExpressionRepeat.Bound {
+	currentHandle()?.admit?.(TSKindId.ArrayExpressionRepeat, [config]);
+	const _element = kindIdStorage<NonNullable<T.ArrayExpressionRepeat['_element']>>(config.element);
+	const _length = kindIdStorage<NonNullable<T.ArrayExpressionRepeat['_length']>>(config.length);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_expression_semi', { element: _element, length: _length });
+	if (handle !== undefined) admitChildren(handle, 'array_expression_repeat', { element: _element, length: _length });
 	const node = {
-		$type: TSKindId.ArrayExpressionSemi as const,
+		$type: TSKindId.ArrayExpressionRepeat as const,
 		_element,
 		_length,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		element: objectArrayExpressionSemi$element,
-		length: objectArrayExpressionSemi$length,
+		element: objectArrayExpressionRepeat$element,
+		length: objectArrayExpressionRepeat$length,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -23120,43 +23120,43 @@ export function buildArrayExpressionSemi(config: T.ArrayExpressionSemi.Config): 
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[INPUT]: config,
-		[WITH]: buildArrayExpressionSemi$with,
+		[WITH]: buildArrayExpressionRepeat$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		element: objectArrayExpressionSemi$with$element,
-		length: objectArrayExpressionSemi$with$length,
+		element: objectArrayExpressionRepeat$with$element,
+		length: objectArrayExpressionRepeat$with$length,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayExpressionSemi.Bound;
+	return node as unknown as T.ArrayExpressionRepeat.Bound;
 }
 
-function buildArrayExpressionSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildArrayExpressionRepeat$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ArrayExpressionSemi.Config;
+	const config = node[INPUT] as T.ArrayExpressionRepeat.Config;
 	switch (setter) {
 		case 'element':
-			return applySetter(args, (value: Admit<NonNullable<T.ArrayExpressionSemi.Config>['element']>) =>
-				rebuilt(node, handle, () => buildArrayExpressionSemi({ ...config, element: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayExpressionRepeat.Config>['element']>) =>
+				rebuilt(node, handle, () => buildArrayExpressionRepeat({ ...config, element: value }))
 			);
 		case 'length':
-			return applySetter(args, (value: Admit<NonNullable<T.ArrayExpressionSemi.Config>['length']>) =>
-				rebuilt(node, handle, () => buildArrayExpressionSemi({ ...config, length: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ArrayExpressionRepeat.Config>['length']>) =>
+				rebuilt(node, handle, () => buildArrayExpressionRepeat({ ...config, length: value }))
 			);
 	}
-	throw new Error(`array_expression_semi has no $with.${setter}`);
+	throw new Error(`array_expression_repeat has no $with.${setter}`);
 }
-export function objectArrayExpressionSemi$element(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectArrayExpressionRepeat$element(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_element');
 }
-export function objectArrayExpressionSemi$length(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectArrayExpressionRepeat$length(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_length');
 }
-export function objectArrayExpressionSemi$with$element(this: WithMembers, ...args: unknown[]): unknown {
+export function objectArrayExpressionRepeat$with$element(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'element', args);
 }
-export function objectArrayExpressionSemi$with$length(this: WithMembers, ...args: unknown[]): unknown {
+export function objectArrayExpressionRepeat$with$length(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'length', args);
 }
 
@@ -25866,6 +25866,7 @@ export type FluentKindMap = {
 	visibility_modifier: T.VisibilityModifier.Bound;
 	bracketed_type: T.BracketedType.Bound;
 	lifetime: T.Lifetime.Bound;
+	array_type: T.ArrayType.Bound;
 	tuple_type: T.TupleType.Bound;
 	unit_type: T.UnitType;
 	generic_function: T.GenericFunction.Bound;
@@ -25968,6 +25969,7 @@ export type FluentKindMap = {
 	bounded_type_elements: T.BoundedTypeElements.Bound;
 	parenthesized_type: T.ParenthesizedType.Bound;
 	tuple_type_elements: T.TupleTypeElements.Bound;
+	slice_type: T.SliceType.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -26047,10 +26049,8 @@ export type FluentKindMap = {
 	parenthesized_pattern: T.ParenthesizedPattern.Bound;
 	or_pattern_list: T.OrPatternList.Bound;
 	or_pattern_prefix: T.OrPatternPrefix.Bound;
-	array_type_semi: T.ArrayTypeSemi.Bound;
-	array_type_list: T.ArrayTypeList.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
-	array_expression_semi: T.ArrayExpressionSemi.Bound;
+	array_expression_repeat: T.ArrayExpressionRepeat.Bound;
 	array_expression_list: T.ArrayExpressionList.Bound;
 	attributed_type_parameter: T.AttributedTypeParameter.Bound;
 	float_literal: T.FloatLiteral;
@@ -26143,6 +26143,7 @@ export const _factoryMap = {
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
 	lifetime: buildLifetime,
+	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -26245,6 +26246,7 @@ export const _factoryMap = {
 	bounded_type_elements: buildBoundedTypeElements,
 	parenthesized_type: buildParenthesizedType,
 	tuple_type_elements: buildTupleTypeElements,
+	slice_type: buildSliceType,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -26324,10 +26326,8 @@ export const _factoryMap = {
 	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
-	array_type_semi: buildArrayTypeSemi,
-	array_type_list: buildArrayTypeList,
 	tuple_pattern_elements: buildTuplePatternElements,
-	array_expression_semi: buildArrayExpressionSemi,
+	array_expression_repeat: buildArrayExpressionRepeat,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,

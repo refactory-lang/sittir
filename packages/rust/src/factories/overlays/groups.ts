@@ -38,13 +38,14 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly tuple: Builders['buildTupleType'];
 		readonly unit: typeof F.buildUnitType;
-		readonly array: Overlay.Routes<Builders>['arrayType'];
+		readonly array: Builders['buildArrayType'];
 		readonly function: Overlay.Routes<Builders>['functionType'];
 		readonly identifier: typeof F.buildIdentifier;
 		readonly macro: Builders['buildMacroType'];
 		readonly never: typeof F.buildNeverType;
 		readonly dynamic: Overlay.Routes<Builders>['dynamicType'];
 		readonly bounded: Overlay.Routes<Builders>['boundedType'];
+		readonly slice: Builders['buildSliceType'];
 		readonly parenthesized: Builders['buildParenthesizedType'];
 	};
 	readonly expression: {

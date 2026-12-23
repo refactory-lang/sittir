@@ -48,10 +48,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.expression.collection.list.repeat",
+      "vocab": "type.expression.collection.list.sized",
       "read": [
         {
-          "vocab": "type.expression.collection.list.repeat",
+          "vocab": "type.expression.collection.list.sized",
           "toplevel": true,
           "within": [],
           "pins": [],

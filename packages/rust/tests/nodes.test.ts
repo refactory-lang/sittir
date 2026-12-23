@@ -1146,6 +1146,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('array_type', () => {
+		it('factory produces correct type', () => {
+			const node = ir.arrayType({
+				element: TSKindId.UnitType as never,
+				length: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ArrayType);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.arrayType({
+				element: TSKindId.UnitType as never,
+				length: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('tuple_type', () => {
 		it('factory produces correct type', () => {
 			const node = ir.tupleType(ir.tupleTypeElements(TSKindId.UnitType as never) as never);
@@ -2826,6 +2845,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('slice_type', () => {
+		it('factory produces correct type', () => {
+			const node = ir.sliceType(TSKindId.UnitType as never);
+			expect(node.$type).toBe(TSKindId.SliceType);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.sliceType(TSKindId.UnitType as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('()');
+		});
+	});
+
 	describe('attributed_element', () => {
 		it('factory produces correct type', () => {
 			const node = ir.attributedElement({
@@ -3863,39 +3896,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('array_type_semi', () => {
-		it('factory produces correct type', () => {
-			const node = ir.arrayTypeSemi({
-				element: TSKindId.UnitType as never,
-				length: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ArrayTypeSemi);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.arrayTypeSemi({
-				element: TSKindId.UnitType as never,
-				length: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('array_type_list', () => {
-		it('factory produces correct type', () => {
-			const node = ir.arrayTypeList(TSKindId.UnitType as never);
-			expect(node.$type).toBe(TSKindId.ArrayTypeList);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.arrayTypeList(TSKindId.UnitType as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('()');
-		});
-	});
-
 	describe('tuple_pattern_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.tuplePatternElements(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);
@@ -3908,17 +3908,17 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('array_expression_semi', () => {
+	describe('array_expression_repeat', () => {
 		it('factory produces correct type', () => {
-			const node = ir.arrayExpressionSemi({
+			const node = ir.arrayExpressionRepeat({
 				element: { $type: TSKindId.Identifier, text: 'test' } as never,
 				length: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
-			expect(node.$type).toBe(TSKindId.ArrayExpressionSemi);
+			expect(node.$type).toBe(TSKindId.ArrayExpressionRepeat);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.arrayExpressionSemi({
+			const node = ir.arrayExpressionRepeat({
 				element: { $type: TSKindId.Identifier, text: 'test' } as never,
 				length: { $type: TSKindId.Identifier, text: 'test' } as never
 			});

@@ -546,7 +546,7 @@ The callback records the names of the list it returns, renamed and with the laye
  * isn't a declared tree-sitter rule.
  *
  * @remarks
- * Variant conflict names (e.g. `array_expression_semi`) are parse-tree
+ * Variant conflict names (e.g. `array_expression_repeat`) are parse-tree
  * node kinds produced by `alias($._rule, $.kind)` — they never appear
  * as declared rules in `opts.rules`, so tree-sitter's `RuleBuilder`
  * proxy returns a `ReferenceError` when we try `$[name]`.

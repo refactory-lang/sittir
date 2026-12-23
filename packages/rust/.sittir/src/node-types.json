@@ -56,6 +56,10 @@
         "named": true
       },
       {
+        "type": "slice_type",
+        "named": true
+      },
+      {
         "type": "tuple_type",
         "named": true
       },
@@ -626,6 +630,10 @@
         "named": true
       },
       {
+        "type": "slice_type",
+        "named": true
+      },
+      {
         "type": "tuple_type",
         "named": true
       },
@@ -644,21 +652,7 @@
         "named": true
       },
       {
-        "type": "array_expression_semi",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "array_type",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "array_type_list",
-        "named": true
-      },
-      {
-        "type": "array_type_semi",
+        "type": "array_expression_repeat",
         "named": true
       }
     ]
@@ -1177,7 +1171,7 @@
     }
   },
   {
-    "type": "array_expression_semi",
+    "type": "array_expression_repeat",
     "named": true,
     "fields": {
       "element": {
@@ -1203,23 +1197,7 @@
     }
   },
   {
-    "type": "array_type_list",
-    "named": true,
-    "fields": {
-      "element": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "_type",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "array_type_semi",
+    "type": "array_type",
     "named": true,
     "fields": {
       "element": {
@@ -6686,6 +6664,22 @@
         "types": [
           {
             "type": "patterns",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "slice_type",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_type",
             "named": true
           }
         ]

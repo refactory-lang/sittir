@@ -58,6 +58,7 @@ export const buildExternModifier = dispatched(() => backend().buildExternModifie
 export const buildVisibilityModifier = dispatched(() => backend().buildVisibilityModifier);
 export const buildBracketedType = dispatched(() => backend().buildBracketedType);
 export const buildLifetime = dispatched(() => backend().buildLifetime);
+export const buildArrayType = dispatched(() => backend().buildArrayType);
 export const buildTupleType = dispatched(() => backend().buildTupleType);
 export const buildUnitType = O.buildUnitType;
 export const buildGenericFunction = dispatched(() => backend().buildGenericFunction);
@@ -162,6 +163,7 @@ export const buildAbstractTypeElements = dispatched(() => backend().buildAbstrac
 export const buildBoundedTypeElements = dispatched(() => backend().buildBoundedTypeElements);
 export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
 export const buildTupleTypeElements = dispatched(() => backend().buildTupleTypeElements);
+export const buildSliceType = dispatched(() => backend().buildSliceType);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -241,10 +243,8 @@ export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildParenthesizedPattern = dispatched(() => backend().buildParenthesizedPattern);
 export const buildOrPatternList = dispatched(() => backend().buildOrPatternList);
 export const buildOrPatternPrefix = dispatched(() => backend().buildOrPatternPrefix);
-export const buildArrayTypeSemi = dispatched(() => backend().buildArrayTypeSemi);
-export const buildArrayTypeList = dispatched(() => backend().buildArrayTypeList);
 export const buildTuplePatternElements = dispatched(() => backend().buildTuplePatternElements);
-export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
+export const buildArrayExpressionRepeat = dispatched(() => backend().buildArrayExpressionRepeat);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
 export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
 export const buildFloatLiteral = dispatched(() => backend().buildFloatLiteral);
@@ -336,6 +336,7 @@ export const _factoryMap = {
 	visibility_modifier: buildVisibilityModifier,
 	bracketed_type: buildBracketedType,
 	lifetime: buildLifetime,
+	array_type: buildArrayType,
 	tuple_type: buildTupleType,
 	unit_type: buildUnitType,
 	generic_function: buildGenericFunction,
@@ -438,6 +439,7 @@ export const _factoryMap = {
 	bounded_type_elements: buildBoundedTypeElements,
 	parenthesized_type: buildParenthesizedType,
 	tuple_type_elements: buildTupleTypeElements,
+	slice_type: buildSliceType,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -517,10 +519,8 @@ export const _factoryMap = {
 	parenthesized_pattern: buildParenthesizedPattern,
 	or_pattern_list: buildOrPatternList,
 	or_pattern_prefix: buildOrPatternPrefix,
-	array_type_semi: buildArrayTypeSemi,
-	array_type_list: buildArrayTypeList,
 	tuple_pattern_elements: buildTuplePatternElements,
-	array_expression_semi: buildArrayExpressionSemi,
+	array_expression_repeat: buildArrayExpressionRepeat,
 	array_expression_list: buildArrayExpressionList,
 	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,

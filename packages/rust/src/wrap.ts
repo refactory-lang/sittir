@@ -4906,6 +4906,55 @@ function wrapLifetime$with(node: Held, setter: string, args: readonly unknown[])
 	throw new Error(`lifetime has no $with.${setter}`);
 }
 
+export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ArrayType as const,
+		$with: undefined as unknown as object,
+		element: O.objectArrayType$element,
+		length: O.objectArrayType$length,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapArrayType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { element: O.objectArrayType$with$element, length: O.objectArrayType$with$length, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ArrayType.Parsed;
+}
+function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ArrayType;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.ArrayType['_element']>) =>
+				rebuilt(node, handle, () =>
+					wrapArrayType({ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayType, 'element', v) }, tree)
+				)
+			);
+		case 'length':
+			return applySetter(args, (v: NonNullable<T.ArrayType['_length']>) =>
+				rebuilt(node, handle, () =>
+					wrapArrayType({ ...$edited(data), _length: admitSlot(handle, TSKindId.ArrayType, 'length', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`array_type has no $with.${setter}`);
+}
+
 function wrapTupleType$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), undefined);
 }
@@ -11986,6 +12035,48 @@ function wrapTupleTypeElements$with(node: Held, setter: string, args: readonly u
 	throw new Error(`tuple_type_elements has no $with.${setter}`);
 }
 
+export function wrapSliceType(data: T.SliceType, tree: TreeHandle): T.SliceType.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.SliceType as const,
+		$with: undefined as unknown as object,
+		element: O.objectSliceType$element,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapSliceType$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { element: O.objectSliceType$with$element, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.SliceType.Parsed;
+}
+function wrapSliceType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.SliceType;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'element':
+			return applySetter(args, (v: NonNullable<T.SliceType['_element']>) =>
+				rebuilt(node, handle, () =>
+					wrapSliceType({ ...$edited(data), _element: admitSlot(handle, TSKindId.SliceType, 'element', v) }, tree)
+				)
+			);
+	}
+	throw new Error(`slice_type has no $with.${setter}`);
+}
+
 export function wrapAttributedElement(data: T.AttributedElement, tree: TreeHandle): T.AttributedElement.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -17670,107 +17761,6 @@ function wrapOrPatternPrefix$with(node: Held, setter: string, args: readonly unk
 	throw new Error(`or_pattern_prefix has no $with.${setter}`);
 }
 
-export function wrapArrayTypeSemi(data: T.ArrayTypeSemi, tree: TreeHandle): T.ArrayTypeSemi.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ArrayTypeSemi as const,
-		$with: undefined as unknown as object,
-		element: O.objectArrayTypeSemi$element,
-		length: O.objectArrayTypeSemi$length,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapArrayTypeSemi$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		element: O.objectArrayTypeSemi$with$element,
-		length: O.objectArrayTypeSemi$with$length,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeSemi.Parsed;
-}
-function wrapArrayTypeSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ArrayTypeSemi;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'element':
-			return applySetter(args, (v: NonNullable<T.ArrayTypeSemi['_element']>) =>
-				rebuilt(node, handle, () =>
-					wrapArrayTypeSemi(
-						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayTypeSemi, 'element', v) },
-						tree
-					)
-				)
-			);
-		case 'length':
-			return applySetter(args, (v: NonNullable<T.ArrayTypeSemi['_length']>) =>
-				rebuilt(node, handle, () =>
-					wrapArrayTypeSemi({ ...$edited(data), _length: admitSlot(handle, TSKindId.ArrayTypeSemi, 'length', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`array_type_semi has no $with.${setter}`);
-}
-
-export function wrapArrayTypeList(data: T.ArrayTypeList, tree: TreeHandle): T.ArrayTypeList.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ArrayTypeList as const,
-		$with: undefined as unknown as object,
-		element: O.objectArrayTypeList$element,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapArrayTypeList$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { element: O.objectArrayTypeList$with$element, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeList.Parsed;
-}
-function wrapArrayTypeList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ArrayTypeList;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'element':
-			return applySetter(args, (v: NonNullable<T.ArrayTypeList['_element']>) =>
-				rebuilt(node, handle, () =>
-					wrapArrayTypeList(
-						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayTypeList, 'element', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`array_type_list has no $with.${setter}`);
-}
-
 function wrapTuplePatternElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
@@ -17908,14 +17898,17 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 	throw new Error(`tuple_pattern_elements has no $with.${setter}`);
 }
 
-export function wrapArrayExpressionSemi(data: T.ArrayExpressionSemi, tree: TreeHandle): T.ArrayExpressionSemi.Parsed {
+export function wrapArrayExpressionRepeat(
+	data: T.ArrayExpressionRepeat,
+	tree: TreeHandle
+): T.ArrayExpressionRepeat.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.ArrayExpressionSemi as const,
+		$type: TSKindId.ArrayExpressionRepeat as const,
 		$with: undefined as unknown as object,
-		element: O.objectArrayExpressionSemi$element,
-		length: O.objectArrayExpressionSemi$length,
+		element: O.objectArrayExpressionRepeat$element,
+		length: O.objectArrayExpressionRepeat$length,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17929,42 +17922,42 @@ export function wrapArrayExpressionSemi(data: T.ArrayExpressionSemi, tree: TreeH
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapArrayExpressionSemi$with,
+		[WITH]: wrapArrayExpressionRepeat$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		element: O.objectArrayExpressionSemi$with$element,
-		length: O.objectArrayExpressionSemi$with$length,
+		element: O.objectArrayExpressionRepeat$with$element,
+		length: O.objectArrayExpressionRepeat$with$length,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayExpressionSemi.Parsed;
+	return node as unknown as T.ArrayExpressionRepeat.Parsed;
 }
-function wrapArrayExpressionSemi$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function wrapArrayExpressionRepeat$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ArrayExpressionSemi;
+	const data = node[INPUT] as T.ArrayExpressionRepeat;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'element':
-			return applySetter(args, (v: NonNullable<T.ArrayExpressionSemi['_element']>) =>
+			return applySetter(args, (v: NonNullable<T.ArrayExpressionRepeat['_element']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayExpressionSemi(
-						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayExpressionSemi, 'element', v) },
+					wrapArrayExpressionRepeat(
+						{ ...$edited(data), _element: admitSlot(handle, TSKindId.ArrayExpressionRepeat, 'element', v) },
 						tree
 					)
 				)
 			);
 		case 'length':
-			return applySetter(args, (v: NonNullable<T.ArrayExpressionSemi['_length']>) =>
+			return applySetter(args, (v: NonNullable<T.ArrayExpressionRepeat['_length']>) =>
 				rebuilt(node, handle, () =>
-					wrapArrayExpressionSemi(
-						{ ...$edited(data), _length: admitSlot(handle, TSKindId.ArrayExpressionSemi, 'length', v) },
+					wrapArrayExpressionRepeat(
+						{ ...$edited(data), _length: admitSlot(handle, TSKindId.ArrayExpressionRepeat, 'length', v) },
 						tree
 					)
 				)
 			);
 	}
-	throw new Error(`array_expression_semi has no $with.${setter}`);
+	throw new Error(`array_expression_repeat has no $with.${setter}`);
 }
 
 function wrapArrayExpressionList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -22303,6 +22296,38 @@ function viewLifetime(data: RecordPosition, tree: TreeHandle): T.Lifetime.Parsed
 	return node as unknown as T.Lifetime.Parsed;
 }
 
+function viewArrayType$element(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2);
+}
+function viewArrayType$length(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 3);
+}
+function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Parsed {
+	const node = {
+		$type: TSKindId.ArrayType as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		element: viewArrayType$element,
+		length: viewArrayType$length,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { element: $with$element, length: $with$length, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ArrayType.Parsed;
+}
+
 function viewTupleType$elements(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TupleTypeElements>(this, 2), [listElementsHop(undefined, 'items')], true);
 }
@@ -26286,6 +26311,34 @@ function viewTupleTypeElements(data: RecordPosition, tree: TreeHandle): T.TupleT
 	return node as unknown as T.TupleTypeElements.Parsed;
 }
 
+function viewSliceType$element(this: RecordHandle) {
+	return viewSlot<T.Type>(this, 2);
+}
+function viewSliceType(data: RecordPosition, tree: TreeHandle): T.SliceType.Parsed {
+	const node = {
+		$type: TSKindId.SliceType as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		element: viewSliceType$element,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { element: $with$element, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.SliceType.Parsed;
+}
+
 function viewAttributedElement$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.AttributeItem>(this, 2, true),
@@ -29235,66 +29288,6 @@ function viewOrPatternPrefix(data: RecordPosition, tree: TreeHandle): T.OrPatter
 	return node as unknown as T.OrPatternPrefix.Parsed;
 }
 
-function viewArrayTypeSemi$element(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
-}
-function viewArrayTypeSemi$length(this: RecordHandle) {
-	return viewSlot<T.Expression>(this, 3);
-}
-function viewArrayTypeSemi(data: RecordPosition, tree: TreeHandle): T.ArrayTypeSemi.Parsed {
-	const node = {
-		$type: TSKindId.ArrayTypeSemi as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		element: viewArrayTypeSemi$element,
-		length: viewArrayTypeSemi$length,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { element: $with$element, length: $with$length, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeSemi.Parsed;
-}
-
-function viewArrayTypeList$element(this: RecordHandle) {
-	return viewSlot<T.Type>(this, 2);
-}
-function viewArrayTypeList(data: RecordPosition, tree: TreeHandle): T.ArrayTypeList.Parsed {
-	const node = {
-		$type: TSKindId.ArrayTypeList as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		element: viewArrayTypeList$element,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { element: $with$element, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayTypeList.Parsed;
-}
-
 function viewTuplePatternElements$items(this: RecordHandle) {
 	return viewSlots<T.Pattern>(this, 2, true);
 }
@@ -29361,22 +29354,22 @@ function viewTuplePatternElements(data: RecordPosition, tree: TreeHandle): T.Tup
 	return node as unknown as T.TuplePatternElements.Parsed;
 }
 
-function viewArrayExpressionSemi$element(this: RecordHandle) {
+function viewArrayExpressionRepeat$element(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
-function viewArrayExpressionSemi$length(this: RecordHandle) {
+function viewArrayExpressionRepeat$length(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 3);
 }
-function viewArrayExpressionSemi(data: RecordPosition, tree: TreeHandle): T.ArrayExpressionSemi.Parsed {
+function viewArrayExpressionRepeat(data: RecordPosition, tree: TreeHandle): T.ArrayExpressionRepeat.Parsed {
 	const node = {
-		$type: TSKindId.ArrayExpressionSemi as const,
+		$type: TSKindId.ArrayExpressionRepeat as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		element: viewArrayExpressionSemi$element,
-		length: viewArrayExpressionSemi$length,
+		element: viewArrayExpressionRepeat$element,
+		length: viewArrayExpressionRepeat$length,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29390,7 +29383,7 @@ function viewArrayExpressionSemi(data: RecordPosition, tree: TreeHandle): T.Arra
 	};
 	node.$with = { element: $with$element, length: $with$length, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ArrayExpressionSemi.Parsed;
+	return node as unknown as T.ArrayExpressionRepeat.Parsed;
 }
 
 function viewArrayExpressionList$elements(this: RecordHandle) {
@@ -30770,6 +30763,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.VisibilityModifier]: (d, t) => wrapVisibilityModifier(d as unknown as T.VisibilityModifier, t),
 	[TSKindId.BracketedType]: (d, t) => wrapBracketedType(d as unknown as T.BracketedType, t),
 	[TSKindId.Lifetime]: (d, t) => wrapLifetime(d as unknown as T.Lifetime, t),
+	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.TupleType]: (d, t) => wrapTupleType(d as unknown as T.TupleType, t),
 	[TSKindId.GenericFunction]: (d, t) => wrapGenericFunction(d as unknown as T.GenericFunction, t),
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
@@ -30867,6 +30861,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.BoundedTypeElements]: (d, t) => wrapBoundedTypeElements(d as unknown as T.BoundedTypeElements, t),
 	[TSKindId.ParenthesizedType]: (d, t) => wrapParenthesizedType(d as unknown as T.ParenthesizedType, t),
 	[TSKindId.TupleTypeElements]: (d, t) => wrapTupleTypeElements(d as unknown as T.TupleTypeElements, t),
+	[TSKindId.SliceType]: (d, t) => wrapSliceType(d as unknown as T.SliceType, t),
 	[TSKindId.AttributedElement]: (d, t) => wrapAttributedElement(d as unknown as T.AttributedElement, t),
 	[TSKindId.ArrayExpressionListElements]: (d, t) =>
 		wrapArrayExpressionListElements(d as unknown as T.ArrayExpressionListElements, t),
@@ -30962,10 +30957,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ParenthesizedPattern]: (d, t) => wrapParenthesizedPattern(d as unknown as T.ParenthesizedPattern, t),
 	[TSKindId.OrPatternList]: (d, t) => wrapOrPatternList(d as unknown as T.OrPatternList, t),
 	[TSKindId.OrPatternPrefix]: (d, t) => wrapOrPatternPrefix(d as unknown as T.OrPatternPrefix, t),
-	[TSKindId.ArrayTypeSemi]: (d, t) => wrapArrayTypeSemi(d as unknown as T.ArrayTypeSemi, t),
-	[TSKindId.ArrayTypeList]: (d, t) => wrapArrayTypeList(d as unknown as T.ArrayTypeList, t),
 	[TSKindId.TuplePatternElements]: (d, t) => wrapTuplePatternElements(d as unknown as T.TuplePatternElements, t),
-	[TSKindId.ArrayExpressionSemi]: (d, t) => wrapArrayExpressionSemi(d as unknown as T.ArrayExpressionSemi, t),
+	[TSKindId.ArrayExpressionRepeat]: (d, t) => wrapArrayExpressionRepeat(d as unknown as T.ArrayExpressionRepeat, t),
 	[TSKindId.ArrayExpressionList]: (d, t) => wrapArrayExpressionList(d as unknown as T.ArrayExpressionList, t),
 	[TSKindId.AttributedTypeParameter]: (d, t) =>
 		wrapAttributedTypeParameter(d as unknown as T.AttributedTypeParameter, t),
@@ -31065,6 +31058,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.VisibilityModifier]: viewVisibilityModifier,
 	[TSKindId.BracketedType]: viewBracketedType,
 	[TSKindId.Lifetime]: viewLifetime,
+	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.TupleType]: viewTupleType,
 	[TSKindId.GenericFunction]: viewGenericFunction,
 	[TSKindId.GenericType]: viewGenericType,
@@ -31155,6 +31149,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.BoundedTypeElements]: viewBoundedTypeElements,
 	[TSKindId.ParenthesizedType]: viewParenthesizedType,
 	[TSKindId.TupleTypeElements]: viewTupleTypeElements,
+	[TSKindId.SliceType]: viewSliceType,
 	[TSKindId.AttributedElement]: viewAttributedElement,
 	[TSKindId.ArrayExpressionListElements]: viewArrayExpressionListElements,
 	[TSKindId.TupleExpressionElements]: viewTupleExpressionElements,
@@ -31229,10 +31224,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ParenthesizedPattern]: viewParenthesizedPattern,
 	[TSKindId.OrPatternList]: viewOrPatternList,
 	[TSKindId.OrPatternPrefix]: viewOrPatternPrefix,
-	[TSKindId.ArrayTypeSemi]: viewArrayTypeSemi,
-	[TSKindId.ArrayTypeList]: viewArrayTypeList,
 	[TSKindId.TuplePatternElements]: viewTuplePatternElements,
-	[TSKindId.ArrayExpressionSemi]: viewArrayExpressionSemi,
+	[TSKindId.ArrayExpressionRepeat]: viewArrayExpressionRepeat,
 	[TSKindId.ArrayExpressionList]: viewArrayExpressionList,
 	[TSKindId.AttributedTypeParameter]: viewAttributedTypeParameter,
 	[TSKindId.RawStringLiteralStart]: viewRawStringLiteralStart,

@@ -513,10 +513,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly lifetime: Builders['buildWherePredicateLifetime'];
 		readonly typeBound: Builders['buildWherePredicateTypeBound'];
 	};
-	readonly arrayType: Builders['buildArrayTypeList'] & {
-		readonly semi: Builders['buildArrayTypeSemi'];
-		readonly list: Builders['buildArrayTypeList'];
-	};
 	readonly functionType: {
 		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
 		readonly fnForm: Builders['buildFunctionTypeFnForm'];
@@ -543,7 +539,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bare: Builders['buildReferenceExpressionBare'];
 	};
 	readonly arrayExpression: Builders['buildArrayExpressionList'] & {
-		readonly semi: Builders['buildArrayExpressionSemi'];
+		readonly repeat: Builders['buildArrayExpressionRepeat'];
 		readonly list: Builders['buildArrayExpressionList'];
 	};
 	readonly matchArm: {

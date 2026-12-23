@@ -20,7 +20,7 @@ describe('emitPortableTyped', () => {
 	});
 
 	it('writes no slot the map types never: a repeat array reads its element and length, and has no elements', () => {
-		const name = /function (ArrayExpressionSemiAsExpressionCollectionListRepeat\d*)\(n: /.exec(typed.source)?.[1];
+		const name = /function (ArrayExpressionRepeatAsExpressionCollectionListRepeat\d*)\(n: /.exec(typed.source)?.[1];
 		expect(name).toBeDefined();
 		expect(typed.source).not.toContain(`${name}$elements`);
 		expect(typed.source).toContain(`element: ${name}$element, length: ${name}$length`);

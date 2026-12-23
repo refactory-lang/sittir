@@ -203,9 +203,9 @@ type declaration_parameter$149_type$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -425,8 +425,8 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$162(value);
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('declaration.parameter.type', value);
 		case 'object':
 		case 'type.expression.collection.object':
@@ -480,9 +480,9 @@ type declaration_parameter_variadic$150_type$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -702,8 +702,8 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$162(value);
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('declaration.parameter.variadic.type', value);
 		case 'object':
 		case 'type.expression.collection.object':
@@ -1067,9 +1067,9 @@ type type_expression_collection_list$162_element$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -1289,8 +1289,8 @@ const type_expression_collection_list$162_element = (value: type_expression_coll
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$162(value);
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('type.expression.collection.list.element', value);
 		case 'object':
 		case 'type.expression.collection.object':
@@ -1351,9 +1351,9 @@ type type_expression_instantiation$157_typeArguments$item$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -1591,8 +1591,8 @@ const type_expression_instantiation$157_typeArguments$item = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeElem(type_expression_collection_list$162(value));
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 		case 'object':
 		case 'type.expression.collection.object':
@@ -1623,9 +1623,9 @@ type type_expression_parenthesized$155_type$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -1845,8 +1845,8 @@ const type_expression_parenthesized$155_type = (value: type_expression_parenthes
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$162(value);
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('type.expression.parenthesized.type', value);
 		case 'object':
 		case 'type.expression.collection.object':
@@ -1877,9 +1877,9 @@ type type_expression_reference$159_type$Item =
 	| BuildInput<GoMap, 'type.expression.collection.list'>
 	| TailInput<GoMap, 'type.expression.collection.list', 'list'>
 	| GoMap['nodes']['type.expression.collection.list']
-	| BuildInput<GoMap, 'type.expression.collection.list.repeat'>
-	| TailInput<GoMap, 'type.expression.collection.list.repeat', 'repeat'>
-	| GoMap['nodes']['type.expression.collection.list.repeat']
+	| BuildInput<GoMap, 'type.expression.collection.list.sized'>
+	| TailInput<GoMap, 'type.expression.collection.list.sized', 'sized'>
+	| GoMap['nodes']['type.expression.collection.list.sized']
 	| BuildInput<GoMap, 'type.expression.collection.object'>
 	| TailInput<GoMap, 'type.expression.collection.object', 'object'>
 	| GoMap['nodes']['type.expression.collection.object']
@@ -2099,8 +2099,8 @@ const type_expression_reference$159_type = (value: type_expression_reference$159
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$162(value);
-		case 'repeat':
-		case 'type.expression.collection.list.repeat':
+		case 'sized':
+		case 'type.expression.collection.list.sized':
 			return unbuilt('type.expression.reference.type', value);
 		case 'object':
 		case 'type.expression.collection.object':

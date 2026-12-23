@@ -56,7 +56,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -76,7 +76,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -96,7 +96,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -116,7 +116,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -140,7 +140,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -157,7 +157,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -175,7 +175,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -195,7 +195,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -216,7 +216,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -237,7 +237,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -258,7 +258,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -276,7 +276,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -293,7 +293,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -4565,7 +4565,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -4580,7 +4580,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -4598,7 +4598,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -4611,7 +4611,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.collection.list': {
 			readonly type:
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>;
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>;
 			readonly $forms: V.Form<'body' | 'type'>;
 		};
 		readonly 'expression.collection.map': {
@@ -4634,7 +4634,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5356,7 +5356,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5366,12 +5366,12 @@ export interface GoMap extends V.GrammarMap {
 				| V.Unmapped<'go:map_type'>;
 			readonly $forms: V.Form<'element'>;
 		};
-		readonly 'type.expression.collection.list.repeat': {
+		readonly 'type.expression.collection.list.sized': {
 			readonly element:
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5459,7 +5459,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5474,7 +5474,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5489,7 +5489,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'identifier'>
 				| V.Read<GoMap, 'identifier.qualified'>
 				| V.Read<GoMap, 'type.expression.collection.list'>
-				| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+				| V.Read<GoMap, 'type.expression.collection.list.sized'>
 				| V.Read<GoMap, 'type.expression.collection.object'>
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5516,7 +5516,7 @@ export interface GoMap extends V.GrammarMap {
 								| V.Read<GoMap, 'identifier'>
 								| V.Read<GoMap, 'identifier.qualified'>
 								| V.Read<GoMap, 'type.expression.collection.list'>
-								| V.Read<GoMap, 'type.expression.collection.list.repeat'>
+								| V.Read<GoMap, 'type.expression.collection.list.sized'>
 								| V.Read<GoMap, 'type.expression.collection.object'>
 								| V.Read<GoMap, 'type.expression.function'>
 								| V.Read<GoMap, 'type.expression.instantiation'>
@@ -5687,7 +5687,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'statement.return': TSKindId.ReturnStatement;
 			readonly 'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
 			readonly 'type.expression.collection.list': TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
-			readonly 'type.expression.collection.list.repeat': TSKindId.ArrayType;
+			readonly 'type.expression.collection.list.sized': TSKindId.ArrayType;
 			readonly 'type.expression.collection.object': TSKindId.StructType;
 			readonly 'type.expression.function': TSKindId.FunctionType;
 			readonly 'type.expression.instantiation': TSKindId.GenericType;
@@ -5818,7 +5818,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'statement.return': never;
 		readonly 'statement.switch': never;
 		readonly 'type.expression.collection.list': never;
-		readonly 'type.expression.collection.list.repeat': never;
+		readonly 'type.expression.collection.list.sized': never;
 		readonly 'type.expression.collection.object': never;
 		readonly 'type.expression.function': never;
 		readonly 'type.expression.instantiation': never;
@@ -5862,7 +5862,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5880,7 +5880,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5898,7 +5898,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5916,7 +5916,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5933,7 +5933,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5946,7 +5946,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5959,7 +5959,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -5981,7 +5981,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -6003,7 +6003,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -6025,7 +6025,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -6043,7 +6043,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -6055,7 +6055,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -6067,7 +6067,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9201,7 +9201,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9213,7 +9213,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9225,7 +9225,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9236,7 +9236,7 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'expression.collection.list': {
 			readonly type: {
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 			};
 		};
 		readonly 'expression.collection.struct': {
@@ -9256,7 +9256,7 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'declaration.parameter.variadic': 'variadic';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9718,7 +9718,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9726,11 +9726,11 @@ export interface GoMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 			};
 		};
-		readonly 'type.expression.collection.list.repeat': {
+		readonly 'type.expression.collection.list.sized': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9800,7 +9800,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly typeArguments: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9812,7 +9812,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -9824,7 +9824,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.object': 'object';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';

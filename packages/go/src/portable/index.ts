@@ -693,7 +693,7 @@ export interface PortableIds {
 		| TSKindId.SliceType
 		| TSKindId.StructType;
 	'type.expression.collection.list': TSKindId.ArrayType | TSKindId.ImplicitLengthArrayType | TSKindId.SliceType;
-	'type.expression.collection.list.repeat': TSKindId.ArrayType;
+	'type.expression.collection.list.sized': TSKindId.ArrayType;
 	'type.expression.collection.object': TSKindId.StructType;
 	'type.expression.function': TSKindId.FunctionType;
 	'type.expression.instantiation': TSKindId.GenericType;
@@ -897,7 +897,7 @@ export interface PortableTexts {
 	'type.expression': never;
 	'type.expression.collection': never;
 	'type.expression.collection.list': never;
-	'type.expression.collection.list.repeat': never;
+	'type.expression.collection.list.sized': never;
 	'type.expression.collection.object': never;
 	'type.expression.function': never;
 	'type.expression.instantiation': never;
@@ -1285,9 +1285,9 @@ export interface PortableKindsAt {
 	};
 	'type.expression.collection.list': {
 		readonly $path: 'type.expression.collection.list';
-		readonly repeat: PortableKindsAt['type.expression.collection.list.repeat'];
+		readonly sized: PortableKindsAt['type.expression.collection.list.sized'];
 	};
-	'type.expression.collection.list.repeat': { readonly $path: 'type.expression.collection.list.repeat' };
+	'type.expression.collection.list.sized': { readonly $path: 'type.expression.collection.list.sized' };
 	'type.expression.collection.object': { readonly $path: 'type.expression.collection.object' };
 	'type.expression.function': { readonly $path: 'type.expression.function' };
 	'type.expression.instantiation': { readonly $path: 'type.expression.instantiation' };
@@ -2284,12 +2284,12 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['type.expression.collection.list']
-	> & { readonly repeat: PortableIsAt['type.expression.collection.list.repeat'] };
-	'type.expression.collection.list.repeat': PortableGuard<
-		PortableIds['type.expression.collection.list.repeat'],
+	> & { readonly sized: PortableIsAt['type.expression.collection.list.sized'] };
+	'type.expression.collection.list.sized': PortableGuard<
+		PortableIds['type.expression.collection.list.sized'],
 		GoNode,
 		TSKindId,
-		PortableTexts['type.expression.collection.list.repeat']
+		PortableTexts['type.expression.collection.list.sized']
 	> & {};
 	'type.expression.collection.object': PortableGuard<
 		PortableIds['type.expression.collection.object'],
@@ -3144,7 +3144,7 @@ const table: PortableTable = {
 			ids: [TSKindId.ArrayType, TSKindId.ImplicitLengthArrayType, TSKindId.SliceType],
 			exact: true
 		},
-		'type.expression.collection.list.repeat': { ids: [TSKindId.ArrayType], exact: true },
+		'type.expression.collection.list.sized': { ids: [TSKindId.ArrayType], exact: true },
 		'type.expression.collection.object': { ids: [TSKindId.StructType], exact: true },
 		'type.expression.function': { ids: [TSKindId.FunctionType], exact: true },
 		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
@@ -3200,7 +3200,7 @@ const table: PortableTable = {
 	},
 	entries: {
 		[268]: [{ path: 'type.expression.reference', within: [], test: [] }],
-		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list.repeat', within: [], test: [] }],
+		[TSKindId.ArrayType]: [{ path: 'type.expression.collection.list.sized', within: [], test: [] }],
 		[TSKindId.AssignmentStatement]: [
 			{
 				path: 'expression.assignment.compound.add',

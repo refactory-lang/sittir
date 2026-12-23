@@ -60,8 +60,7 @@ export interface KindMembers {
 		| TSKindId.GenericType
 		| TSKindId.TupleType
 		| TSKindId.UnitType
-		| TSKindId.ArrayTypeSemi
-		| TSKindId.ArrayTypeList
+		| TSKindId.ArrayType
 		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.FunctionTypeFnForm
 		| TSKindId.Identifier
@@ -85,8 +84,8 @@ export interface KindMembers {
 		| TSKindId.BoolKeyword
 		| TSKindId.StrKeyword
 		| TSKindId.CharKeyword
+		| TSKindId.SliceType
 		| TSKindId.ParenthesizedType;
-	[TSKindId.ArrayType]: TSKindId.ArrayTypeSemi | TSKindId.ArrayTypeList;
 	[TSKindId.FunctionType]: TSKindId.FunctionTypeTraitForm | TSKindId.FunctionTypeFnForm;
 	[TSKindId.PointerType]: TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	[TSKindId.Expression]:
@@ -124,7 +123,7 @@ export interface KindMembers {
 		| TSKindId.GenericFunction
 		| TSKindId.AwaitExpression
 		| TSKindId.FieldExpression
-		| TSKindId.ArrayExpressionSemi
+		| TSKindId.ArrayExpressionRepeat
 		| TSKindId.ArrayExpressionList
 		| TSKindId.TupleExpression
 		| TSKindId.MacroInvocation
@@ -165,7 +164,7 @@ export interface KindMembers {
 		| TSKindId.ReferenceExpressionRawMut
 		| TSKindId.ReferenceExpressionMut
 		| TSKindId.ReferenceExpressionBare;
-	[TSKindId.ArrayExpression]: TSKindId.ArrayExpressionSemi | TSKindId.ArrayExpressionList;
+	[TSKindId.ArrayExpression]: TSKindId.ArrayExpressionRepeat | TSKindId.ArrayExpressionList;
 	[TSKindId.MatchArm]: TSKindId.MatchArmWithComma | TSKindId.MatchArmBlockEnding;
 	[TSKindId.ClosureExpression]: TSKindId.ClosureExpressionBlock | TSKindId.ClosureExpressionExpr;
 	[TSKindId.Pattern]:
@@ -303,7 +302,7 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
-	[437]:
+	[438]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
 		| TSKindId.AbstractType
@@ -313,8 +312,7 @@ export interface KindMembers {
 		| TSKindId.GenericType
 		| TSKindId.TupleType
 		| TSKindId.UnitType
-		| TSKindId.ArrayTypeSemi
-		| TSKindId.ArrayTypeList
+		| TSKindId.ArrayType
 		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.Identifier
 		| TSKindId.NeverType
@@ -336,8 +334,9 @@ export interface KindMembers {
 		| TSKindId.BoolKeyword
 		| TSKindId.StrKeyword
 		| TSKindId.CharKeyword
+		| TSKindId.SliceType
 		| TSKindId.ParenthesizedType;
-	[438]:
+	[439]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -370,7 +369,7 @@ export interface KindMembers {
 		| TSKindId.MutPattern
 		| TSKindId.WildcardPattern
 		| TSKindId.ParenthesizedPattern;
-	[441]:
+	[442]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -1462,6 +1461,22 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.Lifetime;
+	};
+	arrayType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ArrayType;
 	};
 	tupleType<
 		T extends
@@ -3002,6 +3017,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TupleTypeElements;
 	};
+	sliceType<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.SliceType;
+	};
 	attributedElement<
 		T extends
 			| {
@@ -4234,38 +4265,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.OrPatternPrefix;
 	};
-	arrayTypeSemi<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ArrayTypeSemi;
-	};
-	arrayTypeList<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ArrayTypeList;
-	};
 	tuplePatternElements<
 		T extends
 			| {
@@ -4282,7 +4281,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.TuplePatternElements;
 	};
-	arrayExpressionSemi<
+	arrayExpressionRepeat<
 		T extends
 			| {
 					readonly $type: number;
@@ -4296,7 +4295,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.ArrayExpressionSemi;
+		readonly $type: TSKindId.ArrayExpressionRepeat;
 	};
 	arrayExpressionList<
 		T extends
@@ -5338,49 +5337,6 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, KindMembers[TSKindId.Type]>;
-	readonly arrayType: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.ArrayType]>;
-		semi<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ArrayTypeSemi;
-		};
-		list<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ArrayTypeList;
-		};
-	};
 	readonly functionType: {
 		<
 			T extends
@@ -5695,7 +5651,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.ArrayExpression]>;
-		semi<
+		repeat<
 			T extends
 				| {
 						readonly $type: number;
@@ -5709,7 +5665,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.ArrayExpressionSemi;
+			readonly $type: TSKindId.ArrayExpressionRepeat;
 		};
 		list<
 			T extends
@@ -6786,45 +6742,44 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	179, 205, 256, 420, 421, 422, 178, 190, 191, 389, 390, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213,
+	179, 205, 256, 421, 422, 423, 178, 190, 191, 390, 391, 400, 401, 427, 428, 429, 197, 198, 207, 208, 209, 212, 213,
 	214, 222, 223, 204, 206
 ]);
 const _supertype_declarationStatement_ids = new Set<number>([
-	205, 256, 420, 421, 422, 178, 190, 191, 389, 390, 399, 400, 426, 427, 428, 197, 198, 207, 208, 209, 212, 213, 214,
+	205, 256, 421, 422, 423, 178, 190, 191, 390, 391, 400, 401, 427, 428, 429, 197, 198, 207, 208, 209, 212, 213, 214,
 	222, 223, 204, 206
 ]);
-const _supertype_macroDefinition_ids = new Set<number>([420, 421, 422]);
-const _supertype_tokenTreePattern_ids = new Set<number>([409, 410, 411]);
-const _supertype_tokenTree_ids = new Set<number>([409, 410, 411]);
-const _supertype_modItem_ids = new Set<number>([389, 390]);
-const _supertype_foreignModItem_ids = new Set<number>([399, 400]);
-const _supertype_structItem_ids = new Set<number>([426, 427, 428]);
-const _supertype_wherePredicate_ids = new Set<number>([387, 388]);
+const _supertype_macroDefinition_ids = new Set<number>([421, 422, 423]);
+const _supertype_tokenTreePattern_ids = new Set<number>([410, 411, 412]);
+const _supertype_tokenTree_ids = new Set<number>([410, 411, 412]);
+const _supertype_modItem_ids = new Set<number>([390, 391]);
+const _supertype_foreignModItem_ids = new Set<number>([400, 401]);
+const _supertype_structItem_ids = new Set<number>([427, 428, 429]);
+const _supertype_wherePredicate_ids = new Set<number>([388, 389]);
 const _supertype_type_ids = new Set<number>([
-	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 386, 1, 251, 253, 245, 61, 62, 63, 64, 65, 66, 67, 68, 69,
-	70, 71, 72, 73, 74, 75, 76, 77, 362
+	260, 493, 252, 249, 392, 393, 243, 240, 241, 238, 386, 387, 1, 251, 253, 245, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+	71, 72, 73, 74, 75, 76, 77, 364, 362
 ]);
-const _supertype_arrayType_ids = new Set<number>([444, 445]);
-const _supertype_functionType_ids = new Set<number>([385, 386]);
-const _supertype_pointerType_ids = new Set<number>([391, 392]);
+const _supertype_functionType_ids = new Set<number>([386, 387]);
+const _supertype_pointerType_ids = new Set<number>([392, 393]);
 const _supertype_expression_ids = new Set<number>([
-	260, 264, 376, 377, 378, 379, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 118,
-	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 447, 448, 277, 256, 278, 301, 302, 303, 374, 375, 276, 279, 306,
-	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 394, 395, 396, 397
+	260, 264, 377, 378, 379, 380, 265, 267, 268, 269, 270, 273, 271, 272, 329, 330, 147, 148, 149, 150, 145, 146, 118,
+	119, 141, 142, 143, 144, 162, 1, 128, 242, 304, 305, 446, 447, 277, 256, 278, 301, 302, 303, 375, 376, 276, 279, 306,
+	307, 308, 309, 310, 284, 289, 294, 295, 296, 297, 395, 396, 397, 398
 ]);
-const _supertype_delimTokenTree_ids = new Set<number>([415, 416, 417]);
-const _supertype_rangeExpression_ids = new Set<number>([394, 395, 396, 397]);
-const _supertype_referenceExpression_ids = new Set<number>([376, 377, 378, 379]);
-const _supertype_arrayExpression_ids = new Set<number>([447, 448]);
-const _supertype_matchArm_ids = new Set<number>([401, 402]);
-const _supertype_closureExpression_ids = new Set<number>([374, 375]);
+const _supertype_delimTokenTree_ids = new Set<number>([416, 417, 418]);
+const _supertype_rangeExpression_ids = new Set<number>([395, 396, 397, 398]);
+const _supertype_referenceExpression_ids = new Set<number>([377, 378, 379, 380]);
+const _supertype_arrayExpression_ids = new Set<number>([446, 447]);
+const _supertype_matchArm_ids = new Set<number>([402, 403]);
+const _supertype_closureExpression_ids = new Set<number>([375, 376]);
 const _supertype_pattern_ids = new Set<number>([
-	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 439, 440, 424, 425, 423, 442, 443
+	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 440, 441, 425, 426, 424, 443, 444
 ]);
-const _supertype_fieldPattern_ids = new Set<number>([418, 419]);
-const _supertype_rangePattern_ids = new Set<number>([424, 425, 423]);
-const _supertype_orPattern_ids = new Set<number>([442, 443]);
+const _supertype_fieldPattern_ids = new Set<number>([419, 420]);
+const _supertype_rangePattern_ids = new Set<number>([425, 426, 424]);
+const _supertype_orPattern_ids = new Set<number>([443, 444]);
 const _supertype_literal_ids = new Set<number>([
 	329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162
 ]);
@@ -6836,21 +6791,21 @@ const _supertype_charLiteral_ids = new Set<number>([147, 148, 149, 150, 145, 146
 const _supertype_escapeSequence_ids = new Set<number>([151, 152, 153, 154]);
 const _supertype_comment_ids = new Set<number>([334, 337]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 439, 440, 424, 425, 423
+	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 440, 441, 425, 426, 424
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([147, 148, 149, 150]);
-const _supertype_437_ids = new Set<number>([
-	260, 494, 252, 249, 391, 392, 243, 240, 241, 444, 445, 385, 1, 251, 253, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
-	72, 73, 74, 75, 76, 77, 362
-]);
 const _supertype_438_ids = new Set<number>([
-	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 318, 319, 439, 440
+	260, 493, 252, 249, 392, 393, 243, 240, 241, 238, 386, 1, 251, 253, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+	73, 74, 75, 76, 77, 364, 362
 ]);
-const _supertype_441_ids = new Set<number>([
-	260, 490, 493, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
-	321, 314, 322, 323, 319, 424, 425, 423, 442, 443, 439, 440
+const _supertype_439_ids = new Set<number>([
+	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 318, 319, 440, 441
+]);
+const _supertype_442_ids = new Set<number>([
+	260, 489, 492, 329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 312, 313, 315, 316,
+	321, 314, 322, 323, 319, 425, 426, 424, 443, 444, 440, 441
 ]);
 const _supertype_layout_ids = new Set<number>([168, 169, 170, 171, 172, 173, 174, 175]);
 const _members = new Map<number, ReadonlySet<number>>([
@@ -6863,7 +6818,6 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.StructItem, _supertype_structItem_ids],
 	[TSKindId.WherePredicate, _supertype_wherePredicate_ids],
 	[TSKindId.Type, _supertype_type_ids],
-	[TSKindId.ArrayType, _supertype_arrayType_ids],
 	[TSKindId.FunctionType, _supertype_functionType_ids],
 	[TSKindId.PointerType, _supertype_pointerType_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
@@ -6884,9 +6838,9 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.PatternNoTopAlt, _supertype_patternNoTopAlt_ids],
 	[TSKindId.CharLiteralEscaped, _supertype_charLiteralEscaped_ids],
-	[437, _supertype_437_ids],
 	[438, _supertype_438_ids],
-	[441, _supertype_441_ids],
+	[439, _supertype_439_ids],
+	[442, _supertype_442_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([118, 119])],
 	[TSKindId.PrimitiveType, new Set<number>([61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77])],
@@ -6995,8 +6949,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_StructItemUnit_guard = _g(TSKindId.StructItemUnit);
 	const _kind_WherePredicateLifetime_guard = _g(TSKindId.WherePredicateLifetime);
 	const _kind_WherePredicateTypeBound_guard = _g(TSKindId.WherePredicateTypeBound);
-	const _kind_ArrayTypeSemi_guard = _g(TSKindId.ArrayTypeSemi);
-	const _kind_ArrayTypeList_guard = _g(TSKindId.ArrayTypeList);
 	const _kind_FunctionTypeTraitForm_guard = _g(TSKindId.FunctionTypeTraitForm);
 	const _kind_FunctionTypeFnForm_guard = _g(TSKindId.FunctionTypeFnForm);
 	const _kind_PointerTypeConst_guard = _g(TSKindId.PointerTypeConst);
@@ -7012,7 +6964,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ReferenceExpressionRawMut_guard = _g(TSKindId.ReferenceExpressionRawMut);
 	const _kind_ReferenceExpressionMut_guard = _g(TSKindId.ReferenceExpressionMut);
 	const _kind_ReferenceExpressionBare_guard = _g(TSKindId.ReferenceExpressionBare);
-	const _kind_ArrayExpressionSemi_guard = _g(TSKindId.ArrayExpressionSemi);
+	const _kind_ArrayExpressionRepeat_guard = _g(TSKindId.ArrayExpressionRepeat);
 	const _kind_ArrayExpressionList_guard = _g(TSKindId.ArrayExpressionList);
 	const _kind_MatchArmWithComma_guard = _g(TSKindId.MatchArmWithComma);
 	const _kind_MatchArmBlockEnding_guard = _g(TSKindId.MatchArmBlockEnding);
@@ -7094,6 +7046,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_VisibilityModifierPub_guard = _g(TSKindId.VisibilityModifierPub);
 	const _kind_BracketedType_guard = _g(TSKindId.BracketedType);
 	const _kind_Lifetime_guard = _g(TSKindId.Lifetime);
+	const _kind_ArrayType_guard = _g(TSKindId.ArrayType);
 	const _kind_TupleType_guard = _g(TSKindId.TupleType);
 	const _kind_GenericFunction_guard = _g(TSKindId.GenericFunction);
 	const _kind_GenericType_guard = _g(TSKindId.GenericType);
@@ -7183,6 +7136,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_BoundedTypeElements_guard = _g(TSKindId.BoundedTypeElements);
 	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
 	const _kind_TupleTypeElements_guard = _g(TSKindId.TupleTypeElements);
+	const _kind_SliceType_guard = _g(TSKindId.SliceType);
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
@@ -7325,10 +7279,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		lifetime: _kind_WherePredicateLifetime_guard,
 		typeBound: _kind_WherePredicateTypeBound_guard
 	});
-	const _supertype_arrayType_guard = _vg(_mg(238), {
-		semi: _kind_ArrayTypeSemi_guard,
-		list: _kind_ArrayTypeList_guard
-	});
 	const _supertype_functionType_guard = _vg(_mg(239), {
 		traitForm: _kind_FunctionTypeTraitForm_guard,
 		fnForm: _kind_FunctionTypeFnForm_guard
@@ -7355,7 +7305,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		bare: _kind_ReferenceExpressionBare_guard
 	});
 	const _supertype_arrayExpression_guard = _vg(_mg(275), {
-		semi: _kind_ArrayExpressionSemi_guard,
+		repeat: _kind_ArrayExpressionRepeat_guard,
 		list: _kind_ArrayExpressionList_guard
 	});
 	const _supertype_matchArm_guard = _vg(_mg(291), {
@@ -7395,7 +7345,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineComment: _form_LineComment_guard,
 		blockComment: _form_BlockComment_guard
 	});
-	const _supertype_charLiteralEscaped_guard = _vg(_mg(372), {
+	const _supertype_charLiteralEscaped_guard = _vg(_mg(373), {
 		simple: _kind_CharLiteralEscapedSimple_guard,
 		unicodeFixed: _kind_CharLiteralEscapedUnicodeFixed_guard,
 		unicodeBraced: _kind_CharLiteralEscapedUnicodeBraced_guard,
@@ -7479,6 +7429,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		visibilityModifier: _form_VisibilityModifier_guard,
 		bracketedType: _kind_BracketedType_guard,
 		lifetime: _kind_Lifetime_guard,
+		arrayType: _kind_ArrayType_guard,
 		tupleType: _kind_TupleType_guard,
 		genericFunction: _kind_GenericFunction_guard,
 		genericType: _kind_GenericType_guard,
@@ -7571,6 +7522,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		boundedTypeElements: _kind_BoundedTypeElements_guard,
 		parenthesizedType: _kind_ParenthesizedType_guard,
 		tupleTypeElements: _kind_TupleTypeElements_guard,
+		sliceType: _kind_SliceType_guard,
 		attributedElement: _kind_AttributedElement_guard,
 		arrayExpressionListElements: _kind_ArrayExpressionListElements_guard,
 		tupleExpressionElements: _kind_TupleExpressionElements_guard,
@@ -7648,10 +7600,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		parenthesizedPattern: _kind_ParenthesizedPattern_guard,
 		orPatternList: _kind_OrPatternList_guard,
 		orPatternPrefix: _kind_OrPatternPrefix_guard,
-		arrayTypeSemi: _kind_ArrayTypeSemi_guard,
-		arrayTypeList: _kind_ArrayTypeList_guard,
 		tuplePatternElements: _kind_TuplePatternElements_guard,
-		arrayExpressionSemi: _kind_ArrayExpressionSemi_guard,
+		arrayExpressionRepeat: _kind_ArrayExpressionRepeat_guard,
 		arrayExpressionList: _kind_ArrayExpressionList_guard,
 		attributedTypeParameter: _kind_AttributedTypeParameter_guard,
 		rawStringLiteralStart: _kind_RawStringLiteralStart_guard,
@@ -7688,7 +7638,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		structItem: _supertype_structItem_guard,
 		wherePredicate: _supertype_wherePredicate_guard,
 		type: _mg(235),
-		arrayType: _supertype_arrayType_guard,
 		functionType: _supertype_functionType_guard,
 		pointerType: _supertype_pointerType_guard,
 		expression: _mg(255),

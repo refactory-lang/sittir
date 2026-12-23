@@ -106395,7 +106395,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.expression.collection.list.repeat': {
+		'type.expression.collection.list.sized': {
 			root: true,
 			arms: [
 				{

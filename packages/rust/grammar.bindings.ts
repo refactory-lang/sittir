@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "4609a554310d6bfc016ef114814e80c9b15e9b42324d724c6c1a93e25716dbda";
+export const hash = "c77ced2267c1ef7130400f336961cc24d35674688064dccd90936f60edf48938";
 
 export const renames = {
 	source_file: "file",
@@ -71,7 +71,7 @@ export const renames = {
 	closure_expression: "lambda_expression",
 	type_cast_expression: "conversion_cast_expression",
 	array_expression: "list_expression",
-	array_expression_semi: "repeat_list_expression",
+	array_expression_repeat: "repeat_list_expression",
 	unsafe_block: "unsafe_block_statement",
 	async_block: "async_block_statement",
 	const_block: "const_block_statement",
@@ -88,8 +88,8 @@ export const renames = {
 	generic_type_with_turbofish: "turbofish_instantiation_type_expression",
 	reference_type: "reference_type_expression",
 	pointer_type: "raw_reference_type_expression",
-	array_type: "list_type_expression",
-	array_type_semi: "repeat_list_type_expression",
+	array_type: "sized_list_type_expression",
+	slice_type: "list_type_expression",
 	tuple_type: "tuple_type_expression",
 	parenthesized_type: "parenthesized_type_expression",
 	unit_type: "unit_type_expression",

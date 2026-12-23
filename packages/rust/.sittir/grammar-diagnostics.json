@@ -1239,7 +1239,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 432 builds through its holder"
+    "message": "argument: arm 433 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1663,7 +1663,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 495 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 494 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -2287,7 +2287,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 434 builds through its holder"
+    "message": "element.type_argument: arm 435 builds through its holder"
   },
   {
     "scope": "grammar",

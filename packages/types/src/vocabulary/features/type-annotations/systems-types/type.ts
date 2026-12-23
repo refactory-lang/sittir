@@ -15,7 +15,7 @@ export namespace Type {
 	export namespace Expression {
 		export namespace Collection {
 			export namespace List {
-				export interface Repeat<G extends GrammarMap, K extends Under<'type.expression.collection.list.repeat'> = 'type.expression.collection.list.repeat'> extends SubKindOf<V.Type.Expression.Collection.List<G, K>> {
+				export interface Sized<G extends GrammarMap, K extends Under<'type.expression.collection.list.sized'> = 'type.expression.collection.list.sized'> extends SubKindOf<V.Type.Expression.Collection.List<G, K>> {
 					// claimed by r
 					readonly $path: K;
 					readonly length: Slot<G, K, 'length', V.Expression.Any<G>>;

@@ -34,6 +34,19 @@ describe.each(Object.entries(engines))('a Go node that holds a type, in %s stora
 	});
 });
 
+describe.each(Object.entries(engines))('an array type and a slice type, in %s storage', (_, engine) => {
+	it.each([
+		['var x [3]int', 'ArrayType', { $path: 'type.expression.collection.list.sized', element: 'int', length: { $path: 'literal.number.integer' } }],
+		['var x []int', 'SliceType', { $path: 'type.expression.collection.list', element: 'int' }]
+	])('%s reads its length where the source writes one', async (source, kind, expected) => {
+		const { read } = await portableRuntime(engine);
+		const node = [...engine.parse(`package p\n${source}\n`).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0]!;
+		const found = read(node);
+		expect(found).toMatchObject(expected);
+		expect(Object.keys(found as object).includes('length')).toBe('length' in expected);
+	});
+});
+
 describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine) => {
 	const textsOf = (source: string, kind: string): string[] => {
 		const id = (engine.kinds as unknown as Record<string, number>)[kind] as never;

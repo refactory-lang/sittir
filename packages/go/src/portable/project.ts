@@ -4619,7 +4619,7 @@ const pathOf159 = (_node: any): any => {
 	return 'type.expression.reference';
 };
 const pathOf160 = (_node: any): any => {
-	return 'type.expression.collection.list.repeat';
+	return 'type.expression.collection.list.sized';
 };
 const pathOf161 = (_node: any): any => {
 	return 'type.expression.collection.list';
@@ -7803,7 +7803,7 @@ const type_expression_collection_list$161 = (
 	};
 	return structure0;
 };
-const type_expression_collection_list_repeat$160 = (
+const type_expression_collection_list_sized$160 = (
 	node: any,
 	_held: any,
 	_placed: any,
@@ -7812,11 +7812,11 @@ const type_expression_collection_list_repeat$160 = (
 	_extra?: any
 ): any => {
 	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.collection.list.repeat', carried);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.collection.list.sized', carried);
 	const length_seated = route128(node);
 	const element_seated = route129(node);
 	const structure0 = {
-		$path: 'type.expression.collection.list.repeat',
+		$path: 'type.expression.collection.list.sized',
 		...(length_seated === undefined ? {} : { length: read(length_seated, carried, 1) }),
 		...(element_seated === undefined ? {} : { element: read(element_seated, carried, 1) })
 	};
@@ -10131,8 +10131,8 @@ const read160 = (
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf160(node)) {
-		case 'type.expression.collection.list.repeat':
-			return type_expression_collection_list_repeat$160(node, held, placed, carried, mode, extra);
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$160(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}

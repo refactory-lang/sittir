@@ -444,7 +444,7 @@
 (parenthesized_expression) @expression.parenthesized
 (tuple_expression) @expression.collection.tuple
 (array_expression) @expression.collection.array
-(array_expression_semi) @expression.collection.array.repeat
+(array_expression_repeat) @expression.collection.array.repeat
 (struct_expression) @expression.collection.struct
 (struct_expression name: (_) @type)
 (struct_expression body: (field_initializer_list initializers: (_) @fields))
@@ -532,8 +532,8 @@
 (reference_type (mutable_specifier) @exclusive)
 (pointer_type) @type.expression.reference.raw
 (pointer_type_mut (mutable_specifier) @writable)
-(array_type) @type.expression.collection.list
-(array_type_semi) @type.expression.collection.list.repeat
+(array_type) @type.expression.collection.list.sized
+(slice_type) @type.expression.collection.list
 (tuple_type) @type.expression.collection.tuple
 (tuple_type (tuple_type_elements item: (_) @elements))
 (parenthesized_type) @type.expression.parenthesized

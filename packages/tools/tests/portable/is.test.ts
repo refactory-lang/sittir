@@ -382,7 +382,7 @@ describe('portable is: rust', async () => {
 
 	it('reads an array repeat expression by its form', () => {
 		const SOURCE = 'fn f() { let a = [0; 3]; let b = [1, 2]; }\n';
-		const repeat = find(SOURCE, 'array_expression_semi');
+		const repeat = find(SOURCE, 'array_expression_repeat');
 		const list = find(SOURCE, 'array_expression_list');
 		expect(at('expression.collection.list.repeat')(repeat)).toBe(true);
 		expect(at('expression.collection.list.repeat')(list)).toBe(false);

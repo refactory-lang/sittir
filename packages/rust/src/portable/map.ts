@@ -264,7 +264,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1125,7 +1125,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1279,7 +1279,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1433,7 +1433,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1587,7 +1587,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1741,7 +1741,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -1902,7 +1902,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -2162,7 +2162,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -2223,7 +2223,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -2273,7 +2273,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -2631,7 +2631,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -2681,7 +2681,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3039,7 +3039,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3089,7 +3089,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3447,7 +3447,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3497,7 +3497,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3855,7 +3855,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -3905,7 +3905,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4263,7 +4263,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4320,7 +4320,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4678,7 +4678,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4728,7 +4728,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4791,7 +4791,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4841,7 +4841,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4904,7 +4904,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -4954,7 +4954,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5017,7 +5017,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5067,7 +5067,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5130,7 +5130,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5180,7 +5180,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5243,7 +5243,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -5300,7 +5300,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7524,7 +7524,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7577,7 +7577,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7630,7 +7630,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7683,7 +7683,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7736,7 +7736,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7796,7 +7796,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7853,7 +7853,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -7903,7 +7903,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -8261,7 +8261,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -8311,7 +8311,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -8669,7 +8669,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -8719,7 +8719,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9077,7 +9077,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9127,7 +9127,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9485,7 +9485,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9535,7 +9535,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9893,7 +9893,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -9950,7 +9950,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10308,7 +10308,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10358,7 +10358,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10421,7 +10421,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10471,7 +10471,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10534,7 +10534,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10584,7 +10584,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10647,7 +10647,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10697,7 +10697,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10760,7 +10760,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10810,7 +10810,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10873,7 +10873,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10930,7 +10930,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -10993,7 +10993,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11043,7 +11043,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11106,7 +11106,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11156,7 +11156,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11219,7 +11219,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11269,7 +11269,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11332,7 +11332,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11382,7 +11382,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11445,7 +11445,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11495,7 +11495,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11558,7 +11558,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11615,7 +11615,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11678,7 +11678,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -11728,7 +11728,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12086,7 +12086,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12136,7 +12136,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12494,7 +12494,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12544,7 +12544,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12902,7 +12902,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -12952,7 +12952,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -13310,7 +13310,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -13360,7 +13360,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -13718,7 +13718,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -13775,7 +13775,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -14880,7 +14880,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -14936,7 +14936,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -15218,7 +15218,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -15384,7 +15384,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -15550,7 +15550,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -15716,7 +15716,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -15882,7 +15882,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16048,7 +16048,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16512,7 +16512,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16567,7 +16567,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16630,7 +16630,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16687,7 +16687,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16744,7 +16744,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16801,7 +16801,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -16865,7 +16865,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17022,7 +17022,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17070,7 +17070,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17125,7 +17125,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17211,7 +17211,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17312,7 +17312,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17467,7 +17467,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17622,7 +17622,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17777,7 +17777,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -17932,7 +17932,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18094,7 +18094,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18353,7 +18353,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18403,7 +18403,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18461,7 +18461,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18751,7 +18751,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18814,7 +18814,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -18866,7 +18866,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -25981,7 +25981,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -26572,7 +26572,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -35632,7 +35632,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -35673,7 +35673,7 @@ export interface RustMap extends V.GrammarMap {
 				| 'usize';
 			readonly $forms: V.Form<'element'>;
 		};
-		readonly 'type.expression.collection.list.repeat': {
+		readonly 'type.expression.collection.list.sized': {
 			readonly element:
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
@@ -35683,7 +35683,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -35836,7 +35836,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -35891,7 +35891,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -35940,7 +35940,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36015,7 +36015,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36081,7 +36081,7 @@ export interface RustMap extends V.GrammarMap {
 								| V.Read<RustMap, 'type.dynamic.bare'>
 								| V.Read<RustMap, 'type.expression.call.macro'>
 								| V.Read<RustMap, 'type.expression.collection.list'>
-								| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+								| V.Read<RustMap, 'type.expression.collection.list.sized'>
 								| V.Read<RustMap, 'type.expression.collection.tuple'>
 								| V.Read<RustMap, 'type.expression.function'>
 								| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36134,7 +36134,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36185,7 +36185,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36277,7 +36277,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36325,7 +36325,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'type.dynamic.bare'>
 				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
@@ -36593,7 +36593,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'expression.call.qualified': TSKindId.CallExpression;
 			readonly 'expression.cast.conversion': TSKindId.TypeCastExpression;
 			readonly 'expression.collection.list': TSKindId.ArrayExpressionList;
-			readonly 'expression.collection.list.repeat': TSKindId.ArrayExpressionSemi;
+			readonly 'expression.collection.list.repeat': TSKindId.ArrayExpressionRepeat;
 			readonly 'expression.collection.struct': TSKindId.StructExpression;
 			readonly 'expression.collection.tuple': TSKindId.TupleExpression;
 			readonly 'expression.instantiation': TSKindId.GenericFunction;
@@ -36728,8 +36728,8 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'type.dynamic': TSKindId.DynamicType;
 			readonly 'type.dynamic.bare': TSKindId.BoundedType;
 			readonly 'type.expression.call.macro': TSKindId.MacroType;
-			readonly 'type.expression.collection.list': TSKindId.ArrayTypeList;
-			readonly 'type.expression.collection.list.repeat': TSKindId.ArrayTypeSemi;
+			readonly 'type.expression.collection.list': TSKindId.SliceType;
+			readonly 'type.expression.collection.list.sized': TSKindId.ArrayType;
 			readonly 'type.expression.collection.tuple': TSKindId.TupleType;
 			readonly 'type.expression.function': TSKindId.FunctionTypeFnForm | TSKindId.FunctionTypeTraitForm;
 			readonly 'type.expression.instantiation': TSKindId.GenericType;
@@ -37080,7 +37080,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'type.dynamic.bare': never;
 		readonly 'type.expression.call.macro': never;
 		readonly 'type.expression.collection.list': never;
-		readonly 'type.expression.collection.list.repeat': never;
+		readonly 'type.expression.collection.list.sized': never;
 		readonly 'type.expression.collection.tuple': never;
 		readonly 'type.expression.function': 'unsafe';
 		readonly 'type.expression.instantiation': never;
@@ -40247,7 +40247,7 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
 		};
-		readonly 'type.expression.collection.list.repeat': {
+		readonly 'type.expression.collection.list.sized': {
 			readonly element: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
@@ -40542,7 +40542,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41081,7 +41081,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41195,7 +41195,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41309,7 +41309,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41423,7 +41423,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41537,7 +41537,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41652,7 +41652,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41871,7 +41871,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41910,7 +41910,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -41938,7 +41938,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42235,7 +42235,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42263,7 +42263,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42560,7 +42560,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42588,7 +42588,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42885,7 +42885,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -42913,7 +42913,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43210,7 +43210,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43238,7 +43238,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43535,7 +43535,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43564,7 +43564,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43861,7 +43861,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43889,7 +43889,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43928,7 +43928,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43956,7 +43956,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -43995,7 +43995,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44023,7 +44023,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44062,7 +44062,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44090,7 +44090,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44129,7 +44129,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44157,7 +44157,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44196,7 +44196,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -44225,7 +44225,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -45969,7 +45969,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -45999,7 +45999,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46029,7 +46029,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46059,7 +46059,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46089,7 +46089,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46120,7 +46120,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46154,7 +46154,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46182,7 +46182,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46479,7 +46479,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46507,7 +46507,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46804,7 +46804,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -46832,7 +46832,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47129,7 +47129,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47157,7 +47157,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47454,7 +47454,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47482,7 +47482,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47779,7 +47779,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -47808,7 +47808,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48105,7 +48105,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48133,7 +48133,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48172,7 +48172,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48200,7 +48200,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48239,7 +48239,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48267,7 +48267,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48306,7 +48306,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48334,7 +48334,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48373,7 +48373,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48401,7 +48401,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48440,7 +48440,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48469,7 +48469,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48508,7 +48508,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48536,7 +48536,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48575,7 +48575,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48603,7 +48603,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48642,7 +48642,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48670,7 +48670,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48709,7 +48709,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48737,7 +48737,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48776,7 +48776,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48804,7 +48804,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48843,7 +48843,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48872,7 +48872,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48911,7 +48911,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -48939,7 +48939,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49236,7 +49236,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49264,7 +49264,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49561,7 +49561,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49589,7 +49589,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49886,7 +49886,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -49914,7 +49914,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -50211,7 +50211,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -50239,7 +50239,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -50536,7 +50536,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -50565,7 +50565,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -51565,7 +51565,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -51595,7 +51595,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -51831,7 +51831,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -51975,7 +51975,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52119,7 +52119,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52263,7 +52263,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52407,7 +52407,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52551,7 +52551,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52936,7 +52936,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -52969,7 +52969,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53010,7 +53010,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53046,7 +53046,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53082,7 +53082,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53118,7 +53118,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53155,7 +53155,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53284,7 +53284,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53312,7 +53312,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53344,7 +53344,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53392,7 +53392,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53455,7 +53455,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53569,7 +53569,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53683,7 +53683,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53797,7 +53797,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -53911,7 +53911,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54026,7 +54026,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54226,7 +54226,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54256,7 +54256,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54293,7 +54293,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54516,7 +54516,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54546,7 +54546,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -54576,7 +54576,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -60394,7 +60394,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -60865,7 +60865,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67330,7 +67330,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67352,7 +67352,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.primitive.string': 'string';
 			};
 		};
-		readonly 'type.expression.collection.list.repeat': {
+		readonly 'type.expression.collection.list.sized': {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.abstract': 'abstract';
@@ -67360,7 +67360,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67474,7 +67474,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67507,7 +67507,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67535,7 +67535,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67575,7 +67575,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67605,7 +67605,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67635,7 +67635,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67664,7 +67664,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic': 'dynamic';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -67692,7 +67692,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.dynamic.bare': 'bare';
 				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.repeat': 'repeat';
+				readonly 'type.expression.collection.list.sized': 'sized';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';

@@ -465,13 +465,13 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
 	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118,
 	119, 120, 125, 126, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 156, 158, 163, 164, 168, 169, 170,
-	171, 172, 173, 174, 175, 178, 241, 251, 278, 318, 335, 336, 371, 393, 439, 491, 496
+	171, 172, 173, 174, 175, 178, 241, 251, 278, 318, 335, 336, 372, 394, 440, 490, 495
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	expression_statement: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 398, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 399, 446, 447
 	]),
 	non_special_token: new Set([
 		1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
@@ -481,242 +481,242 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	attribute_item: new Set([192]),
 	inner_attribute_item: new Set([192]),
-	enum_variant_list: new Set([200, 340, 430]),
-	field_declaration_list: new Set([202, 341, 429]),
+	enum_variant_list: new Set([200, 340, 431]),
+	field_declaration_list: new Set([202, 341, 430]),
 	ordered_field_declaration_list: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		342, 359, 360, 361, 362, 363, 385, 386, 391, 392, 433, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 342, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 434, 493
 	]),
-	where_clause: new Set([343, 387, 388]),
+	where_clause: new Set([343, 388, 389]),
 	removed_trait_bound: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
-	type_parameters: new Set([219, 220, 221, 344, 449]),
-	use_list: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
-	use_wildcard: new Set([1, 129, 130, 260, 353, 496]),
+	type_parameters: new Set([219, 220, 221, 344, 448]),
+	use_list: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 495]),
+	use_wildcard: new Set([1, 129, 130, 260, 353, 495]),
 	parameters: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 454, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 238, 240, 241, 243, 245, 249, 251,
+		252, 253, 260, 346, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 432, 453, 493
 	]),
 	extern_modifier: new Set([329]),
-	visibility_modifier: new Set([129, 130, 382, 383, 384, 491, 496]),
+	visibility_modifier: new Set([129, 130, 383, 384, 385, 490, 495]),
 	lifetime: new Set([1]),
 	tuple_type: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
 	bounded_type: new Set([361]),
 	use_bounds: new Set([1, 237, 347]),
 	type_arguments: new Set([
 		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146, 147,
-		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 348, 359, 360, 361, 362,
-		363, 385, 386, 391, 392, 434, 444, 445, 494
+		148, 149, 150, 162, 237, 238, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 348, 359, 360, 361,
+		362, 363, 364, 386, 387, 392, 393, 435, 493
 	]),
 	abstract_type: new Set([360]),
 	dynamic_type: new Set([359]),
 	try_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	return_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	yield_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	arguments: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 349, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 432, 447, 448
+		309, 310, 329, 330, 349, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 433, 446, 447
 	]),
 	parenthesized_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	tuple_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	field_initializer_list: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 281, 282, 283, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305,
-		306, 307, 308, 309, 310, 329, 330, 350, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		306, 307, 308, 309, 310, 329, 330, 350, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	base_field_initializer: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	else_clause: new Set([284, 310]),
-	match_block: new Set([435]),
+	match_block: new Set([436]),
 	const_block: new Set([310]),
 	label: new Set([1]),
 	continue_expression: new Set([1, 300]),
 	await_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	unsafe_block: new Set([310]),
 	try_block: new Set([310]),
 	tuple_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	slice_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	negative_literal: new Set([141, 142, 143, 144, 162]),
-	line_comment: new Set([155, 403, 404, 405]),
-	block_comment: new Set([165, 406, 407, 408]),
+	line_comment: new Set([155, 404, 405, 406]),
+	block_comment: new Set([165, 407, 408, 409]),
 	macro_rules: new Set([181]),
-	enum_variant_list_elements: new Set([200, 430]),
-	field_declaration_list_elements: new Set([202, 429]),
+	enum_variant_list_elements: new Set([200, 431]),
+	field_declaration_list_elements: new Set([202, 430]),
 	ordered_field_declaration_list_elements: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 433, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 434, 493
 	]),
-	where_predicates: new Set([387, 388]),
-	type_parameters_elements: new Set([219, 220, 221, 449]),
-	use_clauses: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
+	where_predicates: new Set([388, 389]),
+	type_parameters_elements: new Set([219, 220, 221, 448]),
+	use_clauses: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 495]),
 	parameters_elements: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 238, 240, 241, 243, 245, 249, 251,
+		252, 253, 260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 432, 493
 	]),
 	use_bounds_elements: new Set([1, 237]),
 	type_arguments_elements: new Set([
 		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 118, 119, 141, 142, 143, 144, 145, 146, 147,
-		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 359, 360, 361, 362, 363,
-		385, 386, 391, 392, 434, 444, 445, 494
+		148, 149, 150, 162, 237, 238, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 359, 360, 361, 362,
+		363, 364, 386, 387, 392, 393, 435, 493
 	]),
 	arguments_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 432, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 433, 446, 447
 	]),
 	field_initializer_list_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 281, 282, 283, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305,
-		306, 307, 308, 309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		306, 307, 308, 309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	patterns: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
-	struct_pattern_elements: new Set([318, 418, 419]),
-	use_wildcard_group: new Set([1, 129, 130, 260, 496]),
+	struct_pattern_elements: new Set([318, 419, 420]),
+	use_wildcard_group: new Set([1, 129, 130, 260, 495]),
 	parenthesized_type: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
 	tuple_type_elements: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
+	]),
+	slice_type: new Set([
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
 	array_expression_list_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	tuple_expression_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	reference_expression_raw_const: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	reference_expression_raw_mut: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	reference_expression_mut: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	reference_expression_bare: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	impl_item_positive_clause: new Set([1, 243, 260]),
 	impl_item_negative_clause: new Set([1, 243, 260]),
-	visibility_modifier_pub_scope_in_path: new Set([1, 129, 130, 260, 496]),
-	visibility_modifier_pub_scope: new Set([129, 130, 382, 496]),
-	visibility_modifier_pub: new Set([129, 130, 382, 383, 496]),
+	visibility_modifier_pub_scope_in_path: new Set([1, 129, 130, 260, 495]),
+	visibility_modifier_pub_scope: new Set([129, 130, 383, 495]),
+	visibility_modifier_pub: new Set([129, 130, 383, 384, 495]),
 	pointer_type_const: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
 	pointer_type_mut: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 240, 241, 243, 245, 249, 251, 252, 253,
+		260, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 493
 	]),
 	range_expression_lower_bounded: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	range_expression_upper_bounded: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	expression_statement_with_semi: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	line_comment_doc_outer: new Set([166]),
 	line_comment_doc_inner: new Set([166]),
 	block_comment_doc_outer: new Set([165]),
 	block_comment_doc_inner: new Set([165]),
 	range_pattern_lower_bounded: new Set([
-		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 327, 329, 330, 496
+		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 327, 329, 330, 495
 	]),
-	parenthesized_trait_bound: new Set([1, 243, 245, 260, 361, 385]),
+	parenthesized_trait_bound: new Set([1, 243, 245, 260, 361, 386]),
 	parenthesized_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	or_pattern_list: new Set([354]),
 	or_pattern_prefix: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
-	]),
-	array_type_list: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		359, 360, 361, 362, 363, 385, 386, 391, 392, 444, 445, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	tuple_pattern_elements: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	array_expression_list: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 368, 369, 370, 374, 375, 376, 377, 378, 379, 394, 395, 396, 397, 447, 448
+		309, 310, 329, 330, 369, 370, 371, 375, 376, 377, 378, 379, 380, 395, 396, 397, 398, 446, 447
 	]),
 	parameters_elements_receiver_group: new Set([
-		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 431, 444, 445, 494
+		1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 231, 232, 238, 240, 241, 243, 245, 249, 251,
+		252, 253, 260, 346, 359, 360, 361, 362, 363, 364, 386, 387, 392, 393, 432, 493
 	]),
 	closure_parameter: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
+		318, 319, 321, 322, 323, 327, 329, 330, 351, 354, 424, 425, 426, 440, 441, 443, 444, 445, 489, 492, 495
 	]),
 	const_pattern: new Set([310])
 };
@@ -1072,6 +1072,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	bounded_type_elements: TSKindId.BoundedTypeElements,
 	parenthesized_type: TSKindId.ParenthesizedType,
 	tuple_type_elements: TSKindId.TupleTypeElements,
+	slice_type: TSKindId.SliceType,
 	array_expression_list_elements: TSKindId.ArrayExpressionListElements,
 	tuple_expression_elements: TSKindId.TupleExpressionElements,
 	reference_expression_raw_const: TSKindId.ReferenceExpressionRawConst,
@@ -1101,7 +1102,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	parenthesized_pattern: TSKindId.ParenthesizedPattern,
 	or_pattern_list: TSKindId.OrPatternList,
 	or_pattern_prefix: TSKindId.OrPatternPrefix,
-	array_type_list: TSKindId.ArrayTypeList,
 	tuple_pattern_elements: TSKindId.TuplePatternElements,
 	array_expression_list: TSKindId.ArrayExpressionList,
 	trait_interface_declaration_body: TSKindId.TraitInterfaceDeclarationBody,
@@ -1165,6 +1165,7 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	or_pattern_elements: '_pattern_no_top_alt',
 	parenthesized_type: '_type',
 	tuple_type_elements: '_type',
+	slice_type: '_type',
 	reference_expression_raw_const: '_expression',
 	reference_expression_raw_mut: '_expression',
 	reference_expression_mut: '_expression',
@@ -1182,7 +1183,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	block_comment_doc_inner: '_block_comment_content',
 	or_pattern_list: 'or_pattern_elements',
 	or_pattern_prefix: '_pattern_no_top_alt',
-	array_type_list: '_type',
 	tuple_pattern_elements: '_pattern',
 	array_expression_list: 'array_expression_list_elements',
 	parameters_elements_receiver_group: 'parameters_elements',
@@ -1236,6 +1236,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'block_comment',
 	'use_wildcard_group',
 	'parenthesized_type',
+	'slice_type',
 	'reference_expression_raw_const',
 	'reference_expression_raw_mut',
 	'reference_expression_mut',
@@ -1259,7 +1260,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'parenthesized_pattern',
 	'or_pattern_list',
 	'or_pattern_prefix',
-	'array_type_list',
 	'array_expression_list',
 	'parameters_elements_receiver_group',
 	'closure_parameter',
@@ -1431,6 +1431,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
 		case 'tuple_type_elements':
 			return (coerceToTupleTypeElements as (...args: unknown[]) => unknown)(...children);
+		case 'slice_type':
+			return F.buildSliceType(children[0] as Parameters<typeof F.buildSliceType>[0]);
 		case 'array_expression_list_elements':
 			return (coerceToArrayExpressionListElements as (...args: unknown[]) => unknown)(...children);
 		case 'tuple_expression_elements':
@@ -1499,8 +1501,6 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildOrPatternList(children[0] as Parameters<typeof F.buildOrPatternList>[0]);
 		case 'or_pattern_prefix':
 			return F.buildOrPatternPrefix(children[0] as Parameters<typeof F.buildOrPatternPrefix>[0]);
-		case 'array_type_list':
-			return F.buildArrayTypeList(children[0] as Parameters<typeof F.buildArrayTypeList>[0]);
 		case 'tuple_pattern_elements':
 			return (coerceToTuplePatternElements as (...args: unknown[]) => unknown)(...children);
 		case 'array_expression_list':
@@ -1806,7 +1806,7 @@ const _K13: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -1842,13 +1842,13 @@ const _K15: readonly string[] = [
 	'generic_type',
 	'qualified_identifier',
 	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
+	'array_type',
 	'function_type_trait_form',
 	'function_type_fn_form',
 	'macro_type',
 	'dynamic_type',
 	'bounded_type',
+	'slice_type',
 	'parenthesized_type'
 ];
 const _K16: readonly string[] = ['identifier', 'self'];
@@ -1861,11 +1861,11 @@ const _K18: readonly string[] = [
 	'generic_type',
 	'qualified_identifier',
 	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
+	'array_type',
 	'function_type_trait_form',
 	'macro_type',
 	'dynamic_type',
+	'slice_type',
 	'parenthesized_type',
 	'lifetime',
 	'higher_ranked_trait_bound',
@@ -1881,11 +1881,11 @@ const _K21: readonly string[] = [
 	'generic_type',
 	'qualified_identifier',
 	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
+	'array_type',
 	'function_type_trait_form',
 	'macro_type',
 	'dynamic_type',
+	'slice_type',
 	'parenthesized_type'
 ];
 const _K22: readonly string[] = ['identifier', 'char_literal_empty', 'boolean_literal', 'float_literal'];
@@ -2014,7 +2014,7 @@ const _K32: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -2067,7 +2067,7 @@ const _K34: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -2127,7 +2127,7 @@ const _K35: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -2184,7 +2184,7 @@ const _K36: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -2259,13 +2259,13 @@ const _K49: readonly string[] = [
 	'generic_type',
 	'qualified_identifier',
 	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
+	'array_type',
 	'function_type_trait_form',
 	'function_type_fn_form',
 	'macro_type',
 	'dynamic_type',
 	'bounded_type',
+	'slice_type',
 	'parenthesized_type'
 ];
 const _K50: readonly string[] = ['lifetime'];
@@ -2286,13 +2286,13 @@ const _K52: readonly string[] = [
 	'generic_type',
 	'qualified_identifier',
 	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
+	'array_type',
 	'function_type_trait_form',
 	'function_type_fn_form',
 	'macro_type',
 	'dynamic_type',
 	'bounded_type',
+	'slice_type',
 	'parenthesized_type',
 	'type_binding',
 	'lifetime',
@@ -2351,7 +2351,7 @@ const _K56: readonly string[] = [
 	'generic_function',
 	'await_expression',
 	'field_expression',
-	'array_expression_semi',
+	'array_expression_repeat',
 	'array_expression_list',
 	'tuple_expression',
 	'macro_invocation',
@@ -5676,6 +5676,36 @@ export function coerceToLifetime(input: T.Lifetime.Loose): ReturnType<typeof F.b
 	);
 }
 
+export function resolveArrayType_element(value: T.ArrayType.LooseConfig['element']): Admit<T.ArrayType['_element']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Type>(value, _K14, _K15, undefined, _S2, 'ArrayType.element', _members2)
+		),
+		[]
+	);
+}
+
+export function resolveArrayType_length(value: T.ArrayType.LooseConfig['length']): Admit<T.ArrayType['_length']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayType.length', _members1)
+		),
+		[]
+	);
+}
+
+export function coerceToArrayType<const I extends T.ArrayType.Loose>(
+	input: RefusingInput<I, T.ArrayType.Loose>
+): ReturnType<typeof F.buildArrayType>;
+export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
+	if (!_isLooseConfig<T.ArrayType.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildArrayType>;
+	currentHandle()?.admit?.(TSKindId.ArrayType, [input]);
+	return F.buildArrayType({
+		element: resolveArrayType_element(input.element),
+		length: resolveArrayType_length(input.length)
+	});
+}
+
 export function resolveTupleType_elements(value: T.TupleType.LooseConfig['elements']): T.TupleType.Config['elements'] {
 	return (Array.isArray(value) && value.length > 0
 		? coerceToTupleTypeElements(...(value as unknown as Parameters<typeof coerceToTupleTypeElements>))
@@ -8449,13 +8479,13 @@ export function coerceToOrderedFieldDeclarationListElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type'
 			],
 			[
@@ -8467,13 +8497,13 @@ export function coerceToOrderedFieldDeclarationListElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type'
 			]
 		) as unknown as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>)
@@ -8688,13 +8718,13 @@ export function coerceToParametersElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type'
 			],
 			[
@@ -8708,13 +8738,13 @@ export function coerceToParametersElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type'
 			]
 		) as unknown as NonEmptyArray<
@@ -8810,13 +8840,13 @@ export function coerceToTypeArgumentsElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type',
 				'type_binding',
 				'lifetime',
@@ -8842,13 +8872,13 @@ export function coerceToTypeArgumentsElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type',
 				'type_binding',
 				'lifetime',
@@ -8945,7 +8975,7 @@ export function coerceToArgumentsElements(
 				'generic_function',
 				'await_expression',
 				'field_expression',
-				'array_expression_semi',
+				'array_expression_repeat',
 				'array_expression_list',
 				'tuple_expression',
 				'macro_invocation',
@@ -9002,7 +9032,7 @@ export function coerceToArgumentsElements(
 				'generic_function',
 				'await_expression',
 				'field_expression',
-				'array_expression_semi',
+				'array_expression_repeat',
 				'array_expression_list',
 				'tuple_expression',
 				'macro_invocation',
@@ -9428,16 +9458,55 @@ export function coerceToTupleTypeElements(
 				'generic_type',
 				'qualified_identifier',
 				'tuple_type',
-				'array_type_semi',
-				'array_type_list',
+				'array_type',
 				'function_type_trait_form',
 				'function_type_fn_form',
 				'macro_type',
 				'dynamic_type',
 				'bounded_type',
+				'slice_type',
 				'parenthesized_type'
 			]
 		) as unknown as NonEmptyArray<Admit<T.Type>>)
+	);
+}
+
+export function resolveSliceType_element(value: T.SliceType.LooseConfig['element']): Admit<T.SliceType['_element']> {
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Type>(value, _K14, _K15, undefined, _S2, 'SliceType.element', _members2)
+		),
+		[]
+	);
+}
+
+export function coerceToSliceType<const I extends T.SliceType.Loose>(
+	input: RefusingInput<
+		I,
+		T.SliceType.Loose | RefusedWordsAt<T.SliceType, 'element'> | ShadowedTextsAt<T.SliceType, 'element'>
+	>
+): ReturnType<typeof F.buildSliceType>;
+export function coerceToSliceType(input: T.SliceType.Loose): ReturnType<typeof F.buildSliceType> {
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'element', TSKindId.SliceType))
+		currentHandle()?.admit?.(TSKindId.SliceType, [input], undefined, true);
+	return F.buildSliceType(
+		coerceMixedEnumStorage(
+			_resolveKindEnum(
+				configFieldOr(input, 'element', () => input, TSKindId.SliceType),
+				[],
+				() =>
+					_resolveOne<T.Type>(
+						configFieldOr(input, 'element', () => input, TSKindId.SliceType),
+						_K14,
+						_K15,
+						undefined,
+						_S2,
+						'SliceType.element',
+						_members2
+					)
+			),
+			[]
+		)
 	);
 }
 
@@ -9557,7 +9626,7 @@ export function coerceToArrayExpressionListElements(
 				'generic_function',
 				'await_expression',
 				'field_expression',
-				'array_expression_semi',
+				'array_expression_repeat',
 				'array_expression_list',
 				'tuple_expression',
 				'macro_invocation',
@@ -9664,7 +9733,7 @@ export function coerceToTupleExpressionElements(
 				'generic_function',
 				'await_expression',
 				'field_expression',
-				'array_expression_semi',
+				'array_expression_repeat',
 				'array_expression_list',
 				'tuple_expression',
 				'macro_invocation',
@@ -12553,82 +12622,6 @@ export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnT
 	);
 }
 
-export function resolveArrayTypeSemi_element(
-	value: T.ArrayTypeSemi.LooseConfig['element']
-): Admit<T.ArrayTypeSemi['_element']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15, undefined, _S2, 'ArrayTypeSemi.element', _members2)
-		),
-		[]
-	);
-}
-
-export function resolveArrayTypeSemi_length(
-	value: T.ArrayTypeSemi.LooseConfig['length']
-): Admit<T.ArrayTypeSemi['_length']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayTypeSemi.length', _members1)
-		),
-		[]
-	);
-}
-
-export function coerceToArrayTypeSemi<const I extends T.ArrayTypeSemi.Loose>(
-	input: RefusingInput<I, T.ArrayTypeSemi.Loose>
-): ReturnType<typeof F.buildArrayTypeSemi>;
-export function coerceToArrayTypeSemi(input: T.ArrayTypeSemi.Loose): ReturnType<typeof F.buildArrayTypeSemi> {
-	if (!_isLooseConfig<T.ArrayTypeSemi.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildArrayTypeSemi>;
-	currentHandle()?.admit?.(TSKindId.ArrayTypeSemi, [input]);
-	return F.buildArrayTypeSemi({
-		element: resolveArrayTypeSemi_element(input.element),
-		length: resolveArrayTypeSemi_length(input.length)
-	});
-}
-
-export function resolveArrayTypeList_element(
-	value: T.ArrayTypeList.LooseConfig['element']
-): Admit<T.ArrayTypeList['_element']> {
-	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Type>(value, _K14, _K15, undefined, _S2, 'ArrayTypeList.element', _members2)
-		),
-		[]
-	);
-}
-
-export function coerceToArrayTypeList<const I extends T.ArrayTypeList.Loose>(
-	input: RefusingInput<
-		I,
-		T.ArrayTypeList.Loose | RefusedWordsAt<T.ArrayTypeList, 'element'> | ShadowedTextsAt<T.ArrayTypeList, 'element'>
-	>
-): ReturnType<typeof F.buildArrayTypeList>;
-export function coerceToArrayTypeList(input: T.ArrayTypeList.Loose): ReturnType<typeof F.buildArrayTypeList> {
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'element', TSKindId.ArrayTypeList))
-		currentHandle()?.admit?.(TSKindId.ArrayTypeList, [input], undefined, true);
-	return F.buildArrayTypeList(
-		coerceMixedEnumStorage(
-			_resolveKindEnum(
-				configFieldOr(input, 'element', () => input, TSKindId.ArrayTypeList),
-				[],
-				() =>
-					_resolveOne<T.Type>(
-						configFieldOr(input, 'element', () => input, TSKindId.ArrayTypeList),
-						_K14,
-						_K15,
-						undefined,
-						_S2,
-						'ArrayTypeList.element',
-						_members2
-					)
-			),
-			[]
-		)
-	);
-}
-
 export function coerceToTuplePatternElements<const A extends T.TuplePatternElements.LooseArgs>(
 	...args: RefusingInput<A, T.TuplePatternElements.LooseArgs | ShadowedTextsAt<T.TuplePatternElements, 'items'>>
 ): ReturnType<typeof F.buildTuplePatternElements>;
@@ -12703,40 +12696,40 @@ export function coerceToTuplePatternElements(
 	);
 }
 
-export function resolveArrayExpressionSemi_element(
-	value: T.ArrayExpressionSemi.LooseConfig['element']
-): Admit<T.ArrayExpressionSemi['_element']> {
+export function resolveArrayExpressionRepeat_element(
+	value: T.ArrayExpressionRepeat.LooseConfig['element']
+): Admit<T.ArrayExpressionRepeat['_element']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayExpressionSemi.element', _members1)
+			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayExpressionRepeat.element', _members1)
 		),
 		[]
 	);
 }
 
-export function resolveArrayExpressionSemi_length(
-	value: T.ArrayExpressionSemi.LooseConfig['length']
-): Admit<T.ArrayExpressionSemi['_length']> {
+export function resolveArrayExpressionRepeat_length(
+	value: T.ArrayExpressionRepeat.LooseConfig['length']
+): Admit<T.ArrayExpressionRepeat['_length']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayExpressionSemi.length', _members1)
+			_resolveOne<T.Expression>(value, _K12, _K13, undefined, _S2, 'ArrayExpressionRepeat.length', _members1)
 		),
 		[]
 	);
 }
 
-export function coerceToArrayExpressionSemi<const I extends T.ArrayExpressionSemi.Loose>(
-	input: RefusingInput<I, T.ArrayExpressionSemi.Loose>
-): ReturnType<typeof F.buildArrayExpressionSemi>;
-export function coerceToArrayExpressionSemi(
-	input: T.ArrayExpressionSemi.Loose
-): ReturnType<typeof F.buildArrayExpressionSemi> {
-	if (!_isLooseConfig<T.ArrayExpressionSemi.LooseConfig>(input))
-		return input as unknown as ReturnType<typeof F.buildArrayExpressionSemi>;
-	currentHandle()?.admit?.(TSKindId.ArrayExpressionSemi, [input]);
-	return F.buildArrayExpressionSemi({
-		element: resolveArrayExpressionSemi_element(input.element),
-		length: resolveArrayExpressionSemi_length(input.length)
+export function coerceToArrayExpressionRepeat<const I extends T.ArrayExpressionRepeat.Loose>(
+	input: RefusingInput<I, T.ArrayExpressionRepeat.Loose>
+): ReturnType<typeof F.buildArrayExpressionRepeat>;
+export function coerceToArrayExpressionRepeat(
+	input: T.ArrayExpressionRepeat.Loose
+): ReturnType<typeof F.buildArrayExpressionRepeat> {
+	if (!_isLooseConfig<T.ArrayExpressionRepeat.LooseConfig>(input))
+		return input as unknown as ReturnType<typeof F.buildArrayExpressionRepeat>;
+	currentHandle()?.admit?.(TSKindId.ArrayExpressionRepeat, [input]);
+	return F.buildArrayExpressionRepeat({
+		element: resolveArrayExpressionRepeat_element(input.element),
+		length: resolveArrayExpressionRepeat_length(input.length)
 	});
 }
 
@@ -13658,6 +13651,7 @@ export interface _FromMap {
 	readonly visibility_modifier: typeof coerceToVisibilityModifier;
 	readonly bracketed_type: typeof coerceToBracketedType;
 	readonly lifetime: typeof coerceToLifetime;
+	readonly array_type: typeof coerceToArrayType;
 	readonly tuple_type: typeof coerceToTupleType;
 	readonly unit_type: typeof coerceToUnitType;
 	readonly generic_function: typeof coerceToGenericFunction;
@@ -13760,6 +13754,7 @@ export interface _FromMap {
 	readonly bounded_type_elements: typeof coerceToBoundedTypeElements;
 	readonly parenthesized_type: typeof coerceToParenthesizedType;
 	readonly tuple_type_elements: typeof coerceToTupleTypeElements;
+	readonly slice_type: typeof coerceToSliceType;
 	readonly attributed_element: typeof coerceToAttributedElement;
 	readonly array_expression_list_elements: typeof coerceToArrayExpressionListElements;
 	readonly tuple_expression_elements: typeof coerceToTupleExpressionElements;
@@ -13839,10 +13834,8 @@ export interface _FromMap {
 	readonly parenthesized_pattern: typeof coerceToParenthesizedPattern;
 	readonly or_pattern_list: typeof coerceToOrPatternList;
 	readonly or_pattern_prefix: typeof coerceToOrPatternPrefix;
-	readonly array_type_semi: typeof coerceToArrayTypeSemi;
-	readonly array_type_list: typeof coerceToArrayTypeList;
 	readonly tuple_pattern_elements: typeof coerceToTuplePatternElements;
-	readonly array_expression_semi: typeof coerceToArrayExpressionSemi;
+	readonly array_expression_repeat: typeof coerceToArrayExpressionRepeat;
 	readonly array_expression_list: typeof coerceToArrayExpressionList;
 	readonly attributed_type_parameter: typeof coerceToAttributedTypeParameter;
 	readonly float_literal: typeof coerceToFloatLiteral;
@@ -13931,6 +13924,7 @@ export const _fromMap: _FromMap = {
 	visibility_modifier: coerceToVisibilityModifier,
 	bracketed_type: coerceToBracketedType,
 	lifetime: coerceToLifetime,
+	array_type: coerceToArrayType,
 	tuple_type: coerceToTupleType,
 	unit_type: coerceToUnitType,
 	generic_function: coerceToGenericFunction,
@@ -14033,6 +14027,7 @@ export const _fromMap: _FromMap = {
 	bounded_type_elements: coerceToBoundedTypeElements,
 	parenthesized_type: coerceToParenthesizedType,
 	tuple_type_elements: coerceToTupleTypeElements,
+	slice_type: coerceToSliceType,
 	attributed_element: coerceToAttributedElement,
 	array_expression_list_elements: coerceToArrayExpressionListElements,
 	tuple_expression_elements: coerceToTupleExpressionElements,
@@ -14112,10 +14107,8 @@ export const _fromMap: _FromMap = {
 	parenthesized_pattern: coerceToParenthesizedPattern,
 	or_pattern_list: coerceToOrPatternList,
 	or_pattern_prefix: coerceToOrPatternPrefix,
-	array_type_semi: coerceToArrayTypeSemi,
-	array_type_list: coerceToArrayTypeList,
 	tuple_pattern_elements: coerceToTuplePatternElements,
-	array_expression_semi: coerceToArrayExpressionSemi,
+	array_expression_repeat: coerceToArrayExpressionRepeat,
 	array_expression_list: coerceToArrayExpressionList,
 	attributed_type_parameter: coerceToAttributedTypeParameter,
 	float_literal: coerceToFloatLiteral,
@@ -14272,6 +14265,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		visibility_modifier: ['content'],
 		bracketed_type: ['type', 'trait'],
 		lifetime: ['name'],
+		array_type: ['element', 'length'],
 		tuple_type: ['elements'],
 		generic_function: ['function', 'typeArguments'],
 		generic_type: ['type', 'typeArguments'],
@@ -14362,6 +14356,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		bounded_type_elements: ['items'],
 		parenthesized_type: ['type'],
 		tuple_type_elements: ['items'],
+		slice_type: ['element'],
 		attributed_element: ['attributes', 'expression'],
 		array_expression_list_elements: ['items'],
 		tuple_expression_elements: ['items'],
@@ -14435,10 +14430,8 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		parenthesized_pattern: ['pattern'],
 		or_pattern_list: ['leadingVert', 'elements'],
 		or_pattern_prefix: ['pattern'],
-		array_type_semi: ['element', 'length'],
-		array_type_list: ['element'],
 		tuple_pattern_elements: ['items'],
-		array_expression_semi: ['element', 'length'],
+		array_expression_repeat: ['element', 'length'],
 		array_expression_list: ['elements'],
 		attributed_type_parameter: ['attributeItems', 'content'],
 		trait_interface_declaration_body: ['declarations'],

@@ -233,3 +233,32 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 	});
 
 });
+
+describe('an array and a slice are two kinds, and an expression that repeats its element says so', () => {
+	type Build = (config: Readonly<Record<string, string>>) => { readonly $type: number; $render(): string };
+
+	it.each(['arena', 'object'] as const)('builds each by its own name in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(language, { nodeStorage });
+		const build = engine.build as unknown as { readonly arrayType: Build; readonly sliceType: Build; readonly arrayExpression: Readonly<Record<string, Build | undefined>> };
+		const built = [
+			build.arrayType({ element: 'T', length: '3' }),
+			build.sliceType({ element: 'T' }),
+			build.arrayExpression['repeat']!({ element: 'x', length: '3' })
+		];
+		expect(built.map((node) => node.$render())).toEqual(['[T; 3]', '[T]', '[x; 3]']);
+		expect(built.map((node) => node.$type)).toEqual([engine.kinds.ArrayType, engine.kinds.SliceType, engine.kinds.ArrayExpressionRepeat]);
+		expect(Object.keys(build.arrayType)).toEqual([]);
+		expect(build.arrayExpression['semi']).toBeUndefined();
+	});
+
+	it.each(Object.entries(engines))('reads a length only where the source writes one in %s storage', async (_storage, engine) => {
+		const { read: readOf } = await portableRuntime(engine);
+		const read = readOf(engine.parse('fn f() {\n    let a: [T; 3] = [x; 3];\n    let b: [U] = [y];\n}\n') as never);
+		expect(readsAt(read, 'type.expression.collection.list.sized')).toMatchObject([{ element: 'T', length: { $path: 'literal.number.integer' } }]);
+		const slices = readsAt(read, 'type.expression.collection.list');
+		expect(slices).toMatchObject([{ element: 'U' }]);
+		expect(slices[0]).not.toHaveProperty('length');
+		expect(readsAt(read, 'expression.collection.list.repeat')).toMatchObject([{ element: 'x', length: { $path: 'literal.number.integer' } }]);
+		expect(readsAt(read, 'expression.collection.list')).toMatchObject([{ elements: ['y'] }]);
+	});
+});

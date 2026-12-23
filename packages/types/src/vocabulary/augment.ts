@@ -6044,13 +6044,13 @@ declare module './type.ts' {
 					K extends gate.Under<'type.expression.collection.list'> = 'type.expression.collection.list'
 				> extends staticTypes.Type.Expression.Collection.List<G, K> {}
 				namespace List {
-					interface Repeat<
+					interface Sized<
 						G extends GrammarMap,
-						K extends gate.Under<'type.expression.collection.list.repeat'> = 'type.expression.collection.list.repeat'
-					> extends systemsTypes.Type.Expression.Collection.List.Repeat<G, K> {}
+						K extends gate.Under<'type.expression.collection.list.sized'> = 'type.expression.collection.list.sized'
+					> extends systemsTypes.Type.Expression.Collection.List.Sized<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Type.Expression.Collection.List<G>
-						| V.Type.Expression.Collection.List.Repeat<G>;
+						| V.Type.Expression.Collection.List.Sized<G>;
 				}
 				interface Map<
 					G extends GrammarMap,
@@ -6066,7 +6066,7 @@ declare module './type.ts' {
 				> extends staticTypes.Type.Expression.Collection.Tuple<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Type.Expression.Collection.List<G>
-					| V.Type.Expression.Collection.List.Repeat<G>
+					| V.Type.Expression.Collection.List.Sized<G>
 					| V.Type.Expression.Collection.Map<G>
 					| V.Type.Expression.Collection.Object<G>
 					| V.Type.Expression.Collection.Tuple<G>;
@@ -6204,7 +6204,7 @@ declare module './type.ts' {
 				| V.Type.Expression.Call.Import<G>
 				| V.Type.Expression.Call.Macro<G>
 				| V.Type.Expression.Collection.List<G>
-				| V.Type.Expression.Collection.List.Repeat<G>
+				| V.Type.Expression.Collection.List.Sized<G>
 				| V.Type.Expression.Collection.Map<G>
 				| V.Type.Expression.Collection.Object<G>
 				| V.Type.Expression.Collection.Tuple<G>
@@ -6384,7 +6384,7 @@ declare module './type.ts' {
 			| V.Type.Expression.Call.Import<G>
 			| V.Type.Expression.Call.Macro<G>
 			| V.Type.Expression.Collection.List<G>
-			| V.Type.Expression.Collection.List.Repeat<G>
+			| V.Type.Expression.Collection.List.Sized<G>
 			| V.Type.Expression.Collection.Map<G>
 			| V.Type.Expression.Collection.Object<G>
 			| V.Type.Expression.Collection.Tuple<G>
@@ -8209,10 +8209,10 @@ declare module './map.ts' {
 			V.Type.Expression.Call.Macro<G>
 		>;
 		readonly 'type.expression.collection.list': gate.In<G, features.StaticTypes, V.Type.Expression.Collection.List<G>>;
-		readonly 'type.expression.collection.list.repeat': gate.In<
+		readonly 'type.expression.collection.list.sized': gate.In<
 			G,
 			features.SystemsTypes,
-			V.Type.Expression.Collection.List.Repeat<G>
+			V.Type.Expression.Collection.List.Sized<G>
 		>;
 		readonly 'type.expression.collection.map': gate.In<G, features.MapTypes, V.Type.Expression.Collection.Map<G>>;
 		readonly 'type.expression.collection.object': gate.In<
