@@ -12,9 +12,11 @@ const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
 
-const imported = async (module: string): Promise<Record<string, unknown>> => {
+const PROXY_BUILDERS = 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n';
+
+const imported = async (module: string, builders: string = PROXY_BUILDERS): Promise<Record<string, unknown>> => {
 	const dir = mkdtempSync(join(tmpdir(), 'portable-module-'));
-	writeFileSync(join(dir, 'builders.js'), 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n');
+	writeFileSync(join(dir, 'builders.js'), builders);
 	writeFileSync(join(dir, 'nodes.js'), 'export const isNode = () => false;\n');
 	writeFileSync(join(dir, 'utils.ts'), `export * from ${JSON.stringify(join(import.meta.dirname, '../../../../common/src/portable/utils.ts'))};\n`);
 	writeFileSync(join(dir, 'build.ts'), module);
@@ -1900,5 +1902,75 @@ describe('the generated build of a slot spelled from holes', () => {
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
 		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+});
+
+describe('the generated build of a form built through the container that sets its modifier', () => {
+	const [FILE, AMBIENT, GLOBAL, BINDING] = [1, 2, 3, 4] as const;
+	const form = (kind: number, builder: string, more: Partial<PortableBuildArm> = {}): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], modifiers: {}, ...more });
+	const statements: PortableSlotRoute = {
+		name: 'statements',
+		steps: [{ key: 'statements' }],
+		multiple: true,
+		list: true,
+		seats: [
+			{ at: [FILE, 'statements'], kinds: [BINDING], many: true },
+			{ at: [AMBIENT, 'content'], kinds: [BINDING, GLOBAL], within: [{ builder: 'ambient', key: 'content', sets: { kind: AMBIENT, modifiers: ['ambient'] } }] },
+			{ at: [AMBIENT, 'content'], kinds: [BINDING, GLOBAL], within: [{ builder: 'ambient', key: 'content', kind: AMBIENT, sets: { kind: AMBIENT, modifiers: ['ambient'] } }] }
+		]
+	};
+	const input: EmitInputs['src/portable/build.ts'] = {
+		grammar: 'g',
+		map: 'GMap',
+		node: 'GNode',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { file: 'spread', ambient: 'direct', 'ambient.global': 'nullary', binding: 'nullary' },
+			paths: {
+				file: { root: true, arms: [form(FILE, 'file', { slots: [statements] })] },
+				'declaration.module.global': { root: true, arms: [form(GLOBAL, 'ambient.global', { mounted: { call: 'child', key: 'content', holder: AMBIENT } })] },
+				'declaration.variable': { root: true, arms: [form(BINDING, 'binding')] }
+			}
+		},
+		slots: { file: { statements: { paths: ['declaration.module.global', 'declaration.variable'], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] } } },
+		viewed: ['file', 'declaration.module.global', 'declaration.variable'],
+		textPaths: [],
+		textInputs: [],
+		textValues: [],
+		textKinds: [],
+		modifiers: { 'declaration.module.global': ['ambient'], 'declaration.variable': ['ambient'] },
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	};
+	const builders = `export const ir = {
+		file: (...statements) => ({ file: statements }),
+		ambient: Object.assign((content) => ({ ambient: content }), { global: () => ({ ambient: 'global' }) }),
+		binding: () => 'binding'
+	};
+`;
+
+	it('is built once, and refused without the modifier, on its own and in a list', async () => {
+		const { text, diagnostics } = await emitBuild(input);
+		expect(diagnostics).toEqual([]);
+		const { file, declaration } = (await imported(text, builders)) as unknown as {
+			readonly file: (input: object) => unknown;
+			readonly declaration: { readonly variable: (input: object) => unknown; readonly module: { readonly global: (input: object) => unknown } };
+		};
+		const [global, variable] = [{ $path: 'declaration.module.global' }, { $path: 'declaration.variable' }];
+		const ambient = { $modifiers: ['ambient'] };
+		const inFile = (...items: readonly object[]) => file({ $path: 'file', statements: items });
+		expect(declaration.module.global({ ...global, ...ambient })).toEqual({ ambient: 'global' });
+		expect(inFile({ ...global, ...ambient }, { ...variable, ...ambient }, variable)).toEqual({ file: [{ ambient: 'global' }, { ambient: 'binding' }, 'binding'] });
+		expect([declaration.variable(variable), declaration.variable({ ...variable, ...ambient })]).toEqual(['binding', { ambient: 'binding' }]);
+		const needsAmbient = /declaration\.module\.global needs ambient in its \$modifiers/;
+		expect(() => declaration.module.global(global)).toThrow(needsAmbient);
+		expect(() => inFile(global)).toThrow(needsAmbient);
+	}, 60_000);
+
+	it('tests the modifier once for containers that differ only in what they read', async () => {
+		const { text } = await emitBuild(input);
+		expect(text.match(/return b\.ambient\(declaration_variable\$4\(withoutFlags\(input, \['ambient'\]\)\)\)/g)).toHaveLength(1);
 	}, 60_000);
 });

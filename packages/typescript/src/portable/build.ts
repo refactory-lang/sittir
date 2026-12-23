@@ -4423,14 +4423,14 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+				if (!(value.$modifiers ?? []).includes('ambient'))
+					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
+				return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
 			}
 			{
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+				if (!(value.$modifiers ?? []).includes('ambient'))
+					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
+				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -4447,8 +4447,11 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('clause.case.switch.statements', value);
@@ -5542,14 +5545,14 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 		case 'alias':
 		case 'declaration.import.alias':
 			if (value.name !== undefined && value.path !== undefined && value.module === undefined) {
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+				if (!(value.$modifiers ?? []).includes('ambient'))
+					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
+				return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(value, ['ambient'])));
 			}
 			{
-				if ((value.$modifiers ?? []).includes('ambient'))
-					return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
-				throw new Error("declaration.import.alias: no seat of statements's seats sets the modifiers it states");
+				if (!(value.$modifiers ?? []).includes('ambient'))
+					throw new Error('portable build: declaration.import.alias needs ambient in its $modifiers');
+				return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(value, ['ambient'])));
 			}
 		case 'module':
 		case 'declaration.module': {
@@ -5566,8 +5569,11 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('clause.case.switch.statements', value);
@@ -7693,8 +7699,11 @@ const declaration_member_constructor$488_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.statements', value);
@@ -8962,8 +8971,11 @@ const declaration_member_constructor_private$488_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.private.statements', value);
@@ -10231,8 +10243,11 @@ const declaration_member_constructor_protected$488_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.protected.statements', value);
@@ -11500,8 +11515,11 @@ const declaration_member_constructor_public$488_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.constructor.public.statements', value);
@@ -16615,8 +16633,11 @@ const declaration_member_static_block$287_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.member.static_block.statements', value);
@@ -17834,8 +17855,11 @@ const declaration_module$312_statements$item = (value: declaration_module$Slots[
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.statements', value);
@@ -19053,8 +19077,11 @@ const declaration_module_external$311_statements$item = (value: declaration_modu
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.external.statements', value);
@@ -20230,8 +20257,11 @@ const declaration_module_global$409$309_statements$item = (value: declaration_mo
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('declaration.module.global.statements', value);
@@ -130634,8 +130664,11 @@ const file$188_statements = (value: file$Slots['statements']) => {
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('file.statements', value);
@@ -134302,8 +134335,11 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.block.statements', value);
@@ -135816,8 +135852,11 @@ const statement_export$431_declaration = (value: statement_export$Slots['declara
 			throw new Error("declaration.module.external: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'class':
 		case 'declaration.type.class':
 			return unbuilt('statement.export.declaration', value);
@@ -136557,8 +136596,11 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 			throw new Error("declaration.module.external: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.if.alternative', value);
@@ -137775,8 +137817,11 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.if.statements', value);
@@ -142547,8 +142592,11 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.counted.statements', value);
@@ -143775,8 +143823,11 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.do_while.statements', value);
@@ -145815,8 +145866,11 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.for_each.statements', value);
@@ -147983,8 +148037,11 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
@@ -149337,8 +149394,11 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.loop.while.statements', value);
@@ -153272,8 +153332,11 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 			throw new Error("declaration.module.external: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.try.finalizer', value);
@@ -154473,8 +154536,11 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 			throw new Error("declaration.module.external: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'global':
-		case 'declaration.module.global':
-			return declaration_module_global$409$309(value);
+		case 'declaration.module.global': {
+			if (!(value.$modifiers ?? []).includes('ambient'))
+				throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+			return declaration_module_global$409$309(withoutFlags(value, ['ambient']));
+		}
 		case 'type.class':
 		case 'declaration.type.class':
 			return unbuilt('statement.try.statements', value);
@@ -175872,13 +175938,9 @@ const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.i
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$474(input);
 		if ((input.$modifiers ?? []).includes('ambient'))
 			return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(input, ['ambient'])));
-		if ((input.$modifiers ?? []).includes('ambient'))
-			return b.ambientDeclaration(declaration_import_alias$474(withoutFlags(input, ['ambient'])));
 		throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
 	}
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(input, ['ambient'])));
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$475(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
@@ -175956,8 +176018,6 @@ const declaration_module = (
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$312(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$312(withoutFlags(input, ['ambient'])));
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_module$312(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module: no seat of the root sets the modifiers it states');
 };
 const declaration_module_external = (
@@ -175966,19 +176026,14 @@ const declaration_module_external = (
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$311(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$311(withoutFlags(input, ['ambient'])));
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_module_external$311(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module.external: no seat of the root sets the modifiers it states');
 };
 const declaration_module_global = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 ) => {
-	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_global$409$309(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_module_global$409$309(withoutFlags(input, ['ambient'])));
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_module_global$409$309(withoutFlags(input, ['ambient'])));
-	throw new Error('declaration.module.global: no seat of the root sets the modifiers it states');
+	if (!(input.$modifiers ?? []).includes('ambient'))
+		throw new Error('portable build: declaration.module.global needs ambient in its $modifiers');
+	return declaration_module_global$409$309(withoutFlags(input, ['ambient']));
 };
 const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
@@ -175991,16 +176046,12 @@ const declaration_type_enum = (
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$318(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$318(withoutFlags(input, ['ambient'])));
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_type_enum$318(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
 };
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 ) => {
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(input, ['ambient'])));
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$321(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
@@ -176014,8 +176065,6 @@ const declaration_variable_constant = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
 ) => {
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
@@ -176034,8 +176083,6 @@ const declaration_variable_reassignable = (
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.reassignable: no seat of the root sets the modifiers it states');
 };
 const declaration_variable_reassignable_function_scoped = (
@@ -176046,10 +176093,6 @@ const declaration_variable_reassignable_function_scoped = (
 ) => {
 	if (!(input.$modifiers ?? []).includes('ambient'))
 		return declaration_variable_reassignable_function_scoped$205(input);
-	if ((input.$modifiers ?? []).includes('ambient'))
-		return b.ambientDeclaration(
-			declaration_variable_reassignable_function_scoped$205(withoutFlags(input, ['ambient']))
-		);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(
 			declaration_variable_reassignable_function_scoped$205(withoutFlags(input, ['ambient']))

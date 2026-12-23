@@ -12,7 +12,7 @@ import type {
 } from '@sittir/types/portable-build';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, modifierContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, containersKey, modifierSeatsOf, mountHolderOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 import type { EmitBuilt } from './index.ts';
 
@@ -25,6 +25,11 @@ const sorted = <T>(items: Iterable<T>, key: (item: T) => string): T[] => [...ite
 interface Fitting {
 	readonly arm: PortableBuildArm;
 	readonly seats: readonly PortableSeat[];
+}
+
+interface Placing {
+	readonly within: readonly PortableContainer[];
+	readonly sets: readonly string[];
 }
 
 interface Held {
@@ -522,21 +527,29 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (spelled.length === 0) return exact;
 		return { paths: [...new Set([...(exact?.paths ?? []), ...spelled])].sort(), texts: exact?.texts ?? [], unmapped: exact?.unmapped ?? [], string: exact?.string ?? false, scalars: exact?.scalars ?? [], optional: true, narrowed: exact?.narrowed ?? [] };
 	};
-	const factChainOf = (arm: PortableBuildArm): readonly (readonly PortableContainer[])[] => {
+	const factSeatOf = (arm: PortableBuildArm): readonly PortableSeat[] => {
 		const slots = [...new Set((arm.facts ?? []).map((fact) => fact.slot))];
 		if (slots.length === 0) return [];
-		const chains = new Map<string, readonly PortableContainer[]>();
+		const chains = new Map<string, PortableSeat>();
 		for (const seat of tableSeats) {
 			if (!seat.kinds.includes(arm.kind)) continue;
 			const within = seat.within ?? [];
 			const at = within.findIndex((container) => slots.every((name) => (container.slots ?? []).some((route) => route.name === name)));
-			if (at >= 0) chains.set(JSON.stringify(within.slice(at)), within.slice(at));
+			if (at >= 0) chains.set(containersKey(within.slice(at)), { ...seat, within: within.slice(at) });
 		}
 		if (chains.size !== 1) return fail(`arm ${arm.kind} spells its facts in ${chains.size} containers`);
 		return [...chains.values()];
 	};
-	const rootChainsOf = (arm: PortableBuildArm): readonly (readonly PortableContainer[])[] =>
-		[...new Map([...factChainOf(arm), ...modifierContainersOf(tableSeats, arm.kind)].map((chain) => [JSON.stringify(chain), chain])).values()];
+	const placingOf = (arm: PortableBuildArm, seat: PortableSeat, skip = 0): Placing => {
+		const within = (seat.within ?? []).slice(skip);
+		return { within: mountHolderOf(arm, seat) === 'built' ? within.slice(0, -1) : within, sets: setFlagsOf(within, arm.kind) };
+	};
+	const distinctPlacings = (placings: readonly Placing[]): readonly Placing[] => [...new Map(placings.map((placing) => [`${containersKey(placing.within)}${placing.sets.join(' ')}`, placing] as const)).values()];
+	const rootPlacingsOf = (arm: PortableBuildArm): readonly Placing[] => {
+		const seats = modifierSeatsOf(tableSeats, arm.kind);
+		const own: readonly Placing[] = seats.some((seat) => mountHolderOf(arm, seat) === 'built') ? [] : [{ within: [], sets: [] }];
+		return distinctPlacings([...own, ...[...factSeatOf(arm), ...seats].map((seat) => placingOf(arm, seat))]);
+	};
 
 	const spelledLiteral = (value: unknown, holes: ReadonlyMap<string, Expression>, keys: readonly string[]): Expression => {
 		const hole = holes.get(keys.join('.'));
@@ -616,19 +629,21 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const setFlagsOf = (within: readonly PortableContainer[], kind: number): readonly string[] =>
 		[...new Set(within.flatMap((container) => setsOn(container, kind)))].sort();
-	const placement = (path: string, arm: PortableBuildArm, groups: readonly (readonly PortableContainer[])[], value: Primary, build: (given: Primary) => Expression, where: string): Consequence[] => {
+	const placement = (path: string, arm: PortableBuildArm, placings: readonly Placing[], value: Primary, build: (given: Primary) => Expression, where: string): Consequence[] => {
 		const names = ownedNames(path, arm);
-		const sets = groups.map((within) => setFlagsOf(within, arm.kind));
-		const setting = [...new Set(sets.flat())].sort();
+		const [groups, sets] = [placings.map(({ within }) => within), placings.map((placing) => placing.sets)];
+		const everySet = [...new Set(sets.flat())].sort();
+		const needed = everySet.filter((flag) => sets.every((set) => set.includes(flag)));
+		const setting = everySet.filter((flag) => !needed.includes(flag));
+		const statements: Consequence[] = needed.length === 0 ? [] : [when(or(needed.map((flag) => not(flagged(value, flag))))!, raise(str(`portable build: ${path} needs ${needed.join(' and ')} in its $modifiers`)))];
 		const flagsFit = (i: number): readonly Operand[] => setting.map((flag) => (sets[i]!.includes(flag) ? flagged(value, flag) : not(flagged(value, flag))));
 		const built = (i: number): Expression => build(sets[i]!.length === 0 ? value : call(id(uses('withoutFlags')), value, t.array(...sets[i]!.map(str))));
 		if (names.length === 0) {
-			if (setting.length === 0) return [ret(wrapOne(groups[0], built(0)))];
-			return [...groups.map((within, i) => when(and(flagsFit(i))!, ret(wrapOne(within, built(i))))), raise(str(`${path}: no seat of ${where} sets the modifiers it states`))];
+			if (setting.length === 0) return [...statements, ret(wrapOne(groups[0], built(0)))];
+			return [...statements, ...groups.map((within, i) => when(and(flagsFit(i))!, ret(wrapOne(within, built(i))))), raise(str(`${path}: no seat of ${where} sets the modifiers it states`))];
 		}
 		const owns = groups.map((within) => new Set(within.flatMap((container) => (container.slots ?? []).map((route) => route.name))));
 		const held: Held = { owner: path, arm, value };
-		const statements: Consequence[] = [];
 		for (const name of names) {
 			if (owns.some((owned) => owned.has(name))) continue;
 			const stated = statedOf(path, arm, name, value);
@@ -706,16 +721,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const placedArm = (path: string, slot: PortableSlotRoute, { arm, seats }: Fitting, skip: number, value: Primary): Consequence | undefined => {
 		const name = armName(path, arm);
 		if (name === undefined) return undefined;
-		const placedWithin = seats.flatMap((seat): (readonly PortableContainer[])[] => {
-			const within = seat.within ?? [];
-			const rest = within.slice(skip);
-			if (arm.mounted === undefined || seat.at[0] !== arm.mounted.holder || seat.at[1] !== arm.mounted.key) return [rest];
-			if (within.length === 0) return [];
-			return within.at(-1)!.key !== arm.mounted.key ? [rest] : rest.length === 0 ? [] : [rest.slice(0, -1)];
+		const placings = seats.flatMap((seat): Placing[] => {
+			const holder = mountHolderOf(arm, seat);
+			return holder === 'host' || (holder === 'built' && seat.within!.length <= skip) ? [] : [placingOf(arm, seat, skip)];
 		});
-		if (placedWithin.length === 0) return undefined;
-		const groups = [...new Map(placedWithin.map((within) => [JSON.stringify(within), within] as const)).values()];
-		const statements = placement(path, arm, groups, value, (given) => call(id(name), given), `${slot.name}'s seats`);
+		if (placings.length === 0) return undefined;
+		const statements = placement(path, arm, distinctPlacings(placings), value, (given) => call(id(name), given), `${slot.name}'s seats`);
 		return statements.length === 1 ? statements[0] : block(...statements);
 	};
 
@@ -1758,7 +1769,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				tracked(identifierOf(path), () => {
 					type = narrowedInput(pathInputType(path), [identifierOf(path)]);
 					if (arms.some((arm) => input.narrowings[arm.kind] !== undefined)) {
-						const results = arms.map((arm) => (rootChainsOf(arm).length === 0 ? armReturnType(arm) : undefined));
+						const results = arms.map((arm) => (rootPlacingsOf(arm).every(({ within }) => within.length === 0) ? armReturnType(arm) : undefined));
 						if (results.every((result) => result !== undefined)) returns = union(results as TypeNode[]);
 					}
 					statements.push(...claimGuards(path, arms, value, false));
@@ -1776,7 +1787,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							generated = false;
 							break;
 						}
-						const placed = placement(path, arm, [[], ...rootChainsOf(arm)], value, (given) => call(id(name), given), 'the root');
+						const placed = placement(path, arm, rootPlacingsOf(arm), value, (given) => call(id(name), given), 'the root');
 						const condition = i === arms.length - 1 ? lastPickOf(path, arm, value, false) : pickOf(path, arm, value, false);
 						if (condition === undefined) {
 							statements.push(...placed);
