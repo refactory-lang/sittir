@@ -529,7 +529,7 @@ Each spelling test compares tokens, comments, inner attributes and blank lines. 
 | items | file | difference | closes with |
 |---|---|---|---|
 | 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump: `master` writes the space (Task 4, Step 3) |
-| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's default for an attribute's `=`, still wrong on `master`: an API row in the PR of Tasks 21, 22b, 23 and 16 |
+| 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's attribute, still wrong on `master`, `#[a = "x"]` as well once edited. The `=` leads a choice arm, and such a token has no address before it to declare a space on, so the way seams are placed changes first (an issue of its own) |
 | 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | nothing: the builders write it, and the census attaches no comments |
 | 1 | `build.rs` | a blank line | nothing, for the same reason |
 | 4 | `build.rs`, `src/lib.rs` | line breaks in a parameter list, `unsafe { … }`, a method chain and `napi_engine!(…)` | layout, which may differ |
@@ -565,6 +565,7 @@ The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`gra
 The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
+- **Waits for the pin bump with Tasks 18 to 20** (brainstorm, 2026-12-23). The files are written unformatted, and on today's pin `renames` and the default export come out on one line, about forty entries long in go. The new pin's width option breaks them; what still differs then is ruled with the task.
 
 ### Task 23: Factory-source rebuilds
 
