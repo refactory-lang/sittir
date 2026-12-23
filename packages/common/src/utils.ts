@@ -24,6 +24,7 @@ export { fillsSlot, refuseLostArm } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
+export { looseResolvers, type LooseResolverTables } from './loose-resolvers.ts';
 import { EMPTY as NO_HOISTED_ITEMS, type HoistHop } from './hoist-read.ts';
 export { hoistRead, type HoistHop } from './hoist-read.ts';
 export { Source };
