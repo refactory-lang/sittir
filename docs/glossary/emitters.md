@@ -12609,7 +12609,7 @@ The storage of a refine form's narrowed slot: the kind id the narrowing literal 
 
 ### `packages/codegen/src/emitters/node-members.ts::seatedSetters`
 
-The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
+The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, both given the node, since what it holds decides where a given item goes; an elements slot's is nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
@@ -13089,6 +13089,14 @@ A slot's factory metadata read back from the slot itself: its model name (`slotP
 ### `packages/codegen/src/emitters/membership.ts::membershipKindsOf`
 
 The kinds a value of any of `names` can read as, each once: a supertype's transitive parse kinds (`expandToConcreteParseKinds`), with each enum kind among them replaced by its members (`memberKindsOf`). The enum kind's own id is left out: a read stores the member id and never the enum's, a query walk yields such a node as that member id rather than as a coordinate, and a coordinate's `$type` is the shared stamp, so no value a guard or `ofType` meets has the enum's kind. It is the one membership derivation: the `is` guards' rows in `_members` (so `isMember`, `membersOf` and a query's `ofType` read the same sets), the same rows as types in `KindMembers` (which the guards and a query view's `ofType` narrow through), and the portable flag tables' kinds (`emitPortable`'s `typesOf`, `slotFlagsOf`'s `kindsOf`) all come from it.
+
+### `packages/codegen/src/emitters/membership.ts::nestsIn`
+
+Whether a value of one of `wholes`, the kinds that stand for all a slot holds, can also be found inside it: as its content (`contents`), as an item of a list among them, or as what such an item's transparent wrapper holds. A setter given one such node cannot tell from its kind which was meant, so it asks what the slot holds, and only the slots this names pay for the question.
+
+### `packages/codegen/src/emitters/membership.ts::listNests`
+
+`nestsIn` for a list slot: whether an item of `list` can be of the list's own kind or of another kind the slot takes in its place (`forms`).
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordPlacesOf`
 
@@ -14716,7 +14724,7 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
-What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, the list spec, the wrap expression, the kind the value may already be, and the placed setter bodies for a whole wrapper and for a list.
+What a hoisted slot's `$with` setter takes from the emitter: the storage key, the wrapper slot it sets through, whether the holder slot is optional, the list spec, the wrap expression, the kind the value may already be, whether a wrapper of that kind can hold one of its own (`nests`), and the placed setter bodies for a whole wrapper and for a list.
 
 ### `packages/codegen/src/emitters/node-members.ts::StoredHoist`
 
