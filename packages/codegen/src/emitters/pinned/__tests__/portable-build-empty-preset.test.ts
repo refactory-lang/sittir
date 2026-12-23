@@ -41,8 +41,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a path that presets a node wit
 		expect(text).toContain(`readonlyToken: b.mappedTypeReadonlyToken(${shape === 'config' ? '{}' : ''})`);
 	}, 150_000);
 
-	it('reports the preset where a slot of the arm fills the same node', () => {
-		const { diagnostics } = emitThroughPin(
+	it('builds one node from the preset and a slot of the arm that fills it', () => {
+		const { text, diagnostics } = emitThroughPin(
 			'src/portable/build.ts',
 			inputWith('expression.call.member', { callExpression: 'config', memberExpression: 'config' }, {
 				kind: 330,
@@ -53,6 +53,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a path that presets a node wit
 				modifiers: {}
 			}, { 'expression.call.member': { object: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] } } })
 		);
-		expect(diagnostics.map((at) => at.message)).toEqual([expect.stringContaining('a preset at callee that is not one keyword or text')]);
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain('return b.callExpression({ callee: b.memberExpression({ object: expression_call_member$330_object(input.object) }) });');
 	}, 150_000);
 });

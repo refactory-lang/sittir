@@ -725,6 +725,30 @@ describe('a list slot whose rule needs two items', () => {
 	});
 });
 
+describe('a value whose container lies flat in its holder', () => {
+	it.each([
+		['fn f(#[a] self) {}', 'fn f(#[a] self) {}'],
+		['fn f(#[a] self: T, x: U) {}', 'fn f(#[a] self: T, x: U) {}'],
+		['fn f(&self) {}', 'fn f(&self) {}']
+	])('rust: %s builds its receiver as a structure, as its node and as the node around it and its attribute', async (source, rendered) => {
+		using engine = await createEngine(await languageByName('rust'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = functionAt(scopeBuilders(engine, (await generatedBuild('rust')) as object), 'declaration.function') as PathFunction;
+		const structure = [...structuresIn(runtime.read(engine.parse(`${source}\n`) as never))].find((candidate) => candidate.$path === 'declaration.function')! as PortableStructure & { readonly receiver: PortableStructure };
+		const text = (node: unknown): string => engine.render(node as never).toString();
+		expect([text(runtime.build(structure)), text(generated(structure))]).toEqual([rendered, rendered]);
+		const within = (node: unknown): readonly unknown[] => (typeof node === 'number' ? [] : [node, ...(engine as unknown as { query(item: unknown): { readonly $children: readonly unknown[] } }).query(node).$children.flatMap(within)]);
+		const held = within(engine.parse(`${source}\n`)).filter((node) => /^(&|#\[a\] )?self\b/.test(text(node)));
+		expect(held.length).toBeGreaterThan(0);
+		const outcomes = held.map((receiver) => {
+			const given = { ...structure, receiver } as unknown as PortableStructure;
+			return [textOrRefused(text as never, () => runtime.build(given)), textOrRefused(text as never, () => generated(given))];
+		});
+		expect(outcomes.map(([, built]) => built)).toEqual(outcomes.map(([interpreted]) => interpreted));
+		expect(outcomes.filter(([interpreted]) => interpreted === rendered).length).toBeGreaterThan(0);
+	});
+});
+
 describe('slots held by two alternatives of one choice', () => {
 	it('are never routed by one form of an arm', async () => {
 		const { build } = (await import('../../../rust/src/portable/table.ts')) as { readonly build: { readonly paths: Readonly<Record<string, { readonly arms: readonly { readonly slots: readonly { readonly name: string }[]; readonly owners?: readonly (readonly number[])[] }[] }>> } };

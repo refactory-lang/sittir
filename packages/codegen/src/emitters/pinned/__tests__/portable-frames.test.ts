@@ -22,7 +22,7 @@ const code: FrameCode<string, string> = {
 	shapeOf: (builder) => SHAPES[builder],
 	optionsOf: (builder) => new Set(builder === 'optioned' ? ['radix'] : []),
 	build: (builder, ...args) => `${builder}(${given(args)})`,
-	config: (entries) => `{ ${entries.map(([key, value]) => `${key}: ${value}`).join(', ')} }`,
+	config: (entries) => (entries.length === 0 ? '{}' : `{ ${entries.map((entry) => ('spread' in entry ? `...${entry.spread}` : `${entry[0]}: ${entry[1]}`)).join(', ')} }`),
 	list: (...items) => `[${given(items)}]`,
 	fixed: (value) => `${value} as const`,
 	filled: (key, items) => `filled(${key}, ${items})`,
@@ -57,7 +57,7 @@ describe('the tree of an arm, walked by one step after another', () => {
 		const pub: PortableSlotStep = { key: 'content', builder: 'holder.pub', mounted: { call: 'child', key: 'content' } };
 		const scope: PortableSlotStep = { key: 'scope', builder: 'holder.pub.scope', mounted: { call: 'child', key: 'scope' } };
 		descend(arm, [{ key: 'visibility', builder: 'holder' }, pub]);
-		expect(writeFrame(code, arm)).toBe('arm({ visibility: holder.pub({  }) })');
+		expect(writeFrame(code, arm)).toBe('arm({ visibility: holder.pub({}) })');
 		put(arm, [{ key: 'visibility', builder: 'holder' }, pub, scope, { key: 'content' }], { value: '495' });
 		expect(writeFrame(code, arm)).toBe('arm({ visibility: holder.pub.scope(495) })');
 	});
@@ -161,6 +161,17 @@ describe('what an absent slot leaves out', () => {
 		put(arm, [deep[0]!, { key: 'left' }], { value: 'l', presence: { absent: 'l === undefined' } });
 		put(arm, [deep[0]!, { key: 'right' }], { value: 'r', presence: { stated: 'flag' } });
 		expect(writeFrame(code, arm)).toBe('arm({ a: (l === undefined && !flag ? undefined : holder({ left: (l === undefined ? undefined : l), right: (flag ? r : undefined) })) })');
+	});
+
+	it('spreads a value that holds the keys beside its own, and nothing where it may be absent', () => {
+		const arm = armOf();
+		place(arm, 'body', { value: 'b' });
+		place(arm, 'content', { value: 'f(r)', flat: true });
+		expect(writeFrame(code, arm)).toBe('arm({ body: b, ...f(r) })');
+		const left = armOf();
+		place(left, 'body', { value: 'b' });
+		place(left, 'content', { value: 'f(r)', flat: true, presence: { absent: 'r === undefined' } });
+		expect(writeFrame(code, left)).toBe('arm({ body: b, ...(r === undefined ? {} : f(r)) })');
 	});
 
 	it('is decided by the slot the others are only stated beside', () => {
@@ -286,7 +297,7 @@ describe('a mount that may be left out', () => {
 			value: 'v',
 			presence: { absent: 'v === undefined' }
 		});
-		expect(writeFrame(code, arm)).toBe('(v === undefined ? holder({  }) : holder.pub.as({ exception: { value: v } }))');
+		expect(writeFrame(code, arm)).toBe('(v === undefined ? holder({}) : holder.pub.as({ exception: { value: v } }))');
 	});
 });
 
