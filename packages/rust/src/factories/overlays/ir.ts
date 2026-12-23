@@ -194,7 +194,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly orPatternList: Builders['buildOrPatternList'];
-	readonly orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'];
+	readonly orPatternPrefix: Builders['buildOrPatternPrefix'];
 	readonly arrayTypeSemi: Builders['buildArrayTypeSemi'];
 	readonly arrayTypeList: Builders['buildArrayTypeList'];
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
@@ -725,25 +725,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		lowerBounded: $at('buildRangePatternLowerBounded'),
 		upperBounded: rangePatternUpperBounded
 	} as const);
-	const orPatternPrefix$range$bounded: Overlay.Routes<Builders>['orPatternPrefix$range$bounded'] =
-		K.orPatternPrefix$range$bounded(F.buildOrPatternPrefix, rangePattern.bounded);
-	const orPatternPrefix$range$lowerBounded: Overlay.Routes<Builders>['orPatternPrefix$range$lowerBounded'] =
-		K.orPatternPrefix$range$lowerBounded(F.buildOrPatternPrefix, rangePattern.lowerBounded);
-	const orPatternPrefix$range$upperBounded: Overlay.Routes<Builders>['orPatternPrefix$range$upperBounded'] =
-		K.orPatternPrefix$range$upperBounded(F.buildOrPatternPrefix, rangePattern.upperBounded);
-	const orPatternPrefix: Overlay.Routes<Builders>['orPatternPrefix'] = Object.freeze(
-		Object.assign(delegate($at('buildOrPatternPrefix')), {
-			withoutRange: Object.freeze({} as const),
-			range: Object.freeze({
-				bounded: orPatternPrefix$range$bounded,
-				lowerBounded: orPatternPrefix$range$lowerBounded,
-				upperBounded: orPatternPrefix$range$upperBounded
-			} as const)
-		} as const)
-	);
 	const orPattern: Overlay.Routes<Builders>['orPattern'] = Object.freeze({
 		list: $at('buildOrPatternList'),
-		prefix: orPatternPrefix
+		prefix: $at('buildOrPatternPrefix')
 	} as const);
 	const integerLiteral: Overlay.Routes<Builders>['integerLiteral'] = Object.freeze(
 		Object.assign(delegate($at('buildIntegerLiteralDecimal')), {
@@ -1067,7 +1051,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		orPatternList: $at('buildOrPatternList'),
-		orPatternPrefix: orPatternPrefix,
+		orPatternPrefix: $at('buildOrPatternPrefix'),
 		arrayTypeSemi: $at('buildArrayTypeSemi'),
 		arrayTypeList: $at('buildArrayTypeList'),
 		tuplePatternElements: $at('buildTuplePatternElements'),

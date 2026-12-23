@@ -711,19 +711,22 @@ describe('a required list slot that holds one item', () => {
 });
 
 describe('a list slot whose rule needs two items', () => {
-	it.each([
+	const LISTS = [
 		['python', { $path: 'pattern.expression.binary.logical.or', patterns: ['_', '_'] }, 'patterns', '_ | _'],
 		['python', { $path: 'type.expression.binary.logical.or', types: ['A', 'B'] }, 'types', 'A | B'],
 		['rust', { $path: 'pattern.expression.binary.logical.or', patterns: ['a', 'b'] }, 'patterns', 'a | b']
-	] as const)('%s: $path builds two and refuses one in both builds, naming the two it needs', async (grammar, structure, slot, rendered) => {
-		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	] as const;
+	it.each((['object', 'arena'] as const).flatMap((nodeStorage) => LISTS.map((list) => [nodeStorage, ...list] as const)))('in %s storage, %s: $path builds two and refuses one, in a list or alone, in both builds', async (nodeStorage, grammar, structure, slot, rendered) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
 		const generated = functionAt(scopeBuilders(engine, (await generatedBuild(grammar)) as object), structure.$path) as PathFunction;
 		const render = (node: unknown): string => engine.render(node as never).toString();
-		const lone = { ...structure, [slot]: (structure as unknown as Record<string, readonly string[]>)[slot]!.slice(1) } as unknown as PortableStructure;
+		const items = (structure as unknown as Record<string, readonly string[]>)[slot]!;
+		const given = (value: unknown) => ({ ...structure, [slot]: value }) as unknown as PortableStructure;
 		expect([render(runtime.build(structure as never)), render(generated(structure as never))]).toEqual([rendered, rendered]);
-		expect(() => runtime.build(lone)).toThrow(`portable build: ${structure.$path}: ${slot} requires at least two elements`);
-		expect(() => generated(lone)).toThrow(`${structure.$path}.${slot} requires at least two elements`);
+		for (const lone of [items.slice(1), items[0]]) expect(() => runtime.build(given(lone))).toThrow(`portable build: ${structure.$path}: ${slot} requires at least two elements`);
+		expect(() => generated(given(items.slice(1)))).toThrow(`${structure.$path}.${slot} requires at least two elements`);
+		expect(() => generated(given(items[0]))).toThrow();
 	});
 
 	it.each(['or', 'and'] as const)('typescript: a %s type takes one, since its fold has a form for one item', async (operator) => {

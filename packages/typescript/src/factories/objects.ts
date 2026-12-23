@@ -67,6 +67,7 @@ import {
 	objectHop,
 	listSeparatorOf,
 	applySetter,
+	refuseLoneDelimiter,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -12902,11 +12903,11 @@ export function objectTypeParameters$with$elements(this: WithMembers, ...args: u
 export function buildTypeParameter<
 	NameSlot extends T.TypeParameter.Config['name'],
 	ConstraintSlot extends T.TypeParameter.Config['constraint'],
-	ValueSlot extends T.TypeParameter.Config['value']
+	DefaultSlot extends T.TypeParameter.Config['default']
 >(
 	config: RefusingConfig<
 		T.TypeParameter.Config,
-		{ name: NameSlot; constraint: ConstraintSlot; value: ValueSlot },
+		{ name: NameSlot; constraint: ConstraintSlot; default: DefaultSlot },
 		T.TypeParameter
 	>
 ): T.TypeParameter.Bound;
@@ -12915,22 +12916,22 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	const _const = strictBooleanStorage(config.const);
 	const _name = config.name;
 	const _constraint = config.constraint;
-	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
 	const node = {
 		$type: TSKindId.TypeParameter as const,
 		_const,
 		_name,
 		_constraint,
-		_value,
+		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		const: objectTypeParameter$const,
 		name: objectTypeParameter$name,
 		constraint: objectTypeParameter$constraint,
-		value: objectTypeParameter$value,
+		default: objectTypeParameter$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12947,7 +12948,7 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 		const: objectTypeParameter$with$const,
 		name: objectTypeParameter$with$name,
 		constraint: objectTypeParameter$with$constraint,
-		value: objectTypeParameter$with$value,
+		default: objectTypeParameter$with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12970,19 +12971,19 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (value?: Admit<T.Constraint>) =>
 				rebuilt(node, handle, () => buildTypeParameter({ ...config, constraint: value }))
 			);
-		case 'value':
+		case 'default':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'default',
+				'_default',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['value']>) =>
-						rebuilt(node, handle, () => buildTypeParameter({ ...config, value: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParameter({ ...config, default: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -13001,9 +13002,9 @@ export function objectTypeParameter$name(this: Held & Readonly<Record<string, un
 export function objectTypeParameter$constraint(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_constraint');
 }
-const objectTypeParameter$value$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
-export function objectTypeParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_value'), objectTypeParameter$value$hops, false);
+const objectTypeParameter$default$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
+export function objectTypeParameter$default(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_default'), objectTypeParameter$default$hops, false);
 }
 export function objectTypeParameter$with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
@@ -13014,8 +13015,8 @@ export function objectTypeParameter$with$name(this: WithMembers, ...args: unknow
 export function objectTypeParameter$with$constraint(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'constraint', args);
 }
-export function objectTypeParameter$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
+export function objectTypeParameter$with$default(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'default', args);
 }
 
 export function buildDefaultType<V extends Admit<T.Type>>(
@@ -14648,7 +14649,7 @@ const buildTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'value', storage: '_value', many: false }
+		{ accessor: 'default', storage: '_default', many: false }
 	]
 };
 export function buildTypeParametersElements<A extends NonEmptyArgs<Admit<T.TypeParameter | T.Identifier>>>(
@@ -25574,10 +25575,7 @@ function _buildOrTypeExpression(
 		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'or_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('or_type_expression', 'leading');
 	const listedLength = storedElements(_types).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
@@ -25744,10 +25742,7 @@ function _buildAndTypeExpression(
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
 	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'and_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('and_type_expression', 'leading');
 	const listedLength = storedElements(_types).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });

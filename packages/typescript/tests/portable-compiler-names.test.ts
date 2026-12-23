@@ -109,6 +109,12 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y33', 'namespace a.default {}\n', 'declaration.module', { name: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
 	['Y33', 'class C implements A.default {}\n', 'declaration.type.class', { implements: [{ $path: 'identifier.qualified', qualifier: 'A', name: 'default' }] }, []],
 	['Y33', 'let a: import("m").x.default;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'x', name: 'default' } }, []],
+	['Y33', 'let a: import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' } }, []],
+	['Y33', 'let a: import("m").class.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'class', name: 'X' } }, []],
+	['Y33', 'let a: import("m").default.x;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'default', name: 'x' } }, []],
+	['Y33', 'let a: import("m").get.set.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'set' }, name: 'X' } }, []],
+	['Y33', 'let a: typeof import("m").get.X;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' } }, []],
+	['Y33', 'let a: import("m").get.X<string>;\n', 'type.expression.call.import', { qualifier: { $path: 'identifier.qualified', qualifier: 'get', name: 'X' }, typeArguments: ['string'] }, []],
 	['C7', '@a\nclass C {}\n', 'attribute', { path: 'a' }, ['arguments', 'expression']],
 	['C7', '@a.b\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'b' } }, ['arguments', 'expression']],
 	['Y33', '@a.default\nclass C {}\n', 'attribute', { path: { $path: 'identifier.qualified', qualifier: 'a', name: 'default' } }, []],
@@ -263,6 +269,11 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 
 	it.each(refused)('%s: %j is refused at parse, as tsc refuses it', (_row, source) => {
 		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
+	});
+
+	it("a type parameter's default is its `default` slot on the direct surface too", () => {
+		const [parameter] = engine.parse('type A<T = U> = T;\n').$query().$descendants.ofType(engine.kinds.TypeParameter) as unknown as Iterable<{ default(): { $render(): string } }>;
+		expect(parameter!.default().$render()).toBe('U');
 	});
 
 	it.each(refusedThoughValid)('%s: %j is refused at parse, though tsc parses it', (_row, source) => {

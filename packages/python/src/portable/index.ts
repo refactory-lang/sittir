@@ -6011,6 +6011,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	227: { start: { privateName: { types: [], kinds: [225] } }, stop: { privateName: { types: [], kinds: [225] } } },
 	228: { callee: { privateName: { types: [], kinds: [225] } } },
 	230: { content: { privateName: { types: [], kinds: [225] } } },
+	233: { types: { privateName: { types: [], kinds: [225] } } },
 	236: { value: { privateName: { types: [], kinds: [225] } } },
 	241: { key: { privateName: { types: [], kinds: [225] } }, value: { privateName: { types: [], kinds: [225] } } },
 	242: { body: { privateName: { types: [], kinds: [225] } } },
@@ -6274,6 +6275,9 @@ declare module '../types.js' {
 	}
 	interface Type {
 		readonly __slotModifiers__?: { readonly content: 'privateName' };
+	}
+	interface UnionType {
+		readonly __slotModifiers__?: { readonly types: 'privateName' };
 	}
 	interface KeywordArgument {
 		readonly __slotModifiers__?: { readonly value: 'privateName' };

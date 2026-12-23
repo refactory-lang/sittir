@@ -4473,20 +4473,25 @@ export interface GenericType {
 
 export interface UnionType {
 	readonly $type: TSKindId.UnionType;
-	readonly _types: TwoOrMoreArray<Type>;
+	readonly _types: TwoOrMoreArray<PrimaryExpression | GenericType | MemberType>;
 	readonly __slotNames__?: {
 		readonly _types: 'types';
 	};
 	readonly __inputHints__?: {
-		readonly types: TwoOrMoreArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
+		readonly types: TwoOrMoreArray<
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
+			| PrimaryExpression
+			| GenericType
+			| MemberType
+		>;
 	};
-	readonly __wrapperHints__?: {
-		readonly types: Type;
+	readonly __refusedWords__?: {
+		readonly types: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly types: SlotHint<TwoOrMoreArray<T.Type>, false, true>;
+		readonly types: SlotHint<TwoOrMoreArray<T.PrimaryExpression | T.GenericType | T.MemberType>, false, true>;
 	};
-	readonly types: () => TwoOrMoreArray<Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType>;
+	readonly types: () => TwoOrMoreArray<PrimaryExpression | GenericType | MemberType>;
 }
 
 export interface ConstrainedType {
@@ -4523,32 +4528,20 @@ export interface ConstrainedType {
 
 export interface MemberType {
 	readonly $type: TSKindId.MemberType;
-	readonly _qualifier: Type;
+	readonly _qualifier: GenericType | MemberType;
 	readonly _name: Identifier;
 	readonly __slotNames__?: {
 		readonly _qualifier: 'qualifier';
 		readonly _name: 'name';
 	};
-	readonly __inputHints__?: {
-		readonly qualifier: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
-	};
-	readonly __wrapperHints__?: {
-		readonly qualifier: Type;
-	};
-	readonly __looseHints__?: {
-		readonly qualifier: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<NonNullable<T.MemberType.Config>['qualifier']>;
+		readonly qualifier: SlotHint<T.GenericType | T.MemberType>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly $listSlots: {
-			readonly qualifier: ListSlotHint<T.UnionType.BuildArgs>;
-		};
 	};
-	readonly qualifier: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
+	readonly qualifier: () => GenericType | MemberType;
 	readonly name: () => Identifier;
 }
 
@@ -8938,22 +8931,10 @@ export namespace UnionType {
 				readonly binaryOperator?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly booleanOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
 				readonly call?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly comparisonOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
 				readonly concatenatedString?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly conditionalExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly constrainedType?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly dictionary?: {
@@ -8974,9 +8955,6 @@ export namespace UnionType {
 				readonly genericType?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
 				readonly list?: {
 					readonly after?: WhitespaceKindId;
 				};
@@ -8986,13 +8964,7 @@ export namespace UnionType {
 				readonly memberType?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly namedExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
 				readonly none?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly notOperator?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly parenthesizedExpression?: {
@@ -9008,9 +8980,6 @@ export namespace UnionType {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly setComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly splatType?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly spreadPattern?: {
@@ -17727,15 +17696,33 @@ export namespace UnionType {
 	export type Loose = LooseFor<TSKindId.UnionType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnionType>;
 	export type BuildArgs =
-		| [...children: TwoOrMoreArgs<Admit<T.Type>>]
-		| [children: ListItems<TwoOrMoreArgs<Admit<T.Type>>>];
+		| [...children: TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>]
+		| [children: ListItems<TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>>];
 	export type LooseArgs =
 		| [
 				...children:
-					| TwoOrMoreArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					| TwoOrMoreArgs<
+							LooseValue<
+								T.PrimaryExpression | T.GenericType | T.MemberType,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap
+							>
+					  >
 					| [T.UnionType.Loose]
 		  ]
-		| [children: ListItems<TwoOrMoreArgs<LooseValue<T.Type, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>>];
+		| [
+				children: ListItems<
+					TwoOrMoreArgs<
+						LooseValue<
+							T.PrimaryExpression | T.GenericType | T.MemberType,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+						>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.UnionType;
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]

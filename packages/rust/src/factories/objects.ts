@@ -66,6 +66,7 @@ import {
 	applySetter,
 	fillsSlot,
 	refuseLostArm,
+	refuseLoneDelimiter,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -15799,10 +15800,7 @@ function _buildTupleTypeElements(
 	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
 	const _item = rejectBareText(elements, 'TupleTypeElements.items', 'a built Type');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_type_elements', 'trailing');
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
@@ -16198,9 +16196,7 @@ function _buildTupleExpressionElements(
 	const _item = rejectBareText(elements, 'TupleExpressionElements.items', 'a built AttributedElement / Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('tuple_expression_elements', 'trailing');
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression_elements', { items: _item });
@@ -22775,18 +22771,18 @@ export function objectOrPatternList$with$elements(this: WithMembers, ...args: un
 }
 
 export function buildOrPatternPrefix<V extends Admit<T.PatternNoTopAlt>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternPrefix, 'patternNoTopAlt'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternPrefix, 'pattern'>>
 ): T.OrPatternPrefix.Bound;
 export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
-	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const _pattern = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { pattern: _pattern });
 	const node = {
 		$type: TSKindId.OrPatternPrefix as const,
-		_pattern_no_top_alt,
+		_pattern,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		patternNoTopAlt: objectOrPatternPrefix$patternNoTopAlt,
+		pattern: objectOrPatternPrefix$pattern,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -22798,7 +22794,7 @@ export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatte
 		[WITH]: buildOrPatternPrefix$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { patternNoTopAlt: objectOrPatternPrefix$with$patternNoTopAlt, [RECEIVER]: node };
+	node.$with = { pattern: objectOrPatternPrefix$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OrPatternPrefix.Bound;
 }
@@ -22806,18 +22802,18 @@ export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatte
 function buildOrPatternPrefix$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'patternNoTopAlt':
+		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.PatternNoTopAlt>>) =>
 				rebuilt(node, handle, () => buildOrPatternPrefix(value))
 			);
 	}
 	throw new Error(`or_pattern_prefix has no $with.${setter}`);
 }
-export function objectOrPatternPrefix$patternNoTopAlt(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern_no_top_alt');
+export function objectOrPatternPrefix$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern');
 }
-export function objectOrPatternPrefix$with$patternNoTopAlt(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'patternNoTopAlt', args);
+export function objectOrPatternPrefix$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'pattern', args);
 }
 
 export function buildArrayTypeSemi<
@@ -22966,10 +22962,7 @@ function _buildTuplePatternElements(
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	const listedLength = storedElements(_item).length;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });

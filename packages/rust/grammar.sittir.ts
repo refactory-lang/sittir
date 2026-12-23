@@ -289,7 +289,10 @@ const WHERE_BINDER_GAP = [
 	{ text: "fn f() where for<'a> F: Fn(&'a u8) {}\n", form: [{ symbol: 'higher_ranked_trait_bound' }, { symbol: 'trait_bounds' }], kind: 'where_predicate', meaning: BINDERS_MEANING }
 ] as const;
 
-const WHERE_FUNCTION_TYPE_WITNESSES = [{ text: 'fn f() where fn(u8): Copy {}\n', form: [{ symbol: 'function_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' }] as const;
+const WHERE_ANY_TYPE_WITNESSES = [
+	{ text: 'fn f() where fn(u8): Copy {}\n', form: [{ symbol: 'function_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' },
+	{ text: 'fn f<T>() where dyn A: Copy {}\n', form: [{ symbol: 'dynamic_type' }, { symbol: 'trait_bounds' }], kind: 'where_predicate' }
+] as const;
 
 const PRIMITIVE_TYPE_NAME_MISREAD = [
 	{ text: '#[self(i32)]\nfn f() {}\n', form: ['i32'], kind: 'identifier', read: 'primitive_type' }
@@ -768,7 +771,6 @@ export default grammar(enrich(base), wire({
 
 		function_type: { 0: variant('trait_form'), 1: variant('fn_form') },
 		where_predicate: { 0: variant('lifetime'), 1: variant('type_bound', { default: true }) },
-		where_predicate_type_bound: { 'left:': narrow.except(match('lifetime')) },
 
 		gen_block: {
 			2: field('body')
@@ -967,7 +969,7 @@ export default grammar(enrich(base), wire({
 				-2,
 				choice(
 					variant('list', seq(optional(field('leading_vert', '|')), field('elements', alias($._or_pattern_elements, $.or_pattern_elements)))),
-					variant('prefix', seq('|', $._pattern_no_top_alt))
+					variant('prefix', seq('|', field('pattern', $._pattern_no_top_alt)))
 				)
 			)
 		),
@@ -1063,12 +1065,12 @@ export default grammar(enrich(base), wire({
 		where_predicate: reauthored(
 			[
 				['semantic-gap', WHERE_BINDER_GAP],
-				['rejects-valid-syntax', WHERE_FUNCTION_TYPE_WITNESSES]
+				['rejects-valid-syntax', WHERE_ANY_TYPE_WITNESSES]
 			],
 			($, original) =>
 				choice(
 					seq(field('left', $.lifetime), original.members[1]),
-					seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), ...replace(original, 'left:/8', $.function_type).members)
+					seq(optional(prec.dynamic(1, seq('for', field('type_parameters', $.type_parameters)))), field('left', $._type), original.members[1])
 				)
 		),
 

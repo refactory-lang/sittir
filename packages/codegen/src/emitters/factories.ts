@@ -3050,6 +3050,12 @@ export function listOptionKeys(surface: {
 	];
 }
 
+export function loneItemDelimiter(list: AssembledList): { readonly dropped: (items: string, delimiter: string) => string; readonly refusal: string } | undefined {
+	const side = list.singleElementNeedsTrailing ? 'trailing' : list.singleElementNeedsLeading ? 'leading' : undefined;
+	if (side === undefined) return undefined;
+	return { dropped: (items, delimiter) => `${items}.length === 1 && ${delimiter} === Delimiter.None`, refusal: `refuseLoneDelimiter(${asciiJson(list.kind)}, ${asciiJson(side)})` };
+}
+
 const LIST_OPTION_STORAGE_TYPE: Readonly<Record<string, string>> = { separator: 'number', delimiter: 'Delimiter' };
 
 export function listOptionStorageSignatures(surface: Parameters<typeof listOptionKeys>[0]): readonly PropertySignature[] {
@@ -3809,26 +3815,24 @@ function emitSeparatedListFactory(
 		}
 		sideHead.push('  const _separator = options.separator;');
 	}
-	const loneSide = nodeStorage.singleElementNeedsTrailing ? 'trailing' : nodeStorage.singleElementNeedsLeading ? 'leading' : undefined;
+	const lone = loneItemDelimiter(nodeStorage);
 	if (hasDelimiterOption) {
 		sideHead.push('  const _delimiter = options.delimiter;');
 	}
 	lines.push(...contentHead, ...sideHead);
-	if (loneSide !== undefined) {
-		lines.push(`  if (elements.length === 1 && _delimiter === Delimiter.None) throw new Error('${node.kind}: one element always spells its ${loneSide} separator, so its delimiter is never None');`);
-	}
+	if (lone !== undefined) lines.push(`  if (${lone.dropped('elements', '_delimiter')}) ${lone.refusal};`);
 
 	const plan = seatPlanOf(node, nodeMap, kindEntries);
 	{
 		const kindMembers = objectMembersOf(node.typeName);
 		const view = listSelfViewParts(plan.viewPlan!, { key: contentStorageKey }, contentAccessorName, 'factory', fn, kindMembers);
 		const impl = hasOptions ? `_${fn}` : fn;
-		const copies = backend === 'records' && canonical !== undefined && hasOptions && loneSide === undefined;
+		const copies = backend === 'records' && canonical !== undefined && hasOptions && lone === undefined;
 		const optionsSet = (option: string): Pick<SetterEntry, 'body' | 'reads'> =>
 			copies
 				? { body: `${impl}$set(node, ${asciiJson(option)}, { ${option}: v })`, reads: [] }
 				: { body: backend === 'records' ? `${impl}$patch(node, elements, { ...options, ${option}: v })` : `${fn}({ ...options, ${option}: v }, ...elements)`, reads: ['elements', 'options'] };
-		const carriedOf = (items: string): string => (loneSide !== undefined ? `(${items}.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options)` : 'options');
+		const carriedOf = (items: string): string => (lone === undefined ? 'options' : `(${lone.dropped(items, 'options.delimiter')} ? { ...options, delimiter: undefined } : options)`);
 		const contentSetOf = (items: string): string =>
 			copies
 				? `${impl}$set(node, ${asciiJson(contentAccessorName)}, ${items})`
@@ -4253,7 +4257,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'WidenSlots', 'RefusedWordsAt'];

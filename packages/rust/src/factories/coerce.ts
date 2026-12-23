@@ -2354,20 +2354,7 @@ const _K56: readonly string[] = [
 const _K57: readonly string[] = ['qualified_identifier', 'generic_type'];
 const _K58: readonly string[] = ['self_module', 'super', 'crate'];
 const _K59: readonly string[] = ['visibility_modifier_pub_scope_in_path'];
-const _K60: readonly string[] = ['identifier', 'primitive_type'];
-const _K61: readonly string[] = [
-	'qualified_identifier',
-	'generic_type',
-	'reference_type',
-	'pointer_type_const',
-	'pointer_type_mut',
-	'tuple_type',
-	'array_type_semi',
-	'array_type_list',
-	'function_type_trait_form',
-	'function_type_fn_form'
-];
-const _K62: readonly string[] = [
+const _K60: readonly string[] = [
 	'unsafe_block',
 	'async_block',
 	'gen_block',
@@ -2380,13 +2367,13 @@ const _K62: readonly string[] = [
 	'for_expression',
 	'const_block'
 ];
-const _K63: readonly string[] = [
+const _K61: readonly string[] = [
 	'non_special_token',
 	'delim_token_tree_paren',
 	'delim_token_tree_bracket',
 	'delim_token_tree_brace'
 ];
-const _K64: readonly string[] = [
+const _K62: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
 	'float_literal',
@@ -2395,7 +2382,7 @@ const _K64: readonly string[] = [
 	'crate',
 	'identifier'
 ];
-const _K65: readonly string[] = [
+const _K63: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2410,16 +2397,16 @@ const _K65: readonly string[] = [
 	'negative_literal',
 	'qualified_identifier'
 ];
-const _K66: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
-const _K67: readonly string[] = ['qualified_identifier', 'generic_type', 'function_type_trait_form', 'bounded_type'];
-const _K68: readonly string[] = [
+const _K64: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
+const _K65: readonly string[] = ['qualified_identifier', 'generic_type', 'function_type_trait_form', 'bounded_type'];
+const _K66: readonly string[] = [
 	'char_literal_empty',
 	'boolean_literal',
 	'float_literal',
 	'identifier',
 	'wildcard_pattern'
 ];
-const _K69: readonly string[] = [
+const _K67: readonly string[] = [
 	'string_literal',
 	'raw_string_literal',
 	'char_literal_escaped_simple',
@@ -2451,8 +2438,8 @@ const _K69: readonly string[] = [
 	'macro_pattern',
 	'parenthesized_pattern'
 ];
-const _K70: readonly string[] = ['leadingVert'];
-const _K71: readonly string[] = [
+const _K68: readonly string[] = ['leadingVert'];
+const _K69: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2480,7 +2467,7 @@ const _K71: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K72: readonly string[] = [
+const _K70: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2508,8 +2495,8 @@ const _K72: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K73: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
-const _K74: readonly string[] = [
+const _K71: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
+const _K72: readonly string[] = [
 	'paren_token_tree_macro',
 	'bracket_token_tree_macro',
 	'brace_token_tree_macro',
@@ -2519,13 +2506,13 @@ const _K74: readonly string[] = [
 	'token_repetition_pattern',
 	'token_binding_pattern'
 ];
-const _K75: readonly string[] = [
+const _K73: readonly string[] = [
 	'qualified_identifier',
 	'bracketed_type',
 	'generic_type_with_turbofish',
 	'generic_type'
 ];
-const _K76: readonly string[] = ['identifier', 'super'];
+const _K74: readonly string[] = ['identifier', 'super'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['mut', "is this slot's keyword"],
 	['self', "is this slot's keyword"],
@@ -2745,60 +2732,6 @@ const _S5: ReadonlyMap<string, string> = new Map([
 	['yield', 'is a reserved word']
 ]);
 const _S6: ReadonlyMap<string, string> = new Map([
-	['as', 'is a reserved word'],
-	['break', 'is a reserved word'],
-	['const', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['crate', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['enum', 'is a reserved word'],
-	['extern', 'is a reserved word'],
-	['false', 'is a reserved word'],
-	['fn', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['impl', 'is a reserved word'],
-	['in', 'is a reserved word'],
-	['let', 'is a reserved word'],
-	['loop', 'is a reserved word'],
-	['match', 'is a reserved word'],
-	['mod', 'is a reserved word'],
-	['move', 'is a reserved word'],
-	['mut', 'is a reserved word'],
-	['pub', 'is a reserved word'],
-	['ref', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['self', 'is a reserved word'],
-	['static', 'is a reserved word'],
-	['struct', 'is a reserved word'],
-	['super', 'is a reserved word'],
-	['trait', 'is a reserved word'],
-	['true', 'is a reserved word'],
-	['type', 'is a reserved word'],
-	['unsafe', 'is a reserved word'],
-	['use', 'is a reserved word'],
-	['where', 'is a reserved word'],
-	['while', 'is a reserved word'],
-	['yield', 'is a reserved word'],
-	['u8', "is this slot's keyword"],
-	['i8', "is this slot's keyword"],
-	['u16', "is this slot's keyword"],
-	['i16', "is this slot's keyword"],
-	['u32', "is this slot's keyword"],
-	['i32', "is this slot's keyword"],
-	['u64', "is this slot's keyword"],
-	['i64', "is this slot's keyword"],
-	['u128', "is this slot's keyword"],
-	['i128', "is this slot's keyword"],
-	['isize', "is this slot's keyword"],
-	['usize', "is this slot's keyword"],
-	['f32', "is this slot's keyword"],
-	['f64', "is this slot's keyword"],
-	['bool', "is this slot's keyword"],
-	['str', "is this slot's keyword"],
-	['char', "is this slot's keyword"]
-]);
-const _S7: ReadonlyMap<string, string> = new Map([
 	['as', 'is a reserved word'],
 	['break', 'is a reserved word'],
 	['const', 'is a reserved word'],
@@ -10698,99 +10631,11 @@ export function resolveWherePredicateTypeBound_typeParameters(
 export function resolveWherePredicateTypeBound_bounded(
 	value: T.WherePredicateTypeBound.LooseConfig['bounded']
 ): Admit<T.WherePredicateTypeBound['_bounded']> {
-	return _keywordOr(
-		value,
-		[
-			['u8', TSKindId.U8Keyword] as const,
-			['i8', TSKindId.I8Keyword] as const,
-			['u16', TSKindId.U16Keyword] as const,
-			['i16', TSKindId.I16Keyword] as const,
-			['u32', TSKindId.U32Keyword] as const,
-			['i32', TSKindId.I32Keyword] as const,
-			['u64', TSKindId.U64Keyword] as const,
-			['i64', TSKindId.I64Keyword] as const,
-			['u128', TSKindId.U128Keyword] as const,
-			['i128', TSKindId.I128Keyword] as const,
-			['isize', TSKindId.IsizeKeyword] as const,
-			['usize', TSKindId.UsizeKeyword] as const,
-			['f32', TSKindId.F32Keyword] as const,
-			['f64', TSKindId.F64Keyword] as const,
-			['bool', TSKindId.BoolKeyword] as const,
-			['str', TSKindId.StrKeyword] as const,
-			['char', TSKindId.CharKeyword] as const
-		],
-		() =>
-			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					value,
-					[
-						TSKindId.U8Keyword,
-						TSKindId.I8Keyword,
-						TSKindId.U16Keyword,
-						TSKindId.I16Keyword,
-						TSKindId.U32Keyword,
-						TSKindId.I32Keyword,
-						TSKindId.U64Keyword,
-						TSKindId.I64Keyword,
-						TSKindId.U128Keyword,
-						TSKindId.I128Keyword,
-						TSKindId.IsizeKeyword,
-						TSKindId.UsizeKeyword,
-						TSKindId.F32Keyword,
-						TSKindId.F64Keyword,
-						TSKindId.BoolKeyword,
-						TSKindId.StrKeyword,
-						TSKindId.CharKeyword
-					],
-					() =>
-						_resolveOne<
-							| T.Identifier
-							| T.ScopedTypeIdentifier
-							| T.GenericType
-							| T.ReferenceType
-							| T.PointerType
-							| T.TupleType
-							| T.ArrayType
-							| T.FunctionType
-							| TSKindId.U8Keyword
-							| TSKindId.I8Keyword
-							| TSKindId.U16Keyword
-							| TSKindId.I16Keyword
-							| TSKindId.U32Keyword
-							| TSKindId.I32Keyword
-							| TSKindId.U64Keyword
-							| TSKindId.I64Keyword
-							| TSKindId.U128Keyword
-							| TSKindId.I128Keyword
-							| TSKindId.IsizeKeyword
-							| TSKindId.UsizeKeyword
-							| TSKindId.F32Keyword
-							| TSKindId.F64Keyword
-							| TSKindId.BoolKeyword
-							| TSKindId.StrKeyword
-							| TSKindId.CharKeyword
-						>(value, _K60, _K61, undefined, _S6, 'WherePredicateTypeBound.bounded')
-				),
-				[
-					['u8', TSKindId.U8Keyword] as const,
-					['i8', TSKindId.I8Keyword] as const,
-					['u16', TSKindId.U16Keyword] as const,
-					['i16', TSKindId.I16Keyword] as const,
-					['u32', TSKindId.U32Keyword] as const,
-					['i32', TSKindId.I32Keyword] as const,
-					['u64', TSKindId.U64Keyword] as const,
-					['i64', TSKindId.I64Keyword] as const,
-					['u128', TSKindId.U128Keyword] as const,
-					['i128', TSKindId.I128Keyword] as const,
-					['isize', TSKindId.IsizeKeyword] as const,
-					['usize', TSKindId.UsizeKeyword] as const,
-					['f32', TSKindId.F32Keyword] as const,
-					['f64', TSKindId.F64Keyword] as const,
-					['bool', TSKindId.BoolKeyword] as const,
-					['str', TSKindId.StrKeyword] as const,
-					['char', TSKindId.CharKeyword] as const
-				]
-			)
+	return coerceMixedEnumStorage(
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Type>(value, _K14, _K15, undefined, _S2, 'WherePredicateTypeBound.bounded')
+		),
+		[]
 	);
 }
 
@@ -11295,7 +11140,7 @@ export function resolveMatchArmBlockEnding_body(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-	>(value, _K2, _K62);
+	>(value, _K2, _K60);
 }
 
 export function coerceToMatchArmBlockEnding<const I extends T.MatchArmBlockEnding.Loose>(
@@ -11474,7 +11319,7 @@ export function coerceToDelimTokenTreeParen(
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K63)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeParen>)
@@ -11493,7 +11338,7 @@ export function coerceToDelimTokenTreeBracket(
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K63)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBracket>)
@@ -11512,7 +11357,7 @@ export function coerceToDelimTokenTreeBrace(
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K63)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K61)
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBrace>)
@@ -11721,7 +11566,7 @@ export function resolveRangePatternUpperBounded_end(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S4, 'RangePatternUpperBounded.end')
+					>(value, _K62, _K63, undefined, _S4, 'RangePatternUpperBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11754,7 +11599,7 @@ export function resolveRangePatternBounded_start(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S4, 'RangePatternBounded.start')
+					>(value, _K62, _K63, undefined, _S4, 'RangePatternBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11781,7 +11626,7 @@ export function resolveRangePatternBounded_end(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S4, 'RangePatternBounded.end')
+					>(value, _K62, _K63, undefined, _S4, 'RangePatternBounded.end')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11815,7 +11660,7 @@ export function resolveRangePatternLowerBounded_start(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
 						T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
-					>(value, _K64, _K65, undefined, _S4, 'RangePatternLowerBounded.start')
+					>(value, _K62, _K63, undefined, _S4, 'RangePatternLowerBounded.start')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -11856,8 +11701,8 @@ export function coerceToRangePatternLowerBounded(
 								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
-								_K64,
-								_K65,
+								_K62,
+								_K63,
 								undefined,
 								_S4,
 								'RangePatternLowerBounded.start'
@@ -12292,7 +12137,7 @@ export function coerceToMatchBlockArms(...input: T.MatchBlockArms.LooseArgs): Re
 		return input[0] as unknown as ReturnType<typeof F.buildMatchBlockArms>;
 	const _elems = restItems(input, 'arms');
 	return F.buildMatchBlockArms(
-		...(_resolveMany<T.MatchArm | T.LastMatchArm>(_elems, _K2, _K66) as unknown as Parameters<
+		...(_resolveMany<T.MatchArm | T.LastMatchArm>(_elems, _K2, _K64) as unknown as Parameters<
 			typeof F.buildMatchBlockArms
 		>)
 	);
@@ -12304,7 +12149,7 @@ export function resolveParenthesizedTraitBound_type(
 	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>(
 		value,
 		_K19,
-		_K67,
+		_K65,
 		undefined,
 		_S2,
 		'ParenthesizedTraitBound.type'
@@ -12325,7 +12170,7 @@ export function coerceToParenthesizedTraitBound(
 		_resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTraitForm | T.BoundedType>(
 			configFieldOr(input, 'type', () => input, TSKindId.ParenthesizedTraitBound),
 			_K19,
-			_K67,
+			_K65,
 			undefined,
 			_S2,
 			'ParenthesizedTraitBound.type'
@@ -12344,8 +12189,8 @@ export function resolveParenthesizedPattern_pattern(
 		_resolveKindEnum(value, [], () =>
 			_resolveOne<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>(
 				value,
-				_K68,
-				_K69,
+				_K66,
+				_K67,
 				undefined,
 				_S2,
 				'ParenthesizedPattern.pattern'
@@ -12376,8 +12221,8 @@ export function coerceToParenthesizedPattern(
 				() =>
 					_resolveOne<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
-						_K68,
-						_K69,
+						_K66,
+						_K67,
 						undefined,
 						_S2,
 						'ParenthesizedPattern.pattern'
@@ -12407,7 +12252,7 @@ export function coerceToOrPatternList(
 	input: T.OrPatternList.Loose,
 	options?: T.OrPatternList.Options
 ): ReturnType<typeof F.buildOrPatternList> {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K70)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K68)) {
 		const _own0 = (input as Record<string, unknown>)['leadingVert'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['leadingVert'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -12421,23 +12266,23 @@ export function coerceToOrPatternList(
 	if (isNodeOfKind(input, TSKindId.OrPatternList) && options !== undefined)
 		throw new TypeError('OrPatternList: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.OrPatternList)) return input as unknown as ReturnType<typeof F.buildOrPatternList>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K70))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K68))
 		currentHandle()?.admit?.(TSKindId.OrPatternList, [input], undefined, true);
 	return F.buildOrPatternList(
 		_resolveOneBranch<T.OrPatternElements>(
-			configFieldOr(input, 'elements', () => input, TSKindId.OrPatternList, _K70),
+			configFieldOr(input, 'elements', () => input, TSKindId.OrPatternList, _K68),
 			'or_pattern_elements'
 		),
 		options
 	);
 }
 
-export function resolveOrPatternPrefix_patternNoTopAlt(
-	value: T.OrPatternPrefix.LooseConfig['patternNoTopAlt']
-): Admit<T.OrPatternPrefix['_pattern_no_top_alt']> {
+export function resolveOrPatternPrefix_pattern(
+	value: T.OrPatternPrefix.LooseConfig['pattern']
+): Admit<T.OrPatternPrefix['_pattern']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.PatternNoTopAlt>(value, _K24, _K28, undefined, _S2, 'OrPatternPrefix.patternNoTopAlt')
+			_resolveOne<T.PatternNoTopAlt>(value, _K24, _K28, undefined, _S2, 'OrPatternPrefix.pattern')
 		),
 		[]
 	);
@@ -12447,28 +12292,28 @@ export function coerceToOrPatternPrefix<const I extends T.OrPatternPrefix.Loose>
 	input: RefusingInput<
 		I,
 		| T.OrPatternPrefix.Loose
-		| RefusedWordsAt<T.OrPatternPrefix, 'patternNoTopAlt'>
-		| ShadowedTextsAt<T.OrPatternPrefix, 'patternNoTopAlt'>
+		| RefusedWordsAt<T.OrPatternPrefix, 'pattern'>
+		| ShadowedTextsAt<T.OrPatternPrefix, 'pattern'>
 	>
 ): ReturnType<typeof F.buildOrPatternPrefix>;
 export function coerceToOrPatternPrefix(input: T.OrPatternPrefix.Loose): ReturnType<typeof F.buildOrPatternPrefix> {
 	if (isNodeOfKind(input, TSKindId.OrPatternPrefix))
 		return input as unknown as ReturnType<typeof F.buildOrPatternPrefix>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'patternNoTopAlt', TSKindId.OrPatternPrefix))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.OrPatternPrefix))
 		currentHandle()?.admit?.(TSKindId.OrPatternPrefix, [input], undefined, true);
 	return F.buildOrPatternPrefix(
 		coerceMixedEnumStorage(
 			_resolveKindEnum(
-				configFieldOr(input, 'patternNoTopAlt', () => input, TSKindId.OrPatternPrefix),
+				configFieldOr(input, 'pattern', () => input, TSKindId.OrPatternPrefix),
 				[],
 				() =>
 					_resolveOne<T.PatternNoTopAlt>(
-						configFieldOr(input, 'patternNoTopAlt', () => input, TSKindId.OrPatternPrefix),
+						configFieldOr(input, 'pattern', () => input, TSKindId.OrPatternPrefix),
 						_K24,
 						_K28,
 						undefined,
 						_S2,
-						'OrPatternPrefix.patternNoTopAlt'
+						'OrPatternPrefix.pattern'
 					)
 			),
 			[]
@@ -12844,7 +12689,7 @@ export function coerceToTraitInterfaceDeclarationBody(
 					| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
 					| T.MethodDeclaration
 					| T.SignatureMethodDeclaration
-				>(_v, _K0, _K71)
+				>(_v, _K0, _K69)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildTraitInterfaceDeclarationBody>)
@@ -12865,7 +12710,7 @@ export function coerceToExtensionDeclarationBody(
 	return F.buildExtensionDeclarationBody(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(_v, _K0, _K72)
+				_resolveMany<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(_v, _K0, _K70)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildExtensionDeclarationBody>)
@@ -12918,7 +12763,7 @@ export function resolveAttributedParameterReceiver_attributeItem(
 export function resolveAttributedParameterReceiver_content(
 	value: T.AttributedParameterReceiver.LooseConfig['content']
 ): Admit<T.AttributedParameterReceiver['_content']> {
-	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K73);
+	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K71);
 }
 
 export function coerceToAttributedParameterReceiver<const I extends T.AttributedParameterReceiver.Loose>(
@@ -13042,7 +12887,7 @@ export function coerceToParenTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildParenTokenTreeMacro>)
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildParenTokenTreeMacro>)
 	);
 }
 
@@ -13064,7 +12909,7 @@ export function coerceToBracketTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildBracketTokenTreeMacro>)
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBracketTokenTreeMacro>)
 	);
 }
 
@@ -13086,7 +12931,7 @@ export function coerceToBraceTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildBraceTokenTreeMacro>)
+		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBraceTokenTreeMacro>)
 	);
 }
 
@@ -13112,7 +12957,7 @@ export function resolveQualifiedIdentifier_qualifier(
 						| T.BracketedType
 						| T.GenericTypeWithTurbofish
 						| T.GenericType
-					>(value, _K8, _K75, undefined, _S4, 'QualifiedIdentifier.qualifier')
+					>(value, _K8, _K73, undefined, _S4, 'QualifiedIdentifier.qualifier')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -13125,7 +12970,7 @@ export function resolveQualifiedIdentifier_name(
 	return _keywordOr(value, [['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Super], () =>
-				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S7, 'QualifiedIdentifier.name')
+				_resolveOne<T.Identifier | TSKindId.Super>(value, _K74, _K2, undefined, _S6, 'QualifiedIdentifier.name')
 			),
 			[['super', TSKindId.Super] as const]
 		)
@@ -14351,7 +14196,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		parenthesized_trait_bound: ['type'],
 		parenthesized_pattern: ['pattern'],
 		or_pattern_list: ['leadingVert', 'elements'],
-		or_pattern_prefix: ['patternNoTopAlt'],
+		or_pattern_prefix: ['pattern'],
 		array_type_semi: ['element', 'length'],
 		array_type_list: ['element'],
 		tuple_pattern_elements: ['items'],

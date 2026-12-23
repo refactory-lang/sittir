@@ -1,6 +1,7 @@
 {
-	"grammarHash": "db291e68bce3fdea35439a366285c87eeb12be6ddc8a2b03c5d6f291904589d3",
+	"grammarHash": "40ec86d306081fd6c8c5083d9a995b04fef49e6987f6ffe58d68f569e807bd8a",
 	"resolutions": [
+		{"resolution":{"kind":"AddConflict","symbols":["binary_operator","union_type"]},"step":"default","sourceChains":[["binary_operator"],["union_type"]],"conflict":{"symbolSequence":["pattern","':'","primary_expression","'|'","primary_expression"],"lookahead":"':'","interpretations":["union_type_repeat1","binary_operator"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["except_clause_exception_as","except_clause_exception_list"]},"step":"default","sourceChains":[["except_clause_exception_as","except_clause_exception","except_clause"],["except_clause_exception_list","except_clause_exception","except_clause"]],"conflict":{"symbolSequence":["'try'","':'","suite_inline","'except'","expression"],"lookahead":"':'","interpretations":["except_clause_exception_as","except_clause_exception_list"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["expression_statement","expression_statement_tuple"]},"step":"default","sourceChains":[["expression_statement"],["expression_statement_tuple","expression_statement"]],"conflict":{"symbolSequence":["expression"],"lookahead":"';'","interpretations":["expression_statement","expression_statement_tuple"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["list_pattern","list"]},"step":"upstream-declared","sourceChains":[["list_pattern"],["list"]],"conflict":{"symbolSequence":["'['","']'"],"lookahead":"','","interpretations":["list_pattern","list"]}},
@@ -15,7 +16,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["with_item","_tuple_elements"]},"step":"default","sourceChains":[["with_item"],["_tuple_elements"]],"conflict":{"symbolSequence":["'with'","'('","expression"],"lookahead":"','","interpretations":["with_item","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements","_tuple_elements"]}}
 	],
 	"bound": {
-		"grammarHash": "10775d460348ae8b6b521407d118c084395c2a7488d4ffa522eaa51233f95b4b",
+		"grammarHash": "8e357ebc74ae9e0ae6ff753679126a6e43b5e339661251804c63df39de141ec6",
 		"resolutions": []
 	}
 }

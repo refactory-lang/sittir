@@ -9921,7 +9921,9 @@
       "container": {
         "slot": "types",
         "kinds": [
-          "type"
+          "primary_expression",
+          "generic_type",
+          "member_type"
         ],
         "terminals": [],
         "list": true

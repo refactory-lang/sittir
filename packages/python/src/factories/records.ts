@@ -40,6 +40,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	applySetter,
+	refuseLoneDelimiter,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -5094,10 +5095,7 @@ function _buildExpressionList(
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
 	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('expression_list', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -5119,10 +5117,7 @@ function _buildExpressionList$patch(
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
 	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'expression_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('expression_list', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -8868,16 +8863,18 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`generic_type has no $with.${setter}`);
 }
 
-export function buildUnionType<A extends TwoOrMoreArgs<Admit<T.Type>>>(
-	...children: A & RefuseUndeclared<A>
+export function buildUnionType<A extends TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.UnionType, 'types'>>
 ): T.UnionType.Bound;
-export function buildUnionType<V extends ListItems<TwoOrMoreArgs<Admit<T.Type>>>>(
-	children: V & RefuseUndeclared<V>
-): T.UnionType.Bound;
+export function buildUnionType<
+	V extends ListItems<TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>>
+>(children: V & RefuseUndeclared<V, RefusedWordsAt<T.UnionType, 'types'>>): T.UnionType.Bound;
 export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
-	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<
+		Admit<T.PrimaryExpression | T.GenericType | T.MemberType>
+	>;
 	currentHandle()?.admit?.(TSKindId.UnionType, children);
-	const _types = rejectBareText(children, 'UnionType.types', 'a built Type');
+	const _types = rejectBareText(children, 'UnionType.types', 'a built PrimaryExpression / GenericType / MemberType');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_type', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -8891,9 +8888,11 @@ export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
 }
 
 function buildUnionType$patch(source: object, ...args: unknown[]): T.UnionType.Bound {
-	const children = restItems(args) as unknown as TwoOrMoreArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as TwoOrMoreArgs<
+		Admit<T.PrimaryExpression | T.GenericType | T.MemberType>
+	>;
 	currentHandle()?.admit?.(TSKindId.UnionType, children);
-	const _types = rejectBareText(children, 'UnionType.types', 'a built Type');
+	const _types = rejectBareText(children, 'UnionType.types', 'a built PrimaryExpression / GenericType / MemberType');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'union_type', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -8909,22 +8908,8 @@ function withUnionType(node: object, setter: string, args: readonly unknown[]): 
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return hoistedWith(
-				node,
-				'types',
-				'_types',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Type>>) =>
-						rebuilt(node, handle, () => buildUnionType$patch(node, ...restItems(vs)))
-					),
-				undefined,
-				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildType(v), TSKindId.Type)),
-				TSKindId.Type
+			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>) =>
+				rebuilt(node, handle, () => buildUnionType$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`union_type has no $with.${setter}`);
@@ -9193,7 +9178,7 @@ export function buildMemberType<
 ): T.MemberType.Bound;
 export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
-	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
+	const _qualifier = config.qualifier;
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
@@ -9210,7 +9195,7 @@ export function buildMemberType(config: T.MemberType.Config): T.MemberType.Bound
 
 function buildMemberType$patch(source: object, config: T.MemberType.Config): T.MemberType.Bound {
 	currentHandle()?.admit?.(TSKindId.MemberType, [config]);
-	const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
+	const _qualifier = config.qualifier;
 	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'member_type', { qualifier: _qualifier, name: _name });
@@ -9239,7 +9224,7 @@ function buildMemberType$set(
 	switch (slot) {
 		case 'qualifier': {
 			const config = input;
-			const _qualifier = wrapHoisted(config.qualifier, (v: never) => buildType(v), TSKindId.Type);
+			const _qualifier = config.qualifier;
 			return setSlot(
 				source,
 				TSKindId.MemberType as const,
@@ -9267,88 +9252,8 @@ function withMemberType(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'qualifier':
-			return hoistedWith(
-				node,
-				'qualifier',
-				'_qualifier',
-				'content',
-				false,
-				{
-					kind: TSKindId.UnionType as const,
-					optional: false,
-					make: buildUnionType,
-					forms: [
-						TSKindId.LambdaExpression,
-						TSKindId.ComparisonOperator,
-						TSKindId.NotOperator,
-						TSKindId.BooleanOperator,
-						TSKindId.SpreadPattern,
-						TSKindId.Await,
-						TSKindId.BinaryOperator,
-						TSKindId.Identifier,
-						TSKindId.String,
-						TSKindId.ConcatenatedString,
-						TSKindId.IntegerHexLong,
-						TSKindId.IntegerHexPlain,
-						TSKindId.IntegerOctalLong,
-						TSKindId.IntegerOctalPlain,
-						TSKindId.IntegerBinaryLong,
-						TSKindId.IntegerBinaryPlain,
-						TSKindId.IntegerLegacyOctalLong,
-						TSKindId.IntegerLegacyOctalPlain,
-						TSKindId.IntegerDecimalLong,
-						TSKindId.IntegerDecimalImaginary,
-						TSKindId.IntegerDecimalPlain,
-						TSKindId.FloatPoint,
-						TSKindId.FloatLeadingPoint,
-						TSKindId.FloatScientific,
-						TSKindId.True,
-						TSKindId.False,
-						TSKindId.None,
-						TSKindId.UnaryOperator,
-						TSKindId.Attribute,
-						TSKindId.Subscript,
-						TSKindId.Call,
-						TSKindId.List,
-						TSKindId.ListComprehension,
-						TSKindId.Dictionary,
-						TSKindId.DictionaryComprehension,
-						TSKindId.Set,
-						TSKindId.SetComprehension,
-						TSKindId.Tuple,
-						TSKindId.ParenthesizedExpression,
-						TSKindId.GeneratorExpression,
-						TSKindId.Ellipsis,
-						TSKindId.ConditionalExpression,
-						TSKindId.NamedExpression,
-						TSKindId.SplatType,
-						TSKindId.GenericType,
-						TSKindId.ConstrainedType,
-						TSKindId.MemberType
-					],
-					units: [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.Ellipsis]
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.MemberType.Config>['qualifier']>) =>
-								rebuilt(node, handle, () => buildMemberType$set(node, 'qualifier', { qualifier: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.MemberType.Config>['qualifier']>) =>
-										buildMemberType$set(node, 'qualifier', { qualifier: value }))(
-										(list === undefined ? undefined : buildType(list)) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.MemberType.Config>['qualifier']>) =>
-						rebuilt(node, handle, () => buildMemberType$set(node, 'qualifier', { qualifier: value }))
-					),
-				undefined,
-				TSKindId.Type
+			return applySetter(args, (value: Admit<T.GenericType | T.MemberType>) =>
+				rebuilt(node, handle, () => buildMemberType$set(node, 'qualifier', { qualifier: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -13552,10 +13457,7 @@ function _buildTuplePatternElements(
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13577,10 +13479,7 @@ function _buildTuplePatternElements$patch(
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13689,8 +13588,7 @@ function _buildTupleElements(
 		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13716,8 +13614,7 @@ function _buildTupleElements$patch(
 		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('tuple_elements: one element always spells its trailing separator, so its delimiter is never None');
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13822,9 +13719,7 @@ function _buildCaseTuplePatternElements(
 	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'case_tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('case_tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -13847,9 +13742,7 @@ function _buildCaseTuplePatternElements$patch(
 	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'case_tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('case_tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -21115,10 +21008,7 @@ function _buildBareTuplePattern(
 		'a built Pattern / CasePattern / SpreadPattern'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('bare_tuple_pattern', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);
@@ -21144,10 +21034,7 @@ function _buildBareTuplePattern$patch(
 		'a built Pattern / CasePattern / SpreadPattern'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('bare_tuple_pattern', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
 	const arena = engineArenaOf(handle);

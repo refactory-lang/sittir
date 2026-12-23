@@ -37980,37 +37980,31 @@
                       "$type": 233,
                       "_types": [
                         {
-                          "$type": 230,
-                          "_content": {
-                            "$type": 232,
-                            "_type": {
-                              "$text": "A",
-                              "$type": 1
-                            },
-                            "_type_parameter": {
-                              "$type": 180,
-                              "_types": {
-                                "$type": 267,
-                                "_delimiter": 0,
-                                "_item": [
-                                  {
-                                    "$type": 230,
-                                    "_content": {
-                                      "$text": "T",
-                                      "$type": 1
-                                    }
+                          "$type": 232,
+                          "_type": {
+                            "$text": "A",
+                            "$type": 1
+                          },
+                          "_type_parameter": {
+                            "$type": 180,
+                            "_types": {
+                              "$type": 267,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 230,
+                                  "_content": {
+                                    "$text": "T",
+                                    "$type": 1
                                   }
-                                ]
-                              }
+                                }
+                              ]
                             }
                           }
                         },
                         {
-                          "$type": 230,
-                          "_content": {
-                            "$text": "B",
-                            "$type": 1
-                          }
+                          "$text": "B",
+                          "$type": 1
                         }
                       ]
                     }
@@ -38077,7 +38071,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline)))",
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_typed name: (identifier) type: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) value: (identifier)))) (newline)))",
     "expectedSourceOut": "\na: A[T] | B\ny: type[int] = int\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -38109,37 +38103,31 @@
                   "$type": 233,
                   "_types": [
                     {
-                      "$type": 230,
-                      "_content": {
-                        "$type": 232,
-                        "_type": {
-                          "$text": "A",
-                          "$type": 1
-                        },
-                        "_type_parameter": {
-                          "$type": 180,
-                          "_types": {
-                            "$type": 267,
-                            "_delimiter": 0,
-                            "_item": [
-                              {
-                                "$type": 230,
-                                "_content": {
-                                  "$text": "T",
-                                  "$type": 1
-                                }
+                      "$type": 232,
+                      "_type": {
+                        "$text": "A",
+                        "$type": 1
+                      },
+                      "_type_parameter": {
+                        "$type": 180,
+                        "_types": {
+                          "$type": 267,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$type": 230,
+                              "_content": {
+                                "$text": "T",
+                                "$type": 1
                               }
-                            ]
-                          }
+                            }
+                          ]
                         }
                       }
                     },
                     {
-                      "$type": 230,
-                      "_content": {
-                        "$text": "B",
-                        "$type": 1
-                      }
+                      "$text": "B",
+                      "$type": 1
                     }
                   ]
                 }
@@ -38155,7 +38143,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))) (newline))",
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier)))))) (newline))",
     "expectedSourceOut": "a: A[T] | B\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -38252,37 +38240,31 @@
                 "$type": 233,
                 "_types": [
                   {
-                    "$type": 230,
-                    "_content": {
-                      "$type": 232,
-                      "_type": {
-                        "$text": "A",
-                        "$type": 1
-                      },
-                      "_type_parameter": {
-                        "$type": 180,
-                        "_types": {
-                          "$type": 267,
-                          "_delimiter": 0,
-                          "_item": [
-                            {
-                              "$type": 230,
-                              "_content": {
-                                "$text": "T",
-                                "$type": 1
-                              }
+                    "$type": 232,
+                    "_type": {
+                      "$text": "A",
+                      "$type": 1
+                    },
+                    "_type_parameter": {
+                      "$type": 180,
+                      "_types": {
+                        "$type": 267,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 230,
+                            "_content": {
+                              "$text": "T",
+                              "$type": 1
                             }
-                          ]
-                        }
+                          }
+                        ]
                       }
                     }
                   },
                   {
-                    "$type": 230,
-                    "_content": {
-                      "$text": "B",
-                      "$type": 1
-                    }
+                    "$text": "B",
+                    "$type": 1
                   }
                 ]
               }
@@ -38297,7 +38279,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))))",
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_type name: (identifier) type: (type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier))))))",
     "expectedSourceOut": "a: A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -38387,37 +38369,31 @@
             "$type": 233,
             "_types": [
               {
-                "$type": 230,
-                "_content": {
-                  "$type": 232,
-                  "_type": {
-                    "$text": "A",
-                    "$type": 1
-                  },
-                  "_type_parameter": {
-                    "$type": 180,
-                    "_types": {
-                      "$type": 267,
-                      "_delimiter": 0,
-                      "_item": [
-                        {
-                          "$type": 230,
-                          "_content": {
-                            "$text": "T",
-                            "$type": 1
-                          }
+                "$type": 232,
+                "_type": {
+                  "$text": "A",
+                  "$type": 1
+                },
+                "_type_parameter": {
+                  "$type": 180,
+                  "_types": {
+                    "$type": 267,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 230,
+                        "_content": {
+                          "$text": "T",
+                          "$type": 1
                         }
-                      ]
-                    }
+                      }
+                    ]
                   }
                 }
               },
               {
-                "$type": 230,
-                "_content": {
-                  "$text": "B",
-                  "$type": 1
-                }
+                "$text": "B",
+                "$type": 1
               }
             ]
           }
@@ -38430,7 +38406,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))))",
+    "expectedReparseTree": "(expression_statement (assignment_type name: (identifier) type: (type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier)))))",
     "expectedSourceOut": "a: A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -38512,68 +38488,6 @@
           "$type": 233,
           "_types": [
             {
-              "$type": 230,
-              "_content": {
-                "$type": 232,
-                "_type": {
-                  "$text": "A",
-                  "$type": 1
-                },
-                "_type_parameter": {
-                  "$type": 180,
-                  "_types": {
-                    "$type": 267,
-                    "_delimiter": 0,
-                    "_item": [
-                      {
-                        "$type": 230,
-                        "_content": {
-                          "$text": "T",
-                          "$type": 1
-                        }
-                      }
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "$type": 230,
-              "_content": {
-                "$text": "B",
-                "$type": 1
-              }
-            }
-          ]
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "assignment_type",
-    "source": "\na: A[T] | B\ny: type[int] = int\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(assignment_type name: (identifier) type: (type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))))",
-    "expectedSourceOut": "a: A[T] | B",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "assignment_type",
-    "sourceIn": "a: A[T] | B",
-    "wrappedOffset": 0,
-    "wrappedText": "a: A[T] | B"
-  },
-  {
-    "expectedOutput": "A[T] | B",
-    "grammar": "python",
-    "input": {
-      "$type": 230,
-      "_content": {
-        "$type": 233,
-        "_types": [
-          {
-            "$type": 230,
-            "_content": {
               "$type": 232,
               "_type": {
                 "$text": "A",
@@ -38595,14 +38509,64 @@
                   ]
                 }
               }
-            }
-          },
-          {
-            "$type": 230,
-            "_content": {
+            },
+            {
               "$text": "B",
               "$type": 1
             }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_type",
+    "source": "\na: A[T] | B\ny: type[int] = int\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_type name: (identifier) type: (type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier))))",
+    "expectedSourceOut": "a: A[T] | B",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_type",
+    "sourceIn": "a: A[T] | B",
+    "wrappedOffset": 0,
+    "wrappedText": "a: A[T] | B"
+  },
+  {
+    "expectedOutput": "A[T] | B",
+    "grammar": "python",
+    "input": {
+      "$type": 230,
+      "_content": {
+        "$type": 233,
+        "_types": [
+          {
+            "$type": 232,
+            "_type": {
+              "$text": "A",
+              "$type": 1
+            },
+            "_type_parameter": {
+              "$type": 180,
+              "_types": {
+                "$type": 267,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 230,
+                    "_content": {
+                      "$text": "T",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$text": "B",
+            "$type": 1
           }
         ]
       }
@@ -38613,7 +38577,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type (union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier))))",
+    "expectedReparseTree": "(type (union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier)))",
     "expectedSourceOut": "A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",
@@ -38621,50 +38585,6 @@
     "sourceIn": "A[T] | B",
     "wrappedOffset": 3,
     "wrappedText": "_: A[T] | B = None"
-  },
-  {
-    "expectedOutput": "A[T]",
-    "grammar": "python",
-    "input": {
-      "$type": 230,
-      "_content": {
-        "$type": 232,
-        "_type": {
-          "$text": "A",
-          "$type": 1
-        },
-        "_type_parameter": {
-          "$type": 180,
-          "_types": {
-            "$type": 267,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 230,
-                "_content": {
-                  "$text": "T",
-                  "$type": 1
-                }
-              }
-            ]
-          }
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "type",
-    "source": "\na: A[T] | B\ny: type[int] = int\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))))",
-    "expectedSourceOut": "A[T]",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "type",
-    "sourceIn": "A[T]",
-    "wrappedOffset": 3,
-    "wrappedText": "_: A[T] = None"
   },
   {
     "expectedOutput": "T",
@@ -38690,31 +38610,6 @@
     "sourceIn": "T",
     "wrappedOffset": 3,
     "wrappedText": "_: T = None"
-  },
-  {
-    "expectedOutput": "B",
-    "grammar": "python",
-    "input": {
-      "$type": 230,
-      "_content": {
-        "$text": "B",
-        "$type": 1
-      }
-    },
-    "kind": "render",
-    "pattern": "type",
-    "source": "\na: A[T] | B\ny: type[int] = int\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(type (identifier))",
-    "expectedSourceOut": "B",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "type",
-    "sourceIn": "B",
-    "wrappedOffset": 3,
-    "wrappedText": "_: B = None"
   },
   {
     "expectedOutput": "type[int]",
@@ -38792,37 +38687,31 @@
       "$type": 233,
       "_types": [
         {
-          "$type": 230,
-          "_content": {
-            "$type": 232,
-            "_type": {
-              "$text": "A",
-              "$type": 1
-            },
-            "_type_parameter": {
-              "$type": 180,
-              "_types": {
-                "$type": 267,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$type": 230,
-                    "_content": {
-                      "$text": "T",
-                      "$type": 1
-                    }
+          "$type": 232,
+          "_type": {
+            "$text": "A",
+            "$type": 1
+          },
+          "_type_parameter": {
+            "$type": 180,
+            "_types": {
+              "$type": 267,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 230,
+                  "_content": {
+                    "$text": "T",
+                    "$type": 1
                   }
-                ]
-              }
+                }
+              ]
             }
           }
         },
         {
-          "$type": 230,
-          "_content": {
-            "$text": "B",
-            "$type": 1
-          }
+          "$text": "B",
+          "$type": 1
         }
       ]
     },
@@ -38832,7 +38721,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(union_type types: (type (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier)))))) types: (type (identifier)))",
+    "expectedReparseTree": "(union_type types: (generic_type type: (identifier) type_parameter: (type_parameter (types item: (type (identifier))))) types: (identifier))",
     "expectedSourceOut": "A[T] | B",
     "grammar": "python",
     "kind": "roundtrip",

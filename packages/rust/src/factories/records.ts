@@ -42,6 +42,7 @@ import {
 	applySetter,
 	fillsSlot,
 	refuseLostArm,
+	refuseLoneDelimiter,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -18936,10 +18937,7 @@ function _buildTupleTypeElements(
 	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
 	const _item = rejectBareText(elements, 'TupleTypeElements.items', 'a built Type');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_type_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -18961,10 +18959,7 @@ function _buildTupleTypeElements$patch(
 	currentHandle()?.admit?.(TSKindId.TupleTypeElements, elements);
 	const _item = rejectBareText(elements, 'TupleTypeElements.items', 'a built Type');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_type_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -19360,9 +19355,7 @@ function _buildTupleExpressionElements(
 	const _item = rejectBareText(elements, 'TupleExpressionElements.items', 'a built AttributedElement / Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('tuple_expression_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -19385,9 +19378,7 @@ function _buildTupleExpressionElements$patch(
 	const _item = rejectBareText(elements, 'TupleExpressionElements.items', 'a built AttributedElement / Expression');
 	const _delimiter = options.delimiter;
 	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+		refuseLoneDelimiter('tuple_expression_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -27867,31 +27858,31 @@ function withOrPatternList(node: object, setter: string, args: readonly unknown[
 }
 
 export function buildOrPatternPrefix<V extends Admit<T.PatternNoTopAlt>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternPrefix, 'patternNoTopAlt'>>
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.OrPatternPrefix, 'pattern'>>
 ): T.OrPatternPrefix.Bound;
 export function buildOrPatternPrefix(value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
-	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const _pattern = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern_no_top_alt });
+	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPatternPrefix as const);
-		storeCell(arena, record, 2, _pattern_no_top_alt);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternPrefix.Bound;
 	});
 }
 
 function buildOrPatternPrefix$patch(source: object, value: Admit<T.PatternNoTopAlt>): T.OrPatternPrefix.Bound {
-	const _pattern_no_top_alt = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>>(value);
+	const _pattern = kindIdStorage<NonNullable<T.OrPatternPrefix['_pattern']>>(value);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { patternNoTopAlt: _pattern_no_top_alt });
+	if (handle !== undefined) admitChildren(handle, 'or_pattern_prefix', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern_no_top_alt });
+	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OrPatternPrefix as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'patternNoTopAlt', _pattern_no_top_alt));
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternPrefix.Bound;
 	});
@@ -27899,7 +27890,7 @@ function buildOrPatternPrefix$patch(source: object, value: Admit<T.PatternNoTopA
 function withOrPatternPrefix(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'patternNoTopAlt':
+		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.PatternNoTopAlt>>) =>
 				rebuilt(node, handle, () => buildOrPatternPrefix$patch(node, value))
 			);
@@ -28076,10 +28067,7 @@ function _buildTuplePatternElements(
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -28101,10 +28089,7 @@ function _buildTuplePatternElements$patch(
 	currentHandle()?.admit?.(TSKindId.TuplePatternElements, elements);
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
@@ -33545,7 +33530,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_leading_vert'],
 			[3, false, '_elements']
 		],
-		443: [[2, false, '_pattern_no_top_alt']],
+		443: [[2, false, '_pattern']],
 		444: [
 			[2, false, '_element'],
 			[3, false, '_length']

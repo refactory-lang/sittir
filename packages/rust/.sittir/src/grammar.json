@@ -13203,55 +13203,8 @@
           "type": "FIELD",
           "name": "bounded",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_type_identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "scoped_type_identifier"
-                },
-                "named": true,
-                "value": "qualified_identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "generic_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "reference_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "pointer_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "tuple_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "array_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "function_type"
-              },
-              {
-                "type": "ALIAS",
-                "named": true,
-                "value": "primitive_type",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_primitive_type"
-                }
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_type"
           },
           "annotations": {
             "fieldSource": "override"
@@ -16419,8 +16372,15 @@
             "value": "|"
           },
           {
-            "type": "SYMBOL",
-            "name": "_pattern_no_top_alt"
+            "type": "FIELD",
+            "name": "pattern",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_pattern_no_top_alt"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
           }
         ],
         "annotations": {
@@ -17512,6 +17472,10 @@
     ],
     [
       "function_type_fn_form"
+    ],
+    [
+      "higher_ranked_trait_bound",
+      "_function_type_fn_form_optional1"
     ],
     [
       "parameters",

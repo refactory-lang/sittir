@@ -3055,13 +3055,11 @@ const route125 = (node: any): any => {
 	return name_seated;
 };
 const route126 = (node: any): any => {
-	const node_qualifier = storedRead(node, nativeSlots[235]!.qualifier!, 'qualifier', '_qualifier');
+	const node_qualifier = node.qualifier();
 	const qualifier0_0 = node_qualifier;
 	const qualifier_value = presentValue(qualifier0_0);
 	const qualifier_seated =
 		qualifier_value === undefined ? undefined : slotValue(qualifier_value, seat125, false, false, false);
-	if (erredIn([asList(qualifier0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(qualifier_seated);
 	return qualifier_seated;
 };
 const route127 = (node: any): any => {
@@ -4967,12 +4965,10 @@ const route192 = (node: any): any => {
 	return constraint_seated;
 };
 const route193 = (node: any): any => {
-	const node_types = storedRead(node, nativeSlots[233]!.types!, 'types', '_types');
+	const node_types = node.types();
 	const types0_0 = node_types;
 	const types_value = presentValue(types0_0);
 	const types_seated = types_value === undefined ? undefined : slotValue(types_value, seat189, true, true, true);
-	if (erredIn([asList(types0_0).filter((at: any) => valueKinds(at).some((kind: number) => kinds0(kind)))]))
-		return markErred(types_seated);
 	return types_seated;
 };
 const route194 = (node: any): any => {
@@ -5470,7 +5466,7 @@ const read_types = (node: any): any => {
 		case 180:
 			return storedRead(node, nativeSlots[180]!.types!, 'types', '_types');
 		case 233:
-			return storedRead(node, nativeSlots[233]!.types!, 'types', '_types');
+			return node.types();
 		default:
 			return undefined;
 	}
@@ -7695,7 +7691,7 @@ const seat121 = (item: any) => item;
 const seat122 = (item: any) => item;
 const seat123 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat124 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
-const seat125 = (item: any) => mapped(open4(item), (held: any) => leafText(held, [1]));
+const seat125 = (item: any) => item;
 const seat126 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat127 = (item: any) => item;
 const seat128 = (item: any) => item;
@@ -7759,7 +7755,7 @@ const seat185 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat186 = (item: any) => item;
 const seat187 = (item: any) => mapped(open4(item), (held: any) => leafText(held, [1]));
 const seat188 = (item: any) => mapped(open4(item), (held: any) => leafText(held, [1]));
-const seat189 = (item: any) => mapped(open4(item), (held: any) => leafText(held, [1]));
+const seat189 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat190 = (item: any) => mapped(item, (held: any) => leafText(held, [1]));
 const seat191 = (item: any) => mapped(open36(item), (held: any) => leafText(held, [1]));
 const seat192 = (item: any) => mapped(open4(item), (held: any) => leafText(held, [1]));

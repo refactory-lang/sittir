@@ -669,6 +669,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
+    "message": "conflict between higher_ranked_trait_bound, _function_type_fn_form_optional1 on 'union' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "higher_ranked_trait_bound",
+          "_function_type_fn_form_optional1"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "higher_ranked_trait_bound"
+        ],
+        [
+          "_function_type_fn_form_optional1"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'union'",
+          "identifier",
+          "'where'",
+          "'for'",
+          "type_parameters"
+        ],
+        "lookahead": "'union'",
+        "interpretations": [
+          "higher_ranked_trait_bound",
+          "higher_ranked_trait_bound",
+          "higher_ranked_trait_bound",
+          "_function_type_fn_form_optional1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
     "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {

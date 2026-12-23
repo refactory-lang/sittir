@@ -4,6 +4,7 @@ import {
 	restItems,
 	fillsSlot,
 	refuseLostArm,
+	refuseLoneDelimiter,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -11941,14 +11942,23 @@ function wrapTupleTypeElements$with(node: Held, setter: string, args: readonly u
 											TSKindId.TupleTypeElements,
 											'items',
 											restItems(v.slice(1)) as unknown as typeof v
-										)
+										),
+										_delimiter:
+											(restItems(v.slice(1)) as unknown as typeof v).length === 1 && data._delimiter === Delimiter.None
+												? undefined
+												: data._delimiter
 									},
 									tree
 								),
 								v[0] as object
 							)
 						: wrapTupleTypeElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TupleTypeElements, 'items', restItems(v)) },
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.TupleTypeElements, 'items', restItems(v)),
+									_delimiter:
+										restItems(v).length === 1 && data._delimiter === Delimiter.None ? undefined : data._delimiter
+								},
 								tree
 							)
 				)
@@ -11958,7 +11968,19 @@ function wrapTupleTypeElements$with(node: Held, setter: string, args: readonly u
 				args,
 				(
 					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
-				) => rebuilt(node, handle, () => wrapTupleTypeElements({ ...$edited(data), _delimiter: v }, tree))
+				) =>
+					rebuilt(node, handle, () =>
+						wrapTupleTypeElements(
+							{
+								...$edited(data),
+								_delimiter:
+									storedElements(data._item).length === 1 && v === Delimiter.None
+										? refuseLoneDelimiter('tuple_type_elements', 'trailing')
+										: v
+							},
+							tree
+						)
+					)
 			);
 	}
 	throw new Error(`tuple_type_elements has no $with.${setter}`);
@@ -12258,14 +12280,23 @@ function wrapTupleExpressionElements$with(node: Held, setter: string, args: read
 											TSKindId.TupleExpressionElements,
 											'items',
 											restItems(v.slice(1)) as unknown as typeof v
-										)
+										),
+										_delimiter:
+											(restItems(v.slice(1)) as unknown as typeof v).length === 1 && data._delimiter === Delimiter.None
+												? undefined
+												: data._delimiter
 									},
 									tree
 								),
 								v[0] as object
 							)
 						: wrapTupleExpressionElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TupleExpressionElements, 'items', restItems(v)) },
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.TupleExpressionElements, 'items', restItems(v)),
+									_delimiter:
+										restItems(v).length === 1 && data._delimiter === Delimiter.None ? undefined : data._delimiter
+								},
 								tree
 							)
 				)
@@ -12275,7 +12306,19 @@ function wrapTupleExpressionElements$with(node: Held, setter: string, args: read
 				args,
 				(
 					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
-				) => rebuilt(node, handle, () => wrapTupleExpressionElements({ ...$edited(data), _delimiter: v }, tree))
+				) =>
+					rebuilt(node, handle, () =>
+						wrapTupleExpressionElements(
+							{
+								...$edited(data),
+								_delimiter:
+									storedElements(data._item).length === 1 && v === Delimiter.None
+										? refuseLoneDelimiter('tuple_expression_elements', 'trailing')
+										: v
+							},
+							tree
+						)
+					)
 			);
 	}
 	throw new Error(`tuple_expression_elements has no $with.${setter}`);
@@ -17621,7 +17664,7 @@ export function wrapOrPatternPrefix(data: T.OrPatternPrefix, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.OrPatternPrefix as const,
 		$with: undefined as unknown as object,
-		patternNoTopAlt: O.objectOrPatternPrefix$patternNoTopAlt,
+		pattern: O.objectOrPatternPrefix$pattern,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17638,7 +17681,7 @@ export function wrapOrPatternPrefix(data: T.OrPatternPrefix, tree: TreeHandle): 
 		[WITH]: wrapOrPatternPrefix$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { patternNoTopAlt: O.objectOrPatternPrefix$with$patternNoTopAlt, [RECEIVER]: node };
+	node.$with = { pattern: O.objectOrPatternPrefix$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.OrPatternPrefix.Parsed;
 }
@@ -17647,14 +17690,11 @@ function wrapOrPatternPrefix$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.OrPatternPrefix;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'patternNoTopAlt':
-			return applySetter(args, (v: NonNullable<T.OrPatternPrefix['_pattern_no_top_alt']>) =>
+		case 'pattern':
+			return applySetter(args, (v: NonNullable<T.OrPatternPrefix['_pattern']>) =>
 				rebuilt(node, handle, () =>
 					wrapOrPatternPrefix(
-						{
-							...$edited(data),
-							_pattern_no_top_alt: admitSlot(handle, TSKindId.OrPatternPrefix, 'patternNoTopAlt', v)
-						},
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.OrPatternPrefix, 'pattern', v) },
 						tree
 					)
 				)
@@ -17857,14 +17897,23 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 											TSKindId.TuplePatternElements,
 											'items',
 											restItems(v.slice(1)) as unknown as typeof v
-										)
+										),
+										_delimiter:
+											(restItems(v.slice(1)) as unknown as typeof v).length === 1 && data._delimiter === Delimiter.None
+												? undefined
+												: data._delimiter
 									},
 									tree
 								),
 								v[0] as object
 							)
 						: wrapTuplePatternElements(
-								{ ...$edited(data), _item: admitSlot(handle, TSKindId.TuplePatternElements, 'items', restItems(v)) },
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.TuplePatternElements, 'items', restItems(v)),
+									_delimiter:
+										restItems(v).length === 1 && data._delimiter === Delimiter.None ? undefined : data._delimiter
+								},
 								tree
 							)
 				)
@@ -17874,7 +17923,19 @@ function wrapTuplePatternElements$with(node: Held, setter: string, args: readonl
 				args,
 				(
 					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
-				) => rebuilt(node, handle, () => wrapTuplePatternElements({ ...$edited(data), _delimiter: v }, tree))
+				) =>
+					rebuilt(node, handle, () =>
+						wrapTuplePatternElements(
+							{
+								...$edited(data),
+								_delimiter:
+									storedElements(data._item).length === 1 && v === Delimiter.None
+										? refuseLoneDelimiter('tuple_pattern_elements', 'trailing')
+										: v
+							},
+							tree
+						)
+					)
 			);
 	}
 	throw new Error(`tuple_pattern_elements has no $with.${setter}`);
@@ -27523,33 +27584,7 @@ function viewWherePredicateTypeBound$typeParameters(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeParameters | undefined>(this, 2), [listElementsHop('elements', 'items')], true);
 }
 function viewWherePredicateTypeBound$bounded(this: RecordHandle) {
-	return viewSlot<
-		| T.Identifier
-		| T.ScopedTypeIdentifier
-		| T.GenericType
-		| T.ReferenceType
-		| T.PointerType
-		| T.TupleType
-		| T.ArrayType
-		| T.FunctionType
-		| TSKindId.U8Keyword
-		| TSKindId.I8Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.U128Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.IsizeKeyword
-		| TSKindId.UsizeKeyword
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.BoolKeyword
-		| TSKindId.StrKeyword
-		| TSKindId.CharKeyword
-	>(this, 3);
+	return viewSlot<T.Type>(this, 3);
 }
 function viewWherePredicateTypeBound$bounds(this: RecordHandle) {
 	return hoistRead(
@@ -29205,7 +29240,7 @@ function viewOrPatternList(data: RecordPosition, tree: TreeHandle): T.OrPatternL
 	return node as unknown as T.OrPatternList.Parsed;
 }
 
-function viewOrPatternPrefix$patternNoTopAlt(this: RecordHandle) {
+function viewOrPatternPrefix$pattern(this: RecordHandle) {
 	return viewSlot<T.PatternNoTopAlt>(this, 2);
 }
 function viewOrPatternPrefix(data: RecordPosition, tree: TreeHandle): T.OrPatternPrefix.Parsed {
@@ -29216,7 +29251,7 @@ function viewOrPatternPrefix(data: RecordPosition, tree: TreeHandle): T.OrPatter
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		patternNoTopAlt: viewOrPatternPrefix$patternNoTopAlt,
+		pattern: viewOrPatternPrefix$pattern,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29228,7 +29263,7 @@ function viewOrPatternPrefix(data: RecordPosition, tree: TreeHandle): T.OrPatter
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { patternNoTopAlt: $with$patternNoTopAlt, [RECEIVER]: node };
+	node.$with = { pattern: $with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.OrPatternPrefix.Parsed;
 }
@@ -30538,9 +30573,6 @@ function $with$path(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$pattern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.pattern'), _wrap, 'pattern', args);
-}
-function $with$patternNoTopAlt(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.patternNoTopAlt'), _wrap, 'patternNoTopAlt', args);
 }
 function $with$prefix(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.prefix'), _wrap, 'prefix', args);

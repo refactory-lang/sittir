@@ -5735,7 +5735,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern_no_top_alt",
+			"name": "pattern",
 			"join": {
 				"previous": false,
 				"next": true

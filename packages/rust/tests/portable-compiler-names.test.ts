@@ -103,6 +103,13 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y18', 'type A = Box<dyn Fn() -> u8 + Send>;\n', 'type.dynamic', { bounds: [{ $path: 'type.expression.function', trait: 'Fn', returnType: 'u8' }, 'Send'] }, []],
 	['Y18', 'fn f() -> impl A + B {}\n', 'declaration.function', { returnType: { $path: 'type.abstract', bounds: ['A', 'B'] } }, []],
 	['Y18', 'type A = (B);\n', 'type.expression.parenthesized', { type: 'B' }, []],
+	['Y18', 'fn f<T>() where (T): Copy {}\n', 'element.predicate', { bounded: { $path: 'type.expression.parenthesized', type: 'T' }, bounds: ['Copy'] }, []],
+	['Y18', "fn f<T>() where for<'a>(&'a T): Copy {}\n", 'element.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], bounded: { $path: 'type.expression.parenthesized', type: { $path: 'type.expression.reference' } } }, []],
+	['Y18', 'fn f<T>() where (T,): Copy {}\n', 'element.predicate', { bounded: { $path: 'type.expression.collection.tuple' } }, []],
+	['Y17', 'fn f<T>() where dyn A: Copy {}\n', 'element.predicate', { bounded: { $path: 'type.dynamic', bounds: ['A'] } }, []],
+	['Y17', "fn f<T>() where for<'a> dyn A + Send: Copy {}\n", 'element.predicate', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime' }], bounded: { $path: 'type.dynamic', bounds: ['A', 'Send'] } }, []],
+	['Y17', 'fn f<T>() where (): Copy {}\n', 'element.predicate', { bounded: '()' }, []],
+	['Y17', 'fn f<T>() where m!(T): Copy {}\n', 'element.predicate', { bounds: ['Copy'] }, []],
 	['Y18', 'type A = (B,);\n', 'type.expression.collection.tuple', { elements: ['B'] }, []],
 	['Y18', 'type A = &(dyn B + C);\n', 'type.expression.reference', { type: { $path: 'type.expression.parenthesized', type: { $path: 'type.dynamic', bounds: ['B', 'C'] } } }, []],
 	['Y18', 'type A = Box<dyn (B) + C>;\n', 'type.dynamic', { bounds: [{ $path: 'type.expression.parenthesized', type: 'B' }, 'C'] }, []],
@@ -203,6 +210,11 @@ describe.each(Object.entries(engines))('rust reads take the compiler names, and 
 		for (const member of ['input', 'tokens']) expect(found).not.toHaveProperty(member);
 		const built = String(engine.render(build(readOf(engine.parse(source) as never) as never) as never));
 		expect(readOf(engine.parse(built) as never)).toEqual(read);
+	});
+
+	it("Y14: the case after a lone leading bar is the prefix form's pattern", () => {
+		const [prefix] = engine.parse('fn f() { match x { | A => {} } }\n').$query().$descendants.ofType(engine.kinds.OrPatternPrefix) as unknown as Iterable<{ pattern(): { $render(): string } }>;
+		expect(prefix!.pattern().$render()).toBe('A');
 	});
 
 	it('Y14: a built or-pattern writes its cases without a leading bar', async () => {

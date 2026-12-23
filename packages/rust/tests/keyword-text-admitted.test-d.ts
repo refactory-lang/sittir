@@ -14,24 +14,12 @@ export function keywordTextAdmitted(): unknown {
 	return rs.build.nonSpecialToken('as');
 }
 
-export function wherePredicateBoundedAdmitted(): unknown {
+export function wherePredicateBoundedTakesTheKindId(): unknown {
 	return [
+		rs.build.wherePredicate({ bounded: rs.kinds.I8Keyword, bounds: ['T'] }),
+		// @ts-expect-error -- a type slot holds an identifier too, which the text `i8` would build
 		rs.build.wherePredicate({ bounded: 'i8', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'i16', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'i32', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'i64', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'i128', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'isize', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'u8', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'u16', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'u32', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'u64', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'u128', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'usize', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'f32', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'f64', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'bool', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'str', bounds: ['T'] }),
-		rs.build.wherePredicate({ bounded: 'char', bounds: ['T'] })
+		// @ts-expect-error -- as every other type slot does
+		rs.build.typeItem({ name: 'A', value: 'i8' })
 	];
 }

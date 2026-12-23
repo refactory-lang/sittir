@@ -181,6 +181,7 @@ const SPLAT_TYPE_WITNESSES = [
 	{ text: 'x: Callable[**P, int]\n', form: ['**', { symbol: 'identifier' }], kind: 'splat_type', production: SPLAT_TYPE_PRODUCTION }
 ] as const;
 
+const MEMBER_TYPE_MISREAD = [{ text: 'x: A[int] | B[int].C\n', form: [{ symbol: 'generic_type' }, '.', { symbol: 'identifier' }], kind: 'member_type', read: 'union_type' }] as const;
 const SPLAT_TYPE_MISREAD = [
 	{ text: 'x: tuple[int, *tuple[str, ...]]\n', form: ['*', { symbol: 'generic_type' }], kind: 'splat_type', read: 'subscript' },
 	{ text: 'def f(*args: *tuple[int, ...]): pass\n', form: ['*', { symbol: 'generic_type' }], kind: 'splat_type', read: 'subscript' }
@@ -544,11 +545,6 @@ export default grammar(enrich(base), wire({
 			2: field('value')
 		},
 
-		member_type: {
-			0: field('base_type'),
-			2: field('name')
-		},
-
 		slice: {
 			0: field('start'),
 			2: field('stop'),
@@ -652,21 +648,13 @@ export default grammar(enrich(base), wire({
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))
 		),
 		type: reauthored('semantic-gap', ANNOTATION_UNION_GAP, ($, original) =>
-			choice(
-				prec(
-					1,
-					edit(copy('expression', { name: '_annotation_expression' }), {
-						'-4': prec(UPSTREAM_BITWISE_OR + 1, $.primary_expression),
-						'.': narrow.except(match('as_pattern'))
-					})
-				),
-				...original.members.slice(1)
-			)
+			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern')) })), ...original.members.slice(1))
 		),
 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
-			const type = field('type', $.type);
-			return prec.right(seq(type, repeat1(prec.left(seq('|', type)))));
+			const type = field('type', choice($.primary_expression, $.generic_type, $.member_type));
+			return prec.right(seq(type, repeat1(prec.dynamic(1, prec.left(UPSTREAM_BITWISE_OR, seq('|', type))))));
 		}),
+		member_type: reauthored('misreads-valid-syntax', MEMBER_TYPE_MISREAD, ($, original) => edit(original, { 0: field('base_type', choice($.generic_type, $.member_type)), 2: field('name') })),
 		splat_type: reauthored(
 			[
 				['accepts-invalid-syntax', SPLAT_TYPE_WITNESSES],

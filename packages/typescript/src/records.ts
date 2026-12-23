@@ -286,7 +286,7 @@ export const records = {
 		const_: { word: 2, bit: 0 },
 		name: { word: 3 },
 		constraint: { word: 4 },
-		value: { word: 5 }
+		default: { word: 5 }
 	},
 	DefaultTypeNode: { words: 3, type_: { word: 2 } },
 	ConstraintNode: { words: 4, operator: { word: 2 }, type_: { word: 3 } },

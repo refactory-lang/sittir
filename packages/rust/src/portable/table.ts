@@ -791,7 +791,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -810,7 +810,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -995,7 +995,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -1014,7 +1014,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -1205,7 +1205,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -1224,7 +1224,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -1497,7 +1497,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -1516,7 +1516,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -34132,7 +34132,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -34151,7 +34151,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -46151,7 +46151,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -46170,7 +46170,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -47493,12 +47493,14 @@ export const build: PortableBuildTable = {
 								{
 									at: [388, 'bounded'],
 									kinds: [
-										1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 239, 240, 243, 249, 250,
-										262, 338, 385, 386, 391, 392, 444, 445
+										1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 235, 238, 239, 240, 241, 243,
+										245, 249, 250, 251, 252, 253, 262, 338, 362, 385, 386, 391, 392, 444, 445, 494
 									],
 									leaf: 'identifier',
 									texts: [1],
 									tokens: {
+										'!': 251,
+										'()': 241,
 										bool: 75,
 										char: 77,
 										f32: 73,
@@ -54668,7 +54670,7 @@ export const build: PortableBuildTable = {
 						[425, 'start'],
 						[432, 'expression'],
 						[440, 'pattern'],
-						[443, 'patternNoTopAlt'],
+						[443, 'pattern'],
 						[444, 'length'],
 						[446, 'items'],
 						[447, 'element'],
@@ -60971,7 +60973,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -60990,7 +60992,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -61246,7 +61248,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -61269,7 +61271,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -61399,7 +61401,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -61422,7 +61424,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -61490,7 +61492,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -61513,7 +61515,7 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -61641,7 +61643,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -61660,7 +61662,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -64465,7 +64467,7 @@ export const build: PortableBuildTable = {
 									}
 								},
 								{
-									at: [443, 'patternNoTopAlt'],
+									at: [443, 'pattern'],
 									kinds: [
 										1, 118, 119, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 312, 313, 314, 315, 316,
 										318, 319, 320, 321, 322, 323, 326, 327, 328, 329, 330, 331, 333, 355, 372, 423, 424, 425, 439, 440,
@@ -64484,7 +64486,7 @@ export const build: PortableBuildTable = {
 									within: [
 										{
 											builder: 'orPatternPrefix',
-											key: 'patternNoTopAlt'
+											key: 'pattern'
 										}
 									]
 								}
@@ -66226,6 +66228,7 @@ export const build: PortableBuildTable = {
 						[374, 'returnType'],
 						[385, 'returnType'],
 						[386, 'returnType'],
+						[388, 'bounded'],
 						[391, 'type'],
 						[392, 'type'],
 						[431, 'content'],

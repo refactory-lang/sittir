@@ -119,7 +119,7 @@ export interface PortableSeat {
  * the kinds the route reads from its grammar slot where its binding captures only some of what that slot holds; a read keeps only values of those
  * kinds. A route's `minimum` is the fewest items its grammar slot holds, one or two; it is absent where the slot may be empty. An empty list
  * neither builds through a route with a minimum nor fills a slot it `requires`, and where every route an arm with no `owners` gives a slot has
- * one, a build refuses a list shorter than all of them. A kind under a fold builds through the fold, so its routes hold the fold's minimum. An `emptyContainer` route reaches
+ * one, a build refuses a list shorter than all of them. A kind under a fold builds through the fold, so its route needs one item where another kind of that fold takes one of the same kinds. An `emptyContainer` route reaches
  * its list through a container that may be left out, and the list may be empty there: the read leaves the slot absent when the container is
  * absent and reads `[]` when it is present and empty, and a build makes the empty container for `[]` and leaves it out for an absent slot.
  * `takers` names, for each scalar type, the path a bare number of that type builds through here: of the paths whose `builds` arm for that

@@ -171,7 +171,7 @@
 (setter_parameter (accessibility_modifier "protected")) @declaration.parameter.protected
 (setter_parameter (accessibility_modifier "public")) @declaration.parameter.public
 (type_parameter) @declaration.type_parameter
-(type_parameter value: (default_type (_) @default))
+(type_parameter default: (default_type (_) @default))
 (type_parameter constraint: (constraint type: (_) @bounds))
 (ambient_declaration "declare" @ambient (_) @element)
 (ambient_declaration_global) @declaration.module.global

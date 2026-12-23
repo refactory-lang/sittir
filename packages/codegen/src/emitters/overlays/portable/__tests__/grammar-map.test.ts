@@ -133,7 +133,7 @@ describe('emitGrammarMap, python', () => {
 	it('narrows a slot a form tests by kind to the reads of those kinds', () => {
 		const forms = typeAt(map, 'identifier.qualified', '$forms');
 		expect(forms).toContain('V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified"> }>');
-		expect(forms).toMatch(/V\.Form<"name", never, \{ readonly qualifier: V\.Read<PythonMap, "expression\./);
+		expect(forms).toContain('V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified"> | V.Read<PythonMap, "type.expression.instantiation"> |');
 		expect(forms).not.toContain('V.Read<PythonMap, "type">');
 	});
 

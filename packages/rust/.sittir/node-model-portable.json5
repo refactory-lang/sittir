@@ -14852,7 +14852,7 @@
     },
     "or_pattern_prefix": {
       "container": {
-        "slot": "pattern_no_top_alt",
+        "slot": "pattern",
         "kinds": [
           "_pattern_no_top_alt"
         ],

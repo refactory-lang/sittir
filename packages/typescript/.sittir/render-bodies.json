@@ -9698,11 +9698,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "value",
+					"test": "default",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "value"
+							"name": "default"
 						}
 					]
 				}

@@ -10433,7 +10433,7 @@ Formats a cell's place as the literal arguments a slot reader takes: its word, a
 
 ### `packages/codegen/src/emitters/wrap.ts::listOptionSetters`
 
-A separated list's `$with` setters for its options, one per `listOptionKeys` key, each typed by that key of the list's options type. A setter rewraps the list's edited data with the option's storage key (`_separator`, `_delimiter`) set, as a slot setter rewraps with its slot. A from() given a list node and options sets them through these setters (`withOptions`), so it never reads the list's storage.
+A separated list's `$with` setters for its options, one per `listOptionKeys` key, each typed by that key of the list's options type. A setter rewraps the list's edited data with the option's storage key (`_separator`, `_delimiter`) set, as a slot setter rewraps with its slot. On a list whose one item always spells its separator, the `delimiter` setter refuses `None` while one item is there, as its builder does (`factories.ts::loneItemDelimiter`). A from() given a list node and options sets them through these setters (`withOptions`), so it never reads the list's storage.
 
 ### `packages/codegen/src/emitters/wrap.ts::namedUnitKindIds`
 
@@ -14808,6 +14808,10 @@ The loose type of a node passed whole: the kind's `T.<Kind>.Loose`, or for a kin
 ### `packages/codegen/src/emitters/factories.ts::forwardedKindsOf`
 
 The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind` as its one slot holds it (`kindsHeldAs`). Empty when it forwards nothing.
+
+### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
+
+How a list whose one item always spells its separator treats a `Delimiter.None`, or `undefined` for any other list. `dropped` writes the test that one item is left with `None`, over the items and the delimiter the caller names, and `refusal` the call that refuses it (`packages/common/src/utils.ts::refuseLoneDelimiter`). A builder and a `delimiter` setter refuse there. A setter that puts in new items stores no delimiter there instead, since the caller asked for the items and not for the delimiter. The builder (`emitSeparatedListFactory`) and the setters of a list read from source (`wrap.ts::inlineSetters`, `listOptionSetters`) both write it from here, so the two hold the same rule.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

@@ -2062,8 +2062,8 @@ export const structure: StructureTable = Object.freeze({
 	233: {
 		kind: 'union_type',
 		nonEmpty: [['_types', 'union_type.children']],
-		nodeOnly: [['_types', 'UnionType.types', 'a built Type', [230]]],
-		hoisted: [['types', 'UnionType.types', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
+		nodeOnly: [['_types', 'UnionType.types', 'a built PrimaryExpression / GenericType / MemberType', [210, 232, 235]]],
+		folds: [['_types', 'union_type.children', 205, ['list_splat_pattern']]],
 		lists: [['types', false, 0]]
 	},
 	234: {
@@ -2097,10 +2097,9 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'MemberType.name']
 		],
 		nodeOnly: [
-			['_qualifier', 'MemberType.qualifier', 'a built Type', [230]],
+			['_qualifier', 'MemberType.qualifier', 'a built GenericType / MemberType', [232, 235]],
 			['_name', 'MemberType.name', 'buildIdentifier(\u2026)', [1]]
 		],
-		hoisted: [['qualifier', 'MemberType.qualifier', 'a built Type', [230, 231, 232, 233, 234, 235, 324]]],
 		config: ['qualifier', 'name']
 	},
 	236: {

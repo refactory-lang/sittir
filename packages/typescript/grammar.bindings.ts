@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "a77cdaaedb9078fa55864682647cd8a8d9449cfa48de899f6402f5be64251aa0";
+export const hash = "bb4c888b2d34156ffe84c4e0e6d8ed83349331a0cd3132dfcad8be8dff1f387e";
 
 export const renames = {
 	program: "file",
@@ -127,6 +127,7 @@ export default grammar(
 			_for_header_arm2_for_declaration: { "1": field("declarators") },
 			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("declarators") },
 			_import_alias_nested_identifier: { "0": field("qualifier"), "2": field("name") },
+			_import_type_nested_identifier: { "0": field("qualifier"), "2": field("name") },
 			_number: { "1": field("value") },
 			_parameter_name: { "0/0": field("attributes"), "4": field("name") },
 			abstract_class_declaration: { "0/0": field("attributes"), "1": field("abstract") },

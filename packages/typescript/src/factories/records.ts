@@ -41,6 +41,7 @@ import {
 	nodeEquals,
 	RECEIVER,
 	applySetter,
+	refuseLoneDelimiter,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -16234,11 +16235,11 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 export function buildTypeParameter<
 	NameSlot extends T.TypeParameter.Config['name'],
 	ConstraintSlot extends T.TypeParameter.Config['constraint'],
-	ValueSlot extends T.TypeParameter.Config['value']
+	DefaultSlot extends T.TypeParameter.Config['default']
 >(
 	config: RefusingConfig<
 		T.TypeParameter.Config,
-		{ name: NameSlot; constraint: ConstraintSlot; value: ValueSlot },
+		{ name: NameSlot; constraint: ConstraintSlot; default: DefaultSlot },
 		T.TypeParameter
 	>
 ): T.TypeParameter.Bound;
@@ -16247,18 +16248,18 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	const _const = strictBooleanStorage(config.const);
 	const _name = config.name;
 	const _constraint = config.constraint;
-	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _value });
+	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameter as const);
 		if (_const) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _constraint);
-		storeCell(arena, record, 5, _value);
+		storeCell(arena, record, 5, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -16269,18 +16270,18 @@ function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config
 	const _const = strictBooleanStorage(config.const);
 	const _name = config.name;
 	const _constraint = config.constraint;
-	const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, value: _value });
+		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _value });
+	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _const, _name, _constraint, _default });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
 		patchFlag(record, 2, 1, _const);
 		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, carriedSlot(source, 'constraint', _constraint));
-		patchCell(arena, record, 5, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -16291,7 +16292,7 @@ function buildTypeParameter$set(
 		| ['const', Partial<T.TypeParameter.Config>]
 		| ['name', Partial<T.TypeParameter.Config>]
 		| ['constraint', Partial<T.TypeParameter.Config>]
-		| ['value', Partial<T.TypeParameter.Config>]
+		| ['default', Partial<T.TypeParameter.Config>]
 ): T.TypeParameter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -16299,7 +16300,7 @@ function buildTypeParameter$set(
 			case 'const':
 			case 'name':
 			case 'constraint':
-			case 'value':
+			case 'default':
 				return buildTypeParameter$patch(source, { ...(inputs.config as T.TypeParameter.Config), ...input });
 		}
 	}
@@ -16340,16 +16341,16 @@ function buildTypeParameter$set(
 				_constraint
 			) as unknown as T.TypeParameter.Bound;
 		}
-		case 'value': {
+		case 'default': {
 			const config = input;
-			const _value = wrapHoisted(config.value, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
+			const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 			return setSlot(
 				source,
 				TSKindId.TypeParameter as const,
 				'type_parameter',
 				3,
-				'value',
-				_value
+				'default',
+				_default
 			) as unknown as T.TypeParameter.Bound;
 		}
 	}
@@ -16369,19 +16370,19 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value?: Admit<T.Constraint>) =>
 				rebuilt(node, handle, () => buildTypeParameter$set(node, 'constraint', { constraint: value }))
 			);
-		case 'value':
+		case 'default':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'default',
+				'_default',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['value']>) =>
-						rebuilt(node, handle, () => buildTypeParameter$set(node, 'value', { value: value }))
+					applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['default']>) =>
+						rebuilt(node, handle, () => buildTypeParameter$set(node, 'default', { default: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -32901,10 +32902,7 @@ function _buildOrTypeExpression(
 		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'or_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('or_type_expression', 'leading');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32930,10 +32928,7 @@ function _buildOrTypeExpression$patch(
 		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
 	);
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'or_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('or_type_expression', 'leading');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -33045,10 +33040,7 @@ function _buildAndTypeExpression(
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
 	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'and_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('and_type_expression', 'leading');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -33070,10 +33062,7 @@ function _buildAndTypeExpression$patch(
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, elements);
 	const _types = rejectBareText(elements, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'and_type_expression: one element always spells its leading separator, so its delimiter is never None'
-		);
+	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('and_type_expression', 'leading');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -33895,27 +33884,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		451: withAndTypeExpression,
 		455: withSetterParameters,
 		456: withSetterParameter,
-		471: withMethodDefinitionPlain,
-		472: withMethodDefinitionGetter,
-		473: withMethodDefinitionSetter,
-		474: withMethodSignaturePlain,
-		475: withMethodSignatureGetter,
-		476: withMethodSignatureSetter,
-		477: withImportAliasEntityName,
-		478: withImportAliasExternalModuleReference,
-		479: withAbstractMethodSignaturePlain,
-		480: withAbstractMethodSignatureGetter,
-		481: withAbstractMethodSignatureSetter,
-		482: withPublicFieldDefinitionPlain,
-		483: withPublicFieldDefinitionAccessor,
-		484: withPublicFieldDefinitionAccessorDefinite,
-		485: withObjectProperties,
-		486: withObjectPatternProperties,
-		491: withConstructorDeclaration,
-		495: withReceiverParameterDeclaration,
-		497: withFormalParametersElementsReceiver,
-		498: withFormalParametersElementsReceiverGroup,
-		529: withInterfaceBody
+		472: withMethodDefinitionPlain,
+		473: withMethodDefinitionGetter,
+		474: withMethodDefinitionSetter,
+		475: withMethodSignaturePlain,
+		476: withMethodSignatureGetter,
+		477: withMethodSignatureSetter,
+		478: withImportAliasEntityName,
+		479: withImportAliasExternalModuleReference,
+		480: withAbstractMethodSignaturePlain,
+		481: withAbstractMethodSignatureGetter,
+		482: withAbstractMethodSignatureSetter,
+		483: withPublicFieldDefinitionPlain,
+		484: withPublicFieldDefinitionAccessor,
+		485: withPublicFieldDefinitionAccessorDefinite,
+		486: withObjectProperties,
+		487: withObjectPatternProperties,
+		492: withConstructorDeclaration,
+		496: withReceiverParameterDeclaration,
+		498: withFormalParametersElementsReceiver,
+		499: withFormalParametersElementsReceiverGroup,
+		530: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34131,27 +34120,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		451: 3,
 		455: 4,
 		456: 7,
-		471: 9,
-		472: 7,
+		472: 9,
 		473: 7,
-		474: 8,
-		475: 6,
+		474: 7,
+		475: 8,
 		476: 6,
-		477: 5,
-		478: 6,
-		479: 8,
-		480: 6,
+		477: 6,
+		478: 5,
+		479: 6,
+		480: 8,
 		481: 6,
-		482: 9,
-		483: 8,
-		484: 7,
-		485: 3,
+		482: 6,
+		483: 9,
+		484: 8,
+		485: 7,
 		486: 3,
-		491: 5,
-		495: 7,
-		497: 4,
-		498: 3,
-		529: 5
+		487: 3,
+		492: 5,
+		496: 7,
+		498: 4,
+		499: 3,
+		530: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34367,27 +34356,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		451: 2,
 		455: 2,
 		456: 3,
-		471: 3,
 		472: 3,
 		473: 3,
 		474: 3,
 		475: 3,
 		476: 3,
-		477: 2,
-		478: 3,
+		477: 3,
+		478: 2,
 		479: 3,
 		480: 3,
 		481: 3,
 		482: 3,
 		483: 3,
 		484: 3,
-		485: 2,
+		485: 3,
 		486: 2,
-		491: 2,
-		495: 3,
-		497: 2,
+		487: 2,
+		492: 2,
+		496: 3,
 		498: 2,
-		529: 2
+		499: 2,
+		530: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -34864,7 +34853,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0, '_const'],
 			[3, false, '_name'],
 			[4, false, '_constraint'],
-			[5, false, '_value']
+			[5, false, '_default']
 		],
 		361: [[2, false, '_type']],
 		362: [
@@ -35116,7 +35105,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		471: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35130,7 +35119,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		472: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35138,7 +35127,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		473: [
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35146,7 +35135,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		474: [
+		475: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -35159,32 +35148,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		475: [
+		476: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		476: [
+		477: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		477: [
+		478: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		478: [
+		479: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		479: [
+		480: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -35194,19 +35183,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		480: [
+		481: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		481: [
+		482: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		482: [
+		483: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -35219,7 +35208,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		483: [
+		484: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -35229,27 +35218,27 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		484: [
+		485: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		485: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
 		486: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		491: [
+		487: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		492: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		495: [
+		496: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35257,12 +35246,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		497: [
+		498: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		498: [[2, false, '_elements']],
-		529: [
+		499: [[2, false, '_elements']],
+		530: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']

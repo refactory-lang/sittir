@@ -1045,7 +1045,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	tuple_pattern: 'tuple_pattern_elements',
 	list_pattern: 'patterns',
 	not_operator: 'expression',
-	union_type: 'type',
 	list: 'collection_elements',
 	set: 'collection_elements',
 	tuple: 'tuple_elements',
@@ -1920,6 +1919,41 @@ const _K34: readonly string[] = [
 ];
 const _K35: readonly string[] = ['generic_type'];
 const _K36: readonly string[] = [
+	'await',
+	'binary_operator',
+	'string',
+	'concatenated_string',
+	'integer_hex_long',
+	'integer_hex_plain',
+	'integer_octal_long',
+	'integer_octal_plain',
+	'integer_binary_long',
+	'integer_binary_plain',
+	'integer_legacy_octal_long',
+	'integer_legacy_octal_plain',
+	'integer_decimal_long',
+	'float_point',
+	'float_leading_point',
+	'float_scientific',
+	'unary_operator',
+	'attribute',
+	'subscript',
+	'call',
+	'list',
+	'list_comprehension',
+	'dictionary',
+	'dictionary_comprehension',
+	'set',
+	'set_comprehension',
+	'tuple',
+	'parenthesized_expression',
+	'generator_expression',
+	'spread_pattern',
+	'generic_type',
+	'member_type'
+];
+const _K37: readonly string[] = ['generic_type', 'member_type'];
+const _K38: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -1958,7 +1992,7 @@ const _K36: readonly string[] = [
 	'named_expression',
 	'yield'
 ];
-const _K37: readonly string[] = [
+const _K39: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -1999,14 +2033,14 @@ const _K37: readonly string[] = [
 	'list_splat',
 	'parenthesized_list_splat'
 ];
-const _K38: readonly string[] = ['trailingComma'];
-const _K39: readonly string[] = ['interpolation', 'string_content'];
-const _K40: readonly string[] = ['quote'];
-const _K41: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
-const _K42: readonly string[] = ['format_specifier_text'];
-const _K43: readonly string[] = ['format_expression'];
-const _K44: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
-const _K45: readonly string[] = [
+const _K40: readonly string[] = ['trailingComma'];
+const _K41: readonly string[] = ['interpolation', 'string_content'];
+const _K42: readonly string[] = ['quote'];
+const _K43: readonly string[] = ['escape_interpolation', 'not_escape_sequence', 'string_fragment'];
+const _K44: readonly string[] = ['format_specifier_text'];
+const _K45: readonly string[] = ['format_expression'];
+const _K46: readonly string[] = ['pass_statement', 'break_statement', 'continue_statement'];
+const _K47: readonly string[] = [
 	'future_import_statement',
 	'import_statement',
 	'import_from_statement',
@@ -2021,7 +2055,7 @@ const _K45: readonly string[] = [
 	'exec_statement',
 	'type_alias_statement'
 ];
-const _K46: readonly string[] = [
+const _K48: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2063,9 +2097,9 @@ const _K46: readonly string[] = [
 	'parenthesized_list_splat',
 	'keyword_argument'
 ];
-const _K47: readonly string[] = ['case_pattern', 'spread_pattern'];
-const _K48: readonly string[] = ['key_value_pattern', 'map_spread_pattern'];
-const _K49: readonly string[] = [
+const _K49: readonly string[] = ['case_pattern', 'spread_pattern'];
+const _K50: readonly string[] = ['key_value_pattern', 'map_spread_pattern'];
+const _K51: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2104,13 +2138,13 @@ const _K49: readonly string[] = [
 	'named_expression',
 	'slice'
 ];
-const _K50: readonly string[] = ['pair', 'dictionary_splat'];
-const _K51: readonly string[] = ['for_in_clause', 'if_clause'];
-const _K52: readonly string[] = ['radixPrefix', 'marker'];
-const _K53: readonly string[] = ['radixPrefix'];
-const _K54: readonly string[] = ['marker'];
-const _K55: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
-const _K56: readonly string[] = [
+const _K52: readonly string[] = ['pair', 'dictionary_splat'];
+const _K53: readonly string[] = ['for_in_clause', 'if_clause'];
+const _K54: readonly string[] = ['radixPrefix', 'marker'];
+const _K55: readonly string[] = ['radixPrefix'];
+const _K56: readonly string[] = ['marker'];
+const _K57: readonly string[] = ['except_clause_exception_as', 'except_clause_exception_list'];
+const _K58: readonly string[] = [
 	'comparison_operator',
 	'not_operator',
 	'boolean_operator',
@@ -2154,9 +2188,9 @@ const _K56: readonly string[] = [
 	'assignment_type',
 	'assignment_typed'
 ];
-const _K57: readonly string[] = ['subscript', 'attribute', 'tuple_pattern', 'list_pattern', 'parenthesized_pattern'];
-const _K58: readonly string[] = ['dotted_name', 'namespace_import_declaration'];
-const _K59: readonly string[] = [
+const _K59: readonly string[] = ['subscript', 'attribute', 'tuple_pattern', 'list_pattern', 'parenthesized_pattern'];
+const _K60: readonly string[] = ['dotted_name', 'namespace_import_declaration'];
+const _K61: readonly string[] = [
 	'_simple_statements',
 	'if_statement',
 	'for_statement',
@@ -2169,8 +2203,8 @@ const _K59: readonly string[] = [
 	'decorated_definition_class_declaration',
 	'match_statement'
 ];
-const _K60: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
-const _K61: readonly string[] = [
+const _K62: readonly string[] = ['class_definition', 'method_declaration', 'constructor_declaration'];
+const _K63: readonly string[] = [
 	'subscript',
 	'attribute',
 	'spread_pattern',
@@ -2179,7 +2213,7 @@ const _K61: readonly string[] = [
 	'parenthesized_pattern',
 	'case_pattern'
 ];
-const _K62: readonly string[] = ['subscript', 'attribute'];
+const _K64: readonly string[] = ['subscript', 'attribute'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['False', 'is a reserved word'],
 	['await', 'is a reserved word'],
@@ -5158,7 +5192,19 @@ export function coerceToUnionType(...input: T.UnionType.LooseArgs): ReturnType<t
 		return input[0] as unknown as ReturnType<typeof F.buildUnionType>;
 	const _elems = restItems(input, 'types');
 	return F.buildUnionType(
-		...(_resolveManyBranch<T.Type>(_elems, 'type') as unknown as Parameters<typeof F.buildUnionType>)
+		...(listStorage(
+			_resolveKindEnumItems(_elems, [], (_v) =>
+				_resolveMany<T.PrimaryExpression | T.GenericType | T.MemberType>(
+					_v,
+					_K7,
+					_K36,
+					undefined,
+					_S0,
+					'UnionType.types'
+				)
+			),
+			(item) => coerceMixedEnumStorage(item, [])
+		) as unknown as Parameters<typeof F.buildUnionType>)
 	);
 }
 
@@ -5193,10 +5239,8 @@ export function coerceToConstrainedType(input: T.ConstrainedType.Loose): ReturnT
 
 export function resolveMemberType_qualifier(
 	value: T.MemberType.LooseConfig['qualifier']
-): T.MemberType.Config['qualifier'] {
-	return (Array.isArray(value) && value.length > 0
-		? F.buildType(coerceToUnionType(...(value as unknown as Parameters<typeof coerceToUnionType>)))
-		: _resolveOneBranch<T.Type>(value, 'type')) as unknown as T.MemberType.Config['qualifier'];
+): Admit<T.MemberType['_qualifier']> {
+	return _resolveOne<T.GenericType | T.MemberType>(value, _K0, _K37);
 }
 
 export function resolveMemberType_name(value: T.MemberType.LooseConfig['name']): Admit<T.MemberType['_name']> {
@@ -5552,7 +5596,7 @@ export function resolveParenthesizedExpression_expression(
 ): Admit<T.ParenthesizedExpression['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.Yield>(value, _K7, _K36, undefined, _S0, 'ParenthesizedExpression.expression')
+			_resolveOne<T.Expression | T.Yield>(value, _K7, _K38, undefined, _S0, 'ParenthesizedExpression.expression')
 		),
 		[]
 	);
@@ -5575,7 +5619,7 @@ export function coerceToParenthesizedExpression(
 					_resolveOne<T.Expression | T.Yield>(
 						configFieldOr(input, 'expression', () => input, TSKindId.ParenthesizedExpression),
 						_K7,
-						_K36,
+						_K38,
 						undefined,
 						_S0,
 						'ParenthesizedExpression.expression'
@@ -5617,7 +5661,7 @@ export function coerceToCollectionElements(
 						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(
 							_v,
 							_K7,
-							_K37,
+							_K39,
 							undefined,
 							_S0,
 							'CollectionElements.items'
@@ -5833,7 +5877,7 @@ export function resolveString_stringStart(
 }
 
 export function resolveString_contents(value: T.String.LooseConfig['contents']): Admit<T.String['_content']> {
-	return _resolveMany<T.Interpolation | T.StringContent>(value, _K0, _K39);
+	return _resolveMany<T.Interpolation | T.StringContent>(value, _K0, _K41);
 }
 
 export function resolveString_stringEnd(
@@ -5883,7 +5927,7 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 			_resolveKindEnumItems(_elems, [TSKindId.NotEscapeSequence], (_v) =>
 				_resolveMany<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>(
 					_v,
-					_K41,
+					_K43,
 					_super_escape_sequence
 				)
 			),
@@ -5958,7 +6002,7 @@ export function coerceToFormatSpecifier(
 		return input[0] as unknown as ReturnType<typeof F.buildFormatSpecifier>;
 	const _elems = restItems(input, 'elements');
 	return F.buildFormatSpecifier(
-		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K42, _K43) as unknown as Parameters<
+		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K44, _K45) as unknown as Parameters<
 			typeof F.buildFormatSpecifier
 		>)
 	);
@@ -6099,7 +6143,7 @@ export function coerceToSimpleStatementsElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K44, _K45)),
+					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.SimpleStatement>(_v, _K46, _K47)),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -6288,7 +6332,7 @@ export function coerceToArgumentListElements(
 						_resolveMany<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>(
 							_v,
 							_K7,
-							_K46,
+							_K48,
 							undefined,
 							_S0,
 							'ArgumentListElements.items'
@@ -6373,7 +6417,7 @@ export function coerceToListPatternCasePatterns(
 	const _elems = restItems(_rest);
 	return (F.buildListPatternCasePatterns as (...args: unknown[]) => ReturnType<typeof F.buildListPatternCasePatterns>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K47), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K49), [
 			'case_pattern',
 			'spread_pattern'
 		]) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
@@ -6405,7 +6449,7 @@ export function coerceToDictPatternElements(
 		...(_listElements(
 			_elems,
 			undefined,
-			(els) => _resolveMany<T.KeyValuePattern | T.SplatPatternDictionary>(els, _K0, _K48),
+			(els) => _resolveMany<T.KeyValuePattern | T.SplatPatternDictionary>(els, _K0, _K50),
 			['key_value_pattern', 'map_spread_pattern']
 		) as unknown as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>)
 	);
@@ -6437,7 +6481,7 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 			(els) =>
 				listStorage(
 					_resolveKindEnumItems(els, [], (_v) =>
-						_resolveMany<T.Expression | T.Slice>(_v, _K7, _K49, undefined, _S0, 'Subscripts.elements')
+						_resolveMany<T.Expression | T.Slice>(_v, _K7, _K51, undefined, _S0, 'Subscripts.elements')
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -6513,7 +6557,7 @@ export function coerceToDictionaryElements(
 	const _elems = restItems(_rest);
 	return (F.buildDictionaryElements as (...args: unknown[]) => ReturnType<typeof F.buildDictionaryElements>)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K50), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.Pair | T.DictionarySplat>(els, _K0, _K52), [
 			'pair',
 			'dictionary_splat'
 		]) as unknown as NonEmptyArray<Admit<T.Pair | T.DictionarySplat>>)
@@ -6685,7 +6729,7 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 						_resolveMany<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>(
 							_v,
 							_K7,
-							_K37,
+							_K39,
 							undefined,
 							_S0,
 							'TupleElements.items'
@@ -6769,7 +6813,7 @@ export function coerceToCaseTuplePatternElements(
 		F.buildCaseTuplePatternElements as (...args: unknown[]) => ReturnType<typeof F.buildCaseTuplePatternElements>
 	)(
 		options,
-		...(_listElements(_elems, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K47), [
+		...(_listElements(_elems, undefined, (els) => _resolveMany<T.CasePattern | T.SplatPatternList>(els, _K0, _K49), [
 			'case_pattern',
 			'spread_pattern'
 		]) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>)
@@ -7046,7 +7090,7 @@ export function coerceToComprehensionClauses(
 		return input[0] as unknown as ReturnType<typeof F.buildComprehensionClauses>;
 	const _elems = restItems(input, 'contents');
 	return F.buildComprehensionClauses(
-		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K51) as unknown as Parameters<
+		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K53) as unknown as Parameters<
 			typeof F.buildComprehensionClauses
 		>)
 	);
@@ -7120,7 +7164,7 @@ export function coerceToIntegerHexLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K52)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K54)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7150,14 +7194,14 @@ export function coerceToIntegerHexLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K52))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexLong, _K54))
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerHexLong,
-		_K52
+		_K54
 	);
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7227,7 +7271,7 @@ export function coerceToIntegerHexPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K53)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K55)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7245,14 +7289,14 @@ export function coerceToIntegerHexPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0x' | '0X', '0x'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0x', '0X'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K53))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerHexPlain, _K55))
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerHexPlain,
-		_K53
+		_K55
 	);
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7332,7 +7376,7 @@ export function coerceToIntegerOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K52)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K54)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7362,14 +7406,14 @@ export function coerceToIntegerOctalLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K52))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalLong, _K54))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerOctalLong,
-		_K52
+		_K54
 	);
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7439,7 +7483,7 @@ export function coerceToIntegerOctalPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K53)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K55)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7457,14 +7501,14 @@ export function coerceToIntegerOctalPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0o' | '0O', '0o'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0o', '0O'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K53))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerOctalPlain, _K55))
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerOctalPlain,
-		_K53
+		_K55
 	);
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7544,7 +7588,7 @@ export function coerceToIntegerBinaryLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K52)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K54)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7574,14 +7618,14 @@ export function coerceToIntegerBinaryLong<
 		>;
 	const _spelled =
 		typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K52))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryLong, _K54))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerBinaryLong,
-		_K52
+		_K54
 	);
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7651,7 +7695,7 @@ export function coerceToIntegerBinaryPlain<
 	'radixPrefix',
 	CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K53)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K55)) {
 		const _own0 = (input as Record<string, unknown>)['radixPrefix'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['radixPrefix'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7669,14 +7713,14 @@ export function coerceToIntegerBinaryPlain<
 			CoercedSpelling<I, O, 'radixPrefix', '0b' | '0B', '0b'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0b', '0B'] as const, [''] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K53))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerBinaryPlain, _K55))
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryPlain, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerBinaryPlain,
-		_K53
+		_K55
 	);
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7740,7 +7784,7 @@ export function coerceToIntegerLegacyOctalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K54)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K56)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7758,14 +7802,14 @@ export function coerceToIntegerLegacyOctalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, ['0'] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K54))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerLegacyOctalLong, _K56))
 		currentHandle()?.admit?.(TSKindId.IntegerLegacyOctalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerLegacyOctalLong,
-		_K54
+		_K56
 	);
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -7860,7 +7904,7 @@ export function coerceToIntegerDecimalLong<
 	'marker',
 	CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 > {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K54)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K56)) {
 		const _own0 = (input as Record<string, unknown>)['marker'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['marker'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -7878,14 +7922,14 @@ export function coerceToIntegerDecimalLong<
 			CoercedSpelling<I, O, 'marker', 'L' | 'l', 'L', 'close'>
 		>;
 	const _spelled = typeof input === 'string' ? spelledForm(input, [''] as const, ['L', 'l'] as const) : undefined;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K54))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.IntegerDecimalLong, _K56))
 		currentHandle()?.admit?.(TSKindId.IntegerDecimalLong, [input], undefined, true);
 	const _value = configFieldOr(
 		input,
 		'content',
 		() => (_spelled === undefined ? input : _spelled.interior),
 		TSKindId.IntegerDecimalLong,
-		_K54
+		_K56
 	);
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolveOne<string>(_value, _K0, _K0),
@@ -8452,7 +8496,7 @@ export function coerceToExceptClauseExceptionList(
 export function resolveExceptClauseException_content(
 	value: T.ExceptClauseException.LooseConfig['content']
 ): Admit<T.ExceptClauseException['_content']> {
-	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K55);
+	return _resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(value, _K0, _K57);
 }
 
 export function coerceToExceptClauseException<const I extends T.ExceptClauseException.Loose>(
@@ -8469,7 +8513,7 @@ export function coerceToExceptClauseException(
 		_resolveOne<T.ExceptClauseExceptionAs | T.ExceptClauseExceptionList>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExceptClauseException),
 			_K0,
-			_K55
+			_K57
 		)
 	);
 }
@@ -8517,7 +8561,7 @@ export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['val
 			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(
 				value,
 				_K7,
-				_K56,
+				_K58,
 				undefined,
 				_S0,
 				'AssignmentEq.value'
@@ -9191,7 +9235,7 @@ export function resolveParenthesizedPattern_pattern(
 	return _resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
 		value,
 		_K13,
-		_K57,
+		_K59,
 		undefined,
 		_S0,
 		'ParenthesizedPattern.pattern'
@@ -9210,7 +9254,7 @@ export function coerceToParenthesizedPattern(
 		_resolveOne<Exclude<T.Pattern, T.ListSplatPattern>>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 			_K13,
-			_K57,
+			_K59,
 			undefined,
 			_S0,
 			'ParenthesizedPattern.pattern'
@@ -9241,7 +9285,7 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 		...(_listElements(
 			_elems,
 			undefined,
-			(els) => _resolveMany<T.DottedName | T.NamespaceImportDeclaration>(els, _K0, _K58),
+			(els) => _resolveMany<T.DottedName | T.NamespaceImportDeclaration>(els, _K0, _K60),
 			['dotted_name', 'namespace_import_declaration']
 		) as unknown as NonEmptyArray<Admit<T.DottedName | T.NamespaceImportDeclaration>>)
 	);
@@ -9379,7 +9423,7 @@ export function coerceToBlockClassDeclaration(
 			| T.ConstructorDeclaration
 			| T.DecoratedDefinitionClassDeclaration
 			| T.MethodDeclaration
-		>(_elems, _K0, _K59) as unknown as Parameters<typeof F.buildBlockClassDeclaration>)
+		>(_elems, _K0, _K61) as unknown as Parameters<typeof F.buildBlockClassDeclaration>)
 	);
 }
 
@@ -9438,7 +9482,7 @@ export function resolveDecoratedDefinitionClassDeclaration_decorators(
 export function resolveDecoratedDefinitionClassDeclaration_definition(
 	value: T.DecoratedDefinitionClassDeclaration.LooseConfig['definition']
 ): Admit<T.DecoratedDefinitionClassDeclaration['_definition']> {
-	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K60);
+	return _resolveOne<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>(value, _K0, _K62);
 }
 
 export function coerceToDecoratedDefinitionClassDeclaration<
@@ -9495,7 +9539,7 @@ export function coerceToBareTuplePattern(
 				_resolveMany<T.Pattern | T.CasePattern | T.SplatPatternList>(
 					els,
 					_K13,
-					_K61,
+					_K63,
 					undefined,
 					_S0,
 					'BareTuplePattern.elements'
@@ -9523,7 +9567,7 @@ export function resolveSpreadPattern_pattern(
 				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 					value,
 					_K13,
-					_K62,
+					_K64,
 					undefined,
 					_S1,
 					'SpreadPattern.pattern'
@@ -9569,7 +9613,7 @@ export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): ReturnType<
 							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
 								configFieldOr(input, 'pattern', () => input, TSKindId.SpreadPattern),
 								_K13,
-								_K62,
+								_K64,
 								undefined,
 								_S1,
 								'SpreadPattern.pattern'
@@ -9587,7 +9631,7 @@ export function resolveMapSpreadPattern_pattern(
 	return _resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 		value,
 		_K13,
-		_K62,
+		_K64,
 		undefined,
 		_S0,
 		'MapSpreadPattern.pattern'
@@ -9621,7 +9665,7 @@ export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): Retur
 		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.MapSpreadPattern),
 			_K13,
-			_K62,
+			_K64,
 			undefined,
 			_S0,
 			'MapSpreadPattern.pattern'

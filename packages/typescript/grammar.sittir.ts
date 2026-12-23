@@ -957,6 +957,7 @@ export default grammar(enrich(base), wire({
 		class: { '4/0': field('heritage') },
 		abstract_class_declaration: { '5/0': field('heritage') },
 		array_type: { 0: field('element') },
+		type_parameter: { 3: field('default') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
 
@@ -1126,7 +1127,10 @@ export default grammar(enrich(base), wire({
 			seq('{', 'with', ':', '{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}', optional(field('trailing_comma', ',')), '}')
 		),
 		_import_type_attributes_argument: vocabulary(($) => seq(',', field('attributes', $.import_type_attributes))),
-		_import_type_qualifier: vocabulary(($) => seq('.', field('qualifier', choice($._identifier_name, $.nested_identifier)))),
+		_import_type_nested_identifier: vocabulary(($) =>
+			edit(copy('nested_identifier', { name: '_import_type_nested_identifier' }), { 'object:': choice($._identifier_name, alias($._import_type_nested_identifier, $.nested_identifier)) })
+		),
+		_import_type_qualifier: vocabulary(($) => seq('.', field('qualifier', choice($._identifier_name, alias($._import_type_nested_identifier, $.nested_identifier))))),
 		import_type: vocabulary(($) =>
 			prec.right(
 				seq(

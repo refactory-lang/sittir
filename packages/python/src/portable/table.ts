@@ -16165,8 +16165,7 @@ export const build: PortableBuildTable = {
 							name: 'qualifier',
 							steps: [
 								{
-									key: 'qualifier',
-									stored: '_qualifier'
+									key: 'qualifier'
 								}
 							],
 							multiple: false,
@@ -16174,36 +16173,9 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [235, 'qualifier'],
-									kinds: []
-								},
-								{
-									at: [230, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211,
-										212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244,
-										245, 246, 250, 251, 252, 259, 260, 261, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
+									kinds: [232, 235]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						},
 						{
 							name: 'name',
@@ -16233,18 +16205,18 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							slot: 'qualifier',
-							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211, 212,
-								213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246,
-								250, 251, 252, 259, 260, 261, 291, 292, 293, 294, 295
-							]
+							kinds: [232, 235]
 						},
 						{
 							absent: [],
 							required: ['name', 'qualifier']
 						}
 					],
-					holders: [[230, 'content']]
+					holders: [
+						[230, 'content'],
+						[233, 'types'],
+						[235, 'qualifier']
+					]
 				}
 			]
 		},
@@ -18608,6 +18580,7 @@ export const build: PortableBuildTable = {
 						[228, 'callee'],
 						[229, 'name'],
 						[230, 'content'],
+						[233, 'types'],
 						[236, 'value'],
 						[241, 'key'],
 						[241, 'value'],
@@ -24923,15 +24896,10 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [233, 'types'],
-									kinds: [],
-									many: true
-								},
-								{
-									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 205, 210, 211,
-										212, 213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244,
-										245, 246, 250, 251, 252, 259, 260, 261, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 205, 210, 213, 214,
+										225, 226, 228, 232, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 291,
+										292, 293, 294, 295
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -24939,12 +24907,7 @@ export const build: PortableBuildTable = {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
+									many: true
 								}
 							],
 							takers: {

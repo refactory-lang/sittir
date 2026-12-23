@@ -3210,7 +3210,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('where_predicate_type_bound', () => {
 		it('factory produces correct type', () => {
 			const node = ir.wherePredicateTypeBound({
-				bounded: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounded: TSKindId.UnitType as never,
 				bounds: [TSKindId.UnitType as never]
 			});
 			expect(node.$type).toBe(TSKindId.WherePredicateTypeBound);
@@ -3218,7 +3218,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.wherePredicateTypeBound({
-				bounded: { $type: TSKindId.Identifier, text: 'test' } as never,
+				bounded: TSKindId.UnitType as never,
 				bounds: [TSKindId.UnitType as never]
 			});
 			const rendered = node.$render!();

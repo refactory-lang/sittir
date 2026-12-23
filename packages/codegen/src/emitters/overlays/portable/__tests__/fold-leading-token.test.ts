@@ -65,6 +65,18 @@ describe('the arms of a fold', () => {
 		expect(path.arms.flatMap(({ slots }) => slots.map(({ minimum }) => minimum))).toEqual([2, 2]);
 	});
 
+	it('keep the two items a form needs when no other form takes its items alone', async () => {
+		const { path } = await unionBuild(
+			[
+				['words', listOf('$.word')],
+				['digits', "seq(field('item', $.digit), repeat(seq('|', field('item', $.digit))))"]
+			],
+			ITEMS,
+			ITEM_CLAIMS
+		);
+		expect(path.arms.map(({ slots }) => slots.map(({ minimum }) => minimum))).toEqual([[2], [1]]);
+	});
+
 	it('stay two at the root when the kinds their slots hold tell them apart', async () => {
 		const { path, undecided } = await unionBuild(
 			[

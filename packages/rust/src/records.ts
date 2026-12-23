@@ -397,7 +397,7 @@ export const records = {
 	ParenthesizedTraitBoundNode: { words: 3, type_: { word: 2 } },
 	ParenthesizedPatternNode: { words: 3, pattern: { word: 2 } },
 	OrPatternListNode: { words: 4, leading_vert: { word: 2 }, elements: { word: 3 } },
-	OrPatternPrefixNode: { words: 3, pattern_no_top_alt: { word: 2 } },
+	OrPatternPrefixNode: { words: 3, pattern: { word: 2 } },
 	ArrayTypeSemiNode: { words: 4, element: { word: 2 }, length: { word: 3 } },
 	ArrayTypeListNode: { words: 3, element: { word: 2 } },
 	TuplePatternElementsNode: { words: 3, item: { word: 2, run: true } },

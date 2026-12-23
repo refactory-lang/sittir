@@ -40,6 +40,46 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between binary_operator, union_type on ':' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "binary_operator",
+          "union_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "binary_operator"
+        ],
+        [
+          "union_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "pattern",
+          "':'",
+          "primary_expression",
+          "'|'",
+          "primary_expression"
+        ],
+        "lookahead": "':'",
+        "interpretations": [
+          "union_type_repeat1",
+          "binary_operator"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between except_clause_exception_as, except_clause_exception_list on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -580,6 +620,25 @@
       ],
       "landedIn": [
         "list_splat_pattern"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
+    "ownerKind": "union_type",
+    "message": "the authored 'union_type' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "union_type",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "union_type"
       ]
     }
   },

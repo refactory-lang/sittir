@@ -738,7 +738,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['leadingVert', 0, undefined, '_leading_vert', undefined, true],
 		['elements', 1, undefined, '_elements']
 	],
-	443: [['patternNoTopAlt', 0, undefined, '_pattern_no_top_alt']],
+	443: [['pattern', 0, undefined, '_pattern']],
 	444: [
 		['element', 0, undefined, '_element'],
 		['length', 1, undefined, '_length']
@@ -3293,12 +3293,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_type_parameters', 'WherePredicateTypeBound.typeParameters', 'a built TypeParameters', [218]],
-			[
-				'_bounded',
-				'WherePredicateTypeBound.bounded',
-				'buildIdentifier(\u2026)',
-				[1, 238, 239, 240, 243, 249, 250, 260, 338]
-			],
+			['_bounded', 'WherePredicateTypeBound.bounded', 'a built Type', [235]],
 			['_bounds', 'WherePredicateTypeBound.bounds', 'a built TraitBounds', [215]]
 		],
 		hoisted: [
@@ -4029,11 +4024,11 @@ export const structure: StructureTable = Object.freeze({
 	},
 	443: {
 		kind: 'or_pattern_prefix',
-		required: [['_pattern_no_top_alt', 'patternNoTopAlt']],
-		single: [['_pattern_no_top_alt', 'OrPatternPrefix.patternNoTopAlt']],
-		nodeOnly: [['_pattern_no_top_alt', 'OrPatternPrefix.patternNoTopAlt', 'a built PatternNoTopAlt', [355]]],
-		folds: [['_pattern_no_top_alt', 'or_pattern_prefix.patternNoTopAlt', 260, ['scoped_identifier']]],
-		config: ['patternNoTopAlt']
+		required: [['_pattern', 'pattern']],
+		single: [['_pattern', 'OrPatternPrefix.pattern']],
+		nodeOnly: [['_pattern', 'OrPatternPrefix.pattern', 'a built PatternNoTopAlt', [355]]],
+		folds: [['_pattern', 'or_pattern_prefix.pattern', 260, ['scoped_identifier']]],
+		config: ['pattern']
 	},
 	444: {
 		kind: 'array_type_semi',

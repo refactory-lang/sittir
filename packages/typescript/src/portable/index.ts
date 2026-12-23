@@ -364,6 +364,7 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
+		| 471
 		| 470
 		| TSKindId.TemplateChars
 		| TSKindId.Array
@@ -512,6 +513,7 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
+		| 471
 		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -572,6 +574,7 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
+		| 471
 		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -582,6 +585,7 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
+		| 471
 		| 470
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -683,6 +687,7 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
+		| 471
 		| 470
 		| TSKindId.TemplateChars
 		| TSKindId.ArrayPattern
@@ -738,6 +743,7 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
+		| 471
 		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -776,6 +782,7 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
+		| 471
 		| 470
 		| TSKindId.TemplateChars
 		| TSKindId.AbstractClassDeclaration
@@ -993,6 +1000,7 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
+		| 471
 		| 470
 		| TSKindId.TemplateChars
 		| TSKindId.Array
@@ -1079,6 +1087,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 471
 		| 470
 		| TSKindId.TemplateChars
 		| TSKindId.AnyKeyword
@@ -1202,6 +1211,7 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
+		| 471
 		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
@@ -5577,6 +5587,7 @@ const table: PortableTable = {
 		'element.tuple.member.optional': { ids: [TSKindId.OptionalTupleParameter], exact: true },
 		expression: {
 			ids: [
+				471,
 				470,
 				TSKindId.TemplateChars,
 				TSKindId.Array,
@@ -5742,6 +5753,7 @@ const table: PortableTable = {
 		'expression.function': { ids: [TSKindId.FunctionExpression, TSKindId.GeneratorFunction], exact: true },
 		'expression.identifier': {
 			ids: [
+				471,
 				470,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
@@ -5824,6 +5836,7 @@ const table: PortableTable = {
 		file: { ids: [TSKindId.Program], exact: true },
 		identifier: {
 			ids: [
+				471,
 				470,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
@@ -5837,7 +5850,7 @@ const table: PortableTable = {
 			exact: false
 		},
 		'identifier.qualified': {
-			ids: [470, TSKindId.QualifiedIdentifier, TSKindId.NestedTypeIdentifier, TSKindId.TypeQueryMemberExpression],
+			ids: [471, 470, TSKindId.QualifiedIdentifier, TSKindId.NestedTypeIdentifier, TSKindId.TypeQueryMemberExpression],
 			exact: false
 		},
 		'identifier.receiver': { ids: [TSKindId.This], exact: true },
@@ -5967,6 +5980,7 @@ const table: PortableTable = {
 		'modifier.visibility.public': { ids: [TSKindId.PublicKeyword], exact: true },
 		pattern: {
 			ids: [
+				471,
 				470,
 				TSKindId.TemplateChars,
 				TSKindId.ArrayPattern,
@@ -6034,6 +6048,7 @@ const table: PortableTable = {
 		'pattern.expression.collection.object': { ids: [TSKindId.ObjectPattern], exact: true },
 		'pattern.identifier': {
 			ids: [
+				471,
 				470,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
@@ -6082,6 +6097,7 @@ const table: PortableTable = {
 		},
 		statement: {
 			ids: [
+				471,
 				470,
 				TSKindId.TemplateChars,
 				TSKindId.AbstractClassDeclaration,
@@ -6313,6 +6329,7 @@ const table: PortableTable = {
 		'statement.export.default': { ids: [TSKindId.ExportStatementDefaultDeclaration], exact: false },
 		'statement.expression': {
 			ids: [
+				471,
 				470,
 				TSKindId.TemplateChars,
 				TSKindId.Array,
@@ -6407,6 +6424,7 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
+				471,
 				470,
 				TSKindId.TemplateChars,
 				TSKindId.AnyKeyword,
@@ -6553,6 +6571,7 @@ const table: PortableTable = {
 		'type.expression.unary.unique': { ids: [TSKindId.Unique], exact: true },
 		'type.identifier': {
 			ids: [
+				471,
 				470,
 				TSKindId.DefaultKeyword,
 				TSKindId.Identifier,
@@ -6650,6 +6669,7 @@ const table: PortableTable = {
 		}
 	},
 	entries: {
+		[471]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[470]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[468]: [{ path: 'element.pair', within: [], test: [] }],
 		[TSKindId.TemplateChars]: [{ path: 'literal.string.text', within: [], test: [] }],
@@ -6659,8 +6679,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.abstract.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '480': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '481': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature.abstract']
 			},
@@ -6668,8 +6688,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.abstract.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '480': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '481': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature.abstract']
 			},
@@ -6677,8 +6697,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.abstract.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '480': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '481': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature.abstract']
 			},
@@ -6689,8 +6709,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.abstract.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '479': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '480': 0 } } }
 				],
 				refines: ['declaration.member.method.signature.abstract']
 			},
@@ -6698,8 +6718,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.abstract.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '479': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '480': 0 } } }
 				],
 				refines: ['declaration.member.method.signature.abstract']
 			},
@@ -6707,8 +6727,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.abstract.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '479': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '479': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '480': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '480': 0 } } }
 				],
 				refines: ['declaration.member.method.signature.abstract']
 			},
@@ -6719,8 +6739,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.abstract.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '481': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '482': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature.abstract']
 			},
@@ -6728,8 +6748,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.abstract.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '481': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '482': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature.abstract']
 			},
@@ -6737,8 +6757,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.abstract.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '481': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '482': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature.abstract']
 			},
@@ -7041,8 +7061,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '491': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '492': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			},
@@ -7050,8 +7070,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '491': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '492': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			},
@@ -7059,8 +7079,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '491': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '492': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			}
@@ -7206,8 +7226,8 @@ const table: PortableTable = {
 				path: 'declaration.type.interface',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '{', slots: { '529': 0 } } },
-					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '}', slots: { '529': 2 } } }
+					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '{', slots: { '530': 0 } } },
+					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '}', slots: { '530': 2 } } }
 				]
 			},
 			{ path: 'declaration.type.interface', within: [], test: [] }
@@ -7343,8 +7363,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '472': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '473': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter']
 			},
@@ -7352,8 +7372,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '472': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '473': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter']
 			},
@@ -7361,8 +7381,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '472': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '473': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter']
 			},
@@ -7373,9 +7393,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.static.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '471': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '472': 0 } } }
 				],
 				refines: ['declaration.member.method.private', 'declaration.member.method.static', 'declaration.member.method']
 			},
@@ -7383,9 +7403,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.static.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '471': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '472': 0 } } }
 				],
 				refines: [
 					'declaration.member.method.protected',
@@ -7397,9 +7417,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.static.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '471': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '472': 0 } } }
 				],
 				refines: ['declaration.member.method.public', 'declaration.member.method.static', 'declaration.member.method']
 			},
@@ -7407,8 +7427,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '472': 0 } } }
 				],
 				refines: ['declaration.member.method']
 			},
@@ -7416,8 +7436,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '472': 0 } } }
 				],
 				refines: ['declaration.member.method']
 			},
@@ -7425,15 +7445,15 @@ const table: PortableTable = {
 				path: 'declaration.member.method.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '471': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '471': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '472': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '472': 0 } } }
 				],
 				refines: ['declaration.member.method']
 			},
 			{
 				path: 'declaration.member.method.static',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '471': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '472': 1 } } }],
 				refines: ['declaration.member.method']
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
@@ -7443,8 +7463,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '473': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '474': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter']
 			},
@@ -7452,8 +7472,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '473': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '474': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter']
 			},
@@ -7461,8 +7481,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '473': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '473': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '474': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter']
 			},
@@ -7473,8 +7493,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '475': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '476': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature']
 			},
@@ -7482,8 +7502,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '475': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '476': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature']
 			},
@@ -7491,8 +7511,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.getter.signature.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '475': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '476': 0 } } }
 				],
 				refines: ['declaration.member.accessor.getter.signature']
 			},
@@ -7503,9 +7523,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.static.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '474': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '475': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '475': 0 } } }
 				],
 				refines: [
 					'declaration.member.method.signature.private',
@@ -7517,9 +7537,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.static.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '474': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '475': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '475': 0 } } }
 				],
 				refines: [
 					'declaration.member.method.signature.protected',
@@ -7531,9 +7551,9 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.static.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'present', slots: { '474': 1 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'present', slots: { '475': 1 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '475': 0 } } }
 				],
 				refines: [
 					'declaration.member.method.signature.public',
@@ -7545,8 +7565,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '475': 0 } } }
 				],
 				refines: ['declaration.member.method.signature']
 			},
@@ -7554,8 +7574,8 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '475': 0 } } }
 				],
 				refines: ['declaration.member.method.signature']
 			},
@@ -7563,15 +7583,15 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '474': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '474': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '475': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '475': 0 } } }
 				],
 				refines: ['declaration.member.method.signature']
 			},
 			{
 				path: 'declaration.member.method.signature.static',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '474': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '475': 1 } } }],
 				refines: ['declaration.member.method.signature']
 			},
 			{ path: 'declaration.member.method.signature', within: [], test: [] }
@@ -7581,8 +7601,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '476': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '477': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '477': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature']
 			},
@@ -7590,8 +7610,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '476': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '477': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '477': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature']
 			},
@@ -7599,8 +7619,8 @@ const table: PortableTable = {
 				path: 'declaration.member.accessor.setter.signature.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '476': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '476': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '477': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '477': 0 } } }
 				],
 				refines: ['declaration.member.accessor.setter.signature']
 			},
@@ -7768,8 +7788,8 @@ const table: PortableTable = {
 				path: 'declaration.member.property.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '483': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '484': 1 } } }
 				],
 				refines: ['declaration.member.property']
 			},
@@ -7777,8 +7797,8 @@ const table: PortableTable = {
 				path: 'declaration.member.property.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '483': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '484': 1 } } }
 				],
 				refines: ['declaration.member.property']
 			},
@@ -7786,15 +7806,15 @@ const table: PortableTable = {
 				path: 'declaration.member.property.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '483': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '484': 1 } } }
 				],
 				refines: ['declaration.member.property']
 			},
 			{
 				path: 'declaration.member.property.signature.abstract',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '483': 3 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'present', slots: { '484': 3 } } }],
 				refines: ['declaration.member.property']
 			},
 			{ path: 'declaration.member.property', within: [], test: [] }
@@ -7804,8 +7824,8 @@ const table: PortableTable = {
 				path: 'declaration.member.property.definite.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '484': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '485': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '485': 1 } } }
 				],
 				refines: ['declaration.member.property.definite']
 			},
@@ -7813,8 +7833,8 @@ const table: PortableTable = {
 				path: 'declaration.member.property.definite.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '484': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '485': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '485': 1 } } }
 				],
 				refines: ['declaration.member.property.definite']
 			},
@@ -7822,8 +7842,8 @@ const table: PortableTable = {
 				path: 'declaration.member.property.definite.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '484': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '484': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '485': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '485': 1 } } }
 				],
 				refines: ['declaration.member.property.definite']
 			},
@@ -7834,9 +7854,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.optional.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.private', 'declaration.member.field.optional', 'declaration.member.field']
 			},
@@ -7844,9 +7864,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.optional.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.protected', 'declaration.member.field.optional', 'declaration.member.field']
 			},
@@ -7854,9 +7874,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.optional.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.public', 'declaration.member.field.optional', 'declaration.member.field']
 			},
@@ -7864,9 +7884,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.definite.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.private', 'declaration.member.field.definite', 'declaration.member.field']
 			},
@@ -7874,9 +7894,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.definite.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.protected', 'declaration.member.field.definite', 'declaration.member.field']
 			},
@@ -7884,9 +7904,9 @@ const table: PortableTable = {
 				path: 'declaration.member.field.definite.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '482': 8 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '483': 8 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field.public', 'declaration.member.field.definite', 'declaration.member.field']
 			},
@@ -7894,8 +7914,8 @@ const table: PortableTable = {
 				path: 'declaration.member.field.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field']
 			},
@@ -7903,8 +7923,8 @@ const table: PortableTable = {
 				path: 'declaration.member.field.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field']
 			},
@@ -7912,21 +7932,21 @@ const table: PortableTable = {
 				path: 'declaration.member.field.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '482': 2 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '482': 2 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '483': 2 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '483': 2 } } }
 				],
 				refines: ['declaration.member.field']
 			},
 			{
 				path: 'declaration.member.field.optional',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '482': 8 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '?', slots: { '483': 8 } } }],
 				refines: ['declaration.member.field']
 			},
 			{
 				path: 'declaration.member.field.definite',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '482': 8 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!', slots: { '483': 8 } } }],
 				refines: ['declaration.member.field']
 			},
 			{ path: 'declaration.member.field', within: [], test: [] }
@@ -7942,8 +7962,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '495': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '495': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '496': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '496': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -7951,8 +7971,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '495': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '495': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '496': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '496': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -7960,8 +7980,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '495': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '495': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '496': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '496': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -8377,21 +8397,21 @@ const table: PortableTable = {
 export const queryModifiers: QueryModifiers = Object.freeze({
 	[TSKindId.AbstractClassDeclaration]: { abstract: { op: 'and', of: [] } },
 	[TSKindId.AbstractMethodSignatureGetter]: {
-		override: { op: 'present', slots: { '480': 1 } },
-		privateName: { op: 'is', types: [111], slots: { '480': 2 } },
-		computed: { op: 'is', types: [294], slots: { '480': 2 } }
-	},
-	[TSKindId.AbstractMethodSignaturePlain]: {
-		override: { op: 'present', slots: { '479': 1 } },
-		optional: { op: 'present', slots: { '479': 4 } },
-		generator: { op: 'present', slots: { '479': 2 } },
-		privateName: { op: 'is', types: [111], slots: { '479': 3 } },
-		computed: { op: 'is', types: [294], slots: { '479': 3 } }
-	},
-	[TSKindId.AbstractMethodSignatureSetter]: {
 		override: { op: 'present', slots: { '481': 1 } },
 		privateName: { op: 'is', types: [111], slots: { '481': 2 } },
 		computed: { op: 'is', types: [294], slots: { '481': 2 } }
+	},
+	[TSKindId.AbstractMethodSignaturePlain]: {
+		override: { op: 'present', slots: { '480': 1 } },
+		optional: { op: 'present', slots: { '480': 4 } },
+		generator: { op: 'present', slots: { '480': 2 } },
+		privateName: { op: 'is', types: [111], slots: { '480': 3 } },
+		computed: { op: 'is', types: [294], slots: { '480': 3 } }
+	},
+	[TSKindId.AbstractMethodSignatureSetter]: {
+		override: { op: 'present', slots: { '482': 1 } },
+		privateName: { op: 'is', types: [111], slots: { '482': 2 } },
+		computed: { op: 'is', types: [294], slots: { '482': 2 } }
 	},
 	[TSKindId.ArrowFunction]: { async: { op: 'present', slots: { '250': 0 } } },
 	[TSKindId.Asserts]: { asserts: { op: 'and', of: [] } },
@@ -8418,7 +8438,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		async: { op: 'present', slots: { '249': 0 } },
 		generator: { op: 'and', of: [] }
 	},
-	[TSKindId.ImportAliasExternalModuleReference]: { typeOnly: { op: 'present', slots: { '478': 0 } } },
+	[TSKindId.ImportAliasExternalModuleReference]: { typeOnly: { op: 'present', slots: { '479': 0 } } },
 	[TSKindId.ImportSpecifierAs]: { typeOnly: { op: 'present', slots: { '416': 0 } } },
 	[TSKindId.ImportSpecifierName]: { typeOnly: { op: 'present', slots: { '415': 0 } } },
 	[TSKindId.ImportStatement]: { typeOnly: { op: 'present', slots: { '196': 0 } } },
@@ -8428,46 +8448,46 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		privateName: { op: 'is', types: [111], slots: { '257': 2 } }
 	},
 	[TSKindId.MethodDefinitionGetter]: {
-		static: { op: 'present', slots: { '472': 1 } },
-		override: { op: 'present', slots: { '472': 2 } },
-		privateName: { op: 'is', types: [111], slots: { '472': 3 } },
-		computed: { op: 'is', types: [294], slots: { '472': 3 } }
-	},
-	[TSKindId.MethodDefinitionPlain]: {
-		override: { op: 'present', slots: { '471': 2 } },
-		readonly: { op: 'present', slots: { '471': 3 } },
-		async: { op: 'present', slots: { '471': 4 } },
-		optional: { op: 'present', slots: { '471': 7 } },
-		generator: { op: 'present', slots: { '471': 5 } },
-		privateName: { op: 'is', types: [111], slots: { '471': 6 } },
-		computed: { op: 'is', types: [294], slots: { '471': 6 } }
-	},
-	[TSKindId.MethodDefinitionSetter]: {
 		static: { op: 'present', slots: { '473': 1 } },
 		override: { op: 'present', slots: { '473': 2 } },
 		privateName: { op: 'is', types: [111], slots: { '473': 3 } },
 		computed: { op: 'is', types: [294], slots: { '473': 3 } }
 	},
-	[TSKindId.MethodSignatureGetter]: {
-		static: { op: 'present', slots: { '475': 1 } },
-		override: { op: 'present', slots: { '475': 2 } },
-		privateName: { op: 'is', types: [111], slots: { '475': 3 } },
-		computed: { op: 'is', types: [294], slots: { '475': 3 } }
+	[TSKindId.MethodDefinitionPlain]: {
+		override: { op: 'present', slots: { '472': 2 } },
+		readonly: { op: 'present', slots: { '472': 3 } },
+		async: { op: 'present', slots: { '472': 4 } },
+		optional: { op: 'present', slots: { '472': 7 } },
+		generator: { op: 'present', slots: { '472': 5 } },
+		privateName: { op: 'is', types: [111], slots: { '472': 6 } },
+		computed: { op: 'is', types: [294], slots: { '472': 6 } }
 	},
-	[TSKindId.MethodSignaturePlain]: {
+	[TSKindId.MethodDefinitionSetter]: {
+		static: { op: 'present', slots: { '474': 1 } },
 		override: { op: 'present', slots: { '474': 2 } },
-		readonly: { op: 'present', slots: { '474': 3 } },
-		async: { op: 'present', slots: { '474': 4 } },
-		optional: { op: 'present', slots: { '474': 7 } },
-		generator: { op: 'present', slots: { '474': 5 } },
-		privateName: { op: 'is', types: [111], slots: { '474': 6 } },
-		computed: { op: 'is', types: [294], slots: { '474': 6 } }
+		privateName: { op: 'is', types: [111], slots: { '474': 3 } },
+		computed: { op: 'is', types: [294], slots: { '474': 3 } }
 	},
-	[TSKindId.MethodSignatureSetter]: {
+	[TSKindId.MethodSignatureGetter]: {
 		static: { op: 'present', slots: { '476': 1 } },
 		override: { op: 'present', slots: { '476': 2 } },
 		privateName: { op: 'is', types: [111], slots: { '476': 3 } },
 		computed: { op: 'is', types: [294], slots: { '476': 3 } }
+	},
+	[TSKindId.MethodSignaturePlain]: {
+		override: { op: 'present', slots: { '475': 2 } },
+		readonly: { op: 'present', slots: { '475': 3 } },
+		async: { op: 'present', slots: { '475': 4 } },
+		optional: { op: 'present', slots: { '475': 7 } },
+		generator: { op: 'present', slots: { '475': 5 } },
+		privateName: { op: 'is', types: [111], slots: { '475': 6 } },
+		computed: { op: 'is', types: [294], slots: { '475': 6 } }
+	},
+	[TSKindId.MethodSignatureSetter]: {
+		static: { op: 'present', slots: { '477': 1 } },
+		override: { op: 'present', slots: { '477': 2 } },
+		privateName: { op: 'is', types: [111], slots: { '477': 3 } },
+		computed: { op: 'is', types: [294], slots: { '477': 3 } }
 	},
 	[TSKindId.OptionalParameter]: {
 		override: { op: 'present', slots: { '325': 2 } },
@@ -8485,28 +8505,28 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		computed: { op: 'is', types: [294], slots: { '358': 4 } }
 	},
 	[TSKindId.PublicFieldDefinitionAccessor]: {
-		static: { op: 'present', slots: { '483': 2 } },
-		override: { op: 'present', slots: { '483': 4 } },
-		privateName: { op: 'is', types: [111], slots: { '483': 5 } },
-		computed: { op: 'is', types: [294], slots: { '483': 5 } }
+		static: { op: 'present', slots: { '484': 2 } },
+		override: { op: 'present', slots: { '484': 4 } },
+		privateName: { op: 'is', types: [111], slots: { '484': 5 } },
+		computed: { op: 'is', types: [294], slots: { '484': 5 } }
 	},
 	[TSKindId.PublicFieldDefinitionAccessorDefinite]: {
-		override: { op: 'present', slots: { '484': 2 } },
-		privateName: { op: 'is', types: [111], slots: { '484': 3 } },
-		computed: { op: 'is', types: [294], slots: { '484': 3 } }
+		override: { op: 'present', slots: { '485': 2 } },
+		privateName: { op: 'is', types: [111], slots: { '485': 3 } },
+		computed: { op: 'is', types: [294], slots: { '485': 3 } }
 	},
 	[TSKindId.PublicFieldDefinitionPlain]: {
-		static: { op: 'present', slots: { '482': 3 } },
-		abstract: { op: 'present', slots: { '482': 4 } },
-		override: { op: 'present', slots: { '482': 5 } },
-		readonly: { op: 'present', slots: { '482': 6 } },
-		ambient: { op: 'present', slots: { '482': 1 } },
-		privateName: { op: 'is', types: [111], slots: { '482': 7 } },
-		computed: { op: 'is', types: [294], slots: { '482': 7 } }
+		static: { op: 'present', slots: { '483': 3 } },
+		abstract: { op: 'present', slots: { '483': 4 } },
+		override: { op: 'present', slots: { '483': 5 } },
+		readonly: { op: 'present', slots: { '483': 6 } },
+		ambient: { op: 'present', slots: { '483': 1 } },
+		privateName: { op: 'is', types: [111], slots: { '483': 7 } },
+		computed: { op: 'is', types: [294], slots: { '483': 7 } }
 	},
 	[TSKindId.ReceiverParameterDeclaration]: {
-		override: { op: 'present', slots: { '495': 2 } },
-		readonly: { op: 'present', slots: { '495': 3 } }
+		override: { op: 'present', slots: { '496': 2 } },
+		readonly: { op: 'present', slots: { '496': 3 } }
 	},
 	[TSKindId.RequiredParameter]: {
 		override: { op: 'present', slots: { '324': 2 } },
@@ -8533,7 +8553,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			const: { types: [], kinds: [318] },
 			disposable: { types: [207], kinds: [] },
 			generator: { types: [249], kinds: [] },
-			typeOnly: { types: [], kinds: [196, 432, 478] }
+			typeOnly: { types: [], kinds: [196, 432, 479] }
 		}
 	},
 	204: {
@@ -8555,7 +8575,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			const: { types: [], kinds: [318] },
 			disposable: { types: [207], kinds: [] },
 			generator: { types: [249], kinds: [] },
-			typeOnly: { types: [], kinds: [196, 432, 478] }
+			typeOnly: { types: [], kinds: [196, 432, 479] }
 		}
 	},
 	210: {
@@ -8953,7 +8973,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			async: { types: [], kinds: [247, 249, 300] },
 			const: { types: [], kinds: [318] },
 			generator: { types: [249], kinds: [] },
-			typeOnly: { types: [], kinds: [478] }
+			typeOnly: { types: [], kinds: [479] }
 		}
 	},
 	320: {
@@ -9022,14 +9042,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	401: {
 		items: {
 			abstract: { types: [], kinds: [363] },
-			async: { types: [], kinds: [474] },
-			computed: { types: [], kinds: [358, 474, 475, 476] },
-			generator: { types: [], kinds: [474] },
-			optional: { types: [], kinds: [358, 474] },
-			override: { types: [], kinds: [358, 474, 475, 476] },
-			privateName: { types: [], kinds: [358, 474, 475, 476] },
-			readonly: { types: [], kinds: [358, 364, 474] },
-			static: { types: [], kinds: [358, 475, 476] },
+			async: { types: [], kinds: [475] },
+			computed: { types: [], kinds: [358, 475, 476, 477] },
+			generator: { types: [], kinds: [475] },
+			optional: { types: [], kinds: [358, 475] },
+			override: { types: [], kinds: [358, 475, 476, 477] },
+			privateName: { types: [], kinds: [358, 475, 476, 477] },
+			readonly: { types: [], kinds: [358, 364, 475] },
+			static: { types: [], kinds: [358, 476, 477] },
 			typeOnly: { types: [], kinds: [432] }
 		}
 	},
@@ -9067,40 +9087,40 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	408: {
 		methodDefinition: {
-			async: { types: [], kinds: [471] },
-			computed: { types: [], kinds: [471, 472, 473] },
-			generator: { types: [], kinds: [471] },
-			optional: { types: [], kinds: [471] },
-			override: { types: [], kinds: [471, 472, 473] },
-			privateName: { types: [], kinds: [471, 472, 473] },
-			readonly: { types: [], kinds: [471] },
-			static: { types: [], kinds: [472, 473] }
+			async: { types: [], kinds: [472] },
+			computed: { types: [], kinds: [472, 473, 474] },
+			generator: { types: [], kinds: [472] },
+			optional: { types: [], kinds: [472] },
+			override: { types: [], kinds: [472, 473, 474] },
+			privateName: { types: [], kinds: [472, 473, 474] },
+			readonly: { types: [], kinds: [472] },
+			static: { types: [], kinds: [473, 474] }
 		}
 	},
 	409: {
 		methodSignature: {
-			async: { types: [], kinds: [474] },
-			computed: { types: [], kinds: [474, 475, 476] },
-			generator: { types: [], kinds: [474] },
-			optional: { types: [], kinds: [474] },
-			override: { types: [], kinds: [474, 475, 476] },
-			privateName: { types: [], kinds: [474, 475, 476] },
-			readonly: { types: [], kinds: [474] },
-			static: { types: [], kinds: [475, 476] }
+			async: { types: [], kinds: [475] },
+			computed: { types: [], kinds: [475, 476, 477] },
+			generator: { types: [], kinds: [475] },
+			optional: { types: [], kinds: [475] },
+			override: { types: [], kinds: [475, 476, 477] },
+			privateName: { types: [], kinds: [475, 476, 477] },
+			readonly: { types: [], kinds: [475] },
+			static: { types: [], kinds: [476, 477] }
 		}
 	},
 	410: {
 		member: {
-			abstract: { types: [], kinds: [482] },
-			ambient: { types: [], kinds: [482] },
-			async: { types: [], kinds: [474] },
-			computed: { types: [], kinds: [474, 475, 476, 479, 480, 481, 482, 483, 484] },
-			generator: { types: [], kinds: [474, 479] },
-			optional: { types: [], kinds: [474, 479] },
-			override: { types: [], kinds: [474, 475, 476, 479, 480, 481, 482, 483, 484] },
-			privateName: { types: [], kinds: [474, 475, 476, 479, 480, 481, 482, 483, 484] },
-			readonly: { types: [], kinds: [364, 474, 482] },
-			static: { types: [], kinds: [475, 476, 482, 483] }
+			abstract: { types: [], kinds: [483] },
+			ambient: { types: [], kinds: [483] },
+			async: { types: [], kinds: [475] },
+			computed: { types: [], kinds: [475, 476, 477, 480, 481, 482, 483, 484, 485] },
+			generator: { types: [], kinds: [475, 480] },
+			optional: { types: [], kinds: [475, 480] },
+			override: { types: [], kinds: [475, 476, 477, 480, 481, 482, 483, 484, 485] },
+			privateName: { types: [], kinds: [475, 476, 477, 480, 481, 482, 483, 484, 485] },
+			readonly: { types: [], kinds: [364, 475, 483] },
+			static: { types: [], kinds: [476, 477, 483, 484] }
 		}
 	},
 	413: {
@@ -9179,7 +9199,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			async: { types: [], kinds: [247, 249, 300] },
 			const: { types: [], kinds: [318] },
 			generator: { types: [249], kinds: [] },
-			typeOnly: { types: [], kinds: [478] }
+			typeOnly: { types: [], kinds: [479] }
 		}
 	},
 	437: {
@@ -9220,15 +9240,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			privateName: { types: [], kinds: [257] }
 		}
 	},
-	482: {
-		value: {
-			async: { types: [], kinds: [246, 248, 250] },
-			generator: { types: [248], kinds: [] },
-			optionalChain: { types: [424], kinds: [257, 258] },
-			prefix: { types: [428], kinds: [] },
-			privateName: { types: [], kinds: [257] }
-		}
-	},
 	483: {
 		value: {
 			async: { types: [], kinds: [246, 248, 250] },
@@ -9238,20 +9249,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			privateName: { types: [], kinds: [257] }
 		}
 	},
-	485: {
-		items: {
-			async: { types: [], kinds: [471] },
-			computed: { types: [], kinds: [291, 471, 472, 473] },
-			generator: { types: [], kinds: [471] },
-			optional: { types: [], kinds: [471] },
-			override: { types: [], kinds: [471, 472, 473] },
-			privateName: { types: [], kinds: [471, 472, 473] },
-			readonly: { types: [], kinds: [471] },
-			static: { types: [], kinds: [472, 473] }
-		}
-	},
-	486: { items: { computed: { types: [], kinds: [292] } } },
-	495: {
+	484: {
 		value: {
 			async: { types: [], kinds: [246, 248, 250] },
 			generator: { types: [248], kinds: [] },
@@ -9260,7 +9258,29 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			privateName: { types: [], kinds: [257] }
 		}
 	},
-	497: { receiver: { override: { types: [], kinds: [495] }, readonly: { types: [], kinds: [495] } } }
+	486: {
+		items: {
+			async: { types: [], kinds: [472] },
+			computed: { types: [], kinds: [291, 472, 473, 474] },
+			generator: { types: [], kinds: [472] },
+			optional: { types: [], kinds: [472] },
+			override: { types: [], kinds: [472, 473, 474] },
+			privateName: { types: [], kinds: [472, 473, 474] },
+			readonly: { types: [], kinds: [472] },
+			static: { types: [], kinds: [473, 474] }
+		}
+	},
+	487: { items: { computed: { types: [], kinds: [292] } } },
+	496: {
+		value: {
+			async: { types: [], kinds: [246, 248, 250] },
+			generator: { types: [248], kinds: [] },
+			optionalChain: { types: [424], kinds: [257, 258] },
+			prefix: { types: [428], kinds: [] },
+			privateName: { types: [], kinds: [257] }
+		}
+	},
+	498: { receiver: { override: { types: [], kinds: [496] }, readonly: { types: [], kinds: [496] } } }
 } satisfies QuerySlotModifiers);
 
 declare module '../types.js' {

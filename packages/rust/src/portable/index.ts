@@ -11762,7 +11762,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 		}
 	},
 	443: {
-		patternNoTopAlt: {
+		pattern: {
 			byReference: { types: [321], kinds: [] },
 			byte: { types: [], kinds: [145, 147, 148, 149, 150] },
 			exclusive: { types: [], kinds: [321, 323] },
@@ -12371,7 +12371,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
 	interface OrPatternPrefix {
-		readonly __slotModifiers__?: { readonly patternNoTopAlt: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
+		readonly __slotModifiers__?: { readonly pattern: 'byReference' | 'byte' | 'exclusive' | 'mutable' };
 	}
 	interface ArrayTypeSemi {
 		readonly __slotModifiers__?: {

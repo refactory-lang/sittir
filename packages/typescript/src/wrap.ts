@@ -2,6 +2,7 @@
 
 import {
 	restItems,
+	refuseLoneDelimiter,
 	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
@@ -9830,7 +9831,7 @@ const wrapTypeParameters$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'value', storage: '_value', many: false }
+		{ accessor: 'default', storage: '_default', many: false }
 	]
 };
 function wrapTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -9961,7 +9962,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		const: O.objectTypeParameter$const,
 		name: O.objectTypeParameter$name,
 		constraint: O.objectTypeParameter$constraint,
-		value: O.objectTypeParameter$value,
+		default: O.objectTypeParameter$default,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9982,7 +9983,7 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		const: O.objectTypeParameter$with$const,
 		name: O.objectTypeParameter$with$name,
 		constraint: O.objectTypeParameter$with$constraint,
-		value: O.objectTypeParameter$with$value,
+		default: O.objectTypeParameter$with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -10014,21 +10015,21 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 					)
 				)
 			);
-		case 'value':
+		case 'default':
 			return hoistedWith(
 				node,
-				'value',
-				'_value',
+				'default',
+				'_default',
 				'type',
 				true,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.TypeParameter['_value']>) =>
+					applySetter(args, (v: NonNullable<T.TypeParameter['_default']>) =>
 						rebuilt(node, handle, () =>
 							wrapTypeParameter(
-								{ ...$edited(data), _value: admitSlot(handle, TSKindId.TypeParameter, 'value', v) },
+								{ ...$edited(data), _default: admitSlot(handle, TSKindId.TypeParameter, 'default', v) },
 								tree
 							)
 						)
@@ -10042,9 +10043,9 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 	throw new Error(`type_parameter has no $with.${setter}`);
 }
 
-function wrapTypeParameter$value$native(this: object) {
+function wrapTypeParameter$default$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.DefaultType | undefined>(this, '_value', tree);
+	return hydrateSlot<T.DefaultType | undefined>(this, '_default', tree);
 }
 
 export function wrapDefaultType(data: T.DefaultType, tree: TreeHandle): T.DefaultType.Parsed {
@@ -11406,7 +11407,7 @@ const wrapTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'value', storage: '_value', many: false }
+		{ accessor: 'default', storage: '_default', many: false }
 	]
 };
 function wrapTypeParametersElements$listRead(this: object): readonly unknown[] {
@@ -19814,21 +19815,41 @@ function wrapOrTypeExpression$with(node: Held, setter: string, args: readonly un
 											TSKindId.OrTypeExpression,
 											'types',
 											restItems(v.slice(1)) as unknown as typeof v
-										)
+										),
+										_delimiter:
+											(restItems(v.slice(1)) as unknown as typeof v).length === 1 && data._delimiter === Delimiter.None
+												? undefined
+												: data._delimiter
 									},
 									tree
 								),
 								v[0] as object
 							)
 						: wrapOrTypeExpression(
-								{ ...$edited(data), _types: admitSlot(handle, TSKindId.OrTypeExpression, 'types', restItems(v)) },
+								{
+									...$edited(data),
+									_types: admitSlot(handle, TSKindId.OrTypeExpression, 'types', restItems(v)),
+									_delimiter:
+										restItems(v).length === 1 && data._delimiter === Delimiter.None ? undefined : data._delimiter
+								},
 								tree
 							)
 				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Leading }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapOrTypeExpression({ ...$edited(data), _delimiter: v }, tree))
+				rebuilt(node, handle, () =>
+					wrapOrTypeExpression(
+						{
+							...$edited(data),
+							_delimiter:
+								storedElements(data._types).length === 1 && v === Delimiter.None
+									? refuseLoneDelimiter('or_type_expression', 'leading')
+									: v
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`or_type_expression has no $with.${setter}`);
@@ -19924,21 +19945,41 @@ function wrapAndTypeExpression$with(node: Held, setter: string, args: readonly u
 											TSKindId.AndTypeExpression,
 											'types',
 											restItems(v.slice(1)) as unknown as typeof v
-										)
+										),
+										_delimiter:
+											(restItems(v.slice(1)) as unknown as typeof v).length === 1 && data._delimiter === Delimiter.None
+												? undefined
+												: data._delimiter
 									},
 									tree
 								),
 								v[0] as object
 							)
 						: wrapAndTypeExpression(
-								{ ...$edited(data), _types: admitSlot(handle, TSKindId.AndTypeExpression, 'types', restItems(v)) },
+								{
+									...$edited(data),
+									_types: admitSlot(handle, TSKindId.AndTypeExpression, 'types', restItems(v)),
+									_delimiter:
+										restItems(v).length === 1 && data._delimiter === Delimiter.None ? undefined : data._delimiter
+								},
 								tree
 							)
 				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Leading }['delimiter']>) =>
-				rebuilt(node, handle, () => wrapAndTypeExpression({ ...$edited(data), _delimiter: v }, tree))
+				rebuilt(node, handle, () =>
+					wrapAndTypeExpression(
+						{
+							...$edited(data),
+							_delimiter:
+								storedElements(data._types).length === 1 && v === Delimiter.None
+									? refuseLoneDelimiter('and_type_expression', 'leading')
+									: v
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`and_type_expression has no $with.${setter}`);
@@ -25105,7 +25146,7 @@ const viewTypeParameters$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'value', storage: '_value', many: false }
+		{ accessor: 'default', storage: '_default', many: false }
 	]
 };
 function viewTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
@@ -25181,7 +25222,7 @@ function viewTypeParameter$name(this: RecordHandle) {
 function viewTypeParameter$constraint(this: RecordHandle) {
 	return viewSlot<T.Constraint | undefined>(this, 4);
 }
-function viewTypeParameter$value(this: RecordHandle) {
+function viewTypeParameter$default(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.DefaultType | undefined>(this, 5),
 		[
@@ -25192,7 +25233,7 @@ function viewTypeParameter$value(this: RecordHandle) {
 		false
 	);
 }
-function viewTypeParameter$value$native(this: RecordHandle) {
+function viewTypeParameter$default$native(this: RecordHandle) {
 	return viewSlot<T.DefaultType | undefined>(this, 5);
 }
 function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParameter.Parsed {
@@ -25206,7 +25247,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		const: viewTypeParameter$const,
 		name: viewTypeParameter$name,
 		constraint: viewTypeParameter$constraint,
-		value: viewTypeParameter$value,
+		default: viewTypeParameter$default,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -25222,7 +25263,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		const: $with$const,
 		name: $with$name,
 		constraint: $with$constraint,
-		value: $with$value,
+		default: $with$default,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -25973,7 +26014,7 @@ const viewTypeParametersElements$wrapper = {
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'value', storage: '_value', many: false }
+		{ accessor: 'default', storage: '_default', many: false }
 	]
 };
 function viewTypeParametersElements$listRead(this: object): readonly unknown[] {
@@ -31039,6 +31080,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[470]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[471]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -31291,6 +31333,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
 	[470]: viewQualifiedIdentifier,
+	[471]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,
@@ -31652,10 +31695,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.TypeParameter]: Object.freeze({
-		value(this: object) {
+		default(this: object) {
 			return isRecordPosition(this)
-				? viewTypeParameter$value$native.call(this as unknown as RecordHandle)
-				: wrapTypeParameter$value$native.call(this);
+				? viewTypeParameter$default$native.call(this as unknown as RecordHandle)
+				: wrapTypeParameter$default$native.call(this);
 		}
 	}),
 	[TSKindId.ConstructSignature]: Object.freeze({

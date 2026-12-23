@@ -10404,6 +10404,550 @@ impl ::sittir_core::render::Render for SplatTypeTypeNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = UnionTypeTypesNodeSlotRecord)]
+pub enum UnionTypeTypesNodeSlot {
+    #[kind(kind::AWAIT)]
+    Await(AwaitNode),
+    #[kind(kind::BINARY_OPERATOR)]
+    BinaryOperator(BinaryOperatorNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::STRING)]
+    String(StringNode),
+    #[kind(kind::CONCATENATED_STRING)]
+    ConcatenatedString(ConcatenatedStringNode),
+    #[kind(kind::INTEGER_HEX_LONG)]
+    IntegerHexLong(IntegerHexLongNode),
+    #[kind(kind::INTEGER_HEX_PLAIN)]
+    IntegerHexPlain(IntegerHexPlainNode),
+    #[kind(kind::INTEGER_OCTAL_LONG)]
+    IntegerOctalLong(IntegerOctalLongNode),
+    #[kind(kind::INTEGER_OCTAL_PLAIN)]
+    IntegerOctalPlain(IntegerOctalPlainNode),
+    #[kind(kind::INTEGER_BINARY_LONG)]
+    IntegerBinaryLong(IntegerBinaryLongNode),
+    #[kind(kind::INTEGER_BINARY_PLAIN)]
+    IntegerBinaryPlain(IntegerBinaryPlainNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_LONG)]
+    IntegerLegacyOctalLong(IntegerLegacyOctalLongNode),
+    #[kind(kind::INTEGER_LEGACY_OCTAL_PLAIN)]
+    IntegerLegacyOctalPlain(IntegerLegacyOctalPlainNode),
+    #[kind(kind::INTEGER_DECIMAL_LONG)]
+    IntegerDecimalLong(IntegerDecimalLongNode),
+    #[kind(kind::INTEGER_DECIMAL_IMAGINARY)]
+    IntegerDecimalImaginary(IntegerDecimalImaginaryNode),
+    #[kind(kind::INTEGER_DECIMAL_PLAIN)]
+    IntegerDecimalPlain(IntegerDecimalPlainNode),
+    #[kind(kind::FLOAT_POINT)]
+    FloatPoint(FloatPointNode),
+    #[kind(kind::FLOAT_LEADING_POINT)]
+    FloatLeadingPoint(FloatLeadingPointNode),
+    #[kind(kind::FLOAT_SCIENTIFIC)]
+    FloatScientific(FloatScientificNode),
+    #[kind(kind::UNARY_OPERATOR)]
+    UnaryOperator(UnaryOperatorNode),
+    #[kind(kind::ATTRIBUTE)]
+    Attribute(AttributeNode),
+    #[kind(kind::SUBSCRIPT)]
+    Subscript(SubscriptNode),
+    #[kind(kind::CALL)]
+    Call(CallNode),
+    #[kind(kind::LIST)]
+    List(ListNode),
+    #[kind(kind::LIST_COMPREHENSION)]
+    ListComprehension(ListComprehensionNode),
+    #[kind(kind::DICTIONARY)]
+    Dictionary(DictionaryNode),
+    #[kind(kind::DICTIONARY_COMPREHENSION)]
+    DictionaryComprehension(DictionaryComprehensionNode),
+    #[kind(kind::SET)]
+    Set(SetNode),
+    #[kind(kind::SET_COMPREHENSION)]
+    SetComprehension(SetComprehensionNode),
+    #[kind(kind::TUPLE)]
+    Tuple(TupleNode),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::GENERATOR_EXPRESSION)]
+    GeneratorExpression(GeneratorExpressionNode),
+    #[kind(display(kind::SPREAD_PATTERN))]
+    SpreadPattern(SpreadPatternNode),
+    #[kind(kind::GENERIC_TYPE)]
+    GenericType(GenericTypeNode),
+    #[kind(kind::MEMBER_TYPE)]
+    MemberType(MemberTypeNode),
+    #[kind(kind::TRUE)]
+    #[node(edged)]
+    True(::sittir_core::options::Edges),
+    #[kind(kind::FALSE)]
+    #[node(edged)]
+    False(::sittir_core::options::Edges),
+    #[kind(kind::NONE)]
+    #[node(edged)]
+    None(::sittir_core::options::Edges),
+    #[kind(kind::ELLIPSIS)]
+    #[node(edged)]
+    Ellipsis(::sittir_core::options::Edges),
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for UnionTypeTypesNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            UnionTypeTypesNodeSlot::Await(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::BinaryOperator(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Identifier(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::String(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::ConcatenatedString(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerHexLong(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerHexPlain(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerOctalLong(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerOctalPlain(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerBinaryLong(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerBinaryPlain(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalLong(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalPlain(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerDecimalLong(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerDecimalImaginary(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::IntegerDecimalPlain(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::FloatPoint(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::FloatLeadingPoint(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::FloatScientific(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::UnaryOperator(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Attribute(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Subscript(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Call(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::List(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::ListComprehension(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Dictionary(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::DictionaryComprehension(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Set(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::SetComprehension(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::Tuple(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::GeneratorExpression(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::SpreadPattern(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::GenericType(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::MemberType(t) => t.prepare(ctx),
+            UnionTypeTypesNodeSlot::True(_) => Ok(()),
+            UnionTypeTypesNodeSlot::False(_) => Ok(()),
+            UnionTypeTypesNodeSlot::None(_) => Ok(()),
+            UnionTypeTypesNodeSlot::Ellipsis(_) => Ok(()),
+            UnionTypeTypesNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            UnionTypeTypesNodeSlot::Await(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::BinaryOperator(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Identifier(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::String(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::ConcatenatedString(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerHexLong(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerHexPlain(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerOctalLong(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerOctalPlain(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerBinaryLong(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerBinaryPlain(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalLong(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalPlain(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerDecimalLong(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerDecimalImaginary(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::IntegerDecimalPlain(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::FloatPoint(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::FloatLeadingPoint(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::FloatScientific(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::UnaryOperator(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Attribute(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Subscript(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Call(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::List(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::ListComprehension(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Dictionary(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::DictionaryComprehension(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Set(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::SetComprehension(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::Tuple(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::GeneratorExpression(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::SpreadPattern(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::GenericType(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::MemberType(t) => t.gap_edges(),
+            UnionTypeTypesNodeSlot::True(edges) => Some(edges),
+            UnionTypeTypesNodeSlot::False(edges) => Some(edges),
+            UnionTypeTypesNodeSlot::None(edges) => Some(edges),
+            UnionTypeTypesNodeSlot::Ellipsis(edges) => Some(edges),
+            UnionTypeTypesNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            UnionTypeTypesNodeSlot::Await(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::BinaryOperator(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Identifier(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::String(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::ConcatenatedString(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerHexLong(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerHexPlain(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerOctalLong(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerOctalPlain(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerBinaryLong(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerBinaryPlain(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalLong(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalPlain(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerDecimalLong(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerDecimalImaginary(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::IntegerDecimalPlain(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::FloatPoint(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::FloatLeadingPoint(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::FloatScientific(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::UnaryOperator(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Attribute(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Subscript(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Call(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::List(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::ListComprehension(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Dictionary(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::DictionaryComprehension(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Set(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::SetComprehension(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::Tuple(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::GeneratorExpression(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::SpreadPattern(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::GenericType(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::MemberType(t) => t.snapshot_edge(),
+            UnionTypeTypesNodeSlot::True(_) => None,
+            UnionTypeTypesNodeSlot::False(_) => None,
+            UnionTypeTypesNodeSlot::None(_) => None,
+            UnionTypeTypesNodeSlot::Ellipsis(_) => None,
+            UnionTypeTypesNodeSlot::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            UnionTypeTypesNodeSlot::Await(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::BinaryOperator(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Identifier(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::String(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::ConcatenatedString(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerHexLong(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerHexPlain(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerOctalLong(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerOctalPlain(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerBinaryLong(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerBinaryPlain(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalLong(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalPlain(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerDecimalLong(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerDecimalImaginary(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::IntegerDecimalPlain(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::FloatPoint(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::FloatLeadingPoint(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::FloatScientific(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::UnaryOperator(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Attribute(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Subscript(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Call(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::List(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::ListComprehension(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Dictionary(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::DictionaryComprehension(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Set(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::SetComprehension(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::Tuple(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::GeneratorExpression(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::SpreadPattern(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::GenericType(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::MemberType(t) => t.source_coordinate(),
+            UnionTypeTypesNodeSlot::True(_) => None,
+            UnionTypeTypesNodeSlot::False(_) => None,
+            UnionTypeTypesNodeSlot::None(_) => None,
+            UnionTypeTypesNodeSlot::Ellipsis(_) => None,
+            UnionTypeTypesNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for UnionTypeTypesNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::SpreadPattern(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::MemberType(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(99), ::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for UnionTypeTypesNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            UnionTypeTypesNodeSlot::Await(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::BinaryOperator(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Identifier(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::String(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::ConcatenatedString(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerHexLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerHexPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerOctalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerOctalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerBinaryLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerBinaryPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerDecimalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerDecimalImaginary(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::IntegerDecimalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::FloatPoint(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::FloatLeadingPoint(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::FloatScientific(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::UnaryOperator(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Attribute(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Subscript(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Call(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::List(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::ListComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Dictionary(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::DictionaryComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Set(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::SetComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::Tuple(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::GeneratorExpression(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::SpreadPattern(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::GenericType(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::MemberType(inner) => inner.render(w),
+            UnionTypeTypesNodeSlot::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
+            UnionTypeTypesNodeSlot::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
+            UnionTypeTypesNodeSlot::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
+            UnionTypeTypesNodeSlot::Ellipsis(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(63), edges, w, render_ellipsis),
+            UnionTypeTypesNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for UnionTypeTypesNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::Await(inner) => inner.kind_in(kinds),
+            Self::BinaryOperator(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::String(inner) => inner.kind_in(kinds),
+            Self::ConcatenatedString(inner) => inner.kind_in(kinds),
+            Self::IntegerHexLong(inner) => inner.kind_in(kinds),
+            Self::IntegerHexPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryLong(inner) => inner.kind_in(kinds),
+            Self::IntegerBinaryPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerLegacyOctalPlain(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalLong(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalImaginary(inner) => inner.kind_in(kinds),
+            Self::IntegerDecimalPlain(inner) => inner.kind_in(kinds),
+            Self::FloatPoint(inner) => inner.kind_in(kinds),
+            Self::FloatLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::FloatScientific(inner) => inner.kind_in(kinds),
+            Self::UnaryOperator(inner) => inner.kind_in(kinds),
+            Self::Attribute(inner) => inner.kind_in(kinds),
+            Self::Subscript(inner) => inner.kind_in(kinds),
+            Self::Call(inner) => inner.kind_in(kinds),
+            Self::List(inner) => inner.kind_in(kinds),
+            Self::ListComprehension(inner) => inner.kind_in(kinds),
+            Self::Dictionary(inner) => inner.kind_in(kinds),
+            Self::DictionaryComprehension(inner) => inner.kind_in(kinds),
+            Self::Set(inner) => inner.kind_in(kinds),
+            Self::SetComprehension(inner) => inner.kind_in(kinds),
+            Self::Tuple(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::GeneratorExpression(inner) => inner.kind_in(kinds),
+            Self::SpreadPattern(inner) => inner.kind_in(kinds),
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::MemberType(inner) => inner.kind_in(kinds),
+            Self::True(_) => [::sittir_core::types::KindId(68)].iter().any(|k| kinds.contains(k)),
+            Self::False(_) => [::sittir_core::types::KindId(69)].iter().any(|k| kinds.contains(k)),
+            Self::None(_) => [::sittir_core::types::KindId(70)].iter().any(|k| kinds.contains(k)),
+            Self::Ellipsis(_) => [::sittir_core::types::KindId(63)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(99), ::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for UnionTypeTypesNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            UnionTypeTypesNodeSlotRecord::Await(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::BinaryOperator(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Identifier(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::String(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::ConcatenatedString(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerHexLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerHexPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerOctalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerOctalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerBinaryLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerBinaryPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerLegacyOctalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerLegacyOctalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerDecimalLong(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerDecimalImaginary(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::IntegerDecimalPlain(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::FloatPoint(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::FloatLeadingPoint(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::FloatScientific(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::UnaryOperator(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Attribute(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Subscript(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Call(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::List(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::ListComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Dictionary(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::DictionaryComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Set(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::SetComprehension(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::Tuple(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::GeneratorExpression(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::SpreadPattern(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::GenericType(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::MemberType(inner) => inner.render(w),
+            UnionTypeTypesNodeSlotRecord::True(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(68), edges, w, render_true),
+            UnionTypeTypesNodeSlotRecord::False(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(69), edges, w, render_false),
+            UnionTypeTypesNodeSlotRecord::None(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(70), edges, w, render_none),
+            UnionTypeTypesNodeSlotRecord::Ellipsis(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(63), edges, w, render_ellipsis),
+            UnionTypeTypesNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = MemberTypeQualifierNodeSlotRecord)]
+pub enum MemberTypeQualifierNodeSlot {
+    #[kind(kind::GENERIC_TYPE)]
+    GenericType(GenericTypeNode),
+    #[kind(kind::MEMBER_TYPE)]
+    MemberType(MemberTypeNode),
+}
+
+impl ::sittir_core::prepare::Prepare for MemberTypeQualifierNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            MemberTypeQualifierNodeSlot::GenericType(t) => t.prepare(ctx),
+            MemberTypeQualifierNodeSlot::MemberType(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            MemberTypeQualifierNodeSlot::GenericType(t) => t.gap_edges(),
+            MemberTypeQualifierNodeSlot::MemberType(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            MemberTypeQualifierNodeSlot::GenericType(t) => t.snapshot_edge(),
+            MemberTypeQualifierNodeSlot::MemberType(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            MemberTypeQualifierNodeSlot::GenericType(t) => t.source_coordinate(),
+            MemberTypeQualifierNodeSlot::MemberType(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for MemberTypeQualifierNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::MemberType(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for MemberTypeQualifierNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            MemberTypeQualifierNodeSlot::GenericType(inner) => inner.render(w),
+            MemberTypeQualifierNodeSlot::MemberType(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for MemberTypeQualifierNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::GenericType(inner) => inner.kind_in(kinds),
+            Self::MemberType(inner) => inner.kind_in(kinds),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for MemberTypeQualifierNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            MemberTypeQualifierNodeSlotRecord::GenericType(inner) => inner.render(w),
+            MemberTypeQualifierNodeSlotRecord::MemberType(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ParenthesizedExpressionExpressionNodeSlotRecord)]
 pub enum ParenthesizedExpressionExpressionNodeSlot {
     #[kind(kind::COMPARISON_OPERATOR)]
@@ -21576,7 +22120,7 @@ pub struct UnionTypeNode {
     height: u16,
     #[wire(key = "_types")]
     #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
-    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
+    pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<UnionTypeTypesNodeSlot>>,
     #[wire(key = "_types_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_UNION_TYPE_TYPES_SEPARATOR_SPACE_BEFORE)]
     pub types_separator_space_before: Option<KindId>,
@@ -21737,7 +22281,7 @@ pub struct MemberTypeNode {
     height: u16,
     #[wire(key = "_qualifier")]
     #[slot(field = field::QUALIFIER, word = 2)]
-    pub qualifier: ::sittir_core::SlotValue<Box<TypeNode>>,
+    pub qualifier: ::sittir_core::SlotValue<Box<MemberTypeQualifierNodeSlot>>,
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
@@ -35190,6 +35734,47 @@ impl ::sittir_core::prepare::SeatTarget for SplatTypeTypeNodeSlot {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for UnionTypeTypesNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::Await(t) => t.seat_target(table, ctx),
+            Self::BinaryOperator(t) => t.seat_target(table, ctx),
+            Self::String(t) => t.seat_target(table, ctx),
+            Self::ConcatenatedString(t) => t.seat_target(table, ctx),
+            Self::True(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(68)).map(|site| (edges, site)),
+            Self::False(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(69)).map(|site| (edges, site)),
+            Self::None(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(70)).map(|site| (edges, site)),
+            Self::UnaryOperator(t) => t.seat_target(table, ctx),
+            Self::Attribute(t) => t.seat_target(table, ctx),
+            Self::Subscript(t) => t.seat_target(table, ctx),
+            Self::Call(t) => t.seat_target(table, ctx),
+            Self::List(t) => t.seat_target(table, ctx),
+            Self::ListComprehension(t) => t.seat_target(table, ctx),
+            Self::Dictionary(t) => t.seat_target(table, ctx),
+            Self::DictionaryComprehension(t) => t.seat_target(table, ctx),
+            Self::Set(t) => t.seat_target(table, ctx),
+            Self::SetComprehension(t) => t.seat_target(table, ctx),
+            Self::Tuple(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::GeneratorExpression(t) => t.seat_target(table, ctx),
+            Self::Ellipsis(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(63)).map(|site| (edges, site)),
+            Self::SpreadPattern(t) => t.seat_target(table, ctx),
+            Self::GenericType(t) => t.seat_target(table, ctx),
+            Self::MemberType(t) => t.seat_target(table, ctx),
+            Self::Identifier { .. } | Self::IntegerHexLong { .. } | Self::IntegerHexPlain { .. } | Self::IntegerOctalLong { .. } | Self::IntegerOctalPlain { .. } | Self::IntegerBinaryLong { .. } | Self::IntegerBinaryPlain { .. } | Self::IntegerLegacyOctalLong { .. } | Self::IntegerLegacyOctalPlain { .. } | Self::IntegerDecimalLong { .. } | Self::IntegerDecimalImaginary { .. } | Self::IntegerDecimalPlain { .. } | Self::FloatPoint { .. } | Self::FloatLeadingPoint { .. } | Self::FloatScientific { .. } | Self::Verbatim { .. } => None,
+        }
+    }
+}
+
+impl ::sittir_core::prepare::SeatTarget for MemberTypeQualifierNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::GenericType(t) => t.seat_target(table, ctx),
+            Self::MemberType(t) => t.seat_target(table, ctx),
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for ParenthesizedExpressionExpressionNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -40923,7 +41508,7 @@ const _: () = assert!(::core::mem::size_of::<WithStatementNode>() <= 256, "WithS
 const _: () = assert!(::core::mem::size_of::<YieldFromClauseNode>() <= 256, "YieldFromClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldNode>() <= 256, "YieldNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, PatternWithoutSplatNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, WithItemValueNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternRealNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, ForInClauseIterablesNodeSlot, ForInClauseTrailingCommaNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, DictionaryElementsItemNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentEqValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, DecoratorNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, SubjectsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionAsNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentEqNode, AssignmentTypeNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, NamesNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LambdaExpressionNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, AtNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, SimpleStatementNode, CompoundStatementNode, WithClauseNode, SuiteNode, ParameterNode, PatternNode, ExpressionNode, PrimaryExpressionNode, IntegerNode, FloatNode, TypeParamNode, IntegerHexNode, IntegerOctalNode, IntegerBinaryNode, IntegerLegacyOctalNode, IntegerDecimalNode, PatternWithoutSplatNode, CompoundStatementClassDefinitionNode, StatementClassDefinitionNode, SuiteClassDefinitionNode, FutureImportStatementContentNodeSlot, ImportFromStatementModuleNodeSlot, ImportFromStatementContentNodeSlot, ImportListNameNodeSlot, PrintStatementContentNodeSlot, ExpressionStatementContentNodeSlot, ReturnStatementExpressionsNodeSlot, IfStatementAlternativeNodeSlot, CaseClausePatternNodeSlot, ForStatementTargetNodeSlot, WithItemValueNodeSlot, ExecStatementCodeNodeSlot, ParenthesizedListSplatExpressionNodeSlot, DecoratedDefinitionDefinitionNodeSlot, CasePatternContentNodeSlot, SimplePatternContentNodeSlot, KeyValuePatternKeyNodeSlot, ComplexPatternRealNodeSlot, ComplexPatternOperatorNodeSlot, DefaultParameterNameNodeSlot, BooleanOperatorOperatorNodeSlot, BinaryOperatorOperatorNodeSlot, UnaryOperatorOperatorNodeSlot, AugmentedAssignmentOperatorNodeSlot, AugmentedAssignmentRightNodeSlot, YieldContentNodeSlot, CallArgumentsNodeSlot, TypedParameterNameNodeSlot, TypeContentNodeSlot, SplatTypeTypeNodeSlot, UnionTypeTypesNodeSlot, MemberTypeQualifierNodeSlot, ParenthesizedExpressionExpressionNodeSlot, CollectionElementsItemNodeSlot, ForInClauseIterablesNodeSlot, ForInClauseTrailingCommaNodeSlot, StringContentNodeSlot, StringContentElementsNodeSlot, FormatSpecifierElementsNodeSlot, ArgumentListElementsItemNodeSlot, ListPatternCasePatternsItemNodeSlot, DictPatternElementsItemNodeSlot, SubscriptsElementsNodeSlot, DictionaryElementsItemNodeSlot, ComprehensionClausesContentNodeSlot, ExceptClauseExceptionContentNodeSlot, AssignmentEqValueNodeSlot, ComparisonOperatorComparatorOperatorsNodeSlot, NamesNameNodeSlot, DecoratedDefinitionClassDeclarationDefinitionNodeSlot, BareTuplePatternElementsNodeSlot, SpreadPatternPatternNodeSlot, MapSpreadPatternPatternNodeSlot, ModuleNode, SimpleStatementsNode, ImportStatementNode, ImportPrefixNode, RelativeImportNode, FutureImportStatementNode, ImportFromStatementNode, ImportListNode, AliasedImportNode, WildcardImportNode, PrintStatementNode, ChevronNode, AssertStatementNode, ExpressionStatementNode, NamedExpressionNode, NamedExpressionLhsNode, ReturnStatementNode, DeleteStatementNode, RaiseStatementNode, PassStatementNode, BreakStatementNode, ContinueStatementNode, IfStatementNode, ElifClauseNode, ElseClauseNode, MatchStatementNode, MatchBlockNode, CaseClauseNode, ForStatementNode, WhileStatementNode, TryStatementNode, ExceptClauseNode, FinallyClauseNode, WithStatementNode, WithItemNode, FunctionDefinitionNode, ParametersNode, LambdaParametersNode, ListSplatNode, DictionarySplatNode, GlobalStatementNode, NonlocalStatementNode, ExecStatementNode, TypeAliasStatementNode, ClassDefinitionNode, TypeParameterNode, ParenthesizedListSplatNode, ArgumentListNode, DecoratedDefinitionNode, DecoratorNode, BlockNode, ExpressionListNode, DottedNameNode, CasePatternNode, SimplePatternNode, CaseAsPatternNode, UnionPatternNode, DictPatternNode, KeyValuePatternNode, KeywordPatternNode, ClassPatternNode, ComplexPatternNode, ParametersElementsNode, PatternsNode, TuplePatternNode, ListPatternNode, DefaultParameterNode, TypedDefaultParameterNode, AsPatternNode, NotOperatorNode, BooleanOperatorNode, BinaryOperatorNode, UnaryOperatorNode, ComparisonOperatorNode, AugmentedAssignmentNode, YieldNode, AttributeNode, SubscriptNode, SliceNode, EllipsisNode, CallNode, TypedParameterNode, TypeNode, SplatTypeNode, GenericTypeNode, UnionTypeNode, ConstrainedTypeNode, MemberTypeNode, KeywordArgumentNode, ListNode, SetNode, TupleNode, DictionaryNode, PairNode, ListComprehensionNode, DictionaryComprehensionNode, SetComprehensionNode, GeneratorExpressionNode, ParenthesizedExpressionNode, CollectionElementsNode, ForInClauseNode, IfClauseNode, ConditionalExpressionNode, ConcatenatedStringNode, StringNode, StringContentNode, InterpolationNode, NotEscapeSequenceNode, FormatSpecifierNode, FormatSpecifierTextNode, TypeConversionNode, IdentifierNode, TrueNode, FalseNode, NoneNode, AwaitNode, CommentNode, PositionalSeparatorNode, KeywordSeparatorNode, SimpleStatementsElementsNode, SubjectsNode, WithClauseWithItemsNode, TypesNode, ArgumentListElementsNode, ListPatternCasePatternsNode, DictPatternElementsNode, SubscriptsNode, DictionaryElementsNode, SliceGroupNode, TypeParamsNode, TypeParamsItemsNode, TuplePatternElementsNode, TupleElementsNode, CaseTuplePatternElementsNode, PrintArgumentsNode, PrintChevronArgumentsNode, PrintStatementChevronNode, PrintStatementPlainNode, WildcardPatternNode, ClassPatternArgumentsNode, ComprehensionClausesNode, IntegerHexLongNode, IntegerHexPlainNode, IntegerOctalLongNode, IntegerOctalPlainNode, IntegerBinaryLongNode, IntegerBinaryPlainNode, IntegerLegacyOctalLongNode, IntegerLegacyOctalPlainNode, IntegerDecimalLongNode, IntegerDecimalImaginaryNode, IntegerDecimalPlainNode, FloatPointNode, FloatLeadingPointNode, FloatScientificNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, EscapeSequenceHexNode, EscapeSequenceOctalNode, EscapeSequenceLineBreakNode, EscapeSequenceSimpleNode, EscapeSequenceNamedNode, LineContinuationNewlineNode, LineContinuationNulNode, SimplePatternNegativeNode, ExceptClauseExceptionAsNode, ExceptClauseExceptionListNode, ExceptClauseExceptionNode, ParenthesizedImportListNode, AssignmentEqNode, AssignmentTypeNode, AssignmentTypedNode, ExpressionStatementTupleNode, WithClauseBareNode, WithClauseParenNode, SuiteInlineNode, SuiteBlockNode, SuiteEmptyNode, NamespaceImportDeclarationNode, ComparisonOperatorComparatorNode, YieldFromClauseNode, CaseListPatternNode, CaseTuplePatternNode, CaseParenthesizedPatternNode, TypeParamTypeVarNode, TypeParamTypeVarTupleNode, TypeParamParamSpecNode, ParenthesizedPatternNode, NamesNode, StringStartNode, StringFragmentNode, EscapeInterpolationNode, StringEndNode, IndentNode, DedentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, ConstructorDeclarationNode, BlockClassDeclarationNode, SuiteBlockClassDeclarationNode, DecoratedDefinitionClassDeclarationNode, BareTuplePatternNode, SpreadPatternNode, MapSpreadPatternNode, AsPatternTargetNode, LambdaExpressionNode, ImportKeywordNode, DotNode, FromKeywordNode, FutureUKeywordNode, AsKeywordNode, StarNode, GtGtNode, AssertKeywordNode, CommaNode, ColonEqNode, ReturnKeywordNode, DelKeywordNode, RaiseKeywordNode, PassKeywordNode, BreakKeywordNode, ContinueKeywordNode, IfKeywordNode, ColonNode, ElifKeywordNode, ElseKeywordNode, MatchKeywordNode, CaseKeywordNode, AsyncKeywordNode, ForKeywordNode, InKeywordNode, WhileKeywordNode, TryKeywordNode, ExceptKeywordNode, FinallyKeywordNode, WithKeywordNode, DefKeywordNode, DashGtNode, LparenNode, RparenNode, StarStarNode, GlobalKeywordNode, NonlocalKeywordNode, ExecKeywordNode, TypeKeywordNode, EqNode, ClassKeywordNode, LbrackNode, RbrackNode, AtNode, LbraceNode, RbraceNode, DashNode, PlusNode, NotKeywordNode, AndKeywordNode, OrKeywordNode, SlashNode, PercentNode, SlashSlashNode, PipeNode, AmpNode, CaretNode, LtLtNode, TildeNode, LambdaKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AtEqNode, SlashSlashEqNode, PercentEqNode, StarStarEqNode, GtGtEqNode, LtLtEqNode, AmpEqNode, CaretEqNode, PipeEqNode, YieldKeywordNode, BslashNode, AwaitKeywordNode, PrintKeywordNode, UnderscoreNode, LtNode, LtEqNode, EqEqNode, BangEqNode, GtEqNode, GtNode, LtGtNode, NotInNode, IsKeywordNode, IsNotNode, InitUKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AliasedImportNode>() == 152, "AliasedImportNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -41383,6 +41968,8 @@ const _: () = assert!(::core::mem::size_of::<MatchStatementNode>() == 112, "Matc
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MemberTypeNode>() == 96, "MemberTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<MemberTypeQualifierNodeSlot>() == 120, "MemberTypeQualifierNodeSlot is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ModuleNode>() == 40, "ModuleNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NamedExpressionLhsNode>() == 56, "NamedExpressionLhsNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -41638,6 +42225,8 @@ const _: () = assert!(::core::mem::size_of::<UnderscoreNode>() == 0, "Underscore
 const _: () = assert!(::core::mem::size_of::<UnionPatternNode>() == 48, "UnionPatternNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<UnionTypeNode>() == 48, "UnionTypeNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<UnionTypeTypesNodeSlot>() == 200, "UnionTypeTypesNodeSlot is not the 200 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<WhileKeywordNode>() == 0, "WhileKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

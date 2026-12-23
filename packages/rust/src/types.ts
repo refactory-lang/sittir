@@ -10076,32 +10076,7 @@ export interface WherePredicateLifetime {
 export interface WherePredicateTypeBound {
 	readonly $type: TSKindId.WherePredicateTypeBound;
 	readonly _type_parameters?: TypeParameters;
-	readonly _bounded:
-		| Identifier
-		| ScopedTypeIdentifier
-		| GenericType
-		| ReferenceType
-		| PointerType
-		| TupleType
-		| ArrayType
-		| FunctionType
-		| TSKindId.U8Keyword
-		| TSKindId.I8Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.U128Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.IsizeKeyword
-		| TSKindId.UsizeKeyword
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.BoolKeyword
-		| TSKindId.StrKeyword
-		| TSKindId.CharKeyword;
+	readonly _bounded: Type;
 	readonly _bounds: TraitBounds;
 	readonly __slotNames__?: {
 		readonly _type_parameters: 'typeParameters';
@@ -10112,6 +10087,7 @@ export interface WherePredicateTypeBound {
 		readonly type_parameters?: readonly AttributedTypeParameter[] | undefined;
 		readonly bounded:
 			| KindEnum<
+					| '!'
 					| 'u8'
 					| 'i8'
 					| 'u16'
@@ -10129,6 +10105,7 @@ export interface WherePredicateTypeBound {
 					| 'bool'
 					| 'str'
 					| 'char',
+					| TSKindId.Bang
 					| TSKindId.U8Keyword
 					| TSKindId.I8Keyword
 					| TSKindId.U16Keyword
@@ -10147,14 +10124,7 @@ export interface WherePredicateTypeBound {
 					| TSKindId.StrKeyword
 					| TSKindId.CharKeyword
 			  >
-			| Identifier
-			| ScopedTypeIdentifier
-			| GenericType
-			| ReferenceType
-			| PointerType
-			| TupleType
-			| ArrayType
-			| FunctionType;
+			| Type;
 		readonly bounds: NonEmptyArray<
 			Exclude<Type, BoundedType | FunctionTypeFnForm> | Lifetime | HigherRankedTraitBound | RemovedTraitBound
 		>;
@@ -10170,9 +10140,10 @@ export interface WherePredicateTypeBound {
 		>;
 	};
 	readonly __refusedWords__?: {
-		readonly bounded: _W8;
+		readonly bounded: _W3;
 	};
 	readonly __shadowedTexts__?: {
+		readonly bounded: _W5;
 		readonly bounds: _W5;
 	};
 	readonly __slotHints__?: {
@@ -10189,32 +10160,7 @@ export interface WherePredicateTypeBound {
 		};
 	};
 	readonly typeParameters: () => NonEmptyArray<AttributedTypeParameter> | undefined;
-	readonly bounded: () =>
-		| Identifier
-		| ScopedTypeIdentifier
-		| GenericType
-		| ReferenceType
-		| PointerType
-		| TupleType
-		| ArrayType
-		| FunctionType
-		| TSKindId.U8Keyword
-		| TSKindId.I8Keyword
-		| TSKindId.U16Keyword
-		| TSKindId.I16Keyword
-		| TSKindId.U32Keyword
-		| TSKindId.I32Keyword
-		| TSKindId.U64Keyword
-		| TSKindId.I64Keyword
-		| TSKindId.U128Keyword
-		| TSKindId.I128Keyword
-		| TSKindId.IsizeKeyword
-		| TSKindId.UsizeKeyword
-		| TSKindId.F32Keyword
-		| TSKindId.F64Keyword
-		| TSKindId.BoolKeyword
-		| TSKindId.StrKeyword
-		| TSKindId.CharKeyword;
+	readonly bounded: () => Type;
 	readonly bounds: () => NonEmptyArray<
 		Exclude<Type, BoundedType | FunctionTypeFnForm> | Lifetime | HigherRankedTraitBound | RemovedTraitBound
 	>;
@@ -11719,12 +11665,12 @@ export interface OrPatternList {
 
 export interface OrPatternPrefix {
 	readonly $type: TSKindId.OrPatternPrefix;
-	readonly _pattern_no_top_alt: PatternNoTopAlt;
+	readonly _pattern: PatternNoTopAlt;
 	readonly __slotNames__?: {
-		readonly _pattern_no_top_alt: 'patternNoTopAlt';
+		readonly _pattern: 'pattern';
 	};
 	readonly __inputHints__?: {
-		readonly pattern_no_top_alt:
+		readonly pattern:
 			| KindEnum<
 					'true' | 'false' | '..' | '_',
 					TSKindId.TrueKeyword | TSKindId.FalseKeyword | TSKindId.DotDot | TSKindId.Underscore
@@ -11732,15 +11678,15 @@ export interface OrPatternPrefix {
 			| PatternNoTopAlt;
 	};
 	readonly __refusedWords__?: {
-		readonly patternNoTopAlt: _W3;
+		readonly pattern: _W3;
 	};
 	readonly __shadowedTexts__?: {
-		readonly patternNoTopAlt: _W4;
+		readonly pattern: _W4;
 	};
 	readonly __slotHints__?: {
-		readonly patternNoTopAlt: SlotHint<NonNullable<T.PatternNoTopAlt>>;
+		readonly pattern: SlotHint<NonNullable<T.PatternNoTopAlt>>;
 	};
-	readonly patternNoTopAlt: () => PatternNoTopAlt;
+	readonly pattern: () => PatternNoTopAlt;
 }
 
 export interface ArrayTypeSemi {
@@ -12980,59 +12926,6 @@ type _W7 =
 	| 'char'
 	| 'true'
 	| 'false';
-type _W8 =
-	| 'as'
-	| 'break'
-	| 'const'
-	| 'continue'
-	| 'crate'
-	| 'else'
-	| 'enum'
-	| 'extern'
-	| 'false'
-	| 'fn'
-	| 'for'
-	| 'if'
-	| 'impl'
-	| 'in'
-	| 'let'
-	| 'loop'
-	| 'match'
-	| 'mod'
-	| 'move'
-	| 'mut'
-	| 'pub'
-	| 'ref'
-	| 'return'
-	| 'self'
-	| 'static'
-	| 'struct'
-	| 'super'
-	| 'trait'
-	| 'true'
-	| 'type'
-	| 'unsafe'
-	| 'use'
-	| 'where'
-	| 'while'
-	| 'yield'
-	| 'u8'
-	| 'i8'
-	| 'u16'
-	| 'i16'
-	| 'u32'
-	| 'i32'
-	| 'u64'
-	| 'i64'
-	| 'u128'
-	| 'i128'
-	| 'isize'
-	| 'usize'
-	| 'f32'
-	| 'f64'
-	| 'bool'
-	| 'str'
-	| 'char';
 // Leaf node types
 export type EmptyStatement = TSKindId.EmptyStatement;
 
@@ -22318,7 +22211,7 @@ export interface OrPatternPrefixNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	OrPatternPrefix.Bound,
-	'pattern_no_top_alt',
+	'pattern',
 	TSKindId.OrPatternPrefix,
 	OrPatternPrefix.Parsed,
 	never

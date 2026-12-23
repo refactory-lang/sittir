@@ -5226,8 +5226,21 @@
             "type": "FIELD",
             "name": "types",
             "content": {
-              "type": "SYMBOL",
-              "name": "type"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "primary_expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "generic_type"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "member_type"
+                }
+              ]
             },
             "annotations": {
               "fieldSource": "override"
@@ -5236,27 +5249,44 @@
           {
             "type": "REPEAT1",
             "content": {
-              "type": "PREC_LEFT",
-              "value": 0,
+              "type": "PREC_DYNAMIC",
+              "value": 1,
               "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "|"
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "types",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "type"
+                "type": "PREC_LEFT",
+                "value": 14,
+                "content": {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "|"
                     },
-                    "annotations": {
-                      "fieldSource": "override"
+                    {
+                      "type": "FIELD",
+                      "name": "types",
+                      "content": {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "primary_expression"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "generic_type"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "member_type"
+                          }
+                        ]
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
                     }
-                  }
-                ]
+                  ]
+                }
               }
             }
           }
@@ -5305,8 +5335,17 @@
           "type": "FIELD",
           "name": "qualifier",
           "content": {
-            "type": "SYMBOL",
-            "name": "type"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "generic_type"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "member_type"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -10503,16 +10542,12 @@
           "value": "lambda_expression"
         },
         {
-          "type": "PREC",
-          "value": 15,
-          "content": {
-            "type": "SYMBOL",
-            "name": "primary_expression",
-            "annotations": {
-              "variant": "primary",
-              "variantOf": "expression",
-              "definedBy": "enrich"
-            }
+          "type": "SYMBOL",
+          "name": "primary_expression",
+          "annotations": {
+            "variant": "primary",
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11090,6 +11125,10 @@
     }
   ],
   "conflicts": [
+    [
+      "binary_operator",
+      "union_type"
+    ],
     [
       "except_clause_exception_as",
       "except_clause_exception_list"

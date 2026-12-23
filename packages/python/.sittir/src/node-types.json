@@ -3441,7 +3441,11 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "member_type",
             "named": true
           }
         ]
@@ -5042,7 +5046,15 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "member_type",
+            "named": true
+          },
+          {
+            "type": "primary_expression",
             "named": true
           }
         ]

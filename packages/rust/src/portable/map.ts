@@ -18348,13 +18348,19 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
 				| V.Read<RustMap, 'type.expression.collection.list'>
 				| V.Read<RustMap, 'type.expression.collection.list.repeat'>
 				| V.Read<RustMap, 'type.expression.collection.tuple'>
 				| V.Read<RustMap, 'type.expression.function'>
 				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized'>
 				| V.Read<RustMap, 'type.expression.reference'>
 				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
 				| V.Text<RustMap, 'type.primitive.boolean'>
 				| V.Text<RustMap, 'type.primitive.character'>
 				| V.Text<RustMap, 'type.primitive.floating.float32'>
@@ -18365,7 +18371,10 @@ export interface RustMap extends V.GrammarMap {
 				| V.Text<RustMap, 'type.primitive.integral.int64'>
 				| V.Text<RustMap, 'type.primitive.integral.int8'>
 				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
 				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
 				| 'bool'
 				| 'char'
 				| 'f32'
@@ -54212,13 +54221,19 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'element.predicate': {
 			readonly bounded: {
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.list.repeat': 'repeat';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function': 'function';
 				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
+				readonly 'type.expression.unit': 'unit';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.character': 'character';
 				readonly 'type.primitive.floating.float32': 'float32';
@@ -54229,6 +54244,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'type.primitive.integral.int64': 'int64';
 				readonly 'type.primitive.integral.int8': 'int8';
 				readonly 'type.primitive.integral.size': 'size';
+				readonly 'type.primitive.never': 'never';
 				readonly 'type.primitive.string': 'string';
 			};
 			readonly bounds: {

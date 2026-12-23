@@ -53,6 +53,23 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['Y31', 'x: t.List[int | None]\n', 'expression.binary.bitwise.or', { left: 'int', right: { $path: 'literal.null' } }, []],
 	['Y31', 'x: Callable[[int | None], str]\n', 'expression.binary.bitwise.or', { left: 'int', right: { $path: 'literal.null' } }, []],
 	['Y31', 'X = int | str\n', 'expression.binary.bitwise.or', { left: 'int', right: 'str' }, []],
+	['Y31', 'x: int | str if a else b\n', 'expression.conditional', { consequence: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, condition: 'a', alternative: 'b' }, []],
+	['Y31', 'def f(x: int | str if a else b):\n    pass\n', 'expression.conditional', { consequence: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, condition: 'a', alternative: 'b' }, []],
+	['Y31', 'def f() -> int | str if a else b:\n    pass\n', 'expression.conditional', { consequence: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, condition: 'a', alternative: 'b' }, []],
+	['Y31', 'x: int | str | y if a else b\n', 'expression.conditional', { consequence: { $path: 'expression.binary.bitwise.or', left: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, right: 'y' }, condition: 'a', alternative: 'b' }, []],
+	['Y31', 'x: list[int] | str if a else b\n', 'expression.conditional', { consequence: { $path: 'expression.binary.bitwise.or', left: { $path: 'expression.subscript', object: 'list', index: 'int' }, right: 'str' }, condition: 'a', alternative: 'b' }, []],
+	['Y31', 'x: a if b else int | str\n', 'expression.conditional', { consequence: 'a', condition: 'b', alternative: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' } }, []],
+	['Y31', 'x: int | str or y\n', 'expression.binary.logical.or', { left: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, right: 'y' }, []],
+	['Y31', 'x: int | str and y\n', 'expression.binary.logical.and', { left: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, right: 'y' }, []],
+	['Y31', 'x: int | str == y\n', 'expression.binary.comparison.equal', { left: { $path: 'expression.binary.bitwise.or', left: 'int', right: 'str' }, right: 'y' }, []],
+	['Y31', 'x: not int | str\n', 'expression.unary.not', {}, []],
+	['Y31', 'x: lambda: int | str\n', 'expression.lambda', {}, []],
+	['Y31', 'x: a ^ b | c\n', 'type.expression.binary.logical.or', { types: [{ $path: 'expression.binary.bitwise.xor', left: 'a', right: 'b' }, 'c'] }, []],
+	['Y31', 'x: a | b ^ c | d\n', 'type.expression.binary.logical.or', { types: ['a', { $path: 'expression.binary.bitwise.xor', left: 'b', right: 'c' }, 'd'] }, []],
+	['Y31', 'x: int | A[int].B\n', 'type.expression.binary.logical.or', { types: ['int', { $path: 'identifier.qualified', name: 'B' }] }, []],
+	['Y31', 'x: A[int] | B[int].C\n', 'type.expression.binary.logical.or', { types: [{ $path: 'type.expression.instantiation', type: 'A', typeArguments: ['int'] }, { $path: 'identifier.qualified', name: 'C' }] }, []],
+	['Y31', 'x: list[int] | str or y\n', 'expression.binary.logical.or', { right: 'y' }, []],
+	['Y31', 'x: int | (a if b else c)\n', 'type.expression.binary.logical.or', { types: ['int', { $path: 'expression.parenthesized' }] }, []],
 	['Y32', 'x: A[int]\n', 'type.expression.instantiation', { type: 'A', typeArguments: ['int'] }, ['name']],
 	['Y32', 'x: A[int] | None\n', 'type.expression.binary.logical.or', { types: [{ $path: 'type.expression.instantiation', type: 'A', typeArguments: ['int'] }, { $path: 'literal.null' }] }, []],
 	['Y32', 'x: A[int][str]\n', 'expression.subscript', { object: { $path: 'expression.subscript', object: 'A', index: 'int' }, index: 'str' }, []],
@@ -137,7 +154,9 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y28', 'match x:\n    case {C(): v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {{}: v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {(1): v}:\n        pass\n'],
-	['Y28', 'match x:\n    case {a: v}:\n        pass\n']
+	['Y28', 'match x:\n    case {a: v}:\n        pass\n'],
+	['Y31', 'x: int | not str\n'],
+	['Y31', 'x: int | lambda: str\n']
 ];
 
 const normalized: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, built: string]> = [

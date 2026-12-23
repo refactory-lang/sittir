@@ -148,6 +148,50 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between _import_type_qualifier, _import_type_nested_identifier on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_import_type_qualifier",
+          "_import_type_nested_identifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_import_type_qualifier"
+        ],
+        [
+          "_import_type_nested_identifier",
+          "nested_identifier"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'as'",
+          "'import'",
+          "'('",
+          "string",
+          "')'",
+          "'.'",
+          "_identifier_name"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "_import_type_nested_identifier",
+          "_import_type_qualifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between _lhs_expression, _for_header_arm2_for_declaration on 'of' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1071,92 +1115,6 @@
         "interpretations": [
           "labeled_statement",
           "_property_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between nested_identifier, _identifier_name on '.' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "nested_identifier",
-          "_identifier_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "nested_identifier"
-        ],
-        [
-          "_identifier_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'as'",
-          "'import'",
-          "'('",
-          "string",
-          "')'",
-          "'.'",
-          "identifier"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "nested_identifier",
-          "_identifier_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between nested_identifier, _import_type_qualifier on '.' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "nested_identifier",
-          "_import_type_qualifier"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "nested_identifier"
-        ],
-        [
-          "_import_type_qualifier"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'as'",
-          "'import'",
-          "'('",
-          "string",
-          "')'",
-          "'.'",
-          "nested_identifier"
-        ],
-        "lookahead": "'.'",
-        "interpretations": [
-          "nested_identifier",
-          "_import_type_qualifier"
         ]
       }
     }

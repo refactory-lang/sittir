@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import { Delimiter } from '@sittir/common/utils';
 import { is } from '../src/is.ts';
 import rust from '../src/index.ts';
@@ -111,5 +112,30 @@ describe('a tuple pattern with one element', () => {
 		expect(() => build.tuplePatternElements({ delimiter: Delimiter.None }, build.identifier('a'))).toThrow(
 			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
 		);
+	});
+});
+
+interface ReadList {
+	readonly delimiter?: Delimiter;
+	$render(): string;
+	readonly $with: { delimiter(delimiter: Delimiter): ReadList; items(...items: readonly unknown[]): ReadList };
+}
+
+describe.each(['object', 'arena'] as const)("a tuple expression's elements read from source in %s storage", async (nodeStorage) => {
+	const stored = await sharedEngine(() => createEngine(rust, { nodeStorage }));
+	const readList = (tuple: string): ReadList => {
+		const [list] = stored.parse(`const A: T = ${tuple};\n`).$query().$descendants.ofType(stored.kinds.TupleExpressionElements) as unknown as Iterable<ReadList>;
+		return list!;
+	};
+
+	it('refuse a delimiter that drops the separator one element always spells', () => {
+		expect(() => readList('(x,)').$with.delimiter(Delimiter.None)).toThrow('tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None');
+		expect(readList('(x,)').$with.delimiter(Delimiter.Trailing).$render()).toBe('x,');
+	});
+
+	it('drop the delimiter they were given when an edit leaves one element', () => {
+		const edited = readList('(x, y)').$with.delimiter(Delimiter.None).$with.items(stored.build.identifier('z'));
+		expect(edited.delimiter).toBeUndefined();
+		expect(edited.$render()).toBe('z,');
 	});
 });

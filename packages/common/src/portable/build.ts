@@ -922,7 +922,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;
 				if (routes.length === 0) refuseUnmet(structure.$path, name, all, unmet);
-				if (Array.isArray(value) && routes.every((route) => value.length < (route.minimum ?? 0))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
+				if (routes.every((route) => (Array.isArray(value) ? value.length : 1) < (route.minimum ?? 0))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
 				const open = routes.flatMap((candidate) => {
 					const reach = descend(frame, candidate.steps.slice(0, -1), false);
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
