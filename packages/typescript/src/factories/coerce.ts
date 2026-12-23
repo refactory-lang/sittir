@@ -9905,7 +9905,7 @@ export function coerceToCommentBlock(input: T.CommentBlock.Loose): ReturnType<ty
 export function resolveLiteralTypeNegativeNumber_value(
 	value: T.LiteralTypeNegativeNumber.LooseConfig['value']
 ): Admit<T.LiteralTypeNegativeNumber['_value']> {
-	return _resolveOne<T.Number>(value, _K74, _K75);
+	return _resolveOne<T.Number>(value, _K74, _K75, 'number_decimal');
 }
 
 export function coerceToLiteralTypeNegativeNumber<const I extends T.LiteralTypeNegativeNumber.Loose>(
@@ -9922,7 +9922,8 @@ export function coerceToLiteralTypeNegativeNumber(
 		_resolveOne<T.Number>(
 			configFieldOr(input, 'value', () => input, TSKindId.LiteralTypeNegativeNumber),
 			_K74,
-			_K75
+			_K75,
+			'number_decimal'
 		)
 	);
 }

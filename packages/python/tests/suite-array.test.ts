@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import python from '../src/index.ts';
+
+const STORAGES = ['object', 'arena'] as const;
+const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => createEngine(python, { nodeStorage })) })));
+
+describe.each(engines)('an array where a suite goes ($nodeStorage storage)', ({ engine }) => {
+	const { build, kinds } = engine;
+
+	it('is the block of its statements', () => {
+		const statements = [build.returnStatement('a'), build.returnStatement('b')];
+		for (const given of [[], statements.slice(0, 1), statements]) {
+			const loop = build.whileStatement({ condition: 'x', body: given });
+			expect(loop.body().$type).toBe(kinds.SuiteBlock);
+			expect(String(loop)).toBe(String(build.whileStatement({ condition: 'x', body: build.suiteBlock(...given) })));
+		}
+	});
+
+	it("is the class's own block in a class", () => {
+		const made = build.classDefinition({ name: 'A', body: [build.returnStatement('a')] });
+		expect(made.body().$type).toBe(kinds.SuiteBlockClassDeclaration);
+		expect(String(made)).toBe('class A:\n    return a\n');
+	});
+
+	it('is refused as text, as it was', () => {
+		expect(() => build.whileStatement({ condition: 'x', body: 'break' as never })).toThrow('picks no arm');
+	});
+});

@@ -2875,11 +2875,11 @@ export function coerceToExpressionStatement(
 }
 
 export function resolveMacroRule_left(value: T.MacroRule.LooseConfig['left']): Admit<T.MacroRule['_left']> {
-	return _resolveOne<T.TokenTreePattern>(value, _K2, _super_token_tree_pattern);
+	return _resolveOne<T.TokenTreePattern>(value, _K2, _super_token_tree_pattern, 'token_tree_pattern_paren');
 }
 
 export function resolveMacroRule_right(value: T.MacroRule.LooseConfig['right']): Admit<T.MacroRule['_right']> {
-	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree);
+	return _resolveOne<T.TokenTree>(value, _K2, _super_token_tree, 'token_tree_paren');
 }
 
 export function coerceToMacroRule<const I extends T.MacroRule.Loose>(
@@ -2963,7 +2963,7 @@ export function resolveTokenRepetitionPattern_tokenPatterns(
 ): Admit<T.TokenRepetitionPattern['_token_patterns']> {
 	return _resolveMany<
 		T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-	>(value, _K2, _K4);
+	>(value, _K2, _K4, 'token_tree_pattern_paren');
 }
 
 export function resolveTokenRepetitionPattern_separator(
@@ -3010,7 +3010,12 @@ export function coerceToTokenRepetitionPatternText(
 export function resolveTokenRepetition_tokens(
 	value: T.TokenRepetition.LooseConfig['tokens']
 ): Admit<T.TokenRepetition['_tokens']> {
-	return _resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(value, _K2, _K5);
+	return _resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
+		value,
+		_K2,
+		_K5,
+		'token_tree_paren'
+	);
 }
 
 export function resolveTokenRepetition_separator(
@@ -6131,7 +6136,7 @@ export function resolveMacroInvocation_function(
 export function resolveMacroInvocation_arguments(
 	value: T.MacroInvocation.LooseConfig['arguments']
 ): Admit<T.MacroInvocation['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToMacroInvocation<const I extends T.MacroInvocation.Loose>(
@@ -6840,7 +6845,7 @@ export function resolveFieldInitializer_attributes(
 export function resolveFieldInitializer_name(
 	value: T.FieldInitializer.LooseConfig['name']
 ): Admit<T.FieldInitializer['_name']> {
-	return _resolveOne<T.Identifier | T.IntegerLiteral>(value, _K16, _super_integer_literal);
+	return _resolveOne<T.Identifier | T.IntegerLiteral>(value, _K16, _super_integer_literal, 'integer_literal_decimal');
 }
 
 export function resolveFieldInitializer_value(
@@ -7473,7 +7478,7 @@ export function resolveFieldExpression_object(
 export function resolveFieldExpression_property(
 	value: T.FieldExpression.LooseConfig['property']
 ): Admit<T.FieldExpression['_property']> {
-	return _resolveOne<T.Identifier | T.IntegerLiteral>(value, _K16, _super_integer_literal);
+	return _resolveOne<T.Identifier | T.IntegerLiteral>(value, _K16, _super_integer_literal, 'integer_literal_decimal');
 }
 
 export function coerceToFieldExpression<const I extends T.FieldExpression.Loose>(
@@ -7897,7 +7902,7 @@ export function coerceToReferencePattern(input: T.ReferencePattern.Loose): Retur
 export function resolveNegativeLiteral_value(
 	value: T.NegativeLiteral.LooseConfig['value']
 ): Admit<T.NegativeLiteral['_value']> {
-	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K48, _super_integer_literal);
+	return _resolveOne<T.IntegerLiteral | T.FloatLiteral>(value, _K48, _super_integer_literal, 'integer_literal_decimal');
 }
 
 export function coerceToNegativeLiteral<const I extends T.NegativeLiteral.Loose>(
@@ -7912,7 +7917,8 @@ export function coerceToNegativeLiteral(input: T.NegativeLiteral.Loose): ReturnT
 		_resolveOne<T.IntegerLiteral | T.FloatLiteral>(
 			configFieldOr(input, 'value', () => input, TSKindId.NegativeLiteral),
 			_K48,
-			_super_integer_literal
+			_super_integer_literal,
+			'integer_literal_decimal'
 		)
 	);
 }
@@ -7926,7 +7932,12 @@ export function resolveStringLiteral_stringOpen(
 export function resolveStringLiteral_elements(
 	value: T.StringLiteral.LooseConfig['elements']
 ): Admit<T.StringLiteral['_elements']> {
-	return _resolveMany<T.EscapeSequence | T.StringContent>(value, _K49, _super_escape_sequence);
+	return _resolveMany<T.EscapeSequence | T.StringContent>(
+		value,
+		_K49,
+		_super_escape_sequence,
+		'escape_sequence_simple'
+	);
 }
 
 export function coerceToStringLiteral<const I extends T.StringLiteral.Loose>(
@@ -9080,7 +9091,9 @@ export function coerceToTuplePatternElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(els, [], (_v) => _resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K60)),
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Pattern | T.ClosureExpression>(_v, _K23, _K60, 'closure_expression_expr')
+					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
 			[
@@ -9973,7 +9986,7 @@ export function resolveAttributeInput_value(
 export function resolveAttributeInput_arguments(
 	value: T.AttributeInput.LooseConfig['arguments']
 ): Admit<T.AttributeInput['_arguments']> {
-	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree);
+	return _resolveOne<T.DelimTokenTree>(value, _K2, _super_delim_token_tree, 'delim_token_tree_paren');
 }
 
 export function coerceToAttributeInput<const I extends T.AttributeInput.Loose | undefined>(
@@ -11424,7 +11437,7 @@ export function coerceToTokenTreePatternParen(
 	return F.buildTokenTreePatternParen(
 		...(_resolveMany<
 			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternParen>)
+		>(_elems, _K2, _K4, 'token_tree_pattern_paren') as unknown as Parameters<typeof F.buildTokenTreePatternParen>)
 	);
 }
 
@@ -11446,7 +11459,7 @@ export function coerceToTokenTreePatternBracket(
 	return F.buildTokenTreePatternBracket(
 		...(_resolveMany<
 			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternBracket>)
+		>(_elems, _K2, _K4, 'token_tree_pattern_paren') as unknown as Parameters<typeof F.buildTokenTreePatternBracket>)
 	);
 }
 
@@ -11466,7 +11479,7 @@ export function coerceToTokenTreePatternBrace(
 	return F.buildTokenTreePatternBrace(
 		...(_resolveMany<
 			T.TokenTreePattern | T.TokenRepetitionPattern | T.TokenBindingPattern | T.Metavariable | T.NonSpecialToken
-		>(_elems, _K2, _K4) as unknown as Parameters<typeof F.buildTokenTreePatternBrace>)
+		>(_elems, _K2, _K4, 'token_tree_pattern_paren') as unknown as Parameters<typeof F.buildTokenTreePatternBrace>)
 	);
 }
 
@@ -11485,7 +11498,8 @@ export function coerceToTokenTreeParen(...input: T.TokenTreeParen.LooseArgs): Re
 		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
 			_elems,
 			_K2,
-			_K5
+			_K5,
+			'token_tree_paren'
 		) as unknown as Parameters<typeof F.buildTokenTreeParen>)
 	);
 }
@@ -11507,7 +11521,8 @@ export function coerceToTokenTreeBracket(
 		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
 			_elems,
 			_K2,
-			_K5
+			_K5,
+			'token_tree_paren'
 		) as unknown as Parameters<typeof F.buildTokenTreeBracket>)
 	);
 }
@@ -11527,7 +11542,8 @@ export function coerceToTokenTreeBrace(...input: T.TokenTreeBrace.LooseArgs): Re
 		...(_resolveMany<T.TokenTree | T.TokenRepetition | T.Metavariable | T.NonSpecialToken>(
 			_elems,
 			_K2,
-			_K5
+			_K5,
+			'token_tree_paren'
 		) as unknown as Parameters<typeof F.buildTokenTreeBrace>)
 	);
 }
@@ -11548,7 +11564,7 @@ export function coerceToDelimTokenTreeParen(
 	return F.buildDelimTokenTreeParen(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeParen>)
@@ -11571,7 +11587,7 @@ export function coerceToDelimTokenTreeBracket(
 	return F.buildDelimTokenTreeBracket(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBracket>)
@@ -11594,7 +11610,7 @@ export function coerceToDelimTokenTreeBrace(
 	return F.buildDelimTokenTreeBrace(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.Dollar], (_v) =>
-				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68)
+				_resolveMany<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>(_v, _K2, _K68, 'delim_token_tree_paren')
 			),
 			(item) => coerceMixedEnumStorage(item, [['$', TSKindId.Dollar] as const])
 		) as unknown as Parameters<typeof F.buildDelimTokenTreeBrace>)

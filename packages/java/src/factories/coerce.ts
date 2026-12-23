@@ -2287,7 +2287,7 @@ export function coerceToStringInterpolation(
 export function resolveMultilineStringLiteralArm1_content(
 	value: T.MultilineStringLiteralArm1.LooseConfig['content']
 ): Admit<T.MultilineStringLiteralArm1['_content']> {
-	return _resolveOne<T.EscapeSequenceText | T.EscapeSequence>(value, _K0, _K4);
+	return _resolveOne<T.EscapeSequenceText | T.EscapeSequence>(value, _K0, _K4, 'escape_sequence_arm1');
 }
 
 export function coerceToMultilineStringLiteralArm1<const I extends T.MultilineStringLiteralArm1.Loose>(
@@ -2304,7 +2304,8 @@ export function coerceToMultilineStringLiteralArm1(
 		_resolveOne<T.EscapeSequenceText | T.EscapeSequence>(
 			configFieldOr(input, 'content', () => input, TSKindId.MultilineStringLiteralArm1),
 			_K0,
-			_K4
+			_K4,
+			'escape_sequence_arm1'
 		)
 	);
 }
@@ -3051,7 +3052,7 @@ export function resolveTemplateExpression_templateProcessor(
 export function resolveTemplateExpression_templateArgument(
 	value: T.TemplateExpression.LooseConfig['templateArgument']
 ): Admit<T.TemplateExpression['_template_argument']> {
-	return _resolveOne<T.StringLiteral>(value, _K0, _super_string_literal);
+	return _resolveOne<T.StringLiteral>(value, _K0, _super_string_literal, 'string_literal_line');
 }
 
 export function coerceToTemplateExpression<const I extends T.TemplateExpression.Loose>(
@@ -8079,7 +8080,8 @@ export function coerceToStringLiteralLine(
 		...(_resolveMany<T.StringFragment | T.EscapeSequence | T.StringInterpolation>(
 			_elems,
 			_K52,
-			_K53
+			_K53,
+			'escape_sequence_arm1'
 		) as unknown as Parameters<typeof F.buildStringLiteralLine>)
 	);
 }

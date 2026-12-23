@@ -4531,7 +4531,9 @@ export function resolveTypeParameterConstraintsClause_typeParameterConstraints(
 	value: T.TypeParameterConstraintsClause.LooseConfig['typeParameterConstraints']
 ): Admit<T.TypeParameterConstraintsClause['_type_parameter_constraint']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.TypeParameterConstraint>(_v, _K15, _K16)),
+		_resolveKindEnumItems(value, [], (_v) =>
+			_resolveMany<T.TypeParameterConstraint>(_v, _K15, _K16, 'type_parameter_constraint_default')
+		),
 		(item) => coerceMixedEnumStorage(item, [])
 	) as Admit<T.TypeParameterConstraintsClause['_type_parameter_constraint']>;
 }
@@ -10467,7 +10469,7 @@ export function coerceToElementAccessExpression(
 export function resolveInterpolatedStringExpression_interpolatedStringContents(
 	value: T.InterpolatedStringExpression.LooseConfig['interpolatedStringContents']
 ): Admit<T.InterpolatedStringExpression['_interpolated_string_contents']> {
-	return _resolveMany<T.StringContent | T.EscapeSequence | T.Interpolation>(value, _K45, _K46);
+	return _resolveMany<T.StringContent | T.EscapeSequence | T.Interpolation>(value, _K45, _K46, 'escape_sequence_arm1');
 }
 
 export function resolveInterpolatedStringExpression_interpolatedVerbatimStringContents(
@@ -11944,7 +11946,7 @@ export function coerceToNullLiteral(_input?: T.NullLiteral.Loose): typeof F.buil
 export function resolveCharacterLiteral_content(
 	value: T.CharacterLiteral.LooseConfig['content']
 ): Admit<T.CharacterLiteral['_content']> {
-	return _resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(value, _K55, _K0);
+	return _resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(value, _K55, _K0, 'escape_sequence_arm1');
 }
 
 export function coerceToCharacterLiteral<const I extends T.CharacterLiteral.Loose>(
@@ -11959,7 +11961,8 @@ export function coerceToCharacterLiteral(input: T.CharacterLiteral.Loose): Retur
 		_resolveOne<T.CharacterLiteralContent | T.EscapeSequence>(
 			configFieldOr(input, 'content', () => input, TSKindId.CharacterLiteral),
 			_K55,
-			_K0
+			_K0,
+			'escape_sequence_arm1'
 		)
 	);
 }
@@ -11977,7 +11980,7 @@ export function coerceToCharacterLiteralContent(
 export function resolveStringLiteral_elements(
 	value: T.StringLiteral.LooseConfig['elements']
 ): Admit<T.StringLiteral['_elements']> {
-	return _resolveMany<T.StringLiteralContent | T.EscapeSequence>(value, _K56, _K0);
+	return _resolveMany<T.StringLiteralContent | T.EscapeSequence>(value, _K56, _K0, 'escape_sequence_arm1');
 }
 
 export function resolveStringLiteral_stringLiteralEncoding(
@@ -12124,7 +12127,7 @@ export function resolvePreprocIf_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocIf.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocIf.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12203,7 +12206,7 @@ export function resolvePreprocElif_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocElif.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocElif.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12258,7 +12261,7 @@ export function resolvePreprocIfInTopLevel_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocIfInTopLevel.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocIfInTopLevel.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12362,7 +12365,7 @@ export function resolvePreprocElifInTopLevel_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocElifInTopLevel.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocElifInTopLevel.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12433,7 +12436,7 @@ export function resolvePreprocIfInExpression_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocIfInExpression.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocIfInExpression.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12542,7 +12545,7 @@ export function resolvePreprocElifInExpression_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocElifInExpression.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocElifInExpression.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12604,7 +12607,7 @@ export function resolvePreprocIfInEnumMemberDeclaration_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocIfInEnumMemberDeclaration.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocIfInEnumMemberDeclaration.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12695,7 +12698,7 @@ export function resolvePreprocElifInEnumMemberDeclaration_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocElifInEnumMemberDeclaration.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocElifInEnumMemberDeclaration.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12752,7 +12755,7 @@ export function resolvePreprocIfInAttributeList_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocIfInAttributeList.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocIfInAttributeList.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12841,7 +12844,7 @@ export function resolvePreprocElifInAttributeList_condition(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocElifInAttributeList.condition')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocElifInAttributeList.condition')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12906,7 +12909,7 @@ export function resolvePreprocParenthesizedExpression_preprocExpression(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocParenthesizedExpression.preprocExpression')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocParenthesizedExpression.preprocExpression')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -12947,7 +12950,7 @@ export function coerceToPreprocParenthesizedExpression(
 								configFieldOr(input, 'preprocExpression', () => input, TSKindId.PreprocParenthesizedExpression),
 								_K57,
 								_K58,
-								undefined,
+								'integer_literal_arm1',
 								_S5,
 								'PreprocParenthesizedExpression.preprocExpression'
 							)
@@ -12973,7 +12976,7 @@ export function resolveUnaryExpression_argument(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'UnaryExpression.argument')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'UnaryExpression.argument')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -13009,7 +13012,7 @@ export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnT
 								configFieldOr(input, 'argument', () => input, TSKindId.UnaryExpression),
 								_K57,
 								_K58,
-								undefined,
+								'integer_literal_arm1',
 								_S5,
 								'UnaryExpression.argument'
 							)
@@ -13035,7 +13038,7 @@ export function resolvePreprocBinaryExpression_left(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocBinaryExpression.left')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocBinaryExpression.left')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -13071,7 +13074,7 @@ export function resolvePreprocBinaryExpression_right(
 					| T.UnaryExpression
 					| T.PreprocBinaryExpression
 					| T.PreprocParenthesizedExpression
-				>(value, _K57, _K58, undefined, _S5, 'PreprocBinaryExpression.right')
+				>(value, _K57, _K58, 'integer_literal_arm1', _S5, 'PreprocBinaryExpression.right')
 			),
 			[['true', TSKindId.TrueKeyword] as const, ['false', TSKindId.FalseKeyword] as const]
 		)
@@ -14546,7 +14549,7 @@ export function coerceToWithInitializers(
 export function resolvePreprocLineArm1_integerLiteral(
 	value: T.PreprocLineArm1.LooseConfig['integerLiteral']
 ): Admit<T.PreprocLineArm1['_integer_literal']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm1_stringLiteral(
@@ -14571,31 +14574,31 @@ export function coerceToPreprocLineArm1(input: T.PreprocLineArm1.Loose): ReturnT
 export function resolvePreprocLineArm2_startLine(
 	value: T.PreprocLineArm2.LooseConfig['startLine']
 ): Admit<T.PreprocLineArm2['_start_line']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm2_startCharacter(
 	value: T.PreprocLineArm2.LooseConfig['startCharacter']
 ): Admit<T.PreprocLineArm2['_start_character']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm2_endLine(
 	value: T.PreprocLineArm2.LooseConfig['endLine']
 ): Admit<T.PreprocLineArm2['_end_line']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm2_endCharacter(
 	value: T.PreprocLineArm2.LooseConfig['endCharacter']
 ): Admit<T.PreprocLineArm2['_end_character']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm2_characterOffset(
 	value: T.PreprocLineArm2.LooseConfig['characterOffset']
 ): Admit<T.PreprocLineArm2['_character_offset']> {
-	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0);
+	return _resolveOne<T.IntegerLiteral>(value, _super_integer_literal, _K0, 'integer_literal_arm1');
 }
 
 export function resolvePreprocLineArm2_stringLiteral(
@@ -14633,7 +14636,14 @@ export function resolvePreprocPragmaArm1_operator(
 export function resolvePreprocPragmaArm1_elements(
 	value: T.PreprocPragmaArm1.LooseConfig['elements']
 ): Admit<T.PreprocPragmaArm1['_element']> {
-	return _resolveMany<T.Identifier | T.IntegerLiteral>(value, _K71, _K0, undefined, _S0, 'PreprocPragmaArm1.elements');
+	return _resolveMany<T.Identifier | T.IntegerLiteral>(
+		value,
+		_K71,
+		_K0,
+		'integer_literal_arm1',
+		_S0,
+		'PreprocPragmaArm1.elements'
+	);
 }
 
 export function coerceToPreprocPragmaArm1<const I extends T.PreprocPragmaArm1.Loose>(

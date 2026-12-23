@@ -2768,7 +2768,7 @@ export function resolveIfStatement_condition(
 export function resolveIfStatement_consequence(
 	value: T.IfStatement.LooseConfig['consequence']
 ): Admit<T.IfStatement['_consequence']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function resolveIfStatement_alternative(
@@ -2805,7 +2805,7 @@ export function resolveElifClause_condition(
 export function resolveElifClause_consequence(
 	value: T.ElifClause.LooseConfig['consequence']
 ): Admit<T.ElifClause['_consequence']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function resolveElifClause_alternative(
@@ -2828,7 +2828,7 @@ export function coerceToElifClause(input: T.ElifClause.Loose): ReturnType<typeof
 }
 
 export function resolveElseClause_body(value: T.ElseClause.LooseConfig['body']): Admit<T.ElseClause['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToElseClause<const I extends T.ElseClause.Loose>(
@@ -2842,7 +2842,8 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 		_resolveOne<T.Suite>(
 			configFieldOr(input, 'body', () => input, TSKindId.ElseClause),
 			_K0,
-			_super_suite
+			_super_suite,
+			'suite_block'
 		)
 	);
 }
@@ -2903,7 +2904,7 @@ export function resolveCaseClause_guard(value: T.CaseClause.LooseConfig['guard']
 }
 
 export function resolveCaseClause_body(value: T.CaseClause.LooseConfig['body']): Admit<T.CaseClause['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToCaseClause<const I extends T.CaseClause.Loose>(
@@ -2941,7 +2942,7 @@ export function resolveForStatement_iterable(
 }
 
 export function resolveForStatement_body(value: T.ForStatement.LooseConfig['body']): Admit<T.ForStatement['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function resolveForStatement_alternative(
@@ -2985,7 +2986,7 @@ export function resolveWhileStatement_condition(
 export function resolveWhileStatement_body(
 	value: T.WhileStatement.LooseConfig['body']
 ): Admit<T.WhileStatement['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function resolveWhileStatement_alternative(
@@ -3014,7 +3015,7 @@ export function coerceToWhileStatement(input: T.WhileStatement.Loose): ReturnTyp
 }
 
 export function resolveTryStatement_body(value: T.TryStatement.LooseConfig['body']): Admit<T.TryStatement['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function resolveTryStatement_handlers(
@@ -3080,7 +3081,7 @@ export function resolveExceptClause_exception(
 }
 
 export function resolveExceptClause_body(value: T.ExceptClause.LooseConfig['body']): Admit<T.ExceptClause['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToExceptClause<const I extends T.ExceptClause.Loose>(
@@ -3098,7 +3099,7 @@ export function coerceToExceptClause(input: T.ExceptClause.Loose): ReturnType<ty
 }
 
 export function resolveFinallyClause_body(value: T.FinallyClause.LooseConfig['body']): Admit<T.FinallyClause['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToFinallyClause<const I extends T.FinallyClause.Loose>(
@@ -3112,7 +3113,8 @@ export function coerceToFinallyClause(input: T.FinallyClause.Loose): ReturnType<
 		_resolveOne<T.Suite>(
 			configFieldOr(input, 'body', () => input, TSKindId.FinallyClause),
 			_K0,
-			_super_suite
+			_super_suite,
+			'suite_block'
 		)
 	);
 }
@@ -3126,11 +3128,11 @@ export function resolveWithStatement_async(
 export function resolveWithStatement_resources(
 	value: T.WithStatement.LooseConfig['resources']
 ): Admit<T.WithStatement['_resources']> {
-	return _resolveOne<T.WithClause>(value, _K0, _super_with_clause);
+	return _resolveOne<T.WithClause>(value, _K0, _super_with_clause, 'with_clause_bare');
 }
 
 export function resolveWithStatement_body(value: T.WithStatement.LooseConfig['body']): Admit<T.WithStatement['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToWithStatement<const I extends T.WithStatement.Loose>(
@@ -3230,7 +3232,7 @@ export function resolveFunctionDefinition_returnType(
 export function resolveFunctionDefinition_body(
 	value: T.FunctionDefinition.LooseConfig['body']
 ): Admit<T.FunctionDefinition['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToFunctionDefinition<const I extends T.FunctionDefinition.Loose>(
@@ -3545,7 +3547,8 @@ export function resolveClassDefinition_body(
 	return _resolveOne<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>(
 		value,
 		_K0,
-		_super_suite_class_definition
+		_super_suite_class_definition,
+		'suite_block_class_declaration'
 	);
 }
 
@@ -5909,7 +5912,8 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 				_resolveMany<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>(
 					_v,
 					_K38,
-					_super_escape_sequence
+					_super_escape_sequence,
+					'escape_sequence_simple'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [['\\', TSKindId.NotEscapeSequence] as const])
@@ -9260,7 +9264,7 @@ export function resolveConstructorDeclaration_returnType(
 export function resolveConstructorDeclaration_body(
 	value: T.ConstructorDeclaration.LooseConfig['body']
 ): Admit<T.ConstructorDeclaration['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToConstructorDeclaration<const I extends T.ConstructorDeclaration.Loose>(
@@ -9728,7 +9732,7 @@ export function resolveMethodDeclaration_returnType(
 export function resolveMethodDeclaration_body(
 	value: T.MethodDeclaration.LooseConfig['body']
 ): Admit<T.MethodDeclaration['_body']> {
-	return _resolveOne<T.Suite>(value, _K0, _super_suite);
+	return _resolveOne<T.Suite>(value, _K0, _super_suite, 'suite_block');
 }
 
 export function coerceToMethodDeclaration<const I extends T.MethodDeclaration.Loose>(

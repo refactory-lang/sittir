@@ -4436,7 +4436,8 @@ export function coerceToInterpretedStringLiteral(
 		...(_resolveMany<T.InterpretedStringLiteralContent | T.EscapeSequence>(
 			_elems,
 			_K29,
-			_super_escape_sequence
+			_super_escape_sequence,
+			'escape_sequence_arm1'
 		) as unknown as Parameters<typeof F.buildInterpretedStringLiteral>)
 	);
 }

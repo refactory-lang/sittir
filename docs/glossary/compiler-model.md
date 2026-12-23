@@ -8353,15 +8353,27 @@ The keyword an alias envelope displays, as its content reference and text: the a
 
 Whether a kind can take a bare string by itself — an enum, a visible fixed-text leaf or a pattern leaf with a raw factory, hidden or not. `forwardsBareString` reads it to decide whether a single-kind chain ends at a leaf.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::heldGroupDefaults`
+
+The storage kind `defaultOf` names in each supertype a slot holds, in the slot's order; a supertype that names none adds
+nothing.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::defaultArmKindOf`
 
-The storage kind of the slot value an author marked `arm.default`, or
-`undefined`. The fact rides the value bag next to `variant`/`variantOf`
-(`armOf`); this is its only reader. Two flagged arms on one slot is an
-authoring error and throws here rather than emitting an arbitrary winner.
+The kind a slot takes for a value that names none: an array, or a number or boolean no literal kind claims. The first
+of these that names exactly one kind:
 
-With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype
-declares one.
+1. the arm the slot's own option prefers;
+2. the arm preferred by a supertype the slot holds (`optionDefaultSubtype`);
+3. the slot value an author marked `arm.default`. The fact rides the value bag next to `variant`/`variantOf`
+   (`armOf`). Two flagged arms on one slot is an authoring error and throws here rather than emitting an arbitrary
+   winner;
+4. the arm flagged the default in a supertype the slot holds (`defaultVariantSubtype`), when no held supertype prefers
+   one. A choice the compiler inlines leaves its flagged arm on the slot itself and is found by the third step, so a
+   declared default holds either way: python's `while` body takes the block of its `_suite`.
+
+Preferences and flagged arms are not pooled. A slot that holds typescript's `string` and `number` has the preferred
+quotes of the one and the flagged arm of the other, and keeps the string.
 
 A slot that ends a wrapper chain (`wrapper-chain.ts::endsAChain`) beside other kinds takes the one list kind it
 lists (`isListKind`), so a bare array there builds that list: a list's own slot (java's `variable_initializers`,

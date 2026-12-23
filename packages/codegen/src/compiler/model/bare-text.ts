@@ -100,6 +100,19 @@ export function isListKind(kind: AssembledNode, nodeMap: NodeMap): boolean {
 	return kind.rawFactoryName !== undefined && listViewTarget(kind, nodeMap) !== undefined;
 }
 
+function heldGroupDefaults(
+	field: { readonly values: readonly NodeOrTerminal[] },
+	nodeMap: NodeMap,
+	defaultOf: (group: AssembledSupertype) => NodeBackedRef | undefined
+): readonly string[] {
+	return field.values.flatMap((v) => {
+		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
+		const group = node === undefined ? undefined : storageNodeOf(node);
+		const chosen = group instanceof AssembledSupertype ? defaultOf(group) : undefined;
+		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
+	});
+}
+
 export function defaultArmKindOf(
 	field: { values: readonly NodeOrTerminal[]; optionDefaultArm?: string },
 	nodeMap: NodeMap
@@ -109,13 +122,8 @@ export function defaultArmKindOf(
 		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
 		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
 	}
-	const supertypeDefaults = field.values.flatMap((v) => {
-		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
-		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = nodeStorage instanceof AssembledSupertype ? nodeStorage.optionDefaultSubtype : undefined;
-		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
-	});
-	if (supertypeDefaults.length === 1) return supertypeDefaults[0];
+	const preferred = heldGroupDefaults(field, nodeMap, (group) => group.optionDefaultSubtype);
+	if (preferred.length === 1) return preferred[0];
 	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
 	if (flagged.length > 1) {
 		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
@@ -127,6 +135,8 @@ export function defaultArmKindOf(
 	}
 	const first = flagged[0];
 	if (first !== undefined && isNodeRef(first)) return storageKindOfRef(first.node);
+	const flaggedInGroups = preferred.length > 0 ? [] : heldGroupDefaults(field, nodeMap, (group) => group.defaultVariantSubtype);
+	if (flaggedInGroups.length === 1) return flaggedInGroups[0];
 	const lists = slotResolverKinds(field, nodeMap).branchKinds.filter((kind) => isListKind(nodeMap.nodes.get(kind)!, nodeMap));
 	const listed = field.values.some((v) => isNodeRef(v) && storageKindOfRef(v.node) === lists[0]);
 	return field.values.length > 1 && lists.length === 1 && listed && endsAChain(nodeMap, field) ? lists[0] : undefined;
