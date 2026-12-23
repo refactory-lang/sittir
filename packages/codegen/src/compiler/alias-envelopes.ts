@@ -8,7 +8,7 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { asSourceHolds, foldDifference, leadsDiffer, mergeDifference, slotKindsInLayout, slotText, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isUnresolvedRef, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
 import { type UnresolvedRef } from '@sittir/model/node-model-members';
 
 export interface AliasStorage {
@@ -84,7 +84,7 @@ export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, folds: Read
 		const node = nodes.get(kind);
 		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
 	}
-	linkCopyFolds(nodes);
+	pointRefsAtFolds(nodes, new Map([...linkCopyFolds(nodes), ...linkExternalFolds(nodes, idFolds)]));
 	const ctx: NodesCtx = { nodes };
 	const refused = [...nodes.values()].flatMap((display) => {
 		if (!isMergeDisplay(display)) return [];
@@ -189,10 +189,15 @@ function heldKindsOf(slot: AssembledNonterminal | undefined, ctx: NodesCtx): rea
 	});
 }
 
+function chosenKindsOf(layout: unknown): readonly unknown[] {
+	const { CHOICE: arms, ...rest } = layout as { readonly CHOICE?: readonly unknown[] };
+	return arms === undefined || Object.keys(rest).length > 0 ? [layout] : arms.flatMap(chosenKindsOf);
+}
+
 function choosesContentArms(node: StorageNode): boolean {
 	if (!(node instanceof AbstractAssembledCompound) || node.slots.length !== 1) return false;
 	const values = node.slots[0]!.values;
-	return values.every(isNodeRef) && JSON.stringify(node.templateLayout) === JSON.stringify({ CHOICE: values.map((value) => ({ SYMBOL: storageKindOfRef(value.node) })) });
+	return values.every(isNodeRef) && JSON.stringify(chosenKindsOf(node.templateLayout)) === JSON.stringify(values.map((value) => ({ SYMBOL: storageKindOfRef(value.node) })));
 }
 
 interface ShownCopy {
@@ -285,22 +290,48 @@ function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: Reado
 	return decisions;
 }
 
-function linkCopyFolds(nodes: ReadonlyMap<string, AssembledNode>): void {
+function linkCopyFolds(nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<string, StorageNode> {
 	const shown = shownCopiesOf(nodes);
 	const decisions = decideCopyFolds(nodes, shown);
 	const refused = [...decisions].flatMap(([kind, decision]) => ('refused' in decision ? [[shown.get(kind)!, decision.refused] as const] : []));
 	if (refused.length > 0) throw emitShapeFailures(refused.map(([{ copy, source }, reason]) => copyRefusal({ copy, source, reason })));
-	for (const { copy, source } of shown.values()) {
-		copy.foldedInto = source;
-		copy.userFacing = false;
-		copy.irKey = undefined;
-		source.foldedKinds = [...(source.foldedKinds ?? [source]), copy];
+	for (const { copy, source } of shown.values()) foldKind(copy, source);
+	return new Map([...shown].map(([kind, { source }]) => [kind, source]));
+}
+
+function linkExternalFolds(nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): ReadonlyMap<string, StorageNode> {
+	const externals = new Map(
+		[...nodes.values()].flatMap((node) =>
+			node.modelType !== 'alias' && node.kindId !== undefined && node.kindEntry?.visibleExternal === true && isFixedTextLeaf(node) ? [[node.kindId, node] as const] : []
+		)
+	);
+	const sources = new Map<string, StorageNode>();
+	for (const [shown, tokens] of idFolds) {
+		const source = externals.get(shown);
+		if (source === undefined) continue;
+		for (const id of tokens) {
+			const token = externals.get(id);
+			if (token === undefined || token === source || token.text !== source.text) continue;
+			foldKind(token, source);
+			sources.set(token.kind, source);
+		}
 	}
+	return sources;
+}
+
+function foldKind(kind: StorageNode, source: StorageNode): void {
+	kind.foldedInto = source;
+	kind.userFacing = false;
+	kind.irKey = undefined;
+	source.foldedKinds = [...(source.foldedKinds ?? [source]), kind];
+}
+
+function pointRefsAtFolds(nodes: ReadonlyMap<string, AssembledNode>, sources: ReadonlyMap<string, StorageNode>): void {
 	for (const ref of slotRefsOf(nodes)) {
-		const fold = shown.get(storageKindOfRef(ref.node));
-		if (fold === undefined) continue;
+		const source = sources.get(storageKindOfRef(ref.node));
+		if (source === undefined) continue;
 		const held = ref as { node: AssembledNode | UnresolvedRef; copyOf?: string };
-		held.node = isUnresolvedRef(ref.node) ? { kind: 'unresolved-ref', name: fold.source.kind } : fold.source;
+		held.node = isUnresolvedRef(ref.node) ? { kind: 'unresolved-ref', name: source.kind } : source;
 		delete held.copyOf;
 		delete ref.storage;
 	}

@@ -1665,6 +1665,10 @@ The compile resolves its own id tables from what it evaluated (`evaluationIdTabl
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
 
+### `packages/codegen/src/compiler/compile.ts::upstreamParserFor`
+
+Upstream's own parser for a grammar that declares a `rejects-valid-syntax` or `misreads-valid-syntax` cause, whose witnesses are checked against it, and undefined for any other, so a grammar with no such cause never loads it. The caller owns the parser and disposes it. `compileGrammar`, the tools' grammar diagnostics and their tests all take it from here, so each judges the witnesses the same way.
+
 ### `packages/codegen/src/compiler/compile.ts::diagnoseGrammar`
 
 The one gate over a grammar's final diagnostics, shared by `compileGrammar` and the `grammar-diagnostics` tool so
@@ -2030,7 +2034,7 @@ The parser-visible face of a group-lift target: unwraps OPTIONAL/REPEAT wrappers
 
 ### `packages/codegen/src/compiler/link.ts::pruneInlinedAliasBodies`
 
-Deletes hidden rules that nothing references after inlining, except alias bodies and dispatch unions: a rule already promoted to SUPERTYPE, or still shaped as a choice of kinds (`isKindChoice`), survives unreferenced — hidden dispatch unions like a grammar's `_statement` are namespaces the factory surface groups by, and inlining a union's references does not retire the union itself.
+Deletes hidden rules that nothing references after inlining, except alias bodies and dispatch unions: a rule already promoted to SUPERTYPE, or still shaped as a choice of kinds (`isKindChoice`, a choice inside it counting by its own arms), survives unreferenced — hidden dispatch unions like a grammar's `_statement` are namespaces the factory surface groups by, and inlining a union's references does not retire the union itself.
 
 ### `packages/codegen/src/compiler/link.ts::pruneUnreachableRules`
 
@@ -7304,7 +7308,7 @@ Gives each fold's display the body of the first kind under it, reowned to the di
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
-Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it refuses a `merge` (`isMergeDisplay`) whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`), as `merge-shape-differs` (`mergeRefusal`). A copy fold, whose display is one of its kinds, is not checked there: where a copy holds other kinds of another fold than its source, the copy's narrowing read names them (`emitters/factories.ts::foldReadsUnder`), and the run-time check places them through it. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds` and every external shown under another's through `linkExternalFolds`, and points the references of both at what they are read as (`pointRefsAtFolds`), so one site decides, checks and stamps every fold. With every fold linked, it refuses a `merge` (`isMergeDisplay`) whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`), as `merge-shape-differs` (`mergeRefusal`). A copy fold, whose display is one of its kinds, is not checked there: where a copy holds other kinds of another fold than its source, the copy's narrowing read names them (`emitters/factories.ts::foldReadsUnder`), and the run-time check places them through it. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
 
@@ -7344,7 +7348,19 @@ Decides, for each copy shown under its source's name, whether it folds into its 
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
-Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), it loses the IR key `assemble.ts::resolveIrKeys` gave it, since it is read as its source wherever it is held, and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
+Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), it loses the IR key `assemble.ts::resolveIrKeys` gave it, since it is read as its source wherever it is held, and the source's `foldedKinds` are the source followed by its copies (`foldKind`), so the source is both the fold's display and one of its kinds. It returns each folded copy's source, and `pointRefsAtFolds` moves the references. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::linkExternalFolds`
+
+Folds an external that a `renderAs:` entry shows under another shown external's name into that one. Typescript's separator after an object type's last member is a token of its own to the scanner and the automatic semicolon to a reader. Both are externals whose text is whitespace (`visibleExternal`), the parser gives them one public symbol (the id fold table), and their texts are equal; an external whose text differs keeps its own kind. A folded external has no guard, builder or type, and wherever the shown one is accepted as a token, a list's separator among them, its raw id is accepted too (`emitters/kind-id-rust.ts::foldedTokens`). Returns each folded external's kind with the one it is read as.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::foldKind`
+
+Stamps one kind as read as another, for a copy and an external alike: `foldedInto`, not user-facing, no IR key, and listed after its source in the source's `foldedKinds`. A `merge` does not use it, since its display is not one of its kinds.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::pointRefsAtFolds`
+
+Moves each reference to a folded copy or external to the kind it is read as. The reference keeps its kind id, so `node-map.ts::foldedKindOf` still tells which one the slot holds; its `copyOf` and cached storage go, and the storage is derived again from the new target.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
 
@@ -7376,7 +7392,11 @@ The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the rea
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::choosesContentArms`
 
-Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
+Whether a node's template is exactly the choice of its one content slot's arms: one slot, whose values are all node references, and a `templateLayout` of `{CHOICE: [{SYMBOL: …}, …]}` naming each in order. A choice inside it counts by its own arms (`chosenKindsOf`): python's `_simple_pattern` holds its numbers in one. A hidden choice's envelope has this template, so the template says no more than what the content slot admits, and `decideCopyFolds` compares such a copy and source by their slots. A choice that also holds a field of its own (csharp's `_variable_designation`, whose arms include the `name` slot) does not qualify and keeps the template compare.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::chosenKindsOf`
+
+The alternatives of a template layout that is a choice and nothing else, with nested choices opened, or the layout itself. `choosesContentArms` compares them with the kinds a content slot holds, so a hidden choice nested in another reads as one choice.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::leadsOneItem`
 

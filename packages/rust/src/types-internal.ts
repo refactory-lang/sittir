@@ -48,14 +48,28 @@ import type {
 	GenBlock,
 	TryBlock,
 	Block,
+	GenericPattern,
+	TuplePattern,
+	SlicePattern,
+	TupleStructPattern,
+	StructPattern,
+	MutPattern,
+	RefPattern,
+	CapturedPattern,
+	ReferencePattern,
 	Metavariable,
 	FunctionTypeTraitForm,
 	ParenthesizedTraitBound,
+	ParenthesizedPattern,
+	QualifiedIdentifier,
+	ConstPattern,
+	MacroPattern,
 	UnitExpression,
 	Identifier,
 	Self,
 	Super,
 	Crate,
+	WildcardPattern,
 	SelfModule,
 	TokenTreePattern,
 	TokenTree,
@@ -64,7 +78,10 @@ import type {
 	ReferenceExpression,
 	ArrayExpression,
 	ClosureExpression,
+	RangePattern,
+	OrPattern,
 	Literal,
+	LiteralPattern,
 	Dollar,
 	TSKindId
 } from './types.js';
@@ -144,6 +161,26 @@ export type TraitObjectBound =
 	| FunctionTypeTraitForm
 	| ParenthesizedTraitBound;
 
+export type PatternWithoutRest =
+	| LiteralPattern
+	| Identifier
+	| QualifiedIdentifier
+	| GenericPattern
+	| TuplePattern
+	| TupleStructPattern
+	| StructPattern
+	| RefPattern
+	| SlicePattern
+	| CapturedPattern
+	| ReferencePattern
+	| MutPattern
+	| RangePattern
+	| OrPattern
+	| ConstPattern
+	| MacroPattern
+	| WildcardPattern
+	| ParenthesizedPattern;
+
 export namespace TokenPattern {
 	export type Kind = '_token_pattern';
 }
@@ -170,6 +207,10 @@ export namespace Condition {
 
 export namespace TraitObjectBound {
 	export type Kind = '_trait_object_bound';
+}
+
+export namespace PatternWithoutRest {
+	export type Kind = '_pattern_without_rest';
 }
 
 export type ScopedIdentifier = {

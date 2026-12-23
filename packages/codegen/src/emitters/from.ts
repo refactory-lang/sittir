@@ -7,7 +7,7 @@ import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf, isFoldedCopy, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
@@ -1693,6 +1693,7 @@ function emitResolverHelpers(
 	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
 	lines.push('');
 	const envelopeTextLeaves = [...nodeMap.nodes]
+		.filter(([, node]) => !isFoldedCopy(node))
 		.map(([kind, node]) => [kind, node.textLeavesThrough] as const)
 		.filter(([, leaves]) => leaves.length > 0);
 	lines.push('const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {');
@@ -1792,7 +1793,7 @@ function emitResolverHelpers(
 	lines.push('const _KEYWORD_BRANCH_BY_KIND_ID: Record<number, string | undefined> = {');
 	for (const [id, k] of byKeywordKindId) lines.push(`  [${id}]: ${asciiJson(k)},`);
 	lines.push('};');
-	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(tables.stringCapable)});`);
+	lines.push(`const _STRING_CAPABLE_BRANCHES: ReadonlySet<string> = new Set(${asciiJson(tables.stringCapable.filter((kind) => !isFoldedCopy(nodeMap.nodes.get(kind))))});`);
 	emitBareRoutingTables(lines, nodeMap, kindEntries);
 	lines.push('');
 

@@ -54,6 +54,7 @@ export interface PortableTypedOutput {
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
+	readonly copies: readonly string[];
 }
 
 export const PORTABLE_TYPED_FILE = 'portable.typed.ts';
@@ -472,5 +473,5 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 	}
 	emit('', ...unmappedKindsBlock(VOCABULARY_INDEX, input.grammar, nodeMap, unmappedViews));
 	const grammarMap = emitGrammarMap(typedInput, exact);
-	return { source: `${lines.join('\n').trimEnd()}\n`, map: grammarMap.source, fits: grammarMap.fits, unemitted, exact, unformed: grammarMap.unformed, slots: grammarMap.slots, reads, textInputs: grammarMap.textInputs, textValues: grammarMap.textValues, modifiers: grammarMap.modifiers, facts: grammarMap.facts, decided: grammarMap.decided, tails: grammarMap.tails };
+	return { source: `${lines.join('\n').trimEnd()}\n`, map: grammarMap.source, fits: grammarMap.fits, unemitted, exact, unformed: grammarMap.unformed, slots: grammarMap.slots, reads, textInputs: grammarMap.textInputs, textValues: grammarMap.textValues, modifiers: grammarMap.modifiers, facts: grammarMap.facts, decided: grammarMap.decided, tails: grammarMap.tails, copies: grammarMap.copies };
 }

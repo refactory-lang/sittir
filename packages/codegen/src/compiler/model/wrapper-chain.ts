@@ -153,9 +153,7 @@ function holdsList(slot: AssembledNonterminal): boolean {
 }
 
 function canBeEmpty(slot: AssembledNonterminal): boolean {
-	const multiple = holdsList(slot);
-	const nonEmpty = slot.values.every((value) => value.multiplicity === 'nonEmptyArray');
-	return !isRequired(slot) || (multiple && !nonEmpty);
+	return !isRequired(slot) || (holdsList(slot) && !isNonEmpty(slot));
 }
 
 export function wrapperChainOf(nodeMap: NodeMap, holder: AssembledNode, slot: AssembledNonterminal): WrapperChain | undefined {

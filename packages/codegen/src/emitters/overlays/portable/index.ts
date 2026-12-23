@@ -23,7 +23,7 @@ import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
 import { readsEmptyWhenAbsent } from '@sittir/common/engine';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
-import { foldNarrowingsOf } from '../../types.ts';
+import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
 export interface PortableOutputs {
 	readonly nodeModel: string;
@@ -127,7 +127,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			textChoices: build.textChoices,
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
-			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, member.typeName] as const]))),
+			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, foldNarrowingNameOf(member)] as const]))),
+			copies: typed.copies,
 			folds: Object.fromEntries(
 				[...nodeMap.nodes.values()].flatMap((node) =>
 					node.foldedKinds === undefined ? [] : [node, ...node.foldedKinds].flatMap((shown) => (shown.kindId === undefined ? [] : [[shown.kindId, node.typeName] as const]))

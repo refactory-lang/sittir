@@ -270,7 +270,7 @@ describe('the portable build table', () => {
 		const [traitForm, fnForm] = armsOf('rust', 'type.expression.function');
 		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTraitForm, rust.kinds.FunctionTypeFnForm]);
 		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
-		expect(traitForm!.when).toEqual([{ absent: ['extern'], required: ['trait'] }]);
+		expect(traitForm!.when).toEqual([{ absent: ['extern', 'typeParameters'], required: ['trait'] }]);
 		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
 	});
 
@@ -384,6 +384,8 @@ describe('the portable build table', () => {
 		});
 	});
 
+	const DELIMITERS = ['brace', 'bracket', 'paren'] as const;
+
 	const expectedDiagnostics: Readonly<Record<keyof typeof languages, readonly string[]>> = {
 		python: [
 			'portable-narrowing-intersected pattern.expression.collection.list.elements',
@@ -395,6 +397,9 @@ describe('the portable build table', () => {
 			'portable-integer-partial literal.number.integer.binary',
 			'portable-integer-partial literal.number.integer.hex',
 			'portable-integer-partial literal.number.integer.octal',
+			...['repetition.one_or_more', 'repetition.zero_or_more', 'repetition.zero_or_one', 'token_tree.brace', 'token_tree.bracket', 'token_tree.paren', 'token_tree'].flatMap((path) =>
+				DELIMITERS.map(() => `portable-narrowing-intersected macro.${path}.tokens`)
+			),
 			'portable-narrowing-intersected pattern.expression.call.construct.type',
 			'portable-owner-undecided declaration.member.method'
 		],

@@ -6881,27 +6881,11 @@
     "named": true,
     "fields": {
       "properties": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "method_definition",
-            "named": true
-          },
-          {
-            "type": "pair",
-            "named": true
-          },
-          {
-            "type": "spread_element",
+            "type": "object_properties",
             "named": true
           }
         ]
@@ -6947,13 +6931,25 @@
     "named": true,
     "fields": {
       "properties": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
+            "type": "object_pattern_properties",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "object_pattern_properties",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
           {
             "type": "identifier",
             "named": true
@@ -6968,6 +6964,34 @@
           },
           {
             "type": "rest_pattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "object_properties",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "method_definition",
+            "named": true
+          },
+          {
+            "type": "pair",
+            "named": true
+          },
+          {
+            "type": "spread_element",
             "named": true
           }
         ]

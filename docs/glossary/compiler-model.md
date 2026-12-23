@@ -41,7 +41,8 @@ generated enum and the enum's own variants cannot disagree.
 ```text
 /**
  * True when the slot is guaranteed to be present: every value is `single`
- * or `nonEmptyArray`, or the fold that built the slot stamped it `required`
+ * or `nonEmptyArray`, the slot's last position always holds an item
+ * (`endsWithOne`), or the fold that built the slot stamped it `required`
  * (`foldedRequired`).
  *
  * Plain `array` slots are optional at the native node and render surface: a
@@ -69,8 +70,9 @@ generated enum and the enum's own variants cannot disagree.
 ```text
 /**
  * True for a list slot (at least one multi-valued value) that cannot be
- * empty: every multi-valued value is `nonEmptyArray`, or a fold stamped the
- * slot `required`. Otherwise a mixed `array` + `nonEmptyArray` slot returns
+ * empty: every multi-valued value is `nonEmptyArray`, its last position
+ * always holds an item (`endsWithOne`), or a fold stamped the slot
+ * `required`. Otherwise a mixed `array` + `nonEmptyArray` slot returns
  * `false`, since the `array` form allows empty.
  */
 ```
@@ -5292,6 +5294,10 @@ The `required` stamp for a slot folded from two parts. Positions in sequence are
 
 Whether a slot's values alone guarantee it is present: at least one value, and each is `single` or `nonEmptyArray`.
 
+### `packages/codegen/src/compiler/model/node-map.ts::endsWithOne`
+
+Whether a list's last position always holds an item: a value marked `final` that is present exactly once or more. Such a list is never empty although the items before it may be absent, so `isRequired` and `isNonEmpty` both read it.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::required`
 
 Whether the slot is required: the rule says so (`declaredRequired`) or every value is present.
@@ -5484,9 +5490,17 @@ is found in the node map of the caller's context (`NodesCtx`), and names no node
 resolution `foldedKindOf`, `emitters/types.ts::foldPositionsOf` and `emitters/factories.ts::foldHoldingsOf` read,
 so a fold's type and its run-time placement are found the same way.
 
+### `packages/codegen/src/compiler/model/node-map.ts::isReadAsItsFold`
+
+Whether every parse of a kind is read as the kind it folds into, so nothing the readers return holds the kind itself. A copy's or an external's fold is read that way; a member of a `merge` is not, since the merge's display stands for its members and each is still read as itself (`isMergeDisplay`). Such a kind gets no guard of its own (`emitters/is.ts`): one would never hold.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::isMergeDisplay`
 
 Whether a node is the display of a `merge`: it stands for its folded kinds and is none of them. A copy fold's display is its own source, so it is one of them. Every position holds one of its kinds, never the display alone, so it counts as no holder of a slot (`portableBuildTable`), and its kinds are compared with each other, not with it (`linkFolds`).
+
+### `packages/codegen/src/compiler/model/shared.ts::isHiddenStructuralFactoryKind`
+
+Whether a kind hidden from the public surface still gets a factory the generated code calls: a hidden kind with structure, or a hidden text leaf a builder writes (`isBuilderTextLeaf`). A folded kind never does, since it is built as the kind it folds into.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 

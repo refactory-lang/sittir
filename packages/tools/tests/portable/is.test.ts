@@ -518,7 +518,7 @@ describe('portable is: typescript', async () => {
 		const as = find(SOURCE, 'as_expression');
 		const angle = find(SOURCE, 'type_assertion');
 		const satisfies = find(SOURCE, 'satisfies_expression');
-		const alias = find(SOURCE, 'import_alias');
+		const alias = find(SOURCE, 'import_alias_entity_name');
 		expect(at('expression.cast.assertion')(as)).toBe(true);
 		expect(at('expression.cast.assertion.angle_bracket')(as)).toBe(false);
 		expect(at('expression.cast.assertion.angle_bracket')(angle)).toBe(true);

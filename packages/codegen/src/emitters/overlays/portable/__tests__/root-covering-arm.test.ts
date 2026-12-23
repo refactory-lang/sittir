@@ -3,8 +3,8 @@ import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/mod
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
-import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
-import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
+import { EMPTY_VOCABULARY, modifierVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
+import { readBindings, resolveModifiers, slotModelOf } from '../../../../bindings/index.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -44,11 +44,11 @@ const pathOf = async (binding: unknown, claims: readonly string[]) => {
 	return { root: path.root, declarator: armOf('declarator'), binding: armOf('binding') };
 };
 
-const armsAt = async (path: string, rules: never, holders: readonly string[], claims: readonly string[]) => {
+const armsAt = async (path: string, rules: never, holders: readonly string[], claims: readonly string[], vocabulary = EMPTY_VOCABULARY) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(rules);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
-	const bindings = await readBindings([...holders.flatMap((holder) => [`(${holder}) @statement.${holder}`, `(${holder} item: (_) @item)`]), ...claims].join('\n'));
-	const { root, arms } = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY }, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table.paths[path]!;
+	const bindings = resolveModifiers(await readBindings([...holders.flatMap((holder) => [`(${holder}) @statement.${holder}`, `(${holder} item: (_) @item)`]), ...claims].join('\n')), vocabulary, model);
+	const { root, arms } = emitPortable({ grammar: 'g', bindings, model, textTokens: new Set<string>(), layoutSlots: [], vocabulary }, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table.paths[path]!;
 	return { root, armOf: (kind: string) => arms.find((arm) => arm.kind === nodeMap.nodes.get(kind)!.kindId)! };
 };
 
@@ -92,6 +92,29 @@ describe('a path whose arms their slots tell apart, each missing from a seat tha
 	});
 });
 
+describe('a path whose arms a modifier tells apart, each missing from a seat that takes the other', () => {
+	const held = (content: unknown) => field('item', content);
+	const rules = {
+		program: repeat(choice(sym('lets'), sym('shorts'), sym('longs'))),
+		lets: seq(str('let'), held(choice(sym('short'), sym('long')))),
+		shorts: seq(str('s'), held(choice(sym('short'), sym('identifier')))),
+		longs: seq(str('l'), held(choice(sym('long'), sym('identifier')))),
+		short: seq(str('-'), field('name', sym('identifier'))),
+		long: seq(str('asserts'), field('name', sym('identifier'))),
+		identifier: { type: PATTERN, value: '[a-z]+' }
+	} as never;
+	const claims = ['(short) @clause.arm', '(short name: (_) @name)', '(long) @clause.arm', '(long name: (_) @name)'];
+
+	it('builds at the root through each of them, since the modifier a structure states or leaves out names its arm', async () => {
+		const { root, armOf } = await armsAt('clause.arm', rules, ['lets', 'shorts', 'longs'], [...claims, '(long "asserts" @asserts)'], modifierVocabulary('asserts'));
+		expect(armOf('long').when).toContainEqual({ modifier: 'asserts', set: true });
+		expect(armOf('short').when).toContainEqual({ modifier: 'asserts', set: false });
+		expect(root).toBe(true);
+		expect(armOf('short').holders).toBeUndefined();
+		expect(armOf('long').holders).toBeUndefined();
+	});
+});
+
 describe("a path whose arms their texts tell apart, each missing from a seat that takes the other", () => {
 	it("builds at the root through the arm that takes any text: a word's text arm stays in its holders", async () => {
 		const held = (content: unknown) => field('item', content);
@@ -110,6 +133,33 @@ describe("a path whose arms their texts tell apart, each missing from a seat tha
 		expect(root).toBe(true);
 		expect(armOf('identifier').holders).toBeUndefined();
 		expect(armOf('super').holders?.length).toBe(3);
+	});
+});
+
+describe('an arm only the last position of a list takes', () => {
+	it("is held at the list's slot under the name the slot has, not the name its last position would have alone", async () => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				rules: [
+					'source: ($) => repeat(choice($.block, $.goto))',
+					"block: ($) => seq('{', field('arm', repeat($.plain)), field('arm', choice($.plain, $.tail)), '}')",
+					"goto: ($) => seq('goto', field('to', choice($.plain, $.num)))",
+					"plain: ($) => seq('-', field('name', $.word))",
+					"tail: ($) => seq('+', field('mark', $.num))",
+					'num: () => /[0-9]+/'
+				].join(', ')
+			},
+			''
+		);
+		const claims = ['(block) @statement.block', '(block arm: (_) @arms)', '(goto) @statement.goto', '(goto to: (_) @to)', '(plain) @clause.arm', '(plain name: (_) @name)', '(tail) @clause.arm', '(tail mark: (_) @mark)'];
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+		hydrateSlotRefs(nodeMap);
+		const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model: slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw), textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+		const { paths } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table;
+		const tail = paths['clause.arm']!.arms.find((arm) => arm.kind === nodeMap.nodes.get('tail')!.kindId)!;
+		const seats = paths['statement.block']!.arms[0]!.slots[0]!.seats;
+		expect(tail.holders).toEqual([seats.find((seat) => seat.final === true)!.at]);
 	});
 });
 

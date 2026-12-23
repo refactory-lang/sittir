@@ -1562,7 +1562,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			? []
 			: storageNodeOf(holder).slots.flatMap((slot) => {
 					const seat = finalSeatOf(slot);
-					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map((site) => ({ holder, slot: site, kinds: new Set(storageKinds(site.values)) }));
+					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map(({ values }) => ({ holder, slot, kinds: new Set(storageKinds(values)) }));
 				})
 	);
 	const distinctSites = (sites: readonly (readonly [number, string])[]): readonly (readonly [number, string])[] => [...new Map(sites.map((site) => [site.join(' '), site])).values()];
@@ -1747,13 +1747,21 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		}
 		let root = true;
 		const dropped = new Set<Arm>();
+		const testWith = (arm: Arm, test: PortablePickTest): void => {
+			const own = tests.get(arm)!;
+			if (!own.some((held) => JSON.stringify(held) === JSON.stringify(test))) own.push(test);
+		};
+		const orderedAs = (order: readonly Arm[], decided: readonly Arm[]): readonly Arm[] => {
+			const next = decided.values();
+			return order.map((arm) => (decided.includes(arm) ? next.next().value! : arm));
+		};
 		const decide = (group: readonly Arm[]): readonly Arm[] => {
 			if (group.length < 2) return group;
 			for (const split of splitters) {
 				const parts = split(group);
 				if (parts === undefined) continue;
 				return parts.flatMap(([test, part]) => {
-					if (test !== undefined) for (const arm of part) tests.get(arm)!.push(test);
+					if (test !== undefined) for (const arm of part) testWith(arm, test);
 					return decide(part);
 				});
 			}
@@ -1763,16 +1771,17 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				return decide(group.filter((arm) => !dropped.has(arm)));
 			}
 			root = false;
+			let order = group;
 			const leaves = group.every(isLeaf);
 			for (const { holder, slot, kinds } of holderSlots) {
 				const hit = group.filter((arm) => (arm.site === undefined ? kinds.has(arm.builds) : admits(arm, holder.kindId!, slot.propertyName)));
 				if (hit.length === 1 && !holders.has(hit[0]!)) holders.set(hit[0]!, []);
 				if (hit.length === 1 && !holders.get(hit[0]!)!.some(([h, k]) => h === holder.kindId && k === slot.propertyName)) holders.get(hit[0]!)!.push([holder.kindId!, slot.propertyName]);
-				else if (hit.length > 1 && hit.length < group.length) decide(hit);
+				else if (hit.length > 1 && hit.length < group.length) order = orderedAs(order, decide(hit));
 				else if (hit.length > 1 && !leaves) diagnostics.push({ code: 'portable-pick-undecided', path, kinds: hit.map((arm) => arm.kind), holder: holder.kind, slot: slot.name });
 			}
 			if (!leaves && group.every((arm) => admittedAt(arm).length === 0)) diagnostics.push({ code: 'portable-pick-undecided', path, kinds: group.map((arm) => arm.kind) });
-			return group;
+			return order;
 		};
 		const takesValue = (arm: Arm): boolean => textBuilt(builderShapes, arm.arm) || arm.scalar !== undefined || arm.value !== undefined;
 		const slotNames = (arm: Arm): readonly string[] => [...builtSlots(arm.arm).map((slot) => slot.name), ...arm.spelled.map((test) => test.spelled), ...(takesValue(arm) ? [VALUE] : [])];
@@ -1791,6 +1800,9 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			holders.delete(covering[0]!);
 			root = true;
 		}
+		const flagTestsOf = (arm: Arm): ReadonlyMap<string, boolean> => new Map(tests.get(arm)!.flatMap((test) => ('modifier' in test ? [[test.modifier, test.set] as const] : [])));
+		const toldByModifier = live.every((arm, i) => live.slice(i + 1).every((other) => [...flagTestsOf(arm)].some(([flag, set]) => flagTestsOf(other).get(flag) === !set)));
+		if (root && toldByModifier && live.every((arm) => arm.site === undefined && holders.has(arm))) holders.clear();
 		const ordered = [...decidedOrder.filter((arm) => emptyOf(arm).length > 0), ...decidedOrder.filter((arm) => emptyOf(arm).length === 0)].sort((a, b) => Number(textBuilt(builderShapes, a.arm)) - Number(textBuilt(builderShapes, b.arm)));
 		const scalarArms = new Map<Arm, ArmScalar>();
 		for (const scalar of ARM_SCALARS) {

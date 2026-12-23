@@ -7643,21 +7643,48 @@ function wrapMatchBlock$with(node: Held, setter: string, args: readonly unknown[
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'matchBlockArms':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.MatchBlockArms as const, optional: true, make: RAW.buildMatchBlockArms },
-						(v: NonNullable<T.MatchBlock['_match_block_arms']>) =>
-							wrapMatchBlock(
-								{ ...$edited(data), _match_block_arms: admitSlot(handle, TSKindId.MatchBlock, 'matchBlockArms', v) },
-								tree
+			return hoistedWith(
+				node,
+				'matchBlockArms',
+				'_match_block_arms',
+				'arms',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.MatchBlockArms as const, optional: true, make: RAW.buildMatchBlockArms },
+								(v: NonNullable<T.MatchBlock['_match_block_arms']>) =>
+									wrapMatchBlock(
+										{
+											...$edited(data),
+											_match_block_arms: admitSlot(handle, TSKindId.MatchBlock, 'matchBlockArms', v)
+										},
+										tree
+									)
 							)
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildMatchBlockArms as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.MatchBlockArms
 			);
 	}
 	throw new Error(`match_block has no $with.${setter}`);
+}
+
+function wrapMatchBlock$matchBlockArms$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.MatchBlockArms | undefined>(this, '_match_block_arms', tree);
 }
 
 export function wrapLastMatchArm(data: T.LastMatchArm, tree: TreeHandle): T.LastMatchArm.Parsed {
@@ -23676,6 +23703,17 @@ function viewMatchExpression(data: RecordPosition, tree: TreeHandle): T.MatchExp
 }
 
 function viewMatchBlock$matchBlockArms(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.MatchBlockArms | undefined>(this, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlots<T.MatchArm | T.LastMatchArm>(this, 2, true);
+			}
+		],
+		true
+	);
+}
+function viewMatchBlock$matchBlockArms$native(this: RecordHandle) {
 	return viewSlot<T.MatchBlockArms | undefined>(this, 2);
 }
 function viewMatchBlock(data: RecordPosition, tree: TreeHandle): T.MatchBlock.Parsed {
@@ -29029,7 +29067,7 @@ function viewParenthesizedTraitBound(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewParenthesizedPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 2);
+	return viewSlot<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>(this, 2);
 }
 function viewParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.ParenthesizedPattern.Parsed {
 	const node = {
@@ -31525,6 +31563,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewMatchExpression$body$native.call(this as unknown as RecordHandle)
 				: wrapMatchExpression$body$native.call(this);
+		}
+	}),
+	[TSKindId.MatchBlock]: Object.freeze({
+		matchBlockArms(this: object) {
+			return isRecordPosition(this)
+				? viewMatchBlock$matchBlockArms$native.call(this as unknown as RecordHandle)
+				: wrapMatchBlock$matchBlockArms$native.call(this);
 		}
 	}),
 	[TSKindId.GenericPattern]: Object.freeze({

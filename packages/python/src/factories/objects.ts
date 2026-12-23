@@ -4572,11 +4572,18 @@ export function objectExpressionList$with$delimiter(this: WithMembers, ...args: 
 }
 
 export function buildDottedName<
-	QualifierSlot extends T.DottedName.Config['qualifier'],
-	NameSlot extends T.DottedName.Config['name']
+	QualifierSlot extends T.DottedName.Config['qualifier'] = undefined,
+	NameSlot extends T.DottedName.Config['name'] = T.DottedName.Config['name']
 >(
 	config: RefusingConfig<T.DottedName.Config, { qualifier: QualifierSlot; name: NameSlot }, T.DottedName>
-): T.DottedName.Bound;
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.DottedName;
+		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
+		readonly name: () => FoldRead<NameSlot, {}, never>;
+	},
+	T.BoundByKindId
+>;
 export function buildDottedName(config: T.DottedName.Config): T.DottedName.Bound {
 	currentHandle()?.admit?.(TSKindId.DottedName, [config]);
 	const _qualifier = config.qualifier;
@@ -4704,7 +4711,24 @@ export function buildSimplePattern<
 		| TSKindId.WildcardPattern
 		| T.CaseParenthesizedPattern
 	>
->(value: V & RefuseUndeclared<V>): T.SimplePattern.Bound;
+>(
+	value: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.SimplePattern;
+		readonly content: () => FoldRead<
+			V,
+			{
+				readonly True: TSKindId.True;
+				readonly False: TSKindId.False;
+				readonly None: TSKindId.None;
+				readonly _: TSKindId.WildcardPattern;
+			},
+			never
+		>;
+	},
+	T.BoundByKindId
+>;
 export function buildSimplePattern(
 	value: Admit<
 		| T.ClassPattern
@@ -5041,21 +5065,23 @@ export function buildDictPattern(): T.EmptyDictPattern;
 export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<A extends NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>(
+export function buildDictPattern<
+	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<A extends NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>
+	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
+export function buildDictPattern<
+	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>
+	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -5192,12 +5218,48 @@ export function buildKeyValuePattern<
 	ValueSlot extends T.KeyValuePattern.Config['value']
 >(
 	config: RefusingConfig<
-		WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>,
+		WidenSlots<
+			T.KeyValuePattern.Config,
+			{
+				key: Admit<{
+					readonly $type: TSKindId.SimplePattern;
+					readonly content: () =>
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+				}>;
+			}
+		>,
 		{ key: KeySlot; value: ValueSlot }
 	>
 ): T.KeyValuePattern.Bound;
 export function buildKeyValuePattern(
-	config: WidenSlots<T.KeyValuePattern.Config, { key: Admit<T.SimplePattern> }>
+	config: WidenSlots<
+		T.KeyValuePattern.Config,
+		{
+			key: Admit<{
+				readonly $type: TSKindId.SimplePattern;
+				readonly content: () =>
+					| T.String
+					| T.ConcatenatedString
+					| TSKindId.True
+					| TSKindId.False
+					| TSKindId.None
+					| T.Integer
+					| T.Float
+					| T.SimplePatternNegative
+					| T.ComplexPattern
+					| { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+			}>;
+		}
+	>
 ): T.KeyValuePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.KeyValuePattern, [config]);
 	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
@@ -11113,18 +11175,20 @@ export function objectListPatternCasePatterns$with$delimiter(this: WithMembers, 
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildDictPatternElements<A extends NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>
+	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
+export function buildDictPatternElements<
+	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
-export function buildDictPatternElements<A extends NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>(
+export function buildDictPatternElements<
+	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>>
+	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -11140,11 +11204,14 @@ export function buildDictPatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>;
+	const elements = restItems(given) as unknown as [
+		...Admit<T.KeyValuePattern>[],
+		Admit<T.KeyValuePattern | T.SplatPatternDictionary>
+	];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>,
+	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -11217,23 +11284,25 @@ function _buildDictPatternElements(
 
 function buildDictPatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>;
+	const elements = node[INPUT] as [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>];
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPatternDictionary>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								buildDictPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
-								vs[0] as object
-							)
-						: buildDictPatternElements(options, ...restItems(vs))
-				)
+			return applySetter(
+				args,
+				(...vs: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									buildDictPatternElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
+									vs[0] as object
+								)
+							: buildDictPatternElements(options, ...restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>

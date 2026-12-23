@@ -10100,20 +10100,40 @@ function buildMatchBlock$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'matchBlockArms':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						args,
-						{ kind: TSKindId.MatchBlockArms as const, optional: true, make: buildMatchBlockArms },
-						(value?: Admit<T.MatchBlockArms>) => _buildMatchBlock(value)
-					)
-				)
+			return hoistedWith(
+				node,
+				'matchBlockArms',
+				'_match_block_arms',
+				'arms',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.MatchBlockArms as const, optional: true, make: buildMatchBlockArms },
+								(value?: Admit<NonNullable<T.MatchBlockArms>>) => _buildMatchBlock(value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildMatchBlockArms as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.MatchBlockArms
 			);
 	}
 	throw new Error(`match_block has no $with.${setter}`);
 }
+const objectMatchBlock$matchBlockArms$hops: readonly HoistHop[] = [objectHop('arms', '_arms', true)];
 export function objectMatchBlock$matchBlockArms(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_match_block_arms');
+	return hoistRead(objectSlot(this, '_match_block_arms'), objectMatchBlock$matchBlockArms$hops, true);
 }
 export function objectMatchBlock$with$matchBlockArms(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'matchBlockArms', args);
@@ -10723,7 +10743,7 @@ export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.
 			[
 				[
 					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 488, 491, 438, 439, 423, 424, 422, 440, 441
+					321, 314, 322, 323, 318, 319, 490, 493, 439, 440, 424, 425, 423, 442, 443
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -22452,10 +22472,12 @@ export function objectParenthesizedTraitBound$with$type(this: WithMembers, ...ar
 
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
 
-export function buildParenthesizedPattern<V extends Admit<T.Pattern>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>
-): T.ParenthesizedPattern.Bound;
-export function buildParenthesizedPattern(value: Admit<T.Pattern>): T.ParenthesizedPattern.Bound {
+export function buildParenthesizedPattern<
+	V extends Admit<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>
+>(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>): T.ParenthesizedPattern.Bound;
+export function buildParenthesizedPattern(
+	value: Admit<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>
+): T.ParenthesizedPattern.Bound {
 	const _pattern = kindIdStorage<NonNullable<T.ParenthesizedPattern['_pattern']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parenthesized_pattern', { pattern: _pattern });
@@ -22485,8 +22507,10 @@ function buildParenthesizedPattern$with(node: Held, setter: string, args: readon
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildParenthesizedPattern(value))
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>>) =>
+					rebuilt(node, handle, () => buildParenthesizedPattern(value))
 			);
 	}
 	throw new Error(`parenthesized_pattern has no $with.${setter}`);

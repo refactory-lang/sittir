@@ -4176,25 +4176,44 @@ function wrapKeyValuePattern$with(node: Held, setter: string, args: readonly unk
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'key':
-			return applySetter(args, (v: NonNullable<T.KeyValuePattern['_key']> | Admit<T.SimplePattern>) =>
-				rebuilt(node, handle, () =>
-					wrapKeyValuePattern(
-						{
-							...$edited(data),
-							_key: admitSlot(
-								handle,
-								TSKindId.KeyValuePattern,
-								'key',
-								admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
-									v,
-									[TSKindId.SimplePattern, 'content', 'simple_pattern'],
-									'KeyValuePattern.key'
+			return applySetter(
+				args,
+				(
+					v:
+						| NonNullable<T.KeyValuePattern['_key']>
+						| Admit<{
+								readonly $type: TSKindId.SimplePattern;
+								readonly content: () =>
+									| T.String
+									| T.ConcatenatedString
+									| TSKindId.True
+									| TSKindId.False
+									| TSKindId.None
+									| T.Integer
+									| T.Float
+									| T.SimplePatternNegative
+									| T.ComplexPattern
+									| { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+						  }>
+				) =>
+					rebuilt(node, handle, () =>
+						wrapKeyValuePattern(
+							{
+								...$edited(data),
+								_key: admitSlot(
+									handle,
+									TSKindId.KeyValuePattern,
+									'key',
+									admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
+										v,
+										[TSKindId.SimplePattern, 'content', 'simple_pattern'],
+										'KeyValuePattern.key'
+									)
 								)
-							)
-						},
-						tree
+							},
+							tree
+						)
 					)
-				)
 			);
 		case 'value':
 			return hoistedWith(
@@ -9044,7 +9063,7 @@ function wrapDictPatternElements$with(node: Held, setter: string, args: readonly
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.DictPatternElements['_item']>[number]>) =>
+			return applySetter(args, (...v: NonNullable<T.DictPatternElements['_item']>) =>
 				rebuilt(node, handle, () =>
 					typeof v[0] === 'object' &&
 					v[0] !== null &&
@@ -17472,11 +17491,6 @@ function viewDictPattern(data: RecordPosition, tree: TreeHandle): T.DictPattern.
 
 function viewKeyValuePattern$key(this: RecordHandle) {
 	return viewSlot<
-		| T.ClassPattern
-		| T.UnionPattern
-		| T.CaseListPattern
-		| T.CaseTuplePattern
-		| T.DictPattern
 		| T.String
 		| T.ConcatenatedString
 		| TSKindId.True
@@ -17486,9 +17500,7 @@ function viewKeyValuePattern$key(this: RecordHandle) {
 		| T.Float
 		| T.SimplePatternNegative
 		| T.ComplexPattern
-		| T.DottedName
-		| TSKindId.WildcardPattern
-		| T.CaseParenthesizedPattern
+		| { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }
 	>(this, 2);
 }
 function viewKeyValuePattern$value(this: RecordHandle) {
@@ -23954,8 +23966,10 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Block]: (d, t) => wrapBlock(d as unknown as T.Block, t),
 	[TSKindId.ExpressionList]: (d, t) => wrapExpressionList(d as unknown as T.ExpressionList, t),
 	[TSKindId.DottedName]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
+	[320]: (d, t) => wrapDottedName(d as unknown as T.DottedName, t),
 	[TSKindId.CasePattern]: (d, t) => wrapCasePattern(d as unknown as T.CasePattern, t),
 	[TSKindId.SimplePattern]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
+	[319]: (d, t) => wrapSimplePattern(d as unknown as T.SimplePattern, t),
 	[TSKindId.CaseAsPattern]: (d, t) => wrapCaseAsPattern(d as unknown as T.CaseAsPattern, t),
 	[TSKindId.UnionPattern]: (d, t) => wrapUnionPattern(d as unknown as T.UnionPattern, t),
 	[TSKindId.DictPattern]: (d, t) => wrapDictPattern(d as unknown as T.DictPattern, t),
@@ -24172,8 +24186,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Block]: viewBlock,
 	[TSKindId.ExpressionList]: viewExpressionList,
 	[TSKindId.DottedName]: viewDottedName,
+	[320]: viewDottedName,
 	[TSKindId.CasePattern]: viewCasePattern,
 	[TSKindId.SimplePattern]: viewSimplePattern,
+	[319]: viewSimplePattern,
 	[TSKindId.CaseAsPattern]: viewCaseAsPattern,
 	[TSKindId.UnionPattern]: viewUnionPattern,
 	[TSKindId.DictPattern]: viewDictPattern,

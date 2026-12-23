@@ -228,9 +228,21 @@ The read entries an emitter writes, each read once: the first, in the order give
 
 One kind's flags, each as the plan that tests it on a node of the kind. A member flag lowers its route: each step before the last becomes a `child` step over that step's slot by its number, keeping its anchor, and the last slot gives the leaf, presence for a flag slot, `keywordTestOf` for a keyword, and an `is` over the slot for a captured kind. A `delimiter` route tests the list's Trailing stamp; where one element alone still writes the separator (`SlotRoute.items`), the stamp counts only beside two items or more, or beside one item of a kind the list writes alone without it (`SlotRoute.singleElementNoTrailingKinds`, an `is` over the items). The `is` exists only on a list that has such kinds, and runs only when the count fails. A flag the kind's own form spells (`SlotRoute.spelled`) always holds, `{ op: 'and', of: [] }`; any other route with no path is refused. A claim flag lowers its read test when the test is node-local (no placement, no context condition); otherwise it depends on the node's context and is `null`, which a query refuses by name. A claim flag whose test still compares the node's own text, one no fixed text decided, is refused: a where plan reads no node's own text. A flag declared by several routes lists each distinct plan once and `or`s them. A flag both declared on the node and by a contextual claim is refused, as is a route that reaches no slot.
 
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::ModifierPlansInput`
+
+What `modifierPlansOf` plans one kind's modifiers from: its slot routes, the modifiers its claims declare, and how a slot's subject, a keyword's presence and a kind's type ids are read.
+
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::slotModifiersOf`
 
 The flags each kind's slots can test, by stamped kind id and slot accessor, over the nodes `client-utils.ts::querySlotRows` rows (a kind id and at least one slot), so the two tables key the same slots. A slot's kinds are its values' concrete parse kinds (`kindsOf`; `emitPortable` passes `valueParseKindsOf`, then `expandToConcreteParseKinds`, then `memberKindsOf`, since a slot that holds an enum stores its member's kind id, which is the kind whose fixed text spells the flag). For each flag one of them declares (`flagPlansOf`'s plans, by kind name), the entry is a `SlotFlagTest`: its `types` are the ids of every kind whose plan always holds (`isAlways`: `and` over no plans, a flag the kind's fixed form spells), expanded as `ofType` expands a kind (`typesOf`), and its `kinds` are the stamped ids of the kinds whose plan reads their own slots, which the recorder tests with that plan on the node the slot holds. One kind that declares it through its context (`null`) makes the flag a refusal naming that kind (`SlotFlagRefusal`), since no plan the slot's owner runs can read the held node's context; the first such kind in the slot's order wins over the rest. A slot with no flag has no entry, and a kind with no such slot has no row. Two nodes stamped with one kind id must agree on the row. A row carries its node, so the surface declares the readable flags on the node's interface without finding it again.
+
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::SlotModifiersInput`
+
+What `slotModifiersOf` reads: the nodes, the kinds each slot holds, each kind's modifier plans, and a kind's own id beside every id it is read under.
+
+### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::SlotModifiersRow`
+
+The modifiers one node's slots admit, by slot and then by modifier name.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::SlotModifier`
 

@@ -625,7 +625,7 @@ export function isKindChoice(body: unknown): boolean {
 		const coreType = c.type;
 		if (typeof coreType !== 'string') return false;
 		if (isSymbolType(coreType)) return true;
-		return typeEq(coreType, 'ALIAS') && c.named === true;
+		return (typeEq(coreType, 'ALIAS') && c.named === true) || isKindChoice(core);
 	});
 }
 
@@ -1214,14 +1214,18 @@ interface TerminatedList<P extends PhaseName> {
 	elementSites: RuleStep[][];
 }
 
+function fieldNameOf(rule: unknown): string | undefined {
+	return isFieldType((rule as { type?: string }).type ?? '') ? (rule as { name: string }).name : undefined;
+}
+
+function unfielded(rule: unknown): AnyRule {
+	return (fieldNameOf(rule) === undefined ? rule : (rule as { content: unknown }).content) as AnyRule;
+}
+
 function sameElementRule<P extends PhaseName>(a: Rule<P>, b: Rule<P>): boolean {
-	const fieldNameOf = (rule: Rule<P>): string | undefined =>
-		isFieldType((rule as { type?: string }).type ?? '') ? (rule as unknown as { name: string }).name : undefined;
-	const unfielded = (rule: Rule<P>): RuntimeRule =>
-		(fieldNameOf(rule) === undefined ? rule : (rule as unknown as { content: RuntimeRule }).content) as RuntimeRule;
 	const [nameA, nameB] = [fieldNameOf(a), fieldNameOf(b)];
 	if (nameA !== undefined && nameB !== undefined && nameA !== nameB) return false;
-	return rulesEqual(unfielded(a), unfielded(b));
+	return rulesEqual(unfielded(a) as RuntimeRule, unfielded(b) as RuntimeRule);
 }
 
 function membersOf<P extends PhaseName>(rule: Rule<P>): Rule<P>[] {
@@ -1327,7 +1331,8 @@ export interface SeparatedListBodyInfo<P extends PhaseName = 'normalize'> {
 export type SeparatorFlank = 'mandatory' | 'optional';
 
 function visibleSymbolOf(rule: unknown): string | undefined {
-	return isSymbolType((unwrapPrec(rule) as { type?: string }).type ?? '') ? refKind(rule) : undefined;
+	const root = unwrapPrec(rule) as { type?: string; content?: { type?: string } };
+	return isSymbolType(root.type ?? '') || (root.type === 'ALIAS' && isSymbolType(root.content?.type ?? '')) ? refKind(root) : undefined;
 }
 
 function admitsSymbol(rule: AnyRule, name: string, symbols: SymbolSource, seen: Set<string> = new Set()): boolean {
@@ -1335,9 +1340,9 @@ function admitsSymbol(rule: AnyRule, name: string, symbols: SymbolSource, seen: 
 	if (isFieldType(root.type)) return admitsSymbol((root as { content: AnyRule }).content, name, symbols, seen);
 	const arms = choiceArmsOf(root);
 	if (arms !== undefined) return arms.some((arm) => admitsSymbol(arm, name, symbols, seen));
+	if (visibleSymbolOf(root) === name) return true;
 	if (!isSymbolType(root.type)) return false;
 	const ref = (root as { name: string }).name;
-	if (ref === name) return true;
 	if ((!isParserHiddenName(ref) && !symbols.isSupertype(ref)) || seen.has(ref)) return false;
 	seen.add(ref);
 	const body = symbols.rules[ref];
@@ -1345,9 +1350,12 @@ function admitsSymbol(rule: AnyRule, name: string, symbols: SymbolSource, seen: 
 }
 
 function finalKindsOf<P extends PhaseName>(last: Rule<P>, element: Rule<P>): readonly string[] | undefined {
-	const arms = choiceArmsOf(last as AnyRule) as readonly Rule<P>[] | undefined;
+	const [lastField, elementField] = [fieldNameOf(last), fieldNameOf(element)];
+	if (lastField !== undefined && elementField !== undefined && lastField !== elementField) return undefined;
+	const arms = choiceArmsOf(unfielded(last)) as readonly Rule<P>[] | undefined;
 	if (arms === undefined) return undefined;
-	const elementArms = (choiceArmsOf(element as AnyRule) as readonly Rule<P>[] | undefined) ?? [element];
+	const held = unfielded(element) as Rule<P>;
+	const elementArms = (choiceArmsOf(held as AnyRule) as readonly Rule<P>[] | undefined) ?? [held];
 	if (!elementArms.every((e) => arms.some((arm) => sameElementRule(arm, e)))) return undefined;
 	const kinds = arms.filter((arm) => !elementArms.some((e) => sameElementRule(arm, e))).map(visibleSymbolOf);
 	return kinds.length > 0 && kinds.every((kind) => kind !== undefined) ? (kinds as string[]) : undefined;
@@ -1359,7 +1367,7 @@ function terminatedBesideLoneElements<P extends PhaseName>(body: Rule<P>, symbol
 	const listAt = arms.findIndex((arm) => terminatedListOf(arm, symbols) !== null);
 	if (listAt === -1 || arms.length < 2) return null;
 	const list = separatedListBodyInfo(arms[listAt]!, symbols)!;
-	const lone = arms.filter((_, i) => i !== listAt).map(visibleSymbolOf);
+	const lone = arms.filter((_, i) => i !== listAt).map((arm) => visibleSymbolOf(unfielded(arm)));
 	if (!lone.every((kind) => kind !== undefined && admitsSymbol(list.element as AnyRule, kind, symbols))) return null;
 	return { ...list, singleElementNoTrailingKinds: lone as string[] };
 }

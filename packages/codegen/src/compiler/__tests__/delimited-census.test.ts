@@ -12,7 +12,7 @@ const CENSUS: Readonly<Record<string, Record<LeafSafety, number>>> = {
 	java: { 'guard-excludes-closer': 10, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
 	python: { 'guard-excludes-closer': 5, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
 	regex: { 'guard-excludes-closer': 16, 'reserved-word': 0, 'regular-token': 0, unguarded: 0 },
-	rust: { 'guard-excludes-closer': 24, 'reserved-word': 1, 'regular-token': 0, unguarded: 0 },
+	rust: { 'guard-excludes-closer': 30, 'reserved-word': 1, 'regular-token': 0, unguarded: 0 },
 	scm: { 'guard-excludes-closer': 7, 'reserved-word': 0, 'regular-token': 1, unguarded: 0 },
 	typescript: { 'guard-excludes-closer': 9, 'reserved-word': 0, 'regular-token': 2, unguarded: 0 }
 };

@@ -5,6 +5,11 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
+export type PointerType$268 = {
+	readonly $type: TSKindId.PointerType;
+	readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
+};
+
 export interface GoMap extends V.GrammarMap {
 	readonly features: V.GoFeatures;
 	readonly overrides: {
@@ -5687,7 +5692,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'type.expression.function': TSKindId.FunctionType;
 			readonly 'type.expression.instantiation': TSKindId.GenericType;
 			readonly 'type.expression.parenthesized': TSKindId.ParenthesizedType;
-			readonly 'type.expression.reference': 268 | TSKindId.PointerType;
+			readonly 'type.expression.reference': TSKindId.PointerType;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId

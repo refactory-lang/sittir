@@ -14,6 +14,8 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
+export type DottedName$320 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+
 export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
@@ -14425,6 +14427,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms:
 				| V.Form<'name', never, { readonly qualifier?: V.Read<PythonMap, 'identifier.qualified'> }>
+				| V.Form<'name', never, { readonly qualifier: V.Read<PythonMap, 'identifier.qualified'> }>
 				| V.Form<
 						'name',
 						never,
@@ -14790,14 +14793,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
-				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
-				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
-				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
-				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
-				| V.Text<PythonMap, 'pattern.wildcard'>
-				| '_'
 				| T.FloatLeadingPoint.Parsed
 				| T.FloatPoint.Parsed
 				| T.FloatScientific.Parsed
@@ -19163,7 +19158,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'expression.interpolation': TSKindId.FormatExpression | TSKindId.Interpolation;
 			readonly 'expression.interpolation.conversion': TSKindId.TypeConversion;
 			readonly 'expression.interpolation.format': TSKindId.FormatSpecifier;
-			readonly 'expression.lambda': TSKindId.LambdaExpression | TSKindId.LambdaWithinForInClause;
+			readonly 'expression.lambda': TSKindId.LambdaExpression;
 			readonly 'expression.member': TSKindId.Attribute;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.slice': TSKindId.Slice;
@@ -19224,8 +19219,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'literal.string.unicode': TSKindId.String;
 			readonly 'pattern.declaration.variable': TSKindId.CaseAsPattern;
 			readonly 'pattern.element.pair': TSKindId.KeyValuePattern;
-			readonly 'pattern.element.spread': TSKindId.SpreadPattern | TSKindId.SplatPatternList;
-			readonly 'pattern.element.spread.map': TSKindId.MapSpreadPattern | TSKindId.SplatPatternDictionary;
+			readonly 'pattern.element.spread': TSKindId.SpreadPattern;
+			readonly 'pattern.element.spread.map': TSKindId.MapSpreadPattern;
 			readonly 'pattern.element.struct.field': TSKindId.KeywordPattern;
 			readonly 'pattern.expression.binary.arithmetic.add': TSKindId.ComplexPattern;
 			readonly 'pattern.expression.binary.arithmetic.subtract': TSKindId.ComplexPattern;
@@ -19234,7 +19229,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'pattern.expression.collection.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
 			readonly 'pattern.expression.collection.map': TSKindId.DictPattern;
 			readonly 'pattern.expression.collection.tuple': TSKindId.CaseTuplePattern | TSKindId.TuplePattern;
-			readonly 'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
+			readonly 'pattern.expression.collection.tuple.bare': TSKindId.BareTuplePattern;
 			readonly 'pattern.expression.parenthesized': TSKindId.CaseParenthesizedPattern | TSKindId.ParenthesizedPattern;
 			readonly 'pattern.wildcard': TSKindId.WildcardPattern;
 			readonly 'statement.assert': TSKindId.AssertStatement;
@@ -21366,6 +21361,14 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
+			};
+		};
+		readonly 'pattern.element.pair': {
+			readonly key: {
+				readonly 'identifier.qualified':
+					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$320['$type'] }>
+					| SupertypeSurface<DottedName$320, T.BoundByKindId>
+					| SupertypeSurface<DottedName$320, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.expression.collection.list': {
@@ -35064,13 +35067,6 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'literal.string.unicode': 'unicode';
 				readonly 'pattern.expression.binary.arithmetic.add': 'add';
 				readonly 'pattern.expression.binary.arithmetic.subtract': 'subtract';
-				readonly 'pattern.expression.binary.logical.or': 'or';
-				readonly 'pattern.expression.call.construct': 'construct';
-				readonly 'pattern.expression.collection.list': 'list';
-				readonly 'pattern.expression.collection.map': 'map';
-				readonly 'pattern.expression.collection.tuple': 'tuple';
-				readonly 'pattern.expression.parenthesized': 'parenthesized';
-				readonly 'pattern.wildcard': 'wildcard';
 			};
 			readonly value: {
 				readonly 'identifier.qualified': 'qualified';

@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { queryModifiers } from '../src/portable/index.ts';
 import { TSKindId } from '../src/types.ts';
 
-const ts = await createEngine(typescript);
+const ts = await sharedEngine(() => createEngine(typescript));
 
 describe('a modifier a boolean slot holds', () => {
 	const SOURCE = 'class C {\n  async a() {}\n  b() {}\n  static async c() {}\n}\n';

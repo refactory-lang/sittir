@@ -6,6 +6,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { slotModelOf } from '../../bindings/input.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { bareAcceptClosure } from '../model/from.ts';
+import { classifyFactoryEmission } from '../model/shared.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 import type { RenderRule } from '@sittir/model/rule';
@@ -472,9 +473,9 @@ describe('a copy shown as its source', () => {
 			].join(', ')
 		};
 		const KEY = "edit(copy('_simple_pattern', { name: '_mapping_key' }), { '0': edit(copy('dotted_name'), { 'qualifier:': seq($.word, '.') }), '.': narrow.except(match('list_pattern')) })";
-		const keyOf = async (declared: boolean) => {
+		const keyOf = async (declared: boolean, rules = UPSTREAM.rules) => {
 			const bindings = `rules: { _mapping_key: ($) => ${KEY}, _key_value_pattern: ($) => seq(field('key', $._mapping_key), ':', field('value', $.case_pattern)) }`;
-			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar({ ...UPSTREAM, ...(declared ? { supertypes: '$._simple_pattern' } : {}) }, '', { bindings }));
+			const { nodeMap, generatedIdTables } = assemblePredicted(await evaluateTempGrammar({ ...UPSTREAM, rules, ...(declared ? { supertypes: '$._simple_pattern' } : {}) }, '', { bindings }));
 			const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never);
 			const types = [printTypesInput(modules.types), printTypesInput(modules.internal), JSON.stringify(modules.kinds)].join('\n');
 			const keys = types.split('\n').find((line) => line.trim().startsWith('readonly keys: () =>'))!;
@@ -508,6 +509,20 @@ describe('a copy shown as its source', () => {
 			const config = types.split('\n').find((line) => line.includes('export type Config = WidenSlots<ConfigFor<TSKindId.DictPattern>'));
 			expect(config).toContain('"keys": Admit<{ readonly $type: TSKindId.SimplePattern; readonly content: () => { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.Word } | TSKindId.WildcardPattern | T.Num }>');
 			expect(types).not.toMatch(/\bMappingKey\b/);
+		});
+
+		it('has no builder of its own, since its source builds it', async () => {
+			const { nodeMap, kindEntries } = await keyOf(false);
+			const emission = (kind: string) => classifyFactoryEmission(kind, nodeMap.nodes.get(kind)!, { nodeMap, kindEntries });
+			expect(['_simple_pattern', '_mapping_key', '_dotted_name_mapping_key'].map(emission)).toEqual(['emit', 'skip-non-surface-kind', 'skip-non-surface-kind']);
+		});
+
+		it('is still that source where the hidden choice holds a choice of its own', async () => {
+			const nested = UPSTREAM.rules.replace('$.wildcard_pattern), $.num)', '$.wildcard_pattern), choice($.num, $.name))').concat(", name: () => /@[a-z]+/");
+			expect(nested).toContain('choice($.num, $.name)');
+			const { nodeMap } = await keyOf(false, nested);
+			const key = nodeMap.nodes.get('_mapping_key');
+			expect([key?.foldedInto?.kind, key?.modelType]).toEqual(['_simple_pattern', 'envelope']);
 		});
 	});
 });
@@ -552,11 +567,27 @@ describe('the copies the grammars show as their source', () => {
 	);
 
 	it(
+		"folds typescript's type-member semicolon into the automatic semicolon its renderAs entry shows it as",
+		async () => {
+			const { nodeMap } = await emitReadyModel('typescript');
+			const shown = nodeMap.nodes.get('_automatic_semicolon')!;
+			const token = nodeMap.nodes.get('_type_member_automatic_semicolon')!;
+			expect([token.foldedInto, token.userFacing, token.irKey]).toEqual([shown, false, undefined]);
+			expect(shown.foldedInto).toBeUndefined();
+			expect(nodeMap.nodes.get('_function_signature_automatic_semicolon')!.foldedInto).toBeUndefined();
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
 		'leaves a copy given a name of its own unfolded',
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
-			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual([]);
-			expect(nodeMap.nodes.get('setter_parameters')?.foldedInto).toBeUndefined();
+			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['pair', '_automatic_semicolon']);
+			for (const named of ['setter_parameters', 'object_properties', 'object_pattern_properties']) {
+				expect(nodeMap.nodes.get(named), named).toBeDefined();
+				expect(nodeMap.nodes.get(named)!.foldedInto, named).toBeUndefined();
+			}
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

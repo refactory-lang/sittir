@@ -13,7 +13,7 @@ const STORAGES = ['object', 'arena'] as const;
 
 const INTERPRETER_REFUSES: Readonly<Record<string, readonly string[]>> = { python: ['declaration.member.accessor.getter', 'declaration.member.method.static'] };
 
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 607, typescript: 542 };
+const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 588, typescript: 510 };
 
 const NOT_GENERATED = /: (\S+) is not generated$/;
 
@@ -229,6 +229,28 @@ describe('a list read through a container that may be left out, where the list m
 		expect(table.paths['declaration.type_parameter']!.arms.flatMap((arm) => arm.slots.filter((route) => route.name === 'bounds' && route.emptyContainer === true))).toEqual([]);
 		const parameter = [...structuresIn(runtime.read(engine.parse('fn f<T>() {}\n')))].find((candidate) => candidate.$path === 'declaration.type_parameter')!;
 		expect(parameter).toEqual({ $path: 'declaration.type_parameter', name: 'T', bounds: [] });
+	});
+});
+
+describe('a mapping pattern, whose last position alone takes a double-starred name', () => {
+	it.each([
+		[['pair', 'rest'], '{"a": 1, **rest}'],
+		[['pair', 'pair'], '{"a": 1, "a": 1}'],
+		[['rest'], '{**rest}'],
+		[[], '{}'],
+		[['rest', 'pair'], 'refused'],
+		[['rest', 'rest'], 'refused']
+	] as const)('python: elements %j build alike in both builds, as %s', async (order, expected) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const path = 'pattern.expression.collection.map';
+		const read = [...structuresIn(runtime.read(engine.parse('match x:\n    case {"a": 1, **rest}:\n        pass\n')))].find((candidate) => candidate.$path === path)! as PortableStructure & { readonly elements: readonly [unknown, unknown] };
+		const [pair, rest] = read.elements;
+		const structure = { ...read, elements: order.map((element) => ({ pair, rest })[element]) };
+		const render = (node: never) => engine.render(node);
+		expect(textOrRefused(render, () => runtime.build(structure))).toBe(expected);
+		expect(textOrRefused(render, () => (functionAt(generated, path) as PathFunction)(structure))).toBe(expected);
 	});
 });
 
@@ -584,16 +606,17 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "path's step at visibilityModifierPubScope is mounted, not a plain slot"],
 		['java', 'declaration.member.field.private', "modifier static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm 317 fills one slot twice'],
-		['python', 'clause.catch', 'arm 165 builds type through more than one form'],
-		['typescript', 'expression.lambda', 'arm 250 builds parameters through more than one form'],
+		['typescript', 'declaration.type.interface', 'arm InterfaceDeclaration fills one slot twice'],
+		['python', 'clause.catch', 'arm ExceptClause builds type through more than one form'],
+		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form'],
 		['python', 'element.resource', 'a container at content with no builder of its own'],
 		['rust', 'declaration.function', 'a container at content with no builder of its own'],
 		['typescript', 'declaration.member.method.signature.public', 'a seat at name with modifier-built contents'],
 		['typescript', 'type.expression.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
 		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
-	] as const)('%s: %s', (grammar, path, cause) => {
-		expect(unfitCauseOf(grammar, path)).toBe(cause);
+	] as const)('%s: %s', async (grammar, path, cause) => {
+		const { kinds } = await languageByName(grammar);
+		expect(unfitCauseOf(grammar, path)).toBe(cause.replace(/^arm (\w+)/, (_, kind: string) => `arm ${(kinds as Readonly<Record<string, unknown>>)[kind]}`));
 	});
 });
 

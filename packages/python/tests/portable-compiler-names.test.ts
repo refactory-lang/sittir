@@ -106,6 +106,7 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y28', 'match x:\n    case {1 | 2: v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {C(): v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {{}: v}:\n        pass\n'],
+	['Y28', 'match x:\n    case {(1): v}:\n        pass\n'],
 	['Y28', 'match x:\n    case {a: v}:\n        pass\n']
 ];
 

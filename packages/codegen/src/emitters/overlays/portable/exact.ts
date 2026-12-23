@@ -8,7 +8,7 @@ import { type SlotStep } from '@sittir/model/node-model-portable';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { fixedTextKinds } from '../../kind-discriminant.ts';
 import { findKindEntry } from '../../../compiler/model/kind-discriminant.ts';
-import { foldNarrowingsOf } from '../../types.ts';
+import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 import type { PortableTypedInput } from './typed.ts';
 
 export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry: ReadEntry): (path: readonly SlotStep[]) => readonly string[] {
@@ -300,9 +300,9 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 	const narrowedNameOf = (kind: string): string | null | undefined => {
 		const node = nodeMap.nodes.get(kind);
 		if (node?.foldedInto === undefined) return undefined;
-		return narrowing.has(node) ? node.typeName : null;
+		return narrowing.has(node) ? foldNarrowingNameOf(node) : null;
 	};
-	const narrowedMembers = new Map([...narrowing.keys()].map((member) => [member.typeName, member] as const));
+	const narrowedMembers = new Map([...narrowing.keys()].map((member) => [foldNarrowingNameOf(member), member] as const));
 	const admittedBy = (name: string, accessor: string): ReadonlySet<string> => {
 		const held = modelNode(model, narrowedMembers.get(name)!.kind)?.slots.find((slot) => slot.propertyName === accessor);
 		return new Set(held === undefined ? [''] : [...concreteKinds(model, held.kinds), ...held.terminals.map((text) => q(text)), ...(held.required ? [] : [''])]);

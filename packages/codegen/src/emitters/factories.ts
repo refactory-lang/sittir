@@ -50,11 +50,12 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
+import type { BuilderSurface } from './overlays/module.ts';
 import { arrayTypeOf, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMinimum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
-import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
+import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, factoryTakesSpreadChildren, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import {
 	collectRefineKindInfos,
 	narrowedLiteralsOf,
@@ -399,8 +400,7 @@ function buildFactoryMapEntries(
 ): MapEntry[] {
 	const mapEntries: MapEntry[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		const isHiddenGroup = node.surfaceHidden && !(storageNodeOf(node) instanceof AssembledPunctuation);
-		if (!node.userFacing && !isHiddenGroup) continue;
+		if (!node.userFacing && !isHiddenStructuralFactoryKind(node)) continue;
 		if (!node.rawFactoryName) continue;
 		if (isHiddenPresenceMarker(node) || isNamelessCopy(node)) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
@@ -1416,7 +1416,7 @@ interface FoldSlotRead {
 	readonly items?: { readonly options: boolean; readonly key: string | undefined };
 }
 
-function foldBuiltType(
+export function foldBuiltType(
 	node: AssembledNode,
 	reads: readonly FoldSlotRead[],
 	nodeMap: NodeMap,
@@ -3462,6 +3462,7 @@ export function separatedListSurface(
 	readonly looseElemTypeForArray: string;
 	readonly elementsType: string;
 	readonly itemsType: string;
+	readonly itemsOver: (surface: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string) => string;
 	readonly rawElementsType: string;
 	readonly separatorKindUnion: string;
 	readonly candidateKindNames: readonly string[];
@@ -3517,13 +3518,19 @@ export function separatedListSurface(
 		seated ? slotListTypeOf(contentSlot, seat, 'mutable') : arrayTypeOf(nodeStorage.minimum, whole, 'mutable');
 	const storageOf = (slot: AssembledNonterminal): string => fieldElementType(slot, nodeMap, kindEntries);
 	const rawOf = (slot: AssembledNonterminal): string => withAdmittedTypes(storageOf(slot), slot, nodeMap, kindEntries);
+	const looseElemTypeForArray = parenthesizeUnion(looseElemType);
+	const itemsOver = (side: BuilderSurface, element: (own: string, slot: AssembledNonterminal) => string): string =>
+		seated
+			? slotListTypeOf(contentSlot, (slot) => element(side === 'strict' ? admitNodes(rawOf(slot)) : looseValueOf(storageOf(slot)), slot), 'mutable')
+			: itemsTypeOf(nodeStorage.minimum, element(side === 'strict' ? strictElemType : looseValueOf(looseElemTypeForArray), contentSlot));
 	return {
 		elemType,
 		storageElemType: baseElemType,
 		strictElemType,
-		looseElemTypeForArray: parenthesizeUnion(looseElemType),
+		looseElemTypeForArray,
 		elementsType: listType(strictElemType, (slot) => admitNodes(rawOf(slot))),
-		itemsType: seated ? slotListTypeOf(contentSlot, (slot) => admitNodes(rawOf(slot)), 'mutable') : itemsTypeOf(nodeStorage.minimum, strictElemType),
+		itemsType: itemsOver('strict', (own) => own),
+		itemsOver,
 		rawElementsType: listType(elemType, rawOf),
 		...listOptionParts(nodeStorage, nodeMap, kindEntries),
 		wrapper,
@@ -3548,19 +3555,21 @@ function listBuiltTypeSurface(
 		...(surface.hasDelimiterOption ? [{ name: 'delimiter', input: delimiterUnionFor(nodeStorage), optional: true, rest: false }] : [])
 	];
 	const seated = emittedElementsSeats(node, nodeMap, kindEntries);
-	const element = (own: string, row: 'BuildArgs' | 'LooseArgs'): string =>
-		`(${[own, ...seated.map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+	const element =
+		(row: 'BuildArgs' | 'LooseArgs') =>
+		(own: string, slot: AssembledNonterminal): string =>
+			`(${[own, ...seated.filter((seat) => slotKindNames(slot).includes(seat.group.kind)).map((seat) => `T.${seat.group.typeName}.${row}[0]`)].join(' | ')})`;
+	const looseElement = element('LooseArgs');
 	return {
 		mainType: `T.${node.typeName}`,
 		members: [],
 		setters,
-		buildArgs: listRestParamType(nodeStorage.minimum, element(surface.strictElemType, 'BuildArgs'), surface.optionsType, surface.separatorRequired),
+		buildArgs: listRestParamType(surface.itemsOver('strict', element('BuildArgs')), surface.optionsType, surface.separatorRequired),
 		looseArgs: listRestParamType(
-			nodeStorage.minimum,
-			element(nodeStorage.minimum === 2 ? looseValueOf(surface.looseElemTypeForArray) : `T.${node.typeName}.Loose | ${looseValueOf(surface.looseElemTypeForArray)}`, 'LooseArgs'),
+			surface.itemsOver('loose', (own, slot) => looseElement(nodeStorage.minimum === 2 ? own : `T.${node.typeName}.Loose | ${own}`, slot)),
 			surface.optionsType,
 			surface.separatorRequired,
-			element(looseValueOf(surface.looseElemTypeForArray), 'LooseArgs'),
+			surface.itemsOver('loose', looseElement),
 			nodeStorage.minimum === 2 ? `list: T.${node.typeName}.Loose` : undefined
 		),
 		maxArgs: undefined

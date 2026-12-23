@@ -158,6 +158,50 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between list_splat_pattern, primary_expression, generic_type on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "list_splat_pattern",
+          "primary_expression",
+          "generic_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "list_splat_pattern"
+        ],
+        [
+          "primary_expression"
+        ],
+        [
+          "generic_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "pattern",
+          "':'",
+          "'*'",
+          "'type'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "primary_expression",
+          "generic_type",
+          "list_splat_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between list_splat_pattern, primary_expression on '.' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -296,6 +340,44 @@
         "interpretations": [
           "primary_expression",
           "_pattern_without_splat"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, generic_type on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "generic_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "generic_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "pattern",
+          "':'",
+          "'type'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "primary_expression",
+          "generic_type"
         ]
       }
     }
@@ -460,6 +542,25 @@
       "symbols": [
         "type_alias_statement",
         "primary_expression"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
+    "ownerKind": "generic_type",
+    "message": "the authored 'generic_type' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "generic_type",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "generic_type"
       ]
     }
   },

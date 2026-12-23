@@ -4147,50 +4147,82 @@ function withYieldExpression(node: object, setter: string, args: readonly unknow
 }
 
 export function buildObject(): T.EmptyObject;
-export function buildObject<A extends Admit<((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.Object, 'properties'>>
-): T.Object.Bound;
+export function buildObject<V extends Admit<T.ObjectProperties>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildObject>;
 export function buildObject<
-	V extends ListItems<Admit<((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]>>
->(children: V & RefuseUndeclared<V, RefusedWordsAt<T.Object, 'properties'>>): T.Object.Bound;
-export function buildObject(...args: unknown[]): T.Object.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.Object, children);
-	const _properties = admitHoles(
-		rejectBareText(children, 'Object.properties', 'buildIdentifier(\u2026)'),
-		'Object.properties'
-	);
+	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObject>;
+export function buildObject<
+	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
+>(...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectProperties, 'items'>>): ReturnType<typeof _buildObject>;
+export function buildObject<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObject>;
+export function buildObject<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>>
+>(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectProperties, 'items'>>): ReturnType<typeof _buildObject>;
+export function buildObject(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildObject(args[0] as Parameters<typeof _buildObject>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectProperties as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.Object as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('Object: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildObject(args[0] as Parameters<typeof _buildObject>[0])
+		: _buildObject(
+				(buildObjectProperties as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildObject>[0]
+			);
+}
+function _buildObject(value?: Admit<T.ObjectProperties>): T.Object.Bound {
+	const _properties = hydrateStored(value);
+	const listView = ownerView(_properties, '_item');
+	if (listView.length === undefined) refuseParsedStub('_properties');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object', { properties: _properties });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Object as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Object as const);
-		storeList(arena, record, 2, _properties);
-		const node = arena.view(record);
+		storeCell(arena, record, 2, _properties);
+		const node = arena.view(record, 2, _properties);
 		return node as unknown as T.Object.Bound;
 	});
 }
 
-function buildObject$patch(source: object, ...args: unknown[]): T.Object.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier) | null)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.Object, children);
-	const _properties = admitHoles(
-		rejectBareText(children, 'Object.properties', 'buildIdentifier(\u2026)'),
-		'Object.properties'
-	);
+function _buildObject$patch(source: object, value?: Admit<T.ObjectProperties>): T.Object.Bound {
+	const _properties = hydrateStored(value);
+	const listView = ownerView(_properties, '_item');
+	if (listView.length === undefined) refuseParsedStub('_properties');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object', { properties: _properties });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.Object as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Object as const);
-		patchList(arena, record, 2, _properties);
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'properties', _properties);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.Object.Bound;
 	});
 }
@@ -4198,58 +4230,121 @@ function withObject(node: object, setter: string, args: readonly unknown[]): unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'properties':
-			return applySetter(args, (...vs: Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>[]) =>
-				rebuilt(node, handle, () => buildObject$patch(node, ...restItems(vs)))
+			return hoistedWith(
+				node,
+				'properties',
+				'_properties',
+				'items',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ObjectProperties as const, optional: true, make: buildObjectProperties },
+								(value?: Admit<NonNullable<T.ObjectProperties>>) => _buildObject$patch(node, value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectProperties as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectProperties
 			);
 	}
 	throw new Error(`object has no $with.${setter}`);
 }
 
 export function buildObjectPattern(): T.EmptyObjectPattern;
+export function buildObjectPattern<V extends Admit<T.ObjectPatternProperties>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildObjectPattern>;
 export function buildObjectPattern<
-	A extends Admit<((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]>
->(...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectPattern, 'properties'>>): T.ObjectPattern.Bound;
+	A extends NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPattern>;
 export function buildObjectPattern<
-	V extends ListItems<Admit<((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]>>
->(children: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectPattern, 'properties'>>): T.ObjectPattern.Bound;
-export function buildObjectPattern(...args: unknown[]): T.ObjectPattern.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.ObjectPattern, children);
-	const _properties = admitHoles(
-		rejectBareText(children, 'ObjectPattern.properties', 'buildIdentifier(\u2026)'),
-		'ObjectPattern.properties'
-	);
+	A extends NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPattern>;
+export function buildObjectPattern<
+	V extends ListItems<NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPattern>;
+export function buildObjectPattern<
+	V extends ListItems<NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPattern>;
+export function buildObjectPattern(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildObjectPattern(args[0] as Parameters<typeof _buildObjectPattern>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectPatternProperties as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectPattern as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ObjectPattern: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildObjectPattern(args[0] as Parameters<typeof _buildObjectPattern>[0])
+		: _buildObjectPattern(
+				(buildObjectPatternProperties as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildObjectPattern
+				>[0]
+			);
+}
+function _buildObjectPattern(value?: Admit<T.ObjectPatternProperties>): T.ObjectPattern.Bound {
+	const _properties = hydrateStored(value);
+	const listView = ownerView(_properties, '_item');
+	if (listView.length === undefined) refuseParsedStub('_properties');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern', { properties: _properties });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectPattern as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ObjectPattern as const);
-		storeList(arena, record, 2, _properties);
-		const node = arena.view(record);
+		storeCell(arena, record, 2, _properties);
+		const node = arena.view(record, 2, _properties);
 		return node as unknown as T.ObjectPattern.Bound;
 	});
 }
 
-function buildObjectPattern$patch(source: object, ...args: unknown[]): T.ObjectPattern.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier) | null)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.ObjectPattern, children);
-	const _properties = admitHoles(
-		rejectBareText(children, 'ObjectPattern.properties', 'buildIdentifier(\u2026)'),
-		'ObjectPattern.properties'
-	);
+function _buildObjectPattern$patch(source: object, value?: Admit<T.ObjectPatternProperties>): T.ObjectPattern.Bound {
+	const _properties = hydrateStored(value);
+	const listView = ownerView(_properties, '_item');
+	if (listView.length === undefined) refuseParsedStub('_properties');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern', { properties: _properties });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ObjectPattern as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectPattern as const);
-		patchList(arena, record, 2, _properties);
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'properties', _properties);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ObjectPattern.Bound;
 	});
 }
@@ -4257,10 +4352,33 @@ function withObjectPattern(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'properties':
-			return applySetter(
+			return hoistedWith(
+				node,
+				'properties',
+				'_properties',
+				'items',
+				true,
+				undefined,
+				handle,
 				args,
-				(...vs: Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>[]) =>
-					rebuilt(node, handle, () => buildObjectPattern$patch(node, ...restItems(vs)))
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ObjectPatternProperties as const, optional: true, make: buildObjectPatternProperties },
+								(value?: Admit<NonNullable<T.ObjectPatternProperties>>) => _buildObjectPattern$patch(node, value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildObjectPatternProperties as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				TSKindId.ObjectPatternProperties
 			);
 	}
 	throw new Error(`object_pattern has no $with.${setter}`);
@@ -9308,9 +9426,19 @@ function withRestPattern(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`rest_pattern has no $with.${setter}`);
 }
 
-export function buildPair<KeySlot extends T.Pair.Config['key'], ValueSlot extends T.Pair.Config['value']>(
+export function buildPair<
+	KeySlot extends T.Pair.Config['key'] = T.Pair.Config['key'],
+	ValueSlot extends T.Pair.Config['value'] = T.Pair.Config['value']
+>(
 	config: RefusingConfig<T.Pair.Config, { key: KeySlot; value: ValueSlot }, T.Pair>
-): T.Pair.Bound;
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.Pair;
+		readonly key: () => FoldRead<KeySlot, {}, never>;
+		readonly value: () => FoldRead<ValueSlot, {}, never>;
+	},
+	T.BoundByKindId
+>;
 export function buildPair(config: T.Pair.Config): T.Pair.Bound {
 	currentHandle()?.admit?.(TSKindId.Pair, [config]);
 	const _key = config.key;
@@ -18499,17 +18627,25 @@ function withGetAccessorSignature(node: object, setter: string, args: readonly u
 	throw new Error(`_get_accessor_signature has no $with.${setter}`);
 }
 
-export function buildImportAttributeElements<A extends NonEmptyArgs<Admit<T.Pair>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildImportAttributeElements>;
-export function buildImportAttributeElements<V extends ListItems<NonEmptyArgs<Admit<T.Pair>>>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildImportAttributeElements>;
-export function buildImportAttributeElements<A extends NonEmptyArgs<Admit<T.Pair>>>(
+export function buildImportAttributeElements<
+	A extends NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportAttributeElements>;
+export function buildImportAttributeElements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportAttributeElements>;
+export function buildImportAttributeElements<
+	A extends NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportAttributeElements>;
-export function buildImportAttributeElements<V extends ListItems<NonEmptyArgs<Admit<T.Pair>>>>(
+export function buildImportAttributeElements<
+	V extends ListItems<
+		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	>
+>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportAttributeElements>;
@@ -18524,11 +18660,13 @@ export function buildImportAttributeElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pair>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+	>;
 	return _buildImportAttributeElements(elements, options);
 }
 function _buildImportAttributeElements(
-	elements: NonEmptyArray<Admit<T.Pair>>,
+	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportAttributeElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
@@ -18549,7 +18687,7 @@ function _buildImportAttributeElements(
 
 function _buildImportAttributeElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Pair>>,
+	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportAttributeElements.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttributeElements, elements);
@@ -18570,7 +18708,7 @@ function _buildImportAttributeElements$patch(
 function _buildImportAttributeElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Pair>>]
+		| ['items', NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.ImportAttributeElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -18583,10 +18721,16 @@ function _buildImportAttributeElements$set(
 					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 				);
 			case 'delimiter':
-				return _buildImportAttributeElements$patch(source, inputs.elements as NonEmptyArray<Admit<T.Pair>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
-					...input
-				});
+				return _buildImportAttributeElements$patch(
+					source,
+					inputs.elements as NonEmptyArray<
+						Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>
+					>,
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
+				);
 		}
 	}
 	switch (slot) {
@@ -18624,19 +18768,21 @@ function withImportAttributeElements(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pair>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
-						? withOptions(
-								_buildImportAttributeElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
-								vs[0] as object
-							)
-						: _buildImportAttributeElements$set(node, 'items', restItems(vs))
-				)
+			return applySetter(
+				args,
+				(...vs: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildImportAttributeElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildImportAttributeElements$set(node, 'items', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -30501,6 +30647,334 @@ function withPublicFieldDefinitionAccessor(node: object, setter: string, args: r
 	throw new Error(`public_field_definition_accessor has no $with.${setter}`);
 }
 
+export function buildObjectProperties<
+	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObjectProperties>;
+export function buildObjectProperties<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObjectProperties>;
+export function buildObjectProperties<
+	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObjectProperties>;
+export function buildObjectProperties<
+	V extends ListItems<NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectProperties, 'items'>>
+): ReturnType<typeof _buildObjectProperties>;
+export function buildObjectProperties(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>
+	>;
+	return _buildObjectProperties(elements, options);
+}
+function _buildObjectProperties(
+	elements: NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectProperties.Bound {
+	currentHandle()?.admit?.(TSKindId.ObjectProperties, elements);
+	const _item = rejectBareText(elements, 'ObjectProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'object_properties', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ObjectProperties as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ObjectProperties.Bound;
+	});
+}
+
+function _buildObjectProperties$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectProperties.Bound {
+	currentHandle()?.admit?.(TSKindId.ObjectProperties, elements);
+	const _item = rejectBareText(elements, 'ObjectProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'object_properties', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ObjectProperties as const);
+		patchList(arena, record, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ObjectProperties.Bound;
+	});
+}
+function _buildObjectProperties$set(
+	source: object,
+	...[slot, input]:
+		| ['items', NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
+): T.ObjectProperties.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'items':
+				return _buildObjectProperties$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+				);
+			case 'delimiter':
+				return _buildObjectProperties$patch(
+					source,
+					inputs.elements as NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>,
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
+				);
+		}
+	}
+	switch (slot) {
+		case 'items': {
+			const elements = input;
+			const _item = rejectBareText(elements, 'ObjectProperties.items', 'buildIdentifier(\u2026)');
+			return setSlot(
+				source,
+				TSKindId.ObjectProperties as const,
+				'object_properties',
+				0,
+				'items',
+				_item
+			) as unknown as T.ObjectProperties.Bound;
+		}
+		case 'delimiter': {
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.ObjectProperties as const, 1);
+				patchListOptions(arena, record, _delimiter, undefined);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.ObjectProperties.Bound;
+			});
+		}
+	}
+}
+function withObjectProperties(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(...vs: NonEmptyArray<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildObjectProperties$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildObjectProperties$set(node, 'items', restItems(vs))
+					)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildObjectProperties$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`object_properties has no $with.${setter}`);
+}
+
+export function buildObjectPatternProperties<
+	A extends NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPatternProperties>;
+export function buildObjectPatternProperties<
+	V extends ListItems<NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPatternProperties>;
+export function buildObjectPatternProperties<
+	A extends NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPatternProperties>;
+export function buildObjectPatternProperties<
+	V extends ListItems<NonEmptyArgs<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ObjectPatternProperties, 'items'>>
+): ReturnType<typeof _buildObjectPatternProperties>;
+export function buildObjectPatternProperties(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>
+	>;
+	return _buildObjectPatternProperties(elements, options);
+}
+function _buildObjectPatternProperties(
+	elements: NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectPatternProperties.Bound {
+	currentHandle()?.admit?.(TSKindId.ObjectPatternProperties, elements);
+	const _item = rejectBareText(elements, 'ObjectPatternProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'object_pattern_properties', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ObjectPatternProperties as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ObjectPatternProperties.Bound;
+	});
+}
+
+function _buildObjectPatternProperties$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ObjectPatternProperties.Bound {
+	currentHandle()?.admit?.(TSKindId.ObjectPatternProperties, elements);
+	const _item = rejectBareText(elements, 'ObjectPatternProperties.items', 'buildIdentifier(\u2026)');
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'object_pattern_properties', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ObjectPatternProperties as const);
+		patchList(arena, record, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ObjectPatternProperties.Bound;
+	});
+}
+function _buildObjectPatternProperties$set(
+	source: object,
+	...[slot, input]:
+		| ['items', NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
+): T.ObjectPatternProperties.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'items':
+				return _buildObjectPatternProperties$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+				);
+			case 'delimiter':
+				return _buildObjectPatternProperties$patch(
+					source,
+					inputs.elements as NonEmptyArray<
+						Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>
+					>,
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
+				);
+		}
+	}
+	switch (slot) {
+		case 'items': {
+			const elements = input;
+			const _item = rejectBareText(elements, 'ObjectPatternProperties.items', 'buildIdentifier(\u2026)');
+			return setSlot(
+				source,
+				TSKindId.ObjectPatternProperties as const,
+				'object_pattern_properties',
+				0,
+				'items',
+				_item
+			) as unknown as T.ObjectPatternProperties.Bound;
+		}
+		case 'delimiter': {
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.ObjectPatternProperties as const, 1);
+				patchListOptions(arena, record, _delimiter, undefined);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.ObjectPatternProperties.Bound;
+			});
+		}
+	}
+}
+function withObjectPatternProperties(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(...vs: NonEmptyArray<Admit<T.PairPattern | T.RestPattern | T.ObjectAssignmentPattern | T.Identifier>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildObjectPatternProperties$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
+									vs[0] as object
+								)
+							: _buildObjectPatternProperties$set(node, 'items', restItems(vs))
+					)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildObjectPatternProperties$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`object_pattern_properties has no $with.${setter}`);
+}
+
 export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`html_comment: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`html_comment: text must be non-empty`);
@@ -32146,6 +32620,8 @@ export type FluentKindMap = {
 	abstract_method_signature_setter: T.AbstractMethodSignatureSetter.Bound;
 	public_field_definition_plain: T.PublicFieldDefinitionPlain.Bound;
 	public_field_definition_accessor: T.PublicFieldDefinitionAccessor.Bound;
+	object_properties: T.ObjectProperties.Bound;
+	object_pattern_properties: T.ObjectPatternProperties.Bound;
 	html_comment: T.HtmlComment;
 	jsx_text: T.JsxText;
 	_template_chars: T.TemplateChars;
@@ -32417,6 +32893,8 @@ export const _factoryMap = {
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
 	public_field_definition_plain: buildPublicFieldDefinitionPlain,
 	public_field_definition_accessor: buildPublicFieldDefinitionAccessor,
+	object_properties: buildObjectProperties,
+	object_pattern_properties: buildObjectPatternProperties,
 	html_comment: buildHtmlComment,
 	jsx_text: buildJsxText,
 	_template_chars: buildTemplateChars,
@@ -32447,21 +32925,21 @@ export type _FactoryMap = typeof _factoryMap;
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
 		2: withHashBangLine,
-		92: withEscapeSequence,
-		99: withPrivatePropertyIdentifier,
-		129: withCommentLine,
-		130: withCommentBlock,
-		131: withNumberHex,
-		132: withNumberFloatPoint,
-		133: withNumberFloatLeadingPoint,
-		134: withNumberFloatScientific,
-		135: withNumberLegacyOctal,
-		137: withNumberBinary,
-		138: withNumberOctal,
-		139: withNumberBigintHex,
-		140: withNumberBigintBinary,
-		141: withNumberBigintOctal,
-		142: withNumberBigintDecimal,
+		104: withEscapeSequence,
+		111: withPrivatePropertyIdentifier,
+		130: withCommentLine,
+		131: withCommentBlock,
+		132: withNumberHex,
+		133: withNumberFloatPoint,
+		134: withNumberFloatLeadingPoint,
+		135: withNumberFloatScientific,
+		136: withNumberLegacyOctal,
+		138: withNumberBinary,
+		139: withNumberOctal,
+		140: withNumberBigintHex,
+		141: withNumberBigintBinary,
+		142: withNumberBigintOctal,
+		143: withNumberBigintDecimal,
 		188: withProgram,
 		190: withNamespaceExport,
 		191: withExportClause,
@@ -32659,42 +33137,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		449: withAndTypeExpression,
 		453: withSetterParameters,
 		454: withSetterParameter,
-		466: withMethodDefinitionPlain,
-		467: withMethodDefinitionGetter,
-		468: withMethodDefinitionSetter,
-		469: withMethodSignaturePlain,
-		470: withMethodSignatureGetter,
-		471: withMethodSignatureSetter,
-		472: withImportAliasEntityName,
-		473: withImportAliasExternalModuleReference,
-		474: withAbstractMethodSignaturePlain,
-		475: withAbstractMethodSignatureGetter,
-		476: withAbstractMethodSignatureSetter,
-		477: withPublicFieldDefinitionPlain,
-		478: withPublicFieldDefinitionAccessor,
-		483: withConstructorDeclaration,
-		487: withReceiverParameterDeclaration,
-		489: withFormalParametersElementsReceiver,
-		490: withFormalParametersElementsReceiverGroup,
-		521: withInterfaceBody
+		468: withMethodDefinitionPlain,
+		469: withMethodDefinitionGetter,
+		470: withMethodDefinitionSetter,
+		471: withMethodSignaturePlain,
+		472: withMethodSignatureGetter,
+		473: withMethodSignatureSetter,
+		474: withImportAliasEntityName,
+		475: withImportAliasExternalModuleReference,
+		476: withAbstractMethodSignaturePlain,
+		477: withAbstractMethodSignatureGetter,
+		478: withAbstractMethodSignatureSetter,
+		479: withPublicFieldDefinitionPlain,
+		480: withPublicFieldDefinitionAccessor,
+		481: withObjectProperties,
+		482: withObjectPatternProperties,
+		487: withConstructorDeclaration,
+		491: withReceiverParameterDeclaration,
+		493: withFormalParametersElementsReceiver,
+		494: withFormalParametersElementsReceiverGroup,
+		525: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
-		92: 4,
-		99: 4,
-		129: 4,
+		104: 4,
+		111: 4,
 		130: 4,
-		131: 5,
-		132: 8,
-		133: 7,
+		131: 4,
+		132: 5,
+		133: 8,
 		134: 7,
-		135: 4,
-		137: 5,
+		135: 7,
+		136: 4,
 		138: 5,
-		139: 4,
+		139: 5,
 		140: 4,
 		141: 4,
 		142: 4,
+		143: 4,
 		188: 4,
 		190: 3,
 		191: 3,
@@ -32892,42 +33372,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		449: 3,
 		453: 4,
 		454: 7,
-		466: 9,
-		467: 7,
-		468: 7,
-		469: 8,
-		470: 6,
-		471: 6,
-		472: 5,
+		468: 9,
+		469: 7,
+		470: 7,
+		471: 8,
+		472: 6,
 		473: 6,
-		474: 8,
+		474: 5,
 		475: 6,
-		476: 6,
-		477: 9,
-		478: 8,
-		483: 5,
-		487: 7,
-		489: 4,
-		490: 3,
-		521: 5
+		476: 8,
+		477: 6,
+		478: 6,
+		479: 9,
+		480: 8,
+		481: 3,
+		482: 3,
+		487: 5,
+		491: 7,
+		493: 4,
+		494: 3,
+		525: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
-		92: 2,
-		99: 2,
-		129: 2,
+		104: 2,
+		111: 2,
 		130: 2,
 		131: 2,
 		132: 2,
 		133: 2,
 		134: 2,
 		135: 2,
-		137: 2,
+		136: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
+		143: 2,
 		188: 2,
 		190: 2,
 		191: 2,
@@ -33125,67 +33607,69 @@ export const builtViews: BuiltViews = Object.freeze({
 		449: 2,
 		453: 2,
 		454: 3,
-		466: 3,
-		467: 3,
 		468: 3,
 		469: 3,
 		470: 3,
 		471: 3,
-		472: 2,
+		472: 3,
 		473: 3,
-		474: 3,
+		474: 2,
 		475: 3,
 		476: 3,
 		477: 3,
 		478: 3,
-		483: 2,
-		487: 3,
-		489: 2,
-		490: 2,
-		521: 2
+		479: 3,
+		480: 3,
+		481: 2,
+		482: 2,
+		487: 2,
+		491: 3,
+		493: 2,
+		494: 2,
+		525: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
-		92: [[2, false, '_content']],
-		99: [[2, false, '_content']],
-		129: [[2, false, '_content']],
+		104: [[2, false, '_content']],
+		111: [[2, false, '_content']],
 		130: [[2, false, '_content']],
-		131: [
+		131: [[2, false, '_content']],
+		132: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		132: [
+		133: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
 			[5, false, '_exponent_sign'],
 			[6, false, '_exponent']
 		],
-		133: [
+		134: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		134: [
+		135: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent']
 		],
-		135: [[2, false, '_content']],
-		137: [
-			[2, false, '_radix_prefix'],
-			[3, false, '_content']
-		],
+		136: [[2, false, '_content']],
 		138: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content']
 		],
-		139: [[2, false, '_content']],
+		139: [
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
+		],
 		140: [[2, false, '_content']],
 		141: [[2, false, '_content']],
 		142: [[2, false, '_content']],
+		143: [[2, false, '_content']],
 		188: [
 			[2, false, '_shebang'],
 			[3, true, '_statements']
@@ -33306,8 +33790,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		231: [[2, false, '_body']],
 		235: [[2, false, '_expression']],
-		236: [[2, true, '_properties']],
-		237: [[2, true, '_properties']],
+		236: [[2, false, '_properties']],
+		237: [[2, false, '_properties']],
 		238: [
 			[2, false, '_name'],
 			[3, false, '_default']
@@ -33865,7 +34349,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		466: [
+		468: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33879,7 +34363,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		467: [
+		469: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33887,7 +34371,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		468: [
+		470: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33895,7 +34379,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		469: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -33908,32 +34392,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		470: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		471: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		472: [
+		474: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		473: [
+		475: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		474: [
+		476: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -33943,19 +34427,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		475: [
+		477: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		476: [
+		478: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		477: [
+		479: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -33968,7 +34452,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		478: [
+		480: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -33978,12 +34462,20 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		483: [
+		481: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		482: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		487: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		487: [
+		491: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -33991,12 +34483,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		489: [
+		493: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		490: [[2, false, '_elements']],
-		521: [
+		494: [[2, false, '_elements']],
+		525: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']
@@ -34004,11 +34496,11 @@ export const builtViews: BuiltViews = Object.freeze({
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
-		90: leafUnescapedDoubleStringFragment,
-		91: leafUnescapedSingleStringFragment,
-		97: leafRegexPattern,
-		98: leafRegexFlags,
-		136: leafNumberDecimal,
+		102: leafUnescapedDoubleStringFragment,
+		103: leafUnescapedSingleStringFragment,
+		109: leafRegexPattern,
+		110: leafRegexFlags,
+		137: leafNumberDecimal,
 		172: leafTemplateChars,
 		173: leafTernaryQmark,
 		174: leafHtmlComment,

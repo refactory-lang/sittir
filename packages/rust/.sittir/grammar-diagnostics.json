@@ -270,7 +270,48 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _primitive_type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _pattern_without_rest, _pattern_without_range_or_rest on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_pattern_without_rest",
+          "_pattern_without_range_or_rest"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_pattern_without_rest"
+        ],
+        [
+          "_pattern_without_range_or_rest",
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'('",
+          "range_pattern"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_pattern_without_rest",
+          "_pattern_without_range_or_rest"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _primitive_type, _pattern_without_range on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -299,10 +340,54 @@
           "'('",
           "'u8'"
         ],
-        "lookahead": "')'",
+        "lookahead": "','",
         "interpretations": [
           "_primitive_type",
           "_pattern_without_range"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _primitive_type, _pattern_without_range_or_rest on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_primitive_type",
+          "_pattern_without_range_or_rest"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "_primitive_type",
+          "_type"
+        ],
+        [
+          "_pattern_without_range_or_rest",
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "'('",
+          "'u8'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_primitive_type",
+          "_pattern_without_range_or_rest"
         ]
       }
     }
@@ -350,7 +435,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _type, _parenthesized_type_trait_object_bound, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _type, _parenthesized_type_trait_object_bound, _pattern_without_range_or_rest on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -358,7 +443,7 @@
         "symbols": [
           "_type",
           "_parenthesized_type_trait_object_bound",
-          "_pattern_without_range"
+          "_pattern_without_range_or_rest"
         ]
       },
       "step": "upstream-declared",
@@ -372,7 +457,9 @@
           "_type"
         ],
         [
+          "_pattern_without_range_or_rest",
           "_pattern_without_range",
+          "_pattern_no_top_alt",
           "_pattern"
         ]
       ],
@@ -387,7 +474,7 @@
         "lookahead": "')'",
         "interpretations": [
           "_type",
-          "_pattern_without_range",
+          "_pattern_without_range_or_rest",
           "_parenthesized_type_trait_object_bound"
         ]
       }
@@ -470,6 +557,49 @@
         "interpretations": [
           "_type",
           "_pattern_without_range"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _type, _pattern_without_range_or_rest on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_type",
+          "_pattern_without_range_or_rest"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "_type"
+        ],
+        [
+          "_pattern_without_range_or_rest",
+          "_pattern_without_range",
+          "_pattern_no_top_alt",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "'('",
+          "macro_invocation"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_type",
+          "_pattern_without_range_or_rest"
         ]
       }
     }
@@ -1249,7 +1379,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 431 builds through its holder"
+    "message": "argument: arm 432 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1673,7 +1803,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 493 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 495 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -2297,7 +2427,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 433 builds through its holder"
+    "message": "element.type_argument: arm 434 builds through its holder"
   },
   {
     "scope": "grammar",

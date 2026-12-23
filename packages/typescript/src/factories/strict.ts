@@ -248,6 +248,8 @@ export {
 	buildAbstractMethodSignatureSetter,
 	buildPublicFieldDefinitionPlain,
 	buildPublicFieldDefinitionAccessor,
+	buildObjectProperties,
+	buildObjectPatternProperties,
 	buildHtmlComment,
 	buildJsxText,
 	buildTemplateChars,

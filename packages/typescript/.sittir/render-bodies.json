@@ -6909,8 +6909,18 @@
 			"field": "lbrace_after"
 		},
 		{
-			"kind": "slot",
-			"name": "properties"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "properties",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "properties"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -6973,8 +6983,18 @@
 			"field": "lbrace_after"
 		},
 		{
-			"kind": "slot",
-			"name": "properties"
+			"kind": "if",
+			"arms": [
+				{
+					"test": "properties",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "properties"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -6987,6 +7007,34 @@
 		{
 			"kind": "seam",
 			"field": "object_pattern_after"
+		}
+	],
+	"object_pattern_properties": [
+		{
+			"kind": "seam",
+			"field": "object_pattern_properties_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "object_pattern_properties_after"
+		}
+	],
+	"object_properties": [
+		{
+			"kind": "seam",
+			"field": "object_properties_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "object_properties_after"
 		}
 	],
 	"object_type": [

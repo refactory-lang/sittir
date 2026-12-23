@@ -331,8 +331,12 @@ function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
 	return values.length > 0 && values.every((v) => guaranteesOne(v.multiplicity));
 }
 
+function endsWithOne(values: readonly NodeOrTerminal[]): boolean {
+	return values.some((v) => v.final === true && guaranteesOne(v.multiplicity));
+}
+
 export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
-	return slot.declaredRequired === true || everyValuePresent(slot.values);
+	return slot.declaredRequired === true || everyValuePresent(slot.values) || endsWithOne(slot.values);
 }
 
 export interface SlotFoldCtx {
@@ -352,7 +356,7 @@ export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean
 
 export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): boolean {
 	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
-	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
+	return multis.length > 0 && (slot.declaredRequired === true || multis.every((v) => v.multiplicity === 'nonEmptyArray') || endsWithOne(slot.values));
 }
 
 export function slotMinimum(slot: { values: readonly NodeOrTerminal[]; readonly declaredRequired?: true }): 0 | 1 | 2 {
@@ -701,6 +705,10 @@ export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | 
 
 export function nodeOfRef(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
 	return isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+}
+
+export function isReadAsItsFold(node: AssembledNode): boolean {
+	return node.foldedInto !== undefined && !isMergeDisplay(node.foldedInto);
 }
 
 export function isMergeDisplay(node: AssembledNode): node is AssembledNode & { readonly foldedKinds: readonly AssembledNode[] } {

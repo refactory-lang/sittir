@@ -974,16 +974,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
-	const keyValuePattern$classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'] =
-		K.keyValuePattern$classPattern($at('buildKeyValuePattern'), $at('buildClassPattern'));
-	const keyValuePattern$unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'] =
-		K.keyValuePattern$unionPattern($at('buildKeyValuePattern'), $at('buildUnionPattern'));
-	const keyValuePattern$caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'] =
-		K.keyValuePattern$caseListPattern($at('buildKeyValuePattern'), $at('buildCaseListPattern'));
-	const keyValuePattern$caseTuplePattern: Overlay.Routes<Builders>['keyValuePattern$caseTuplePattern'] =
-		K.keyValuePattern$caseTuplePattern($at('buildKeyValuePattern'), $at('buildCaseTuplePattern'));
-	const keyValuePattern$dictPattern: Overlay.Routes<Builders>['keyValuePattern$dictPattern'] =
-		K.keyValuePattern$dictPattern($at('buildKeyValuePattern'), $at('buildDictPattern'));
 	const keyValuePattern$string: Overlay.Routes<Builders>['keyValuePattern$string'] = K.keyValuePattern$string(
 		$at('buildKeyValuePattern'),
 		string
@@ -1036,10 +1026,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$complexPattern($at('buildKeyValuePattern'), $at('buildComplexPattern'));
 	const keyValuePattern$dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'] =
 		K.keyValuePattern$dottedName($at('buildKeyValuePattern'), $at('buildDottedName'));
-	const keyValuePattern$wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'] =
-		K.keyValuePattern$wildcardPattern($at('buildKeyValuePattern'), TSKindId.WildcardPattern);
-	const keyValuePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['keyValuePattern$caseParenthesizedPattern'] =
-		K.keyValuePattern$caseParenthesizedPattern($at('buildKeyValuePattern'), $at('buildCaseParenthesizedPattern'));
 	const keyValuePattern$hex$long: Overlay.Routes<Builders>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
 		$at('buildKeyValuePattern'),
 		integerHex.long
@@ -1068,11 +1054,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$decimal$plain($at('buildKeyValuePattern'), $at('buildIntegerDecimalPlain'));
 	const keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeyValuePattern')), {
-			classPattern: keyValuePattern$classPattern,
-			unionPattern: keyValuePattern$unionPattern,
-			caseListPattern: keyValuePattern$caseListPattern,
-			caseTuplePattern: keyValuePattern$caseTuplePattern,
-			dictPattern: keyValuePattern$dictPattern,
 			string: keyValuePattern$string,
 			concatenatedString: keyValuePattern$concatenatedString,
 			true: keyValuePattern$true,
@@ -1114,9 +1095,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			scientific: keyValuePattern$scientific,
 			negative: keyValuePattern$negative,
 			complexPattern: keyValuePattern$complexPattern,
-			dottedName: keyValuePattern$dottedName,
-			wildcardPattern: keyValuePattern$wildcardPattern,
-			caseParenthesizedPattern: keyValuePattern$caseParenthesizedPattern
+			dottedName: keyValuePattern$dottedName
 		} as const)
 	);
 	const integer: Overlay.Routes<Builders>['integer'] = Object.freeze(

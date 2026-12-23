@@ -96,7 +96,9 @@ const DOUBLE_STAR_WILDCARD_WITNESSES = [
 	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
 ] as const;
 const SPLAT_IN_MAPPING_WITNESSES = [
-	{ text: 'match x:\n    case {*a}: pass\n', form: ['{', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION }
+	{ text: 'match x:\n    case {*a}: pass\n', form: ['{', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {**a, "k": v}: pass\n', form: ['{', { symbol: 'splat_pattern' }, ',', { symbol: '_key_value_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {**a, **b}: pass\n', form: ['{', { symbol: 'splat_pattern' }, ',', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION }
 ] as const;
 
 const ASSERT_PRODUCTION = 'Python assert_stmt: `assert` expression [`,` expression]: an assert takes its condition and at most one message';
@@ -150,6 +152,26 @@ const UNION_TYPES_GAP = [
 	{ text: 'x: list[str] | dict[str, int] | None\n', form: [{ symbol: 'type' }, '|', { symbol: 'type' }], kind: 'union_type', meaning: UNION_TYPE_MEANING }
 ] as const;
 const UPSTREAM_BITWISE_OR = 14;
+
+const MAPPING_KEY_PRODUCTION =
+	'CPython key_value_pattern: (literal_expr | attr) ":" pattern; attr: name_or_attr "." NAME: a key is a literal or a dotted name, never a capture, the wildcard or another pattern (CPython: invalid syntax)';
+const mappingKeyWitness = (key: string, form: string | { readonly symbol: string }) =>
+	({ text: `match x:\n    case {${key}: v}:\n        pass\n`, form: ['{', form, ':', { symbol: 'case_pattern' }, '}'], kind: 'dict_pattern', production: MAPPING_KEY_PRODUCTION }) as const;
+const MAPPING_KEY_WITNESSES = [
+	mappingKeyWitness('_', '_'),
+	mappingKeyWitness('[1]', { symbol: '_list_pattern' }),
+	mappingKeyWitness('(1, 2)', { symbol: '_tuple_pattern' }),
+	mappingKeyWitness('1 | 2', { symbol: 'union_pattern' }),
+	mappingKeyWitness('C()', { symbol: 'class_pattern' }),
+	mappingKeyWitness('{}', { symbol: 'dict_pattern' })
+] as const;
+
+const SUBSCRIPTED_ANNOTATION_WITNESSES = [
+	{ text: 'x: A[int][str]\n', form: [{ symbol: 'primary_expression' }, '[', { symbol: 'expression' }, ']'], kind: 'subscript' },
+	{ text: 'x: A[int](3)\n', form: [{ symbol: 'primary_expression' }, { symbol: 'argument_list' }], kind: 'call' },
+	{ text: 'x: A[int] + B\n', form: [{ symbol: 'primary_expression' }, '+', { symbol: 'primary_expression' }], kind: 'binary_operator' },
+	{ text: 'x: A[int] if B else C\n', form: [{ symbol: 'expression' }, 'if', { symbol: 'expression' }, 'else', { symbol: 'expression' }], kind: 'conditional_expression' }
+] as const;
 
 const SPLAT_TYPE_PRODUCTION = 'CPython starred_expression: "*" expression; star_annotation: ":" star_expression; no type takes "**"';
 
@@ -655,6 +677,7 @@ export default grammar(enrich(base), wire({
 		type_alias_statement: reauthored('accepts-invalid-syntax', TYPE_ALIAS_WITNESSES, ($) =>
 			prec.dynamic(1, seq('type', field('name', $.identifier), optional(field('type_parameters', $.type_params)), '=', field('value', $.type)))
 		),
+		generic_type: reauthored('rejects-valid-syntax', SUBSCRIPTED_ANNOTATION_WITNESSES, ($, original) => prec.dynamic(1, original.content)),
 		_tuple_pattern_elements: vocabulary(($) => tupleElements(field('item', $.pattern))),
 		tuple_pattern: reauthored(
 			'semantic-gap',
@@ -759,8 +782,25 @@ export default grammar(enrich(base), wire({
 		_wildcard_pattern: vocabulary(($) => '_'),
 
 		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
-		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) =>
-			edit(original, { 'elements:/item:': narrow.except(match('splat_pattern_list')) })
+		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => {
+			const pair = alias($._key_value_pattern, $.key_value_pattern);
+			return edit(original, { 'elements:/0': repeat(seq(field('item', pair), ',')), 'elements:/1': field('item', choice(pair, $.splat_pattern_dictionary)) });
+		}),
+		_key_value_pattern: reauthored('accepts-invalid-syntax', MAPPING_KEY_WITNESSES, ($, original) =>
+			edit(original, {
+				'key:': edit(copy('_simple_pattern'), {
+					12: edit(copy('dotted_name'), { 0: ($$) => field('qualifier', seq($$.dotted_name, '.')) }),
+					'.': narrow.except(
+						match('class_pattern'),
+						match('union_pattern'),
+						match('case_list_pattern'),
+						match('case_tuple_pattern'),
+						match('case_parenthesized_pattern'),
+						match('dict_pattern'),
+						match('wildcard_pattern')
+					)
+				})
+			})
 		),
 		splat_pattern: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, ($) =>
 			choice(seq('*', field('name', choice($.identifier, '_'))), seq('**', field('name', reserved('pattern_capture_target', $.identifier))))

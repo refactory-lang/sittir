@@ -394,6 +394,84 @@
     ]
   },
   {
+    "type": "_pattern_without_range_or_rest",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "_literal_pattern",
+        "named": true
+      },
+      {
+        "type": "captured_pattern",
+        "named": true
+      },
+      {
+        "type": "const_pattern",
+        "named": true
+      },
+      {
+        "type": "generic_pattern",
+        "named": true
+      },
+      {
+        "type": "identifier",
+        "named": true
+      },
+      {
+        "type": "macro_pattern",
+        "named": true
+      },
+      {
+        "type": "mut_pattern",
+        "named": true
+      },
+      {
+        "type": "or_pattern",
+        "named": true
+      },
+      {
+        "type": "parenthesized_pattern",
+        "named": true
+      },
+      {
+        "type": "qualified_identifier",
+        "named": true
+      },
+      {
+        "type": "range_pattern",
+        "named": true
+      },
+      {
+        "type": "ref_pattern",
+        "named": true
+      },
+      {
+        "type": "reference_pattern",
+        "named": true
+      },
+      {
+        "type": "slice_pattern",
+        "named": true
+      },
+      {
+        "type": "struct_pattern",
+        "named": true
+      },
+      {
+        "type": "tuple_pattern",
+        "named": true
+      },
+      {
+        "type": "tuple_struct_pattern",
+        "named": true
+      },
+      {
+        "type": "wildcard_pattern",
+        "named": true
+      }
+    ]
+  },
+  {
     "type": "_statement",
     "named": true,
     "subtypes": [
@@ -5631,7 +5709,7 @@
         "required": true,
         "types": [
           {
-            "type": "_pattern",
+            "type": "_pattern_without_range_or_rest",
             "named": true
           }
         ]
@@ -7423,6 +7501,10 @@
         "types": [
           {
             "type": "_pattern",
+            "named": true
+          },
+          {
+            "type": "remaining_field_pattern",
             "named": true
           }
         ]

@@ -16,8 +16,8 @@ describe('the reserved set in effect at a position', () => {
 
 	it.each(reserved.global.map((word) => word.value))('refuses %s as text in each shorthand slot', (value) => {
 		const refusal = `'${value}' is a reserved word`;
-		expect(() => ts.build.object([value] as never)).toThrow(`Object.properties: ${refusal}`);
-		expect(() => ts.build.objectPattern([value] as never)).toThrow(`ObjectPattern.properties: ${refusal}`);
+		expect(() => ts.build.object([value] as never)).toThrow(`ObjectProperties.items: ${refusal}`);
+		expect(() => ts.build.objectPattern([value] as never)).toThrow(`ObjectPatternProperties.items: ${refusal}`);
 		expect(() => ts.build.objectAssignmentPattern({ name: value, default: 'a' } as never)).toThrow(`ObjectAssignmentPattern.name: ${refusal}`);
 	});
 

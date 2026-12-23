@@ -3033,31 +3033,11 @@
         "required": true,
         "types": [
           {
-            "type": "case_list_pattern",
-            "named": true
-          },
-          {
-            "type": "case_parenthesized_pattern",
-            "named": true
-          },
-          {
-            "type": "case_tuple_pattern",
-            "named": true
-          },
-          {
-            "type": "class_pattern",
-            "named": true
-          },
-          {
             "type": "complex_pattern",
             "named": true
           },
           {
             "type": "concatenated_string",
-            "named": true
-          },
-          {
-            "type": "dict_pattern",
             "named": true
           },
           {
@@ -3090,14 +3070,6 @@
           },
           {
             "type": "true",
-            "named": true
-          },
-          {
-            "type": "union_pattern",
-            "named": true
-          },
-          {
-            "type": "wildcard_pattern",
             "named": true
           }
         ]

@@ -9,7 +9,7 @@ import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { coercerShadow, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type RefusingParams } from '../shared.ts';
 import { classifyFactoryShape, ownTextLeaf, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { leadingOptionsSplit, listHasOptions, rowTuple, valueStorageExpr, type BuiltTypeSurface } from '../factories.ts';
+import { foldBuiltType, leadingOptionsSplit, listHasOptions, rowTuple, valueKindIdExpr, valueStorageExpr, type BuiltTypeSurface } from '../factories.ts';
 import { coOptionalBranchOfNode } from '../../compiler/model/factories.ts';
 import { kindDiscriminantExpr } from '../kind-discriminant.ts';
 import {
@@ -425,7 +425,6 @@ function methodName(parentKey: string, subName: string): string {
 const PF = 'PF extends (config: never) => unknown';
 const PFV = 'PF extends (value: never) => unknown';
 const CF = 'CF extends (...args: never[]) => unknown';
-const CALL_P = '_p<ReturnType<PF>>(parent)';
 const CALL_C = '_c(child)';
 const CALL_PO = (arg: string): string => `_fwd<ReturnType<PF>>(parent, ${arg}, options)`;
 const OPTS = 'options?: unknown';
@@ -457,23 +456,31 @@ const optionsOf = (parentRef: string): string => `options?: OptionsArg<${parentR
 const refusingConfig = (type: string, parentRef: string, loose: LooseRefusal, optional = false): RefusingParams =>
 	withTrailingParam(refusingParam('config', type, { optional, loose }), optionsOf(parentRef));
 
+interface MethodReturn {
+	readonly generic: string;
+	readonly type: string;
+}
+
+const PARENT_RETURN: MethodReturn = { generic: '', type: 'ReturnType<PF>' };
+const DECLARED_RETURN: MethodReturn = { generic: ', R = ReturnType<PF>', type: 'R' };
+
 interface WireShape {
 	readonly method: readonly string[];
 	readonly paramFor: (parentRef: string, childRef: string | undefined) => RefusingParams;
 }
 
-function spreadValueShape(m: string, k: string, leading: LeadingOptions, loose: LooseRefusal): WireShape {
+function spreadValueShape(m: string, k: string, leading: LeadingOptions, loose: LooseRefusal, { generic, type }: MethodReturn): WireShape {
 	const kept = leading.keys.filter((key) => key !== k);
-	const head = `export const ${m} = <${PFS}>(parent: PF, value: unknown) =>`;
+	const head = `export const ${m} = <${PFS}${generic}>(parent: PF, value: unknown) =>`;
 	return {
 		method:
 			kept.length === 0
-				? [head, `	(...children: readonly unknown[]): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ ${k}: value }, ...children);`]
+				? [head, `	(...children: readonly unknown[]): ${type} => _s<${type}>(parent)({ ${k}: value }, ...children);`]
 				: [
 						head,
-						'	(...args: readonly unknown[]): ReturnType<PF> => {',
+						`	(...args: readonly unknown[]): ${type} => {`,
 						...leadingOptionsSplit({ type: 'Record<string, unknown>', keys: kept }, 'children', 'readonly unknown[]').map((line) => `\t${line}`),
-						`		return _s<ReturnType<PF>>(parent)(_m(options, { ${k}: value }), ...children);`,
+						`		return _s<${type}>(parent)(_m(options, { ${k}: value }), ...children);`,
 						'	};'
 					],
 		paramFor: (p) => refusingParam('args', `OmitLeadingOption<ArgsOf<${p}>, '${k}'>`, { rest: true, loose })
@@ -493,26 +500,28 @@ function shape(
 	m: string,
 	call: PortableMountCall,
 	loose: LooseRefusal,
-	words: string | undefined
+	words: string | undefined,
+	returned: MethodReturn
 ): WireShape {
+	const { generic, type } = returned;
 	const registered = sub.slot.registeredOption !== undefined;
 	if (sub.arm.via === 'value') {
-		if (leading !== undefined) return spreadValueShape(m, k, leading, loose);
+		if (leading !== undefined) return spreadValueShape(m, k, leading, loose, returned);
 		if (call === 'none') {
 			return {
 				method: positional
 					? [
-							`export const ${m} = <${PFV}>(parent: PF, value: ArgsOf<PF>[0]) =>`,
-							`	(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never);`
+							`export const ${m} = <${PFV}${generic}>(parent: PF, value: ArgsOf<PF>[0]) =>`,
+							`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(value as never, options as never);`
 						]
 					: registered
 						? [
-								`export const ${m} = <${PF}>(parent: PF, value: unknown) =>`,
-								`	(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`
+								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
+								`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`
 							]
 						: [
-								`export const ${m} = <${PF}>(parent: PF, value: unknown) =>`,
-								`	(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ ${k}: value } as never, options as never);`
+								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
+								`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ${k}: value } as never, options as never);`
 							],
 				paramFor: (p) => plainParams(optionsOf(p))
 			};
@@ -520,18 +529,18 @@ function shape(
 		if (positional) {
 			return {
 				method: [
-					`export const ${m} = <${PFV}>(parent: PF, value: unknown) =>`,
-					`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(arg as never, _m(options, { ${k}: value }) as never);`
+					`export const ${m} = <${PFV}${generic}>(parent: PF, value: unknown) =>`,
+					`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`
 				],
 				paramFor: (p) => withTrailingParam(refusingParam('arg', `ArgsOf<${p}>[0]`, { loose }), optionsOf(p))
 			};
 		}
 		return {
 			method: [
-				`export const ${m} = <${PF}>(parent: PF, value: unknown) =>`,
+				`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
 				registered
-					? `	(config: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(config as never, _m(options, { ${k}: value }) as never);`
-					: `	(config: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ ...config, ${k}: value } as never, options as never);`
+					? `	(config: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(config as never, _m(options, { ${k}: value }) as never);`
+					: `	(config: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: value } as never, options as never);`
 			],
 			paramFor: (p) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'>`, p, loose)
 		};
@@ -540,12 +549,12 @@ function shape(
 		return {
 			method: positional
 				? [
-						`export const ${m} = <${PFV}, ${CF}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ReturnType<PF> => ${CALL_P}(${CALL_C}(...args));`
+						`export const ${m} = <${PFV}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)(${CALL_C}(...args));`
 					]
 				: [
-						`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ReturnType<PF> => ${CALL_P}({ ${k}: ${CALL_C}(...args) });`
+						`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)({ ${k}: ${CALL_C}(...args) });`
 					],
 			paramFor: (_p, c) => refusingParam('args', `ArgsOf<${c}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) })
 		};
@@ -555,9 +564,9 @@ function shape(
 		if (mergeKeys.length === 0) {
 			return {
 				method: [
-					`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-					`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ReturnType<PF> =>`,
-					`		_s<ReturnType<PF>>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
+					`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+					`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} =>`,
+					`		_s<${type}>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
 				],
 				paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 			};
@@ -565,15 +574,15 @@ function shape(
 		const keyTests = mergeKeys.map((key) => `key === ${asciiJson(key)}`).join(' || ');
 		return {
 			method: [
-				`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-				`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ReturnType<PF> => {`,
+				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+				`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} => {`,
 				`		const rest: Record<string, unknown> = {};`,
 				`		const inner: Record<string, unknown> = {};`,
 				`		for (const [key, value] of Object.entries(_o(config))) {`,
 				`			if (${keyTests}) inner[key] = value;`,
 				`			else rest[key] = value;`,
 				`		}`,
-				`		return _s<ReturnType<PF>>(parent)({ ...rest, ${k}: ${CALL_C}(inner) } as never, options as never);`,
+				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(inner) } as never, options as never);`,
 				`	};`
 			],
 			paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
@@ -583,8 +592,8 @@ function shape(
 		const config = sub.residual.some(isRequired) ? 'config' : 'config?';
 		return {
 			method: [
-				`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
+				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
 			],
 			paramFor: (p) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'>`, p, loose, config === 'config?')
 		};
@@ -592,10 +601,10 @@ function shape(
 	if (call === 'keyed') {
 		return {
 			method: [
-				`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-				`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {`,
+				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+				`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ${type} => {`,
 				`		const { ${k}: seated, ...rest } = config;`,
-				`		return _s<ReturnType<PF>>(parent)({ ...rest, ${k}: ${CALL_C}(seated) } as never, options as never);`,
+				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(seated) } as never, options as never);`,
 				`	};`
 			],
 			paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}>[0] }`, p, loose)
@@ -603,10 +612,10 @@ function shape(
 	}
 	return {
 		method: [
-			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-			`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {`,
+			`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+			`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF> }, options?: OptionsArg<PF>): ${type} => {`,
 			`		const { ${k}: seated, ...rest } = config;`,
-			`		return _s<ReturnType<PF>>(parent)({ ...rest, ${k}: ${CALL_C}(...seated) } as never, options as never);`,
+			`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(...seated) } as never, options as never);`,
 			`	};`
 		],
 		paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}> }`, p, loose)
@@ -876,12 +885,18 @@ function emitSub(
 	const positional = resolveDirectFactorySlot(parent, nodeMap) !== undefined;
 	const leading = leadingOptionsOf(parent, nodeMap);
 
+	const builtTypeHolding = (value: string | undefined): string | undefined =>
+		value === undefined || methodKey !== undefined ? undefined : foldBuiltType(parent, [{ slot: sub.slot, param: value }], nodeMap, wires.kindEntries);
+	const returnOf = (built: string | undefined): MethodReturn => (built === undefined ? PARENT_RETURN : DECLARED_RETURN);
+
 	if (sub.arm.via === 'value') {
-		const val = valueStorageExpr(sub.arm.storage, resolveFieldStorageInfo(sub.slot, nodeMap), wires.kindEntries);
-		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
-		const parent = p.coerce ?? p.strict;
-		const type = functionTypeOf(s.paramFor(parent.type, undefined), `ReturnType<${parent.type}>`);
-		return { name: m, method: s.method, apply: `K.${m}(${parent.value}, ${val})`, type, coercible: p.coerce !== undefined };
+		const slotInfo = resolveFieldStorageInfo(sub.slot, nodeMap);
+		const val = valueStorageExpr(sub.arm.storage, slotInfo, wires.kindEntries);
+		const built = builtTypeHolding(valueKindIdExpr(sub.arm.storage, slotInfo, wires.kindEntries));
+		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built));
+		const parentRef = p.coerce ?? p.strict;
+		const type = functionTypeOf(s.paramFor(parentRef.type, undefined), built ?? `ReturnType<${parentRef.type}>`);
+		return { name: m, method: s.method, apply: `K.${m}(${parentRef.value}, ${val})`, type, coercible: p.coerce !== undefined };
 	}
 
 	const c = childRefs(sub, wires, (kind) => seatBearing(wires, kind, parent.kind), paths);
@@ -890,12 +905,13 @@ function emitSub(
 		sub.arm.path.length === 0 && sub.residual.length > 0 && sub.merges
 			? armConfigKeys(sub, nodeMap, { isEmitted: wires.isEmitted })
 			: undefined;
-	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries));
 	const wrap: FlavorRefs = positional ? { strict: p.strict, coerce: p.coerce && p.strict } : p;
 	const coercible = wrap.coerce !== undefined && c.coerce !== undefined;
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
-	const type = functionTypeOf(s.paramFor(parentRef.type, childRef.type), `ReturnType<${parentRef.type}>`);
+	const built = builtTypeHolding(`ReturnType<${childRef.type}>`);
+	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built));
+	const type = functionTypeOf(s.paramFor(parentRef.type, childRef.type), built ?? `ReturnType<${parentRef.type}>`);
 	return { name: m, set: c.set, method: s.method, apply: `K.${m}(${parentRef.value}, ${childRef.value})`, type, coercible };
 }
 
@@ -932,7 +948,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
+const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldHoistedRead', 'FoldRead', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'SupertypeSurface', 'WithoutGroup'];
 
 export function sittirTypesImport(body: readonly string[]): string[] {
 	const text = body.join('\n');

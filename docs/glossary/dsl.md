@@ -4067,6 +4067,14 @@ shared field name over different rules does not match either, and neither do
 element, so it is sound only when the positions really are the same rule.
 Every form compares its positions this way.
 
+### `packages/codegen/src/dsl/rule-patterns.ts::fieldNameOf`
+
+The name of the field a rule is, or undefined for any other rule.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::unfielded`
+
+A rule without the field around it. A list's items are the same element whether or not each position is written with a field, so the list recognizer compares them through this and judges the field names apart.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatorFlank`
 
 How a separator stands at one end of a separated list: `mandatory` when the

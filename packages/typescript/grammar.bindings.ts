@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "6adad22a07ecc6f03bc3a1aa0b30446eff8e9005d5cabf000779e45deff85653";
+export const hash = "b3072ba441cbe2b1709ade10a66dbb62f21704ce75f2d74d9b458a104eaa15e0";
 
 export const renames = {
 	program: "file",
@@ -181,13 +181,14 @@ export default grammar(
 			class_body_member_method: { "(method_definition)/(method_definition_plain)": ($, member) => choice(member, prec.dynamic(1, alias(edit(copy("method_definition_plain"), { "name:": alias("constructor", $.identifier), "static:": blank(), "override:": blank(), "readonly:": blank(), "async:": blank(), "generator:": blank(), "optional:": blank(), "(_call_signature)": edit(copy("_call_signature"), { "type_parameters:": blank(), "return_type:": blank() }) }), $.constructor_declaration))) },
 			labeled_statement: { "0/label:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			primary_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			object: { "1/properties:/0/0/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/properties:/0/1/0/1/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			object_pattern: { "1/properties:/0/0/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/properties:/0/1/0/1/0": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_lhs_expression: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_augmented_assignment_lhs: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			_property_name: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
 			index_signature: { "2/0/name:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
-			arrow_function_parameter: { "parameter:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }
+			arrow_function_parameter: { "parameter:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
+			_property_name_import_attribute_elements: { ".": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
+			object_properties: { "0/item:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/0/1/item:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) },
+			object_pattern_properties: { "0/item:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }), "1/0/1/item:": ($, member) => ({ ...member, members: [...member.members, alias("constructor", $.identifier)] }) }
 		}
 	})
 );

@@ -860,7 +860,9 @@ Exported and type-only imports by require
 ================================================================================
 
 export import x = require("m");
+
 export import type y = require("m");
+
 import type z = require("m");
 
 --------------------------------------------------------------------------------

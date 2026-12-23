@@ -206,6 +206,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly abstractMethodSignatureSetter: Builders['buildAbstractMethodSignatureSetter'];
 	readonly publicFieldDefinitionPlain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 	readonly publicFieldDefinitionAccessor: Builders['buildPublicFieldDefinitionAccessor'];
+	readonly objectProperties: Builders['buildObjectProperties'];
+	readonly objectPatternProperties: Builders['buildObjectPatternProperties'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'];
@@ -1547,6 +1549,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		abstractMethodSignatureSetter: $at('buildAbstractMethodSignatureSetter'),
 		publicFieldDefinitionPlain: publicFieldDefinitionPlain,
 		publicFieldDefinitionAccessor: $at('buildPublicFieldDefinitionAccessor'),
+		objectProperties: $at('buildObjectProperties'),
+		objectPatternProperties: $at('buildObjectPatternProperties'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		formalParametersElementsReceiver: formalParametersElementsReceiver,

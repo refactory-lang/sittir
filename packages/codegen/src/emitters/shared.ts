@@ -413,15 +413,8 @@ export function slotListType(slot: AssembledNonterminal, element: (slot: Assembl
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
 	printTypeExpression(slotListType(slot, (s) => verbatimType(element(s)), form, armRequired));
 
-export function listRestParamType(
-	minimum: 0 | 1 | 2,
-	element: string,
-	options: string | undefined,
-	optionsRequired = false,
-	arrayElement = element,
-	lone?: string
-): string {
-	return listRows([`...elements: ${itemsTypeOf(minimum, element)}`, `elements: ListItems<${itemsTypeOf(minimum, arrayElement)}>`, ...(lone === undefined ? [] : [lone])], options, optionsRequired);
+export function listRestParamType(items: string, options: string | undefined, optionsRequired = false, arrayItems = items, lone?: string): string {
+	return listRows([`...elements: ${items}`, `elements: ListItems<${arrayItems}>`, ...(lone === undefined ? [] : [lone])], options, optionsRequired);
 }
 
 function listRows(forms: readonly string[], options: string | undefined, optionsRequired: boolean): string {

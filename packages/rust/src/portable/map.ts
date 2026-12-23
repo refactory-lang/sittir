@@ -36614,10 +36614,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly identifier: TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
-			readonly 'identifier.qualified':
-				| TSKindId.QualifiedIdentifier
-				| TSKindId.ScopedTypeIdentifier
-				| TSKindId.ScopedTypeIdentifierInExpressionPosition;
+			readonly 'identifier.qualified': TSKindId.QualifiedIdentifier;
 			readonly 'identifier.receiver': TSKindId.Self;
 			readonly 'literal.boolean.false': TSKindId.FalseKeyword;
 			readonly 'literal.boolean.true': TSKindId.TrueKeyword;
@@ -36669,9 +36666,9 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'macro.repetition.one_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
 			readonly 'macro.repetition.zero_or_more': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
 			readonly 'macro.repetition.zero_or_one': TSKindId.TokenRepetition | TSKindId.TokenRepetitionPattern;
-			readonly 'macro.token_tree.brace': TSKindId.TokenTreeBrace | TSKindId.BraceTokenTreeMacro;
-			readonly 'macro.token_tree.bracket': TSKindId.TokenTreeBracket | TSKindId.BracketTokenTreeMacro;
-			readonly 'macro.token_tree.paren': TSKindId.TokenTreeParen | TSKindId.ParenTokenTreeMacro;
+			readonly 'macro.token_tree.brace': TSKindId.BraceTokenTreeMacro;
+			readonly 'macro.token_tree.bracket': TSKindId.BracketTokenTreeMacro;
+			readonly 'macro.token_tree.paren': TSKindId.ParenTokenTreeMacro;
 			readonly 'modifier.extern': TSKindId.ExternModifier;
 			readonly 'modifier.visibility.private': TSKindId.VisibilityModifierPub;
 			readonly 'modifier.visibility.public': TSKindId.VisibilityModifierPub;

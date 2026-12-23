@@ -351,7 +351,6 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const checkSeat = (seat: PortableSeat): void => {
 		if (seat.contents !== undefined) fail(`a seat at ${seat.at[1]} with modifier-built contents`);
-		if (seat.final === true) fail(`a seat at ${seat.at[1]} holding a list's last element`);
 		for (const container of seat.within ?? []) checkContainer(container);
 	};
 	const placeOne = (container: PortableContainer, inner: Expression, held?: Held): Expression => {
@@ -368,11 +367,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const wrapOne = (within: readonly PortableContainer[] | undefined, value: Expression, held?: Held): Expression =>
 		[...(within ?? [])].reverse().reduce((inner, container) => placeOne(container, inner, held), value);
-	const wrapList = (within: readonly PortableContainer[], items: { readonly all: Expression } | { readonly first: Expression; readonly rest: Expression }): Expression => {
+	type ListItems = { readonly all: Expression } | { readonly first: Expression; readonly rest: Expression } | { readonly before: Expression; readonly last: Expression };
+	const wrapList = (within: readonly PortableContainer[], items: ListItems): Expression => {
 		const inner = within.at(-1)!;
 		if (inner.builder === undefined) return fail(`a list container at ${inner.key} with no builder of its own`);
 		const shape = shapeOf(inner.builder);
-		const args: Argument[] = 'all' in items ? [t.spreadElement(items.all)] : [items.first, t.spreadElement(items.rest)];
+		const args: Argument[] = 'all' in items ? [t.spreadElement(items.all)] : 'last' in items ? [t.spreadElement(items.before), items.last] : [items.first, t.spreadElement(items.rest)];
 		const listed =
 			shape === 'spread' || shape === 'elements'
 				? call(builderRef(inner.builder), ...args)
@@ -395,11 +395,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			preludeNames = outerNames;
 		}
 	};
-	const split = (name: string, list: Expression, item: string): { readonly empty: Operand; readonly items: { readonly first: Expression; readonly rest: Expression } } => {
-		const [first, rest] = [`${name}$first`, `${name}$rest`];
-		if (!preludeNames.has(first)) prelude.push(constant(first, t.subscriptExpression({ object: list, index: num(0) })), constant(rest, call(dot(list, 'slice'), num(1))));
-		preludeNames.add(first);
-		return { empty: binary(id(first), '===', id('undefined')), items: { first: call(id(item), id(first)), rest: call(dot(id(rest), 'map'), id(item)) } };
+	const split = (name: string, list: Primary, item: string, last: string | undefined): { readonly empty: Operand; readonly items: ListItems } => {
+		const [one, others] = last === undefined ? [`${name}$first`, `${name}$rest`] : [`${name}$last`, `${name}$before`];
+		if (!preludeNames.has(one)) {
+			const end = t.unaryExpression({ operator: '-', argument: num(1) });
+			const [at, kept] = last === undefined ? [t.subscriptExpression({ object: list, index: num(0) }), [num(1)]] : [call(dot(list, 'at'), end), [num(0), end]];
+			prelude.push(constant(one, at), constant(others, call(dot(list, 'slice'), ...kept)));
+		}
+		preludeNames.add(one);
+		const mapped = call(dot(id(others), 'map'), id(item));
+		return { empty: binary(id(one), '===', id('undefined')), items: last === undefined ? { first: call(id(item), id(one)), rest: mapped } : { before: mapped, last: call(id(last), id(one)) } };
 	};
 
 	const builtSlotsOf = (arm: PortableBuildArm): readonly PortableSlotRoute[] => [...arm.slots, ...(arm.content === undefined ? [] : [arm.content])];
@@ -853,7 +858,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const slotFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, seats = slot.seats): string => {
-		const name = `${slotFunctionStem(owner, arm, slot)}${skip === 0 ? '' : '$item'}`;
+		if (seats.some((seat) => seat.final === true) && seats.some((seat) => seat.many === true && seat.final !== true)) return fail(`${slot.name}, a list whose last position is its own, built by one function for every item`);
+		const name = `${slotFunctionStem(owner, arm, slot)}${skip === 0 ? '' : seats.some((seat) => seat.final === true) ? '$last' : '$item'}`;
 		return uses(slotFunctions.has(name) ? name : tracked(name, () => slotFunctionOf(name, owner, arm, readSeated({ ...slot, seats }), skip, seatsNamed(arm, slot.name))));
 	};
 
@@ -1110,14 +1116,19 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const listSeatOf = (slot: PortableSlotRoute): PortableSeat | undefined => slot.seats.find((candidate) => candidate.many === true && (candidate.within ?? []).length > 0);
 
-	const listItemFunction = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, seat: PortableSeat): string => slotFunction(owner, arm, slot, seat.within!.length, extending(slot.seats, seat));
+	const listItemFunctions = (owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, seat: PortableSeat): { readonly item: string; readonly last?: string } => {
+		const seats = extending(slot.seats, seat);
+		const at = (held: readonly PortableSeat[]): string => slotFunction(owner, arm, slot, seat.within!.length, held);
+		const final = seats.filter((held) => held.final === true);
+		return final.length === 0 ? { item: at(seats) } : { item: at(seats.filter((held) => held.final !== true)), last: at(final) };
+	};
 
 	const listItemOf = (owner: string, arm: PortableBuildArm, name: string): string | undefined => {
 		for (const route of arm.slots) {
 			if (route.name !== name) continue;
 			const slot = throughSteps(route);
 			const seat = listSeatOf(slot);
-			if (seat !== undefined) return listItemFunction(owner, arm, slot, seat);
+			if (seat !== undefined) return listItemFunctions(owner, arm, slot, seat).item;
 		}
 		return undefined;
 	};
@@ -1145,7 +1156,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const inside = new Set(extending(slot.seats, seat));
 		const takesText = (candidate: PortableSeat): boolean => candidate.tokens !== undefined || candidate.leaf !== undefined || candidate.text === true;
 		if (slot.seats.some((candidate) => candidate.many !== true && !inside.has(candidate) && takesText(candidate))) return fail(`${slot.name} seats a text outside its list container`);
-		const item = listItemFunction(owner, arm, slot, seat);
+		const { item, last } = listItemFunctions(owner, arm, slot, seat);
+		if (last !== undefined && (route.emptyContainer === true || taker !== undefined)) return fail(`${slot.name}, a list whose last position is its own, ${taker === undefined ? 'with an empty container' : 'opened by another slot'}`);
 		const open = seat.within!.findIndex((container) => container.optional === true);
 		const outer = seat.within!.slice(0, open + 1);
 		const leftOut = step.optional === true || open < 0;
@@ -1156,15 +1168,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				? wrapOne(seat.within!.slice(0, emptyAt), call(builderRef(route.steps[emptyAt]!.empty!)))
 				: undefined;
 		const listed = (): Expression => {
-			if (open < 0 && step.optional !== true && emptied === undefined) return wrapList(seat.within!, { all: guarded(call(dot(either ? given : listOf(given), 'map'), id(item))) });
-			const omitted = (): Expression => emptied ?? (leftOut ? id('undefined') : wrapOne(outer.slice(0, -1), call(builderRef(outer.at(-1)!.builder!))));
+			if (open < 0 && step.optional !== true && emptied === undefined && last === undefined) return wrapList(seat.within!, { all: guarded(call(dot(either ? given : listOf(given), 'map'), id(item))) });
+			const omitted = (): Expression => emptied ?? (open < 0 && step.optional !== true ? call(id(uses('missing')), str(`${owner}.${slot.name}`)) : leftOut ? id('undefined') : wrapOne(outer.slice(0, -1), call(builderRef(outer.at(-1)!.builder!))));
 			if (route.emptyContainer === true)
 				return ternary(
 					binary(given, '===', id('undefined')),
 					leftOut ? id('undefined') : call(id(uses('missing')), str(`${owner}.${slot.name}`)),
 					wrapList(seat.within!, { all: call(dot(either ? given : listOf(given), 'map'), id(item)) })
 				);
-			const { empty, items } = split(slot.name, either ? paren(ternary(isList(), given, t.array())) : listOf(given), item);
+			const { empty, items } = split(slot.name, either ? paren(ternary(isList(), given, t.array())) : listOf(given), item, last);
 			return ternary(empty, omitted(), wrapList(seat.within!, items));
 		};
 		const opened = (): Expression => {
@@ -1763,6 +1775,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
 	const foldNames = [...new Set(Object.values(input.folds ?? {}))].filter((name) => live.has(foldAlias(name))).sort();
+	const narrowedNames = [...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort();
+	const copyNames = narrowedNames.filter((name) => input.copies?.includes(name) === true);
+	const memberNames = narrowedNames.filter((name) => !copyNames.includes(name));
 	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
 	const utilNames = ['atLeast', 'decimalSpelling', 'literalValueIs', 'noFormBuildsError', 'partIs', 'spelledValueIs'].filter((name) => live.has(name));
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
@@ -1775,10 +1790,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				: [
 						t.importStatement.clauseFrom({ importClause: t.importClause(t.namedImports(t.importSpecifier.as({ name: 'ir', alias: 'b' }))), source: str(input.imports.builders) }).$trivia.leading(header),
 						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'TailInput', 'Text', 'Unmapped'].filter((name) => live.has(name)), input.imports.vocabulary),
-						typeImport([input.map], input.imports.map),
+						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
 						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
-						...(Object.values(input.narrowings).some((name) => live.has(name)) ? [typeImport([...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort(), input.imports.internal)] : []),
+						...(memberNames.length === 0 ? [] : [typeImport(memberNames, input.imports.internal)]),
 						...(foldNames.length === 0
 							? []
 							: [t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),

@@ -2711,7 +2711,7 @@
           "name": "key",
           "content": {
             "type": "SYMBOL",
-            "name": "_simple_pattern"
+            "name": "_simple_pattern_key_value_pattern"
           }
         },
         {
@@ -5172,7 +5172,7 @@
       }
     },
     "generic_type": {
-      "type": "PREC",
+      "type": "PREC_DYNAMIC",
       "value": 1,
       "content": {
         "type": "SEQ",
@@ -6967,6 +6967,34 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_key_value_pattern"
+                  },
+                  "named": true,
+                  "value": "key_value_pattern"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "STRING",
+                "value": ","
+              }
+            ]
+          }
+        },
+        {
           "type": "FIELD",
           "name": "item",
           "content": {
@@ -6979,20 +7007,13 @@
                   "name": "_key_value_pattern"
                 },
                 "named": true,
-                "value": "key_value_pattern",
-                "annotations": {
-                  "aliasSource": "visible-group"
-                }
+                "value": "key_value_pattern"
               },
               {
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "splat_pattern_dictionary",
-                  "annotations": {
-                    "variant": "dictionary",
-                    "variantOf": "splat_pattern"
-                  }
+                  "name": "splat_pattern_dictionary"
                 },
                 "named": true,
                 "value": "map_spread_pattern"
@@ -7000,56 +7021,7 @@
             ]
           },
           "annotations": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": ","
-              },
-              {
-                "type": "FIELD",
-                "name": "item",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_key_value_pattern"
-                      },
-                      "named": true,
-                      "value": "key_value_pattern",
-                      "annotations": {
-                        "aliasSource": "visible-group"
-                      }
-                    },
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "splat_pattern_dictionary",
-                        "annotations": {
-                          "variant": "dictionary",
-                          "variantOf": "splat_pattern"
-                        }
-                      },
-                      "named": true,
-                      "value": "map_spread_pattern"
-                    }
-                  ]
-                },
-                "annotations": {
-                  "fieldSource": "enriched"
-                }
-              }
-            ]
+            "fieldSource": "override"
           }
         },
         {
@@ -10258,6 +10230,154 @@
         }
       ]
     },
+    "_simple_pattern_key_value_pattern": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "string",
+            "annotations": {
+              "variant": "string",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "concatenated_string",
+            "annotations": {
+              "variant": "concatenated_string",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "true",
+            "annotations": {
+              "variant": "true",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "false",
+            "annotations": {
+              "variant": "false",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "none",
+            "annotations": {
+              "variant": "none",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "integer",
+                "annotations": {
+                  "variant": "integer",
+                  "variantOf": "_simple_pattern",
+                  "definedBy": "enrich"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "float",
+                "annotations": {
+                  "variant": "float",
+                  "variantOf": "_simple_pattern",
+                  "definedBy": "enrich"
+                }
+              },
+              {
+                "type": "SYMBOL",
+                "name": "simple_pattern_negative",
+                "annotations": {
+                  "variant": "negative",
+                  "variantOf": "_simple_pattern"
+                }
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "complex_pattern",
+            "annotations": {
+              "variant": "complex_pattern",
+              "variantOf": "_simple_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_dotted_name_key_value_pattern",
+              "annotations": {
+                "variant": "dotted_name",
+                "variantOf": "_simple_pattern",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "dotted_name"
+          }
+        ]
+      }
+    },
+    "_dotted_name_key_value_pattern": {
+      "type": "PREC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "qualifier",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "dotted_name"
+                },
+                {
+                  "type": "STRING",
+                  "value": "."
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      }
+    },
     "type_param_type_var": {
       "type": "SEQ",
       "members": [
@@ -10981,6 +11101,11 @@
     ],
     [
       "list_splat_pattern",
+      "primary_expression",
+      "generic_type"
+    ],
+    [
+      "list_splat_pattern",
       "primary_expression"
     ],
     [
@@ -10994,6 +11119,10 @@
     [
       "primary_expression",
       "_pattern_without_splat"
+    ],
+    [
+      "primary_expression",
+      "generic_type"
     ],
     [
       "primary_expression",

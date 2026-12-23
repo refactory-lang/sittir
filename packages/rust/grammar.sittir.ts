@@ -554,7 +554,6 @@ export default grammar(enrich(base), wire({
 		pointer_type_mut: { '"*"/after': preference('tight') },
 		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
-		paren_token_tree_macro: { before: preference('tight') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },
@@ -1078,9 +1077,13 @@ export default grammar(enrich(base), wire({
 				},
 				{
 					'.': ($, member) =>
-						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern) }), $.parenthesized_pattern))
+						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
 				}
 			)
+		),
+
+		_pattern_without_rest: vocabulary({ serves: 'tuple_pattern' }, ($) =>
+			choice(edit(copy('_pattern_without_range', { name: '_pattern_without_range_or_rest' }), { '.': narrow.except(match('remaining_field_pattern')) }), $.range_pattern, $.or_pattern)
 		),
 
 		parameter: reauthored('accepts-invalid-syntax', PARAMETER_TOP_ALT_WITNESSES, ($, original) => replace(original, '1/0/0', $._pattern_no_top_alt)),
@@ -1118,11 +1121,15 @@ export default grammar(enrich(base), wire({
 					optional(
 						field(
 							'elements',
-							edit(copy('tuple_pattern_elements'), {
-								0: ($$) => seq(field('item', $$._pattern), ','),
-								'1/0': ($$) => seq(field('item', $$._pattern), ','),
-								2: ($$) => optional(field('item', $$._pattern))
-							})
+							edit(
+								copy('tuple_pattern_elements'),
+								{
+									0: ($$) => seq(field('item', $$._pattern), ','),
+									'1/0': ($$) => seq(field('item', $$._pattern), ','),
+									2: ($$) => optional(field('item', $$._pattern))
+								},
+								{ '.': ($$, list) => choice(list, field('item', $$.remaining_field_pattern)) }
+							)
 						)
 					),
 					')'

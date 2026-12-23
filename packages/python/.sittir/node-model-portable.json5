@@ -1,6 +1,42 @@
 {
   "grammar": "python",
   "kinds": {
+    "_dotted_name_key_value_pattern": {
+      "vocab": "identifier.qualified",
+      "read": [
+        {
+          "vocab": "identifier.qualified",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "qualifier",
+          "route": "slot",
+          "slot": "qualifier",
+          "path": [
+            {
+              "owner": "_dotted_name_key_value_pattern",
+              "slot": "qualifier"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "_dotted_name_key_value_pattern",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
     "_named_expression_lhs": {
       "container": {
         "slot": "identifier",
@@ -32,6 +68,25 @@
           "dotted_name",
           "wildcard_pattern",
           "case_parenthesized_pattern"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
+    "_simple_pattern_key_value_pattern": {
+      "container": {
+        "slot": "content",
+        "kinds": [
+          "string",
+          "concatenated_string",
+          "true",
+          "false",
+          "none",
+          "integer",
+          "float",
+          "simple_pattern_negative",
+          "complex_pattern",
+          "_dotted_name_key_value_pattern"
         ],
         "terminals": [],
         "list": false
@@ -6149,7 +6204,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 0
+                    "331": 0
                   }
                 },
                 {
@@ -6171,7 +6226,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 0
+                    "331": 0
                   }
                 },
                 {
@@ -6203,7 +6258,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 0
+                    "331": 0
                   }
                 }
               ],
@@ -6230,7 +6285,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 0
+                    "331": 0
                   }
                 }
               ],
@@ -6247,7 +6302,7 @@
               "via": [
                 {
                   "slots": {
-                    "371": 3
+                    "373": 3
                   }
                 },
                 {
@@ -6273,7 +6328,7 @@
               "via": [
                 {
                   "slots": {
-                    "371": 3
+                    "373": 3
                   }
                 }
               ],
@@ -6292,7 +6347,7 @@
               "via": [
                 {
                   "slots": {
-                    "371": 3
+                    "373": 3
                   }
                 },
                 {
@@ -6330,7 +6385,7 @@
               "via": [
                 {
                   "slots": {
-                    "329": 0
+                    "331": 0
                   }
                 }
               ],
@@ -6357,7 +6412,7 @@
                 "op": "match",
                 "pattern": "^__(?<name>.*[^_]_?)$",
                 "slots": {
-                  "371": 1
+                  "373": 1
                 }
               }
             }
@@ -6383,7 +6438,7 @@
                 "op": "eq",
                 "text": "__init__",
                 "slots": {
-                  "371": 1
+                  "373": 1
                 }
               }
             }
@@ -6402,7 +6457,7 @@
                 "op": "match",
                 "pattern": "^__.*__$",
                 "slots": {
-                  "371": 1
+                  "373": 1
                 }
               }
             }
@@ -9607,7 +9662,7 @@
       {
         "depth": 2,
         "paths": 64,
-        "kinds": 61,
+        "kinds": 62,
         "refinements": 1
       },
       {

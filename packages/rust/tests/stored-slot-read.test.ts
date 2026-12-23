@@ -17,8 +17,8 @@ describe.each(['object', 'arena'] as const)('a stored slot read before its acces
 	it('gives a list its items as nodes, the ones the accessor gives after it', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
 		const tokens = firstOf(rs.parse('m!(fn);'), rs.kinds.DelimTokenTreeParen);
-		const [stored] = storedSlotRead(tokens, 'delimTokens', '_delim_tokens') as readonly Accessors[];
-		const [read] = tokens.delimTokens!() as readonly Accessors[];
+		const [stored] = storedSlotRead(tokens, 'tokens', '_tokens') as readonly Accessors[];
+		const [read] = tokens.tokens!() as readonly Accessors[];
 		expect(typeof stored!.content).toBe('function');
 		expect(typeof read!.content).toBe('function');
 		expect(read).toBe(stored);

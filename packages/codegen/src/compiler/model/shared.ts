@@ -141,8 +141,8 @@ export function classifyParserSymbolEmission(kind: string, context: ParserSymbol
 	return 'skip-missing-parser-symbol';
 }
 
-function isHiddenStructuralFactoryKind(kind: string, node: AssembledNode): boolean {
-	return node.surfaceHidden && (!(storageNodeOf(node) instanceof AssembledPunctuation) || isBuilderTextLeaf(node));
+export function isHiddenStructuralFactoryKind(node: AssembledNode): boolean {
+	return node.surfaceHidden && node.foldedInto === undefined && (!(storageNodeOf(node) instanceof AssembledPunctuation) || isBuilderTextLeaf(node));
 }
 
 export interface FactoryDispatchContext extends ParserSymbolDispatchContext {
@@ -162,7 +162,7 @@ export function classifyFactoryEmission(
 	node: AssembledNode,
 	context: FactoryDispatchContext
 ): FactoryEmission {
-	if (!node.userFacing && !isHiddenStructuralFactoryKind(kind, node)) return 'skip-non-surface-kind';
+	if (!node.userFacing && !isHiddenStructuralFactoryKind(node)) return 'skip-non-surface-kind';
 	if (isNamelessCopy(node)) return 'skip-nameless-copy';
 	if (isHiddenPresenceMarker(node)) return 'skip-hidden-keyword-literal';
 	const parserSymbolEmission = classifyParserSymbolEmission(kind, context);

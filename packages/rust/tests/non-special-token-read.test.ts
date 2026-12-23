@@ -5,13 +5,13 @@ import { createEngine } from '@sittir/common';
 const rs = await createEngine(rust);
 
 type Token = { $type: number; content(): unknown; $render(): string };
-type MacroCall = { arguments(): { delimTokens(): readonly Token[] } };
+type MacroCall = { arguments(): { tokens(): readonly Token[] } };
 
 function readTokens(source: string): readonly Token[] {
 	const root = rs.parse(source) as unknown as {
 		statements(): readonly { content(): { expression(): MacroCall } }[];
 	};
-	return root.statements()[0]!.content().expression().arguments().delimTokens();
+	return root.statements()[0]!.content().expression().arguments().tokens();
 }
 
 describe('a non_special_token whose only child is an anonymous token', () => {

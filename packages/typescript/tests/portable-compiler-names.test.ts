@@ -56,6 +56,12 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['C12', 'function f(x): x is string {}\n', 'type.predicate', { parameter: 'x', type: 'string' }, ['$modifiers', '$flags', 'name']],
 	['C13', 'declare function f(): void;\n', 'file', { statements: [{ $path: 'declaration.function.signature', name: 'f', $modifiers: ['ambient'] }] }, []],
 	['Y27', 'let y = <A>x;\n', 'expression.cast.assertion.angle_bracket', { type: 'A', expression: 'x' }, ['typeArguments']],
+	['Y24', 'export { a as enum };\n', 'clause.export.specifier', { name: 'a', alias: 'enum' }, []],
+	['Y24', 'export { a as class };\n', 'clause.export.specifier', { name: 'a', alias: 'class' }, []],
+	['Y24', 'export { enum } from "m";\n', 'clause.export.specifier', { name: 'enum' }, []],
+	['Y24', 'import { enum as a } from "m";\n', 'declaration.import.specifier', { export: 'enum', name: 'a' }, []],
+	['Y24', 'import { class as a } from "m";\n', 'declaration.import.specifier', { export: 'class', name: 'a' }, []],
+	['Y24', 'export * as class from "m";\n', 'clause.export.namespace', { name: 'class' }, []],
 	['Y24', 'x.enum = 1;\n', 'expression.member', { object: 'x', property: 'enum' }, []],
 	['Y24', 'class C {\n  enum = 1;\n}\n', 'declaration.member.field', { name: 'enum', value: integer }, []],
 	['Y15', 'type A = B | C | D;\n', 'type.expression.binary.logical.or', { types: ['B', 'C', 'D'] }, ['left', 'right']],
@@ -153,9 +159,40 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['Y33', 'let a: default.x;\n']
 ];
 
+const refusedThoughValid: ReadonlyArray<readonly [row: string, source: string]> = [
+	['member modifier words', 'let a: (accessor)[];\n'],
+	['member modifier words', 'f<accessor>();\n'],
+	['member modifier words', 'let a: (typeof accessor)[];\n'],
+	['member modifier words', 'let a: (typeof abstract)[];\n']
+];
+
 const accepted: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>]> = [
+	...(
+		[
+			'class A { static accessor(h: string): B; }\n',
+			'class A { static accessor(h: string) {} }\n',
+			'class A { static abstract(h: string) {} }\n',
+			'class A { accessor() {} }\n',
+			'class A { abstract() {} }\n',
+			'class A { override accessor() {} }\n',
+			'class A { private static accessor() {} }\n',
+			'abstract class A { abstract accessor(h: string): B; }\n',
+			'class A { static accessor: number; }\n',
+			'class A { static accessor = 1; }\n',
+			'class A { static accessor y: number; }\n',
+			'abstract class A { abstract accessor x: number; }\n',
+			'interface I { accessor(): void; abstract: 1 }\n',
+			'const { name, accessor } = slot;\n',
+			'x = { abstract, accessor };\n',
+			'f = constructor => { constructor.prototype.x = 1 };\n',
+			'f = accessor => { accessor.x = abstract };\n',
+			'type T = (readonly [accessor: string, b: X])[];\n',
+			'type T = (readonly [accessor?: string])[];\n'
+		] as const
+	).map((source) => ['member modifier words', source, 'file', {}] as const),
 	['Y25', 'c ? () => { return } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
 	['Y25', 'c ? () => { let x } : b;\n', 'expression.conditional', { condition: 'c', alternative: 'b' }],
+	['Y25', 'type X = A extends B\n  ? {\n    a: C\n  }\n  : D;\n', 'type.expression.conditional', { checkType: 'A', extendsType: 'B', alternative: 'D' }],
 	['Y25', 'type X = A extends B ? { [K in T]: V } : C;\n', 'type.expression.conditional', { checkType: 'A', extendsType: 'B' }],
 	['Y25', 'type F = ({a}: {a: number}) => number;\n', 'file', {}],
 	['Y25', 'type T = A extends {a} ? {b}: C;\n', 'file', {}]
@@ -184,6 +221,10 @@ describe.each(Object.entries(engines))('typescript reads take the compiler names
 	});
 
 	it.each(refused)('%s: %j is refused at parse, as tsc refuses it', (_row, source) => {
+		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
+	});
+
+	it.each(refusedThoughValid)('%s: %j is refused at parse, though tsc parses it', (_row, source) => {
 		expect((engine.parse(source) as { $errors: readonly unknown[] }).$errors.length).toBeGreaterThan(0);
 	});
 

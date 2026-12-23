@@ -27,6 +27,7 @@ export interface PortableIds {
 	comment: TSKindId.Comment;
 	'comment.line': TSKindId.Comment;
 	declaration:
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentEq
 		| TSKindId.AssignmentType
@@ -72,6 +73,7 @@ export interface PortableIds {
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
+		| 320
 		| TSKindId.DefaultParameter
 		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
@@ -82,7 +84,7 @@ export interface PortableIds {
 		| TSKindId.SplatPatternList
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
-	'declaration.parameter.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'declaration.parameter.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'declaration.parameter.spread':
 		| TSKindId.MapSpreadPattern
 		| TSKindId.SpreadPattern
@@ -126,6 +128,7 @@ export interface PortableIds {
 	'element.spread.map': TSKindId.DictionarySplat;
 	'element.spread.parenthesized': TSKindId.ParenthesizedListSplat;
 	expression:
+		| 320
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -282,7 +285,7 @@ export interface PortableIds {
 	'expression.comprehension.map': TSKindId.DictionaryComprehension;
 	'expression.comprehension.set': TSKindId.SetComprehension;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'expression.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'expression.interpolation':
 		| TSKindId.FormatExpression
 		| TSKindId.FormatSpecifier
@@ -339,8 +342,8 @@ export interface PortableIds {
 	'expression.yield': TSKindId.Yield;
 	'expression.yield.delegate': TSKindId.Yield;
 	file: TSKindId.Module;
-	identifier: TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'identifier.qualified': TSKindId.DottedName | TSKindId.MemberType;
+	identifier: 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'identifier.qualified': 320 | TSKindId.DottedName | TSKindId.MemberType;
 	literal:
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -466,6 +469,7 @@ export interface PortableIds {
 	'literal.string.text': TSKindId.StringFragment;
 	'literal.string.unicode': TSKindId.String;
 	pattern:
+		| 320
 		| TSKindId.CaseAsPattern
 		| TSKindId.CaseListPattern
 		| TSKindId.CaseParenthesizedPattern
@@ -575,7 +579,7 @@ export interface PortableIds {
 		| TSKindId.TuplePattern;
 	'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.expression.parenthesized': TSKindId.CaseParenthesizedPattern | TSKindId.ParenthesizedPattern;
-	'pattern.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'pattern.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -610,6 +614,7 @@ export interface PortableIds {
 	'pattern.or': TSKindId.UnionPattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentEq
@@ -727,6 +732,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentEq
 		| TSKindId.AssignmentType
@@ -754,6 +760,7 @@ export interface PortableIds {
 	'statement.empty': TSKindId.PassStatement;
 	'statement.exec': TSKindId.ExecStatement;
 	'statement.expression':
+		| 320
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -840,6 +847,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 320
 		| TSKindId.ConcatenatedString
 		| TSKindId.ConstrainedType
 		| TSKindId.DottedName
@@ -884,7 +892,7 @@ export interface PortableIds {
 	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
-	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'type.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -3540,6 +3548,7 @@ const table: PortableTable = {
 		'comment.line': { ids: [TSKindId.Comment], exact: true },
 		declaration: {
 			ids: [
+				320,
 				TSKindId.AliasedImport,
 				TSKindId.AssignmentEq,
 				TSKindId.AssignmentType,
@@ -3609,6 +3618,7 @@ const table: PortableTable = {
 		},
 		'declaration.parameter': {
 			ids: [
+				320,
 				TSKindId.DefaultParameter,
 				TSKindId.MapSpreadPattern,
 				TSKindId.DottedName,
@@ -3624,7 +3634,7 @@ const table: PortableTable = {
 			targets: ['identifier', 'pattern.element.spread']
 		},
 		'declaration.parameter.identifier': {
-			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
+			ids: [320, TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
@@ -3687,6 +3697,7 @@ const table: PortableTable = {
 		'element.spread.parenthesized': { ids: [TSKindId.ParenthesizedListSplat], exact: true },
 		expression: {
 			ids: [
+				320,
 				TSKindId.Attribute,
 				TSKindId.AugmentedAssignment,
 				TSKindId.Await,
@@ -3862,7 +3873,7 @@ const table: PortableTable = {
 		'expression.comprehension.set': { ids: [TSKindId.SetComprehension], exact: true },
 		'expression.conditional': { ids: [TSKindId.ConditionalExpression], exact: true },
 		'expression.identifier': {
-			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
+			ids: [320, TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
@@ -3931,8 +3942,8 @@ const table: PortableTable = {
 		'expression.yield': { ids: [TSKindId.Yield], exact: true },
 		'expression.yield.delegate': { ids: [TSKindId.Yield], exact: false },
 		file: { ids: [TSKindId.Module], exact: true },
-		identifier: { ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType], exact: true },
-		'identifier.qualified': { ids: [TSKindId.DottedName, TSKindId.MemberType], exact: true },
+		identifier: { ids: [320, TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType], exact: true },
+		'identifier.qualified': { ids: [320, TSKindId.DottedName, TSKindId.MemberType], exact: true },
 		literal: {
 			ids: [
 				TSKindId.ConcatenatedString,
@@ -4093,6 +4104,7 @@ const table: PortableTable = {
 		'literal.string.unicode': { ids: [TSKindId.String], exact: false },
 		pattern: {
 			ids: [
+				320,
 				TSKindId.CaseAsPattern,
 				TSKindId.CaseListPattern,
 				TSKindId.CaseParenthesizedPattern,
@@ -4228,7 +4240,7 @@ const table: PortableTable = {
 			exact: true
 		},
 		'pattern.identifier': {
-			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
+			ids: [320, TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
@@ -4272,6 +4284,7 @@ const table: PortableTable = {
 		'pattern.wildcard': { ids: [TSKindId.WildcardPattern], exact: true },
 		statement: {
 			ids: [
+				320,
 				TSKindId.AliasedImport,
 				TSKindId.AssertStatement,
 				TSKindId.AssignmentEq,
@@ -4405,6 +4418,7 @@ const table: PortableTable = {
 		'statement.continue': { ids: [TSKindId.ContinueStatement], exact: true },
 		'statement.declaration': {
 			ids: [
+				320,
 				TSKindId.AliasedImport,
 				TSKindId.AssignmentEq,
 				TSKindId.AssignmentType,
@@ -4437,6 +4451,7 @@ const table: PortableTable = {
 		'statement.exec': { ids: [TSKindId.ExecStatement], exact: true },
 		'statement.expression': {
 			ids: [
+				320,
 				TSKindId.Attribute,
 				TSKindId.AugmentedAssignment,
 				TSKindId.Await,
@@ -4531,6 +4546,7 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
+				320,
 				TSKindId.ConcatenatedString,
 				TSKindId.ConstrainedType,
 				TSKindId.DottedName,
@@ -4580,7 +4596,7 @@ const table: PortableTable = {
 		'type.expression.instantiation': { ids: [TSKindId.GenericType], exact: true },
 		'type.expression.instantiation.nullable': { ids: [TSKindId.GenericType], exact: false },
 		'type.identifier': {
-			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
+			ids: [320, TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
 			targets: ['identifier']
 		},
@@ -4624,6 +4640,7 @@ const table: PortableTable = {
 		'type.union': { ids: [TSKindId.UnionType], exact: true, targets: ['type.expression.binary.logical.or'] }
 	},
 	entries: {
+		[320]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.AliasedImport]: [{ path: 'declaration.import.specifier', within: [], test: [] }],
 		[TSKindId.AssertStatement]: [{ path: 'statement.assert', within: [], test: [] }],
 		[TSKindId.AssignmentEq]: [
@@ -5168,18 +5185,18 @@ const table: PortableTable = {
 			{
 				path: 'declaration.member.method',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '371': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '373': 1 } } }]
 			},
 			{
 				path: 'declaration.member.constructor',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init__', slots: { '371': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init__', slots: { '373': 1 } } }],
 				refines: ['declaration.member.method']
 			},
 			{
 				path: 'declaration.member.method.special',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__.*__$', slots: { '371': 1 } } }],
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__.*__$', slots: { '373': 1 } } }],
 				refines: ['declaration.member.method']
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
@@ -5478,24 +5495,24 @@ const table: PortableTable = {
 				name: 'getter',
 				path: 'declaration.member.accessor.getter',
 				slot: 'decorators',
-				items: { slots: { '329': 0 } },
+				items: { slots: { '331': 0 } },
 				test: { op: 'eq', text: 'property', slots: { '184': 0 } },
 				own: {
 					op: 'and',
 					of: [
 						{
 							op: 'child',
-							slots: { '371': 3 },
+							slots: { '373': 3 },
 							of: {
 								op: 'child',
 								slots: { '171': 0 },
 								of: { op: 'child', slots: { '197': 0 }, anchor: 'only', of: { op: 'eq', text: 'self', self: true } }
 							}
 						},
-						{ op: 'child', slots: { '371': 3 }, of: { op: 'is', types: [197], slots: { '171': 0 } } },
+						{ op: 'child', slots: { '373': 3 }, of: { op: 'is', types: [197], slots: { '171': 0 } } },
 						{
 							op: 'child',
-							slots: { '371': 3 },
+							slots: { '373': 3 },
 							of: {
 								op: 'child',
 								slots: { '171': 0 },
@@ -5511,7 +5528,7 @@ const table: PortableTable = {
 				name: 'static',
 				path: 'declaration.member.method.static',
 				slot: 'decorators',
-				items: { slots: { '329': 0 } },
+				items: { slots: { '331': 0 } },
 				test: { op: 'eq', text: 'staticmethod', slots: { '184': 0 } },
 				spelled: { slots: { '184': 0 } }
 			},
@@ -5520,7 +5537,7 @@ const table: PortableTable = {
 				name: 'override',
 				modifier: 'override',
 				slot: 'decorators',
-				items: { slots: { '329': 0 } },
+				items: { slots: { '331': 0 } },
 				test: { op: 'eq', text: 'override', slots: { '184': 0 } },
 				spelled: { slots: { '184': 0 } }
 			},
@@ -5529,7 +5546,7 @@ const table: PortableTable = {
 				name: 'override',
 				modifier: 'override',
 				slot: 'decorators',
-				items: { slots: { '329': 0 } },
+				items: { slots: { '331': 0 } },
 				test: {
 					op: 'and',
 					of: [
@@ -5665,7 +5682,7 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		}
 	},
 	[TSKindId.ComplexPattern]: { negative: { op: 'present', slots: { '196': 0 } } },
-	[TSKindId.ConstructorDeclaration]: { async: { op: 'present', slots: { '325': 0 } } },
+	[TSKindId.ConstructorDeclaration]: { async: { op: 'present', slots: { '327': 0 } } },
 	[TSKindId.ExceptClause]: { group: { op: 'present', slots: { '165': 0 } } },
 	[TSKindId.ExpressionList]: {
 		trailingComma: {
@@ -5690,12 +5707,12 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		trailingComma: { op: 'present', slots: { '248': 3 } }
 	},
 	[TSKindId.ForStatement]: { async: { op: 'present', slots: { '162': 0 } } },
-	[TSKindId.FormatExpression]: { debug: { op: 'present', slots: { '370': 1 } } },
+	[TSKindId.FormatExpression]: { debug: { op: 'present', slots: { '372': 1 } } },
 	[TSKindId.FunctionDefinition]: { async: { op: 'present', slots: { '170': 0 } } },
 	[TSKindId.Interpolation]: { debug: { op: 'present', slots: { '254': 1 } } },
 	[TSKindId.MethodDeclaration]: {
-		async: { op: 'present', slots: { '371': 0 } },
-		privateName: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '371': 1 } },
+		async: { op: 'present', slots: { '373': 0 } },
+		privateName: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '373': 1 } },
 		override: null
 	},
 	[TSKindId.BareTuplePattern]: {
@@ -5816,7 +5833,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	},
 	252: { contents: { debug: { types: [], kinds: [254] } } },
 	254: { expression: { privateName: { types: [], kinds: [225] }, trailingComma: { types: [], kinds: [186] } } },
-	258: { elements: { debug: { types: [], kinds: [370] } } },
+	258: { elements: { debug: { types: [], kinds: [372] } } },
 	261: { expression: { privateName: { types: [], kinds: [225] } } },
 	265: { elements: { privateName: { types: [], kinds: [225] } } },
 	268: { items: { privateName: { types: [], kinds: [225] } } },
@@ -5841,23 +5858,24 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 	306: { elements: { privateName: { types: [], kinds: [225] } } },
 	313: { primaryExpression: { privateName: { types: [], kinds: [225] } } },
 	314: { expression: { privateName: { types: [], kinds: [225] } } },
-	323: { pattern: { privateName: { types: [], kinds: [225] } } },
-	327: {
-		statements: {
-			async: { types: [], kinds: [162, 167, 325, 371] },
-			override: { kind: 371 },
-			privateName: { types: [], kinds: [371] }
-		}
-	},
+	319: { content: { negative: { types: [], kinds: [196] } } },
+	325: { pattern: { privateName: { types: [], kinds: [225] } } },
 	329: {
-		definition: {
-			async: { types: [], kinds: [325, 371] },
-			override: { kind: 371 },
-			privateName: { types: [], kinds: [371] }
+		statements: {
+			async: { types: [], kinds: [162, 167, 327, 373] },
+			override: { kind: 373 },
+			privateName: { types: [], kinds: [373] }
 		}
 	},
-	369: { content: { privateName: { types: [], kinds: [225] } } },
-	370: { expression: { privateName: { types: [], kinds: [225] }, trailingComma: { types: [], kinds: [186] } } }
+	331: {
+		definition: {
+			async: { types: [], kinds: [327, 373] },
+			override: { kind: 373 },
+			privateName: { types: [], kinds: [373] }
+		}
+	},
+	371: { content: { privateName: { types: [], kinds: [225] } } },
+	372: { expression: { privateName: { types: [], kinds: [225] }, trailingComma: { types: [], kinds: [186] } } }
 } satisfies QuerySlotModifiers);
 
 declare module '../types.js' {

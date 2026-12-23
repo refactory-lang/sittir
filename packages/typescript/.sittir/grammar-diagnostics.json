@@ -415,6 +415,52 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between _property_name, object_properties, object_pattern_properties on '}' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_property_name",
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "_property_name"
+        ],
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'<'",
+          "'('",
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "'}'",
+        "interpretations": [
+          "_property_name",
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between array, array_pattern, tuple_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1019,7 +1065,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'declare'"
+          "'export'"
         ],
         "lookahead": "':'",
         "interpretations": [
@@ -1160,50 +1206,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between object, object_pattern, _property_name on '}' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "object",
-          "object_pattern",
-          "_property_name"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "object"
-        ],
-        [
-          "object_pattern"
-        ],
-        [
-          "_property_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'<'",
-          "'('",
-          "'{'",
-          "'declare'"
-        ],
-        "lookahead": "'}'",
-        "interpretations": [
-          "_property_name",
-          "object",
-          "object_pattern"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
     "message": "conflict between object, object_pattern, object_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1249,7 +1251,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between object, object_pattern on '}' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between object, object_pattern on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1270,13 +1272,14 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "'{'",
-          "','"
+          "'}'"
         ],
-        "lookahead": "'}'",
+        "lookahead": "','",
         "interpretations": [
-          "object_repeat1",
-          "object_pattern_repeat1"
+          "object",
+          "object_pattern"
         ]
       }
     }
@@ -1392,6 +1395,45 @@
         "interpretations": [
           "object_pattern",
           "object_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between object_properties, object_pattern_properties on '}' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "'}'",
+        "interpretations": [
+          "object_properties",
+          "object_pattern_properties"
         ]
       }
     }
@@ -1673,7 +1715,7 @@
       "conflict": {
         "symbolSequence": [
           "'('",
-          "'using'"
+          "'export'"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -1832,7 +1874,7 @@
       "conflict": {
         "symbolSequence": [
           "'{'",
-          "'declare'"
+          "'export'"
         ],
         "lookahead": "'('",
         "interpretations": [
@@ -2285,6 +2327,54 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between primary_expression, object_properties, object_pattern_properties on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "object_properties",
+          "object_pattern_properties"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "object_properties",
+          "object"
+        ],
+        [
+          "object_pattern_properties",
+          "object_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "'declare'"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "primary_expression",
+          "object_properties",
+          "object_properties",
+          "object_properties",
+          "object_pattern_properties",
+          "object_pattern_properties",
+          "object_pattern_properties"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between primary_expression, predefined_type on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -2361,7 +2451,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_type, type_parameter on '>' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_type, type_parameter on 'extends' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2385,9 +2475,10 @@
           "'<'",
           "identifier"
         ],
-        "lookahead": "'>'",
+        "lookahead": "'extends'",
         "interpretations": [
           "primary_type",
+          "type_parameter",
           "type_parameter"
         ]
       }
@@ -2468,6 +2559,8 @@
           "index_signature",
           "index_signature",
           "index_signature",
+          "index_signature",
+          "index_signature",
           "mapped_type_readonly_token",
           "method_definition_plain",
           "method_definition_plain",
@@ -2522,6 +2615,8 @@
           "property_signature",
           "property_signature",
           "property_signature",
+          "index_signature",
+          "index_signature",
           "index_signature",
           "index_signature",
           "index_signature",
@@ -2628,7 +2723,7 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'!'",
+          "'delete'",
           "expression"
         ],
         "lookahead": "'<'",
@@ -2764,7 +2859,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor on 'declare' resolved by AddConflict (default)",
+    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor on 'export' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2796,7 +2891,7 @@
           "'{'",
           "decorator"
         ],
-        "lookahead": "'declare'",
+        "lookahead": "'export'",
         "interpretations": [
           "class_repeat1",
           "class_body_member_method_repeat1"
@@ -3710,14 +3805,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "declaration.type.interface: arm 316 fills one slot twice"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.pair: modifier computed's preset is not one keyword"
   },
   {
     "scope": "grammar",

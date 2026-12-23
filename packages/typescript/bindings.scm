@@ -435,6 +435,7 @@
 (parenthesized_expression (_) @expression) @expression.parenthesized
 (sequence_expression) @expression.sequence
 (object) @expression.collection.object
+(object (object_properties item: (_) @properties))
 (array) @expression.collection.array
 (as_expression) @expression.cast.assertion
 (as_expression type_annotation: (_) @type)
@@ -453,6 +454,7 @@
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (object_pattern) @pattern.expression.collection.object
+(object_pattern (object_pattern_properties item: (_) @properties))
 (object_assignment_pattern) @pattern.expression.assignment
 (object_assignment_pattern left: (_) @name right: (_) @default)
 (pair_pattern) @pattern.element.pair

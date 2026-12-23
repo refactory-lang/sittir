@@ -444,259 +444,259 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
 	93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 118,
 	119, 120, 125, 126, 128, 129, 130, 132, 133, 134, 135, 136, 137, 138, 139, 140, 156, 158, 163, 164, 168, 169, 170,
-	171, 172, 173, 174, 175, 178, 186, 241, 251, 278, 318, 333, 335, 336, 338, 365, 366, 367, 371, 438, 489, 494
+	171, 172, 173, 174, 175, 178, 186, 241, 251, 278, 318, 333, 335, 336, 338, 366, 367, 368, 372, 439, 491, 496
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	expression_statement: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 397, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 398, 447, 448
 	]),
 	non_special_token: new Set([
 		1, 2, 3, 4, 8, 9, 10, 27, 30, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
 		57, 59, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 102, 103,
 		105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139, 140, 141,
-		142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 329, 330, 333, 365, 366
+		142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 329, 330, 333, 366, 367
 	]),
 	attribute_item: new Set([192]),
 	inner_attribute_item: new Set([192]),
-	enum_variant_list: new Set([200, 340, 429]),
-	field_declaration_list: new Set([202, 341, 428]),
+	enum_variant_list: new Set([200, 340, 430]),
+	field_declaration_list: new Set([202, 341, 429]),
 	ordered_field_declaration_list: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 342, 359, 360, 361, 362, 363, 385, 386, 391, 392, 432, 442, 443, 492
+		338, 342, 359, 360, 361, 362, 363, 386, 387, 392, 393, 433, 444, 445, 494
 	]),
-	where_clause: new Set([343, 387, 388]),
+	where_clause: new Set([343, 388, 389]),
 	removed_trait_bound: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
-	type_parameters: new Set([219, 220, 221, 344, 447]),
-	use_list: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 494]),
-	use_wildcard: new Set([1, 129, 130, 260, 353, 494]),
+	type_parameters: new Set([219, 220, 221, 344, 449]),
+	use_list: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
+	use_wildcard: new Set([1, 129, 130, 260, 353, 496]),
 	parameters: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 338, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 430, 442, 443, 452, 492
+		253, 260, 338, 346, 359, 360, 361, 362, 363, 386, 387, 392, 393, 431, 444, 445, 454, 494
 	]),
 	extern_modifier: new Set([329]),
-	visibility_modifier: new Set([129, 130, 382, 383, 384, 489, 494]),
+	visibility_modifier: new Set([129, 130, 383, 384, 385, 491, 496]),
 	lifetime: new Set([1]),
 	tuple_type: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	bounded_type: new Set([361]),
 	use_bounds: new Set([1, 237, 347]),
 	type_arguments: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 118, 119, 141, 142, 143, 144, 145, 146, 147,
 		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 333, 338, 348, 359, 360,
-		361, 362, 363, 385, 386, 391, 392, 433, 442, 443, 492
+		361, 362, 363, 386, 387, 392, 393, 434, 444, 445, 494
 	]),
 	abstract_type: new Set([360]),
 	dynamic_type: new Set([359]),
 	try_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	return_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	yield_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	arguments: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 349, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 431, 445, 446
+		309, 310, 329, 330, 333, 349, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 432, 447, 448
 	]),
 	parenthesized_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	tuple_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	field_initializer_list: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 281, 282, 283, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305,
-		306, 307, 308, 309, 310, 329, 330, 333, 350, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445,
-		446
+		306, 307, 308, 309, 310, 329, 330, 333, 350, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447,
+		448
 	]),
 	base_field_initializer: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	else_clause: new Set([284, 310]),
-	match_block: new Set([434]),
+	match_block: new Set([435]),
 	const_block: new Set([310]),
 	label: new Set([1]),
 	continue_expression: new Set([1, 300]),
 	await_expression: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	unsafe_block: new Set([310]),
 	try_block: new Set([310]),
 	tuple_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	slice_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	negative_literal: new Set([141, 142, 143, 144, 162]),
-	line_comment: new Set([155, 402, 403, 404]),
-	block_comment: new Set([165, 405, 406, 407]),
+	line_comment: new Set([155, 403, 404, 405]),
+	block_comment: new Set([165, 406, 407, 408]),
 	macro_rules: new Set([181]),
-	enum_variant_list_elements: new Set([200, 429]),
-	field_declaration_list_elements: new Set([202, 428]),
+	enum_variant_list_elements: new Set([200, 430]),
+	field_declaration_list_elements: new Set([202, 429]),
 	ordered_field_declaration_list_elements: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 432, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 433, 444, 445, 494
 	]),
-	where_predicates: new Set([387, 388]),
-	type_parameters_elements: new Set([219, 220, 221, 447]),
-	use_clauses: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 494]),
+	where_predicates: new Set([388, 389]),
+	type_parameters_elements: new Set([219, 220, 221, 449]),
+	use_clauses: new Set([1, 129, 130, 225, 226, 227, 228, 260, 345, 353, 496]),
 	parameters_elements: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 430, 442, 443, 492
+		253, 260, 338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 431, 444, 445, 494
 	]),
 	use_bounds_elements: new Set([1, 237]),
 	type_arguments_elements: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 118, 119, 141, 142, 143, 144, 145, 146, 147,
 		148, 149, 150, 162, 237, 240, 241, 243, 245, 248, 249, 251, 252, 253, 260, 310, 329, 330, 333, 338, 359, 360, 361,
-		362, 363, 385, 386, 391, 392, 433, 442, 443, 492
+		362, 363, 386, 387, 392, 393, 434, 444, 445, 494
 	]),
 	arguments_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 431, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 432, 447, 448
 	]),
 	field_initializer_list_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 281, 282, 283, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305,
-		306, 307, 308, 309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		306, 307, 308, 309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	patterns: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
-	struct_pattern_elements: new Set([318, 417, 418]),
-	use_wildcard_group: new Set([1, 129, 130, 260, 494]),
+	struct_pattern_elements: new Set([318, 418, 419]),
+	use_wildcard_group: new Set([1, 129, 130, 260, 496]),
 	parenthesized_type: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	tuple_type_elements: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	array_expression_list_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	tuple_expression_elements: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	reference_expression_raw_const: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	reference_expression_raw_mut: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	reference_expression_mut: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	reference_expression_bare: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	impl_item_positive_clause: new Set([1, 243, 260]),
 	impl_item_negative_clause: new Set([1, 243, 260]),
-	visibility_modifier_pub_scope_in_path: new Set([1, 129, 130, 260, 494]),
-	visibility_modifier_pub_scope: new Set([129, 130, 382, 494]),
-	visibility_modifier_pub: new Set([129, 130, 382, 383, 494]),
+	visibility_modifier_pub_scope_in_path: new Set([1, 129, 130, 260, 496]),
+	visibility_modifier_pub_scope: new Set([129, 130, 383, 496]),
+	visibility_modifier_pub: new Set([129, 130, 383, 384, 496]),
 	pointer_type_const: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	pointer_type_mut: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	range_expression_lower_bounded: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	range_expression_upper_bounded: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	expression_statement_with_semi: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	line_comment_doc_outer: new Set([166]),
 	line_comment_doc_inner: new Set([166]),
 	block_comment_doc_outer: new Set([165]),
 	block_comment_doc_inner: new Set([165]),
 	range_pattern_lower_bounded: new Set([
-		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 327, 329, 330, 333, 494
+		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 327, 329, 330, 333, 496
 	]),
-	parenthesized_trait_bound: new Set([1, 243, 245, 260, 361, 385]),
+	parenthesized_trait_bound: new Set([1, 243, 245, 260, 361, 386]),
 	parenthesized_pattern: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	or_pattern_list: new Set([354]),
 	or_pattern_prefix: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	array_type_list: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 240, 241, 243, 245, 249, 251, 252, 253, 260,
-		338, 359, 360, 361, 362, 363, 385, 386, 391, 392, 442, 443, 492
+		338, 359, 360, 361, 362, 363, 386, 387, 392, 393, 444, 445, 494
 	]),
 	tuple_pattern_elements: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	array_expression_list: new Set([
 		1, 118, 119, 128, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 242, 256, 260, 264, 265, 267, 268, 269,
 		270, 271, 272, 273, 276, 277, 278, 279, 284, 289, 294, 295, 296, 297, 300, 301, 302, 303, 304, 305, 306, 307, 308,
-		309, 310, 329, 330, 333, 368, 369, 370, 374, 375, 376, 377, 378, 379, 393, 394, 395, 396, 445, 446
+		309, 310, 329, 330, 333, 369, 370, 371, 375, 376, 377, 378, 379, 380, 394, 395, 396, 397, 447, 448
 	]),
 	parameters_elements_receiver_group: new Set([
 		1, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 231, 232, 240, 241, 243, 245, 249, 251, 252,
-		253, 260, 338, 346, 359, 360, 361, 362, 363, 385, 386, 391, 392, 430, 442, 443, 492
+		253, 260, 338, 346, 359, 360, 361, 362, 363, 386, 387, 392, 393, 431, 444, 445, 494
 	]),
 	closure_parameter: new Set([
 		1, 118, 119, 129, 130, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 260, 310, 312, 313, 314, 315, 316,
-		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 422, 423, 424, 438, 439, 440, 441, 444, 488, 491, 494
+		318, 319, 321, 322, 323, 327, 329, 330, 333, 351, 354, 423, 424, 425, 439, 440, 442, 443, 446, 490, 493, 496
 	]),
 	const_pattern: new Set([310])
 };
@@ -1153,7 +1153,6 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	line_comment_doc_inner: 'doc_comment',
 	block_comment_doc_outer: '_block_comment_content',
 	block_comment_doc_inner: '_block_comment_content',
-	parenthesized_pattern: '_pattern',
 	or_pattern_list: 'or_pattern_elements',
 	or_pattern_prefix: '_pattern_no_top_alt',
 	array_type_list: '_type',
@@ -2412,8 +2411,47 @@ const _K65: readonly string[] = [
 ];
 const _K66: readonly string[] = ['match_arm_with_comma', 'match_arm_block_ending', 'last_match_arm'];
 const _K67: readonly string[] = ['qualified_identifier', 'generic_type', 'function_type_trait_form', 'bounded_type'];
-const _K68: readonly string[] = ['leadingVert'];
+const _K68: readonly string[] = [
+	'char_literal_empty',
+	'boolean_literal',
+	'float_literal',
+	'identifier',
+	'wildcard_pattern'
+];
 const _K69: readonly string[] = [
+	'string_literal',
+	'raw_string_literal',
+	'char_literal_escaped_simple',
+	'char_literal_escaped_unicode_fixed',
+	'char_literal_escaped_unicode_braced',
+	'char_literal_escaped_hex',
+	'char_literal_plain',
+	'integer_literal_decimal',
+	'integer_literal_hex',
+	'integer_literal_binary',
+	'integer_literal_octal',
+	'negative_literal',
+	'qualified_identifier',
+	'generic_pattern',
+	'tuple_pattern',
+	'tuple_struct_pattern',
+	'struct_pattern',
+	'ref_pattern',
+	'slice_pattern',
+	'captured_pattern',
+	'reference_pattern',
+	'mut_pattern',
+	'range_pattern_bounded',
+	'range_pattern_lower_bounded',
+	'range_pattern_upper_bounded',
+	'or_pattern_list',
+	'or_pattern_prefix',
+	'const_pattern',
+	'macro_pattern',
+	'parenthesized_pattern'
+];
+const _K70: readonly string[] = ['leadingVert'];
+const _K71: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2441,7 +2479,7 @@ const _K69: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K70: readonly string[] = [
+const _K72: readonly string[] = [
 	'const_item',
 	'macro_invocation',
 	'macro_definition_paren',
@@ -2469,8 +2507,8 @@ const _K70: readonly string[] = [
 	'extern_crate_declaration',
 	'static_item'
 ];
-const _K71: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
-const _K72: readonly string[] = [
+const _K73: readonly string[] = ['receiver_parameter_declaration', 'self_parameter'];
+const _K74: readonly string[] = [
 	'paren_token_tree_macro',
 	'bracket_token_tree_macro',
 	'brace_token_tree_macro',
@@ -2480,13 +2518,13 @@ const _K72: readonly string[] = [
 	'token_repetition_pattern',
 	'token_binding_pattern'
 ];
-const _K73: readonly string[] = [
+const _K75: readonly string[] = [
 	'qualified_identifier',
 	'bracketed_type',
 	'generic_type_with_turbofish',
 	'generic_type'
 ];
-const _K74: readonly string[] = ['identifier', 'super'];
+const _K76: readonly string[] = ['identifier', 'super'];
 const _S0: ReadonlyMap<string, string> = new Map([
 	['mut', "is this slot's keyword"],
 	['self', "is this slot's keyword"],
@@ -6929,8 +6967,15 @@ export function coerceToMatchExpression(input: T.MatchExpression.Loose): ReturnT
 
 export function resolveMatchBlock_matchBlockArms(
 	value: T.MatchBlock.LooseConfig['matchBlockArms']
-): Admit<T.MatchBlock['_match_block_arms']> {
-	return _resolveOneBranch<T.MatchBlockArms>(value, 'match_block_arms', undefined, true);
+): T.MatchBlock.Config['matchBlockArms'] {
+	return (Array.isArray(value) && value.length > 0
+		? coerceToMatchBlockArms(...(value as unknown as Parameters<typeof coerceToMatchBlockArms>))
+		: _resolveOneBranch<T.MatchBlockArms>(
+				value,
+				'match_block_arms',
+				undefined,
+				true
+			)) as unknown as T.MatchBlock.Config['matchBlockArms'];
 }
 
 export function coerceToMatchBlock(): T.EmptyMatchBlock;
@@ -12276,7 +12321,14 @@ export function resolveParenthesizedPattern_pattern(
 ): Admit<T.ParenthesizedPattern['_pattern']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Pattern>(value, _K24, _K25, undefined, _S2, 'ParenthesizedPattern.pattern')
+			_resolveOne<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>(
+				value,
+				_K68,
+				_K69,
+				undefined,
+				_S2,
+				'ParenthesizedPattern.pattern'
+			)
 		),
 		[]
 	);
@@ -12301,10 +12353,10 @@ export function coerceToParenthesizedPattern(
 				configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
 				[],
 				() =>
-					_resolveOne<T.Pattern>(
+					_resolveOne<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>(
 						configFieldOr(input, 'pattern', () => input, TSKindId.ParenthesizedPattern),
-						_K24,
-						_K25,
+						_K68,
+						_K69,
 						undefined,
 						_S2,
 						'ParenthesizedPattern.pattern'
@@ -12334,7 +12386,7 @@ export function coerceToOrPatternList(
 	input: T.OrPatternList.Loose,
 	options?: T.OrPatternList.Options
 ): ReturnType<typeof F.buildOrPatternList> {
-	if (_isConfigBag(input) && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K68)) {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K70)) {
 		const _own0 = (input as Record<string, unknown>)['leadingVert'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['leadingVert'];
 		if (_own0 !== undefined && _held0 !== undefined)
@@ -12348,11 +12400,11 @@ export function coerceToOrPatternList(
 	if (isNodeOfKind(input, TSKindId.OrPatternList) && options !== undefined)
 		throw new TypeError('OrPatternList: a built node carries its own options; pass them when the node is built');
 	if (isNodeOfKind(input, TSKindId.OrPatternList)) return input as unknown as ReturnType<typeof F.buildOrPatternList>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K68))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'elements', TSKindId.OrPatternList, _K70))
 		currentHandle()?.admit?.(TSKindId.OrPatternList, [input], undefined, true);
 	return F.buildOrPatternList(
 		_resolveOneBranch<T.OrPatternElements>(
-			configFieldOr(input, 'elements', () => input, TSKindId.OrPatternList, _K68),
+			configFieldOr(input, 'elements', () => input, TSKindId.OrPatternList, _K70),
 			'or_pattern_elements'
 		),
 		options
@@ -12771,7 +12823,7 @@ export function coerceToTraitInterfaceDeclarationBody(
 					| Exclude<T.DeclarationStatement, T.FunctionItem | T.FunctionSignatureItem>
 					| T.MethodDeclaration
 					| T.SignatureMethodDeclaration
-				>(_v, _K0, _K69)
+				>(_v, _K0, _K71)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildTraitInterfaceDeclarationBody>)
@@ -12792,7 +12844,7 @@ export function coerceToExtensionDeclarationBody(
 	return F.buildExtensionDeclarationBody(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
-				_resolveMany<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(_v, _K0, _K70)
+				_resolveMany<Exclude<T.DeclarationStatement, T.FunctionItem> | T.MethodDeclaration>(_v, _K0, _K72)
 			),
 			(item) => coerceMixedEnumStorage(item, [])
 		) as unknown as Parameters<typeof F.buildExtensionDeclarationBody>)
@@ -12845,7 +12897,7 @@ export function resolveAttributedParameterReceiver_attributeItem(
 export function resolveAttributedParameterReceiver_content(
 	value: T.AttributedParameterReceiver.LooseConfig['content']
 ): Admit<T.AttributedParameterReceiver['_content']> {
-	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K71);
+	return _resolveOne<T.ReceiverParameterDeclaration | T.SelfParameter>(value, _K2, _K73);
 }
 
 export function coerceToAttributedParameterReceiver<const I extends T.AttributedParameterReceiver.Loose>(
@@ -12969,7 +13021,7 @@ export function coerceToParenTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildParenTokenTreeMacro>)
+		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildParenTokenTreeMacro>)
 	);
 }
 
@@ -12991,7 +13043,7 @@ export function coerceToBracketTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBracketTokenTreeMacro>)
+		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildBracketTokenTreeMacro>)
 	);
 }
 
@@ -13013,7 +13065,7 @@ export function coerceToBraceTokenTreeMacro(
 			| T.TokenTreePattern
 			| T.TokenRepetitionPattern
 			| T.TokenBindingPattern
-		>(_elems, _K2, _K72) as unknown as Parameters<typeof F.buildBraceTokenTreeMacro>)
+		>(_elems, _K2, _K74) as unknown as Parameters<typeof F.buildBraceTokenTreeMacro>)
 	);
 }
 
@@ -13039,7 +13091,7 @@ export function resolveQualifiedIdentifier_qualifier(
 						| T.BracketedType
 						| T.GenericTypeWithTurbofish
 						| T.GenericType
-					>(value, _K8, _K73, undefined, _S1, 'QualifiedIdentifier.qualifier')
+					>(value, _K8, _K75, undefined, _S1, 'QualifiedIdentifier.qualifier')
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
 			)
@@ -13052,7 +13104,7 @@ export function resolveQualifiedIdentifier_name(
 	return _keywordOr(value, [['super', TSKindId.Super] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.Super], () =>
-				_resolveOne<T.Identifier | TSKindId.Super>(value, _K74, _K2, undefined, _S6, 'QualifiedIdentifier.name')
+				_resolveOne<T.Identifier | TSKindId.Super>(value, _K76, _K2, undefined, _S6, 'QualifiedIdentifier.name')
 			),
 			[['super', TSKindId.Super] as const]
 		)

@@ -158,7 +158,7 @@ export interface KindMembers {
 		| TSKindId.TuplePattern
 		| TSKindId.ListPattern
 		| TSKindId.ParenthesizedPattern;
-	[322]:
+	[324]:
 		| TSKindId.LambdaExpression
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
@@ -202,7 +202,7 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.NamedExpression;
-	[326]:
+	[328]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -5967,7 +5967,7 @@ const _supertype_withClause_ids = new Set<number>([307, 308]);
 const _supertype_suite_ids = new Set<number>([309, 310, 311]);
 const _supertype_splatPattern_ids = new Set<number>([205, 206]);
 const _supertype_parameter_ids = new Set<number>([205, 206, 1, 229, 203, 204, 201, 263, 262]);
-const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202, 323]);
+const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202, 325]);
 const _supertype_expression_ids = new Set<number>([
 	218, 217, 211, 212, 205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
 	70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
@@ -5981,19 +5981,19 @@ const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 
 const _supertype_integer_ids = new Set<number>([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
 const _supertype_float_ids = new Set<number>([101, 102, 103]);
 const _supertype_lineContinuation_ids = new Set<number>([111, 112]);
-const _supertype_typeParam_ids = new Set<number>([319, 320, 321]);
+const _supertype_typeParam_ids = new Set<number>([321, 322, 323]);
 const _supertype_integerHex_ids = new Set<number>([90, 91]);
 const _supertype_integerOctal_ids = new Set<number>([92, 93]);
 const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
-const _supertype_315_ids = new Set<number>([1, 226, 225, 201, 202, 323]);
-const _supertype_322_ids = new Set<number>([
+const _supertype_315_ids = new Set<number>([1, 226, 225, 201, 202, 325]);
+const _supertype_324_ids = new Set<number>([
 	218, 217, 211, 212, 205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
 	70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
 ]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_326_ids = new Set<number>([135, 371, 156, 162, 163, 164, 167, 325, 179, 329, 159]);
+const _supertype_328_ids = new Set<number>([135, 373, 156, 162, 163, 164, 167, 327, 179, 331, 159]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.WithClause, _supertype_withClause_ids],
@@ -6012,8 +6012,8 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
 	[315, _supertype_315_ids],
-	[322, _supertype_322_ids],
-	[326, _supertype_326_ids]
+	[324, _supertype_324_ids],
+	[328, _supertype_328_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {

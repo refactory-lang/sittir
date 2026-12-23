@@ -54,6 +54,20 @@ const ENUM_AS_IDENTIFIER_WITNESSES = [
 	{ text: 'let enum = 1;\n', form: ['enum'], kind: 'identifier', production: 'ECMA-262 Identifier: an IdentifierName but not a ReservedWord, and `enum` is a ReservedWord in every context (tsc refuses it as a binding name)' }
 ] as const;
 
+const MEMBER_MODIFIER_WORDS = ['abstract', 'accessor'] as const;
+const withMemberModifierNames = ($: any, names: any): any => choice(...(names.type === 'CHOICE' ? names.members : [names]), ...MEMBER_MODIFIER_WORDS.map((word) => alias(word, $.identifier)));
+const MEMBER_NAMED_AS_MODIFIER_WITNESSES = [
+	{ text: 'class A { accessor() {} }\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' },
+	{ text: 'class A { abstract() {} }\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' }
+] as const;
+
+const MODULE_EXPORT_NAME_WITNESSES = [
+	{ text: 'export { a as class };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { class } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'import { class as b } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' },
+	{ text: 'export * as class from "m";\n', form: ['*', 'as', { symbol: 'identifier' }], kind: 'namespace_export' }
+] as const;
+
 const METHOD_DEFINITION_WITNESSES = [
 	{ text: 'export class A { get x(a: number): number { return a; } }\n', form: ['get', { symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }, { symbol: 'statement_block' }], kind: 'method_definition', production: 'ECMAScript 15.4 MethodDefinition: get ClassElementName ( )' },
 	{ text: 'export class A { set y() {} }\n', form: ['set', { symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition', production: 'ECMAScript 15.4 MethodDefinition: set ClassElementName ( PropertySetParameterList ), one FormalParameter' },
@@ -114,9 +128,23 @@ const withoutExportAndNewArms = (rule: any): any => {
 	return rule.content === undefined ? rule : { ...rule, content: withoutExportAndNewArms(rule.content) };
 };
 
-const IDENTIFIER_NAME_WORDS = ['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with', 'get', 'set', 'async', 'await', 'static', 'let'] as const;
+const RESERVED_WORDS = ['break', 'case', 'catch', 'class', 'const', 'continue', 'debugger', 'default', 'delete', 'do', 'else', 'export', 'extends', 'false', 'finally', 'for', 'function', 'if', 'import', 'in', 'instanceof', 'new', 'null', 'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'var', 'void', 'while', 'with'] as const;
+const IDENTIFIER_NAME_WORDS = [...RESERVED_WORDS, 'get', 'set', 'async', 'await', 'static', 'let'] as const;
 
 const reservedShorthand = ($: unknown, member: any): any => reserved('global', member);
+const PROPERTY_LIST = '1/elements:/0';
+const withoutHoles = ($: unknown, list: any): GrammarRule => {
+	const property = () => field('item', reservedShorthand($, withMemberModifierNames($, withoutExportAndNewArms(list.members[0].members[0]))));
+	return seq(property(), repeat(seq(',', property())), optional(','));
+};
+const PROPERTY_HOLE = 'ECMAScript ObjectLiteral and ObjectBindingPattern: a comma separates two properties or ends the list, so none stands where a property is missing (tsc TS1136, TS1180)';
+const OBJECT_HOLE_WITNESSES = [
+	{ text: 'x = { a, , b };\n', form: ['{', { symbol: 'identifier' }, ',', ',', { symbol: 'identifier' }, '}'], kind: 'object', production: PROPERTY_HOLE }
+] as const;
+const OBJECT_PATTERN_HOLE_WITNESSES = [
+	{ text: '({ a, , b } = o);\n', form: ['{', { symbol: 'identifier' }, ',', ',', { symbol: 'identifier' }, '}'], kind: 'object_pattern', production: PROPERTY_HOLE },
+	{ text: 'const { a, , b } = o;\n', form: ['{', { symbol: 'identifier' }, ',', ',', { symbol: 'identifier' }, '}'], kind: 'object_pattern', production: PROPERTY_HOLE }
+] as const;
 
 const TYPE_ASSERTION = 'TypeScript TypeAssertion: `<` holds one Type before `>`, with no list and no trailing comma (tsc TS1005)';
 const TYPE_ASSERTION_WITNESSES = [
@@ -254,11 +282,13 @@ const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
 const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
 	{ text: 'export { typeof X };\n', form: ['typeof', { symbol: '_module_export_name' }], kind: 'export_specifier', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
-const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread and a method ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
+const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread, a method and a computed or numeric name ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
 const IMPORT_ATTRIBUTE_WITNESSES = [
 	{ text: 'import j from "a" with { type };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
 	{ text: 'import j from "a" with { ...x };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
-	{ text: 'import j from "a" with { m() {} };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE }
+	{ text: 'import j from "a" with { m() {} };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { [k]: "json" };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
+	{ text: 'import j from "a" with { 1: "json" };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE }
 ] as const;
 const FLOW_EXISTENTIAL_TYPE = "TypeScript Type: no type is `*`; Flow's existential type `*` reads in tsc as a JSDoc type, which only documentation comments take (tsc TS8020)";
 const FLOW_MAYBE_TYPE = "TypeScript Type: no type begins with `?`; Flow's maybe type `?T` is refused (tsc TS17020)";
@@ -425,7 +455,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), role($._before_pattern_close, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -539,8 +569,8 @@ export default grammar(enrich(base), wire({
 		export_clause: { before: preference('space'), after: preference('space') },
 		export_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		import_attribute_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
-		object: { 'properties:/start': preference('space'), 'properties:/end': preference('space') },
-		object_pattern: { 'properties:/start': preference('space'), 'properties:/end': preference('space') },
+		object_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		object_pattern_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		ternary_expression: { '"?"/after': preference('space'), '":"/before': preference('space') },
 		conditional_type: { '"?"/after': preference('space'), '":"/before': preference('space') },
 		index_signature: { '"["/before': preference('space') },
@@ -639,15 +669,15 @@ export default grammar(enrich(base), wire({
 			24: variant('in'),
 			'*': variant('', { default: true })
 		},
-		object: [
-			{ 1: field('properties') },
-			{ '1/properties:/0/0/0': reservedShorthand, '1/properties:/0/1/0/1/0': reservedShorthand }
-		],
-		object_pattern: [
-			{ 1: field('properties') },
-			{ '1/properties:/0/0/0': reservedShorthand, '1/properties:/0/1/0/1/0': reservedShorthand }
-		],
-		object_assignment_pattern: { '0/0': reservedShorthand },
+		object_assignment_pattern: [{ '0/0': withMemberModifierNames }, { '0/0': reservedShorthand }],
+		labeled_statement: { 'label:': withMemberModifierNames },
+		primary_expression: { 0: withMemberModifierNames },
+		_lhs_expression: { 0: withMemberModifierNames },
+		_augmented_assignment_lhs: { 0: withMemberModifierNames },
+		index_signature: { '2/0/name:': withMemberModifierNames },
+		arrow_function_parameter: { 'parameter:': withMemberModifierNames },
+		tuple_parameter: { 'name:': withMemberModifierNames },
+		optional_tuple_parameter: { 'name:': withMemberModifierNames },
 		switch_body: {
 			1: field('cases')
 		},
@@ -1030,6 +1060,13 @@ export default grammar(enrich(base), wire({
 		import_statement: reauthored('accepts-invalid-syntax', [...FLOW_TYPEOF_IMPORT_WITNESSES, ...IMPORT_REQUIRE_ATTRIBUTES_WITNESSES], ($, original) =>
 			edit(original, { '1/0': 'type', 'module_specifier:': narrow.except(match('import_require_clause')) })
 		),
+		_module_export_name: reauthored('rejects-valid-syntax', MODULE_EXPORT_NAME_WITNESSES, (_$, original) =>
+			edit(original, {
+				'.': ($, names: ChoiceRule) =>
+					reserved('global', choice(...names.members, ...[...RESERVED_WORDS, 'enum'].filter((word) => word !== 'default').map((word) => alias(word, $.identifier))))
+			})
+		),
+
 		import_alias: reauthored('rejects-valid-syntax', EXPORTED_IMPORT_REQUIRE_WITNESSES, ($, original) =>
 			choice(
 				variant('entity_name', edit(original, { 1: field('name'), 3: field('value'), 4: field('terminator') })),
@@ -1039,7 +1076,10 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
-		_import_attribute_elements: vocabulary(($) => seq(field('item', $.pair), repeat(seq(',', field('item', $.pair))), optional(','))),
+		_import_attribute_elements: vocabulary(() => {
+			const pair = () => field('item', edit(copy('pair'), { 'key:': edit(copy('_property_name'), { '.': narrow.except(match('private_property_identifier'), match('number'), match('computed_property_name')) }) }));
+			return seq(pair(), repeat(seq(',', pair())), optional(','));
+		}),
 		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>
 			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })
 		),
@@ -1167,6 +1207,7 @@ export default grammar(enrich(base), wire({
 			)
 		})),
 
+		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withMemberModifierNames })),
 		_identifier_name: vocabulary(($) => reserved('properties', choice($.identifier, ...IDENTIFIER_NAME_WORDS.map((word) => alias(word, $.identifier))))),
 		member_expression: reauthored(
 			'rejects-valid-syntax',
@@ -1188,13 +1229,15 @@ export default grammar(enrich(base), wire({
 
 		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
 
-		object: reauthored('accepts-invalid-syntax', OBJECT_SHORTHAND_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
+		object_properties: vocabulary(() => edit(copy.base('object', { path: PROPERTY_LIST, name: 'object_properties' }), { '.': withoutHoles })),
+		object: reauthored('accepts-invalid-syntax', [...OBJECT_SHORTHAND_WITNESSES, ...OBJECT_HOLE_WITNESSES], ($, original) => edit(original, { 1: optional(field('properties', $.object_properties)) })),
+		object_pattern_properties: vocabulary(() => edit(copy.base('object_pattern', { path: PROPERTY_LIST, name: 'object_pattern_properties' }), { '.': withoutHoles })),
 		object_pattern: reauthored(
 			[
-				['accepts-invalid-syntax', OBJECT_PATTERN_SHORTHAND_WITNESSES],
+				['accepts-invalid-syntax', [...OBJECT_PATTERN_SHORTHAND_WITNESSES, ...OBJECT_PATTERN_HOLE_WITNESSES]],
 				['rejects-valid-syntax', PATTERN_LINE_BREAK_WITNESSES]
 			],
-			($, original) => edit(withoutExportAndNewArms(original), { '-1': (_$: unknown, brace: GrammarRule) => seq(optional($._before_pattern_close), brace) })
+			($, original) => edit(original, { 1: optional(field('properties', $.object_pattern_properties)) })
 		),
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 		type_assertion: reauthored('accepts-invalid-syntax', TYPE_ASSERTION_WITNESSES, ($, original) => replace(original, '0', seq('<', field('type', $.type), '>'))),
@@ -1274,6 +1317,7 @@ export default grammar(enrich(base), wire({
 		object_type_content: vocabulary(($) => {
 			const LEAD = () => choice(',', ';');
 			const SEP = () => choice(',', ';', $._automatic_semicolon);
+			const LAST = () => choice(',', ';', $._automatic_semicolon, $._type_member_automatic_semicolon);
 			const member = choice(
 				$.export_statement,
 				$.property_signature,
@@ -1282,14 +1326,15 @@ export default grammar(enrich(base), wire({
 				$.index_signature,
 				$.method_signature
 			);
-			return seq(optional(LEAD()), field('item', member), repeat(seq(SEP(), field('item', member))), optional(SEP()));
+			return seq(optional(LEAD()), field('item', member), repeat(seq(SEP(), field('item', member))), optional(LAST()));
 		})
 	},
-	renderAs: (_$) => ({
+	renderAs: ($) => ({
 		html_comment: /<!--[\s\S]*?-->/,
 		jsx_text: /[^{}<>]+/,
 		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),
+		_type_member_automatic_semicolon: alias(string('\n'), $.automatic_semicolon),
 		_function_signature_automatic_semicolon: string('\n')
 	}),
 	reparseHosts: {
