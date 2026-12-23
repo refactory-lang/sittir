@@ -20,6 +20,12 @@ interface Misread {
 	readonly ruled: string;
 }
 
+interface Corrected {
+	readonly text: string;
+	readonly differs: readonly string[];
+	readonly by: string;
+}
+
 interface Differential {
 	readonly grammar: GrammarName;
 	readonly conflict: readonly string[];
@@ -28,6 +34,7 @@ interface Differential {
 	readonly narrowed?: readonly string[];
 	readonly widened?: readonly string[];
 	readonly misread?: readonly Misread[];
+	readonly corrected?: readonly Corrected[];
 }
 
 const line = (text: string): string => `${text}\n`;
@@ -150,7 +157,18 @@ const DIFFERENTIALS: readonly Differential[] = [
 		conflict: ['with_item', '_collection_elements'],
 		reads: [
 			'with (a, b):\n  pass\n', 'with (a, b) as c:\n  pass\n', 'with (a as b, c):\n  pass\n', 'with (a as b, c as d,):\n  pass\n',
-			'with (a, *b) as c:\n  pass\n', 'with (a):\n  pass\n', 'with (yield):\n  pass\n'
+			'with (a, *b) as c:\n  pass\n', 'with (yield):\n  pass\n'
+		],
+		corrected: [
+			{
+				text: 'with (a):\n  pass\n',
+				differs: [
+					'only ours reads with_item in with_clause_with_items at 6-7',
+					'only upstream reads parenthesized_expression in with_item at 5-8',
+					'only upstream reads with_item in with_clause at 5-8'
+				],
+				by: 'with_clause'
+			}
 		]
 	},
 	{
@@ -404,6 +422,11 @@ function differences({ theirs, mine, facts: { upstream, ours, upstreamAliases, s
 	return { unexplained: unexplained.sort(), used };
 }
 
+const rewritesIn = (raw: RawGrammar): ((rule: string) => boolean) => {
+	const patched = new Set((raw.patchSites ?? []).map((site) => site.ownerKind));
+	return (rule) => raw.ruleCauses?.[rule]?.kind === 'reauthored' || patched.has(rule);
+};
+
 function typescriptParses(text: string): boolean {
 	return ts.transpileModule(text, { reportDiagnostics: true, fileName: 'widened.ts' }).diagnostics?.length === 0;
 }
@@ -443,9 +466,8 @@ describe("each conflict upstream declares and the reshaped grammar never reports
 		});
 
 		it.runIf(reshapes.length > 0)('reshapes only where a reauthored or patched rule shows a node otherwise, and each reshape is met', async () => {
-			const raw = await evaluatedOf(entry.grammar);
-			const patched = new Set((raw.patchSites ?? []).map((site) => site.ownerKind));
-			for (const { in: holder, by = holder } of reshapes) expect(raw.ruleCauses?.[by]?.kind === 'reauthored' || patched.has(by), by).toBe(true);
+			const rewrites = rewritesIn(await evaluatedOf(entry.grammar));
+			for (const { in: holder, by = holder } of reshapes) expect(rewrites(by), by).toBe(true);
 			const met = new Set<Reshape>();
 			for (const text of entry.reads) {
 				using trees = await parsed(entry.grammar, text);
@@ -479,6 +501,14 @@ describe("each conflict upstream declares and the reshaped grammar never reports
 
 		it.each((entry.misread ?? []).map((misread) => [misread.text, misread] as const))('misreads %j as the user ruled, and only as recorded', async (_text, { text, differs, ruled }) => {
 			expect(ruled).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+			using trees = await parsed(entry.grammar, text);
+			expect(trees.theirs.hasError).toBe(false);
+			expect(trees.mine.hasError).toBe(false);
+			expect(differences(trees, reshapes).unexplained).toEqual(differs);
+		});
+
+		it.each((entry.corrected ?? []).map((corrected) => [corrected.text, corrected] as const))('reads %j as the language does and upstream does not, by a reauthored or patched rule, and only as recorded', async (_text, { text, differs, by }) => {
+			expect(rewritesIn(await evaluatedOf(entry.grammar))(by), by).toBe(true);
 			using trees = await parsed(entry.grammar, text);
 			expect(trees.theirs.hasError).toBe(false);
 			expect(trees.mine.hasError).toBe(false);

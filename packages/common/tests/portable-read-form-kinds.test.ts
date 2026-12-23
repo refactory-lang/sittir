@@ -47,8 +47,8 @@ describe('a step that enters one form of the kinds its grammar slot holds tests 
 		expect(slots.filter((slot) => !throughAsPattern(slot)).map((slot) => slot.steps[0]!.kinds)).toEqual([undefined]);
 	});
 
-	it('reads `with (a):` through the bare route even with no other slot gating the as_pattern route: the parenthesized expression is no as_pattern', () => {
-		expect(itemOf(withoutRequires, 'with (a):\n    pass\n')).toEqual({ $path: ITEM, value: { $path: 'expression.parenthesized', expression: 'a' } });
+	it('reads the first item of `with (a), b:` through the bare route even with no other slot gating the as_pattern route: the parenthesized expression is no as_pattern', () => {
+		expect(itemOf(withoutRequires, 'with (a), b:\n    pass\n')).toEqual({ $path: ITEM, value: { $path: 'expression.parenthesized', expression: 'a' } });
 		expect(itemOf(withoutRequires, 'with a as b:\n    pass\n')).toEqual({ $path: ITEM, value: 'a', target: 'b' });
 	});
 });
