@@ -400,7 +400,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 11: An expression that can't stand bare in its place
 
-**Status:** not started, tracked as issue 1553. It follows Task 6, which leaves one portable build, and the grammar patches of issue 1550, since the table repeats what our parser reads. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
+**Status:** waits for a spec of its own, which the user drafts with Codex from issue 1557 (the user, 2026-12-23: "I can draft the spec with codex if you can open an issue for everything related to this"). That spec replaces call 11, and its plan replaces this task. The bug is issue 1553. The work follows Task 6, which leaves one portable build, and the grammar patches of issue 1550, since the table repeats what our parser reads. Its executor is named then. The rule and its mechanism: `specs/2026-12-10-portable-transforms-design.md`, call 11 (the user, 2026-12-23).
 
 **Files:**
 - Create: the oracle beside `packages/codegen/src/compiler/model/join-seams/`, on that module's instances and parse oracle, and its record in `.sittir/` with the parser's stamp
