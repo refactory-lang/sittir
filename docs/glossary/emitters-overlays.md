@@ -445,6 +445,54 @@ An arm a holder picks (one with `holders`) cases only the paths its own seats pl
 
 A route with `reads` places only what its read keeps, as the interpreter's builder admits it. Before a route's steps become the containers it is wrapped in, each seat not inside a container of its own keeps only the kinds, leaf and tokens the route reads: the read walks the steps to the value itself. So python's docstring places a string and refuses a text, a number or another node. A seat inside a container narrows the same way unless the route reads its outer container whole (`readsWhole`): python's `statement.if` refuses a block on its elif route's else seat.
 
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Frame`
+
+One holder of an arm's build as the emitter writes it: its builder, and by key what fills it, a `Part` or another `Frame`. The tree of an arm is made while its function is generated and is gone once the calls are written; the generated code holds only calls and conditions. It is the generation-time counterpart of the frames the run-time build fills, with expressions where that one has values. `mount` is the deepest mount a step entered on the holder, and it is the builder then; a frame with a `form` stands for the input a keyed mount takes under its key, and `holder` is the frame it was entered from. `step` keeps what the step that made the frame says of its key: that it may be left out, the builder of the form that holds nothing, that its kind gives its holder arguments, that it is one item of a list.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::descend`
+
+Walks an arm's steps from a frame to the one that holds the last step's key, making the frames it lacks. Every route, preset and modifier takes this walk, so each kind of step has one case: a flattened step is passed by, a mounted one makes the holder build through the mount (`enter`), and any other goes to the frame at its key. Two routes meet in one frame where they name the same builder there or the frame is already built through a mount; anything else is two builders for one key and is refused.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::place`
+
+Fills a key of a frame, and refuses a key that is filled already.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Part`
+
+What fills a key: an expression or the items of a list, the condition it is present under (`Presence`; none when it always is), and the expression that takes its place when it is absent and its key may not be left out (`missing`).
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Presence`
+
+The condition a part is present under, stated the way round the generated code reads best: a slot by its absence, a modifier by its being stated.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Items`
+
+The items of a list as the emitter has them: one list expression, a first or last item apart from the rest where the builder's type wants at least one, or each item on its own. `spread` and `elements` builders take them as arguments, any other holder as one array.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Delimiting`
+
+A modifier that sets delimiter bits on the list a frame builds.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::containerSteps`
+
+The containers around a list as steps from the key that holds the outermost, so a list's containers and its route's steps are one walk and one rule leaves them out.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::writeFrame`
+
+Writes a frame as its builder's call. It holds the one rule for what an absent slot leaves out: a frame whose entries are all absent is left out where its key may be, or built in the form that holds nothing where its step names one (`empty`); the outermost such frame decides, which is the first optional slot on the way. Where the key can't be left out, the frame is written and its absent parts say so (`missing`). An `emptyContainer` route is no case of its own: its part is absent only when the slot is, never for an empty list, so the empty container is kept. A frame with a single part is guarded once, outside, and its inner calls take the part as present, which is what lets the guard narrow the type.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::writeCall`
+
+Writes the call of one builder over the entries of its input by the builder's call shape, with the keys its table names as options in a second argument and the delimiter its modifiers set ahead of a list's items. Refuses what the shape can't take: a second slot for a builder of one input, a delimiter on a builder of no list.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::FrameCode`
+
+What the tree needs to write code, and all it knows of the language it writes: a builder call, an object, an array, a conditional, a conjunction, a negation, and the shapes and options of the builders. The emitter gives it the pinned builders' nodes; a test gives it strings.
+
+### `packages/codegen/src/emitters/pinned/portable-frames.ts::Given`
+
+An argument or list item: an expression, or one whose elements are spread.
+
 ### `packages/codegen/src/emitters/pinned/code.ts::PinnedGap`
 
 A construct the pinned builders can't express: a pinned builder refused what the emitter gave it. It is an `Unfit`, so the path it sits in is not generated, and the root reports it as `emit-pinned-gap` instead of an unfit slot. There is no string or parsed-snippet fallback; the fix lands in `@sittir/typescript` and a later commit bumps the pin.
