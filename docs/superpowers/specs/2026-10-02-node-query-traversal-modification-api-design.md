@@ -1,41 +1,33 @@
 # Node Access, Query, Traversal and Modification API
 
-**Status:** Proposed
-**Date:** 2026-10-02, revised 2026-10-03
-**Scope:** the wrapped-node surface (the query facet with its slot views, traversal sources and `where`; the edit facet), the native walk behind it, and the edit results that feed the edit lifecycle
+**Query revision proposed 2026-12-22.** This updates the October 2 design. The [evaluation contract](2026-10-08-one-query-evaluator.md) defines execution and parity. The [native query plan](../plans/2026-12-22-native-queries.md) tracks delivery. The new overloads and native terminals below are proposals.
+
+The [TextRef design](2026-12-16-textref-rendered-text-design.md) governs ownership, live reads, model slots and editing. It retires the old `$edit` facet and draft commit lifecycle. The edit material in sections 3.3–3.5 and 8–11, and the corresponding rulings, laws and tests, remains historical. This revision concerns selection only.
 
 ## 1. Summary
 
 ```ts
-fn.parameters()                                          // the items, materialized: today's accessor
-fn.$query().parameters                                   // a lazy view of the same slot
-fn.$query().parameters.filter(isTyped).find(hasDefault)  // operators build a plan; a terminal runs it
+const ids = root.$query(rs.kinds.Identifier)
+const xs = ids.where('x')
+const first = xs.find()
+const n = xs.count()
+const hasGetter = ids.where(/^get/).some()
 
-node.$query().$children                                  // every direct structural child, as a view
-node.$query().$descendants.ofType(kinds.Call)            // a kind filter the native walk applies
-node.$query().$descendants
-	.ofType(kinds.FunctionDefinition)
-	.where((c) => c.name.match(/^test_/).and(c.returnType.eq('None').not()))
-                                                         // a condition the native walk applies
+const definitions = moduleRoot.$query(py.kinds.FunctionDefinition)
+const names = definitions.where(f => f.name.match(/^test_/)).select(f => f.name)
 
-fn.$with.parameters(p1, p2)                              // replace the slot's whole value
-fn.$edit().parameters.insert(1, p)                       // later: transform relative to the current value
+const parameter = fn.$query().parameters.filter(isTyped).find(hasDefault)
 ```
 
-> **Accessors observe. Views describe a lazy selection. `$with` replaces a slot's whole value. The edit facet transforms a slot relative to its current value.**
+A direct accessor returns its value. A view describes a selection. Building `xs` records a plan without walking the root. Each terminal runs a fresh traversal. The first asks for at most one occurrence and the count asks for one number. The parameter callbacks run in JavaScript.
 
-A node forwards both facets to its engine: `$query` and `$edit` are closures in its literal, as `$engine` is (§3.2, §3.4). No operation mutates its receiver. On a parsed node, a `$with` or edit result is a draft that `$commit()` commits (§8).
+The same search on the existing lazy surface is `root.$query().$descendants.ofType(rs.kinds.Identifier).filter(id => id.$text() === 'x')`. It needs no intermediate array, but the callback still reads every candidate it reaches.
 
 ## 2. Goals and non-goals
 
-Goals:
-- Keep every existing call: `fn.name()`, `block.statements()` and `$with` mean what they mean today.
-- Read a slot or a subtree lazily, with typed narrowing, without materializing it first.
-- One set of verbs for slot views and traversal views.
-- Push kind filters and slot conditions into the native walk, so a selection pays for the nodes it keeps, not for the nodes it visits.
-- Structural edits derived from each slot's finalized cardinality, valid against the grammar, with gaps rendered by one rule (§9).
+Keep direct accessors, the no-argument facet and existing view chains. Share one vocabulary across slot views, direct children and descendants. Apply declarative selection at the data source and return only the result the consumer needs. Preserve the occurrence chosen by traversal, including its placement in a project.
 
-Not in this design: mutable nodes, edit transactions, `using`/disposal commits, automatic rebasing of a held view or editor, semantic or cross-file queries, deep rewrite (`node.$edit().remove(node.$query().$descendants…)`), `$ancestors` (§6) and removal by value (§8).
+A structural walk stays under one receiver. A project can supply a binding operand to such a walk. Finding bindings by name and enumerating uses across contributions remain project operations. This design adds no resolver, parent links, stored child array or editing API.
 
 ## 3. Slot facets
 
@@ -45,17 +37,17 @@ Not in this design: mutable nodes, edit transactions, `using`/disposal commits, 
 
 ### 3.2 The query facet
 
-```ts
-$query: handle && treeHandleOf(data) !== undefined ? () => queryOf(handle, node) : undefined
-```
+| Form | Selection |
+| --- | --- |
+| `node.$query()` | The existing facet with named slot views, `$children` and `$descendants` |
+| `node.$query(K)` | Exactly `node.$query().$descendants.ofType(K)`, including narrowing |
+| `engine.query(node)` and `engine.query(node, K)` | The same operations through the owning engine, also valid for live leaves |
 
-- **One closure per node, in the literal.** `$query` sits next to `$engine` in the literal a parsed node with structure is built from. The engine owns the query engine, and the node only forwards to it, as `$engine` does. `queryOf` reaches the engine through the handle the node captured when it was wrapped, and refuses once that engine is disposed. A `$with` rebuild strips the data's coordinates, so on a draft the member reads `undefined`; it stays in the literal, so every node of a kind keeps one shape. There is no class, prototype, getter or `defineProperty`.
-- **Every parsed node with structure has `$query`.** A parsed leaf has no `$query` member, in types and at run time, and no `$snapshot` (the user, 2026-12-11: "it shouldn't be on there for parsed arena leaves"); its facet comes from `engine.query(leaf)`. A `$with` draft and a built node have no query facet: a draft's `$query` reads `undefined` and the type a `$with` returns drops it, and a built node has none, since built types never declare it. `engine.query` refuses a built node, a draft, or a copy that lost its tree, and the refusal names `$commit()` and then `$query()` as the route; `$commit()` comes with the edit lifecycle (§8.3).
-- **The facet is made only when called.** `engine.query(node)` returns it, typed `FacetOf<N>`: the node's own `$query` result, else `QueryFacet<N, {}>`. Over a union of nodes that all have structure it is their facets' union, whose views are one type. Over a union that also holds a leaf it is one facet, `{ $children, $descendants }`: the views its members with structure share, since a leaf has no slot and adds no node to either view. `node.$query()` asks the node's engine for it, and `engine.query(leaf)` returns an empty facet: no slots, and empty `$children` and `$descendants`. It is a Proxy with one shared handler. It answers `$children`, `$descendants` and the kind's slots. The slot names are a type surface generated from the slot hints; at run time the handler finds them in a generated table of each kind's slots. Any other string key is refused. `then` and symbol keys read `undefined`, so an async function can return a facet.
-- **A facet slot is a lazy view, not callable.** Its verbs (§4) build and run a plan over the slot's items. A singular slot's view has the same verbs over zero or one item, and a singular slot that holds a list node yields that node. `x.slot()` gives the same items as `[...x.$query().slot]`.
-- **On a union, the facet has only the slots every member shares,** as the `where` recorder does (§7.1).
+Accept exactly the kind arguments `ofType` accepts, including a grammar kind, a portable path or a portable namespace. Keep an omitted argument distinct from an invalid one. An unsupported portable path yields the same empty view as `ofType`. No new per-kind methods are necessary.
 
-The ruling estimated each closure at about 64 B and 2 ns, extrapolated from the measurements of `$trivia` as a node member. Measured with the implementation, a node that carries `$query` takes about 73 B more (43 B averaged over all nodes), the wrap's median time moves by 10 ns on about 2.6 µs, which is within noise, and 17,510 of 17,510 nodes stay in fast mode.
+Expose the forwarding method on live structured reads. A leaf has no node method. Its engine facet has empty walks and the typed shorthand returns an empty view. Check the owning read at entry and on consumption. A draft, a structural copy, a changed `$with` result or a project addition without a live read cannot acquire this capability through the engine. Creation history and byte backing do not determine capability.
+
+Construct the facet only on demand. Keep the shared Proxy handler, reject writes and unknown string keys, and let symbols and an unclaimed `then` read as `undefined`. Only slots shared by every arm of a union are visible. A slot view is never callable. A singleton yields zero or one item, including a list node when that is its model value. Preserve the existing items of `x.slot()`, normalized to a sequence, including primitive values. The existing closure measurements are recorded with the [original probes](#17-tools).
 
 ### 3.3 `$with` replaces a slot's whole value
 
@@ -99,20 +91,26 @@ The prototype's methods reached the node's tree through the tree token the node 
 
 ## 4. The view verbs
 
-A view has the read-only verbs of an array, lazily:
+| Form | Contract |
+| --- | --- |
+| `ofType(K)`, `where(condition)` | Narrow by kind, then preserve the current element type when filtering. Either may be chained. |
+| `slice(start, end)` | Lazy window over the sequence at this point in the chain. |
+| `select(p => p.name)` | Record one scalar projection. Return a lazy view of the projected type. |
+| `filter`, `map`, `flatMap` | Ordinary JavaScript callbacks, including type guards. |
+| `find()`, `at(i)` | One element or `undefined`. `find()` means the first. |
+| `some()`, `count()` | Whether any item remains, or how many remain. Both take account of all preceding steps. |
+| `find(fn)`, `findIndex`, `some(fn)`, `every`, `includes`, `reduce`, `forEach` | Existing terminal semantics, with callbacks in JavaScript. |
+| Iteration | Pull results as needed. Spread explicitly materializes the view. |
 
-- **Operators** return a view and run nothing: `filter`, `map`, `flatMap`, `slice`, plus `ofType(kind)` (§5.3) and `where(condition)` (§7).
-- **Terminals** run the plan: `find`, `findIndex`, `some`, `every`, `includes`, `reduce`, `forEach`, `at`. A view is also iterable: `for … of` and spread run the plan and pull results as they are needed.
+`at` and `slice` use Array bounds, including negative indices, fractional values, `NaN` and infinities. A projection preserves one result per input. A missing optional scalar produces `undefined` and still counts. `some()` on one such result is true. An absent slot **source** has zero items. A repeated slot cannot be projected as one scalar. Query its items or use `flatMap` explicitly. Node-valued expressions with no declared scalar projection, tuples and arbitrary computations belong in `map`. On projected values expose only applicable operations, including scalar tests on present values. A missing value never equals the empty string. A declared boolean accessor that returns `false` yields one value on its view. Its recorder counts zero keyword occurrences.
 
-There is no `toArray`, `length`, `first`, `all` or `count`: `x.slot()` and `[...view]` materialize, and `.length` is the array's. No `Query` type is exported. Each view is typed by its element: `filter` with a type guard narrows, `ofType` narrows to the kind, `where` keeps the type, `map` changes it. `slice` and `at` count their bounds as `Array` does (ToIntegerOrInfinity).
-
-`includes(node)` compares occurrences, not values. A parsed node is the occurrence its coordinate names (tree, span and kind, as `node_at_span` resolves them), and a built node is compared by identity. Value equality is deferred with `remove(value)` (§8).
+`includes(node)` compares occurrences under the existing node equality rules. Two occurrences with equal text can be distinct. A binding comparison is a separate operation. There is no eager `length`, `first` or `toArray` alias.
 
 ## 5. Traversal and execution
 
-### 5.1 What a read costs
+### 5.1 Historical read costs
 
-Every item a view yields is a node read. Today a child is read one native call at a time: the stub's coordinate goes to `readUntypedNode`, the JSON comes back, `holdParsedTree` stamps it and `wrapNode` wraps it (`read-cost`, release natives, median of 5 runs, µs per named node):
+The original prototype read a child one native call at a time, using `readUntypedNode`, JSON, `holdParsedTree` and `wrapNode`. These are historical release measurements in microseconds per named node, median of five runs. Remeasure against the current storage before drawing performance conclusions.
 
 | File | Named nodes | Native | `JSON.parse` | `holdParsedTree` | `wrapNode` | Total | JavaScript share |
 |---|---|---|---|---|---|---|---|
@@ -127,27 +125,25 @@ One deep read of the same trees costs 3.5–8.7 µs per node natively, so a call
 
 ### 5.2 Sources
 
-- `$query().slot`: the slot's items, already read with their parent. A stored stub carries its kind, so `ofType` on a slot view filters without hydrating.
-- `$query().$children`: every direct structural child in source order: the named children, merged across slots, without anonymous tokens or trivia.
-- `$query().$descendants`: every structural descendant in depth-first pre-order, the receiver excluded. Comments and other extras are trivia, never descendants.
+- `$query().slot` follows one accessor in its model order. Read a scalar slot without manufacturing a node.
+- `$query().$children` visits direct structural children. The view stores no child array.
+- `$query().$descendants` visits all structural descendants in depth-first pre-order. `$query(K)` filters that sequence. Both exclude the receiver and descend through nonmatching parents.
 
-The names carry `$` because grammars use them as slot names: typescript's `jsx_element` has a `children` slot.
+Follow the [model slot walk](2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration), in generated traversal order and list order. Slot numbers identify fields independently of this order. Apply the named-child and trivia filters. A scalar with no kind contributes no structural child. An alias or hidden holder cannot produce an extra visible occurrence. The walk never follows a binding edge.
 
-`$ancestors` is deferred. The native table records each node's parent coordinate only for nodes a read has reached, so walking up from an arbitrary node needs native parent links, which are not designed here. `within` and `containing` (filters on an ancestor or a descendant) are deferred with it.
+Keep `$descendants` for an unfiltered walk, mixed-kind processing and existing calls. Keep `$children` for depth one. The prefix avoids collisions with model slots such as JSX `children`. No additional `$descendants` is needed in a typed search.
 
 ### 5.3 The plan
 
-A view's plan is its source and a list of steps. `ofType`, `where` and `slice` are declarative. `filter`, `map` and `flatMap` take JavaScript callbacks and are opaque.
+The [evaluator](2026-10-08-one-query-evaluator.md) consumes the longest declarative prefix on all three sources. This includes generated portable refinements, predicates, ordered slices, projections and compatible terminals. `where` and `select` use recorders when the view is built. They are never per-item callbacks.
 
-- **The declarative prefix runs natively.** On `$descendants`, the native walk applies the kind filter, the `where` condition and the slice before any node crosses. On `$children` and slot views the coordinates are already in JavaScript, and a `where` condition is evaluated natively over them in one call.
-- **The first opaque step splits the plan.** Everything from it on runs in JavaScript over hydrated nodes.
-- **No declarative step moves past an opaque one.** An opaque callback receives each element's index, so a kind test or a slot condition moved ahead of it would renumber what it sees: `view.filter((_, i) => i === 1).ofType(K)` tests the second element of the view as written. Declarative steps run natively only while no opaque step precedes them.
+The first opaque callback starts a JavaScript suffix. Every later step stays in order. In `view.filter((_, i) => i === 1).ofType(K)` the callback sees the original indices. In `view.slice(0, 1).where('x')` only the original first item may pass. In `view.where('x').slice(0, 1)` the first match anywhere may pass. The two plans are different even without a callback.
 
-The native walk returns batches of stubs, each with the coordinate it hydrates at. A batch resumes where the previous one stopped, by the path of child indices to the last node visited, so no batch walks again what an earlier one walked. An item is hydrated (§5.1) when a JavaScript step or a terminal needs the node.
+A native cursor retains its traversal state. Each returned occurrence carries its own physical route relative to the receiver. Resuming a walk and locating a result are different operations. See the [live read rules](2026-12-16-textref-rendered-text-design.md#owner-edits).
 
 ### 5.4 Batch size
 
-`batch-walk` runs the native walk prototype on python `argparse.py` (17,509 named nodes). The sparse kind has 112 nodes; the early kind first matches at node 25 and the late one at node 14,960:
+The following historical measurements motivate the streaming defaults. Aggregates and single-result terminals have their own bounded output. `batch-walk` used Python `argparse.py` (17,509 named nodes). The sparse kind has 112 nodes. The early kind first matches at node 25 and the late one at node 14,960.
 
 | Limit | Calls, all nodes | Native µs per stub | Parse µs per stub | Native µs per match, sparse kind | First batch, early kind | First batch, late kind |
 |---|---|---|---|---|---|---|
@@ -172,40 +168,49 @@ A late first match costs the walk to reach it, whatever the limit (0.9–1.1 ms 
 
 ## 7. `where`
 
-### 7.1 Surface
+### 7.1 Scalar and slot predicates
 
 ```ts
-node.$query().$descendants
-	.ofType(kinds.FunctionDefinition)
-	.where((c) => c.name.match(/^_/).and(c.name.match(/^__/).not()));
+const ids = root.$query(rs.kinds.Identifier)
+ids.where('x')                            // equivalent to the next line
+ids.where(p => p.eq('x'))
+ids.where(/^get/)                         // equivalent to the next line
+ids.where(p => p.match(/^get/))
+
+moduleRoot.$query(py.kinds.FunctionDefinition)
+    .where(f => f.name.match(/^_/).and(f.name.match(/^__/).not()))
 ```
 
-`where` is on every view: slot views, `$children` and `$descendants`.
+A scalar operand applies to the current item. Hoist a primitive or a kind with a single **declared** scalar projection. The generated model must identify the scalar, its type and how to read it for every possible arm. For a plain identifier it is the spelling. No heuristics based on field count or a slot called `name`. Narrow a mixed view before comparing it if its members lack a common projection. A structured value with several components needs an explicit slot. A spelling comparison does not decode a string literal, fold case, normalize Unicode or strip delimiters.
 
-The callback receives a recorder, not a node. The recorder's members are the kind's slots (`c.name`, `c.returnType`), each with `eq(text)` and `match(regExp)`. A comparison returns a condition, and conditions combine with `and`, `or` and `not`. A comparison holds when some value in the slot has the text or matches.
+Keep slot comparisons on the recorder. `p.name.eq('x')` uses the slot's text contract. A boolean keyword takes `eq(true)` or `eq(false)` and has no `match`. A numeric scalar compares as a number. No string coercion. Only text accepts a regex. Allow no flags or `u`, with ECMAScript Unicode semantics in either case. Keep `p.is` and `p.slot.is` flag tests, including their context restrictions. Expose only shared slots, flags and compatible operations over a union. A real slot named `eq` or `match` keeps its spelling on the recorder. Omit the colliding self method there and use the scalar operand form.
 
-A boolean slot holds a keyword's presence, as `static` and `async` do, and its member compares that value: it has only `eq(boolean)`. `c.static.eq(true)` holds when the keyword is present and `c.static.eq(false)` when it is absent, and `c.static.match(…)` is a type error.
+### 7.2 Nested conditions
 
-The recorder is a mapped type over the node type's slot accessors. After `ofType` it has exactly that kind's slots. Over a union it has only the slots every member has, so `$descendants.where((c) => c.name…)` without `ofType` is a type error in python, where no slot is shared by every kind. Verbs added later (a kind test on a slot, a count) extend the recorder without changing v1.
+These examples assume the stated model shapes. A parameter item here has a `name`, the members form a repeated slot and the argument at an index can be tested by spelling.
 
-### 7.2 Compile target: parser terms
+```ts
+functions.where(f => f.parameters.some(p => p.name.eq('x')))
+classes.where(c => c.members.count().gt(3))
+calls.where(c => c.arguments.at(0).eq('x'))
+```
 
-`where` compiles on the client into a plan of parser terms. Each leaf is `{ op, fields, kinds, text | pattern }`, from `wireRoutesOf`: a slot with a parser field routes by that field, and otherwise by the kinds it holds. The native evaluator matches a child when its field is in `fields`, or when it has no field and its kind is in `kinds`. A leaf of the `is` op tests the matched child's kind in place of its text (one-query-evaluator spec §1). A boolean slot's `eq` compiles to a presence leaf, which holds when a child sits in the slot's field (`true`) or none does (`false`). The portable surface's read tests use the same leaf when a binding names the keyword a boolean slot holds, so one evaluator serves both. Native code has no slot knowledge: `child_slot` and `wire_slot` are not part of the evaluator, and the reader's own routing is unchanged. There is one native evaluator, and the JavaScript evaluator is kept only as the test oracle.
+- A slot's `eq`, `match` or kind test succeeds when **some** admitted item passes. `slot.some(p => A(p).and(B(p)))` requires both conditions on one child. Two separate existential tests may use different children. `not` negates the complete condition. A negated existential means no match.
+- `slot.some()` tests for a hit. `slot.at(i)` restricts the subject to that item in slot order, using the same indexing as a view. An out-of-range selection has no hit. `slot.count()` counts admitted items and supports `eq`, `lt`, `lte`, `gt` and `gte` on nonnegative safe integers. It records a condition operand. A view's `count()` is a terminal.
+- An available empty list and an absent optional value each give zero hits. An empty string gives one. An unavailable slot cannot satisfy a count comparison, including zero. Preserve the distinction between unavailable data, an empty subject and a malformed plan as specified in the [evaluation contract](2026-10-08-one-query-evaluator.md).
+- Use the element type of the selected slot for the nested recorder. A condition on a slot the item type lacks fails at recording. Protect existing `first`, `last` and `only` anchors used by generated conditions.
 
-This replaces a plan that named model slots (`{ op: 'eq', slot: 'return_type', text: 'int' }`) and found a slot's values through the reader's `child_slot`. A tree-sitter query string is not used: sittir has no native query runner (`find_and_read` is a stub).
+### 7.3 Recording, identity and JavaScript
 
-### 7.3 It is sound, so it is in v1
+A recorder callback must return a branded condition assembled with the supported operations, including `and`, `or` and `not`. A selector must return a scalar subject. Refuse unknown slots, invalid kinds or flags, arbitrary calls on a recorder, assignment and plain boolean results. JavaScript operators cannot be overloaded to return plan nodes. In particular `p => p == 'c'` produces a boolean under ordinary evaluation. Write `where('c')`. A captured `needle` can be passed directly as `where(needle)` or used in `where(p => p.eq(needle))`. The recorded operand belongs to that call. Use `filter` for an arbitrary predicate.
 
-The prototype (`where.ts`, `where-cost.mts`, `where-types.ts`, and the native plan in `prototype-descendants.patch`) meets the four conditions:
+Use `.and()`, `.or()` and `.not()` for composition. A condition object is truthy. In `p => p.name.eq('x') && p.name.eq('y')` JavaScript can discard the first condition and return a valid second one. A returned brand cannot diagnose this. Logical operators and ternaries on recorder conditions are unsupported. A static check can flag them.
 
-1. **The recording covers slot access and eq / match / not / and / or.** It refuses everything else at run time: an unknown slot, a call, an assignment, and a regular expression with flags (they are not carried across, so `/x/i` is refused rather than matched case-sensitively).
-2. **The plan selects what the reader returns.** The prototype mapped the accessor name to the model slot name (`returnType` → `return_type`) and keyed children by the reader's `child_slot`. On each of the six plans in §7.4, the nodes its native plan selected were exactly the nodes a JavaScript reference over each candidate's slot texts selects. The implementation compiles parser terms instead (§7.2), and its native plan and the JavaScript oracle select the same nodes on all five conditions it measures (§7.4).
-3. **The mapped types narrow.** `tsc` passes with each misuse marked `@ts-expect-error`, and each mark fails for its stated reason: a slot the kind lacks, a slot not shared over a union, a slot called as a function, a predicate returning a boolean, a condition handed to `filter`, and the kind kept after `where`.
-4. **An ordinary predicate is never taken for a condition.** The callback must return a recorded condition, which the types and a run-time brand both check. A recorder slot is not callable. `eq` and `match` exist only on the recorder, never on a facet's slot view, so a condition passed to `filter` fails to type and throws at run time.
+**Optional syntax experiment.** For a source-backed function, `Function.prototype.toString.call(fn)` can supply the JavaScript text for a parser. A literal comparison is recognizable. Two closures with the identical source `p => p == needle` can hold different values. A bound function can expose only a native placeholder, and the original TypeScript may have been transformed. Do not inspect function source in the standard API, evaluate strings or guess captured values. If concise operator syntax warrants a separate experiment, lower a restricted expression at the call site before type checking, with the actual lexical operands. Require the same scalar type on both sides, a defined capture time and explicit diagnostics for unsupported syntax. Keep the runtime API independent of a transform.
 
-A regular expression crosses as its source and runs under Rust's `regex` crate. A pattern that crate cannot compile (a back-reference, a look-around) is refused at the call, never matched differently.
+**Project integration.** Given a single live binding `b`, `root.$query(rs.kinds.Identifier).where(b)` selects name occurrences under this root whose `$reference` includes a binding equal to `b` by `$equals`. Declarations and uses both qualify. Return each occurrence once, including on multi-namespace answers. An unresolved candidate is never evidence of equality. An import alias remains local. Use `project.references(b)` for uses alone across contributions. Reject stale or foreign operands and receivers without project membership. This extension depends on the [project calls](2026-12-22-project-phase1-calls.md) and does not gate syntax queries.
 
-### 7.4 What it saves
+### 7.4 Historical measurements
 
 `where-cost`, python `argparse.py`: the native walk with the plan, hydrating the matches, against what a `filter` does today (kind filter natively, every candidate hydrated and its slot read through the accessor, the condition tested in JavaScript). Median of 5 runs:
 
@@ -291,42 +296,41 @@ Under the arena, a stub becomes a row and a batch becomes a range of rows, so th
 
 1. **Superseded (§3.5): where the getters live.** Every node was to be an instance of a class per kind, with the slot views and `$edit` as getters on its prototype and each view kept per node in a private field the class declares. Rulings 5, 8 and 12 replace it.
 2. **Superseded (§3.5): what `x.slot()` costs.** It was to cost 9–10 ns after the slot's first read (66 ns), against 8 ns for today's method. A facet slot is not callable (ruling 9), and `x.slot()` stays today's method.
-3. **`includes` compares occurrences (§4).** A parsed node is its coordinate and a built node its identity, until value equality is settled with `remove(value)` (§8).
+3. **Occurrence equality retained, representation superseded.** Follow the live occurrence rule in section 4.
 4. **Superseded (§5.3): `where` moves ahead of an opaque `filter`, as `ofType` does.** An opaque callback receives an index, so neither moves past one (ruling 14).
 
 Ruled by the maintainer on 2026-10-03:
 
 5. **The query facet is a closure in the literal (§3.2),** one per node, next to `$engine`. The engine owns the query engine, and the node only forwards to it. There is no class, prototype or getter.
-6. **Parsed nodes only (§3.2).** Built nodes and drafts have no query facet, and the refusal points to `$commit()`.
-7. **One native evaluator (§7.2).** The JavaScript evaluator is kept only as the test oracle.
+6. **Superseded by TextRef.** A query requires a live read as specified in section 3.2.
+7. **Revised.** Native execution for declarative selection. The JavaScript evaluator also supports portable guards and the ordered suffix after a callback.
 8. **The facet is made only when called (§3.2).** `engine.query(node)` returns a Proxy with one shared handler. Slot names are a type surface from the slot hints. Unknown string keys are refused; `then` and symbols read `undefined`.
 9. **A facet slot is a lazy view, not callable (§3.2).** `node.slot()` gives the same items as `[...node.$query().slot]` (§13). Traversal is `$query().$children` and `$query().$descendants` (§5.2).
-10. **`where` is in v1 (§7), on views and on `$children` too.** Plans compile on the client to parser terms `{ fields, kinds }`, and native code has no slot knowledge.
+10. **Revised.** `where` applies to every compatible node view. The model numbers each slot per kind. Parser fields no longer route predicates.
 11. **On a union, the facet has only the slots all members share (§3.2).**
 12. **The edit facet is `$edit: handle && (() => handle.current.edit(node))` (§3.4, §8.2), and comes later.** A node with no engine has neither member. Which nodes carry `$edit`, parsed only or drafts too, is not ruled. `engine.edit(path, fn)` is removed; `create` and `write` stay; `engine.commit(...drafts)` commits drafts; `Project.save()` writes (§8.3).
 
 Ruled during the implementation's review:
 
-13. **Every parsed node with structure has `$query` (§3.2).** A parsed leaf is plain, cloneable data with no `$query` member, in types and at run time, and `engine.query(leaf)` returns an empty facet: no slots, and empty `$children` and `$descendants`. `engine.query` is typed `FacetOf<N>`: a node's own `$query` result, else `QueryFacet<N, {}>`, and over a union that holds a leaf, the one facet its members with structure share (§3.2). A draft's `$query` reads `undefined`, and a built node has none.
+13. **Revised.** Section 3.2 retains leaf access through the engine and adds the typed descendant overload.
 14. **No declarative step moves past an opaque one (§5.3).** `ofType` and `where` stay behind `filter`, `map` and `flatMap`, whose callbacks receive an index. Declarative steps run natively only while no opaque step precedes them.
 15. **`slice` and `at` count bounds as `Array` does (§4):** ToIntegerOrInfinity.
 
 Ruled by the maintainer on 2026-10-13:
 
-16. **A boolean slot compares its value (§7.1).** `c.static.eq(true)` holds when the keyword is present and `c.static.eq(false)` when it is absent, and the member has no `match`. Its plan leaf tests the field's presence, the leaf the portable read tests use (§7.2). There is no object form of a condition.
+16. **Boolean comparisons retained.** Read keyword presence through the model slot. Never interpret a missing or unavailable slot as a present keyword.
 
 ## 13. Laws
 
 - **Read:** `x.slot()` and `[...x.$query().slot]` have the same items.
-- **Structure:** every parsed node with structure has `$query`; a parsed leaf has none, and `engine.query(leaf)` returns an empty facet.
-- **Drafts and built nodes:** a draft's `$query` reads `undefined`, a built node has none, and `engine.query` refuses both.
+- **Structure and lifetime:** Only a live read can supply a query. The engine supports live leaves. A lost read cannot be recovered from stored bytes.
 - **Replacement:** `node.$with.slot(v).slot()` is `v`, canonicalized.
 - **Add:** `node.$edit().items.add(x).items()` is `node.items()` with `x` appended.
 - **Narrowing:** a terminal of a narrowed view never returns a value outside the narrowed type.
 - **Batching:** a view yields the same items, in the same order, at every batch limit.
 - **Order:** an opaque step's callback sees the elements and indices of the view as written, since no declarative step moves past it.
 - **Pushdown:** a native `where` selects exactly the nodes the same condition selects in JavaScript.
-- **Snapshot:** a view or facet read from `A` keeps working against `A` after an operation returns `B`.
+- **Lifetime:** A changed `$with` preserves the input's views. A changed `$update` revokes the old read, including suspended iterators. Failure or no writes preserve it.
 - **Validity:** every successful `$with` or edit result satisfies the finalized structural contract of direct construction.
 - **Locality:** a slot edit changes that relationship and the syntax it owns, not other occurrences of the same node value.
 - **Gaps:** in a rebuilt list, an unchanged item renders its source bytes, and every gap renders from the options and what its items hold (§9), never from the source's whitespace.
@@ -338,34 +342,33 @@ Ruled by the maintainer on 2026-10-13:
 3. Type-guard `filter` and `ofType` narrow; `where` keeps the narrowed type.
 4. Slot views and traversal views share every verb, `where` included.
 5. `$descendants.ofType(k)` hydrates only nodes of kind `k`; the batch limits follow 1, 4, 16, 64, 256.
-6. Every stub a batch returns hydrates to the kind and span it reported.
-7. `where`'s recorder refuses an unknown slot, a call, a plain predicate and a flagged pattern; `filter` refuses a condition.
+6. A yielded node has the same kind, physical occurrence and project placement as direct navigation, across every batch boundary.
+7. The recorder refuses unknown members, calls on slots, a plain boolean and flags other than `u`. `filter` refuses a condition.
 8. A native `where` and its JavaScript oracle select the same nodes across the three grammars.
 9. Optional singletons have `$edit().slot.remove()`; required singletons have no edit-facet member.
 10. Repeated slots expose `add`, `insert`, `removeAt`, `replaceAt` and `move`, and the shared edit function refuses an edit below a list's minimum.
 11. The edit facet on a slot holding a hoisted list kind edits the list's items.
 12. Add, insert, remove and move render each gap by §9: the seat, with the blank-line fact of the item before it and the list's separator, wherever its items came from.
-13. Original nodes are unchanged after any edit; views and facets stay bound to the node they were read from.
-14. Every node a read returns is a fast-mode object (`%HasFastProperties`), and every node with structure has `$query` in its literal.
-15. A slot may hold a node another engine of the same language parsed, and the result renders.
-16. A built node has no `$query` and a `$with` draft's reads `undefined`; neither type declares it, and `engine.query` refuses both, naming `$commit()` then `$query()`.
+13. Test read revocation, no-write preservation, disposal and address reuse under both storage paths.
+14. A structured live node retains its existing forwarding closure and object shape. Both overloads use it.
+15. An added copy without a read cannot gain query rights from its donor.
+16. A draft or a value without a live read cannot start a query. An escaped child cannot keep a released root's query alive.
 17. The facet refuses an unknown string key, reads `then` and symbol keys as `undefined`, and over a union offers only the shared slots.
 18. A parsed leaf has no `$query`, in its type and at run time, and `engine.query(leaf)` returns an empty facet.
 19. `view.filter((_, i) => i === 1).ofType(K)` tests the second element of the view as written, and `slice` and `at` match `Array` on fractional, `NaN` and negative bounds.
-20. On a boolean slot, `where((c) => c.static.eq(true))` selects the nodes whose keyword is present and `eq(false)` the others, natively and in the oracle, and `match` on the slot fails to type.
+20. On a boolean slot, `eq(true)` selects present keywords and `eq(false)` selects available, unset keywords. Neither selects an unavailable slot. Verify both implementations. A `match` on the slot fails to type.
+21. Compare typed and explicit traversal, hoisted and recorded conditions, same-child conjunctions, scalar projections and binding identity with the [implementation fixtures](../plans/2026-12-22-native-queries.md).
 
 ## 15. Implementation direction
 
-- **Generation:** a parsed node's literal carries `$query` (§3.2) next to `$engine` when the node has structure; a leaf's literal and a built node's do not. `$edit` comes later, guarded by the engine handle; which nodes carry it is open (§3.4). The facet's slot table, the edit facets and the recorder's slot map come from the finalized slot model that already drives the accessors and `$with`. There is no class per kind, prototype or getter.
-- **Native:** one walk, `descendants`: a pre-order walk from an address (the node's own handle, a stub's coordinate, or a tree, span and kind) with a kind filter, an optional `where` plan, a resume path, a batch limit and a depth. It never enters an extra, and each batch returns the walk's start as its own handle. `planHolds` evaluates a plan over a list of addresses in one call. The evaluator matches parser terms and keeps no slot knowledge.
-- **JavaScript runtime:** source, plan, terminal and edit primitive are separate pieces in common. The plan splitter sends the declarative steps before the first opaque one to the walk, runs the rest in JavaScript in order, and pulls geometric batches. The JavaScript `where` evaluator is kept only as the test oracle.
+Derive recorder and result types, the runtime rows and the native slot numbers from one model. Preserve the original receiver's route and read token. Implement the [evaluation contract](2026-10-08-one-query-evaluator.md) in the [native query plan](../plans/2026-12-22-native-queries.md). Superseded editing examples confer no new implementation work.
 
 ## 16. Deferred
 
 - `$ancestors`, siblings, a typed parent, `within` and `containing`.
 - `remove(value)`, `replace(value, …)`, `removeAll` and value equality.
 - Deep transformation (`node.$edit().remove(node.$query().$descendants…)`).
-- Semantic and project-wide queries (references, declarations, usages), which will reuse this traversal.
+- General graph traversal and project-wide query sources. The binding operand above is a filter on existing sources.
 - View-bound ergonomic edit inputs and explicit edit transactions.
 
 ## 17. Tools
@@ -381,4 +384,4 @@ The probes live in `scratchpad/node-query/` in the main checkout. Its README say
 | `list-owner-shape.mts` | whether list owners stay in fast mode by how `length` and their indices are defined, and the cost of a parsed list's first read (#611, #612) |
 | `list-index.mts` | a list index's cost by where it lives: an own accessor, own data, data a class writes, an accessor on a shared prototype (#611) |
 | `where.ts`, `where-cost.mts`, `where-types.ts` | the `where` prototype, its run-time and compile-time soundness checks, and its cost against a JavaScript filter (§7) |
-| `prototype-descendants.patch` | the native walk, the `where` plan evaluator and the shared `child_slot` the batch and `where` probes run against; parser-term plans replace that evaluator (§7.2) |
+| `prototype-descendants.patch` | the original native walk and `child_slot` used in the batch and predicate probes |

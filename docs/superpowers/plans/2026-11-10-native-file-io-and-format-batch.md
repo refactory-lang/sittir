@@ -6,7 +6,7 @@
 
 **Architecture:**
 - One Rust module, `sittir-core::file_io`, reads a source file (with UTF-8 validation) and writes a rendered file in place, restoring the original bytes if a write fails. Every save, write, create and batch file goes through it.
-- The napi layer gains a file sibling for each render entry point, a file parse, plan handles and the batch task. Its results cross as objects and numbers, not JSON.
+- The napi layer gains a file sibling for each render entry point, a file parse and the batch task. Its results cross as objects and numbers, not JSON.
 - `packages/common` builds `Pending`, the file verbs, `$save` and the batch on those entry points. The batch runs scoped Rust threads with one engine each, inside one asynchronous napi task.
 
 **Tech stack:** Rust (`sittir-core`, the `napi_engine!` macro), napi-rs, TypeScript in `packages/{types,common,codegen}`, and the oxc reference harness on `bench/oxc-reference`.
@@ -27,16 +27,16 @@
 - **Arena Task 6** (the arena tree drop, prototype) changes what `parse` answers in arena storage. The tree lives only inside the read call, and only the nodes and the source text outlive it. There's no held-parse slot, held table or per-tree count (the arena spec's Tree lifetime section). Tasks 2 and 5 take `parse`, `parseTree` and the parse result as that task leaves them.
 - **Reference:** `origin/probe/threading` (`parse_render_batch`, `packages/tools/src/profile/threading/pipeline.ts`), and the oxc reference harness in `scripts/ci/paired-refs/reference/` on `origin/bench/oxc-reference`.
 
-**Executor:** sittir-engine-api for Tasks 1–8, sittir-prototype for Task 9 (the maintainer, 2026-11-10). **Reviewer:** sittir-brainstorm, at the end of every task.
+**Executor:** sittir-engine-api for Tasks 1–8, sittir-prototype for Task 9 (the maintainer, 2026-11-10). The proposed query transfer removes Task 6 from this assignment. **Reviewer:** sittir-brainstorm, at the end of every task.
 
 **Base and order:**
 - Each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the maintainer's word.
-- Order: Tasks 1, 3, 4, 6, then Tasks 2, 5, 7 once the arena tree drop has merged, then 8, then 9. Tasks 2, 5 and 7 build on the drop rather than the drop riding on them.
+- Start with Tasks 1, 3 and 4. After the arena tree drop, do Tasks 2, 5 and 7, then 8 and 9. Query work proceeds independently.
 - A task holds while an arena PR touching the same functions is open, and whichever lands second merges master in. Task 5 lands before the TextRef switch, which merges master after it (the maintainer, 2026-12-22).
 
 ## Global Constraints
 
-- **No text in JavaScript on a file path.** `read` (unless a parse interceptor calls `source()`), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
+- **No text in JavaScript on a file path.** `read` (unless a parse interceptor calls `source()`), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for explicitly selected query values, `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
 - **One writer.** Every file write goes through `sittir-core::file_io::write_file`. No `writeFileSync` and no `std::fs::write` remain on a runtime write path. Codegen's `util/write-file-atomic.ts` writes generated outputs and is not a runtime path.
 - **The writer writes in place** (the maintainer, 2026-11-10: "In place, restore on error"). It never replaces the file, so every kind of metadata survives. It uses no scratch file, hard link or rename, and calls no `sync_data` or `sync_all`. A create whose write fails partway leaves the partial file and says so; nothing is removed by path (the maintainer, 2026-11-11).
 - **A parsed tree's source bytes and strings never cross to JavaScript in bulk.**
@@ -280,37 +280,11 @@ it('rejects a path that is not a regular file without blocking') // a directory,
 - [ ] **Step 4:** Regenerate, add `readSource` to `ADDON_FUNCTIONS`, and run the tests. Expected: PASS.
 - [ ] **Step 5:** Run the three-way verification, then commit (pathspec). Message: `feat(common): read parses a file natively`.
 
-### Task 6: Query plans by handle, and walks in numbers
+### Task 6 · Query transport moved to the native query plan
 
-**Status:** parked, 2026-11-12. The one-query-evaluator spec (`2026-10-08-one-query-evaluator.md`) deletes the native evaluator this task builds on and rules out an interim plan cache. This task waits until that work is scheduled, and is then either cut to walks in numbers or reconciled with that spec. Nothing else in this plan needs it; Task 7's guard lists these two crossings as remaining until then.
+**Proposed transfer (2026-12-22).** This replaces the parked per-batch walk proposal. The [query design](../specs/2026-10-08-one-query-evaluator.md) defines one typed `QueryPlan`. The [native query plan](2026-12-22-native-queries.md) alone owns the evaluator, numeric transport, bounded per-engine cache, disposal and boundary tests. Do not build a separate plan table here.
 
-**Files:**
-- Modify: `napi_engine.rs` (`descendants`, `plan_holds`, a new `compile_plan`, and `dispose`; `address_from_json` goes)
-- Modify: `rust/crates/sittir-core/src/engine.rs`. `Engine` owns the compiled plans behind `EngineCell`'s existing borrow, with no new counted name.
-- Modify: `engine.ts` (`descendants` and `planHolds` move from `TREE_FUNCTIONS` to `ENGINE_FUNCTIONS`; one decoder for the walk's result)
-- Test: Rust unit tests on the plan table; the existing query suites in `packages/common/tests`
-
-**Interfaces:**
-- Produces, in napi:
-  - `compilePlan(engine, plan: object) -> number`. The plan is `query::PlanSpec` as a napi object. An equal plan returns the handle it already has.
-  - `descendants(engine, from: number[], kinds, resume, limit, plan: number | null, depth) -> number[]`
-  - `planHolds(engine, addresses: number[], plan: number) -> boolean[]`
-  - The number encoding of an address and of a batch is left to the builder. It's written once in Rust and decoded once in TypeScript, by `decodeDescendants(words: readonly number[]): DescendantBatch`.
-- Produces, in TypeScript: a per-engine `Map<string, number>` from a plan's structural key to its handle, so a plan crosses once per engine. Handles never pass between engines, so a handle is an index into its engine's table and claims no process id.
-- `dispose` frees the plan table beside the held-parse drain and `release_built`, keeping their order.
-
-- [ ] **Step 1: Write the failing Rust tests.**
-
-```rust
-#[test] fn an_equal_plan_compiles_once()             // compile twice → same handle; the table holds 1 plan
-#[test] fn a_handle_the_table_lacks_is_refused()     // naming the handle
-#[test] fn a_walk_round_trips_through_numbers()      // encode(batch) decodes to the same items, resume and origin
-```
-
-- [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3: Implement.** Use the engine-owned plan table. `descendants` and `planHolds` take numbers. TypeScript keeps the handle map and one decoder.
-- [ ] **Step 4:** Regenerate, then run the Rust tests and every query suite (`pnpm exec vitest run packages/common/tests/query`). Expected: PASS, with no query result changed.
-- [ ] **Step 5:** Run the three-way verification, then commit (pathspec). Message: `perf(core): query plans compile once per engine and walks cross as numbers`.
+The file guard records whichever query crossings exist when it lands. For any remaining JSON transport, list only the surviving `descendants` and `planHolds` functions with a temporary `legacy query JSON` reason. Remove those entries and the temporary reason as their replacements land. If native queries land first, use the new entries and their payload tests from the start. Neither workstream waits for the other.
 
 ### Task 7: The crossing guard, and the crossings left (after Task 2)
 
@@ -325,12 +299,12 @@ it('rejects a path that is not a regular file without blocking') // a directory,
 - Test: the guard itself
 
 **Interfaces:**
-- Produces: `CROSSINGS: Record<string, Reason>`, with `type Reason = 'requested text' | 'caller input' | 'built buffers' | 'record words' | 'error message'`. Task 8 adds its entries.
+- Produces: `CROSSINGS: Record<string, Reason>`, with `type Reason = 'requested text' | 'caller input' | 'built buffers' | 'record words' | 'query results' | 'error message'`. Include the temporary reason above only while needed. Task 8 adds its entries.
 
 - [ ] **Step 1: Write the guard.**
   - Parse each grammar's `native/index.d.ts` with the `typescript` compiler API.
   - Take every exported function, and every `SittirEngine` method as `SittirEngine.<name>`, whose parameter or return type text contains `string`, `Uint8Array`, `Uint32Array`, `ArrayBuffer` or `Buffer`.
-  - Object-typed parameters, such as a compiled plan's spec, are out of its reach; the spec's "still crosses by design" covers them.
+  - Include query entries for the actual build alongside the file entries shown below. Mark supplied operands as `caller input` and requested routes, projections or terminal outputs as `query results`. The signature check alone cannot inspect object fields. The query plan tests the payload, including a selective query on a native file read that returns no source, rejected candidate addresses or rejected text.
 
 ```ts
 it.each(GRAMMARS)('%s crosses strings and buffers only where CROSSINGS says', (g) => {
@@ -445,13 +419,13 @@ it('isSourcePath narrows by the file types')        // rust: 'a.rs' true, 'a.txt
 
 ## Calls made in this plan, for the maintainer to check
 
-1. **Order:** Tasks 1, 3, 4 and 6 first. Tasks 2, 5 and 7 build on the arena tree drop, then come 8 and 9.
+1. **Order.** Tasks 1, 3 and 4 first. Tasks 2, 5 and 7 build on the arena tree drop, then come 8 and 9.
 2. **The writer writes in place, restoring the original on a failed write** (your ruling). It never syncs to disk and never creates a directory. A missing parent, or a path that isn't a regular file, is refused, naming the path.
 3. **`create` refuses an existing file,** through `create_new`.
 4. **`applyStyle` rejects the whole call** when it's given one file twice, before any work.
 5. **A write under a render interceptor writes the intercepted text.** That text crosses back to native through `writeText`, since the interceptor asked for it.
 6. **Strings with a closed set of values cross as numbers.** These are the trivia side and `readMany`'s `wire`. `findAndRead` is removed, and `readMany` too if nothing calls it.
-7. **Query walks cross as numbers,** decoded once in TypeScript. An equal plan compiles once per engine. A plan handle is an index into its engine's table and claims no process id.
+7. **Query work is independent.** The file guard accounts for the active query transport. Query handles belong to one engine and are reused only while resident.
 8. **The batch's work is split before its threads start,** largest first and greedy least-loaded, so the threads share no cursor and the census doesn't rise. A batch worker's parse claims no process tree id.
 9. **The root check reads a stamped `rootKinds` fact** on `EngineIdentity`, emitted from the same `rootKindIds` that stamps `kind::ROOT_KINDS`.
 10. **New public names:** `FileWrite`, `SavesFile`, `SourcePath`, `isSourcePath`, `applyStyle`, `checkStyle`, `StyleResult`, `StyleRefusal`, the `threads` engine option, `LanguageAPI['fileType']` and `EngineIdentity.rootKinds`. A refusal is `{ reason, message }`.
