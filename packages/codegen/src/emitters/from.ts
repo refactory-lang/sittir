@@ -1452,7 +1452,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('  }');
 	if (resolvesScalars) emitScalarFallthrough(lines);
 	lines.push('  if (typeof v === "string") {');
-	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);');
+	lines.push('    const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);');
 	lines.push('    if (leaf !== undefined) return leaf as Admit<T>;');
 	lines.push(
 		'    if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);'
@@ -1704,9 +1704,12 @@ function emitResolverHelpers(
 	lines.push('  if (member !== undefined) throw new Error(`${where}: \'${member[0]}\' is an enum member, given by its kind id ${member[1]}`);');
 	lines.push('}');
 	lines.push('');
-	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined): AnyUntypedNode | number {');
+	lines.push('function _wordAt(v: string, word: (text: string) => AnyUntypedNode | number, refused: ReadonlyMap<string, string>, where: string | undefined, members?: () => readonly (readonly [string, number])[]): AnyUntypedNode | number {');
 	lines.push('  const reason = refused.get(v);');
-	lines.push("  if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);");
+	lines.push('  if (reason !== undefined) {');
+	lines.push('    _refuseMember(v, members, where);');
+	lines.push("    throw new Error(`${where}: '${v}' ${reason}`);");
+	lines.push('  }');
 	lines.push('  return word(v);');
 	lines.push('}');
 	lines.push('');
@@ -1716,7 +1719,7 @@ function emitResolverHelpers(
 	lines.push('    _refuseMember(v, members, where);');
 	lines.push('    throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);');
 	lines.push('  }');
-	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
+	lines.push('  return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where, members);');
 	lines.push('}');
 	lines.push('');
 	lines.push(`const _TEXT_KINDS_BY_RANK: readonly string[] = ${asciiJson(textChecks.map((check) => check.kind))};`);
@@ -1728,7 +1731,7 @@ function emitResolverHelpers(
 	for (const [kind, leaves] of envelopeTextLeaves) lines.push(`  ${asciiJson(kind)}: ${asciiJson(leaves)},`);
 	lines.push('};');
 	lines.push('');
-	lines.push('function _resolveBareText(v: string, kinds: readonly string[], refused?: ReadonlyMap<string, string>, where?: string): AnyUntypedNode | number | undefined {');
+	lines.push('function _resolveBareText(v: string, kinds: readonly string[], refused?: ReadonlyMap<string, string>, where?: string, members?: () => readonly (readonly [string, number])[]): AnyUntypedNode | number | undefined {');
 	lines.push('  for (const kind of _TEXT_KINDS_BY_RANK) {');
 	lines.push('    const direct = kinds.includes(kind);');
 	lines.push('    const envelope = direct ? undefined : kinds.find((k) => _ENVELOPE_TEXT_LEAVES[k]?.includes(kind) === true && _isFromKind(k));');
@@ -1736,7 +1739,7 @@ function emitResolverHelpers(
 	lines.push('    const entry = _leafRegistry[kind]!;');
 	lines.push('    if (!(entry.values !== undefined ? entry.values.includes(v) : entry.pattern?.test(v) === true)) continue;');
 	lines.push('    if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);');
-	lines.push('    return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);');
+	lines.push('    return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where, members);');
 	lines.push('  }');
 	lines.push('  return undefined;');
 	lines.push('}');

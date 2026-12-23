@@ -194,10 +194,14 @@ function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
 	refused: ReadonlyMap<string, string>,
-	where: string | undefined
+	where: string | undefined,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
-	if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
+	if (reason !== undefined) {
+		_refuseMember(v, members, where);
+		throw new Error(`${where}: '${v}' ${reason}`);
+	}
 	return word(v);
 }
 
@@ -213,7 +217,9 @@ function _buildGuardedText(
 		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
-	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
+	return refused === undefined || entry.word === undefined
+		? entry.factory(v)
+		: _wordAt(v, entry.word, refused, where, members);
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
@@ -266,7 +272,8 @@ function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const direct = kinds.includes(kind);
@@ -279,7 +286,7 @@ function _resolveBareText(
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
-			: _wordAt(v, entry.word, refused, where);
+			: _wordAt(v, entry.word, refused, where, members);
 	}
 	return undefined;
 }
@@ -855,7 +862,7 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
+		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
 		if (leaf !== undefined) return leaf as Admit<T>;
 		if (branchKinds.length === 0 && leafKinds.length === 1)
 			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
