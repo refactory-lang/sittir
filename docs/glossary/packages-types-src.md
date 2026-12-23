@@ -3392,9 +3392,21 @@ An array is left whole. It goes to a list kind, and that kind's own slot says wh
 
 The kinds a slot holds only in a narrower form than the kind's own. They are the ones `ExceptKinds` leaves out of a slot's bare arms: for any other kind the slot holds, a value taken through a bare arm is one the slot takes anyway. It is asked before the arms are made, so a grammar without folds does none of the work.
 
-### `packages/types/src/index.ts::ExceptUntaggedBags`
+### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
-The bare forms of a slot that holds several kinds, without the configs that have no tag. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. Text, numbers, arrays and nodes stay, because the resolver places those by what they are.
+The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+
+### `packages/types/src/index.ts::BareArray`
+
+Says that a slot of several kinds takes the arrays of one of them, the kind the grammar names its default. The types can't find that kind by themselves: a default is a fact of the slot, and an interface names only the kinds the slot holds. So the generator writes it, in `__looseHints__` and in the slot type of a list's arguments. It is a marker with one phantom field, and `WidenBareArrays` replaces it, so no value ever has it.
+
+### `packages/types/src/index.ts::WidenBareArrays`
+
+The arrays a slot takes for its default kind: what that kind's own bare slot takes, less everything that is no array. A list may hold lists of its own kind (java's `{ { 1 }, { 2 } }`), so the kind is entered again where the other bare forms stop at a kind they have been through. `MaxBareHops` ends it.
+
+### `packages/types/src/index.ts::HeldBareLoose`
+
+What the slot that a holder reaches bare through a kind takes, one hop further on. `BareArm` asks it for the kinds it has not been through, and `WidenBareArrays` for any.
 
 ### `packages/types/src/index.ts::OmittableKeys`
 

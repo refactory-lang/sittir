@@ -2002,11 +2002,6 @@ supplied by `emitSeparatedListFrom`.
  * `'list'` kind unconditionally gets an `'array'` entry regardless
  * of what that classifier would have returned for it.
  *
- * Each entry also carries `elementKind` (see `soleElementKindOf`) — the
- * kind a bare config object among those children resolves to. The
- * container kind is NOT that answer; using it nests a container inside
- * itself.
- *
  * @param nodeMap - The assembled node map.
  * @param kindEntries - Kind enum entries for TSKindId emission.
  * @returns Array of wrap-children descriptors.
@@ -2079,10 +2074,6 @@ supplied by `emitSeparatedListFrom`.
 // options-leading overload, not the rest tuple).
 ```
 
-`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`node-map.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
-
-`_wrapOptionalSoleKinds` names the direct wrapper kinds whose sole slot is optional. `_wrapArray` given an empty array for one of them builds the wrapper with no children rather than an empty inner elements node, which is the same optional-slot rule applied through the wrapper (`arguments: []` on a call).
-
 `_wrapItemKinds` names, for each kind that takes its items one by one (`'spread'`), the kinds one item may be. `_resolveOneBranch` reads it to check the tag of a config: at a slot that holds go's `expression_list`, a config tagged `binary_expression` is one item of the list and is wrapped as the item's node is. `_BARE_ACCEPTS` can't answer this. It leaves these kinds out on purpose, and `_resolveOne` picks an arm by it.
 
 #### spread and array kinds build through their coercer
@@ -2092,16 +2083,20 @@ from-coercer to that coercer, laundered through `(...args: unknown[]) =>
 unknown` the way the strict-factory array call already was, so children given
 as an array resolve through the kind's element slot exactly as a direct call
 would. A `'direct'` kind still takes `children[0]` into its strict factory.
-`_wrapArray` therefore carries no element resolution of its own: it recurses
-into a direct kind's list target and otherwise hands the array to
-`_wrapWithChildren`. One element resolver per kind, in its coercer.
+`_wrapArray` therefore carries no element resolution of its own: it hands the
+array of a direct kind to that kind's coercer, which reads it as its child's
+slot does, and any other to `_wrapWithChildren`. One element resolver per
+kind, in its coercer.
 
 A list builder called with one array takes that array for its items (`restItems`), so items that are one array can't be
 spread into its call: the nesting would be lost. `_wrapWithChildren` then passes the items as one array, which the
 builder unwraps once: java's `arrayInitializer([[1, 2]])` is `{ { 1 , 2 } }`.
 
-An array for a direct kind without a list inside is its one item, resolved as the item alone is. With more than one item
-`_wrapArray` throws, because the kind has nowhere to put the rest.
+An array for a direct kind without a list inside goes to a slot that takes one thing, and that slot refuses it, an array
+of one item too. The types refuse it as well.
+
+`_filled` stands around the value of a slot where an empty array is the slot left out (`shared.ts::emptyArrayIsAbsent`):
+the default list there needs an item, so building it from none would throw.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::collectCatalogKinds`
 
@@ -6741,6 +6736,14 @@ still requires a child factory surface (`classifyChildFactorySurface`), which
 a hoisted kind does not have today, so its `_wrapKindIds` entry is decided
 there, not by the hoisted flag here.
 
+### `packages/codegen/src/emitters/shared.ts::defaultArrayKind`
+
+The kind an array at the slot builds, where the slot's default (`bare-text.ts::defaultArmKindOf`) is a list, or a kind that hands an array to a list inside it. A slot without one refuses arrays. The loose types ask it to write `BareArray` for the slot, and the coercer goes by the same default, so both take an array at the same slots.
+
+### `packages/codegen/src/emitters/shared.ts::emptyArrayIsAbsent`
+
+Whether an empty array at the slot is the slot left out: it is optional, holds one thing, and its default list needs an item. Rust's `parameters([])` is `()`, as `parameters()` is. Where the default list may be empty, an empty array builds the empty list, which can differ from leaving the slot out: python's `body: []` is a block with no statements.
+
 ### `packages/codegen/src/emitters/shared.ts::classifyTemplateEmission`
 
 #### body
@@ -7406,10 +7409,7 @@ Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint`
 
 #### body
 
-```text
-// Same rule `canonicalSeparatedListField` applies: the repeated slot is
-// the element carrier, and a single-slot wrapper has only the one.
-```
+A kind with a repeated slot takes an array of what that slot holds. A kind with one child takes the arrays its child's slot takes (`shared.ts::defaultArrayKind`), and none where that slot has no default list.
 
 #### body
 
