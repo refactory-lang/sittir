@@ -381,6 +381,14 @@ fn a_comment_inside_a_node_that_has_no_slot_for_it_renders_as_its_source_in_both
 }
 
 #[test]
+fn an_error_inside_a_token_of_one_piece_renders_as_its_source_in_both_storages() {
+    let csharp = Renders { grammar: sittir_csharp::CsharpGrammar, options: sittir_csharp::render::options::defaults, native: sittir_csharp::render::render_node_parts };
+    for source in ["[field $: A]\nclass A { }\n", "class A<T> where T : class $ ? { }\n"] {
+        renders_alike_and_as_its_source("csharp", &csharp, source);
+    }
+}
+
+#[test]
 fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment_while_a_write_of_it_is_refused() {
     use sittir_core::nodes::Nodes;
     use sittir_core::trivia_table::TriviaSide::{Inner, Leading};
