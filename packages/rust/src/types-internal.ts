@@ -43,6 +43,7 @@ import type {
 	TryBlock,
 	Block,
 	Metavariable,
+	QualifiedIdentifier,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -152,6 +153,8 @@ export namespace Condition {
 
 export type ScopedIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
+	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| Metavariable
@@ -166,6 +169,8 @@ export type ScopedIdentifier = {
 
 export type ScopedTypeIdentifierInExpressionPosition = {
 	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
+	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| Metavariable
@@ -180,6 +185,8 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 
 export type ScopedTypeIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
+	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| Metavariable

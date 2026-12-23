@@ -1,7 +1,10 @@
 import type { TriviaSetter } from './core-types.ts';
+import type { DraftNode } from './draft-surface.ts';
 import type { NonEmptyArray, NonEmptyArgs, RefuseNumeric, TwoOrMoreArray, TwoOrMoreArgs } from './index.ts';
 import type { KeysOfUnion } from 'type-fest';
 import type { IsExactly, NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { BranchHint, BranchNames, BranchOf, ClearedBy, FlagsHintOf, FlatHint, FlatKeyNames, FlatOf, FlatSeatSlots, HintsOf, IntersectionOf, IsBroadNumber, ListSlotHint, ListSlotsOf, ListViewHint, ListViewOf, Remap, SlotConfig, SlotFlagsHintOf, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
+export type { BranchHint, FlagsHintOf, FlatHint, ListSlotHint, ListViewHint, ListViewOf, Remap, SlotFlagsHintOf, SlotHint, SlotHintsOf } from './slot-hints.ts';
 
 /** The member a parsed object holds its `TreeToken` under. Type-only: no value of it is exported. */
 export declare const TreeMember: unique symbol;
@@ -71,36 +74,6 @@ export interface LeafLiteral<Kind extends number = number, Text extends string =
 	toString(): string;
 }
 
-export interface SlotHint<Input, Optional extends boolean = false, Rest extends boolean = false, Config = never> {
-	readonly input: Input;
-	readonly optional: Optional;
-	readonly rest: Rest;
-	readonly config: Config;
-}
-export interface ListViewHint<Element, Options extends object> {
-	readonly element: Element;
-	readonly options: Options;
-}
-export interface ListSlotHint<Args extends readonly unknown[]> {
-	readonly args: Args;
-}
-export interface FlatHint<
-	Slot extends string,
-	Group,
-	Keys extends { readonly [Name: string]: string },
-	Optional extends boolean
-> {
-	readonly slot: Slot;
-	readonly group: Group;
-	readonly keys: Keys;
-	readonly optional: Optional;
-}
-export interface BranchHint<Names extends string, Required extends string, Needed extends string> {
-	readonly names: Names;
-	readonly required: Required;
-	readonly needed: Needed;
-}
-type IsBroadNumber<X> = (<Y>() => Y extends number ? 1 : 2) extends <Y>() => Y extends X ? 1 : 2 ? true : false;
 export type NarrowTo<T, D extends number> = T extends number
 	? Extract<T, D>
 	: T extends { readonly $type: infer Id }
@@ -112,32 +85,7 @@ export type NarrowTo<T, D extends number> = T extends number
 					? T & { readonly $type: D }
 					: never
 		: never;
-export type Remap<T, K extends PropertyKey> = { [P in keyof T as P extends K ? never : P]: T[P] };
 
-type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNullable<H> : never;
-/** The vocabulary flags a node type's kind declares (its `__flags__`), or `never` for a kind with none. */
-export type FlagsHintOf<Self> = Self extends { readonly __flags__?: infer F } ? NonNullable<F> : never;
-/** The vocabulary flags a slot test can read on each of a node type's slots (its `__slotFlags__`), by slot accessor. */
-export type SlotFlagsHintOf<Self> = Self extends { readonly __slotFlags__?: infer F } ? NonNullable<F> : never;
-export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears'>;
-type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
-type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
-type FlatOf<Self> = HintsOf<Self> extends { readonly $flat: infer F } ? F : never;
-type BranchOf<Self> = HintsOf<Self> extends { readonly $branch: infer B } ? B : never;
-type BranchNames<B> = B extends BranchHint<infer Names, string, string> ? Names : never;
-type FlatNames<F> = F extends FlatHint<string, unknown, infer Keys, boolean> ? keyof Keys & string : never;
-type FlatSeatSlots<F> = F extends FlatHint<infer S, unknown, { readonly [Name: string]: string }, boolean> ? S : never;
-type FlatKeyNames<Self> = FlatNames<FlatOf<Self>>;
-export type ListViewOf<Self> = HintsOf<Self> extends { readonly $listView: infer L } ? L : never;
-type ListSlotsOf<Self> = HintsOf<Self> extends { readonly $listSlots: infer L } ? L : {};
-type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
-type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
-type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
-type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
-	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, boolean, infer C> ? C : never;
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
 type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
@@ -343,7 +291,9 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 		? 'an untyped node has no language'
 		: V extends NodeMarker
 			? WordRefusals<V, Declared, Path>
-			: OpenedRefusals<V, Declared, Signed, Depth, Path>
+			: V extends DraftNode
+				? PartRefusals<V, Declared, Path>
+				: OpenedRefusals<V, Declared, Signed, Depth, Path>
 	: V extends string | number | bigint | boolean
 		? NegativeRefusals<V, Declared, Signed, Path> | TextRefusals<V, Declared, Path>
 		: V extends object
@@ -351,6 +301,12 @@ type MemberRefusals<V, Declared, Signed extends boolean, Depth extends readonly 
 				? never
 				: OpenedRefusals<V, Declared, Signed, Depth, Path>
 			: NegativeRefusals<V, Declared, Signed, Path>;
+
+type PartRefusals<V, Declared, Path extends string> = V extends Extract<Declared, DraftNode>
+	? never
+	: Path extends ''
+		? 'a part of a draft goes only to the build of its own callback'
+		: `a part of a draft goes only to the build of its own callback: ${Path}`;
 
 declare const refusedWords: unique symbol;
 declare const shadowedTexts: unique symbol;
@@ -536,6 +492,7 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  *   build one.
  * @returns `unknown` when `V` holds nothing refused, otherwise `{ readonly refused: … }`, which no argument carries,
  *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
+ *   `a part of a draft goes only to the build of its own callback: <path>`,
  *   `a negative number is a unary minus applied to a positive literal: <path>`,
  *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}
  *   holds, or `an input nested too deep to check: <path>`.
@@ -755,13 +712,13 @@ type ResolveInput<V, ByBound> =
 				: R
 		: never;
 type BoundFormOf<Self, ByBound> = Self extends { readonly $type: infer T } ? (T extends keyof ByBound ? ByBound[T] : Self) : Self;
-type DraftTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
+type EditedTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
 export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | ClearedBy<Self, K> | '$with' | '$trivia' | '$query' | '$snapshot'> & {
 	[P in K]: () => ResolveInput<V, ByBound>;
 } & {
 	readonly [P in ClearedBy<Self, K>]: () => undefined;
 } & {
-	readonly $trivia: DraftTrivia<Self, ByBound>;
+	readonly $trivia: EditedTrivia<Self, ByBound>;
 	readonly $with: WithOf<WithSlot<Self, K, V, ByBound>, ByBound>;
 };
 
@@ -868,8 +825,6 @@ type FlatShape<Surface, N, H, F, ByChild> =
 					: PresentMembers<Surface, N, H, F, ByChild>)
 		: never;
 
-type IntersectionOf<U> = (U extends unknown ? (u: U) => void : never) extends (i: infer I) => void ? I : never;
-
 type ShapesOf<Surface, N, H, Of, ByChild> = [Of] extends [never]
 	? {}
 	: IntersectionOf<Of extends unknown ? { readonly shape: FlatShape<Surface, N, H, Of, ByChild> } : never> extends {
@@ -931,7 +886,7 @@ export type BranchShapesOf<Surface, N, ByChild> = [BranchOf<N>] extends [never]
 type SurfaceOf<N, ByChild, S = Storage<N>> = S &
 	Accessors<N, ByChild> &
 	ListPart<N, ByChild> &
-	Pick<N, Extract<keyof N, '__refusedWords__'>> & {
+	Pick<N, Extract<keyof N, '__refusedWords__' | '__slotNames__' | '__draftSlots__'>> & {
 		readonly __slotHints__?: HintsOf<N>;
 		readonly __flags__?: FlagsHintOf<N>;
 		readonly __slotFlags__?: SlotFlagsHintOf<N>;

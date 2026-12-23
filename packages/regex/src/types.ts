@@ -21,6 +21,8 @@ import type {
 	TriviaSetter,
 	GrammarInnerTrivia,
 	SlotHint,
+	DraftRead,
+	DraftWrite,
 	BoundOf,
 	ParsedOf,
 	Admit,
@@ -546,6 +548,7 @@ export interface Pattern {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.Alternation | T.Term>;
 	};
+	readonly __draftSlots__?: DraftSlots<Pattern>;
 	readonly content: () => Alternation | Term;
 }
 
@@ -558,6 +561,7 @@ export interface Alternation {
 	readonly __slotHints__?: {
 		readonly terms: SlotHint<TwoOrMoreArray<T.Term | null>, false, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Alternation>;
 	readonly terms: () => TwoOrMoreArray<Term | null>;
 }
 
@@ -570,6 +574,7 @@ export interface Term {
 	readonly __slotHints__?: {
 		readonly termGroups: SlotHint<NonEmptyArray<T.TermGroup>, false, true, T.TermGroup.Config>;
 	};
+	readonly __draftSlots__?: DraftSlots<Term>;
 	readonly termGroups: () => NonEmptyArray<TermGroup>;
 }
 
@@ -582,6 +587,7 @@ export interface LookaroundAssertion {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.LookaheadAssertion | T.LookbehindAssertion>;
 	};
+	readonly __draftSlots__?: DraftSlots<LookaroundAssertion>;
 	readonly content: () => LookaheadAssertion | LookbehindAssertion;
 }
 
@@ -607,6 +613,7 @@ export interface LookaheadAssertion {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookaheadAssertion.Config>['pattern']>;
 	};
+	readonly __draftSlots__?: DraftSlots<LookaheadAssertion>;
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
 }
@@ -633,6 +640,7 @@ export interface LookbehindAssertion {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookbehindAssertion.Config>['pattern']>;
 	};
+	readonly __draftSlots__?: DraftSlots<LookbehindAssertion>;
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
 }
@@ -680,6 +688,7 @@ export interface CharacterClass {
 		>;
 		readonly trailing: SlotHint<NonNullable<T.CharacterClass.Config>['trailing'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClass>;
 	readonly negation: () => boolean;
 	readonly leading: () => boolean;
 	readonly classAtoms: () => readonly (
@@ -703,6 +712,7 @@ export interface PosixCharacterClass {
 	readonly __slotHints__?: {
 		readonly posixClassName: SlotHint<T.PosixClassName>;
 	};
+	readonly __draftSlots__?: DraftSlots<PosixCharacterClass>;
 	readonly posixClassName: () => PosixClassName;
 }
 
@@ -722,6 +732,7 @@ export interface ClassRange {
 		readonly start: SlotHint<NonNullable<T.ClassRange.Config>['start']>;
 		readonly end: SlotHint<NonNullable<T.ClassRange.Config>['end']>;
 	};
+	readonly __draftSlots__?: DraftSlots<ClassRange>;
 	readonly start: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
 	readonly end: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
 }
@@ -744,6 +755,7 @@ export interface AnonymousCapturingGroup {
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
 	};
+	readonly __draftSlots__?: DraftSlots<AnonymousCapturingGroup>;
 	readonly pattern: () => Alternation | Term;
 }
 
@@ -772,6 +784,7 @@ export interface NamedCapturingGroup {
 		readonly groupName: SlotHint<T.GroupName>;
 		readonly pattern: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['pattern']>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedCapturingGroup>;
 	readonly operator: () => TSKindId.LparenQmarkLt | TSKindId.LparenQmarkPLt;
 	readonly groupName: () => GroupName;
 	readonly pattern: () => Alternation | Term;
@@ -795,6 +808,7 @@ export interface NonCapturingGroup {
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
 	};
+	readonly __draftSlots__?: DraftSlots<NonCapturingGroup>;
 	readonly pattern: () => Alternation | Term;
 }
 
@@ -810,6 +824,7 @@ export interface ZeroOrMore {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.ZeroOrMore.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<ZeroOrMore>;
 	readonly lazy: () => boolean;
 }
 
@@ -825,6 +840,7 @@ export interface OneOrMore {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.OneOrMore.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<OneOrMore>;
 	readonly lazy: () => boolean;
 }
 
@@ -840,6 +856,7 @@ export interface Optional {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.Optional.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Optional>;
 	readonly lazy: () => boolean;
 }
 
@@ -858,6 +875,7 @@ export interface CountQuantifier {
 		readonly content: SlotHint<T.CountQuantifierArm | T.DecimalDigits>;
 		readonly lazy: SlotHint<NonNullable<T.CountQuantifier.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifier>;
 	readonly content: () => CountQuantifierArm | DecimalDigits;
 	readonly lazy: () => boolean;
 }
@@ -871,6 +889,7 @@ export interface BackreferenceEscape {
 	readonly __slotHints__?: {
 		readonly groupName: SlotHint<T.GroupName>;
 	};
+	readonly __draftSlots__?: DraftSlots<BackreferenceEscape>;
 	readonly groupName: () => GroupName;
 }
 
@@ -883,6 +902,7 @@ export interface NamedGroupBackreference {
 	readonly __slotHints__?: {
 		readonly groupName: SlotHint<T.GroupName>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedGroupBackreference>;
 	readonly groupName: () => GroupName;
 }
 
@@ -895,6 +915,7 @@ export interface CharacterClassEscape {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>;
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClassEscape>;
 	readonly content: () => CharacterClassEscapeText1 | CharacterClassEscapeArm | UnicodeCharacterEscape;
 }
 
@@ -910,6 +931,7 @@ export interface UnicodePropertyValueExpression {
 		readonly unicodePropertyValueExpressionGroup: SlotHint<T.UnicodePropertyValueExpressionGroup, true>;
 		readonly unicodePropertyValue: SlotHint<T.UnicodePropertyValue>;
 	};
+	readonly __draftSlots__?: DraftSlots<UnicodePropertyValueExpression>;
 	readonly unicodePropertyValueExpressionGroup: () => UnicodePropertyValueExpressionGroup | undefined;
 	readonly unicodePropertyValue: () => UnicodePropertyValue;
 }
@@ -923,6 +945,7 @@ export interface IdentityEscape {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 	};
+	readonly __draftSlots__?: DraftSlots<IdentityEscape>;
 	readonly content: () => string;
 }
 
@@ -985,6 +1008,7 @@ export interface TermGroup {
 		readonly content: SlotHint<NonNullable<T.TermGroup.Config>['content']>;
 		readonly quantifier: SlotHint<T.ZeroOrMore | T.OneOrMore | T.Optional | T.CountQuantifier, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<TermGroup>;
 	readonly content: () =>
 		| TSKindId.StartAssertion
 		| TSKindId.EndAssertion
@@ -1018,6 +1042,7 @@ export interface CountQuantifierGroup {
 	readonly __slotHints__?: {
 		readonly decimalDigits: SlotHint<T.DecimalDigits, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifierGroup>;
 	readonly decimalDigits: () => DecimalDigits | undefined;
 }
 
@@ -1033,6 +1058,7 @@ export interface CountQuantifierArm {
 		readonly decimalDigits: SlotHint<T.DecimalDigits>;
 		readonly countQuantifierGroup: SlotHint<T.CountQuantifierGroup, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifierArm>;
 	readonly decimalDigits: () => DecimalDigits;
 	readonly countQuantifierGroup: () => CountQuantifierGroup | undefined;
 }
@@ -1049,6 +1075,7 @@ export interface CharacterClassEscapeArm {
 		readonly characterClassEscapeText2: SlotHint<T.CharacterClassEscapeText2>;
 		readonly unicodePropertyValueExpression: SlotHint<T.UnicodePropertyValueExpression>;
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClassEscapeArm>;
 	readonly characterClassEscapeText2: () => CharacterClassEscapeText2;
 	readonly unicodePropertyValueExpression: () => UnicodePropertyValueExpression;
 }
@@ -1062,6 +1089,7 @@ export interface UnicodePropertyValueExpressionGroup {
 	readonly __slotHints__?: {
 		readonly unicodePropertyName: SlotHint<T.UnicodePropertyName>;
 	};
+	readonly __draftSlots__?: DraftSlots<UnicodePropertyValueExpressionGroup>;
 	readonly unicodePropertyName: () => UnicodePropertyName;
 }
 
@@ -1086,6 +1114,7 @@ export interface InlineFlagsGroupEnable {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupEnable.Config>['pattern'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupEnable>;
 	readonly enabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
 }
@@ -1114,6 +1143,7 @@ export interface InlineFlagsGroupToggle {
 		readonly disabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupToggle.Config>['pattern'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupToggle>;
 	readonly enabled: () => Flags;
 	readonly disabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
@@ -1140,6 +1170,7 @@ export interface InlineFlagsGroupDisable {
 		readonly disabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupDisable.Config>['pattern'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupDisable>;
 	readonly disabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
 }
@@ -3372,3 +3403,103 @@ export type NodeMethodsOf = NodeMethods & HoldsTrivia<RegexTypeMap['trivia']>;
 export type TriviaSetterOf<Self> = TriviaSetter<Self, RegexTypeMap['trivia']>;
 
 export type InnerTrivia<N> = GrammarInnerTrivia<N, RegexTypeMap['trivia']>;
+
+export interface DraftSlots<N> {
+	readonly $trivia: RegexTypeMap['trivia'];
+	readonly characterClassEscapeText2: {
+		get characterClassEscapeText2(): DraftRead<N, 'characterClassEscapeText2'>;
+		set characterClassEscapeText2(value: DraftWrite<N, 'characterClassEscapeText2'>);
+	};
+	readonly classAtoms: {
+		get classAtoms(): DraftRead<N, 'classAtoms'>;
+		set classAtoms(value: DraftWrite<N, 'classAtoms'>);
+	};
+	readonly content: {
+		get content(): DraftRead<N, 'content'>;
+		set content(value: DraftWrite<N, 'content'>);
+	};
+	readonly countQuantifierGroup: {
+		get countQuantifierGroup(): DraftRead<N, 'countQuantifierGroup'>;
+		set countQuantifierGroup(value: DraftWrite<N, 'countQuantifierGroup'>);
+	};
+	readonly decimalDigits: {
+		get decimalDigits(): DraftRead<N, 'decimalDigits'>;
+		set decimalDigits(value: DraftWrite<N, 'decimalDigits'>);
+	};
+	readonly disabled: {
+		get disabled(): DraftRead<N, 'disabled'>;
+		set disabled(value: DraftWrite<N, 'disabled'>);
+	};
+	readonly enabled: {
+		get enabled(): DraftRead<N, 'enabled'>;
+		set enabled(value: DraftWrite<N, 'enabled'>);
+	};
+	readonly end: {
+		get end(): DraftRead<N, 'end'>;
+		set end(value: DraftWrite<N, 'end'>);
+	};
+	readonly groupName: {
+		get groupName(): DraftRead<N, 'groupName'>;
+		set groupName(value: DraftWrite<N, 'groupName'>);
+	};
+	readonly lazy: {
+		get lazy(): DraftRead<N, 'lazy'>;
+		set lazy(value: DraftWrite<N, 'lazy'>);
+	};
+	readonly leading: {
+		get leading(): DraftRead<N, 'leading'>;
+		set leading(value: DraftWrite<N, 'leading'>);
+	};
+	readonly negation: {
+		get negation(): DraftRead<N, 'negation'>;
+		set negation(value: DraftWrite<N, 'negation'>);
+	};
+	readonly operator: {
+		get operator(): DraftRead<N, 'operator'>;
+		set operator(value: DraftWrite<N, 'operator'>);
+	};
+	readonly pattern: {
+		get pattern(): DraftRead<N, 'pattern'>;
+		set pattern(value: DraftWrite<N, 'pattern'>);
+	};
+	readonly posixClassName: {
+		get posixClassName(): DraftRead<N, 'posixClassName'>;
+		set posixClassName(value: DraftWrite<N, 'posixClassName'>);
+	};
+	readonly quantifier: {
+		get quantifier(): DraftRead<N, 'quantifier'>;
+		set quantifier(value: DraftWrite<N, 'quantifier'>);
+	};
+	readonly start: {
+		get start(): DraftRead<N, 'start'>;
+		set start(value: DraftWrite<N, 'start'>);
+	};
+	readonly termGroups: {
+		get termGroups(): DraftRead<N, 'termGroups'>;
+		set termGroups(value: DraftWrite<N, 'termGroups'>);
+	};
+	readonly terms: {
+		get terms(): DraftRead<N, 'terms'>;
+		set terms(value: DraftWrite<N, 'terms'>);
+	};
+	readonly trailing: {
+		get trailing(): DraftRead<N, 'trailing'>;
+		set trailing(value: DraftWrite<N, 'trailing'>);
+	};
+	readonly unicodePropertyName: {
+		get unicodePropertyName(): DraftRead<N, 'unicodePropertyName'>;
+		set unicodePropertyName(value: DraftWrite<N, 'unicodePropertyName'>);
+	};
+	readonly unicodePropertyValue: {
+		get unicodePropertyValue(): DraftRead<N, 'unicodePropertyValue'>;
+		set unicodePropertyValue(value: DraftWrite<N, 'unicodePropertyValue'>);
+	};
+	readonly unicodePropertyValueExpression: {
+		get unicodePropertyValueExpression(): DraftRead<N, 'unicodePropertyValueExpression'>;
+		set unicodePropertyValueExpression(value: DraftWrite<N, 'unicodePropertyValueExpression'>);
+	};
+	readonly unicodePropertyValueExpressionGroup: {
+		get unicodePropertyValueExpressionGroup(): DraftRead<N, 'unicodePropertyValueExpressionGroup'>;
+		set unicodePropertyValueExpressionGroup(value: DraftWrite<N, 'unicodePropertyValueExpressionGroup'>);
+	};
+}

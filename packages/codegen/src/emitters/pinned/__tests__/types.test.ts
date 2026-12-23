@@ -142,6 +142,25 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the types modules through the 
 		);
 	});
 
+	it('writes a member that gives one type and takes another as a getter and a setter, in an interface with type parameters', async () => {
+		const slots: InterfaceItem = {
+			kind: 'interface',
+			name: 'Slots',
+			exported: true,
+			typeParameters: [{ name: 'N', constraint: typeIdentifier('Base') }, { name: 'K' }],
+			extends: [typeIdentifier('Named')],
+			members: [
+				{ name: 'plain', readonly: true, type: typeIdentifier('A') },
+				{ name: 'x', type: genericType('Read', typeIdentifier('N')), write: unionType([genericType('Write', typeIdentifier('N')), predefinedType('undefined')]) },
+				{ name: 'nested', readonly: true, type: objectType([{ name: propertyName('a-b'), type: typeIdentifier('A'), write: typeIdentifier('B') }]) }
+			]
+		};
+		expect(await written('src/types.ts', { items: [slots] })).toBe(
+			"export interface Slots<N extends Base, K> extends Named {\n\treadonly plain: A;\n\tget x(): Read<N>;\n\tset x(value: Write<N> | undefined);\n\treadonly nested: {\n\t\tget 'a-b'(): A;\n\t\tset 'a-b'(value: B);\n\t};\n}\n"
+		);
+		expect(printItem(slots)).toBe('export interface Slots<N extends Base, K> extends Named {\n  readonly plain: A;\n  get x(): Read<N>;\n  set x(value: Write<N> | undefined);\n  readonly nested: {\n    get "a-b"(): A;\n    set "a-b"(value: B);\n  };\n}');
+	});
+
 	it('writes heritage clauses, interfaces and namespaces nested in a namespace, and doc comments', async () => {
 		const input: TypesEmitInput = {
 			items: [

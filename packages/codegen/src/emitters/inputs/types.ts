@@ -44,6 +44,7 @@ export interface InterfaceItem {
 	readonly kind: 'interface';
 	readonly name: string;
 	readonly exported: boolean;
+	readonly typeParameters?: readonly TypeParameter[];
 	readonly extends?: readonly TypeExpression[];
 	readonly members: readonly PropertySignature[];
 	readonly verbatimMembers?: readonly string[];

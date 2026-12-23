@@ -1,6 +1,6 @@
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import { needsOperandParentheses } from '../type-expression.ts';
-import { stringOf, type B, type TypeArgument } from './code.ts';
+import { stringOf, type B, type Built, type TypeArgument } from './code.ts';
 
 export type OperandPosition = 'element' | 'union' | 'intersection';
 
@@ -34,13 +34,25 @@ const qualifiedNameOf = (t: B, qualifier: string, name: string): ReturnType<B['q
 	return t.qualifiedIdentifier({ qualifier: dot === -1 ? qualifier : qualifiedNameOf(t, qualifier.slice(0, dot), qualifier.slice(dot + 1)), name });
 };
 
-export const signatureOf = (t: B, member: PropertySignature, verbatim?: VerbatimTypes) =>
-	t.propertySignature({
-		...(member.readonly === true ? { readonly: true as const } : {}),
-		name: propertyNameOf(t, member.name),
-		...(member.optional === true ? { optional: true as const } : {}),
-		type: t.typeAnnotation(typeNodeOf(t, member.type, verbatim))
-	});
+type Signature = Built<B['propertySignature']> | Built<B['methodSignature']['getter']> | Built<B['methodSignature']['setter']>;
+
+export const signaturesOf = (t: B, member: PropertySignature, verbatim?: VerbatimTypes): readonly Signature[] => {
+	const annotated = (type: TypeExpression) => t.typeAnnotation(typeNodeOf(t, type, verbatim));
+	if (member.write !== undefined) {
+		return [
+			t.methodSignature.getter({ name: propertyNameOf(t, member.name), type: annotated(member.type) }),
+			t.methodSignature.setter({ name: propertyNameOf(t, member.name), parameter: t.setterParameter({ pattern: 'value', type: annotated(member.write) }) })
+		];
+	}
+	return [
+		t.propertySignature({
+			...(member.readonly === true ? { readonly: true as const } : {}),
+			name: propertyNameOf(t, member.name),
+			...(member.optional === true ? { optional: true as const } : {}),
+			type: annotated(member.type)
+		})
+	];
+};
 
 export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes): TypeArgument {
 	switch (type.kind) {
@@ -85,6 +97,6 @@ export function typeNodeOf(t: B, type: TypeExpression, verbatim?: VerbatimTypes)
 		case 'keyofType':
 			return t.indexTypeQuery(operandOf(t, type.type, 'element', verbatim));
 		case 'objectType':
-			return t.objectType({ opening: '{', members: type.members.map((member) => signatureOf(t, member, verbatim)), closing: '}' });
+			return t.objectType({ opening: '{', members: type.members.flatMap((member) => signaturesOf(t, member, verbatim)), closing: '}' });
 	}
 }

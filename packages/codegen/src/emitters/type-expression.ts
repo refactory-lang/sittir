@@ -67,6 +67,13 @@ export const propertyName = (key: string): PropertyName => (isIdentifierKey(key)
 
 export const stringUnionType = (values: readonly string[]): TypeExpression => unionType(values.map((value) => literalType(value)));
 
+export function printSignatures(member: PropertySignature): readonly string[] {
+	const name = printPropertyName(member.name);
+	const read = printTypeExpression(member.type);
+	if (member.write !== undefined) return [`get ${name}(): ${read}`, `set ${name}(value: ${printTypeExpression(member.write)})`];
+	return [`${member.readonly === true ? 'readonly ' : ''}${name}${member.optional === true ? '?' : ''}: ${read}`];
+}
+
 export const printPropertyName = (name: PropertyName): string => (typeof name === 'string' ? name : name.kind === 'stringPropertyName' ? asciiJson(name.value) : `[${printTypeExpression(name.key)}]`);
 
 export function computedPropertyName(key: TypeExpression): PropertyName {
@@ -102,7 +109,7 @@ export function childTypes(type: TypeExpression): readonly TypeExpression[] {
 		case 'intersectionType':
 			return type.members;
 		case 'objectType':
-			return type.members.flatMap((member) => (typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key, member.type] : [member.type]));
+			return type.members.flatMap((member) => [...(typeof member.name === 'object' && member.name.kind === 'computedPropertyName' ? [member.name.key] : []), member.type, ...(member.write === undefined ? [] : [member.write])]);
 		case 'predefinedType':
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
@@ -180,6 +187,6 @@ export function printTypeExpression(type: TypeExpression): string {
 		case 'readonlyType':
 			return type.type.kind === 'arrayType' ? `readonly (${printTypeExpression(type.type.element)})[]` : `readonly ${printTypeExpression(type.type)}`;
 		case 'objectType':
-			return type.members.length === 0 ? '{}' : `{ ${type.members.map((member) => `${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: ${printTypeExpression(member.type)}`).join('; ')} }`;
+			return type.members.length === 0 ? '{}' : `{ ${type.members.flatMap(printSignatures).join('; ')} }`;
 	}
 }

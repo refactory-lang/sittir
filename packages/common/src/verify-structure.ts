@@ -143,14 +143,21 @@ export function checkFilled(node: Readonly<Record<string, unknown>>, row: Struct
 	}
 }
 
+export function checkTexts(node: Readonly<Record<string, unknown>>, row: StructureRow): void {
+	for (const [storage, label, expected] of row.nodeOnly ?? []) rejectBareText(node[storage], label, expected);
+	for (const [storage, label] of row.booleans ?? []) rejectBareText(node[storage], label, 'a boolean');
+	for (const [storage, label] of row.kindIds ?? []) rejectBareText(node[storage], label, 'a kind id');
+}
+
 export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
 	checkFilled(node, row);
 	for (const [storage, label] of row.single ?? []) {
 		if (Array.isArray(node[storage])) throw new Error(`${label}: holds one value, not a list`);
 	}
 	for (const [storage, label, rest, last] of row.final ?? []) checkFinal(node[storage], label, rest, last, membership);
+	checkTexts(node, row);
 	for (const [storage, label, expected, kinds] of row.nodeOnly ?? []) {
-		const value = rejectNonNode(rejectBareText(node[storage], label, expected), label, expected);
+		const value = rejectNonNode(node[storage], label, expected);
 		if (kinds !== undefined) rejectForeignKind(value, label, expected, kinds, membership);
 	}
 	for (const [storage, label, fold, held] of row.folds ?? []) {
@@ -160,10 +167,10 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 		}
 	}
 	for (const [storage, label] of row.booleans ?? []) {
-		requireScalar(rejectBareText(node[storage], label, 'a boolean'), label, 'a boolean', (value) => typeof value === 'boolean');
+		requireScalar(node[storage], label, 'a boolean', (value) => typeof value === 'boolean');
 	}
 	for (const [storage, label, kinds] of row.kindIds ?? []) {
-		requireScalar(rejectBareText(node[storage], label, 'a kind id'), label, `a kind id of ${kinds.join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value));
+		requireScalar(node[storage], label, `a kind id of ${kinds.join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value));
 	}
 	for (const [storage, label, texts] of row.texts ?? []) {
 		requireScalar(node[storage], label, `one of ${texts.map((text) => `'${text}'`).join(' / ')}`, (value) => typeof value === 'string' && texts.includes(value));

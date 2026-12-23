@@ -1,6 +1,8 @@
 // A list view sizes its index from the stored element array, and iterates the
 // items read through the element accessor. Over every list view of every parsed
 // corpus entry, the two agree: the same length and the same item at each index.
+// Where a list's items stand in a wrapper that only holds them, a node that
+// owns the list gives what they hold, as its own accessor does.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
@@ -63,4 +65,28 @@ describe('a list view indexes exactly the items it iterates', () => {
 			if (['rust', 'python', 'typescript'].includes(grammar)) expect(views).toBeGreaterThan(0);
 		}, 120_000);
 	}
+});
+
+const OWNERS = [
+	['python', 'with (a, b as c): pass\n', 'WithClauseParen', 'withItems', ['Identifier', 'AsPattern']],
+	['python', 'match x:\n    case [1, a]:\n        pass\n', 'CaseListPattern', 'elements', ['SimplePattern', 'SimplePattern']],
+	['python', 'match x:\n    case (1, a):\n        pass\n', 'CaseTuplePattern', 'elements', ['SimplePattern', 'SimplePattern']],
+	['python', 'x: list[int, str] = 1\n', 'TypeParameter', 'types', ['Identifier', 'Identifier']],
+	['java', 'class A { void f() { try (r; var t = u()) { } } }', 'ResourceSpecification', 'resources', ['Identifier', 'ResourceArm']],
+	['csharp', 'var y = [1, ..z];', 'CollectionExpression', 'collectionElements', ['ExpressionElement', 'SpreadElement']]
+] as const;
+
+describe.each(['object', 'arena'] as const)('a node that owns a list of wrapped items, in %s storage', (nodeStorage) => {
+	it.each(OWNERS)('gives what they hold: %s %j as a %s', async (grammar, source, kind, accessor, held) => {
+		const language = await languageByName(grammar);
+		const kinds = language.kinds as unknown as Readonly<Record<string, number>>;
+		using engine = await createEngine(language, { nodeStorage });
+		const { $descendants } = engine.parse(source).$query() as unknown as { readonly $descendants: { ofType(kind: number): Iterable<Node> } };
+		const [owner] = [...$descendants.ofType(kinds[kind]!)] as [Node];
+		const items = [...(owner as unknown as Iterable<Node>)];
+		expect(items.map((item) => Object.keys(kinds).find((name) => kinds[name] === item.$type))).toEqual(held);
+		const given = [...(owner[accessor] as () => Iterable<Node>).call(owner)];
+		expect(items).toHaveLength(given.length);
+		items.forEach((item, at) => expect(item).toBe(given[at]));
+	});
 });

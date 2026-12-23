@@ -9,6 +9,7 @@ import { ObjectNode, RecordNode } from '../src/stored-node.ts';
 import { openDraft } from '../src/create-engine.ts';
 import { Delimiter } from '../src/delimiter.ts';
 import { DraftSession } from '../src/draft.ts';
+import { seatHolds } from '../src/language.ts';
 import { DraftEdit, updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -42,18 +43,20 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	let jv: Engine<JavaAPI>;
 	let cs: Engine<CsharpAPI>;
 	let strict: Engine<TypescriptAPI, 'strict'>;
+	let strictRust: Engine<RustAPI, 'strict'>;
 	beforeAll(async () => {
-		[engine, other, py, ts, jv, cs, strict] = await Promise.all([
+		[engine, other, py, ts, jv, cs, strict, strictRust] = await Promise.all([
 			rust.createEngine({ nodeStorage }),
 			rust.createEngine({ nodeStorage }),
 			python.createEngine({ nodeStorage }),
 			typescript.createEngine({ nodeStorage }),
 			java.createEngine({ nodeStorage }),
 			csharp.createEngine({ nodeStorage }),
-			typescript.createEngine({ nodeStorage, api: 'strict' })
+			typescript.createEngine({ nodeStorage, api: 'strict' }),
+			rust.createEngine({ nodeStorage, api: 'strict' })
 		]);
 	});
-	afterAll(() => [engine, other, py, ts, jv, cs, strict].forEach((made) => made.dispose()));
+	afterAll(() => [engine, other, py, ts, jv, cs, strict, strictRust].forEach((made) => made.dispose()));
 
 	const text = (node: unknown): string => String(engine.render(node as never));
 	const readIn = (reading: { parse(source: string): unknown }, source: string, pick: (statement: any) => any = (statement) => statement): any => {
@@ -398,6 +401,93 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		expect(String(ts.render(edit(node(), (draft) => void (draft.name = ts.build.identifier('class')))))).toBe('function class() {}\n');
 	});
 
+	describe('of an engine with the strict builders', () => {
+		const source = 'fn f(a: i32) { g(1); }';
+		const strictFn = (): any => readIn(strictRust, source);
+		const refusing = (callback: Callback): (() => unknown) => () => edit(strictFn(), callback);
+
+		const refused: readonly (readonly [label: string, expected: string, edit: Callback])[] = [
+			['Parameter.name', 'a built PatternNoTopAlt', (d, b) => d.parameters.push(b.parameter({ name: 'x y', type: b.identifier('X') }))],
+			['Parameter.type', 'a built Type', (d, b) => d.parameters.push(b.parameter({ name: b.identifier('x'), type: 'X' }))],
+			['Parameters.elements', 'a built ParametersElements / ParametersElementsReceiver', (d, b) => (d.parameters = [b.parameters('x')])],
+			['Argument.expression', 'a built Expression', (d, b) => (d.body.statements[0] = b.expressionStatement.withSemi(b.callExpression({ function: d.name, arguments: ['x'] })))],
+			['BinaryExpression.operator', 'a kind id', (d, b) => d.body.statements.push(b.expressionStatement.withSemi(b.binaryExpression({ left: b.identifier('x'), operator: '+', right: b.identifier('y') })))],
+			['LetDeclaration.mutable', 'a boolean', (d, b) => d.body.statements.push(b.letDeclaration({ pattern: b.identifier('x'), mutable: 'mut' }))]
+		];
+
+		it.each(refused)('refuses text at %s, which takes %s', (label, expected, callback) => {
+			expect(refusing(callback)).toThrow(`${label}: a strict factory takes a built node, not a string; expected ${expected}`);
+		});
+
+		it('takes a node, a part, a kind id and the text of a slot that holds one', () => {
+			const edited = edit(strictFn(), (d, b) => {
+				d.name = 'renamed';
+				d.parameters.push(b.parameter({ name: b.identifier('x'), type: rust.kinds.U8Keyword }), b.parameter({ name: b.identifier('y'), type: b.identifier('Y') }));
+				d.body.statements.push(b.expressionStatement.withSemi(b.callExpression({ function: d.name, arguments: b.arguments(b.integerLiteral.decimal({ content: '12', suffix: 'u8' })) })));
+			});
+			expect(String(strictRust.render(edited)).replace(/\s+/g, ' ')).toBe('fn renamed(a: i32, x: u8, y: Y) { g(1); renamed(12u8); }');
+		});
+
+		it("leaves the default engine's builders taking text", () => {
+			expect(text(edit(read(source), (d, b) => d.parameters.push(b.parameter({ name: 'x', type: 'X' }))))).toBe('fn f(a: i32, x: X) { g(1); }');
+			expect(() => edit(read(source), (d, b) => d.parameters.push(b.parameter({ name: 'x y', type: 'X' })))).toThrow('a bare string picks no arm');
+		});
+	});
+
+	describe('asked by a guard', () => {
+		const source = 'fn f(a: i32, b: B) { g(true); if a { } }';
+		const asked = (callback: Callback): void => void edit(read(source), (d, b) => void callback(d, b));
+		const { is } = rust as any;
+
+		it('answers by the kind of the part, on its engine, on any of its language and with the language alone', () => {
+			asked((d) => {
+				for (const guards of [(engine as any).is, (other as any).is, (strictRust as any).is, is]) {
+					expect(guards.functionItem(d)).toBe(true);
+					expect(guards.identifier(d.name)).toBe(true);
+					expect(guards.functionItem(d.name)).toBe(false);
+					expect(guards.block(d.body)).toBe(true);
+					expect(guards.expression(d.name)).toBe(true);
+					expect(guards.statement(d.body.statements[0])).toBe(true);
+					expect(guards.primitiveType(d.parameters[0].type)).toBe(true);
+					expect(guards.identifier(d.parameters[1].type)).toBe(true);
+					expect(guards.identifier(d.parameters)).toBe(false);
+				}
+			});
+		});
+
+		it('answers a guard that reads a slot from what the part holds now', () => {
+			asked((d, b) => {
+				const { statements } = d.body;
+				const withSemi = () => [(engine as any).is, is].map((guards) => statements.map((statement: unknown) => guards.expressionStatement.withSemi(statement)));
+				expect(withSemi()).toEqual([[true, false], [true, false]]);
+				statements[1] = b.expressionStatement.withSemi(b.identifier('z'));
+				expect(withSemi()).toEqual([[true, true], [true, true]]);
+			});
+		});
+
+		it('reads a slot of a part that is a list as of any other', () => {
+			asked((d) => {
+				expect(seatHolds(d.parameters, 'delimiter', (held) => held === d.parameters.delimiter)).toBe(true);
+				expect(seatHolds(d.parameters, 'delimiter', () => false, '_delimiter')).toBe(false);
+			});
+		});
+
+		it('is no node of any engine, nor a part of another language', () => {
+			asked((d) => {
+				expect((py as any).is.identifier(d.name)).toBe(false);
+				for (const test of ['isNode', 'isParsedNode', 'isFactoryNode', 'isErrorNode', 'isEmptyNode'] as const) expect((engine as any)[test](d)).toBe(false);
+				expect(() => engine.render(d)).toThrow('a part of a draft goes only to the build of its own callback');
+				expect(() => (engine as any).query(d)).toThrow('a part of a draft goes only to the build of its own callback');
+			});
+		});
+
+		it('is refused once the callback has ended', () => {
+			let kept: any;
+			asked((d) => (kept = d.name));
+			expect(() => (engine as any).is.identifier(kept)).toThrow(ENDED);
+		});
+	});
+
 	it('edits one borrowed item alone, and reads no other of its list', () => {
 		const root = engine.parse('fn foo(a: A, b: B, c: C) {}') as any;
 		const node = root.statements()[0];
@@ -546,6 +636,15 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const topped = edit(node, (draft) => draft.$trivia.with({ leading: ['// top'] }));
 			expect([before, comments(topped.$trivia.leading())]).toEqual([0, ['// top\n']]);
 			if (editor === '$with') expect(node.$trivia.leading()).toEqual([]);
+		});
+
+		it('of a node that is fixed tokens alone, and has neither slots nor a text', () => {
+			const index = read('fn f() { a[..]; }', (fn) => fn.body().statements()[0].content().expression());
+			const edited = edit(index, (draft) => {
+				expect([draft.index.$type, 'text' in draft.index]).toEqual([rust.kinds.RangeExpressionUnbounded, false]);
+				draft.index.$trivia.with({ leading: ['/* all */'] });
+			});
+			expect(text(edited)).toBe('a[/* all */ ..]');
 		});
 
 		it('of an item wherever it is placed again', () => {

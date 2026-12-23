@@ -3,7 +3,7 @@
 // Composition: kind x shape = concrete type via NamespaceMap.
 import { TSKindId } from './kinds.js';
 import { holdsKinds, type KindTest } from '@sittir/common/language';
-import { storedSlotRead } from '@sittir/common/language';
+import { seatHolds } from '@sittir/common/language';
 import type { NamespaceMap } from './types.js';
 import type { NarrowTo } from '@sittir/types';
 // KindMembers: each supertype and enum kind, mapped to the kind ids it holds for.
@@ -6921,11 +6921,7 @@ function _at<G extends object>(
 	for (const name of Object.keys(guard))
 		forms[name] = _at(host, seat, (guard as Record<string, object>)[name]!, hoisted, stored);
 	return _vg(
-		(v: unknown): boolean =>
-			(host(v) &&
-				(inner((v as Record<string, () => unknown>)[seat]!()) ||
-					(stored !== undefined && inner(storedSlotRead(v as object, seat, stored, false))))) ||
-			(hoisted && inner(v)),
+		(v: unknown): boolean => (host(v) && seatHolds(v as object, seat, inner, stored)) || (hoisted && inner(v)),
 		forms
 	) as unknown as G;
 }

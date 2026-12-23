@@ -8,7 +8,7 @@ import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, UNREAD } from './draft-list.ts';
-import { admitEngines, engineOf, hydrateStored, inEngine, type TreeEngineHandle } from './engine-scope.ts';
+import { admitEngines, engineOf, hydrateStored, inEngine, Part, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { INPUT, READ_TREE, refuseExpired, refuseExpiredLink, resolveRoot, ROOT, standAlone, type Held, type ObjectLink, type RecordHandle, type RouteStep } from './handle.ts';
 import { dataOfRoot, linkOf, replaceHeld, takeMembers, takeNode } from './object-route.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
@@ -89,10 +89,11 @@ class DraftToken {
 	}
 }
 
-class DraftView {
+class DraftView extends Part {
 	readonly #token: DraftToken;
 
 	constructor(token: DraftToken) {
+		super();
 		this.#token = token;
 	}
 
@@ -104,8 +105,9 @@ class DraftView {
 		return DraftView.editOf(this).itemOf(this).kind;
 	}
 
-	get $engine(): never {
-		return DraftView.editOf(this).refuse();
+	get $engine(): () => PartEdit {
+		const edit = DraftView.editOf(this);
+		return () => edit;
 	}
 
 	get [SOURCE](): Source | undefined {
@@ -184,7 +186,7 @@ const isUnit = (value: unknown): value is DraftItem & { readonly base: Extract<D
 
 const absent = (value: unknown): value is undefined | null => value === undefined || value === null;
 
-export class DraftEdit {
+export class DraftEdit implements PartEdit {
 	readonly #handle: TreeEngineHandle;
 	readonly #making = new Set<DraftItem>();
 	readonly #sites = new WeakMap<DraftList, ListSite>();
@@ -225,8 +227,16 @@ export class DraftEdit {
 		return this.#session.building && !this.#standsEmpty(this.itemOf(view));
 	}
 
+	get language(): object {
+		return this.#handle.current.language;
+	}
+
 	refuse(): never {
 		throw new TypeError(GIVEN_ELSEWHERE);
+	}
+
+	held(view: object, accessor: string): unknown {
+		return this.#exposed(this.#cell(this.itemOf(view), accessor));
 	}
 
 	textOf(view: object): string {
@@ -301,8 +311,8 @@ export class DraftEdit {
 		return this.#showsItems(this.#root.kind);
 	}
 
-	#isLeaf(item: DraftItem): boolean {
-		return this.#rows(item.kind).length === 0;
+	#isLeaf({ kind }: DraftItem): boolean {
+		return this.#rows(kind).length === 0 && this.#kindOf(kind) === undefined;
 	}
 
 	#sideOf(item: DraftItem, side: TriviaSideName): readonly unknown[] {
@@ -671,7 +681,7 @@ export class DraftEdit {
 
 	#plainView(item: DraftItem, kind: DraftKind | undefined): DraftView {
 		const rows = this.#rows(item.kind);
-		if (rows.length === 0) return Object.preventExtensions(isUnit(item) ? new DraftView(this.#token) : new DraftLeafView(this.#token));
+		if (rows.length === 0) return Object.preventExtensions(this.#isLeaf(item) && !isUnit(item) ? new DraftLeafView(this.#token) : new DraftView(this.#token));
 		const table = this.#handle.querySlots;
 		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(table, classes);
@@ -1013,7 +1023,7 @@ export class DraftEdit {
 		}
 		const { [READ_TREE]: tree, [INPUT]: data } = node as unknown as Held;
 		const keyed = this.#keyed(kind, stored);
-		if (tree !== undefined) return this.#handle.hydrate({ ...markEdited(data as object), ...keyed } as never, tree as never);
+		if (tree !== undefined && data !== undefined) return this.#handle.hydrate({ ...markEdited(data as object), ...keyed } as never, tree as never);
 		return this.#kindOf(kind)!.build({ ...Object.fromEntries(Object.entries(node).filter(([key]) => isStorageKey(key))), ...keyed }, {});
 	}
 }

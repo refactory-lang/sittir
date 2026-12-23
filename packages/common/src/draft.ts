@@ -11,6 +11,7 @@ import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 type Stored = Readonly<Record<string, unknown>>;
 type Member = (...args: unknown[]) => unknown;
+export type TextCheck = (kind: number, slots: Stored) => void;
 
 export interface DraftLeafData {
 	readonly form: 'leaf';
@@ -87,13 +88,15 @@ export class DraftSession {
 	readonly #kinds: DraftKinds;
 	readonly #leaves: DraftLeaves;
 	readonly #handle: DraftHandle;
+	readonly #refuseTexts: TextCheck | undefined;
 	#engine: EngineHandle | undefined;
 	#nodes: WeakMap<DraftNode, DraftData> | undefined;
 	#parts: WeakMap<object, DraftItem> | undefined;
 	#call = 'build';
 
-	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object) {
+	constructor(engine: EngineHandle & { readonly querySlots: QuerySlots }, builders: object, refuseTexts?: TextCheck) {
 		this.#engine = engine;
+		this.#refuseTexts = refuseTexts;
 		this.#querySlots = engine.querySlots;
 		const { draftKinds, draftLeaves } = builders as { readonly draftKinds?: DraftKinds; readonly draftLeaves?: DraftLeaves };
 		this.#kinds = draftKinds ?? {};
@@ -153,6 +156,7 @@ export class DraftSession {
 	}
 
 	node(kind: number, slots: Stored): DraftNode {
+		this.#refuseTexts?.(kind, slots);
 		return this.#keep({ form: 'slots', kind, slots: this.#admitted(kind, slots) });
 	}
 

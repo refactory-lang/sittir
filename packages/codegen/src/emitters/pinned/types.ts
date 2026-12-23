@@ -3,9 +3,10 @@ import type { TypeExpression } from '../inputs/type-expression.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
 import type { PinnedKinds, PinnedRead } from './engine.ts';
+import { constraintsOf } from '../type-references.ts';
 import type { EmitBuilt } from './index.ts';
 import { literalType, objectType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
-import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
+import { signaturesOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 
@@ -15,9 +16,9 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const typesOf = (item: TypesItem | NamespaceMember): readonly TypeExpression[] => {
 		switch (item.kind) {
 			case 'typeAlias':
-				return [item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint]))];
+				return [item.type, ...constraintsOf(item.typeParameters)];
 			case 'interface':
-				return [objectType(item.members), ...(item.extends ?? [])];
+				return [objectType(item.members), ...(item.extends ?? []), ...constraintsOf(item.typeParameters)];
 			case 'namespace':
 				return item.members.flatMap(typesOf);
 			default:
@@ -48,19 +49,20 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		groups: (node, position) => typeof node !== 'string' && groupedKinds[position].has(node.$type)
 	};
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
-	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
+	const typeParametersOf = (parameters: readonly TypeParameter[] = []) => {
+		if (parameters.length === 0) return {};
 		const [first, ...rest] = parameters.map((parameter) => t.typeParameter({ name: parameter.name, ...(parameter.constraint === undefined ? {} : { constraint: t.constraint(typeNodeOf(t, parameter.constraint, verbatim) as never) }) }));
-		return t.typeParameters(first!, ...rest);
+		return { typeParameters: t.typeParameters(first!, ...rest) };
 	};
 	const alias = (item: TypeAliasItem) =>
 		exportedWhen(
 			item.exported,
-			t.typeAliasDeclaration({ name: item.name, ...(item.typeParameters === undefined || item.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(item.typeParameters) }), value: typeNodeOf(t, item.type, verbatim) })
+			t.typeAliasDeclaration({ name: item.name, ...typeParametersOf(item.typeParameters), value: typeNodeOf(t, item.type, verbatim) })
 		);
 	const declaredInterface = (item: InterfaceItem) => {
-		const body = t.interfaceBody.curly({ members: [...item.members.map((member) => signatureOf(t, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
+		const body = t.interfaceBody.curly({ members: [...item.members.flatMap((member) => signaturesOf(t, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
 		const heritage = item.extends === undefined || item.extends.length === 0 ? undefined : t.extendsTypeClause(...(item.extends.map((type) => typeNodeOf(t, type, verbatim)) as [never, ...never[]]));
-		return exportedWhen(item.exported, t.interfaceDeclaration({ name: item.name, ...(heritage === undefined ? {} : { extendsTypeClause: heritage }), body }));
+		return exportedWhen(item.exported, t.interfaceDeclaration({ name: item.name, ...typeParametersOf(item.typeParameters), ...(heritage === undefined ? {} : { extendsTypeClause: heritage }), body }));
 	};
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));

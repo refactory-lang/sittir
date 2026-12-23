@@ -6,6 +6,9 @@ import type {
 	Yield,
 	Attribute,
 	Subscript,
+	BareTuplePattern,
+	RestPattern,
+	MapRestPattern,
 	LambdaExpression,
 	Identifier,
 	Pattern,
@@ -33,36 +36,50 @@ export namespace FExpression {
 
 export type ListSplatPattern = {
 	readonly $type: TSKindId.RestPattern;
+	readonly __slotHints__?: RestPattern['__slotHints__'];
+	readonly __draftSlots__?: RestPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
 export type DictionarySplatPattern = {
 	readonly $type: TSKindId.MapRestPattern;
+	readonly __slotHints__?: MapRestPattern['__slotHints__'];
+	readonly __draftSlots__?: MapRestPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
 export type Lambda = {
 	readonly $type: TSKindId.LambdaExpression;
+	readonly __slotHints__?: LambdaExpression['__slotHints__'];
+	readonly __draftSlots__?: LambdaExpression['__draftSlots__'];
 	readonly body: () => Expression;
 };
 
 export type PatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
+	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
+	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
 	readonly elements: () => NonEmptyArray<Pattern>;
 };
 
 export type CasePatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
+	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
+	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
 	readonly elements: () => NonEmptyArray<CasePattern>;
 };
 
 export type SplatPatternList = {
 	readonly $type: TSKindId.RestPattern;
+	readonly __slotHints__?: RestPattern['__slotHints__'];
+	readonly __draftSlots__?: RestPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
 export type SplatPatternDictionary = {
 	readonly $type: TSKindId.MapRestPattern;
+	readonly __slotHints__?: MapRestPattern['__slotHints__'];
+	readonly __draftSlots__?: MapRestPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 

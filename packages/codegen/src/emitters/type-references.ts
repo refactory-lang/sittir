@@ -1,4 +1,4 @@
-import type { ModuleImport, NamespaceMember, TypesItem } from './inputs/types.ts';
+import type { ModuleImport, NamespaceMember, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
@@ -10,6 +10,8 @@ export interface References {
 	readonly qualifiers: ReadonlySet<string>;
 }
 
+export const constraintsOf = (parameters: readonly TypeParameter[] | undefined): readonly TypeExpression[] => (parameters ?? []).flatMap(({ constraint }) => (constraint === undefined ? [] : [constraint]));
+
 export function referencesOf(items: readonly Declared[]): References {
 	const types: TypeExpression[] = [];
 	const texts: string[] = [];
@@ -17,10 +19,10 @@ export function referencesOf(items: readonly Declared[]): References {
 	const visit = (item: Declared): void => {
 		switch (item.kind) {
 			case 'typeAlias':
-				types.push(item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint])));
+				types.push(item.type, ...constraintsOf(item.typeParameters));
 				return;
 			case 'interface':
-				types.push(...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
+				types.push(...constraintsOf(item.typeParameters), ...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
 				texts.push(...(item.verbatimMembers ?? []));
 				return;
 			case 'namespace':

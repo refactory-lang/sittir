@@ -50,12 +50,31 @@ export function sameLanguage(a: EngineIdentity, b: EngineIdentity): boolean {
 	return a.language === b.language;
 }
 
-export function engineOf(value: unknown): EngineHandle['current'] | undefined {
+export interface PartEdit {
+	readonly language: object;
+	refuse(): never;
+	held(part: Part, accessor: string): unknown;
+}
+
+export abstract class Part {
+	abstract get $engine(): () => PartEdit;
+}
+
+export const isPart = (value: object): value is Part => value instanceof Part || Array.isArray(value);
+
+type Owner = EngineHandle['current'] | PartEdit | undefined;
+
+export function ownerOf(value: unknown): Owner {
 	if (typeof value !== 'object' || value === null) return undefined;
 	const bound = (value as { readonly $engine?: unknown }).$engine;
-	if (typeof bound === 'function') return (bound as (this: unknown) => EngineHandle['current'] | undefined).call(value);
+	if (typeof bound === 'function') return (bound as (this: unknown) => Owner).call(value);
 	const tree = treeOf(value);
 	return tree === undefined ? undefined : treeHandles.get(tree)?.current;
+}
+
+export function engineOf(value: unknown): EngineHandle['current'] | undefined {
+	const owner = ownerOf(value);
+	return owner !== undefined && 'refuse' in owner ? owner.refuse() : owner;
 }
 
 export function foreignEngine(value: unknown, identity: EngineIdentity): EngineHandle['current'] | undefined {

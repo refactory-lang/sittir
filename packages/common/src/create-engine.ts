@@ -27,12 +27,12 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { bindTree, engineOf, foreignEngine, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
-import { DraftSession } from './draft.ts';
+import { DraftSession, type TextCheck } from './draft.ts';
 import { keepLayout } from './exemplars.ts';
 import { standAlone } from './handle.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
-import { checkHoisted, checkInput, checkRow, verifyStructure, type NamedMembership } from './verify-structure.ts';
+import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
 import type { TreeHandle } from './read.ts';
 import { ParseErrors } from './parse-errors.ts';
@@ -227,6 +227,13 @@ function storedVerifierOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], t
 	};
 }
 
+function textCheckOf(table: StructureTable): TextCheck {
+	return (kind, slots) => {
+		const row = table[kind];
+		if (row !== undefined) checkTexts(slots, row);
+	};
+}
+
 function settlerOf(
 	mode: EngineOptions<LanguageAPI>['verifyStructure'],
 	table: StructureTable,
@@ -343,6 +350,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		return read;
 	};
 	const inLanguage = inLanguageOf(language);
+	const refuseTexts = options?.api === 'strict' ? textCheckOf(hooks.structure) : undefined;
 	const kindNameOf = (kind: number): string => hooks.trivia.kindName(kind as API['kindId']) ?? String(kind);
 	type RootInput = Parameters<Engine<API, M>['write']>[1];
 	const writable = (root: RootInput): RootInput => {
@@ -476,7 +484,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	stampEngineStorage(frozen, storage);
 	builderScopes.set(frozen, (table) => scopedBuild(table, call));
 	draftOpeners.set(frozen, () => {
-		const session = new DraftSession(handle, draftBuilders);
+		const session = new DraftSession(handle, draftBuilders, refuseTexts);
 		return { session, handle, build: scopedBuild(table, draftCall(session)) };
 	});
 	if (records !== undefined) {

@@ -108,7 +108,35 @@ Whether two engine identities are of one language: the same descriptor object, t
 
 ### `packages/common/src/engine-scope.ts::engineOf`
 
-The engine a value belongs to: what its `$engine()` returns, or for a value with no stamp, the engine that read the tree it holds (a parsed leaf is plain data with no `$engine`, but it holds its tree's token, and `bindTree` recorded that tree's engine). `undefined` for a value with neither: not an object, a built node outside an engine, or a copy that lost its token. Every engine check reads it, the `is` guards' language check, `query` and `render`, so a parsed leaf passes and is refused exactly as a stamped node of its language is.
+The engine a value belongs to, asked by whatever is about to use the value as a node: `query`, `render`, `$update`, and the admission of a builder's children. It is `ownerOf`, except that a part of a draft is refused, since a part goes only to the builders of its own callback (`PartEdit`). A parsed leaf passes and is refused exactly as a stamped node of its language is.
+
+### `packages/common/src/engine-scope.ts::ownerOf`
+
+What a value answers when it is asked whose it is: what its `$engine()` returns, or for a value with no stamp, the engine that read the tree it holds (a parsed leaf is plain data with no `$engine`, but it holds its tree's token, and `bindTree` recorded that tree's engine). `undefined` for a value with neither: not an object, a built node outside an engine, or a copy that lost its token. For a node that is its engine, and for a part of a draft the edit it belongs to (`PartEdit`). Both have a `language`, so the language check of a guard is one question for either, and parts cost a guard on a node nothing.
+
+### `packages/common/src/engine-scope.ts::PartEdit`
+
+What a part of a draft gives in place of an engine: the language of the node being edited, the refusal for anything that would use the part as a node, and what a slot of the part itself holds where the slot's accessor goes on through a wrapper. The editor implements it (`DraftEdit`); it is declared here so that a guard needs no import of the editor.
+
+### `packages/common/src/engine-scope.ts::PartEdit::refuse`
+
+Throws: a part reached something that is no builder of its own callback (`GIVEN_ELSEWHERE`).
+
+### `packages/common/src/engine-scope.ts::PartEdit::held`
+
+What the slot of `part` that `accessor` names holds itself, not going on through a wrapper.
+
+### `packages/common/src/engine-scope.ts::Part`
+
+The base class of the editor's views, declared where a guard can reach it. A list of a draft is no instance of it but an array; `isPart` covers both.
+
+### `packages/common/src/engine-scope.ts::Part::$engine`
+
+The member a node has under the same name, so a value is asked whose it is in one way (`ownerOf`). It gives a function and is no method: the array that stands for a list of a draft passes its members on from the part behind it, and a method called on the array would not reach that part.
+
+### `packages/common/src/engine-scope.ts::isPart`
+
+Whether a value that has a kind is a part of a draft and not a node: an instance of `Part`, or a JavaScript array, which a draft shows a list as and which no node is. Both tests look at the object's type alone, not at a property, whose look-up is slow where many kinds of node pass.
 
 ### `packages/common/src/engine-scope.ts::bindTree`
 
@@ -1071,11 +1099,11 @@ The compiled whole-token regex of a token interior, built once per interior obje
 
 ### `packages/common/src/language.ts::inLanguage`
 
-The language check of a language's kind test (`kindTestOf`), which its guards and its engines' `ofType` read, and of `assembleEngine`'s node guards: a value whose stamped engine is of `language` (`engineOf`), compared by the language object itself, or a kind-id leaf. A kind-id leaf is a bare number the typed reader stores for a keyword, token or enum member; it carries no stamp, so it is read in the language asking. Keyed by the language rather than an engine, so a descriptor builds its guards before any engine exists.
+The language check of a language's kind test (`kindTestOf`), which its guards and its engines' `ofType` read, and of `assembleEngine`'s node guards: a value whose engine is of `language`, or for a part of a draft the edit it belongs to (`ownerOf`), compared by the language object itself, or a kind-id leaf. A kind-id leaf is a bare number the typed reader stores for a keyword, token or enum member; it carries no stamp, so it is read in the language asking. Keyed by the language rather than an engine, so a descriptor builds its guards before any engine exists.
 
 ### `packages/common/src/language.ts::languageGuards`
 
-A language's guard table: the grammar's `guardsWith` called with the language's kind test (`kindTestOf`), so every guard holds only for a value of `language`, with the extra arguments of a guard such as `kind` passed through. A node of another grammar whose kind id the guard would accept is rejected, a value with no stamp is rejected, and a node of a disposed engine is accepted, since only the stamped language is read. The guards call the test themselves, so a supertype guard's variant guards (`is.suite.block`) check the language as the supertype guard does, with nothing wrapped around them. The generated descriptor builds its table at import, against the descriptor module itself, so `rust.is` needs no engine and is the object every engine of that descriptor exposes. `shared` builds members added beside the guards as they are. It is called with `language`, so a bound grammar's descriptor passes `(language) => ({ portable: portableGuardsOf(language) })`, the language's view of the portable guards, which checks nodes and kind ids itself. It records each table with the builder, the language and the `shared` builder it was built from, which `guardsOf` reads. The module imports only `engine-scope.ts`, which reaches no native addon, so the descriptor stays light.
+A language's guard table: the grammar's `guardsWith` called with the language's kind test (`kindTestOf`), so every guard holds only for a value of `language`, with the extra arguments of a guard such as `kind` passed through. A node of another grammar whose kind id the guard would accept is rejected, a value with no stamp is rejected, and a node of a disposed engine is accepted, since only the stamped language is read. The guards call the test themselves, so a supertype guard's variant guards (`is.suite.block`) check the language as the supertype guard does, with nothing wrapped around them. The generated descriptor builds its table at import, against the descriptor module itself, so `rust.is` needs no engine and is the object every engine of that descriptor exposes. `shared` builds members added beside the guards as they are. It is called with `language`, so a bound grammar's descriptor passes `(language) => ({ portable: portableGuardsOf(language) })`, the language's view of the portable guards, which checks nodes and kind ids itself. It records each table with the builder, the language and the `shared` builder it was built from, which `guardsOf` reads. The module reaches no native addon and does not load the draft editor, so the descriptor stays light.
 
 ### `packages/common/src/language.ts::guardsOf`
 
@@ -1088,6 +1116,12 @@ The test a guard and a query's `ofType` make of a value: whether it is of one of
 ### `packages/common/src/language.ts::holdsKinds`
 
 The kind test with no language check: whether the value's kind (`kindOf`) is in the set. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
+
+### `packages/common/src/language.ts::seatHolds`
+
+Whether a slot holds what the guard of a form asks for (`holds`), for a guard that tells a form by what a slot holds (`is.expressionStatement.withSemi`). It asks `holds` of what the accessor `seat` gives, and where that accessor goes on through a wrapper, of the slot's own value under the key `stored` too (`storedSlotRead`). The generated `_at` calls it once the guard of the holder's kind has held.
+
+A part of a draft has a property where a node has an accessor, so its answer follows what the callback has changed so far; the slot's own value comes from the edit (`PartEdit`).
 
 ### `packages/common/src/language.ts::kindTestOf`
 
@@ -1765,6 +1799,10 @@ Refuses an `$update` while a build runs: a builder, or a `render` or `create` ca
 
 The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
 
+### `packages/common/src/create-engine.ts::textCheckOf`
+
+The text check of a callback's builders on an engine with the strict builders (`TextCheck`): the kind's row of the language's structure table, read by `checkTexts`. The refusal therefore names the slot and what it takes in the words `verifyStructure: 'runtime'` uses, whatever the engine's setting.
+
 ### `packages/common/src/create-engine.ts::attempting`
 
 Runs a build through the engine's built arena's `attempt` when it has one, so a build that throws gives back what it wrote; otherwise runs the build directly.
@@ -1775,7 +1813,11 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), the texts in slots that take none (`checkTexts`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+
+### `packages/common/src/verify-structure.ts::checkTexts`
+
+The part of `checkRow` that asks only whether a text stands where a slot takes a node, a boolean or a kind id (`rejectBareText`). It is the one check a value needs that a strict builder is given and nothing resolves, so a callback's builders run it alone (`textCheckOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -2797,6 +2839,10 @@ A compound's or list's kind and its stored slots, under the storage keys a node 
 
 A node a builder was given and set options on: an ordinary one, or a part of the draft. The node is kept, not its slots, so its comments and layout are read from it when the value is made into a node. `calls` names, for each option, the builder call that set it (`build.string`), because the option's value is refused only then, after that call has returned.
 
+### `packages/common/src/draft.ts::TextCheck`
+
+Refuses a text in a slot of a new construction that takes none, by the kind's structure row (`textCheckOf`). An engine with the strict builders passes one to each session. Those builders do not turn a text into a node, and the values of a construction are not looked at again before it is made into one, so a text would be refused only then, far from the call. The default builders resolve texts themselves; their sessions have no check and make no call.
+
 ### `packages/common/src/draft.ts::draftInScope`
 
 The session whose builder is running, or `undefined`: what a helper that ordinary and draft builds share asks before it would make a node (`withOptions` in `utils.ts`).
@@ -2813,7 +2859,7 @@ It also knows the parts of the draft the callback has been shown, and the item b
 
 ### `packages/common/src/draft.ts::DraftSession::constructor`
 
-Opens a session on an engine's handle with its language's draft builders. It allocates nothing for constructions.
+Opens a session on an engine's handle with its language's draft builders and, for an engine with the strict builders, the check of the texts they are given (`TextCheck`). It allocates nothing for constructions.
 
 ### `packages/common/src/draft.ts::DraftSession::build`
 
@@ -2845,7 +2891,7 @@ Keeps a leaf and returns the draft node that stands for it.
 
 ### `packages/common/src/draft.ts::DraftSession::node`
 
-Keeps a compound's or list's construction and returns the draft node that stands for it. The slots and each list in them are copied and frozen, so a caller who changes the array it passed changes nothing here. A draft node given as a child is checked to be this session's, and an ordinary one to be of an engine whose nodes the draft can hold (`admitEngines`), named by its slot's accessor as an ordinary build names it. A part of the draft is kept as it is, and a list of the draft as one child, so an edit made to it afterwards still counts.
+Keeps a compound's or list's construction and returns the draft node that stands for it. The slots and each list in them are copied and frozen, so a caller who changes the array it passed changes nothing here. On an engine with the strict builders, a text where the slot takes a node is refused first (`TextCheck`). A draft node given as a child is checked to be this session's, and an ordinary one to be of an engine whose nodes the draft can hold (`admitEngines`), named by its slot's accessor as an ordinary build names it. A part of the draft is kept as it is, and a list of the draft as one child, so an edit made to it afterwards still counts.
 
 ### `packages/common/src/draft.ts::DraftSession::literal`
 
@@ -2931,9 +2977,9 @@ One callback's edit of one node: the one it is opened on, or the one its steps l
 
 Reads are lazy: an item reads a stored slot the first time it is asked for, without making a view of the stored child. A view, once shown, is the same object for as long as the item lives, wherever it is placed, so an edit through one place shows in every other. An item displaced from a list or a slot stays usable, and counts again if it is placed again. A node placed from another tree is refused when that tree changed since, unless something else took its place.
 
-A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia`, whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it.
+A kind id in a slot that can hold a node is shown as an object with `$type` and `$trivia`, whether or not a comment stands beside it. The holder keeps such a comment, so the item remembers the place it was read from (`UnitSite`) and takes the comment along when it moves. An item made from an assigned kind id has no such place, and takes the comment of an equal one it replaces. A slot that holds only keywords, operators or terminators is shown as its accessor gives it. A kind of fixed tokens alone has neither slots nor a text, and its view has no `text`.
 
-A part given to the callback's own `build` is placed as that part. Its comments, its layout and every edit come along, those made after the call too, and it can stand in several places. While one of those builders runs, the view answers as a node (`isGiven`), so the builder checks, coerces and wraps it as it does an ordinary one, and the construction is made from the item. A part given with an option set stays that part as well: its item points at the part under the option, reads through it, and is put together with it only when the result is made. Anything else that asks a view for its engine is refused (`refuse`).
+A part given to the callback's own `build` is placed as that part. Its comments, its layout and every edit come along, those made after the call too, and it can stand in several places. While one of those builders runs, the view answers as a node (`isGiven`), so the builder checks, coerces and wraps it as it does an ordinary one, and the construction is made from the item. A part given with an option set stays that part as well: its item points at the part under the option, reads through it, and is put together with it only when the result is made. A guard asks a view only whose language it is, and gets an answer: it holds for a part as it holds for a node of the part's kind. Anything else that asks a view for its engine is refused (`refuse`).
 
 A list of a draft is an array and may be a node as well. Builders and assignments take it whole where that kind of list goes, with its comments and list options, and as its items everywhere else. A list that must hold an item and holds none is no node, so it counts as an empty array. A list keeps its trailing choice when its items change. Where one item always spells its trailing separator, a list left with one drops a choice against it, which its text could not show, and refuses that choice when the callback made it, as a builder does.
 
@@ -2965,9 +3011,17 @@ The item behind a view of this edit, which the session keeps for its builders as
 
 Whether a view counts as a node just now: while a builder of its own callback runs, unless it is a list that must hold an item and holds none.
 
+### `packages/common/src/with-draft.ts::DraftEdit::language`
+
+The language of the engine whose node is edited, by which a guard knows a part for one of its own language.
+
 ### `packages/common/src/with-draft.ts::DraftEdit::refuse`
 
-Refuses a part something asks for its engine, which an ordinary builder, setter, render or query does with the nodes it is given, and the callback's own builders do not.
+Refuses a part something asks for its engine, which an ordinary builder, setter, render or query does with the nodes it is given, and the callback's own builders and the guards do not.
+
+### `packages/common/src/with-draft.ts::DraftEdit::held`
+
+What a slot of a part itself holds, where the part's property goes on through a wrapper: the counterpart of `storedSlotRead` for a guard that asks a part (`seatHolds`).
 
 ### `packages/common/src/with-draft.ts::DraftEdit::textOf`
 

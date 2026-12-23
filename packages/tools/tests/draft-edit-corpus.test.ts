@@ -7,8 +7,9 @@
 // it reads as an object of that kind: every slot the corpus shows holding a node
 // does so throughout. A list taken apart and put back one item at a time is
 // the list it was, a comment set on a slot's child is the one the child's own
-// `$trivia` sets, and no edit changes the node it is of. The direct comment
-// comes last: it goes on the child the node and its copy share. A list's
+// `$trivia` sets, and no edit changes the node it is of. A few nodes stand for
+// each slot, and for the comments a few for each kind of child too. The direct
+// comment comes last: it goes on the child the node and its copy share. A list's
 // trailing choice is compared where it has two items or more: where one item
 // always spells its separator, the direct setter of a node read into object
 // storage takes a choice against it that every builder refuses.
@@ -39,7 +40,7 @@ const UNRENDERED = 'does not render';
 type Call = (...args: unknown[]) => unknown;
 type View = { readonly $type: number; readonly $with?: Readonly<Record<string, Call>> } & Readonly<Record<string, unknown>>;
 
-type Sided = { readonly $trivia: { leading(...entries: unknown[]): unknown; with(sides: object): void } };
+type Sided = { readonly $trivia: { leading(...entries: unknown[]): readonly unknown[]; with(sides: object): void } };
 
 const items = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
 
@@ -59,6 +60,7 @@ const structureIn = (made: string): string => made.slice(0, made.indexOf('\n'));
 
 const sorted = (_: string, value: unknown): unknown =>
 	value !== null && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value;
+const withoutComments = (key: string, value: unknown): unknown => (key === '$trivia' ? undefined : sorted(key, value));
 const unspaced = (made: string): string => made.replace(/\s+/g, '');
 
 class Edits {
@@ -97,10 +99,20 @@ class Edits {
 		const own = typeof accessor === 'function' ? (accessor as () => unknown).call(view) : accessor;
 		const list = items(own);
 		if (list === undefined ? isNode(own) : list.some((item) => isNode(item))) this.#holdNodes.add(slot);
-		const seen = this.#seen.get(slot) ?? 0;
-		if (seen === EXAMPLES) return;
-		this.#seen.set(slot, seen + 1);
+		const isExample = this.#isExample(slot);
+		if (isExample) this.#compareEdits(view, name, set, own, slot, at);
+		if (isNode(own) && '$trivia' in own && (this.#isExample(`a ${this.#kindName(own.$type)}`) || isExample)) this.#compareComment(view, name, set, own, slot, at);
+	}
+
+	#isExample(of: string): boolean {
+		const seen = this.#seen.get(of) ?? 0;
+		this.#seen.set(of, seen + 1);
+		return seen < EXAMPLES;
+	}
+
+	#compareEdits(view: View, name: string, set: Call, own: unknown, slot: string, at: string): void {
 		this.compared++;
+		const list = items(own);
 		const before = this.#made(view);
 		let read = 'nothing';
 		withDraft(view as never, (draft) => void (read = shape((draft as Record<string, unknown>)[name])));
@@ -121,11 +133,18 @@ class Edits {
 			const reference = kept.startsWith(REFUSED) ? before : kept;
 			if (unspaced(again) !== unspaced(reference)) this.#differs(`${slot} item by item`, at, again, reference);
 		}
-		const comment = isNode(own) && '$trivia' in own ? this.#comment : undefined;
-		const sided = comment === undefined ? '' : this.#outcome(() => withDraft(view as never, (draft) => (draft as Record<string, Sided>)[name]!.$trivia.with({ leading: [comment] })));
 		if (this.#made(view) !== before) this.differ.set(`${slot} input`, at);
+	}
+
+	#compareComment(view: View, name: string, set: Call, own: unknown, slot: string, at: string): void {
+		const comment = this.#comment;
 		if (comment === undefined) return;
-		const direct = this.#outcome(() => {
+		const before = this.#made(view);
+		const madeWithComment = (edit: () => unknown): string =>
+			this.#outcome(edit, (node) => `${JSON.stringify([structureOf(snapshotOf(node as object)), (node as Record<string, () => Sided>)[name]!().$trivia.leading().map(String)], withoutComments)}\n${this.#render(node)}`);
+		const sided = madeWithComment(() => withDraft(view as never, (draft) => (draft as Record<string, Sided>)[name]!.$trivia.with({ leading: [comment] })));
+		if (this.#made(view) !== before) this.differ.set(`${slot} input`, at);
+		const direct = madeWithComment(() => {
 			const copy = set.call(view.$with, own) as Record<string, () => Sided>;
 			copy[name]!().$trivia.leading(comment);
 			return copy;
@@ -152,9 +171,9 @@ class Edits {
 		this.differ.set(label, `${at}\n  draft:  ${draft.slice(0, 900)}\n  direct: ${direct.slice(0, 900)}`);
 	}
 
-	#outcome(edit: () => unknown): string {
+	#outcome(edit: () => unknown, show = (node: unknown): string => this.#made(node)): string {
 		try {
-			return this.#made(edit());
+			return show(edit());
 		} catch (error) {
 			return `${REFUSED}: ${(error as Error).message}`;
 		}

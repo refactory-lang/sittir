@@ -26,6 +26,7 @@ export type PropertyName = string | { readonly kind: 'stringPropertyName'; reado
 export interface PropertySignature {
 	readonly name: PropertyName;
 	readonly type: TypeExpression;
+	readonly write?: TypeExpression;
 	readonly readonly?: boolean;
 	readonly optional?: boolean;
 }

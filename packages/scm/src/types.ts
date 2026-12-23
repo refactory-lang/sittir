@@ -22,6 +22,8 @@ import type {
 	GrammarInnerTrivia,
 	SlotHint,
 	ListSlotHint,
+	DraftRead,
+	DraftWrite,
 	BoundOf,
 	ParsedOf,
 	Admit,
@@ -483,6 +485,7 @@ export interface Program {
 	readonly __slotHints__?: {
 		readonly definitions: SlotHint<T.Definition[], false, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Program>;
 	readonly definitions: () => readonly Definition[];
 }
 
@@ -495,6 +498,7 @@ export interface EscapeSequence {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 	};
+	readonly __draftSlots__?: DraftSlots<EscapeSequence>;
 	readonly content: () => string;
 }
 
@@ -507,6 +511,7 @@ export interface Capture {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.ImmediateIdentifier>;
 	};
+	readonly __draftSlots__?: DraftSlots<Capture>;
 	readonly name: () => ImmediateIdentifier;
 }
 
@@ -534,6 +539,7 @@ export interface String {
 			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<String>;
 	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
 }
 
@@ -561,6 +567,7 @@ export interface ImmediateString {
 			readonly stringContent: ListSlotHint<T.StringContent.BuildArgs>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<ImmediateString>;
 	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
 }
 
@@ -573,6 +580,7 @@ export interface StringContent {
 	readonly __slotHints__?: {
 		readonly contents: SlotHint<NonEmptyArray<T.StringContentText | T.EscapeSequence>, false, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<StringContent>;
 	readonly contents: () => NonEmptyArray<StringContentText | EscapeSequence>;
 }
 
@@ -585,6 +593,7 @@ export interface Parameters {
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonEmptyArray<T.Capture | T.String | T.Identifier>, false, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Parameters>;
 	readonly elements: () => NonEmptyArray<Capture | String | Identifier>;
 }
 
@@ -597,6 +606,7 @@ export interface Comment {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 	};
+	readonly __draftSlots__?: DraftSlots<Comment>;
 	readonly content: () => string;
 }
 
@@ -612,6 +622,7 @@ export interface List {
 		readonly definitions: SlotHint<NonEmptyArray<T.Definition>, false, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<List>;
 	readonly definitions: () => NonEmptyArray<Definition>;
 	readonly elements: () => readonly ListElement[];
 }
@@ -628,6 +639,7 @@ export interface Grouping {
 		readonly groupingGroups: SlotHint<NonEmptyArray<T.GroupingGroup>, false, true, T.GroupingGroup.Config>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Grouping>;
 	readonly groupingGroups: () => NonEmptyArray<GroupingGroup>;
 	readonly elements: () => readonly ListElement[];
 }
@@ -644,6 +656,7 @@ export interface MissingNode {
 		readonly name: SlotHint<T.Identifier | T.String, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<MissingNode>;
 	readonly name: () => Identifier | String | undefined;
 	readonly elements: () => readonly ListElement[];
 }
@@ -666,6 +679,7 @@ export interface AnonymousNode {
 		readonly name: SlotHint<NonNullable<T.AnonymousNode.Config>['name']>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<AnonymousNode>;
 	readonly name: () => String | TSKindId.Underscore;
 	readonly elements: () => readonly ListElement[];
 }
@@ -682,6 +696,7 @@ export interface FieldDefinition {
 		readonly name: SlotHint<T.Identifier>;
 		readonly definition: SlotHint<T.Definition>;
 	};
+	readonly __draftSlots__?: DraftSlots<FieldDefinition>;
 	readonly name: () => Identifier;
 	readonly definition: () => Definition;
 }
@@ -695,6 +710,7 @@ export interface NegatedField {
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
 	};
+	readonly __draftSlots__?: DraftSlots<NegatedField>;
 	readonly identifier: () => Identifier;
 }
 
@@ -734,6 +750,7 @@ export interface Predicate {
 			readonly parameters: ListSlotHint<T.Parameters.BuildArgs>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<Predicate>;
 	readonly prefix: () => TSKindId.Pound | TSKindId.Dot;
 	readonly name: () => ImmediateIdentifier;
 	readonly type: () => TSKindId.Qmark | TSKindId.Bang;
@@ -752,6 +769,7 @@ export interface ListElementQuantifier {
 	readonly __slotHints__?: {
 		readonly quantifier: SlotHint<NonNullable<TSKindId.Star | TSKindId.Plus | TSKindId.Qmark>>;
 	};
+	readonly __draftSlots__?: DraftSlots<ListElementQuantifier>;
 	readonly quantifier: () => TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 }
 
@@ -767,6 +785,7 @@ export interface GroupExpressionArm {
 		readonly left: SlotHint<T.Definition | T.GroupExpressionArm>;
 		readonly right: SlotHint<T.Definition | T.GroupExpressionArm>;
 	};
+	readonly __draftSlots__?: DraftSlots<GroupExpressionArm>;
 	readonly left: () => Definition | GroupExpressionArm;
 	readonly right: () => Definition | GroupExpressionArm;
 }
@@ -783,6 +802,7 @@ export interface NamedNodeExpressionArm {
 		readonly left: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
 		readonly right: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedNodeExpressionArm>;
 	readonly left: () => Definition | NegatedField | NamedNodeExpressionArm;
 	readonly right: () => Definition | NegatedField | NamedNodeExpressionArm;
 }
@@ -802,6 +822,7 @@ export interface GroupingGroup {
 		readonly groupExpression: SlotHint<T.Definition | T.GroupExpressionArm>;
 		readonly anchor: SlotHint<NonNullable<T.GroupingGroup.Config>['anchor'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<GroupingGroup>;
 	readonly groupExpression: () => Definition | GroupExpressionArm;
 	readonly anchor: () => boolean;
 }
@@ -824,6 +845,7 @@ export interface NamedNodePlain {
 		readonly namedNodeGroup: SlotHint<T.NamedNodeGroup, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedNodePlain>;
 	readonly name: () => Identifier | TSKindId.Underscore;
 	readonly namedNodeGroup: () => NamedNodeGroup | undefined;
 	readonly elements: () => readonly ListElement[];
@@ -847,6 +869,7 @@ export interface NamedNodeSupertyped {
 		readonly namedNodeGroup: SlotHint<T.NamedNodeGroup, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedNodeSupertyped>;
 	readonly supertype: () => Identifier;
 	readonly name: () => ImmediateIdentifier | ImmediateString;
 	readonly namedNodeGroup: () => NamedNodeGroup | undefined;
@@ -873,6 +896,7 @@ export interface NamedNodeGroupChildren {
 			T.NamedNodeExpressionArm.Config
 		>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedNodeGroupChildren>;
 	readonly anchor: () => boolean;
 	readonly namedNodeExpressions: () => NonEmptyArray<Definition | NegatedField | NamedNodeExpressionArm>;
 }
@@ -900,6 +924,7 @@ export interface NamedNodeGroupAnchoredLast {
 		>;
 		readonly last: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedNodeGroupAnchoredLast>;
 	readonly anchor: () => boolean;
 	readonly namedNodeExpressions: () => readonly (Definition | NegatedField | NamedNodeExpressionArm)[];
 	readonly last: () => Definition | NegatedField | NamedNodeExpressionArm;
@@ -2968,6 +2993,94 @@ export type NodeMethodsOf = NodeMethods & HoldsTrivia<ScmTypeMap['trivia']>;
 export type TriviaSetterOf<Self> = TriviaSetter<Self, ScmTypeMap['trivia']>;
 
 export type InnerTrivia<N> = GrammarInnerTrivia<N, ScmTypeMap['trivia']>;
+
+export interface DraftSlots<N> {
+	readonly $trivia: ScmTypeMap['trivia'];
+	readonly anchor: {
+		get anchor(): DraftRead<N, 'anchor'>;
+		set anchor(value: DraftWrite<N, 'anchor'>);
+	};
+	readonly content: {
+		get content(): DraftRead<N, 'content'>;
+		set content(value: DraftWrite<N, 'content'>);
+	};
+	readonly contents: {
+		get contents(): DraftRead<N, 'contents'>;
+		set contents(value: DraftWrite<N, 'contents'>);
+	};
+	readonly definition: {
+		get definition(): DraftRead<N, 'definition'>;
+		set definition(value: DraftWrite<N, 'definition'>);
+	};
+	readonly definitions: {
+		get definitions(): DraftRead<N, 'definitions'>;
+		set definitions(value: DraftWrite<N, 'definitions'>);
+	};
+	readonly elements: {
+		get elements(): DraftRead<N, 'elements'>;
+		set elements(value: DraftWrite<N, 'elements'>);
+	};
+	readonly groupExpression: {
+		get groupExpression(): DraftRead<N, 'groupExpression'>;
+		set groupExpression(value: DraftWrite<N, 'groupExpression'>);
+	};
+	readonly groupingGroups: {
+		get groupingGroups(): DraftRead<N, 'groupingGroups'>;
+		set groupingGroups(value: DraftWrite<N, 'groupingGroups'>);
+	};
+	readonly identifier: {
+		get identifier(): DraftRead<N, 'identifier'>;
+		set identifier(value: DraftWrite<N, 'identifier'>);
+	};
+	readonly last: {
+		get last(): DraftRead<N, 'last'>;
+		set last(value: DraftWrite<N, 'last'>);
+	};
+	readonly left: {
+		get left(): DraftRead<N, 'left'>;
+		set left(value: DraftWrite<N, 'left'>);
+	};
+	readonly name: {
+		get name(): DraftRead<N, 'name'>;
+		set name(value: DraftWrite<N, 'name'>);
+	};
+	readonly namedNodeExpressions: {
+		get namedNodeExpressions(): DraftRead<N, 'namedNodeExpressions'>;
+		set namedNodeExpressions(value: DraftWrite<N, 'namedNodeExpressions'>);
+	};
+	readonly namedNodeGroup: {
+		get namedNodeGroup(): DraftRead<N, 'namedNodeGroup'>;
+		set namedNodeGroup(value: DraftWrite<N, 'namedNodeGroup'>);
+	};
+	readonly parameters: {
+		get parameters(): DraftRead<N, 'parameters'>;
+		set parameters(value: DraftWrite<N, 'parameters'>);
+	};
+	readonly prefix: {
+		get prefix(): DraftRead<N, 'prefix'>;
+		set prefix(value: DraftWrite<N, 'prefix'>);
+	};
+	readonly quantifier: {
+		get quantifier(): DraftRead<N, 'quantifier'>;
+		set quantifier(value: DraftWrite<N, 'quantifier'>);
+	};
+	readonly right: {
+		get right(): DraftRead<N, 'right'>;
+		set right(value: DraftWrite<N, 'right'>);
+	};
+	readonly stringContent: {
+		get stringContent(): DraftRead<N, 'stringContent'>;
+		set stringContent(value: DraftWrite<N, 'stringContent'>);
+	};
+	readonly supertype: {
+		get supertype(): DraftRead<N, 'supertype'>;
+		set supertype(value: DraftWrite<N, 'supertype'>);
+	};
+	readonly type: {
+		get type(): DraftRead<N, 'type'>;
+		set type(value: DraftWrite<N, 'type'>);
+	};
+}
 
 export interface EmptyProgram extends Program.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;

@@ -2412,13 +2412,18 @@ function draftPropertiesOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: r
 	];
 }
 
-function draftNameOf(node: AssembledNode, table: DraftKindTable, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+export function draftNameSlot(node: AssembledNode, nodeMap: NodeMap): { readonly slot: AssembledNonterminal; readonly word: AssembledNode } | undefined {
 	const slot = storageNodeOf(node).slots.find((candidate) => candidate.propertyName === 'name');
 	if (slot === undefined || isMultiple(slot)) return undefined;
 	const words = new Set<string>(wordLeafKinds(nodeMap));
 	const [kind, ...more] = slotResolverKinds(slot, nodeMap).leafKinds.filter((leaf) => words.has(leaf));
-	if (kind === undefined || more.length > 0) return undefined;
-	const word = nodeMap.nodes.get(kind)!;
+	return kind === undefined || more.length > 0 ? undefined : { slot, word: nodeMap.nodes.get(kind)! };
+}
+
+function draftNameOf(node: AssembledNode, table: DraftKindTable, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const found = draftNameSlot(node, nodeMap);
+	if (found === undefined) return undefined;
+	const { slot, word } = found;
 	const refused = wordSiteOf(slot, nodeMap, kindEntries);
 	return refused === undefined
 		? `name: (text) => R.${word.rawFactoryName}(text as never)`

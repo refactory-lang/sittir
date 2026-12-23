@@ -193,19 +193,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 									binary(
 										call(id('host'), id('v')),
 										'&&',
-										paren(
-											binary(
-												call(id('inner'), call(t.nonNullExpression(t.subscriptExpression({ object: paren(t.asExpression({ expression: id('v'), type: t.genericType({ name: 'Record', typeArguments: t.typeArguments('string', t.functionType({ parameters: parameters(), returnType: unknown })) }) })), index: id('seat') })))),
-												'||',
-												paren(
-													binary(
-														binary(id('stored'), '!==', undefinedId),
-														'&&',
-														call(id('inner'), call(id('storedSlotRead'), t.asExpression({ expression: id('v'), type: 'object' }), id('seat'), id('stored'), t.false))
-													)
-												)
-											)
-										)
+										call(id('seatHolds'), t.asExpression({ expression: id('v'), type: 'object' }), id('seat'), id('inner'), id('stored'))
 									)
 								),
 								'||',
@@ -254,7 +242,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const imports = [
 		imported('./kinds.js', specifier('TSKindId')),
 		imported('@sittir/common/language', specifier('holdsKinds'), typeSpecifier('KindTest')),
-		...(input.seats ? [values('@sittir/common/language', 'storedSlotRead')] : []),
+		...(input.seats ? [values('@sittir/common/language', 'seatHolds')] : []),
 		types('./types.js', 'NamespaceMap'),
 		...(input.narrowImport ? [types('@sittir/types', 'NarrowTo')] : [])
 	];

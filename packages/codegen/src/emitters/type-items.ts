@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
 import type { ImportItem, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
-import { printPropertyName, printTypeExpression } from './type-expression.ts';
+import { printPropertyName, printSignatures, printTypeExpression } from './type-expression.ts';
 
 export type DeclaredItem = Exclude<TypesItem, ModuleImport>;
 
@@ -22,8 +22,9 @@ function printMembers(members: readonly PropertySignature[], depth: number): str
 	const pad = '  '.repeat(depth);
 	return members
 		.map((member) => {
+			if (member.type.kind !== 'objectType' || member.type.members.length === 0 || member.write !== undefined) return printSignatures(member).map((line) => `${pad}${line};\n`).join('');
 			const head = `${pad}${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: `;
-			return member.type.kind === 'objectType' && member.type.members.length > 0 ? `${head}{\n${printMembers(member.type.members, depth + 1)}${pad}};\n` : `${head}${printTypeExpression(member.type)};\n`;
+			return `${head}{\n${printMembers(member.type.members, depth + 1)}${pad}};\n`;
 		})
 		.join('');
 }
@@ -31,7 +32,7 @@ function printMembers(members: readonly PropertySignature[], depth: number): str
 function printInterface(item: InterfaceItem): string {
 	const heritage = item.extends === undefined || item.extends.length === 0 ? '' : ` extends ${item.extends.map(printTypeExpression).join(', ')}`;
 	const verbatim = (item.verbatimMembers ?? []).map((text) => `  ${text}\n`).join('');
-	return `${item.exported ? 'export ' : ''}interface ${item.name}${heritage} ${item.members.length === 0 && verbatim === '' ? '{}' : `{\n${printMembers(item.members, 1)}${verbatim}}`}`;
+	return `${item.exported ? 'export ' : ''}interface ${item.name}${printTypeParameters(item.typeParameters)}${heritage} ${item.members.length === 0 && verbatim === '' ? '{}' : `{\n${printMembers(item.members, 1)}${verbatim}}`}`;
 }
 
 const docOf = (item: { readonly doc?: string }): string => (item.doc === undefined ? '' : `/** ${item.doc} */\n`);

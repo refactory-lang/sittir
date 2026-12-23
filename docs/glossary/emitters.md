@@ -168,7 +168,7 @@ The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-w
 
 ### `packages/codegen/src/emitters/pinned/guards.ts::emitIs`
 
-Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them (a guard `_at` builds reads its slot through `seatHolds`, which answers for a part of a draft too), `guardsWith` with its kind, form and supertype constants, and `export const is`.
 
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 
@@ -6993,7 +6993,7 @@ A property's name in an object type: a plain name, or a computed property name o
 
 ### `packages/codegen/src/emitters/inputs/type-expression.ts::PropertySignature`
 
-One member of an object type: its name, its type, and whether it is `readonly` or optional.
+One member of an object type: its name, its type, and whether it is `readonly` or optional. A member with `write` takes another type than it gives. It is written as a getter of `type` and a setter of `write`, and is neither readonly nor optional.
 
 ### `packages/codegen/src/emitters/inputs/types.ts::TypeAliasItem`
 
@@ -7093,7 +7093,7 @@ The source text of every verbatim type inside a type expression, in the order th
 
 ### `packages/codegen/src/emitters/type-expression.ts::childTypes`
 
-The type expressions directly inside one: the arguments, elements, operands, members' types and the computed keys of an object type's members. Every walk over a type expression takes its children here, so a new kind is added to one switch.
+The type expressions directly inside one: the arguments, elements and operands, and of an object type's members what each gives, what it takes where that differs (`write`) and its computed key. Every walk over a type expression takes its children here, so a new kind is added to one switch.
 
 ### `packages/codegen/src/emitters/type-expression.ts::wordsOf`
 
@@ -7115,9 +7115,13 @@ The namespaces a type expression reaches into: the first segment of each qualifi
 
 The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
 
+### `packages/codegen/src/emitters/type-expression.ts::printSignatures`
+
+The signatures one member of an object type is written as: one, or a getter and a setter for a member that takes another type than it gives. The object types inside a type expression and an interface's own members both print through it.
+
 ### `packages/codegen/src/emitters/inputs/types.ts::InterfaceItem`
 
-An interface declaration of a types module, exported or not: its name, the types it extends, its member signatures, the line comments that open it and an optional doc comment. `verbatimMembers` are member lines the factory emitter's construction surface writes as text; the pinned renderer reads them as an interface body and places the member nodes after the typed members. They are a named exception that goes when the surface's members become signatures.
+An interface declaration of a types module, exported or not: its name, its type parameters, the types it extends, its member signatures, the line comments that open it and an optional doc comment. `verbatimMembers` are member lines the factory emitter's construction surface writes as text; the pinned renderer reads them as an interface body and places the member nodes after the typed members. They are a named exception that goes when the surface's members become signatures.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::VerbatimTypes`
 
@@ -7127,9 +7131,9 @@ What the renderer needs to place a verbatim type: `read` takes its source text a
 
 Where a type stands as an operand: the element of an array or the object of a lookup (`element`), a member of a union, or a member of an intersection. Each takes parentheses around a different set of kinds.
 
-### `packages/codegen/src/emitters/pinned/type-expression.ts::signatureOf`
+### `packages/codegen/src/emitters/pinned/type-expression.ts::signaturesOf`
 
-Builds one property signature of an object type or interface through the pinned builders.
+Builds one member of an object type or interface through the pinned builders: a property signature, or a getter and a setter for a member that takes another type than it gives.
 
 ### `packages/codegen/src/emitters/type-expression.ts::literalType`
 
@@ -7190,6 +7194,10 @@ What a types module's declarations refer to: `names`, every type name they use, 
 ### `packages/codegen/src/emitters/type-references.ts::referencesOf`
 
 The references of a types module's declarations: every member, heritage clause, constraint and alias, the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from these, so a name is imported exactly when a declaration uses it.
+
+### `packages/codegen/src/emitters/type-references.ts::constraintsOf`
+
+The constraints of a declaration's type parameters: types a declaration refers to beside its own, which the reference walk and the pinned renderer of the types modules both have to visit.
 
 ### `packages/codegen/src/emitters/type-references.ts::usedImports`
 
@@ -7521,11 +7529,17 @@ Every member of a node interface is `readonly`, its slot getters included: a get
 // Multiple accessor returns the array type (same as storage type).
 ```
 
-A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembers`) after its input hints; the accessors are unchanged.
+A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembers`) after its input hints, and after it `__draftSlots__`, the grammar's accessor pairs at the kind's own type (`emitDraftSlots`); the accessors are unchanged.
 
 ### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`) and, for the items of a list read through their wrapper, of what an item reads as (`hoistedItemRead`), so a setter takes a read item back, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`) and, for the items of a list read through their wrapper, of what an item reads as (`hoistedItemRead`), so a setter takes a read item back, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. `$text` names the slot a draft fills from a string (`draftNameSlot`). The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+
+### `packages/codegen/src/emitters/types.ts::emitDraftSlots`
+
+The grammar's `DraftSlots<N>`: for each accessor name of the grammar, an object type with that one property, which gives `DraftRead<N, name>` and takes `DraftWrite<N, name>`, and under `$trivia` the grammar's comment nodes. A kind's interface points at it with its own type (`__draftSlots__`), and `Draft` intersects the entries of the accessors the kind has.
+
+TypeScript lets a property give one type and take another only in a getter and setter pair written out by name; a mapped type has one type for both. Writing the pairs once per grammar and name, not once per kind, keeps the declarations small. The names are those of the slots, of the setters and of the members of a seated group, in alphabetical order, so the text does not depend on the order of the kinds.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
@@ -13287,7 +13301,11 @@ The public names of a kind whose place in the stored slots differs from the slot
 
 ### `packages/codegen/src/emitters/factories.ts::draftNameOf`
 
-How a draft turns a string assigned to `name` into a word: through the one word leaf the slot takes, refusing the words the slot reserves (`wordAt`). `undefined` when the kind has no single `name`, or when its slot takes no word or more than one, since a string would then name no kind.
+How a draft turns a string assigned to `name` into a word: through the word leaf of `draftNameSlot`, refusing the words the slot reserves (`wordAt`). `undefined` for a kind with no such slot.
+
+### `packages/codegen/src/emitters/factories.ts::draftNameSlot`
+
+The slot a draft fills from a string and the word leaf it is made as: the single slot `name`, where it takes exactly one word leaf. `undefined` for a kind with no single `name`, and where the slot takes no word or more than one, since a string would then name no kind. The draft builders read it for the function that makes the word (`draftNameOf`), and the types for what a draft's `name` takes (`slotHintMembers`), so the two cannot disagree.
 
 ### `packages/codegen/src/emitters/factories.ts::draftKindFacts`
 
@@ -13659,7 +13677,7 @@ The narrowing of each kind under a fold: for a slot-bearing kind folded into a s
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberType`
 
-The type expression of one kind under a fold at a position that holds it narrowed: a folded copy is the object of its fold's kind id and the accessors it narrows, and any other kind is its type name. `foldMemberTypeText` prints it for the producers that hold text.
+The type expression of one kind under a fold at a position that holds it narrowed: a folded copy is the object of its fold's kind id and the accessors it narrows (`narrowingType`), and any other kind is its type name. `foldMemberTypeText` prints it for the producers that hold text.
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberTypeText`
 
@@ -13668,6 +13686,8 @@ The type text of one kind under a fold at a position that holds it narrowed, wri
 ### `packages/codegen/src/emitters/types.ts::narrowingType`
 
 The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
+
+In the types modules it also looks up the fold's `__slotHints__` and `__draftSlots__` (`hinted`), so a draft of a node the parent's type narrows has the fold's properties. The factories write the narrowing only in argument types, where no draft is derived from it, and leave the look-ups out.
 
 ### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 

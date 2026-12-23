@@ -1,8 +1,10 @@
 // What every accessor of every node of the corpora gives, in both storages,
 // against what the node's `.Parsed` type declares: a kind id, a node of a kind,
 // a list of those, a text, a boolean, a count, or nothing. A list's items are
-// read through its index. The types come from each grammar's own `types.ts`,
-// through the TypeScript compiler.
+// read through its index. Then the same for a draft of each of those nodes: it
+// has the properties its `Draft` type names, no more and no fewer, and each
+// gives what the type declares. The types come from each grammar's own
+// `types.ts`, through the TypeScript compiler.
 import { join } from 'node:path';
 import ts from 'typescript6';
 import { describe, expect, it } from 'vitest';
@@ -10,49 +12,68 @@ import { createEngine } from '@sittir/common';
 import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { withDraft } from '../../common/src/with-draft.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 
 type View = { readonly $type: number } & Readonly<Record<string, unknown>>;
+type Shapes = ReadonlySet<string>;
 
 interface DeclaredKind {
-	readonly accessors: ReadonlyMap<string, ReadonlySet<string>>;
-	readonly items: ReadonlySet<string> | undefined;
+	readonly reads: ReadonlyMap<string, Shapes>;
+	readonly items: Shapes | undefined;
 }
 
+type Declared = ReadonlyMap<string, DeclaredKind>;
+
 const ABSENT = 'no accessor';
+const DRAFTS = `import type { Draft } from '@sittir/types';
+import type { ParsedByKindId } from './types.ts';
+export type DraftByKindId = { [Kind in keyof ParsedByKindId]: Draft<ParsedByKindId[Kind]> };
+`;
 const members = (type: ts.Type): readonly ts.Type[] => (type.isUnion() ? type.types : [type]);
 
 class Declarations {
 	readonly #checker: ts.TypeChecker;
-	readonly #kinds: ReadonlyMap<string, ts.Type>;
+	readonly nodes: Declared;
+	readonly drafts: Declared;
 
 	constructor(grammar: GrammarName) {
 		const dir = grammarPackageDir(grammar);
 		const { options } = ts.parseJsonConfigFileContent(ts.readConfigFile(join(dir, 'tsconfig.json'), ts.sys.readFile).config, ts.sys, dir);
-		const file = join(dir, 'src', 'types.ts');
-		const program = ts.createProgram([file], { ...options, noEmit: true });
+		const types = join(dir, 'src', 'types.ts');
+		const drafts = join(dir, 'src', 'types.drafts.ts');
+		const host = ts.createCompilerHost(options);
+		const program = ts.createProgram(
+			[types, drafts],
+			{ ...options, noEmit: true },
+			{
+				...host,
+				fileExists: (path) => path === drafts || host.fileExists(path),
+				readFile: (path) => (path === drafts ? DRAFTS : host.readFile(path)),
+				getSourceFile: (path, version, ...rest) => (path === drafts ? ts.createSourceFile(path, DRAFTS, version, true) : host.getSourceFile(path, version, ...rest))
+			}
+		);
 		this.#checker = program.getTypeChecker();
-		const parsed = program.getSourceFile(file)!.statements.find((statement): statement is ts.InterfaceDeclaration => ts.isInterfaceDeclaration(statement) && statement.name.text === 'ParsedByKindId')!;
-		this.#kinds = new Map(parsed.members.map((member) => [String((this.#checker.getTypeAtLocation((member.name as ts.ComputedPropertyName).expression) as ts.NumberLiteralType).value), this.#checker.getTypeAtLocation(member)]));
+		this.nodes = this.#byKind(program.getSourceFile(types)!, 'ParsedByKindId', (read) => (read.flags & ts.TypeFlags.Undefined ? [ABSENT] : read.getCallSignatures().flatMap((call) => [...this.#shapesOf(call.getReturnType())])));
+		this.drafts = this.#byKind(program.getSourceFile(drafts)!, 'DraftByKindId', (read) => this.#shapeOf(read));
 	}
 
-	get kinds(): ReadonlyMap<string, DeclaredKind> {
-		return new Map([...this.#kinds].map(([kind, type]) => [kind, { accessors: this.#accessorsOf(type), items: this.#itemsOf(type) }]));
+	#byKind(file: ts.SourceFile, name: string, shapesOfRead: (read: ts.Type) => readonly string[]): Declared {
+		const table = file.statements.find((statement): statement is ts.InterfaceDeclaration | ts.TypeAliasDeclaration => (ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement)) && statement.name.text === name)!;
+		return new Map(this.#checker.getPropertiesOfType(this.#checker.getTypeAtLocation(table.name)).map((kind) => [kind.name, this.#declaredKind(this.#checker.getTypeOfSymbol(kind), shapesOfRead)]));
 	}
 
-	#accessorsOf(type: ts.Type): ReadonlyMap<string, ReadonlySet<string>> {
-		const isList = this.#itemsOf(type) !== undefined;
-		const named = this.#checker.getPropertiesOfType(type).filter(({ name }) => !name.startsWith('$') && !name.startsWith('_') && !(isList && name in Array.prototype) && !['toString', 'toJSON'].includes(name));
-		return new Map(named.map((property) => [property.name, new Set(members(this.#checker.getTypeOfSymbol(property)).flatMap((member) => (member.flags & ts.TypeFlags.Undefined ? [ABSENT] : member.getCallSignatures().flatMap((call) => [...this.#shapesOf(call.getReturnType())]))))]));
+	#declaredKind(type: ts.Type, shapesOfRead: (read: ts.Type) => readonly string[]): DeclaredKind {
+		const items = members(type).every((member) => member.getProperty('at') !== undefined) ? this.#checker.getIndexTypeOfType(type, ts.IndexKind.Number) : undefined;
+		const named = this.#checker.getPropertiesOfType(type).filter(({ name }) => !name.startsWith('$') && !name.startsWith('_') && !(items !== undefined && name in Array.prototype) && !['toString', 'toJSON'].includes(name));
+		return {
+			reads: new Map(named.map((property) => [property.name, new Set(members(this.#checker.getTypeOfSymbol(property)).flatMap(shapesOfRead))])),
+			items: items === undefined ? undefined : this.#shapesOf(items)
+		};
 	}
 
-	#itemsOf(type: ts.Type): ReadonlySet<string> | undefined {
-		const item = members(type).every((member) => member.getProperty('at') !== undefined) ? this.#checker.getIndexTypeOfType(type, ts.IndexKind.Number) : undefined;
-		return item === undefined ? undefined : this.#shapesOf(item);
-	}
-
-	#shapesOf(type: ts.Type): ReadonlySet<string> {
+	#shapesOf(type: ts.Type): Shapes {
 		return new Set(members(type).flatMap((member) => this.#shapeOf(member)));
 	}
 
@@ -82,44 +103,78 @@ function shapesOf(value: unknown): readonly string[] {
 
 const itemsOf = (value: unknown): readonly unknown[] => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : []);
 
-const admits = (declared: ReadonlySet<string>, shape: string): boolean => declared.has(shape) || (/^id |of id /.test(shape) && declared.has(shape.replace(/id \d+$/, 'number')));
+function propertiesOf(draft: View): readonly string[] {
+	const names = 'text' in draft ? ['text'] : [];
+	for (const name in draft) if (!/^\d+$/.test(name)) names.push(name);
+	return names;
+}
 
-function undeclaredReads(declared: ReadonlyMap<string, DeclaredKind>, kindName: (kind: number) => string | undefined, roots: Iterable<unknown>): { compared: number; undeclared: readonly string[] } {
-	const undeclared = new Set<string>();
-	let compared = 0;
+const admits = (declared: Shapes, shape: string): boolean => declared.has(shape) || (/^id |of id /.test(shape) && declared.has(shape.replace(/id \d+$/, 'number')));
+
+class Reads {
+	readonly #undeclared = new Set<string>();
+	readonly #declared: Declared;
+	readonly #kindName: (kind: number) => string | undefined;
+	compared = 0;
+
+	constructor(declared: Declared, kindName: (kind: number) => string | undefined) {
+		this.#declared = declared;
+		this.#kindName = kindName;
+	}
+
+	get undeclared(): readonly string[] {
+		return [...this.#undeclared].sort();
+	}
+
+	compare(view: View, read: (name: string) => readonly string[], names?: readonly string[]): void {
+		const kind = this.#kindName(view.$type) ?? String(view.$type);
+		const declared = this.#declared.get(String(view.$type));
+		if (Symbol.iterator in view) this.#check(`an item of ${kind}`, itemsOf(view).flatMap(shapesOf), declared?.items);
+		for (const [name, admitted] of declared?.reads ?? []) this.#check(`${kind}.${name}`, read(name), admitted);
+		for (const name of names ?? []) if (!declared?.reads.has(name)) this.#undeclared.add(`${kind} has ${name}`);
+	}
+
+	#check(site: string, shapes: readonly string[], admitted: Shapes | undefined): void {
+		this.compared++;
+		for (const shape of shapes) if (admitted === undefined || !admits(admitted, shape)) this.#undeclared.add(`${site} gives ${shape.replace(/(id|kind) (\d+)$/, (_, form: string, id: string) => `${form} ${this.#kindName(Number(id)) ?? id}`)}`);
+	}
+}
+
+function compareReads({ nodes, drafts }: Declarations, kindName: (kind: number) => string | undefined, roots: Iterable<unknown>): { nodes: Reads; drafts: Reads } {
+	const reads = { nodes: new Reads(nodes, kindName), drafts: new Reads(drafts, kindName) };
 	const seen = new Set<object>();
 	const pending = [...roots];
 	while (pending.length > 0) {
 		const view = pending.pop();
 		if (!isView(view) || seen.has(view)) continue;
 		seen.add(view);
-		const name = kindName(view.$type) ?? String(view.$type);
-		const kind = declared.get(String(view.$type));
-		const check = (site: string, shapes: readonly string[], admitted: ReadonlySet<string> | undefined): void => {
-			compared++;
-			for (const shape of shapes) if (admitted === undefined || !admits(admitted, shape)) undeclared.add(`${site} gives ${shape.replace(/(id|kind) (\d+)$/, (_, form: string, id: string) => `${form} ${kindName(Number(id)) ?? id}`)}`);
-		};
-		if (Symbol.iterator in view) check(`an item of ${name}`, itemsOf(view).flatMap(shapesOf), kind?.items);
 		pending.push(...itemsOf(view));
-		for (const [accessor, admitted] of kind?.accessors ?? []) {
-			const read = view[accessor];
-			const value = typeof read === 'function' ? (read as () => unknown).call(view) : undefined;
-			check(`${name}.${accessor}`, typeof read === 'function' ? shapesOf(value) : [ABSENT], admitted);
+		reads.nodes.compare(view, (name) => {
+			const read = view[name];
+			if (typeof read !== 'function') return [ABSENT];
+			const value = (read as () => unknown).call(view);
 			pending.push(value, ...itemsOf(value));
-		}
+			return shapesOf(value);
+		});
+		withDraft(view as never, (edited) => {
+			const draft = edited as View;
+			reads.drafts.compare(draft, (name) => (name in draft ? shapesOf(draft[name]) : [ABSENT]), propertiesOf(draft));
+		});
 	}
-	return { compared, undeclared: [...undeclared].sort() };
+	return reads;
 }
 
-describe('every accessor gives what its type declares', () => {
+describe('every accessor gives what its type declares, and every property of a draft', () => {
 	for (const grammar of allGrammars()) {
 		it(`of every node of the ${grammar} corpus`, async () => {
-			const declared = new Declarations(grammar).kinds;
+			const declarations = new Declarations(grammar);
 			for (const nodeStorage of ['object', 'arena'] as const) {
 				using engine = await createEngine(await languageByName(grammar), { nodeStorage });
-				const { compared, undeclared } = undeclaredReads(declared, (kind) => engine.trivia.kindName(kind as never), loadCorpusEntries(grammar).map(({ source }) => engine.parse(source)));
-				expect(compared, nodeStorage).toBeGreaterThan(100);
-				expect(undeclared, nodeStorage).toEqual([]);
+				const { nodes, drafts } = compareReads(declarations, (kind) => engine.trivia.kindName(kind as never), loadCorpusEntries(grammar).map(({ source }) => engine.parse(source)));
+				expect(nodes.compared, nodeStorage).toBeGreaterThan(100);
+				expect(nodes.undeclared, nodeStorage).toEqual([]);
+				expect(drafts.compared, nodeStorage).toBeGreaterThan(100);
+				expect(drafts.undeclared, `a draft, ${nodeStorage}`).toEqual([]);
 			}
 		}, FULL_PIPELINE_TIMEOUT);
 	}

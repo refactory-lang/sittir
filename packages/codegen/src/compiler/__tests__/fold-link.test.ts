@@ -19,7 +19,7 @@ import { collectSitePreferences, registerOptions } from '../model/site-preferenc
 import { AbstractAssembledCompound, foldedKindOf, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode, type NodeOrTerminal } from '../model/node-map.ts';
 import { builtTypeSurfaceOf, compoundStructureRow } from '../../emitters/factories.ts';
 import { foldMemberType, foldNarrowingsOf, emitTypesModules, printTypesInput } from '../../emitters/types.ts';
-import { functionType, objectType, printTypeExpression, qualifiedIdentifier, typeIdentifier } from '../../emitters/type-expression.ts';
+import { functionType, literalType, lookupType, objectType, printTypeExpression, qualifiedIdentifier, typeIdentifier } from '../../emitters/type-expression.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
@@ -612,7 +612,7 @@ describe('a copy shown as its source', () => {
 			['holds fewer kinds', "alias(edit(copy('items'), { 'item:': $.word }), $.items)", 'NonEmptyArray<Word>']
 		])('takes loosely what the copy holds where it %s', async (_label, list, type) => {
 			const ref = await refTypes(list);
-			expect(ref.slice(ref.indexOf('__looseHints__'), ref.indexOf('__slotHints__'))).toContain(`readonly list: ${type};`);
+			expect(ref.slice(ref.indexOf('__looseHints__'), ref.indexOf('__slotHints__?: {'))).toContain(`readonly list: ${type};`);
 		});
 
 		it('reads what either copy holds where one slot holds two', async () => {
@@ -817,10 +817,11 @@ describe('a copy shown as its source', () => {
 			const copy = nodeMap.nodes.get('_dotted_name_mapping_key')!;
 			expect([copy.foldedInto, copy.userFacing, dotted.foldedKinds?.includes(copy), copy.irKey]).toEqual([dotted, false, true, undefined]);
 			expect(types).not.toMatch(/\bDottedNameMappingKey\b/);
-			expect(keys).toContain('{ readonly $type: TSKindId.DottedName; readonly qualifier: () => Word }');
+			expect(keys).toContain('{ readonly $type: TSKindId.DottedName; readonly __slotHints__?: DottedName["__slotHints__"]; readonly __draftSlots__?: DottedName["__draftSlots__"]; readonly qualifier: () => Word }');
 			expect(foldMemberType(copy, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), '')).toEqual(
 				objectType([
 					{ name: '$type', readonly: true, type: qualifiedIdentifier('TSKindId', 'DottedName') },
+					...['__slotHints__', '__draftSlots__'].map((name) => ({ name, readonly: true, optional: true, type: lookupType(typeIdentifier('DottedName'), literalType(name)) })),
 					{ name: 'qualifier', readonly: true, type: functionType(typeIdentifier('Word')) }
 				])
 			);

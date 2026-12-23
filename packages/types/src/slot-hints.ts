@@ -1,0 +1,58 @@
+export interface SlotHint<Input, Optional extends boolean = false, Rest extends boolean = false, Config = never> {
+	readonly input: Input;
+	readonly optional: Optional;
+	readonly rest: Rest;
+	readonly config: Config;
+}
+export interface ListViewHint<Element, Options extends object> {
+	readonly element: Element;
+	readonly options: Options;
+}
+export interface ListSlotHint<Args extends readonly unknown[]> {
+	readonly args: Args;
+}
+export interface FlatHint<
+	Slot extends string,
+	Group,
+	Keys extends { readonly [Name: string]: string },
+	Optional extends boolean
+> {
+	readonly slot: Slot;
+	readonly group: Group;
+	readonly keys: Keys;
+	readonly optional: Optional;
+}
+export interface BranchHint<Names extends string, Required extends string, Needed extends string> {
+	readonly names: Names;
+	readonly required: Required;
+	readonly needed: Needed;
+}
+
+export type Remap<T, K extends PropertyKey> = { [P in keyof T as P extends K ? never : P]: T[P] };
+export type IsBroadNumber<X> = (<Y>() => Y extends number ? 1 : 2) extends <Y>() => Y extends X ? 1 : 2 ? true : false;
+export type IntersectionOf<U> = (U extends unknown ? (u: U) => void : never) extends (i: infer I) => void ? I : never;
+
+export type HintsOf<Self> = Self extends { readonly __slotHints__?: infer H } ? NonNullable<H> : never;
+/** The vocabulary flags a node type's kind declares (its `__flags__`), or `never` for a kind with none. */
+export type FlagsHintOf<Self> = Self extends { readonly __flags__?: infer F } ? NonNullable<F> : never;
+/** The vocabulary flags a slot test can read on each of a node type's slots (its `__slotFlags__`), by slot accessor. */
+export type SlotFlagsHintOf<Self> = Self extends { readonly __slotFlags__?: infer F } ? NonNullable<F> : never;
+export type SlotHintsOf<Self> = Remap<HintsOf<Self>, '$listView' | '$listSlots' | '$flat' | '$branch' | '$clears' | '$text'>;
+type ClearsOf<Self> = HintsOf<Self> extends { readonly $clears: infer C } ? C : {};
+export type ClearedBy<Self, K> = K extends keyof ClearsOf<Self> ? ClearsOf<Self>[K] & PropertyKey : never;
+export type FlatOf<Self> = HintsOf<Self> extends { readonly $flat: infer F } ? F : never;
+export type BranchOf<Self> = HintsOf<Self> extends { readonly $branch: infer B } ? B : never;
+export type BranchNames<B> = B extends BranchHint<infer Names, string, string> ? Names : never;
+type FlatNames<F> = F extends FlatHint<string, unknown, infer Keys, boolean> ? keyof Keys & string : never;
+export type FlatSeatSlots<F> = F extends FlatHint<infer S, unknown, { readonly [Name: string]: string }, boolean> ? S : never;
+export type FlatKeyNames<Self> = FlatNames<FlatOf<Self>>;
+export type ListViewOf<Self> = HintsOf<Self> extends { readonly $listView: infer L } ? L : never;
+export type ListSlotsOf<Self> = HintsOf<Self> extends { readonly $listSlots: infer L } ? L : {};
+export type SlotInput<Self, K extends keyof SlotHintsOf<Self>> =
+	SlotHintsOf<Self>[K] extends SlotHint<infer I, boolean, boolean, unknown> ? I : never;
+export type SlotOptional<Self, K extends keyof SlotHintsOf<Self>> =
+	SlotHintsOf<Self>[K] extends SlotHint<unknown, infer O, boolean, unknown> ? O : false;
+export type SlotRest<Self, K extends keyof SlotHintsOf<Self>> =
+	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, infer R, unknown> ? R : false;
+export type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
+	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, boolean, infer C> ? C : never;
