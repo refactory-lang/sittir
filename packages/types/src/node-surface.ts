@@ -606,7 +606,9 @@ type WalkDepth = 20;
 
 type Step<Path extends string, Key extends string> = Path extends '' ? Key : `${Path}.${Key}`;
 
-type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Configs<Declared>;
+type ConfigShapes<V, Declared> = V extends { readonly $type: infer Id } ? Tagged<Configs<Declared>, Id> : Untagged<Configs<Declared>>;
+
+type Untagged<C> = C extends { readonly $type: unknown } ? never : C;
 
 type Configs<D> = D extends readonly unknown[] | ((...args: never[]) => unknown) | NodeMarker | string | number | bigint | boolean
 	? never
@@ -647,7 +649,8 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  * function that admits a node is generic over the value and takes `value: V & RefuseUndeclared<V>`. A node of the slot's
  * language keeps its kind, and a node of another language is refused by its own enum. Given the parameter's declared
  * input, a key that no declared config at that place names is refused too, at any depth: TypeScript's own
- * excess-property check does not reach a generic parameter. Given a declared input, a negative number or bigint literal
+ * excess-property check does not reach a generic parameter. A config that needs its `$type` counts only for a value that
+ * has one, so a value without it is held to the keys of the configs that may leave it out. Given a declared input, a negative number or bigint literal
  * is refused too, at any depth, unless `Signed`: a numeric literal a builder writes carries no sign. A value nested
  * deeper than the check reads is refused as too deep to check rather than admitted unread. A value typed `any` proves
  * nothing, so it is admitted.

@@ -62,4 +62,5 @@ export function refusals(grammar: string, calls: readonly Call[]): ReadonlySet<C
 
 export const calleeOf = (kind: string): string => kind[0]!.toLowerCase() + kind.slice(1);
 export const slotType = (kind: string, key: string): string => `null as never as Slot<T.${kind}.Bound, '${key}'>`;
+export const itemType = (kind: string, key: string, item: string): string => `null as never as Extract<Slot<T.${kind}.Bound, '${key}'>[number], { readonly $type: typeof kinds.${item} }>`;
 export const typedSlot = (kind: string, key: string): string => `${key}: ${slotType(kind, key)}`;

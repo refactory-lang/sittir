@@ -447,7 +447,11 @@ A list's or a config's refusals. It stops at a value identical to a member of it
 
 ### `packages/types/src/node-surface.ts::ConfigShapes`
 
-The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant.
+The declared configs a config can be: the config members of its declared shape (`Configs`), narrowed by its `$type` when it carries one (`Tagged`), as TypeScript narrows a union by its discriminant, and to those that need no `$type` when it carries none (`Untagged`). So a one-slot builder, whose declared shape also holds the configs of its slot's kinds, holds an untagged config to its own keys: `awaitExpression({ expression, operator })` names a key only a unary expression has.
+
+### `packages/types/src/node-surface.ts::Untagged`
+
+The declared configs a config without a `$type` can be: those that declare no `$type`, or an optional one.
 
 ### `packages/types/src/node-surface.ts::Configs`
 
@@ -459,7 +463,7 @@ The declared configs whose `$type` admits a tag. A config that declares no `$typ
 
 ### `packages/types/src/node-surface.ts::KeyRefusals`
 
-The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config whose place declares both the kind's own config and its bare slot's config can name a key of either.
+The keys of a config that none of its declared configs names, each as `an unknown key: <path><key>`, a numeric or symbol key included (`KeyText`). `$type` is the tag, which the declared configs narrow by, not a key to check. A config with no declared config at its place, as on a strict builder's value, has no key check. With several declared configs a key is checked against the keys of all of them together (type-fest's `KeysOfUnion`), as TypeScript's own excess-property check does against a union: an untagged config can name a key of any declared config that needs no `$type`, as where a list's own config and that of its one item kind stand at the same place.
 
 ### `packages/types/src/node-surface.ts::FieldRefusals`
 

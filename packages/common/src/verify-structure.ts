@@ -6,7 +6,7 @@ export interface NamedMembership extends KindMembership {
 import { checkArms } from './arm-check.ts';
 import { rejectBareText } from './runtime.ts';
 import { Source } from './source.ts';
-import { isNodeValue } from './utils.ts';
+import { isItemConfig, isNodeValue } from './utils.ts';
 import { isCoordinate } from './read.ts';
 import { sourceOf } from './source-stamp.ts';
 import { isArenaNode } from './built-arena.ts';
@@ -41,24 +41,24 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 	for (const value of values) rejectForeignKind(value, label, expected, kinds, membership);
 }
 
-export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership): void {
+export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership, own?: number): void {
 	const head = args[0];
 	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
-	else if (row.lists !== undefined) checkSpreadKeys(row, args);
+	else if (row.lists !== undefined) checkSpreadKeys(row, args, own);
 	if (membership !== undefined) {
-		for (const [property] of row.hoisted ?? []) checkHoisted(row, property, slotInput(row, args, property), membership);
+		for (const [property] of row.hoisted ?? []) checkHoisted(row, property, slotInput(row, args, property, own), membership);
 	}
 	for (const [slot, holes, arrival] of row.lists ?? []) {
 		if (holes) continue;
-		const absent = listInput(args, slot, arrival).findIndex((item) => item === undefined || item === null);
+		const absent = listInput(args, slot, arrival, own).findIndex((item) => item === undefined || item === null);
 		if (absent >= 0) throw new Error(`${row.kind}.${slot}: absent item at index ${absent}`);
 	}
 }
 
-function slotInput(row: StructureRow, args: readonly unknown[], property: string): readonly unknown[] {
+function slotInput(row: StructureRow, args: readonly unknown[], property: string, own: number | undefined): readonly unknown[] {
 	const head = args[0];
 	const arrival = row.lists?.find(([name]) => name === property)?.[2] ?? 'key';
-	return arrival === 'key' ? (isConfigInput(head) && property in head ? [head[property]] : []) : listInput(args, property, arrival);
+	return arrival === 'key' ? (isConfigInput(head) && property in head ? [head[property]] : []) : listInput(args, property, arrival, own);
 }
 
 type NarrowingRead = NonNullable<StructureRow['narrowings']>[number][1][number];
@@ -105,7 +105,7 @@ function plainObjectInput(value: unknown): value is Record<string, unknown> {
 	return isConfigInput(value) && !('$type' in value);
 }
 
-function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
+function checkSpreadKeys(row: StructureRow, args: readonly unknown[], own: number | undefined): void {
 	const options = row.options ?? [];
 	const head = args[0];
 	const optionsFirst = plainObjectInput(head) && Object.keys(head).every((key) => options.includes(key));
@@ -115,22 +115,26 @@ function checkSpreadKeys(row: StructureRow, args: readonly unknown[]): void {
 	const rest = optionsFirst ? args.slice(1) : args;
 	const [only] = rest;
 	const slots = (row.lists ?? []).map(([name]) => name);
-	if (rest.length === 1 && isConfigInput(only) && slots.some((slot) => slot in only)) refuseUndeclared(row, only, [...slots, ...options], 'config key');
+	if (rest.length === 1 && isListConfig(only, own) && slots.some((slot) => slot in only)) refuseUndeclared(row, only, [...slots, ...options], 'config key');
 }
 
 function isConfigInput(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value) && !isNodeValue(value);
 }
 
-function listInput(args: readonly unknown[], slot: string, arrival: 'key' | number): readonly unknown[] {
+function isListConfig(value: unknown, own: number | undefined): value is Record<string, unknown> {
+	return isConfigInput(value) && (own === undefined || !isItemConfig(value, own));
+}
+
+function listInput(args: readonly unknown[], slot: string, arrival: 'key' | number, own: number | undefined): readonly unknown[] {
 	const head = args[0];
 	if (arrival === 'key') return isConfigInput(head) && Array.isArray(head[slot]) ? (head[slot] as readonly unknown[]) : [];
-	const keyed = args.length === 1 && isConfigInput(head) && slot in head;
+	const keyed = args.length === 1 && isListConfig(head, own) && slot in head;
 	const rest = arrival === 1 && isConfigInput(head) && !keyed ? args.slice(1) : args;
 	const [only] = rest;
 	if (rest.length !== 1) return rest;
 	if (Array.isArray(only)) return only;
-	return isConfigInput(only) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
+	return isListConfig(only, own) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
 }
 
 export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
