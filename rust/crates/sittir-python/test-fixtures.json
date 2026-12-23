@@ -131135,8 +131135,8 @@
     "kind": "roundtrip",
     "pattern": "dotted_name",
     "sourceIn": "a.b",
-    "wrappedOffset": 7,
-    "wrappedText": "import a.b"
+    "wrappedOffset": 24,
+    "wrappedText": "match 0:\n    \n    case {a.b: c}: pass"
   },
   {
     "expectedOutput": "a",
