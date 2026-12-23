@@ -30,6 +30,45 @@ describe('comparing two named-span trees of one source', () => {
 	});
 });
 
+describe('each way two trees of `a + b + c` can differ', () => {
+	const source = 'a + b + c';
+	const sum = (start: number, end: number, ...children: NamedSpan[]): NamedSpan => span('sum', start, end, ...children);
+	const [a, b, c] = [span('id', 0, 1), span('id', 4, 5), span('id', 8, 9)];
+	const flat = span('file', 0, 9, sum(0, 9, a, b, c));
+	const left = span('file', 0, 9, sum(0, 9, sum(0, 5, a, b), c));
+	const right = span('file', 0, 9, sum(0, 9, a, sum(4, 9, b, c)));
+	const compared = (base: NamedSpan, head: NamedSpan) => {
+		const spans = createSpanComparison();
+		spans.add('x.rs', source, base, head);
+		return spans;
+	};
+
+	it('a flat list the head nests: a span only the head has', () => {
+		const spans = compared(flat, left);
+		expect(spans.newKinds()).toMatchObject([{ headKinds: 'sum', count: 1, files: 1 }]);
+		expect([...spans.addedFiles()]).toEqual(['x.rs']);
+		expect(spans.overlaps()).toEqual([]);
+	});
+
+	it('a nested list the head flattens: a base kind that is gone', () => {
+		const spans = compared(left, flat);
+		expect(spans.renamedKinds()).toMatchObject([{ baseKinds: 'sum', headKinds: '(no node)', count: 1, files: 1 }]);
+		expect(spans.newKinds()).toEqual([]);
+	});
+
+	it('a kind renamed at every place', () => {
+		const spans = compared(span('file', 0, 9, sum(0, 9)), span('file', 0, 9, span('product', 0, 9)));
+		expect(spans.renamedKinds()).toMatchObject([{ baseKinds: 'file>sum', headKinds: 'file>product', count: 1, files: 1 }]);
+		expect(spans.splitKinds()).toEqual([]);
+	});
+
+	it('left grouping read as right grouping: a partial overlap, and a span only the head has', () => {
+		const spans = compared(left, right);
+		expect(spans.overlaps()).toMatchObject([{ baseKind: 'sum', headKind: 'sum' }]);
+		expect(spans.newKinds()).toMatchObject([{ headKinds: 'sum' }]);
+	});
+});
+
 describe('naming a tree', () => {
 	it('reads a file of a git ref and of a checkout path alike', () => {
 		const committed = repoTreeNamed('HEAD');
@@ -56,7 +95,7 @@ describe('comparing a parser with itself over real files', () => {
 		expect(comparison.files).toEqual({ found: 3, notSampled: 0, tooLarge: 1, outOfTime: 0, cleanOnBoth: 1, errorOnBoth: 1, errorOnlyOnBase: 0, errorOnlyOnHead: 0 });
 		expect(comparison.restructuredFiles).toEqual([]);
 		expect(comparison.rereadFiles).toEqual([]);
-		expect(formatParserComparison(comparison, 5).split('\n')[0]).toBe('of 2 files, 0 differ in structure; 0 more give a kind a less common reading; none newly fails to parse');
+		expect(formatParserComparison(comparison, 5).split('\n')[0]).toBe('of 2 files, 0 differ in structure; 0 more give a kind a less common reading; 0 have spans only the head has; none newly fails to parse');
 	});
 
 	it('counts the files left at the time limit, and the ones the sample leaves out', async () => {

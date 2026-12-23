@@ -24,7 +24,7 @@ A renamed kind or a flattened list never makes two spans overlap partly, so each
 
 ### `packages/tools/src/compare/parsers.ts::createSpanComparison`
 
-Accumulates, over files, what two named-node trees of one source disagree on: spans that partly overlap, grouped by the two kinds and the head's parent kind, and for each chain of kinds the base has at one span, the chains the head has there. `restructuredFiles` are the files with a partial overlap; `rereadFiles` the files where a kind has a reading other than its most frequent one.
+Accumulates, over files, what two named-node trees of one source disagree on: spans that partly overlap, grouped by the two kinds and the head's parent kind, and for each chain of kinds the base has at one span, the chains the head has there. Every named span of either tree falls in one of: the same kinds; a base chain the head reads in more than one way; a base chain the head always reads as one other chain, or never as a node, which a rename and a misread that always happens look alike in, so each is listed for a reader to accept; or a span only the head has, tallied by its head chain. `restructuredFiles` are the files with a partial overlap; `rereadFiles` the files where a kind has a reading other than its most frequent one; `addedFiles` the files with a span only the head has.
 
 ### `packages/tools/src/compare/parsers.ts::NamedSpan`
 

@@ -34,6 +34,15 @@ interface SplitKind {
 	readonly readings: readonly KindReading[];
 }
 
+interface NewKind extends Disagreement {
+	readonly headKinds: string;
+}
+
+interface RenamedKind extends Disagreement {
+	readonly baseKinds: string;
+	readonly headKinds: string;
+}
+
 interface OneSidedError {
 	readonly line: string;
 	readonly files: readonly string[];
@@ -58,6 +67,9 @@ export interface ParserComparison {
 	readonly rereadFiles: readonly string[];
 	readonly overlaps: readonly OverlapGroup[];
 	readonly splitKinds: readonly SplitKind[];
+	readonly renamedKinds: readonly RenamedKind[];
+	readonly newKinds: readonly NewKind[];
+	readonly addedFiles: readonly string[];
 	readonly errorsOnlyOnBase: readonly OneSidedError[];
 	readonly errorsOnlyOnHead: readonly OneSidedError[];
 }
@@ -152,28 +164,46 @@ export function createSpanComparison(): {
 	add(file: string, source: string, base: NamedSpan, head: NamedSpan): void;
 	overlaps(): readonly OverlapGroup[];
 	splitKinds(): readonly SplitKind[];
+	renamedKinds(): readonly RenamedKind[];
+	newKinds(): readonly NewKind[];
+	addedFiles(): ReadonlySet<string>;
 	restructuredFiles(): ReadonlySet<string>;
 	rereadFiles(): ReadonlySet<string>;
 } {
 	const overlaps = new Map<string, Tally>();
 	const readings = new Map<string, Map<string, Tally>>();
+	const added = new Map<string, Tally>();
 	const filesOf = (tallies: Iterable<Tally>): ReadonlySet<string> => new Set([...tallies].flatMap((tally) => [...tally.files]));
 	return {
 		restructuredFiles: () => filesOf(overlaps.values()),
 		rereadFiles: () => filesOf([...readings.values()].flatMap((row) => [...row.values()].sort((a, b) => b.count - a.count).slice(1))),
+		addedFiles: () => filesOf(added.values()),
+		newKinds: () => [...added].map(([headKinds, tally]) => ({ headKinds, ...disagreementOf(tally) })).sort((a, b) => b.count - a.count),
+		renamedKinds: () =>
+			[...readings]
+				.flatMap(([baseKinds, row]) => {
+					const [only, ...others] = [...row];
+					return only === undefined || others.length > 0 || only[0] === baseKinds ? [] : [{ baseKinds, headKinds: only[0], ...disagreementOf(only[1]) }];
+				})
+				.sort((a, b) => a.baseKinds.localeCompare(b.baseKinds)),
 		add(file, source, base, head) {
 			const at = (span: NamedSpan): string => flat(source.slice(span.start, span.end)).slice(0, 90);
 			partialOverlaps(base, head, (baseSpan, headSpan, headParent) => {
 				add(overlaps, JSON.stringify([baseSpan.kind, headSpan.kind, headParent.kind]), file, () => `${file}  base «${at(baseSpan)}»  head «${at(headSpan)}»`);
 			});
-			const headKinds = kindsBySpan(head);
-			for (const [span, baseKinds] of kindsBySpan(base)) {
+			const inContext = (span: string) => (): string => {
+				const [start, end] = span.split(':').map(Number) as [number, number];
+				return `${file} «${flat(source.slice(Math.max(0, start - 30), start))}⟦${flat(source.slice(start, end)).slice(0, 80)}⟧${flat(source.slice(end, end + 15))}»`;
+			};
+			const baseKindsAt = kindsBySpan(base);
+			const headKindsAt = kindsBySpan(head);
+			for (const [span, baseKinds] of baseKindsAt) {
 				let row = readings.get(baseKinds);
 				if (row === undefined) readings.set(baseKinds, (row = new Map()));
-				add(row, headKinds.get(span) ?? NO_NODE, file, () => {
-					const [start, end] = span.split(':').map(Number) as [number, number];
-					return `${file} «${flat(source.slice(Math.max(0, start - 30), start))}⟦${flat(source.slice(start, end)).slice(0, 80)}⟧${flat(source.slice(end, end + 15))}»`;
-				});
+				add(row, headKindsAt.get(span) ?? NO_NODE, file, inContext(span));
+			}
+			for (const [span, headKinds] of headKindsAt) {
+				if (!baseKindsAt.has(span)) add(added, headKinds, file, inContext(span));
 			}
 		},
 		overlaps() {
@@ -286,6 +316,9 @@ export async function compareParsers(options: CompareParsersOptions): Promise<Pa
 		files: { found: found.length, notSampled: found.length - sampled.length, ...totals },
 		overlaps: spans.overlaps(),
 		splitKinds: spans.splitKinds(),
+		renamedKinds: spans.renamedKinds(),
+		newKinds: spans.newKinds(),
+		addedFiles: [...spans.addedFiles()].sort(),
 		errorsOnlyOnBase: errors(onlyBase),
 		errorsOnlyOnHead: errors(onlyHead)
 	};
@@ -297,12 +330,13 @@ function listed<T>(rows: readonly T[], limit: number, format: (row: T) => readon
 }
 
 export function formatParserComparison(comparison: ParserComparison, limit: number): string {
-	const { files, overlaps, splitKinds, errorsOnlyOnBase, errorsOnlyOnHead } = comparison;
+	const { files, overlaps, splitKinds, renamedKinds, newKinds, errorsOnlyOnBase, errorsOnlyOnHead } = comparison;
 	const compared = files.cleanOnBoth + files.errorOnBoth + files.errorOnlyOnBase + files.errorOnlyOnHead;
 	const newlyFailing = errorsOnlyOnHead.flatMap((row) => row.files).sort();
 	const headline = [
 		`of ${compared} files, ${comparison.restructuredFiles.length} differ in structure`,
 		`${comparison.rereadFiles.length} more give a kind a less common reading`,
+		`${comparison.addedFiles.length} have spans only the head has`,
 		newlyFailing.length === 0 ? 'none newly fails to parse' : `${newlyFailing.length} newly fail to parse: ${newlyFailing.slice(0, 5).join(', ')}${newlyFailing.length > 5 ? ', …' : ''}`
 	].join('; ');
 	const errorRows = (rows: readonly OneSidedError[]): string[] => listed(rows, limit, (row) => [`  ${row.files.length}× ${row.line}`, `      ${row.files[0]}`]);
@@ -317,6 +351,12 @@ export function formatParserComparison(comparison: ParserComparison, limit: numb
 		'',
 		`Base kinds whose spans the head reads in more than one way: ${splitKinds.length}`,
 		...listed(splitKinds, limit, (row) => [`  ${row.baseKinds} (${row.spans} spans)`, ...row.readings.flatMap((reading) => [`    ${reading.count} in ${reading.files} files → ${reading.headKinds}`, `        ${reading.examples[0]}`])]),
+		'',
+		`Base kinds the head always reads as something else: ${renamedKinds.length}`,
+		...listed(renamedKinds, limit, (row) => [`  ${row.baseKinds} → ${row.headKinds === NO_NODE ? 'gone' : row.headKinds}  (${row.count} spans in ${row.files} files)`, `      ${row.examples[0]}`]),
+		'',
+		`Head kinds at spans the base has no node for: ${newKinds.length}`,
+		...listed(newKinds, limit, (row) => [`  ${row.count} in ${row.files} files  ${row.headKinds}`, `      ${row.examples[0]}`]),
 		'',
 		`Files only the head fails to parse: ${files.errorOnlyOnHead}, by the line the first error starts on`,
 		...errorRows(errorsOnlyOnHead),
