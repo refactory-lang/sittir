@@ -25,7 +25,7 @@ export default grammar(enrich(base), wire({
 		import_specs: { 'item:/separator/kind': preference('source_file_text') },
 		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
 		special_argument_list_group: { 'trailing_comma:': preference('blank') },
-		statements: { 'item:/separator/kind': preference('source_file_text'), before: preference('indent'), after: preference('dedent') },
+		statements: { 'item:/separator/before': preference('tight'), 'item:/separator/kind': preference('source_file_text'), before: preference('indent'), after: preference('dedent') },
 		type_conversion_expression: { 'trailing_comma:': preference('blank') },
 		type_declaration_elements: { 'item:/separator/kind': preference('source_file_text') },
 		var_spec_list: { 'var_spec:/separator/kind': preference('source_file_text') },

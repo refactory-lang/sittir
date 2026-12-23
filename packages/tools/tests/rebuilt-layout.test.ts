@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { createEngine } from '../../common/src/index.ts';
 import { spanOf } from '../../common/src/utils.ts';
 import csharp from '../../csharp/src/index.ts';
+import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import {
@@ -182,5 +183,43 @@ describe('a C# directive inside an edited declaration', () => {
 		const text = String(field.$with.modifiers(...field.modifiers()));
 		expect(text).toMatch(/(^|\n)[ \t]*#/);
 		expect(text).not.toMatch(/[^ \t\n][ \t]*#/);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a go statement list rendered on its own (%s storage)', (nodeStorage) => {
+	const source = 'package p\n\nfunc f() {\n\tif x > 0 {\n\t\tif y > 0 {\n\t\t\ta()\n\t\t}\n\t}\n\tb()\n}\n';
+
+	it('starts at the margin, edited', async () => {
+		using engine = (await createEngine(go as never, { nodeStorage })) as any;
+		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
+		expect(String(list.$with.items(...[...list].reverse()).$render())).toBe('b()\nif x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}');
+	});
+
+	it('starts at the margin, built', async () => {
+		using engine = (await createEngine(go as never, { nodeStorage })) as any;
+		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
+		const built = engine.build.statements(...[...list]);
+		expect(String(built.$render())).toBe('if x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}\nb()');
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a comment with its line break set before a go statement (%s storage)', (nodeStorage) => {
+	const listOf = (engine: any, root: any) => [...root.$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
+
+	it.each([
+		['package p\n\nfunc f() {\n\ta(); b()\n}\n', 'package p\n\nfunc f() {\n\ta(); // c\n\tb()\n}\n'],
+		['package p\n\nfunc f() { a(); b() }\n', 'package p\n\nfunc f() { a(); // c\n\tb() }\n']
+	])('indents as the file around it asks (%j)', async (source, expected) => {
+		using engine = (await createEngine(go as never, { nodeStorage })) as any;
+		const root = engine.parse(source);
+		[...listOf(engine, root)][1].$trivia.leading('// c');
+		expect(String(root.$render())).toBe(expected);
+	});
+
+	it('starts at the margin when the list is rendered alone', async () => {
+		using engine = (await createEngine(go as never, { nodeStorage })) as any;
+		const list = listOf(engine, engine.parse('package p\n\nfunc f() {\n\ta(); b()\n}\n'));
+		const [first, second] = [...list];
+		expect(String(list.$with.items(first, second.$trivia.leading('// c')).$render())).toBe('a(); // c\nb()');
 	});
 });

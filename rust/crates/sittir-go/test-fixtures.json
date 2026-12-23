@@ -9670,7 +9670,7 @@
     "wrappedText": "type m1 map[int] int\n"
   },
   {
-    "expectedOutput": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta() ; b()\n}\nfunc f3() {\n\ta() ; b()\n; }\n",
+    "expectedOutput": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta(); b()\n}\nfunc f3() {\n\ta(); b()\n; }\n",
     "grammar": "go",
     "input": {
       "$errors": [],
@@ -9892,13 +9892,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) terminator: (source_file_text)) elements: (source_file_arm2 (function_declaration name: (identifier) parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (empty_statement)))))) terminator: (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta() ; b()\n}\nfunc f3() {\n\ta() ; b()\n; }\n",
+    "expectedSourceOut": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta(); b()\n}\nfunc f3() {\n\ta(); b()\n; }\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nfunc f1() { a() }\nfunc f2() { a(); b() }\nfunc f3() { a(); b(); }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta() ; b()\n}\nfunc f3() {\n\ta() ; b()\n; }\n"
+    "wrappedText": "\npackage main\n\nfunc f1() {\n\ta()\n}\nfunc f2() {\n\ta(); b()\n}\nfunc f3() {\n\ta(); b()\n; }\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -10066,7 +10066,7 @@
     "wrappedText": "func f1() { a() }\n"
   },
   {
-    "expectedOutput": "a() ; b()",
+    "expectedOutput": "a(); b()",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -10126,13 +10126,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))))))",
-    "expectedSourceOut": "a() ; b()",
+    "expectedSourceOut": "a(); b()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a(); b()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a() ; b() }\n"
+    "wrappedText": "func f1() { a(); b() }\n"
   },
   {
     "expectedOutput": "a()",
@@ -10177,7 +10177,7 @@
     "wrappedText": "func f1() { a() }\n"
   },
   {
-    "expectedOutput": "a() ; b()",
+    "expectedOutput": "a(); b()",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -10234,13 +10234,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))))",
-    "expectedSourceOut": "a() ; b()",
+    "expectedSourceOut": "a(); b()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a(); b()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a() ; b() }\n"
+    "wrappedText": "func f1() { a(); b() }\n"
   },
   {
     "expectedOutput": "a()",
@@ -10282,7 +10282,7 @@
     "wrappedText": "func f1() { a() }\n"
   },
   {
-    "expectedOutput": "a() ; b()",
+    "expectedOutput": "a(); b()",
     "grammar": "go",
     "input": {
       "$_layout": {
@@ -10336,16 +10336,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))))",
-    "expectedSourceOut": "a() ; b()",
+    "expectedSourceOut": "a(); b()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a(); b()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a() ; b() }\n"
+    "wrappedText": "func f1() { a(); b() }\n"
   },
   {
-    "expectedOutput": "a() ; b()",
+    "expectedOutput": "a(); b()",
     "grammar": "go",
     "input": {
       "$_layout": {
@@ -10399,13 +10399,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))))",
-    "expectedSourceOut": "a() ; b()",
+    "expectedSourceOut": "a(); b()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a(); b()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a() ; b() }\n"
+    "wrappedText": "func f1() { a(); b() }\n"
   },
   {
     "expectedOutput": "a()",
@@ -13790,7 +13790,7 @@
     "wrappedText": "func f1() {\n  a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n}\n"
   },
   {
-    "expectedOutput": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n",
+    "expectedOutput": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -13927,16 +13927,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n",
+    "expectedSourceOut": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n }\n"
+    "wrappedText": "func f1() { a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n }\n"
   },
   {
-    "expectedOutput": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n",
+    "expectedOutput": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -14070,16 +14070,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier)))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n",
+    "expectedSourceOut": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)\n }\n"
+    "wrappedText": "func f1() { a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)\n }\n"
   },
   {
-    "expectedOutput": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)",
+    "expectedOutput": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -14203,13 +14203,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier) item: (variadic_argument expression: (identifier))))))))",
-    "expectedSourceOut": "a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,)",
+    "expectedSourceOut": "a(b, c ...)\n\na(b, c,)\n\na(b, c ...,)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a(b, c...)\n\n  a(\n    b,\n    c,\n  )\n\n  a(\n    b,\n    c...,\n  )",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(b, c ...)\n\n  a(b, c,)\n\n  a(b, c ...,) }\n"
+    "wrappedText": "func f1() { a(b, c ...)\n\na(b, c,)\n\na(b, c ...,) }\n"
   },
   {
     "expectedOutput": "a(b, c ...)",
@@ -17374,7 +17374,7 @@
     "wrappedText": "func f1() {\n  a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n}\n"
   },
   {
-    "expectedOutput": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n",
+    "expectedOutput": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -17555,16 +17555,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n",
+    "expectedSourceOut": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a[b](c)\n  a[b, c](d)\n  a[b[c], d](e[f])\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n }\n"
+    "wrappedText": "func f1() { a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n }\n"
   },
   {
-    "expectedOutput": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n",
+    "expectedOutput": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -17742,16 +17742,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n",
+    "expectedSourceOut": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a[b](c)\n  a[b, c](d)\n  a[b[c], d](e[f])\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])\n }\n"
+    "wrappedText": "func f1() { a [b](c)\na [b, c](d)\na [b [c], d](e[f])\n }\n"
   },
   {
-    "expectedOutput": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])",
+    "expectedOutput": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -17919,13 +17919,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (identifier))))) operand: (identifier))) (source_file_text) item: (expression_statement (type_conversion_expression type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) item: (type_elem type: (identifier))))) operand: (index_expression operand: (identifier) index: (identifier)))))",
-    "expectedSourceOut": "a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f])",
+    "expectedSourceOut": "a [b](c)\na [b, c](d)\na [b [c], d](e[f])",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a[b](c)\n  a[b, c](d)\n  a[b[c], d](e[f])",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a [b](c)\n  a [b, c](d)\n  a [b [c], d](e[f]) }\n"
+    "wrappedText": "func f1() { a [b](c)\na [b, c](d)\na [b [c], d](e[f]) }\n"
   },
   {
     "expectedOutput": "a [b](c)",
@@ -20518,7 +20518,7 @@
     "wrappedText": "func f1() {\n  return new()\n}\n"
   },
   {
-    "expectedOutput": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n",
+    "expectedOutput": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -20717,13 +20717,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier))))))) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) expression: (selector_expression operand: (identifier) field: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (int_literal_arm3) expression: (int_literal_arm3)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (map_type key: (identifier) value: (identifier)))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n",
+    "expectedSourceOut": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "make(chan<- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan<- int, (new - old), make.stuff)\n\n  make(chan<- int, 5, 10)\n  new(map[string]string)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n }\n"
+    "wrappedText": "func f1() { make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n }\n"
   },
   {
     "expectedOutput": "return new()\n",
@@ -20783,7 +20783,7 @@
     "wrappedText": "func f1() { return new()\n }\n"
   },
   {
-    "expectedOutput": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n",
+    "expectedOutput": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -20979,13 +20979,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier))))))) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) expression: (selector_expression operand: (identifier) field: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (int_literal_arm3) expression: (int_literal_arm3)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (map_type key: (identifier) value: (identifier)))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n",
+    "expectedSourceOut": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "make(chan<- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan<- int, (new - old), make.stuff)\n\n  make(chan<- int, 5, 10)\n  new(map[string]string)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)\n }\n"
+    "wrappedText": "func f1() { make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)\n }\n"
   },
   {
     "expectedOutput": "return new()\n",
@@ -21042,7 +21042,7 @@
     "wrappedText": "func f1() { return new()\n }\n"
   },
   {
-    "expectedOutput": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)",
+    "expectedOutput": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -21228,13 +21228,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier))))))) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) expression: (selector_expression operand: (identifier) field: (identifier))))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (channel_type_send_only value: (identifier)) expression: (int_literal_arm3) expression: (int_literal_arm3)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm1 function: (identifier) arguments: (special_argument_list (special_argument_list_group type: (map_type key: (identifier) value: (identifier))))))))",
-    "expectedSourceOut": "make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string)",
+    "expectedSourceOut": "make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "make(chan<- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan<- int, (new - old), make.stuff)\n\n  make(chan<- int, 5, 10)\n  new(map[string]string)",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { make(chan <- int)\n\n  // `new` and `make` can also be used as variable names\n  make(chan <- int , (new - old), make.stuff)\n\n  make(chan <- int , 5, 10)\n  new(map[string] string) }\n"
+    "wrappedText": "func f1() { make(chan <- int)\n\n// `new` and `make` can also be used as variable names\nmake(chan <- int , (new - old), make.stuff)\n\nmake(chan <- int , 5, 10)\nnew(map[string] string) }\n"
   },
   {
     "expectedOutput": "return new()",
@@ -24571,7 +24571,7 @@
     "wrappedText": "func f1() {\n  _ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n}\n"
   },
   {
-    "expectedOutput": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
+    "expectedOutput": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -24784,16 +24784,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (index_expression operand: (identifier) index: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) end: (int_literal_arm3) capacity: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3) capacity: (int_literal_arm3))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
+    "expectedSourceOut": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n }\n"
+    "wrappedText": "func f1() { _ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n }\n"
   },
   {
-    "expectedOutput": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
+    "expectedOutput": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -25003,16 +25003,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (index_expression operand: (identifier) index: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) end: (int_literal_arm3) capacity: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3) capacity: (int_literal_arm3))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
+    "expectedSourceOut": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]\n }\n"
+    "wrappedText": "func f1() { _ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]\n }\n"
   },
   {
-    "expectedOutput": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]",
+    "expectedOutput": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -25212,13 +25212,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (index_expression operand: (identifier) index: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) end: (int_literal_arm3) capacity: (int_literal_arm3)))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (slice_expression operand: (identifier) start: (int_literal_arm3) end: (int_literal_arm3) capacity: (int_literal_arm3)))))",
-    "expectedSourceOut": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]",
+    "expectedSourceOut": "_ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3]",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "_ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3]",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = a[1]\n  _ = b[:]\n  _ = c[1:]\n  _ = d[1:2]\n  _ = e[:2:3]\n  _ = f[1:2:3] }\n"
+    "wrappedText": "func f1() { _ = a[1]\n_ = b[:]\n_ = c[1:]\n_ = d[1:2]\n_ = e[:2:3]\n_ = f[1:2:3] }\n"
   },
   {
     "expectedOutput": "_ = a[1]",
@@ -28458,7 +28458,7 @@
     "wrappedText": "func f1() {\n  _ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n}\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
+    "expectedOutput": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -28798,16 +28798,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
+    "expectedOutput": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -29144,16 +29144,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)\n }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)\n }\n"
   },
   {
-    "expectedOutput": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)",
+    "expectedOutput": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -29480,13 +29480,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (slice_type element: (qualified_type package: (identifier) name: (identifier))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (parenthesized_type type: (slice_type element: (qualified_type package: (identifier) name: (identifier)))) operand: (selector_expression operand: (identifier) field: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (type_conversion_expression type: (channel_type_receive_only value: (identifier)) operand: (identifier)))) (comment_arm1) (source_file_text) item: (expression_statement (unary_expression operand: (parenthesized_expression expression: (type_conversion_expression type: (channel_type_bidirectional value: (identifier)) operand: (identifier))))) (comment_arm1) (source_file_text) (comment_arm1) item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (unary_expression operand: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (expression_statement (call_expression (call_expression_arm2 function: (parenthesized_expression expression: (selector_expression operand: (identifier) field: (identifier))) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))))",
-    "expectedSourceOut": "_ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)",
+    "expectedSourceOut": "_ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g)",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "_ = []a.b(c.d)\n  _ = ([]a.b)(c.d)\n  _ = <-chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g)",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = []a.b(c.d)\n  _ =([]a.b)(c.d)\n  _ = <- chan int(c) // conversion to channel type\n  <-(chan int(c)) // receive statement\n  // These type conversions cannot be distinguished from call expressions\n  T(x)\n  (*Point)(p)\n  e.f(g)\n  (e.f)(g) }\n"
+    "wrappedText": "func f1() { _ = []a.b(c.d)\n_ =([]a.b)(c.d)\n_ = <- chan int(c) // conversion to channel type\n<-(chan int(c)) // receive statement\n// These type conversions cannot be distinguished from call expressions\nT(x)\n(*Point)(p)\ne.f(g)\n(e.f)(g) }\n"
   },
   {
     "expectedOutput": "_ = []a.b(c.d)",
@@ -31949,7 +31949,7 @@
     "wrappedText": "func f1() {\n  _ = !<-a\n  _ = *foo()\n}\n"
   },
   {
-    "expectedOutput": "_ = !<-a\n  _ = *foo()\n",
+    "expectedOutput": "_ = !<-a\n_ = *foo()\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -32041,16 +32041,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (unary_expression operand: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "_ = !<-a\n  _ = *foo()\n",
+    "expectedSourceOut": "_ = !<-a\n_ = *foo()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "_ = !<-a\n  _ = *foo()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = !<-a\n  _ = *foo()\n }\n"
+    "wrappedText": "func f1() { _ = !<-a\n_ = *foo()\n }\n"
   },
   {
-    "expectedOutput": "_ = !<-a\n  _ = *foo()\n",
+    "expectedOutput": "_ = !<-a\n_ = *foo()\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -32139,16 +32139,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (unary_expression operand: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "_ = !<-a\n  _ = *foo()\n",
+    "expectedSourceOut": "_ = !<-a\n_ = *foo()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "_ = !<-a\n  _ = *foo()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = !<-a\n  _ = *foo()\n }\n"
+    "wrappedText": "func f1() { _ = !<-a\n_ = *foo()\n }\n"
   },
   {
-    "expectedOutput": "_ = !<-a\n  _ = *foo()",
+    "expectedOutput": "_ = !<-a\n_ = *foo()",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -32227,13 +32227,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (unary_expression operand: (identifier))))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (unary_expression operand: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))))))",
-    "expectedSourceOut": "_ = !<-a\n  _ = *foo()",
+    "expectedSourceOut": "_ = !<-a\n_ = *foo()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "_ = !<-a\n  _ = *foo()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { _ = !<-a\n  _ = *foo() }\n"
+    "wrappedText": "func f1() { _ = !<-a\n_ = *foo() }\n"
   },
   {
     "expectedOutput": "_ = !<-a",
@@ -54178,7 +54178,7 @@
     "wrappedText": "func f1() {\n  var x = y\n  const x = 5\n}\n"
   },
   {
-    "expectedOutput": "var x = y\n  const x = 5\n",
+    "expectedOutput": "var x = y\nconst x = 5\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -54250,16 +54250,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (var_declaration (var_spec name: (identifier) value: (expression_list expression: (identifier)))) (source_file_text) item: (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (int_literal_arm3)))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "var x = y\n  const x = 5\n",
+    "expectedSourceOut": "var x = y\nconst x = 5\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "var x = y\n  const x = 5\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { var x = y\n  const x = 5\n }\n"
+    "wrappedText": "func f1() { var x = y\nconst x = 5\n }\n"
   },
   {
-    "expectedOutput": "var x = y\n  const x = 5\n",
+    "expectedOutput": "var x = y\nconst x = 5\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -54328,16 +54328,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (var_declaration (var_spec name: (identifier) value: (expression_list expression: (identifier)))) (source_file_text) item: (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (int_literal_arm3)))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "var x = y\n  const x = 5\n",
+    "expectedSourceOut": "var x = y\nconst x = 5\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "var x = y\n  const x = 5\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { var x = y\n  const x = 5\n }\n"
+    "wrappedText": "func f1() { var x = y\nconst x = 5\n }\n"
   },
   {
-    "expectedOutput": "var x = y\n  const x = 5",
+    "expectedOutput": "var x = y\nconst x = 5",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -54396,13 +54396,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (var_declaration (var_spec name: (identifier) value: (expression_list expression: (identifier)))) (source_file_text) item: (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (int_literal_arm3))))))",
-    "expectedSourceOut": "var x = y\n  const x = 5",
+    "expectedSourceOut": "var x = y\nconst x = 5",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "var x = y\n  const x = 5",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { var x = y\n  const x = 5 }\n"
+    "wrappedText": "func f1() { var x = y\nconst x = 5 }\n"
   },
   {
     "expectedOutput": "var x = y",
@@ -56249,7 +56249,7 @@
     "wrappedText": "func f1() {\n  i++\n  j--\n}\n"
   },
   {
-    "expectedOutput": "i++\n  j--\n",
+    "expectedOutput": "i++\nj--\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -56290,16 +56290,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (inc_statement expression: (identifier)) (source_file_text) item: (dec_statement expression: (identifier))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "i++\n  j--\n",
+    "expectedSourceOut": "i++\nj--\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "i++\n  j--\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { i++\n  j--\n }\n"
+    "wrappedText": "func f1() { i++\nj--\n }\n"
   },
   {
-    "expectedOutput": "i++\n  j--\n",
+    "expectedOutput": "i++\nj--\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -56337,16 +56337,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (inc_statement expression: (identifier)) (source_file_text) item: (dec_statement expression: (identifier))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "i++\n  j--\n",
+    "expectedSourceOut": "i++\nj--\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "i++\n  j--\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { i++\n  j--\n }\n"
+    "wrappedText": "func f1() { i++\nj--\n }\n"
   },
   {
-    "expectedOutput": "i++\n  j--",
+    "expectedOutput": "i++\nj--",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -56374,13 +56374,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (inc_statement expression: (identifier)) (source_file_text) item: (dec_statement expression: (identifier)))",
-    "expectedSourceOut": "i++\n  j--",
+    "expectedSourceOut": "i++\nj--",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "i++\n  j--",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { i++\n  j-- }\n"
+    "wrappedText": "func f1() { i++\nj-- }\n"
   },
   {
     "expectedOutput": "i++",
@@ -57907,7 +57907,7 @@
     "wrappedText": "func f1() {\n  a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n}\n"
   },
   {
-    "expectedOutput": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
+    "expectedOutput": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -58228,16 +58228,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier) expression: (identifier)) right: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3)))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
+    "expectedSourceOut": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n }\n"
+    "wrappedText": "func f1() { a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n }\n"
   },
   {
-    "expectedOutput": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
+    "expectedOutput": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -58555,16 +58555,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier) expression: (identifier)) right: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3)))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
+    "expectedSourceOut": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2\n }\n"
+    "wrappedText": "func f1() { a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2\n }\n"
   },
   {
-    "expectedOutput": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2",
+    "expectedOutput": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -58872,13 +58872,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier) expression: (identifier)) right: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))) (source_file_text) item: (assignment_statement left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm3))))",
-    "expectedSourceOut": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2",
+    "expectedSourceOut": "a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a = 1\n  b, c += 2, 3\n  d *= 3\n  e += 1\n  f /= 2\n  g <<= 1\n  h >>= 1\n  i %= 1\n  j &= 2\n  k &^= 3\n  l -= 1\n  m |= 2\n  n ^= 2 }\n"
+    "wrappedText": "func f1() { a = 1\nb, c += 2, 3\nd *= 3\ne += 1\nf /= 2\ng <<= 1\nh >>= 1\ni %= 1\nj &= 2\nk &^= 3\nl -= 1\nm |= 2\nn ^= 2 }\n"
   },
   {
     "expectedOutput": "a = 1",
@@ -62884,7 +62884,7 @@
     "wrappedText": "func f1() {\n  f()\n}\n"
   },
   {
-    "expectedOutput": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
+    "expectedOutput": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -63256,13 +63256,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
+    "expectedSourceOut": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n }\n"
+    "wrappedText": "func f1() { if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n }\n"
   },
   {
     "expectedOutput": "b()\n",
@@ -63629,7 +63629,7 @@
     "wrappedText": "func f1() { f()\n }\n"
   },
   {
-    "expectedOutput": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
+    "expectedOutput": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -63998,13 +63998,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
+    "expectedSourceOut": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }\n }\n"
+    "wrappedText": "func f1() { if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}\n }\n"
   },
   {
     "expectedOutput": "b()\n",
@@ -64350,7 +64350,7 @@
     "wrappedText": "func f1() { f()\n }\n"
   },
   {
-    "expectedOutput": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }",
+    "expectedOutput": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -64709,13 +64709,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text)))))) (source_file_text) item: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (if_statement condition: (identifier) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) alternative: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))))))",
-    "expectedSourceOut": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }",
+    "expectedSourceOut": "if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if a {\n    b()\n  }\n\n  if a := b(); c {\n    d()\n  }\n\n  if a {\n    b()\n  } else {\n    c()\n  }\n\n  if b {\n    c()\n  } else if d {\n    e()\n  } else {\n    f()\n  } }\n"
+    "wrappedText": "func f1() { if a {\n  b()\n}\n\nif a := b(); c {\n  d()\n}\n\nif a {\n  b()\n} else {\n  c()\n}\n\nif b {\n  c()\n} else if d {\n  e()\n} else {\n  f()\n} }\n"
   },
   {
     "expectedOutput": "b()",
@@ -68541,7 +68541,7 @@
     "wrappedText": "func f1() {\n  a(x)\n  break\n}\n"
   },
   {
-    "expectedOutput": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
+    "expectedOutput": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -68932,16 +68932,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (for_statement body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier))) (statement_list_group (source_file_text)))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm2))) condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (for_statement (for_clause) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
+    "expectedSourceOut": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\nloop2:\n  for ; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for ;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n }\n"
+    "wrappedText": "func f1() { for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n }\n"
   },
   {
-    "expectedOutput": "a()\n  goto loop\n",
+    "expectedOutput": "a()\ngoto loop\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -68991,16 +68991,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a()\n  goto loop\n",
+    "expectedSourceOut": "a()\ngoto loop\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a()\n    goto loop\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  goto loop\n }\n"
+    "wrappedText": "func f1() { a()\ngoto loop\n }\n"
   },
   {
-    "expectedOutput": "a()\n  break loop\n",
+    "expectedOutput": "a()\nbreak loop\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -69050,16 +69050,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a()\n  break loop\n",
+    "expectedSourceOut": "a()\nbreak loop\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a()\n    break loop\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  break loop\n }\n"
+    "wrappedText": "func f1() { a()\nbreak loop\n }\n"
   },
   {
-    "expectedOutput": "a()\n  continue loop2\n",
+    "expectedOutput": "a()\ncontinue loop2\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -69109,16 +69109,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a()\n  continue loop2\n",
+    "expectedSourceOut": "a()\ncontinue loop2\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a()\n    continue loop2\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue loop2\n }\n"
+    "wrappedText": "func f1() { a()\ncontinue loop2\n }\n"
   },
   {
-    "expectedOutput": "a()\n  continue\n",
+    "expectedOutput": "a()\ncontinue\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -69164,16 +69164,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement)) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a()\n  continue\n",
+    "expectedSourceOut": "a()\ncontinue\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a()\n    continue\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue\n }\n"
+    "wrappedText": "func f1() { a()\ncontinue\n }\n"
   },
   {
-    "expectedOutput": "a(x)\n  break\n",
+    "expectedOutput": "a(x)\nbreak\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -69229,16 +69229,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a(x)\n  break\n",
+    "expectedSourceOut": "a(x)\nbreak\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a(x)\n    break\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(x)\n  break\n }\n"
+    "wrappedText": "func f1() { a(x)\nbreak\n }\n"
   },
   {
-    "expectedOutput": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
+    "expectedOutput": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69626,16 +69626,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (for_statement body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier))) (statement_list_group (source_file_text)))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm2))) condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (for_statement (for_clause) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
+    "expectedSourceOut": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\nloop2:\n  for ; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for ;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }\n }\n"
+    "wrappedText": "func f1() { for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}\n }\n"
   },
   {
-    "expectedOutput": "a()\n  goto loop\n",
+    "expectedOutput": "a()\ngoto loop\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69682,16 +69682,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a()\n  goto loop\n",
+    "expectedSourceOut": "a()\ngoto loop\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a()\n    goto loop\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  goto loop\n }\n"
+    "wrappedText": "func f1() { a()\ngoto loop\n }\n"
   },
   {
-    "expectedOutput": "a()\n  break loop\n",
+    "expectedOutput": "a()\nbreak loop\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69738,16 +69738,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a()\n  break loop\n",
+    "expectedSourceOut": "a()\nbreak loop\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a()\n    break loop\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  break loop\n }\n"
+    "wrappedText": "func f1() { a()\nbreak loop\n }\n"
   },
   {
-    "expectedOutput": "a()\n  continue loop2\n",
+    "expectedOutput": "a()\ncontinue loop2\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69794,16 +69794,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a()\n  continue loop2\n",
+    "expectedSourceOut": "a()\ncontinue loop2\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a()\n    continue loop2\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue loop2\n }\n"
+    "wrappedText": "func f1() { a()\ncontinue loop2\n }\n"
   },
   {
-    "expectedOutput": "a()\n  continue\n",
+    "expectedOutput": "a()\ncontinue\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69846,16 +69846,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement)) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a()\n  continue\n",
+    "expectedSourceOut": "a()\ncontinue\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a()\n    continue\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue\n }\n"
+    "wrappedText": "func f1() { a()\ncontinue\n }\n"
   },
   {
-    "expectedOutput": "a(x)\n  break\n",
+    "expectedOutput": "a(x)\nbreak\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -69908,16 +69908,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a(x)\n  break\n",
+    "expectedSourceOut": "a(x)\nbreak\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a(x)\n    break\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(x)\n  break\n }\n"
+    "wrappedText": "func f1() { a(x)\nbreak\n }\n"
   },
   {
-    "expectedOutput": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }",
+    "expectedOutput": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70295,16 +70295,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (for_statement body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier))) (statement_list_group (source_file_text)))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (int_literal_arm2))) condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (labeled_statement label: (identifier) statement: (for_statement (for_clause condition: (binary_expression left: (identifier) right: (int_literal_arm3)) update: (inc_statement expression: (identifier))) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier))) (statement_list_group (source_file_text))))))) (source_file_text) item: (for_statement (for_clause) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))))))",
-    "expectedSourceOut": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }",
+    "expectedSourceOut": "for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\nloop2:\n  for ; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for ;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for {\n    a()\n    goto loop\n  }\n\n  loop: for i := 0; i < 5; i++ {\n    a()\n    break loop\n  }\n\n  loop2: for; i < 10; i++ {\n    a()\n    continue loop2\n  }\n\n  for;; {\n    a()\n    continue\n  }\n\n  for x := range y {\n    a(x)\n    break\n  } }\n"
+    "wrappedText": "func f1() { for {\n  a()\n  goto loop\n}\n\nloop: for i := 0; i < 5; i++ {\n  a()\n  break loop\n}\n\nloop2: for; i < 10; i++ {\n  a()\n  continue loop2\n}\n\nfor;; {\n  a()\n  continue\n}\n\nfor x := range y {\n  a(x)\n  break\n} }\n"
   },
   {
-    "expectedOutput": "a()\n  goto loop",
+    "expectedOutput": "a()\ngoto loop",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70341,16 +70341,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (goto_statement identifier: (identifier)))",
-    "expectedSourceOut": "a()\n  goto loop",
+    "expectedSourceOut": "a()\ngoto loop",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a()\n    goto loop",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  goto loop }\n"
+    "wrappedText": "func f1() { a()\ngoto loop }\n"
   },
   {
-    "expectedOutput": "a()\n  break loop",
+    "expectedOutput": "a()\nbreak loop",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70387,16 +70387,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement label: (identifier)))",
-    "expectedSourceOut": "a()\n  break loop",
+    "expectedSourceOut": "a()\nbreak loop",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a()\n    break loop",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  break loop }\n"
+    "wrappedText": "func f1() { a()\nbreak loop }\n"
   },
   {
-    "expectedOutput": "a()\n  continue loop2",
+    "expectedOutput": "a()\ncontinue loop2",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70433,16 +70433,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement label: (identifier)))",
-    "expectedSourceOut": "a()\n  continue loop2",
+    "expectedSourceOut": "a()\ncontinue loop2",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a()\n    continue loop2",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue loop2 }\n"
+    "wrappedText": "func f1() { a()\ncontinue loop2 }\n"
   },
   {
-    "expectedOutput": "a()\n  continue",
+    "expectedOutput": "a()\ncontinue",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70475,16 +70475,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (continue_statement))",
-    "expectedSourceOut": "a()\n  continue",
+    "expectedSourceOut": "a()\ncontinue",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a()\n    continue",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  continue }\n"
+    "wrappedText": "func f1() { a()\ncontinue }\n"
   },
   {
-    "expectedOutput": "a(x)\n  break",
+    "expectedOutput": "a(x)\nbreak",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -70527,13 +70527,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))) (source_file_text) item: (break_statement))",
-    "expectedSourceOut": "a(x)\n  break",
+    "expectedSourceOut": "a(x)\nbreak",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a(x)\n    break",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a(x)\n  break }\n"
+    "wrappedText": "func f1() { a(x)\nbreak }\n"
   },
   {
     "expectedOutput": "for {\n  a()\n  goto loop\n}",
@@ -73480,7 +73480,7 @@
     "wrappedText": "func f1() {\n  switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n}\n"
   },
   {
-    "expectedOutput": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n",
+    "expectedOutput": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -73740,16 +73740,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_switch_statement value: (identifier) elements: (expression_case value: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement)) (statement_list_group (source_file_text))))) elements: (expression_case value: (expression_list expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement elements: (expression_case value: (expression_list expression: (true)) statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) value: (identifier))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n",
+    "expectedSourceOut": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "switch e {\n    case 1, 2:\n      a()\n      fallthrough\n    case 3:\n      d()\n    default:\n      c()\n      break\n  }\n\n  switch {\n    case true:\n      return\n  }\n\n  switch f := y(); f {\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n }\n"
+    "wrappedText": "func f1() { switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n }\n"
   },
   {
-    "expectedOutput": "a()\n  fallthrough\n",
+    "expectedOutput": "a()\nfallthrough\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -73793,13 +73793,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement)) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "a()\n  fallthrough\n",
+    "expectedSourceOut": "a()\nfallthrough\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a()\n      fallthrough\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  fallthrough\n }\n"
+    "wrappedText": "func f1() { a()\nfallthrough\n }\n"
   },
   {
     "expectedOutput": "d()\n",
@@ -73854,7 +73854,7 @@
     "wrappedText": "func f1() { d()\n }\n"
   },
   {
-    "expectedOutput": "c()\n  break\n",
+    "expectedOutput": "c()\nbreak\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -73900,13 +73900,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "c()\n  break\n",
+    "expectedSourceOut": "c()\nbreak\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "c()\n      break\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { c()\n  break\n }\n"
+    "wrappedText": "func f1() { c()\nbreak\n }\n"
   },
   {
     "expectedOutput": "return\n",
@@ -73948,7 +73948,7 @@
     "wrappedText": "func f1() { return\n }\n"
   },
   {
-    "expectedOutput": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n",
+    "expectedOutput": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -74205,16 +74205,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_switch_statement value: (identifier) elements: (expression_case value: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement)) (statement_list_group (source_file_text))))) elements: (expression_case value: (expression_list expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement elements: (expression_case value: (expression_list expression: (true)) statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) value: (identifier))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n",
+    "expectedSourceOut": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "switch e {\n    case 1, 2:\n      a()\n      fallthrough\n    case 3:\n      d()\n    default:\n      c()\n      break\n  }\n\n  switch {\n    case true:\n      return\n  }\n\n  switch f := y(); f {\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }\n }\n"
+    "wrappedText": "func f1() { switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}\n }\n"
   },
   {
-    "expectedOutput": "a()\n  fallthrough\n",
+    "expectedOutput": "a()\nfallthrough\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -74255,13 +74255,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement)) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "a()\n  fallthrough\n",
+    "expectedSourceOut": "a()\nfallthrough\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "a()\n      fallthrough\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  fallthrough\n }\n"
+    "wrappedText": "func f1() { a()\nfallthrough\n }\n"
   },
   {
     "expectedOutput": "d()\n",
@@ -74313,7 +74313,7 @@
     "wrappedText": "func f1() { d()\n }\n"
   },
   {
-    "expectedOutput": "c()\n  break\n",
+    "expectedOutput": "c()\nbreak\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -74356,13 +74356,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "c()\n  break\n",
+    "expectedSourceOut": "c()\nbreak\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "c()\n      break\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { c()\n  break\n }\n"
+    "wrappedText": "func f1() { c()\nbreak\n }\n"
   },
   {
     "expectedOutput": "return\n",
@@ -74401,7 +74401,7 @@
     "wrappedText": "func f1() { return\n }\n"
   },
   {
-    "expectedOutput": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }",
+    "expectedOutput": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -74648,16 +74648,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_switch_statement value: (identifier) elements: (expression_case value: (expression_list expression: (int_literal_arm3) expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement)) (statement_list_group (source_file_text))))) elements: (expression_case value: (expression_list expression: (int_literal_arm3)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement elements: (expression_case value: (expression_list expression: (true)) statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (expression_switch_statement initializer: (short_var_declaration left: (expression_list expression: (identifier)) right: (expression_list expression: (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) value: (identifier)))",
-    "expectedSourceOut": "switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  }",
+    "expectedSourceOut": "switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "switch e {\n    case 1, 2:\n      a()\n      fallthrough\n    case 3:\n      d()\n    default:\n      c()\n      break\n  }\n\n  switch {\n    case true:\n      return\n  }\n\n  switch f := y(); f {\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e {\n  case 1, 2:\n    a()\n    fallthrough\n  case 3:\n    d()\n  default:\n    c()\n    break\n  }\n\n  switch {\n  case true:\n    return\n  }\n\n  switch f := y(); f {\n  } }\n"
+    "wrappedText": "func f1() { switch e {\ncase 1, 2:\n  a()\n  fallthrough\ncase 3:\n  d()\ndefault:\n  c()\n  break\n}\n\nswitch {\ncase true:\n  return\n}\n\nswitch f := y(); f {\n} }\n"
   },
   {
-    "expectedOutput": "a()\n  fallthrough",
+    "expectedOutput": "a()\nfallthrough",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -74688,13 +74688,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (fallthrough_statement))",
-    "expectedSourceOut": "a()\n  fallthrough",
+    "expectedSourceOut": "a()\nfallthrough",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "a()\n      fallthrough",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { a()\n  fallthrough }\n"
+    "wrappedText": "func f1() { a()\nfallthrough }\n"
   },
   {
     "expectedOutput": "d()",
@@ -74736,7 +74736,7 @@
     "wrappedText": "func f1() { d() }\n"
   },
   {
-    "expectedOutput": "c()\n  break",
+    "expectedOutput": "c()\nbreak",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -74769,13 +74769,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list)))) (source_file_text) item: (break_statement))",
-    "expectedSourceOut": "c()\n  break",
+    "expectedSourceOut": "c()\nbreak",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "c()\n      break",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { c()\n  break }\n"
+    "wrappedText": "func f1() { c()\nbreak }\n"
   },
   {
     "expectedOutput": "return",
@@ -78063,7 +78063,7 @@
     "wrappedText": "func f1() {\n\tswitch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n}\n"
   },
   {
-    "expectedOutput": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n",
+    "expectedOutput": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -78547,13 +78547,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (type_switch_statement value: (identifier) elements: (type_case type: (slice_type element: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (type_case type: (pointer_type type: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (type_switch_statement alias: (expression_list expression: (identifier)) value: (identifier) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (function_type parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (identifier)))) result: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n",
+    "expectedSourceOut": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "switch e.(type) {\n    case []Person:\n      a()\n    case *Dog:\n      break\n  }\n  switch i := x.(type) {\n    case nil:\n    \tprintString(\"x is nil\")\n    case int:\n    \tprintInt(i)\n    case float64:\n    \tprintFloat64(i)\n    case func(int) float64:\n    \tprintFunction(i)\n    case bool, string:\n    \tprintString(\"type is bool or string\")\n    default:\n    \tprintString(\"don't know the type\")\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n }\n"
+    "wrappedText": "func f1() { switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n }\n"
   },
   {
     "expectedOutput": "a()\n",
@@ -79034,7 +79034,7 @@
     "wrappedText": "func f1() { printString(\"don't know the type\")\n }\n"
   },
   {
-    "expectedOutput": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n",
+    "expectedOutput": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -79515,13 +79515,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (type_switch_statement value: (identifier) elements: (type_case type: (slice_type element: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (type_case type: (pointer_type type: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (type_switch_statement alias: (expression_list expression: (identifier)) value: (identifier) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (function_type parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (identifier)))) result: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n",
+    "expectedSourceOut": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "switch e.(type) {\n    case []Person:\n      a()\n    case *Dog:\n      break\n  }\n  switch i := x.(type) {\n    case nil:\n    \tprintString(\"x is nil\")\n    case int:\n    \tprintInt(i)\n    case float64:\n    \tprintFloat64(i)\n    case func(int) float64:\n    \tprintFunction(i)\n    case bool, string:\n    \tprintString(\"type is bool or string\")\n    default:\n    \tprintString(\"don't know the type\")\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}\n }\n"
+    "wrappedText": "func f1() { switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}\n }\n"
   },
   {
     "expectedOutput": "a()\n",
@@ -79978,7 +79978,7 @@
     "wrappedText": "func f1() { printString(\"don't know the type\")\n }\n"
   },
   {
-    "expectedOutput": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}",
+    "expectedOutput": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -80449,13 +80449,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (type_switch_statement value: (identifier) elements: (type_case type: (slice_type element: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list))))) (statement_list_group (source_file_text))))) elements: (type_case type: (pointer_type type: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (break_statement)) (statement_list_group (source_file_text)))))) (source_file_text) item: (type_switch_statement alias: (expression_list expression: (identifier)) value: (identifier) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (function_type parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration type: (identifier)))) result: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (type_case type: (identifier) type: (identifier) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text)))))))",
-    "expectedSourceOut": "switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t}",
+    "expectedSourceOut": "switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "switch e.(type) {\n    case []Person:\n      a()\n    case *Dog:\n      break\n  }\n  switch i := x.(type) {\n    case nil:\n    \tprintString(\"x is nil\")\n    case int:\n    \tprintInt(i)\n    case float64:\n    \tprintFloat64(i)\n    case func(int) float64:\n    \tprintFunction(i)\n    case bool, string:\n    \tprintString(\"type is bool or string\")\n    default:\n    \tprintString(\"don't know the type\")\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { switch e.(type) {\n\tcase []Person:\n\t\ta()\n\tcase *Dog:\n\t\tbreak\n\t}\n\tswitch i := x.(type) {\n\tcase nil:\n\t\tprintString(\"x is nil\")\n\tcase int:\n\t\tprintInt(i)\n\tcase float64:\n\t\tprintFloat64(i)\n\tcase func(int) float64:\n\t\tprintFunction(i)\n\tcase bool, string:\n\t\tprintString(\"type is bool or string\")\n\tdefault:\n\t\tprintString(\"don't know the type\")\n\t} }\n"
+    "wrappedText": "func f1() { switch e.(type) {\ncase []Person:\n\ta()\ncase *Dog:\n\tbreak\n}\nswitch i := x.(type) {\ncase nil:\n\tprintString(\"x is nil\")\ncase int:\n\tprintInt(i)\ncase float64:\n\tprintFloat64(i)\ncase func(int) float64:\n\tprintFunction(i)\ncase bool, string:\n\tprintString(\"type is bool or string\")\ndefault:\n\tprintString(\"don't know the type\")\n} }\n"
   },
   {
     "expectedOutput": "a()",
@@ -84725,7 +84725,7 @@
     "wrappedText": "func f1() {\n  select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n}\n"
   },
   {
-    "expectedOutput": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n",
+    "expectedOutput": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -84994,13 +84994,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (select_statement elements: (communication_case communication: (receive_statement (receive_statement_group left: (expression_list expression: (identifier))) right: (unary_expression operand: (identifier))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (send_statement channel: (identifier) value: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (receive_statement right: (unary_expression operand: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n",
+    "expectedSourceOut": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "select {\n    case x := <-c:\n      println(x)\n    case y <- c:\n      println(5)\n    case <-time.After(1):\n      println(6)\n    default:\n      return\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n }\n"
+    "wrappedText": "func f1() { select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n }\n"
   },
   {
     "expectedOutput": "println(x)\n",
@@ -85228,7 +85228,7 @@
     "wrappedText": "func f1() { return\n }\n"
   },
   {
-    "expectedOutput": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n",
+    "expectedOutput": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -85494,13 +85494,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (select_statement elements: (communication_case communication: (receive_statement (receive_statement_group left: (expression_list expression: (identifier))) right: (unary_expression operand: (identifier))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (send_statement channel: (identifier) value: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (receive_statement right: (unary_expression operand: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n",
+    "expectedSourceOut": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "select {\n    case x := <-c:\n      println(x)\n    case y <- c:\n      println(5)\n    case <-time.After(1):\n      println(6)\n    default:\n      return\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }\n }\n"
+    "wrappedText": "func f1() { select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}\n }\n"
   },
   {
     "expectedOutput": "println(x)\n",
@@ -85716,7 +85716,7 @@
     "wrappedText": "func f1() { return\n }\n"
   },
   {
-    "expectedOutput": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }",
+    "expectedOutput": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -85972,13 +85972,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (select_statement elements: (communication_case communication: (receive_statement (receive_statement_group left: (expression_list expression: (identifier))) right: (unary_expression operand: (identifier))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (send_statement channel: (identifier) value: (identifier)) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (communication_case communication: (receive_statement right: (unary_expression operand: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_arm3))))))) (statement_list_group (source_file_text))))) elements: (default_case statement_list: (statement_list (statement_list_arm (statements item: (return_statement)) (statement_list_group (source_file_text)))))))",
-    "expectedSourceOut": "select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  }",
+    "expectedSourceOut": "select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "select {\n    case x := <-c:\n      println(x)\n    case y <- c:\n      println(5)\n    case <-time.After(1):\n      println(6)\n    default:\n      return\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { select { case x := <-c:\n    println(x)\n  case y <- c:\n    println(5)\n  case <-time.After(1):\n    println(6)\n  default:\n    return\n  } }\n"
+    "wrappedText": "func f1() { select { case x := <-c:\n  println(x)\ncase y <- c:\n  println(5)\ncase <-time.After(1):\n  println(6)\ndefault:\n  return\n} }\n"
   },
   {
     "expectedOutput": "println(x)",
@@ -88215,7 +88215,7 @@
     "wrappedText": "func f1() {\n  defer x.y()\n  go x.y()\n}\n"
   },
   {
-    "expectedOutput": "defer x.y()\n  go x.y()\n",
+    "expectedOutput": "defer x.y()\ngo x.y()\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -88288,16 +88288,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (defer_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list)))) (source_file_text) item: (go_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "defer x.y()\n  go x.y()\n",
+    "expectedSourceOut": "defer x.y()\ngo x.y()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "defer x.y()\n  go x.y()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { defer x.y()\n  go x.y()\n }\n"
+    "wrappedText": "func f1() { defer x.y()\ngo x.y()\n }\n"
   },
   {
-    "expectedOutput": "defer x.y()\n  go x.y()\n",
+    "expectedOutput": "defer x.y()\ngo x.y()\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -88367,16 +88367,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (defer_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list)))) (source_file_text) item: (go_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "defer x.y()\n  go x.y()\n",
+    "expectedSourceOut": "defer x.y()\ngo x.y()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "defer x.y()\n  go x.y()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { defer x.y()\n  go x.y()\n }\n"
+    "wrappedText": "func f1() { defer x.y()\ngo x.y()\n }\n"
   },
   {
-    "expectedOutput": "defer x.y()\n  go x.y()",
+    "expectedOutput": "defer x.y()\ngo x.y()",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -88436,13 +88436,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (defer_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list)))) (source_file_text) item: (go_statement expression: (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list)))))",
-    "expectedSourceOut": "defer x.y()\n  go x.y()",
+    "expectedSourceOut": "defer x.y()\ngo x.y()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "defer x.y()\n  go x.y()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { defer x.y()\n  go x.y() }\n"
+    "wrappedText": "func f1() { defer x.y()\ngo x.y() }\n"
   },
   {
     "expectedOutput": "defer x.y()",
@@ -89556,7 +89556,7 @@
     "wrappedText": "func f1() {\n  println(\"bye\")\n}\n"
   },
   {
-    "expectedOutput": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
+    "expectedOutput": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -89687,13 +89687,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) (source_file_text) item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text)))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
+    "expectedSourceOut": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { {\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n }\n"
+    "wrappedText": "func f1() { {\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n }\n"
   },
   {
     "expectedOutput": "println(\"hi\")\n",
@@ -89830,7 +89830,7 @@
     "wrappedText": "func f1() { println(\"bye\")\n }\n"
   },
   {
-    "expectedOutput": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
+    "expectedOutput": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -89958,13 +89958,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) (source_file_text) item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text)))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
+    "expectedSourceOut": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { {\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }\n }\n"
+    "wrappedText": "func f1() { {\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}\n }\n"
   },
   {
     "expectedOutput": "println(\"hi\")\n",
@@ -90095,7 +90095,7 @@
     "wrappedText": "func f1() { println(\"bye\")\n }\n"
   },
   {
-    "expectedOutput": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }",
+    "expectedOutput": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -90213,13 +90213,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))) (source_file_text) item: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (identifier) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)))))))) (statement_list_group (source_file_text))))))",
-    "expectedSourceOut": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }",
+    "expectedSourceOut": "{\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "{\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { {\n    println(\"hi\")\n  }\n  {\n    println(\"bye\")\n  } }\n"
+    "wrappedText": "func f1() { {\n  println(\"hi\")\n}\n{\n  println(\"bye\")\n} }\n"
   },
   {
     "expectedOutput": "println(\"hi\")",
@@ -93071,7 +93071,7 @@
     "wrappedText": "func f1() {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n"
   },
   {
-    "expectedOutput": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
+    "expectedOutput": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -93270,16 +93270,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier) expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
+    "expectedSourceOut": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n }\n"
+    "wrappedText": "func f1() { for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n }\n"
   },
   {
-    "expectedOutput": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n",
+    "expectedOutput": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -93430,16 +93430,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n",
+    "expectedSourceOut": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n }\n"
+    "wrappedText": "func f1() { func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n }\n"
   },
   {
-    "expectedOutput": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n",
+    "expectedOutput": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n",
     "grammar": "go",
     "input": {
       "$type": 174,
@@ -93551,13 +93551,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text))))",
-    "expectedSourceOut": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n",
+    "expectedSourceOut": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n }\n"
+    "wrappedText": "func f1() { if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n }\n"
   },
   {
     "expectedOutput": "fmt.Println(\"something: %v\", vectors[i])\n",
@@ -93645,7 +93645,7 @@
     "wrappedText": "func f1() { fmt.Println(\"something: %v\", vectors[i])\n }\n"
   },
   {
-    "expectedOutput": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
+    "expectedOutput": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -93841,16 +93841,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier) expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
+    "expectedSourceOut": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }\n }\n"
+    "wrappedText": "func f1() { for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}\n }\n"
   },
   {
-    "expectedOutput": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n",
+    "expectedOutput": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -93998,16 +93998,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n",
+    "expectedSourceOut": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n }\n"
+    "wrappedText": "func f1() { func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()\n }\n"
   },
   {
-    "expectedOutput": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n",
+    "expectedOutput": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n",
     "grammar": "go",
     "input": {
       "$type": 261,
@@ -94116,13 +94116,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))",
-    "expectedSourceOut": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n",
+    "expectedSourceOut": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list_arm",
     "sourceIn": "if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n }\n"
+    "wrappedText": "func f1() { if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}\n }\n"
   },
   {
     "expectedOutput": "fmt.Println(\"something: %v\", vectors[i])\n",
@@ -94207,7 +94207,7 @@
     "wrappedText": "func f1() { fmt.Println(\"something: %v\", vectors[i])\n }\n"
   },
   {
-    "expectedOutput": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }",
+    "expectedOutput": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -94393,16 +94393,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (for_statement (range_clause (receive_statement_group left: (expression_list expression: (identifier) expression: (identifier))) right: (identifier)) body: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list))))) (statement_list_group (source_file_text)))))))",
-    "expectedSourceOut": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }",
+    "expectedSourceOut": "for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { for i, v := range vectors {\n    func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()\n  } }\n"
+    "wrappedText": "func f1() { for i, v := range vectors {\n  func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()\n} }\n"
   },
   {
-    "expectedOutput": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()",
+    "expectedOutput": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -94540,16 +94540,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (expression_statement (call_expression (call_expression_arm2 function: (func_literal parameters: (parameter_list) body: (block statement_list: (statement_list (statement_list_arm (statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text))))))) (statement_list_group (source_file_text)))))) arguments: (argument_list)))))",
-    "expectedSourceOut": "func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }()",
+    "expectedSourceOut": "func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}()",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "func() {\n      if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }\n    }()",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { func() {\n    if v == v {\n      fmt.Println(\"something: %v\", vectors[i])\n    }\n  }() }\n"
+    "wrappedText": "func f1() { func() {\n  if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }\n}() }\n"
   },
   {
-    "expectedOutput": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }",
+    "expectedOutput": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}",
     "grammar": "go",
     "input": {
       "$type": 244,
@@ -94648,13 +94648,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(statements item: (if_statement condition: (binary_expression left: (identifier) right: (identifier)) consequence: (block statement_list: (statement_list (statement_list_arm (statements item: (expression_statement (call_expression (call_expression_arm2 function: (selector_expression operand: (identifier) field: (identifier)) arguments: (argument_list elements: (argument_list_elements item: (interpreted_string_literal elements: (interpreted_string_literal_content)) item: (index_expression operand: (identifier) index: (identifier)))))))) (statement_list_group (source_file_text)))))))",
-    "expectedSourceOut": "if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  }",
+    "expectedSourceOut": "if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statements",
     "sourceIn": "if v == v {\n        fmt.Println(\"something: %v\", vectors[i])\n      }",
     "wrappedOffset": 12,
-    "wrappedText": "func f1() { if v == v {\n    fmt.Println(\"something: %v\", vectors[i])\n  } }\n"
+    "wrappedText": "func f1() { if v == v {\n  fmt.Println(\"something: %v\", vectors[i])\n} }\n"
   },
   {
     "expectedOutput": "fmt.Println(\"something: %v\", vectors[i])",
