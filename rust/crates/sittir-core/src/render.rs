@@ -140,6 +140,14 @@ impl WhitespaceTable {
             (LayoutKinds(before), LayoutKinds(after))
         })
     }
+
+    /// Whether the leaf of `kind` spanning `span` of `text` is a line break
+    /// the grammar reads as a token, as go's statement terminator: it ends in
+    /// one, and its kind is stamped to take a space on either side. What lies
+    /// in it and after it is layout, so no line there starts inside a text.
+    pub(crate) fn is_line_break(&self, text: &[u8], span: crate::types::Span, kind: KindId) -> bool {
+        span.ends_line(text) && self.leaf_edges_of(kind).is_some_and(|(before, after)| before.and(after).has(crate::layout_kinds::LayoutKinds::SPACE))
+    }
 }
 
 /// One node of a coordinate's edge chain (`SourceTable::for_each_edge_level`):

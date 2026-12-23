@@ -807,9 +807,10 @@ mod tests {
 
     /// A trivia entry that writes its text and then its after edge, as a
     /// comment kind's template does: a line comment's edge breaks the line,
-    /// a block comment's is a space. `"\n"` and `" "` are layout entries, a
-    /// line break and a space. The render protocol is under test, not any
-    /// grammar's comment template.
+    /// a block comment's is a space. A `#` comment has no edge of its own, so
+    /// only its held line end breaks the line. `"\n"` and `" "` are layout
+    /// entries, a line break and a space. The render protocol is under test,
+    /// not any grammar's comment template.
     #[derive(Debug, Clone, PartialEq)]
     struct MockTrivia(String);
 
@@ -844,7 +845,9 @@ mod tests {
             if self.0.starts_with("/*") {
                 w.seam(crate::layout_kinds::LayoutKinds::SPACE);
             } else {
-                w.seam(crate::layout_kinds::LayoutKinds::NEWLINE);
+                if !self.0.starts_with('#') {
+                    w.seam(crate::layout_kinds::LayoutKinds::NEWLINE);
+                }
                 w.hold_line_end(crate::render::LineHold::Terminated);
             }
             Ok(())
@@ -1062,6 +1065,29 @@ mod tests {
             w.text("}")
         });
         assert_eq!(text, "a; // note\n}");
+    }
+
+    #[test]
+    fn trailing_comments_leave_the_blank_lines_after_their_owner_standing() {
+        use crate::layout_kinds::LayoutKinds;
+        let followed = |gap: LayoutKinds, comments: &[&str]| {
+            let trivia = NodeTrivia { leading: None, trailing: Some(comments.iter().map(|text| entry(text)).collect()), inner: None };
+            let layout = NodeLayout { trivia: Some(trivia), ..Default::default() };
+            render_with(|w| {
+                NodeLayout::render(Some(&layout), Some(KindId(9)), TriviaRole::Owner, w, |w| {
+                    w.text("a;")?;
+                    w.seam(gap);
+                    Ok(())
+                })?;
+                w.text("b")
+            })
+        };
+        for (gap, written) in [(LayoutKinds::NEWLINE, "\n"), (LayoutKinds::BLANKLINE, "\n\n"), (LayoutKinds::DOUBLE_BLANKLINE, "\n\n\n")] {
+            for comment in ["// c", "# c"] {
+                assert_eq!(followed(gap, &[comment]), format!("a; {comment}{written}b"));
+                assert_eq!(followed(gap, &[comment, "\n", comment]), format!("a; {comment}\n{comment}{written}b"));
+            }
+        }
     }
 
     #[test]

@@ -6200,7 +6200,7 @@
         "value": 1,
         "content": {
           "type": "PATTERN",
-          "value": "[^{}\\n]+"
+          "value": "[^{}]+"
         }
       }
     },
