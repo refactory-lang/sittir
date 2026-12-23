@@ -32,7 +32,11 @@ Accumulates, over files, what two named-node trees of one source disagree on: sp
 
 ### `packages/tools/src/compare/parsers.ts::NamedSpan`
 
-A named node of a parse reduced to its kind, its span and its named children.
+A named node of a parse reduced to its kind, its span and its named children. The span counts bytes, as every span does.
+
+### `packages/tools/src/compare/parsers.ts::namedSpans`
+
+The `NamedSpan` tree of a parsed tree, over the source's `sourceSpans`. The parser is given a JS string, so its node offsets are string indices, and `sourceSpans` turns them into bytes.
 
 ### `packages/tools/src/compare/parsers.ts::ParserComparison`
 

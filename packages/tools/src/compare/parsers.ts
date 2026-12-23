@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import type { Node as TSNode } from 'web-tree-sitter';
+import { sourceSpans, type ByteSpan, type SourceSpans } from '@sittir/common';
 import { REPO_ROOT, assertGrammar, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { repoTreeNamed, type RepoTree } from './repo-tree.ts';
@@ -74,16 +75,17 @@ export interface ParserComparison {
 	readonly errorsOnlyOnHead: readonly OneSidedError[];
 }
 
-function namedSpans(root: TSNode): NamedSpan {
+export function namedSpans(root: TSNode, spans: SourceSpans): NamedSpan {
 	const cursor = root.walk();
+	const spanHere = (): ByteSpan => spans.toSpan({ start: cursor.startIndex, end: cursor.endIndex });
 	try {
-		const top: NamedSpan = { kind: cursor.nodeType, start: cursor.startIndex, end: cursor.endIndex, children: [] };
+		const top: NamedSpan = { kind: cursor.nodeType, ...spanHere(), children: [] };
 		const open = [top];
 		if (!cursor.gotoFirstChild()) return top;
 		for (;;) {
 			let own = open[open.length - 1]!;
 			if (cursor.nodeIsNamed) {
-				const span: NamedSpan = { kind: cursor.nodeType, start: cursor.startIndex, end: cursor.endIndex, children: [] };
+				const span: NamedSpan = { kind: cursor.nodeType, ...spanHere(), children: [] };
 				own.children.push(span);
 				own = span;
 			}
@@ -187,12 +189,14 @@ export function createSpanComparison(): {
 				})
 				.sort((a, b) => a.baseKinds.localeCompare(b.baseKinds)),
 		add(file, source, base, head) {
-			const at = (span: NamedSpan): string => flat(source.slice(span.start, span.end)).slice(0, 90);
+			const text = sourceSpans(source);
+			const at = (span: NamedSpan): string => flat(text.slice(span)).slice(0, 90);
 			partialOverlaps(base, head, (baseSpan, headSpan, headParent) => {
 				add(overlaps, JSON.stringify([baseSpan.kind, headSpan.kind, headParent.kind]), file, () => `${file}  base «${at(baseSpan)}»  head «${at(headSpan)}»`);
 			});
 			const inContext = (span: string) => (): string => {
-				const [start, end] = span.split(':').map(Number) as [number, number];
+				const [first, last] = span.split(':').map(Number) as [number, number];
+				const { start, end } = text.toIndices({ start: first, end: last });
 				return `${file} «${flat(source.slice(Math.max(0, start - 30), start))}⟦${flat(source.slice(start, end)).slice(0, 80)}⟧${flat(source.slice(end, end + 15))}»`;
 			};
 			const baseKindsAt = kindsBySpan(base);
@@ -294,7 +298,8 @@ export async function compareParsers(options: CompareParsersOptions): Promise<Pa
 		using headTree = headParser.parse(source);
 		if (!baseTree.root.hasError && !headTree.root.hasError) {
 			totals.cleanOnBoth += 1;
-			spans.add(file, source, namedSpans(baseTree.root), namedSpans(headTree.root));
+			const text = sourceSpans(source);
+			spans.add(file, source, namedSpans(baseTree.root, text), namedSpans(headTree.root, text));
 		} else if (baseTree.root.hasError && headTree.root.hasError) {
 			totals.errorOnBoth += 1;
 		} else if (headTree.root.hasError) {

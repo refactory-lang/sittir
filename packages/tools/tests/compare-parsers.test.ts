@@ -2,7 +2,9 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { compareParsers, createSpanComparison, formatParserComparison, type NamedSpan } from '../src/compare/parsers.ts';
+import { sourceSpans } from '@sittir/common';
+import { load } from '../src/codegen-surface.ts';
+import { compareParsers, createSpanComparison, formatParserComparison, namedSpans, type NamedSpan } from '../src/compare/parsers.ts';
 import { repoTreeNamed } from '../src/compare/repo-tree.ts';
 
 const span = (kind: string, start: number, end: number, ...children: NamedSpan[]): NamedSpan => ({ kind, start, end, children });
@@ -66,6 +68,27 @@ describe('each way two trees of `a + b + c` can differ', () => {
 		const spans = compared(left, right);
 		expect(spans.overlaps()).toMatchObject([{ baseKind: 'sum', headKind: 'sum' }]);
 		expect(spans.newKinds()).toMatchObject([{ headKinds: 'sum' }]);
+	});
+});
+
+describe('a source with characters of more than one byte', () => {
+	const source = '// é 😀\nfn f() {}\n';
+	const bytesBefore = (text: string): number => Buffer.byteLength(source.slice(0, source.indexOf(text)));
+
+	it('spans its nodes in bytes', async () => {
+		const { languageOf, treeParser } = await load('engineLoader');
+		using parser = treeParser(await languageOf(repoTreeNamed('HEAD').read('packages/rust/.sittir/parser.wasm')));
+		using tree = parser.parse(source);
+		const [, item] = namedSpans(tree.root, sourceSpans(source)).children;
+		expect(item).toMatchObject({ kind: 'function_item', start: bytesBefore('fn'), end: bytesBefore('}') + 1 });
+	});
+
+	it('quotes the text at a byte span', () => {
+		const spans = createSpanComparison();
+		const item = { start: bytesBefore('fn'), end: bytesBefore('}') + 1 };
+		const tree = (kind: string): NamedSpan => span('file', 0, Buffer.byteLength(source), span(kind, item.start, item.end));
+		spans.add('u.rs', source, tree('function_item'), tree('method'));
+		expect(spans.renamedKinds()[0]!.examples[0]).toContain('⟦fn f() {}⟧');
 	});
 });
 
