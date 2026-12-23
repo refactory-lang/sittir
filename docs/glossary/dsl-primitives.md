@@ -253,7 +253,12 @@ way round: Go's `~pkg.List[int]` reads upstream as an instantiation of
 `~pkg.List`, where the language applies `~` to `pkg.List[int]`, so the witness
 names `negated_type` as `kind` and `generic_type` as `read`, and the witness
 test asks which of the two each parser reads outermost, and that the two
-outermost nodes overlap in the text.
+outermost nodes overlap in the text. Where both readings nest one kind in
+itself, no kind tells them apart: python's `a ^ b & c` is a `binary_operator`
+in a `binary_operator` either way. The witness then names `nodeText` in place of
+`read`, the text of the node of `kind` that must stand, `b & c`, and the witness
+test asks that the grammar's own parser has a node of `kind` with exactly that
+text and upstream's has none. A witness gives one of the two, never both.
 
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar

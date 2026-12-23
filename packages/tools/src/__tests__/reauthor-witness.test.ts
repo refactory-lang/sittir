@@ -13,6 +13,7 @@ interface WitnessCase {
 	readonly symbols: readonly string[];
 	readonly cause: RuleCause;
 	readonly read?: string;
+	readonly nodeText?: string;
 }
 
 const cases: WitnessCase[] = [];
@@ -27,9 +28,9 @@ for (const grammar of await invoke('grammars', 'allGrammars')) {
 		for (const { cause, witnesses = [] } of declaration.causes)
 			for (const witness of witnesses) {
 				const { text, kind, form } = witness;
-				const { read } = witness as Partial<MisreadWitness>;
+				const { read, nodeText } = witness as Partial<MisreadWitness>;
 				const symbols = form.flatMap((item) => (typeof item === 'string' ? [] : [item.symbol]));
-				cases.push({ grammar, rule, text, kind, symbols, cause, ...(read === undefined ? {} : { read }) });
+				cases.push({ grammar, rule, text, kind, symbols, cause, ...(read === undefined ? {} : { read }), ...(nodeText === undefined ? {} : { nodeText }) });
 			}
 	}
 }
@@ -113,6 +114,20 @@ async function misreadFacts(grammar: string, text: string, kind: string, read: s
 	return { hasError: upstream.hasError, branchHasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
 
+const REGROUPED_HOLDS = { hasError: false, branchHasError: false, upstream: false, branch: true } as const;
+
+async function regroupedFacts(grammar: string, text: string, kind: string, nodeText: string) {
+	const shown = await shownNamesOf(grammar, kind);
+	const holdsIn = (language: ParserLanguage, names: ReadonlySet<string>): { readonly hasError: boolean; readonly holds: boolean } => {
+		using parser = treeParser(language);
+		using tree = parser.parse(text);
+		return { hasError: tree.root.hasError, holds: nodesOf(tree.root).some((node) => names.has(node.type) && text.slice(node.startIndex, node.endIndex) === nodeText) };
+	};
+	const upstream = holdsIn(await upstreamLanguageOf(grammar), new Set([kind]));
+	const branch = holdsIn(await loadLanguageForGrammar(grammar), shown);
+	return { hasError: upstream.hasError, branchHasError: branch.hasError, upstream: upstream.holds, branch: branch.holds };
+}
+
 const REJECTION_HOLDS = { sittirClean: true, claimed: true, onClaimed: true } as const;
 
 async function rejectionFacts(grammar: string, text: string, kind: string) {
@@ -186,8 +201,21 @@ describe('reauthoring grammar witnesses', () => {
 		expect(await misreadFacts('rust', 'fn f() { loop { break |x| x; } let y = -1; }\n', 'unary_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
 	});
 
-	it.each(cases)('$grammar $rule: upstream accepts or rejects $text as its cause says ($kind)', async ({ grammar, rule, text, kind, symbols, cause, read }) => {
+	it("holds a misread witness that names a node's text where only the grammar's own parser has that node", async () => {
+		expect(await regroupedFacts('python', 'x: A[int] | B[int].C\n', 'member_type', 'B[int].C')).toEqual(REGROUPED_HOLDS);
+	});
+
+	it("fails one whose node both parsers have, and one whose node neither has", async () => {
+		expect(await regroupedFacts('python', 'a & b\n', 'binary_operator', 'a & b')).toEqual({ ...REGROUPED_HOLDS, upstream: true });
+		expect(await regroupedFacts('python', 'a & b | c\n', 'binary_operator', 'b | c')).toEqual({ ...REGROUPED_HOLDS, branch: false });
+	});
+
+	it.each(cases)('$grammar $rule: upstream accepts or rejects $text as its cause says ($kind)', async ({ grammar, rule, text, kind, symbols, cause, read, nodeText }) => {
 		if (cause === 'misreads-valid-syntax') {
+			if (nodeText !== undefined) {
+				expect(await regroupedFacts(grammar, text, kind, nodeText)).toEqual(REGROUPED_HOLDS);
+				return;
+			}
 			expect(await misreadFacts(grammar, text, kind, read!, symbols)).toEqual(MISREAD_HOLDS);
 			return;
 		}

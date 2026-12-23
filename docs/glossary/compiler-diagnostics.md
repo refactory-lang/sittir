@@ -717,7 +717,8 @@ instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
 about valid syntax: either witness's `kind` must be a rule upstream declares;
 upstream's parser must read a `'rejects-valid-syntax'` witness's text with an
 error, and a `'misreads-valid-syntax'` witness must name
-`read`, a rule upstream declares other than `kind`. A misread's form may be one
+`read`, a rule upstream declares other than `kind`, or `nodeText`, the text of a
+node of `kind` that its own text holds, and never both. A misread's form may be one
 upstream derives, as it is when precedence alone picks the other tree, so the
 gate does not judge it. The witness test checks the text against both parsers:
 both parse it without error, and in a pre-order walk of each tree the
@@ -947,7 +948,7 @@ One `ServingVerdict` per `vocabulary` declaration that names the rule it serves.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgeValidSyntaxWitnesses`
 
-The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. Each witness's `kind` must be a rule upstream declares. A rejected-syntax witness holds when upstream's own parser reads its text with an error (`upstreamRejects`, with `RuleCausesInput.upstreamParser`); a clean parse is a `rule-cause-mismatch`, which no `expectDiagnostics` entry may floor. The parse decides, not a derivation from upstream's rules: tree-sitter settles which keywords a word may be and which reserved set applies by parse state, and precedence by conflict, none of which a derivation from the rules sees. So upstream's rules may derive a witness's form, as they derive typescript's `a?.for`, and its parser still refuse the text. A misread witness names `read`, a kind upstream shows other than its `kind`: a rule it declares, or the name of an alias (`showsByAlias`), as rust's `primitive_type` is. Its form is not judged.
+The witness judgement of `'rejects-valid-syntax'` and `'misreads-valid-syntax'`. Each witness's `kind` must be a rule upstream declares. A rejected-syntax witness holds when upstream's own parser reads its text with an error (`upstreamRejects`, with `RuleCausesInput.upstreamParser`); a clean parse is a `rule-cause-mismatch`, which no `expectDiagnostics` entry may floor. The parse decides, not a derivation from upstream's rules: tree-sitter settles which keywords a word may be and which reserved set applies by parse state, and precedence by conflict, none of which a derivation from the rules sees. So upstream's rules may derive a witness's form, as they derive typescript's `a?.for`, and its parser still refuse the text. A misread witness names `read`, a kind upstream shows other than its `kind`: a rule it declares, or the name of an alias (`showsByAlias`), as rust's `primitive_type` is. Where both readings nest one kind in itself it names `nodeText` instead, the text of a node of its `kind`, which its text must hold. One that names both, or neither, is refused. Its form is not judged.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::showsByAlias`
 
