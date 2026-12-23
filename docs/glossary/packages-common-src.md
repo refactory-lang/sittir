@@ -545,13 +545,17 @@ A rebuilt node's unit sides, carried from the node at `index` of the tree it was
 
 ### `packages/common/src/node-data.ts::itemIdentity`
 
-What a slot item is the same item by across a rebuild: a unit by its kind, a read node (or one rebuilt from a read node) by the node it names, and a built node by itself, the object a rebuild that keeps it passes on. Object storage names a node by its handle (`sourceHandleOf`), arena storage by its key in `arena`. There a node rebuilt from a read one is known by the node it came from only as the value the rebuild returned (`placeOf`): read back from the list that holds it, it is known by its own record (`nodeIdentity`). So a revived list's kept statements anchor its units' sides as a parsed list's do: a comment on a `;` stays with the `;` after the statement it followed, not with the first `;` of its kind.
+What a slot item is the same item by across a rebuild: a read node, or one rebuilt from a read node, by the node it names, and any other value as `nodeIdentity` says. Object storage names the node by its handle (`sourceHandleOf`), arena storage by its key: the place the value carries (`placeOf`), or for a rebuilt node read back from its holder, the node its record says it was rebuilt from (`Arena.rebuiltFrom`). It says what an item came from, not that the two are the same: `originsOf` asks it only for what no item is itself.
 
-### `packages/common/src/node-data.ts::alignedItems`
+### `packages/common/src/node-data.ts::originsOf`
 
-The new position of each item a slot keeps, in time and memory linear in the two slots. It takes the two lists as identities: a unit's is its kind id, or `true` for a flag, a node's is any other value that names it, and `undefined` is an item nothing pairs with. `realignedUnits` names a node by the handle it was read under, or by itself (`itemIdentity`), and `inOwnWrappers` by its place (`nodeIdentity`). The nodes both slots hold anchor the units: a unit is the unit of its kind at the same count in the run of units after its anchor (the last kept node before it, at that node's new place, or the slot's start). A node only one of the slots holds anchors nothing, so a new item put between a kept node and a unit leaves the unit in that node's run. A node a slot holds more than once pairs with its places in order. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides. A kept node's new place is in the answer too: `realignedUnits` moves only units' comments and leaves it out, since a node frames itself with its own sides, and `inOwnWrappers` puts the node back in its wrapper by it.
+Where each item a list is given comes from: its place in the list that is set, and whether it is that very item (`same`) or an edit of it. `undefined` is an item the list did not give. It takes time and memory linear in the two lists. The one rule for a list whose items stand in wrappers (`inOwnWrappers`) and one whose items don't (`realignedUnits`, where `wrappers` and `contents` are the same list).
 
-Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains.
+A place is claimed once, in this order: by its wrapper given whole, by its content (`nodeIdentity`), then by an edit of either (`itemIdentity`). So an unchanged item is never passed over for an edit of it, and a node a list holds more than once takes its places in order.
+
+Units have no identity. An item with a place starts a run, and a unit is the unit of its kind at the same count in the run after the last such item before it, or after the start. An item with no place starts none, so a new item put between a kept node and a unit leaves the unit in that node's run. A unit no run places pairs, in order, with a unit of its kind nothing placed, so two different units that swapped places both keep their sides.
+
+Identical units align by order within a run: nothing tells two units of one kind apart, so removing or reordering identical units among themselves keeps their sides by position, not by the unit the caller meant. Removing the first of two commented `;` units keeps the first unit's comment on the `;` that remains. Two edits of one node that stand in one list are told apart by order as well.
 
 ### `packages/common/src/node-data.ts::KindView`
 
@@ -951,7 +955,7 @@ Gives a built node its unit children's sides as held layout (`$_layout.units`), 
 
 ### `packages/common/src/node-data.ts::realignedUnits`
 
-Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are aligned between the two (`alignedItems`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
+Unit-side records moved from the node they were recorded on (`before`) to the node a rebuild made from it (`after`). A unit variant is stored as its bare kind and has no identity, so each slot's units are found between the two by what stands around them (`originsOf`): a unit's sides follow it to the item it moved to, and the sides of a unit the rebuild removed, or replaced with a node, go with it. A flag set on both (`true`) is aligned as a unit is (`isUnitItem`), so its keyword's sides follow it, and a flag the rebuild turned off takes them away. The one core behind a parsed source's carried sides (`carriedUnitSides`) and a built source's held ones (`carryUnitSides`).
 
 ### `packages/common/src/interior.ts::interiorPattern`
 
@@ -1077,6 +1081,14 @@ The key of one side of a unit or leaf site in its holder's side record of rows (
 ### `packages/common/src/record-cell.ts::siteOfKey`
 
 `siteKey` read back: the slot's stamped word, the item and the side a site's key holds, as native's `RowFields::site_of` reads it. Sites sort by key, so a holder's sites come grouped by word, then item, then side.
+
+### `packages/common/src/record-cell.ts::NamedSource`
+
+The parsed node a rebuilt record stands for, as its side record names it: the address of the node's holder, its site there (0 for the holder itself) and its span.
+
+### `packages/common/src/record-cell.ts::decodeSideSides`
+
+Reads the parsed node a record was rebuilt from out of the record's side record; `undefined` for a record that stands for none.
 
 ### `packages/common/src/record-cell.ts::decodeSideSource`
 
@@ -1322,6 +1334,10 @@ A read node's text, from its source's entry (`sourceOf`, or the entry its caller
 ### `packages/common/src/built-arena.ts::Arena::parsed`
 
 Whether a record lives in a chunk a read wrote, which the arena reads through `ArenaRecords.read` with no copy, rather than in one its builders wrote. Side reads, renders and releases each take the read path or the built path by it.
+
+### `packages/common/src/built-arena.ts::Arena::rebuiltFrom`
+
+The key (`nodeKey`) of the read node a built record was rebuilt from, as its side record names it (`rebuiltFromParsed`); `undefined` for one built anew. A rebuilt node read back from its holder is another view, which carries no place of its own, so its record is what still tells where it came from (`itemIdentity`).
 
 ### `packages/common/src/built-arena.ts::Arena::rebuiltFromParsed`
 
@@ -1653,13 +1669,17 @@ Maps each entry of a side table, returning the table in the same shape.
 
 Maps each entry of a unit side list.
 
+### `packages/common/src/node-data.ts::nodeKey`
+
+The key of a node in arena storage: its record's address, or, for a node a cell of its holder names, minus the holder's address times the site space plus the packed site (`packedSite`), so it never equals an address. `keyName` splits it again. Refuses a holder past the addresses a key has room for.
+
 ### `packages/common/src/node-data.ts::coordinateIndex`
 
-The one number a node's coordinate gives the native side: a parsed tree's descendant index from its handle, a record's address, or, for a node a cell of its holder names, its key. A key is minus the holder's address times the site space plus the packed site (`packedSite`), so it never equals an address. Snapshot, identity and trivia reads pass it to the native calls.
+The one number a node's coordinate gives the native side: a parsed tree's descendant index from its handle, or in arena storage its key (`nodeKey`). Snapshot, identity and trivia reads pass it to the native calls.
 
 ### `packages/common/src/node-data.ts::keyName`
 
-Splits a key `coordinateIndex` made back into its holder's address and packed site, site 0 for a record's own address. `Arena.rebuiltFromParsed` writes the two into a rebuilt record's name.
+Splits a key `nodeKey` made back into its holder's address and packed site, site 0 for a record's own address. `Arena.rebuiltFromParsed` writes the two into a rebuilt record's name.
 
 ### `packages/common/src/record-cell.ts::packedSite`
 
@@ -1677,7 +1697,7 @@ What says that two values are the same item of one holder, whichever view each c
 
 The items a list is given, with each one the list gave put back in the wrapper it came out of. A list whose items stand in wrappers (`argument`, `type`, `decorator`) reads as their contents, while the comments and blank lines beside an item are on its wrapper, so a list built from the bare contents would lose them. `contents` is what the list reads as and `wrappers` what it holds, item by item; `read` gives both and is called only where one of the given items could be the list's own (`couldHold`).
 
-An item is the list's own when it is the same node (`nodeIdentity`), so one that only reads the same is new, and so is an edited one. Units have no identity and pair by `alignedItems`' rule: by their order among equals, beside the nodes around them. An item given twice takes its wrapper once. A wrapper given whole keeps its place and anchors the units after it, and its content given beside it is new. An edited item gets a new wrapper, and still anchors the units after it where the node it came from did (`itemIdentity`), unless that node is given as well.
+An item is the list's own when it is the same node (`nodeIdentity`), so one that only reads the same is new, and so is an edited one, which gets a new wrapper. Which item came from where, keywords included, is `originsOf`'s rule. An item given twice takes its wrapper once. A wrapper given whole keeps its place, and its content given beside it is new.
 
 Most edits change, add or drop one item, so the two lists are first compared from both ends, view by view, each item with the content and with the wrapper at its place, since a caller may hand back either. Only a list put in another order, or items read through another view, has its identities worked out. Both ways give the same answer; where a unit was dropped the second way decides, since the first cannot tell which of two equal units went.
 

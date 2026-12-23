@@ -255,13 +255,18 @@ export function keyName(key: number, format: NodeIdFormat): { readonly node: num
 	return key >= 0 ? { node: key, site: 0 } : { node: Math.floor(-key / sites), site: -key % sites };
 }
 
+export function nodeKey(node: number, site: number, format: NodeIdFormat): number {
+	if (site === 0) return node;
+	if (node >= 2 ** format.holderBits) throw new Error(`the record at ${node} is past the ${2 ** format.holderBits} addresses a node's key holds`);
+	return -(node * 2 ** (format.itemBits + format.wordBits) + site);
+}
+
 export function coordinateIndex(at: NodeCoordinate, format: NodeIdFormat | undefined): number {
 	const { $node, $site } = at as { readonly $node?: number; readonly $site?: CellSite };
 	if ($node === undefined) return decodeIndex(at.$treeHandle);
 	if ($site === undefined) return $node;
 	if (format === undefined) throw new Error(`the node at item ${$site[1]} of record ${$node} is named in arena storage, and no arena reads it`);
-	if ($node >= 2 ** format.holderBits) throw new Error(`the record at ${$node} is past the ${2 ** format.holderBits} addresses a node's key holds`);
-	return -($node * 2 ** (format.itemBits + format.wordBits) + packedSite($site, format));
+	return nodeKey($node, packedSite($site, format), format);
 }
 
 /** Whether `key` names one of a node's slots (`_<name>`). */
@@ -446,16 +451,17 @@ export function realignedUnits(units: readonly UnitSidesWire[], before: object, 
 	const moved = new Map<string, ReadonlyMap<number, number>>();
 	const [itemsBefore, itemsAfter] = [slotItemsOf(before), slotItemsOf(after)];
 	const arena = arenaOf(after);
-	const identityOf = (item: unknown): unknown => itemIdentity(item, arena);
 	const carried: UnitSidesWire[] = [];
 	for (const unit of units) {
-		let aligned = moved.get(unit.slot);
-		if (aligned === undefined) {
-			aligned = alignedItems(itemsBefore(unit.slot).map(identityOf), itemsAfter(unit.slot).map(identityOf));
-			moved.set(unit.slot, aligned);
+		let places = moved.get(unit.slot);
+		if (places === undefined) {
+			const [held, given] = [itemsBefore(unit.slot), itemsAfter(unit.slot)];
+			const origins = originsOf(given, { wrappers: held, contents: held }, arena);
+			places = new Map(origins.flatMap((origin, item) => (origin !== undefined && isUnitItem(given[item]) ? [[origin.at, item] as const] : [])));
+			moved.set(unit.slot, places);
 		}
-		const item = aligned.get(unit.item);
-		if (item !== undefined && isUnitItem(itemsAfter(unit.slot)[item])) carried.push({ ...unit, item });
+		const item = places.get(unit.item);
+		if (item !== undefined) carried.push({ ...unit, item });
 	}
 	return carried;
 }
@@ -479,8 +485,10 @@ function isUnitItem(item: unknown): boolean {
 function itemIdentity(item: unknown, arena: Arena | undefined): unknown {
 	const handle = isRecord(item) ? sourceHandleOf(item) : undefined;
 	if (handle !== undefined) return `node:${handle}`;
-	const place = isRecord(item) && arena !== undefined ? placeOf(item) : undefined;
-	return place !== undefined && sourceTree(place)?.arena === arena ? `node:${place.index}` : nodeIdentity(item, arena);
+	if (!isRecord(item) || arena === undefined || arenaOf(item) !== arena) return nodeIdentity(item, arena);
+	const built = arenaRefOf(item)?.at;
+	const source = placeOf(item)?.index ?? (built === undefined || arena.parsed(built) ? undefined : arena.rebuiltFrom(built));
+	return source === undefined ? nodeIdentity(item, arena) : `node:${source}`;
 }
 
 export const arenaOf = (node: object): Arena | undefined => handleArenaOf(node) ?? treeOf(node)?.arena;
@@ -532,23 +540,8 @@ export function inOwnWrappers(given: readonly unknown[], arena: Arena | undefine
 	while (end < shorter - start && isAt(given[given.length - 1 - end], contents.length - 1 - end)) end++;
 	const between = given.slice(start, given.length - end);
 	if (between.every(isOther) && !hasUnit(contents, start, contents.length - end)) return [...wrappers.slice(0, start), ...between, ...wrappers.slice(contents.length - end)];
-	const identities = given.map((item) => nodeIdentity(item, arena));
-	const known = new Set(identities);
-	const own = Array.from(contents, (content, at) => {
-		const wrapper = nodeIdentity(wrappers[at], arena);
-		return known.has(wrapper) ? wrapper : nodeIdentity(content, arena);
-	});
-	const held = new Set(own);
-	const standing = (item: unknown, identity: unknown): unknown => {
-		if (known.has(identity) && held.has(identity)) return identity;
-		const source = itemIdentity(item, arena);
-		return known.has(source) ? identity : source;
-	};
-	const before = own.map((identity, at) => standing(contents[at], identity));
-	const after = identities.map((identity, at) => standing(given[at], identity));
-	const items = given.slice();
-	for (const [from, to] of alignedItems(before, after)) if (after[to] === identities[to]) items[to] = wrappers[from];
-	return items;
+	const origins = originsOf(given, { wrappers, contents }, arena);
+	return given.map((item, at) => (origins[at]?.same === true ? wrappers[origins[at].at] : item));
 }
 
 function hasUnit(items: ArrayLike<unknown>, from: number, to: number): boolean {
@@ -556,70 +549,75 @@ function hasUnit(items: ArrayLike<unknown>, from: number, to: number): boolean {
 	return false;
 }
 
-function isUnitIdentity(identity: unknown): boolean {
-	return identity === true || (typeof identity === 'number' && identity >= 0);
+interface Queue {
+	readonly at: number[];
+	next: number;
 }
 
-function addAt<K>(positions: Map<K, number[]>, key: K, at: number): void {
-	const known = positions.get(key);
-	if (known === undefined) positions.set(key, [at]);
-	else known.push(at);
+function queueAt<K>(queues: Map<K, Queue>, key: K, at: number): void {
+	const queue = queues.get(key);
+	if (queue === undefined) queues.set(key, { at: [at], next: 0 });
+	else queue.at.push(at);
 }
 
-export function alignedItems(before: readonly unknown[], after: readonly unknown[]): ReadonlyMap<number, number> {
-	const next = (counts: Map<unknown, number>, identity: unknown): number => {
-		const count = counts.get(identity) ?? 0;
-		counts.set(identity, count + 1);
-		return count;
+const takeFrom = (queue: Queue | undefined): number | undefined => (queue === undefined ? undefined : queue.at[queue.next++]);
+
+interface ItemOrigin {
+	readonly at: number;
+	readonly same: boolean;
+}
+
+export function originsOf(given: readonly unknown[], { wrappers, contents }: WrappedItems, arena: Arena | undefined): readonly (ItemOrigin | undefined)[] {
+	const origins: (ItemOrigin | undefined)[] = given.map(() => undefined);
+	const keptAt = new Map<number, number>();
+	const itself = (item: unknown): unknown => (isUnitItem(item) ? undefined : nodeIdentity(item, arena));
+	const source = (item: unknown): unknown => (isUnitItem(item) ? undefined : itemIdentity(item, arena));
+	const claim = (held: ArrayLike<unknown>, nameOf: (item: unknown) => unknown, names: readonly unknown[], same: boolean): void => {
+		if (!names.some((name, item) => name !== undefined && origins[item] === undefined)) return;
+		const places = new Map<unknown, Queue>();
+		for (let at = 0; at < held.length; at++) if (!keptAt.has(at)) queueAt(places, nameOf(held[at]), at);
+		names.forEach((name, item) => {
+			const at = name === undefined || origins[item] !== undefined ? undefined : takeFrom(places.get(name));
+			if (at === undefined) return;
+			origins[item] = { at, same };
+			keptAt.set(at, item);
+		});
 	};
-	const nodesAt = new Map<unknown, number[]>();
-	after.forEach((identity, j) => {
-		if (identity !== undefined && !isUnitIdentity(identity)) addAt(nodesAt, identity, j);
-	});
-	const aligned = new Map<number, number>();
-	const anchors = new Set<number>();
-	const met = new Map<unknown, number>();
-	before.forEach((identity, i) => {
-		const kept = identity === undefined ? undefined : nodesAt.get(identity)?.[next(met, identity)];
-		if (kept === undefined) return;
-		aligned.set(i, kept);
-		anchors.add(kept);
-	});
-	const runs = new Map<number, Map<unknown, number[]>>();
+	for (const [nameOf, same] of [[itself, true], [source, false]] as const) {
+		const names = given.map((item, at) => (origins[at] === undefined ? nameOf(item) : undefined));
+		if (wrappers !== contents) claim(wrappers, nameOf, names, same);
+		claim(contents, nameOf, names, same);
+	}
+	const runs = new Map<number, Map<unknown, Queue>>();
 	let run = -1;
-	after.forEach((identity, j) => {
-		if (anchors.has(j)) run = j;
-		if (!isUnitIdentity(identity)) return;
-		const kinds = runs.get(run) ?? new Map<unknown, number[]>();
-		runs.set(run, kinds);
-		addAt(kinds, identity, j);
-	});
-	const placed = new Set<number>();
-	let anchor = -1;
-	let counts = new Map<unknown, number>();
-	before.forEach((identity, i) => {
-		const kept = aligned.get(i);
-		if (kept !== undefined) {
-			anchor = kept;
-			counts = new Map();
+	given.forEach((item, at) => {
+		if (origins[at] !== undefined) run = at;
+		else if (isUnitItem(item)) {
+			const units = runs.get(run) ?? new Map<unknown, Queue>();
+			runs.set(run, units);
+			queueAt(units, item, at);
 		}
-		if (!isUnitIdentity(identity)) return;
-		const j = runs.get(anchor)?.get(identity)?.[next(counts, identity)];
-		if (j === undefined || placed.has(j)) return;
-		aligned.set(i, j);
-		placed.add(j);
 	});
-	const free = new Map<unknown, number[]>();
-	after.forEach((identity, j) => {
-		if (isUnitIdentity(identity) && !placed.has(j)) addAt(free, identity, j);
+	const unplaced: number[] = [];
+	run = -1;
+	for (let at = 0; at < contents.length; at++) {
+		const kept = keptAt.get(at);
+		if (kept !== undefined) run = kept;
+		else if (isUnitItem(contents[at])) {
+			const item = takeFrom(runs.get(run)?.get(contents[at]));
+			if (item === undefined) unplaced.push(at);
+			else origins[item] = { at, same: true };
+		}
+	}
+	const free = new Map<unknown, Queue>();
+	given.forEach((item, at) => {
+		if (isUnitItem(item) && origins[at] === undefined) queueAt(free, item, at);
 	});
-	const taken = new Map<unknown, number>();
-	before.forEach((identity, i) => {
-		if (!isUnitIdentity(identity) || aligned.has(i)) return;
-		const j = free.get(identity)?.[next(taken, identity)];
-		if (j !== undefined) aligned.set(i, j);
-	});
-	return aligned;
+	for (const at of unplaced) {
+		const item = takeFrom(free.get(contents[at]));
+		if (item !== undefined) origins[item] = { at, same: true };
+	}
+	return origins;
 }
 
 /**

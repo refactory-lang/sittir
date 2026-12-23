@@ -203,6 +203,8 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			expect(String(node.$with.items(edited, two))).toBe('x.z /* 2 */, true /* 3 */');
 			expect(String(node.$with.items(edited, x, two))).toBe('x.z /* 2 */, x.y /* 2 */, true /* 3 */');
 			expect(String(node.$with.items(one, edited, two))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
+			const [, whole] = node.items();
+			expect(String(node.$with.items(whole.$with.expression(edited), two))).toBe('x.z /* 2 */, true /* 3 */');
 		});
 
 		it('knows an edited item the list holds, and tells it from what it was before', async () => {
@@ -214,7 +216,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const [, edited, last] = [...once];
 			expect(String(once.$with.items(...once))).toBe('true /* 1 */, x.z /* 2 */, true /* 3 */');
 			expect(String(once.$with.items(edited, last))).toBe('x.z /* 2 */, true /* 3 */');
-			if (nodeStorage === 'object') expect(String(once.$with.items(edited.$with.property('w'), last))).toBe('x.w /* 2 */, true /* 3 */');
+			expect(String(once.$with.items(edited.$with.property('w'), last))).toBe('x.w /* 2 */, true /* 3 */');
 			expect(String(once.$with.items(one, x, last))).toBe('true /* 1 */, x.y /* 2 */, true /* 3 */');
 			expect(String(once.$with.items(x, edited, last))).toBe('x.y /* 2 */, x.z /* 2 */, true /* 3 */');
 		});
@@ -249,7 +251,57 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const [, x, two] = node.elements();
 			expect(String(node.$with.elements([x, two]))).toBe('[x.y, true /* 2 */]');
 			expect(String(node.$with.elements([x, engine.build.identifier('z'), two]))).toBe('[x.y, z, true /* 2 */]');
-			if (nodeStorage === 'object') expect(String(node.$with.elements([x.$with.property('z'), two]))).toBe('[x.z, true /* 2 */]');
+			const edited = x.$with.property('z');
+			expect(String(node.$with.elements([edited, two]))).toBe('[x.z, true /* 2 */]');
+			expect(String(node.$with.elements([edited, two, x]))).toBe('[x.z, true /* 1 */, x.y]');
+			const once = node.$with.elements([edited, two]);
+			expect(String(once.$with.elements([engine.build.identifier('w'), ...once.elements()]))).toBe('[w, x.z, true /* 2 */]');
+		});
+
+		describe('with items dropped, moved, edited and put in at random', () => {
+			const LISTS = {
+				'a list with wrappers': ['rust', (items: string) => `fn f() { g(${items}); }\n`, 'ArgumentsElements', (node: any) => [...node], (node: any, items: readonly unknown[]) => node.$with.items(...items)],
+				'a list without': ['typescript', (items: string) => `[${items}];\n`, 'Array', (node: any) => node.elements(), (node: any, items: readonly unknown[]) => node.$with.elements(items)]
+			} as const;
+			const notesOf = (list: string): readonly string[] => list.split(',').map((item) => /\/\* (\d+) \*\//.exec(item)?.[1] ?? '');
+
+			it.each(Object.entries(LISTS))('%s gives a keyword its own comment wherever what is around it tells which it is', async (_, [grammar, source, kind, read, write]) => {
+				const lang = GRAMMARS[grammar];
+				const engine = await lang.createEngine({ nodeStorage });
+				let seed = 7;
+				const below = (count: number): number => {
+					seed = (seed + 0x6d2b79f5) | 0;
+					const mixed = Math.imul(seed ^ (seed >>> 15), seed | 1);
+					const spread = (mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61)) ^ mixed;
+					return ((spread ^ (spread >>> 14)) >>> 0) % count;
+				};
+				const wrong: string[] = [];
+				for (let run = 0; run < 300; run++) {
+					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : `x.p${at}`));
+					const isNode = (at: number): boolean => texts[at]!.startsWith('x');
+					const from: (number | undefined)[] = texts.map((_, at) => [below(3) === 0 ? below(9) : at, at] as const).filter(() => below(3) > 0).sort(([one], [other]) => one - other).map(([, at]) => at);
+					for (let count = below(3); count > 0; count--) from.splice(below(from.length + 1), 0, undefined);
+					if (from.length === 0) continue;
+					const text = source(texts.map((item, at) => `${item} /* ${at} */`).join(', '));
+					const node = engine.parse(text).$query().$descendants.ofType(lang.kinds[kind]).at(0);
+					const own = read(node);
+					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : isNode(at) && below(4) === 0 ? own[at].$with.property('e') : own[at]));
+					const made = String(write(node, given));
+					const notes = notesOf(made);
+					const nodeBefore = (at: number, isKept: (at: number) => boolean): number => (at < 0 || isKept(at) ? at : nodeBefore(at - 1, isKept));
+					const runOf = (at: number): number | undefined => from[nodeBefore(at, (before) => from[before] !== undefined && isNode(from[before]))];
+					const homeOf = (at: number): number | undefined => [nodeBefore(at, (before) => isNode(before) && from.includes(before))].find((before) => before >= 0);
+					const right = from.every((at, place) => {
+						if (at === undefined || isNode(at)) return notes[place] === (at === undefined ? '' : String(at));
+						const held = texts.flatMap((item, other) => (item === texts[at] && homeOf(other) === homeOf(at) ? [other] : []));
+						const kept = from.flatMap((other, there) => (other !== undefined && texts[other] === texts[at] && runOf(there) === runOf(place) ? [other] : []));
+						return runOf(place) === homeOf(at) && String(held) === String(kept) ? notes[place] === String(at) : texts[Number(notes[place])] === texts[at];
+					});
+					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made}`);
+				}
+				engine.dispose();
+				expect(wrong).toEqual([]);
+			});
 		});
 
 		it('leaves out an attribute that was left out of the item', async () => {
