@@ -51807,8 +51807,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -51837,8 +51836,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -52053,8 +52051,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -52076,8 +52073,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -52234,8 +52230,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'function'
@@ -52257,8 +52252,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'function',
 									builder: 'genericFunction',
-									kinds: [242],
-									empty: 'charLiteral.empty'
+									kinds: [242]
 								},
 								{
 									key: 'typeArguments',
@@ -52882,8 +52876,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'block',
-									kinds: [310],
-									empty: 'charLiteral.empty'
+									kinds: [310]
 								},
 								{
 									key: 'statements',
@@ -52985,8 +52978,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'block',
-									kinds: [310],
-									empty: 'charLiteral.empty'
+									kinds: [310]
 								},
 								{
 									key: 'trailingExpression',

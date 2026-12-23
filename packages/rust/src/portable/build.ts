@@ -337,7 +337,7 @@ type clause_bounds_removed$Slots = {
 	readonly type: clause_bounds_removed$217_type$Item;
 };
 type clause_import_list$Slots = {
-	readonly items: clause_import_list$226_items$item$Item;
+	readonly items: clause_import_list$226_items$Item;
 };
 type clause_import_list_scoped$Slots = {
 	readonly list: clause_import_list_scoped$225_list$Item;
@@ -670,7 +670,7 @@ type pattern_element_struct_field$Slots = {
 	readonly pattern: pattern_element_struct_field$420_pattern$Item;
 };
 type pattern_expression_binary_logical_or$Slots = {
-	readonly patterns: pattern_expression_binary_logical_or$443_patterns$item$Item;
+	readonly patterns: pattern_expression_binary_logical_or$443_patterns$Item;
 };
 type pattern_expression_call_construct$Slots = {
 	readonly arguments: pattern_expression_call_construct$315_arguments$item$Item;
@@ -769,13 +769,13 @@ type statement_return$Slots = {
 	readonly expression: statement_return$271_expression$Item;
 };
 type type_abstract$Slots = {
-	readonly bounds: type_abstract$252_bounds$item$Item;
+	readonly bounds: type_abstract$252_bounds$Item;
 };
 type type_dynamic$Slots = {
-	readonly bounds: type_dynamic$253_bounds$item$Item;
+	readonly bounds: type_dynamic$253_bounds$Item;
 };
 type type_dynamic_bare$Slots = {
-	readonly bounds: type_dynamic_bare$245_bounds$item$Item;
+	readonly bounds: type_dynamic_bare$245_bounds$Item;
 };
 type type_expression_call_macro$Slots = {
 	readonly callee: type_expression_call_macro$493_callee$Item;
@@ -788,7 +788,7 @@ type type_expression_collection_list_sized$Slots = {
 	readonly length: type_expression_collection_list_sized$238_length$Item;
 };
 type type_expression_collection_tuple$Slots = {
-	readonly elements: type_expression_collection_tuple$240_elements$item$Item;
+	readonly elements: type_expression_collection_tuple$240_elements$Item;
 };
 type type_expression_instantiation$Slots = {
 	readonly type: type_expression_instantiation$243_type$Item;
@@ -1029,7 +1029,7 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 			return unbuilt('clause.bounds.use.bounds', value);
 	}
 };
-type clause_import_list$226_items$item$Item =
+type clause_import_list$226_items$Item =
 	| 'crate'
 	| 'self'
 	| 'super'
@@ -1051,7 +1051,7 @@ type clause_import_list$226_items$item$Item =
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$260$Slots>
 	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260$Slots>
 	| RustMap['narrowings']['clause.import.list']['items']['identifier.qualified'];
-const clause_import_list$226_items$item = (value: clause_import_list$Slots['items']) => {
+const clause_import_list$226_items = (value: clause_import_list$Slots['items']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'crate':
@@ -80822,7 +80822,7 @@ const expression_yield$272_expression = (value: expression_yield$Slots['expressi
 type file$176_shebang$Item = string;
 const file$176_shebang = (value: file$176_shebang$Item) => {
 	if (typeof value === 'string') {
-		return b.shebang(value);
+		return value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('file.shebang', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -95631,7 +95631,7 @@ const pattern_element_struct_field$420_pattern = (value: pattern_element_struct_
 			return unbuilt('pattern.element.struct.field.pattern', value);
 	}
 };
-type pattern_expression_binary_logical_or$443_patterns$item$Item =
+type pattern_expression_binary_logical_or$443_patterns$Item =
 	| '..'
 	| '_'
 	| 'false'
@@ -95754,7 +95754,7 @@ type pattern_expression_binary_logical_or$443_patterns$item$Item =
 	| ArmInput<BuildInput<RustMap, 'pattern.statement.block.const'>, pattern_statement_block_const$Slots>
 	| ArmInput<TailInput<RustMap, 'pattern.statement.block.const', 'const'>, pattern_statement_block_const$Slots>
 	| RustMap['nodes']['pattern.statement.block.const'];
-const pattern_expression_binary_logical_or$443_patterns$item = (
+const pattern_expression_binary_logical_or$443_patterns = (
 	value: pattern_expression_binary_logical_or$Slots['patterns']
 ) => {
 	if (typeof value === 'string') {
@@ -114549,16 +114549,16 @@ const statement_if$284_alternative = (value: statement_if$Slots['alternative']) 
 		return unnumbered('statement.if.alternative', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [284, 310])) return b.elseClause(value);
+		if (seated(value, [284, 310])) return value;
 		return unseated('statement.if.alternative', value);
 	}
 	switch (value.$path) {
 		case 'block':
 		case 'statement.block':
-			return b.elseClause(statement_block$310(value));
+			return statement_block$310(value);
 		case 'if':
 		case 'statement.if':
-			return b.elseClause(statement_if$284(value));
+			return statement_if$284(value);
 		default:
 			return unbuilt('statement.if.alternative', value);
 	}
@@ -125923,7 +125923,7 @@ const statement_return$271_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type type_abstract$252_bounds$item$Item =
+type type_abstract$252_bounds$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
@@ -125954,7 +125954,7 @@ type type_abstract$252_bounds$item$Item =
 			type_expression_parenthesized$437$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
-const type_abstract$252_bounds$item = (value: type_abstract$Slots['bounds']) => {
+const type_abstract$252_bounds = (value: type_abstract$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'AbstractTypeElements.items'));
@@ -125998,7 +125998,7 @@ const type_abstract$252_bounds$item = (value: type_abstract$Slots['bounds']) => 
 			return unbuilt('type.abstract.bounds', value);
 	}
 };
-type type_dynamic$253_bounds$item$Item =
+type type_dynamic$253_bounds$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
@@ -126029,7 +126029,7 @@ type type_dynamic$253_bounds$item$Item =
 			type_expression_parenthesized$437$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
-const type_dynamic$253_bounds$item = (value: type_dynamic$Slots['bounds']) => {
+const type_dynamic$253_bounds = (value: type_dynamic$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'DynamicTypeElements.items'));
@@ -126073,7 +126073,7 @@ const type_dynamic$253_bounds$item = (value: type_dynamic$Slots['bounds']) => {
 			return unbuilt('type.dynamic.bounds', value);
 	}
 };
-type type_dynamic_bare$245_bounds$item$Item =
+type type_dynamic_bare$245_bounds$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'clause.bounds.higher_ranked'>
 	| TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>
@@ -126104,7 +126104,7 @@ type type_dynamic_bare$245_bounds$item$Item =
 			type_expression_parenthesized$437$Slots
 	  >
 	| RustMap['nodes']['type.expression.parenthesized'];
-const type_dynamic_bare$245_bounds$item = (value: type_dynamic_bare$Slots['bounds']) => {
+const type_dynamic_bare$245_bounds = (value: type_dynamic_bare$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
 			return b.identifier(admittedWord(value, slotWords0, 'BoundedTypeElements.items'));
@@ -127316,7 +127316,7 @@ const type_expression_collection_list_sized$238_length = (
 			return unbuilt('type.expression.collection.list.sized.length', value);
 	}
 };
-type type_expression_collection_tuple$240_elements$item$Item =
+type type_expression_collection_tuple$240_elements$Item =
 	| '!'
 	| '()'
 	| 'bool'
@@ -127397,9 +127397,7 @@ type type_expression_collection_tuple$240_elements$item$Item =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-const type_expression_collection_tuple$240_elements$item = (
-	value: type_expression_collection_tuple$Slots['elements']
-) => {
+const type_expression_collection_tuple$240_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '!':
@@ -128891,10 +128889,7 @@ const clause_import_list$226 = (
 	return b.useList(
 		items$first === undefined
 			? undefined
-			: b.useClauses(
-					clause_import_list$226_items$item(items$first),
-					...items$rest.map(clause_import_list$226_items$item)
-				)
+			: b.useClauses(clause_import_list$226_items(items$first), ...items$rest.map(clause_import_list$226_items))
 	);
 };
 const clause_import_list_scoped$225 = (
@@ -129920,15 +129915,14 @@ const expression_collection_struct$279 = (
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.structExpression({
 		type: expression_collection_struct$279_type(input.type),
-		body:
+		body: b.fieldInitializerList(
 			fields$first === undefined
-				? b.fieldInitializerList()
-				: b.fieldInitializerList(
-						b.fieldInitializerListElements(
-							expression_collection_struct$279_fields$item(fields$first),
-							...fields$rest.map(expression_collection_struct$279_fields$item)
-						)
+				? undefined
+				: b.fieldInitializerListElements(
+						expression_collection_struct$279_fields$item(fields$first),
+						...fields$rest.map(expression_collection_struct$279_fields$item)
 					)
+		)
 	});
 };
 const expression_collection_tuple$277 = (
@@ -129974,6 +129968,8 @@ const expression_lambda$375 = (
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.closureExpressionBlock({
 		parameters: listed(input.parameters)
 			? parameters$first === undefined
@@ -129987,7 +129983,13 @@ const expression_lambda$375 = (
 				: expression_lambda$375_parameters(input.parameters),
 		returnType: input.returnType === undefined ? undefined : expression_lambda$375_returnType(input.returnType),
 		body: b.block({
-			statements: (input.statements ?? []).map(expression_lambda$375_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							expression_lambda$375_statements(statements$first),
+							...statements$rest.map(expression_lambda$375_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -130035,7 +130037,8 @@ const expression_lambda$376 = (
 					? missing('expression.lambda.parameters')
 					: expression_lambda$376_parameters(input.parameters),
 			body: b.block({
-				statements: (input.statements ?? []).map(expression_lambda$376_statements),
+				statements:
+					input.statements === undefined ? undefined : (input.statements ?? []).map(expression_lambda$376_statements),
 				trailingExpression:
 					input.trailingExpression === undefined
 						? undefined
@@ -130263,7 +130266,7 @@ const file$176 = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): Retu
 	const unroutedSlot = unroutedIn(input, ['shebang', 'statements']);
 	if (unroutedSlot !== undefined) return unrouted('file', unroutedSlot);
 	return b.sourceFile({
-		shebang: input.shebang === undefined ? undefined : file$176_shebang(input.shebang),
+		shebang: input.shebang === undefined ? undefined : b.shebang(file$176_shebang(input.shebang)),
 		statements: (input.statements ?? []).map(file$176_statements)
 	});
 };
@@ -130931,7 +130934,7 @@ const pattern_expression_binary_logical_or$443 = (
 			...atLeast(
 				'pattern.expression.binary.logical.or.patterns',
 				2,
-				(input.patterns ?? []).map(pattern_expression_binary_logical_or$443_patterns$item)
+				(input.patterns ?? []).map(pattern_expression_binary_logical_or$443_patterns)
 			)
 		)
 	);
@@ -131195,9 +131198,17 @@ const pattern_statement_block_const$489 = (
 ): ReturnType<typeof b.constPattern> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.statement.block.const', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constPattern(
 		b.block({
-			statements: (input.statements ?? []).map(pattern_statement_block_const$489_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							pattern_statement_block_const$489_statements(statements$first),
+							...statements$rest.map(pattern_statement_block_const$489_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131229,9 +131240,17 @@ const statement_block_async$307 = (
 ): ReturnType<typeof b.asyncBlock> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block.async', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.asyncBlock({
 		body: b.block({
-			statements: (input.statements ?? []).map(statement_block_async$307_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_block_async$307_statements(statements$first),
+							...statements$rest.map(statement_block_async$307_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131245,9 +131264,17 @@ const statement_block_const$297 = (
 ): ReturnType<typeof b.constBlock> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block.const', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constBlock(
 		b.block({
-			statements: (input.statements ?? []).map(statement_block_const$297_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_block_const$297_statements(statements$first),
+							...statements$rest.map(statement_block_const$297_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131260,9 +131287,17 @@ const statement_block_generator$308 = (
 ): ReturnType<typeof b.genBlock> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block.generator', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.genBlock({
 		body: b.block({
-			statements: (input.statements ?? []).map(statement_block_generator$308_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_block_generator$308_statements(statements$first),
+							...statements$rest.map(statement_block_generator$308_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131276,9 +131311,17 @@ const statement_block_try$309 = (
 ): ReturnType<typeof b.tryBlock> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block.try', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.tryBlock(
 		b.block({
-			statements: (input.statements ?? []).map(statement_block_try$309_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_block_try$309_statements(statements$first),
+							...statements$rest.map(statement_block_try$309_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131291,9 +131334,17 @@ const statement_block_unsafe$306 = (
 ): ReturnType<typeof b.unsafeBlock> => {
 	const unroutedSlot = unroutedIn(input, ['statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.block.unsafe', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.unsafeBlock(
 		b.block({
-			statements: (input.statements ?? []).map(statement_block_unsafe$306_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_block_unsafe$306_statements(statements$first),
+							...statements$rest.map(statement_block_unsafe$306_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131328,18 +131379,23 @@ const statement_if$284 = (
 ): ReturnType<typeof b.ifExpression> => {
 	const unroutedSlot = unroutedIn(input, ['alternative', 'condition', 'statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.if', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	const alternative$only = statement_if$284_alternative$only(input.alternative);
 	if (alternative$only !== undefined || (input.alternative ?? []).length === 0)
 		return b.ifExpression({
 			condition: statement_if$284_condition(input.condition),
 			consequence: b.block({
-				statements: (input.statements ?? []).map(statement_if$284_statements),
+				statements:
+					statements$first === undefined
+						? undefined
+						: [statement_if$284_statements(statements$first), ...statements$rest.map(statement_if$284_statements)],
 				trailingExpression:
 					input.trailingExpression === undefined
 						? undefined
 						: statement_if$284_trailingExpression(input.trailingExpression)
 			}),
-			alternative: alternative$only
+			alternative: alternative$only === undefined ? undefined : b.elseClause(alternative$only)
 		});
 	throw new Error('statement.if: no form of arm 284 takes the slots it states together');
 };
@@ -131360,10 +131416,15 @@ const statement_loop$295 = (
 ): ReturnType<typeof b.loopExpression> => {
 	const unroutedSlot = unroutedIn(input, ['label', 'statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.loop', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.loopExpression({
 		label: input.label === undefined ? undefined : statement_loop$295_label(input.label),
 		body: b.block({
-			statements: (input.statements ?? []).map(statement_loop$295_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [statement_loop$295_statements(statements$first), ...statements$rest.map(statement_loop$295_statements)],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131376,6 +131437,8 @@ const statement_loop_for_each$296 = (
 ): ReturnType<typeof b.forExpression> => {
 	const unroutedSlot = unroutedIn(input, ['iterable', 'label', 'statements', 'target', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.loop.for_each', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forExpression({
 		label: input.label === undefined ? undefined : statement_loop_for_each$296_label(input.label),
 		target:
@@ -131387,7 +131450,13 @@ const statement_loop_for_each$296 = (
 				? missing('statement.loop.for_each.iterable')
 				: statement_loop_for_each$296_iterable(input.iterable),
 		body: b.block({
-			statements: (input.statements ?? []).map(statement_loop_for_each$296_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_loop_for_each$296_statements(statements$first),
+							...statements$rest.map(statement_loop_for_each$296_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131400,11 +131469,19 @@ const statement_loop_while$294 = (
 ): ReturnType<typeof b.whileExpression> => {
 	const unroutedSlot = unroutedIn(input, ['condition', 'label', 'statements', 'trailingExpression']);
 	if (unroutedSlot !== undefined) return unrouted('statement.loop.while', unroutedSlot);
+	const statements$first = (input.statements ?? [])[0];
+	const statements$rest = (input.statements ?? []).slice(1);
 	return b.whileExpression({
 		label: input.label === undefined ? undefined : statement_loop_while$294_label(input.label),
 		condition: statement_loop_while$294_condition(input.condition),
 		body: b.block({
-			statements: (input.statements ?? []).map(statement_loop_while$294_statements),
+			statements:
+				statements$first === undefined
+					? undefined
+					: [
+							statement_loop_while$294_statements(statements$first),
+							...statements$rest.map(statement_loop_while$294_statements)
+						],
 			trailingExpression:
 				input.trailingExpression === undefined
 					? undefined
@@ -131427,9 +131504,7 @@ const type_abstract$252 = (
 	const unroutedSlot = unroutedIn(input, ['bounds']);
 	if (unroutedSlot !== undefined) return unrouted('type.abstract', unroutedSlot);
 	return b.abstractType(
-		b.abstractTypeElements(
-			...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$252_bounds$item))
-		)
+		b.abstractTypeElements(...atLeast('type.abstract.bounds', 1, (input.bounds ?? []).map(type_abstract$252_bounds)))
 	);
 };
 const type_dynamic$253 = (
@@ -131438,7 +131513,7 @@ const type_dynamic$253 = (
 	const unroutedSlot = unroutedIn(input, ['bounds']);
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic', unroutedSlot);
 	return b.dynamicType(
-		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$253_bounds$item)))
+		b.dynamicTypeElements(...atLeast('type.dynamic.bounds', 1, (input.bounds ?? []).map(type_dynamic$253_bounds)))
 	);
 };
 const type_dynamic_bare$245 = (
@@ -131448,7 +131523,7 @@ const type_dynamic_bare$245 = (
 	if (unroutedSlot !== undefined) return unrouted('type.dynamic.bare', unroutedSlot);
 	return b.boundedType(
 		b.boundedTypeElements(
-			...atLeast('type.dynamic.bare.bounds', 1, (input.bounds ?? []).map(type_dynamic_bare$245_bounds$item))
+			...atLeast('type.dynamic.bare.bounds', 1, (input.bounds ?? []).map(type_dynamic_bare$245_bounds))
 		)
 	);
 };
@@ -131502,7 +131577,7 @@ const type_expression_collection_tuple$240 = (
 			...atLeast(
 				'type.expression.collection.tuple.elements',
 				1,
-				(input.elements ?? []).map(type_expression_collection_tuple$240_elements$item)
+				(input.elements ?? []).map(type_expression_collection_tuple$240_elements)
 			)
 		)
 	);

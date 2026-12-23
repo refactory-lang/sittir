@@ -486,9 +486,9 @@ describe('the pinned child emits a portable build module', () => {
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain(
-			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements$item)) : b.block(declaration_function$1_doc(input.doc), ...(input.statements ?? []).map(declaration_function$1_statements$item))'
+			'body: input.doc === undefined ? b.block(...(input.statements ?? []).map(declaration_function$1_statements)) : b.block(b.expressionStatement(declaration_function$1_doc(input.doc)), ...(input.statements ?? []).map(declaration_function$1_statements))'
 		);
-		expect(text).toContain('return b.expressionStatement(value);');
+		expect(text).toContain('if (seated(value, [8])) return value;');
 	}, 60_000);
 
 	it('places a token in its seat\'s containers, and refuses a text no token, leaf or text seat takes, whatever the slot\'s type admits', async () => {
@@ -1145,9 +1145,9 @@ describe('the pinned child emits a portable build module', () => {
 		const { text, diagnostics } = await formsOf([body, doc], [[0], [1]]);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('if (input.doc === undefined) return b.functionDefinition({ body: declaration_function$1_body(input.body) });');
-		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc) });");
-		expect(text).toContain('return b.suiteBlock(b.expressionStatement(literal_string$5(value)));');
-		expect(text).toContain('if (seated(value, [5])) return b.suiteBlock(b.expressionStatement(value));');
+		expect(text).toContain("if (input.body === undefined) return b.functionDefinition({ body: b.suiteBlock(b.expressionStatement(input.doc === undefined ? missing('declaration.function.doc') : declaration_function$1_doc(input.doc))) });");
+		expect(text).toContain('return literal_string$5(value);');
+		expect(text).toContain('if (seated(value, [5])) return value;');
 		expect(text).toContain("throw new Error('declaration.function: no form of arm 1 takes the slots it states together');");
 	}, 60_000);
 
@@ -1188,7 +1188,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(holding(minimum)).not.toThrow();
 	}, 60_000);
 
-	it("builds a slot reached in several steps through each step's builder as its seat's containers, and leaves out an optional first step whose list is empty", async () => {
+	it("builds a slot reached in several steps inside each step's builder, and leaves out the first step that may be left out when its list is empty", async () => {
 		const parameters: PortableSlotRoute = {
 			name: 'parameters',
 			steps: [{ key: 'parameters', builder: 'formalParameters' }, { key: 'elements', builder: 'formalParametersElements', optional: true }, { key: 'items' }],
@@ -1199,7 +1199,7 @@ describe('the pinned child emits a portable build module', () => {
 		const { text, diagnostics } = await formsOf([body, typeParameters, parameters], [[0, 1, 2]]);
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain(
-			'parameters: parameters$first === undefined ? b.formalParameters() : b.formalParameters(b.formalParametersElements(declaration_function$1_parameters$item(parameters$first), ...parameters$rest.map(declaration_function$1_parameters$item)))'
+			'parameters: b.formalParameters(parameters$first === undefined ? undefined : b.formalParametersElements(declaration_function$1_parameters(parameters$first), ...parameters$rest.map(declaration_function$1_parameters)))'
 		);
 		expect(text).toContain('const typeParameters$first = (input.typeParameters ?? [])[0];');
 		expect(text).toContain(

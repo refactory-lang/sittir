@@ -32,7 +32,7 @@ import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-se
 import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
-import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, writesText, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, heldSteps, modelNode, mountHoldersOf, partsOf, guardedOf, portableClaims, reachedBy, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { slotSubjectOf, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { portableSpelledFactOf } from './spelled-facts.ts';
 import { renderBodyOf } from '../../templates.ts';
@@ -737,13 +737,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const ids = sortedIds([...entered].flatMap((kind) => typeOf(kind) ?? []));
 		return ids.length === 0 ? undefined : ids;
 	};
-	const holdsNothing = (kind: string): boolean => {
+	const isEmptyForm = (kind: string): boolean => {
 		const entries = routes.readEntries.get(kind) ?? [];
-		return entries.length > 0 && entries.every((entry) => entry.slots.length === 0) && !writesText(model, kind);
+		return entries.length > 0 && entries.every((entry) => entry.empty === true);
 	};
 	const emptyForm = (slot: AssembledNonterminal, form: string): string | undefined => {
 		const entered = new Set(concreteKinds(model, [form]).map(storageName));
-		const builders = [...new Set(admitted(slot).flatMap((kind) => (entered.has(storageName(kind)) || !holdsNothing(kind) ? [] : (builderOf(kind) ?? []))))];
+		const builders = [...new Set(admitted(slot).flatMap((kind) => (entered.has(storageName(kind)) || !isEmptyForm(kind) ? [] : (builderOf(kind) ?? []))))];
 		return builders.length === 1 ? builders[0] : undefined;
 	};
 	const stepsOf = (path: readonly SlotStep[], guaranteed?: Guaranteed): PortableSlotStep[] | undefined => {

@@ -377,7 +377,7 @@ const slotWords7 = {
 	object: 63
 };
 type attribute$Slots = {
-	readonly arguments: attribute$283_arguments$item$Item;
+	readonly arguments: attribute$283_arguments$Item;
 	readonly expression: attribute$283_expression$Item;
 	readonly typeArguments: attribute$283_typeArguments$item$Item;
 };
@@ -392,33 +392,33 @@ type clause_implements$Slots = {
 	readonly types: clause_implements$308_types$Item;
 };
 type clause_import_attributes$389$Slots = {
-	readonly elements: clause_import_attributes$389_elements$item$Item;
+	readonly elements: clause_import_attributes$389_elements$Item;
 };
 type clause_import_attributes_legacy$Slots = {
-	readonly elements: clause_import_attributes_legacy$202_elements$item$Item;
+	readonly elements: clause_import_attributes_legacy$202_elements$Item;
 };
 type declaration_member_constructor$Slots = {
-	readonly parameters: declaration_member_constructor$492_parameters$item$Item;
-	readonly statements: declaration_member_constructor$492_statements$item$Item;
+	readonly parameters: declaration_member_constructor$492_parameters$Item;
+	readonly statements: declaration_member_constructor$492_statements$Item;
 };
 type declaration_member_constructor_private$Slots = {
-	readonly parameters: declaration_member_constructor_private$492_parameters$item$Item;
-	readonly statements: declaration_member_constructor_private$492_statements$item$Item;
+	readonly parameters: declaration_member_constructor_private$492_parameters$Item;
+	readonly statements: declaration_member_constructor_private$492_statements$Item;
 };
 type declaration_member_constructor_protected$Slots = {
-	readonly parameters: declaration_member_constructor_protected$492_parameters$item$Item;
-	readonly statements: declaration_member_constructor_protected$492_statements$item$Item;
+	readonly parameters: declaration_member_constructor_protected$492_parameters$Item;
+	readonly statements: declaration_member_constructor_protected$492_statements$Item;
 };
 type declaration_member_constructor_public$Slots = {
-	readonly parameters: declaration_member_constructor_public$492_parameters$item$Item;
-	readonly statements: declaration_member_constructor_public$492_statements$item$Item;
+	readonly parameters: declaration_member_constructor_public$492_parameters$Item;
+	readonly statements: declaration_member_constructor_public$492_statements$Item;
 };
 type declaration_member_enum_member$Slots = {
 	readonly name: declaration_member_enum_member$320_name$Item | declaration_member_enum_member$375_name$Item;
 	readonly value: declaration_member_enum_member$320_value$Item;
 };
 type declaration_member_signature_construct$Slots = {
-	readonly parameters: declaration_member_signature_construct$363_parameters$item$Item;
+	readonly parameters: declaration_member_signature_construct$363_parameters$Item;
 	readonly type: declaration_member_signature_construct$363_type$Item;
 	readonly typeParameters: declaration_member_signature_construct$363_typeParameters$item$Item;
 };
@@ -427,16 +427,16 @@ type declaration_member_signature_index$Slots = {
 	readonly type: declaration_member_signature_index$364_type$Item;
 };
 type declaration_member_static_block$Slots = {
-	readonly statements: declaration_member_static_block$287_statements$item$Item;
+	readonly statements: declaration_member_static_block$287_statements$Item;
 };
 type declaration_module$Slots = {
-	readonly statements: declaration_module$312_statements$item$Item;
+	readonly statements: declaration_module$312_statements$Item;
 };
 type declaration_module_external$Slots = {
-	readonly statements: declaration_module_external$311_statements$item$Item;
+	readonly statements: declaration_module_external$311_statements$Item;
 };
 type declaration_module_global$Slots = {
-	readonly statements: declaration_module_global$411$309_statements$item$Item;
+	readonly statements: declaration_module_global$411$309_statements$Item;
 };
 type declaration_parameter$324$Slots = {
 	readonly attributes: declaration_parameter$324_attributes$Item;
@@ -523,6 +523,11 @@ type declaration_parameter_receiver$Slots = {
 };
 type declaration_type_enum$Slots = {
 	readonly members: declaration_type_enum$318_members$item$Item;
+};
+type declaration_type_interface$Slots = {
+	readonly extends: declaration_type_interface$316_extends$Item;
+	readonly members: declaration_type_interface$316_members$Item;
+	readonly typeParameters: declaration_type_interface$316_typeParameters$item$Item;
 };
 type declaration_type_parameter$Slots = {
 	readonly bounds: declaration_type_parameter$360_bounds$Item;
@@ -813,7 +818,7 @@ type expression_collection_list$Slots = {
 	readonly elements: expression_collection_list$240_elements$Item;
 };
 type expression_collection_object$Slots = {
-	readonly properties: expression_collection_object$236_properties$item$Item;
+	readonly properties: expression_collection_object$236_properties$Item;
 };
 type expression_conditional$Slots = {
 	readonly alternative: expression_conditional$266_alternative$Item;
@@ -896,7 +901,7 @@ type pattern_expression_collection_list$Slots = {
 	readonly elements: pattern_expression_collection_list$241_elements$Item;
 };
 type pattern_expression_collection_object$Slots = {
-	readonly properties: pattern_expression_collection_object$237_properties$item$Item;
+	readonly properties: pattern_expression_collection_object$237_properties$Item;
 };
 type statement_block$Slots = {
 	readonly statements: statement_block$209_statements$Item;
@@ -907,9 +912,9 @@ type statement_export$Slots = {
 	readonly value: statement_export$420_value$Item;
 };
 type statement_if$Slots = {
-	readonly alternative: statement_if$211_alternative$item$Item;
+	readonly alternative: statement_if$211_alternative$Item;
 	readonly condition: statement_if$211_condition$Item;
-	readonly statements: statement_if$211_statements$item$Item;
+	readonly statements: statement_if$211_statements$Item;
 };
 type statement_labeled$Slots = {
 	readonly body: statement_labeled$226_body$Item;
@@ -918,25 +923,25 @@ type statement_loop_counted$Slots = {
 	readonly condition: statement_loop_counted$213_condition$Item;
 	readonly increment: statement_loop_counted$213_increment$Item;
 	readonly initializer: statement_loop_counted$213_initializer$Item;
-	readonly statements: statement_loop_counted$213_statements$item$Item;
+	readonly statements: statement_loop_counted$213_statements$Item;
 };
 type statement_loop_do_while$Slots = {
 	readonly condition: statement_loop_do_while$217_condition$Item;
-	readonly statements: statement_loop_do_while$217_statements$item$Item;
+	readonly statements: statement_loop_do_while$217_statements$Item;
 };
 type statement_loop_for_each$Slots = {
 	readonly iterable: statement_loop_for_each$214_iterable$Item;
-	readonly statements: statement_loop_for_each$214_statements$item$Item;
+	readonly statements: statement_loop_for_each$214_statements$Item;
 	readonly target: statement_loop_for_each$214_target$Item;
 };
 type statement_loop_for_each_enumerate$Slots = {
 	readonly iterable: statement_loop_for_each_enumerate$214_iterable$Item;
-	readonly statements: statement_loop_for_each_enumerate$214_statements$item$Item;
+	readonly statements: statement_loop_for_each_enumerate$214_statements$Item;
 	readonly target: statement_loop_for_each_enumerate$214_target$Item;
 };
 type statement_loop_while$Slots = {
 	readonly condition: statement_loop_while$216_condition$Item;
-	readonly statements: statement_loop_while$216_statements$item$Item;
+	readonly statements: statement_loop_while$216_statements$Item;
 };
 type statement_return$Slots = {
 	readonly expression: statement_return$223_expression$Item;
@@ -953,8 +958,8 @@ type statement_throw$Slots = {
 	readonly expression: statement_throw$224_expression$Item;
 };
 type statement_try$Slots = {
-	readonly finalizer: statement_try$218_finalizer$item$Item;
-	readonly statements: statement_try$218_statements$item$Item;
+	readonly finalizer: statement_try$218_finalizer$Item;
+	readonly statements: statement_try$218_statements$Item;
 };
 type type_declaration_type_parameter$Slots = {
 	readonly bounds: type_declaration_type_parameter$340_bounds$Item;
@@ -979,7 +984,7 @@ type type_expression_collection_object$Slots = {
 	readonly members: type_expression_collection_object$356_members$item$Item;
 };
 type type_expression_collection_tuple$Slots = {
-	readonly elements: type_expression_collection_tuple$366_elements$item$Item;
+	readonly elements: type_expression_collection_tuple$366_elements$Item;
 };
 type type_expression_conditional$Slots = {
 	readonly alternative: type_expression_conditional$341_alternative$Item;
@@ -1063,7 +1068,7 @@ type type_rest$Slots = {
 type type_template$Slots = {
 	readonly elements: type_template$339_elements$Item;
 };
-type attribute$283_arguments$item$Item =
+type attribute$283_arguments$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -1541,8 +1546,7 @@ type attribute$283_arguments$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const attribute$283_arguments$item = (value: attribute$Slots['arguments']) => {
-	if (value === null) return null;
+const attribute$283_arguments = (value: attribute$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -2381,45 +2385,35 @@ const attribute$283_expression = (value: attribute$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
-				return b.decoratorParenthesizedExpression(442);
+				return 442;
 			case 'new.target':
-				return b.decoratorParenthesizedExpression(441);
+				return 441;
 			case 'super':
-				return b.decoratorParenthesizedExpression(278);
+				return 278;
 			case 'this':
-				return b.decoratorParenthesizedExpression(277);
+				return 277;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.decoratorParenthesizedExpression(
-						b.identifier(admittedWord(value, slotWords0, 'DecoratorParenthesizedExpression.expression'))
-					);
-				return b.decoratorParenthesizedExpression(
-					b.identifier(admittedWord(value, slotWords0, 'DecoratorParenthesizedExpression.expression'))
-				);
+					return b.identifier(admittedWord(value, slotWords0, 'DecoratorParenthesizedExpression.expression'));
+				return b.identifier(admittedWord(value, slotWords0, 'DecoratorParenthesizedExpression.expression'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.decoratorParenthesizedExpression(literal_number$142({ $path: 'literal.number', $value: value }));
+		return literal_number$142({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.decoratorParenthesizedExpression(literal_number$136({ $path: 'literal.number', $value: value }));
+			return literal_number$136({ $path: 'literal.number', $value: value });
 		}
-		return b.decoratorParenthesizedExpression(literal_number$132({ $path: 'literal.number', $value: value }));
+		return literal_number$132({ $path: 'literal.number', $value: value });
 	}
 	if (typeof value === 'boolean') {
-		if (value === true)
-			return b.decoratorParenthesizedExpression(
-				literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value })
-			);
-		if (value === false)
-			return b.decoratorParenthesizedExpression(
-				literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value })
-			);
+		if (value === true) return literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value });
 	}
 	if (isNode(value)) {
 		if (
@@ -2432,136 +2426,136 @@ const attribute$283_expression = (value: attribute$Slots['expression']) => {
 				]
 			)
 		)
-			return b.decoratorParenthesizedExpression(value);
+			return value;
 		return unseated('attribute.expression', value);
 	}
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
-			return b.decoratorParenthesizedExpression(expression_assignment$260(value));
+			return expression_assignment$260(value);
 		case 'compound.add':
 		case 'expression.assignment.compound.add':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_add$262(value));
+			return expression_assignment_compound_add$262(value);
 		case 'compound.and':
 		case 'expression.assignment.compound.and':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_and$262(value));
+			return expression_assignment_compound_and$262(value);
 		case 'bitwise_and':
 		case 'expression.assignment.compound.bitwise_and':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_bitwise_and$262(value));
+			return expression_assignment_compound_bitwise_and$262(value);
 		case 'bitwise_or':
 		case 'expression.assignment.compound.bitwise_or':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_bitwise_or$262(value));
+			return expression_assignment_compound_bitwise_or$262(value);
 		case 'bitwise_xor':
 		case 'expression.assignment.compound.bitwise_xor':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_bitwise_xor$262(value));
+			return expression_assignment_compound_bitwise_xor$262(value);
 		case 'compound.coalesce':
 		case 'expression.assignment.compound.coalesce':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_coalesce$262(value));
+			return expression_assignment_compound_coalesce$262(value);
 		case 'compound.divide':
 		case 'expression.assignment.compound.divide':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_divide$262(value));
+			return expression_assignment_compound_divide$262(value);
 		case 'compound.exponent':
 		case 'expression.assignment.compound.exponent':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_exponent$262(value));
+			return expression_assignment_compound_exponent$262(value);
 		case 'compound.modulo':
 		case 'expression.assignment.compound.modulo':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_modulo$262(value));
+			return expression_assignment_compound_modulo$262(value);
 		case 'compound.multiply':
 		case 'expression.assignment.compound.multiply':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_multiply$262(value));
+			return expression_assignment_compound_multiply$262(value);
 		case 'compound.or':
 		case 'expression.assignment.compound.or':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_or$262(value));
+			return expression_assignment_compound_or$262(value);
 		case 'shift_left':
 		case 'expression.assignment.compound.shift_left':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_shift_left$262(value));
+			return expression_assignment_compound_shift_left$262(value);
 		case 'shift_right':
 		case 'expression.assignment.compound.shift_right':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_shift_right$262(value));
+			return expression_assignment_compound_shift_right$262(value);
 		case 'shift_right_unsigned':
 		case 'expression.assignment.compound.shift_right_unsigned':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_shift_right_unsigned$262(value));
+			return expression_assignment_compound_shift_right_unsigned$262(value);
 		case 'compound.subtract':
 		case 'expression.assignment.compound.subtract':
-			return b.decoratorParenthesizedExpression(expression_assignment_compound_subtract$262(value));
+			return expression_assignment_compound_subtract$262(value);
 		case 'await':
 		case 'expression.await':
-			return b.decoratorParenthesizedExpression(expression_await$256(value));
+			return expression_await$256(value);
 		case 'arithmetic.add':
 		case 'expression.binary.arithmetic.add':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_add$405(value));
+			return expression_binary_arithmetic_add$405(value);
 		case 'arithmetic.divide':
 		case 'expression.binary.arithmetic.divide':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_divide$405(value));
+			return expression_binary_arithmetic_divide$405(value);
 		case 'arithmetic.exponent':
 		case 'expression.binary.arithmetic.exponent':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_exponent$405(value));
+			return expression_binary_arithmetic_exponent$405(value);
 		case 'arithmetic.modulo':
 		case 'expression.binary.arithmetic.modulo':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_modulo$405(value));
+			return expression_binary_arithmetic_modulo$405(value);
 		case 'arithmetic.multiply':
 		case 'expression.binary.arithmetic.multiply':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_multiply$405(value));
+			return expression_binary_arithmetic_multiply$405(value);
 		case 'arithmetic.subtract':
 		case 'expression.binary.arithmetic.subtract':
-			return b.decoratorParenthesizedExpression(expression_binary_arithmetic_subtract$405(value));
+			return expression_binary_arithmetic_subtract$405(value);
 		case 'bitwise.and':
 		case 'expression.binary.bitwise.and':
-			return b.decoratorParenthesizedExpression(expression_binary_bitwise_and$405(value));
+			return expression_binary_bitwise_and$405(value);
 		case 'bitwise.or':
 		case 'expression.binary.bitwise.or':
-			return b.decoratorParenthesizedExpression(expression_binary_bitwise_or$405(value));
+			return expression_binary_bitwise_or$405(value);
 		case 'xor':
 		case 'expression.binary.bitwise.xor':
-			return b.decoratorParenthesizedExpression(expression_binary_bitwise_xor$405(value));
+			return expression_binary_bitwise_xor$405(value);
 		case 'binary.coalesce':
 		case 'expression.binary.coalesce':
-			return b.decoratorParenthesizedExpression(expression_binary_coalesce$405(value));
+			return expression_binary_coalesce$405(value);
 		case 'equal':
 		case 'expression.binary.comparison.equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_equal$405(value));
+			return expression_binary_comparison_equal$405(value);
 		case 'greater':
 		case 'expression.binary.comparison.greater':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_greater$405(value));
+			return expression_binary_comparison_greater$405(value);
 		case 'greater_equal':
 		case 'expression.binary.comparison.greater_equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_greater_equal$405(value));
+			return expression_binary_comparison_greater_equal$405(value);
 		case 'less':
 		case 'expression.binary.comparison.less':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_less$405(value));
+			return expression_binary_comparison_less$405(value);
 		case 'less_equal':
 		case 'expression.binary.comparison.less_equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_less_equal$405(value));
+			return expression_binary_comparison_less_equal$405(value);
 		case 'loose_equal':
 		case 'expression.binary.comparison.loose_equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_loose_equal$405(value));
+			return expression_binary_comparison_loose_equal$405(value);
 		case 'loose_not_equal':
 		case 'expression.binary.comparison.loose_not_equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_loose_not_equal$405(value));
+			return expression_binary_comparison_loose_not_equal$405(value);
 		case 'not_equal':
 		case 'expression.binary.comparison.not_equal':
-			return b.decoratorParenthesizedExpression(expression_binary_comparison_not_equal$405(value));
+			return expression_binary_comparison_not_equal$405(value);
 		case 'logical.and':
 		case 'expression.binary.logical.and':
-			return b.decoratorParenthesizedExpression(expression_binary_logical_and$405(value));
+			return expression_binary_logical_and$405(value);
 		case 'logical.or':
 		case 'expression.binary.logical.or':
-			return b.decoratorParenthesizedExpression(expression_binary_logical_or$405(value));
+			return expression_binary_logical_or$405(value);
 		case 'in':
 		case 'expression.binary.membership.in':
-			return b.decoratorParenthesizedExpression(expression_binary_membership_in$404(value));
+			return expression_binary_membership_in$404(value);
 		case 'instanceof':
 		case 'expression.binary.membership.instanceof':
-			return b.decoratorParenthesizedExpression(expression_binary_membership_instanceof$405(value));
+			return expression_binary_membership_instanceof$405(value);
 		case 'left':
 		case 'expression.binary.shift.left':
-			return b.decoratorParenthesizedExpression(expression_binary_shift_left$405(value));
+			return expression_binary_shift_left$405(value);
 		case 'right':
 		case 'expression.binary.shift.right':
-			return b.decoratorParenthesizedExpression(expression_binary_shift_right$405(value));
+			return expression_binary_shift_right$405(value);
 		case 'right_unsigned':
 		case 'expression.binary.shift.right_unsigned':
-			return b.decoratorParenthesizedExpression(expression_binary_shift_right_unsigned$405(value));
+			return expression_binary_shift_right_unsigned$405(value);
 		case 'call':
 		case 'expression.call':
 			if (
@@ -2569,50 +2563,50 @@ const attribute$283_expression = (value: attribute$Slots['expression']) => {
 				value.arguments !== undefined &&
 				value.callee !== undefined
 			)
-				return b.decoratorParenthesizedExpression(expression_call$424(value));
-			return b.decoratorParenthesizedExpression(expression_call$422(value));
+				return expression_call$424(value);
+			return expression_call$422(value);
 		case 'construct':
 		case 'expression.call.construct':
-			return b.decoratorParenthesizedExpression(expression_call_construct$255(value));
+			return expression_call_construct$255(value);
 		case 'bare':
 		case 'expression.call.construct.bare':
-			return b.decoratorParenthesizedExpression(expression_call_construct_bare$255(value));
+			return expression_call_construct_bare$255(value);
 		case 'call.member':
 		case 'expression.call.member':
 			return unbuilt('attribute.expression', value);
 		case 'template':
 		case 'expression.call.template':
-			return b.decoratorParenthesizedExpression(expression_call_template$423(value));
+			return expression_call_template$423(value);
 		case 'assertion':
 		case 'expression.cast.assertion':
-			return b.decoratorParenthesizedExpression(expression_cast_assertion$303(value));
+			return expression_cast_assertion$303(value);
 		case 'angle_bracket':
 		case 'expression.cast.assertion.angle_bracket':
-			return b.decoratorParenthesizedExpression(expression_cast_assertion_angle_bracket$302(value));
+			return expression_cast_assertion_angle_bracket$302(value);
 		case 'non_null':
 		case 'expression.cast.non_null':
-			return b.decoratorParenthesizedExpression(expression_cast_non_null$297(value));
+			return expression_cast_non_null$297(value);
 		case 'satisfies':
 		case 'expression.cast.satisfies':
-			return b.decoratorParenthesizedExpression(expression_cast_satisfies$304(value));
+			return expression_cast_satisfies$304(value);
 		case 'class':
 		case 'expression.class':
 			return unbuilt('attribute.expression', value);
 		case 'list':
 		case 'expression.collection.list':
-			return b.decoratorParenthesizedExpression(expression_collection_list$240(value));
+			return expression_collection_list$240(value);
 		case 'object':
 		case 'expression.collection.object':
-			return b.decoratorParenthesizedExpression(expression_collection_object$236(value));
+			return expression_collection_object$236(value);
 		case 'conditional':
 		case 'expression.conditional':
-			return b.decoratorParenthesizedExpression(expression_conditional$266(value));
+			return expression_conditional$266(value);
 		case 'function':
 		case 'expression.function':
 			return unbuilt('attribute.expression', value);
 		case 'instantiation':
 		case 'expression.instantiation':
-			return b.decoratorParenthesizedExpression(expression_instantiation$305(value));
+			return expression_instantiation$305(value);
 		case 'lambda':
 		case 'expression.lambda':
 			return unbuilt('attribute.expression', value);
@@ -2626,126 +2620,118 @@ const attribute$283_expression = (value: attribute$Slots['expression']) => {
 				value.expression !== undefined &&
 				value.type === undefined
 			)
-				return b.decoratorParenthesizedExpression(expression_parenthesized$418(value));
-			return b.decoratorParenthesizedExpression(expression_parenthesized$417(value));
+				return expression_parenthesized$418(value);
+			return expression_parenthesized$417(value);
 		case 'sequence':
 		case 'expression.sequence':
-			return b.decoratorParenthesizedExpression(expression_sequence$270(value));
+			return expression_sequence$270(value);
 		case 'subscript':
 		case 'expression.subscript':
-			return b.decoratorParenthesizedExpression(expression_subscript$258(value));
+			return expression_subscript$258(value);
 		case 'bitwise_not':
 		case 'expression.unary.bitwise_not':
-			return b.decoratorParenthesizedExpression(expression_unary_bitwise_not$268(value));
+			return expression_unary_bitwise_not$268(value);
 		case 'delete':
 		case 'expression.unary.delete':
-			return b.decoratorParenthesizedExpression(expression_unary_delete$268(value));
+			return expression_unary_delete$268(value);
 		case 'negation':
 		case 'expression.unary.negation':
-			return b.decoratorParenthesizedExpression(expression_unary_negation$268(value));
+			return expression_unary_negation$268(value);
 		case 'not':
 		case 'expression.unary.not':
-			return b.decoratorParenthesizedExpression(expression_unary_not$268(value));
+			return expression_unary_not$268(value);
 		case 'plus':
 		case 'expression.unary.plus':
-			return b.decoratorParenthesizedExpression(expression_unary_plus$268(value));
+			return expression_unary_plus$268(value);
 		case 'typeof':
 		case 'expression.unary.typeof':
-			return b.decoratorParenthesizedExpression(expression_unary_typeof$268(value));
+			return expression_unary_typeof$268(value);
 		case 'void':
 		case 'expression.unary.void':
-			return b.decoratorParenthesizedExpression(expression_unary_void$268(value));
+			return expression_unary_void$268(value);
 		case 'decrement':
 		case 'expression.update.decrement':
 			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.decoratorParenthesizedExpression(expression_update_decrement$428(value));
-			return b.decoratorParenthesizedExpression(expression_update_decrement$427(value));
+				return expression_update_decrement$428(value);
+			return expression_update_decrement$427(value);
 		case 'increment':
 		case 'expression.update.increment':
 			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
-				return b.decoratorParenthesizedExpression(expression_update_increment$428(value));
-			return b.decoratorParenthesizedExpression(expression_update_increment$427(value));
+				return expression_update_increment$428(value);
+			return expression_update_increment$427(value);
 		case 'yield':
 		case 'expression.yield':
-			return b.decoratorParenthesizedExpression(expression_yield$235(value));
+			return expression_yield$235(value);
 		case 'delegate':
 		case 'expression.yield.delegate':
 			return unbuilt('attribute.expression', value);
 		case 'identifier':
-			return b.decoratorParenthesizedExpression(
-				identifier$1(admittedStructure(value, slotWords0, 'DecoratorParenthesizedExpression.expression'))
-			);
+			return identifier$1(admittedStructure(value, slotWords0, 'DecoratorParenthesizedExpression.expression'));
 		case 'false':
 		case 'literal.boolean.false':
-			return b.decoratorParenthesizedExpression(literal_boolean_false$280(value));
+			return literal_boolean_false$280(value);
 		case 'true':
 		case 'literal.boolean.true':
-			return b.decoratorParenthesizedExpression(literal_boolean_true$279(value));
+			return literal_boolean_true$279(value);
 		case 'null':
 		case 'literal.null':
-			return b.decoratorParenthesizedExpression(literal_null$281(value));
+			return literal_null$281(value);
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.decoratorParenthesizedExpression(literal_null_undefined$112(value));
+			return literal_null_undefined$112(value);
 		case 'float':
 		case 'literal.number.float':
-			return b.decoratorParenthesizedExpression(literal_number_float$132(value));
+			return literal_number_float$132(value);
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.decoratorParenthesizedExpression(literal_number_float_leading_point$133(value));
+			return literal_number_float_leading_point$133(value);
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.decoratorParenthesizedExpression(literal_number_float_scientific$134(value));
+			return literal_number_float_scientific$134(value);
 		case 'integer':
 		case 'literal.number.integer':
-			return b.decoratorParenthesizedExpression(literal_number_integer$136(value));
+			return literal_number_integer$136(value);
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.decoratorParenthesizedExpression(literal_number_integer_big$142(value));
+			return literal_number_integer_big$142(value);
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.decoratorParenthesizedExpression(literal_number_integer_big_binary$140(value));
+			return literal_number_integer_big_binary$140(value);
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.decoratorParenthesizedExpression(literal_number_integer_big_hex$139(value));
+			return literal_number_integer_big_hex$139(value);
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.decoratorParenthesizedExpression(literal_number_integer_big_octal$141(value));
+			return literal_number_integer_big_octal$141(value);
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.decoratorParenthesizedExpression(literal_number_integer_binary$137(value));
+			return literal_number_integer_binary$137(value);
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.decoratorParenthesizedExpression(literal_number_integer_hex$131(value));
+			return literal_number_integer_hex$131(value);
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.decoratorParenthesizedExpression(literal_number_integer_octal$138(value));
+			return literal_number_integer_octal$138(value);
 		case 'regex':
 		case 'literal.regex':
-			return b.decoratorParenthesizedExpression(literal_regex$274(value));
+			return literal_regex$274(value);
 		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.decoratorParenthesizedExpression(literal_string$425(value));
-			return b.decoratorParenthesizedExpression(literal_string$426(value));
+				return literal_string$425(value);
+			return literal_string$426(value);
 		case 'interpolated':
 		case 'literal.string.interpolated':
-			return b.decoratorParenthesizedExpression(literal_string_interpolated$272(value));
+			return literal_string_interpolated$272(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.decoratorParenthesizedExpression(
-					literal_number$142({ $path: 'literal.number', $value: value.$value })
-				);
+				return literal_number$142({ $path: 'literal.number', $value: value.$value });
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.decoratorParenthesizedExpression(
-						literal_number$136({ $path: 'literal.number', $value: value.$value })
-					);
+					return literal_number$136({ $path: 'literal.number', $value: value.$value });
 				}
-				return b.decoratorParenthesizedExpression(
-					literal_number$132({ $path: 'literal.number', $value: value.$value })
-				);
+				return literal_number$132({ $path: 'literal.number', $value: value.$value });
 			}
 			return unbuilt('attribute.expression', value);
 		default:
@@ -2779,6 +2765,41 @@ const attribute$283_path = (value: attribute$283_path$Item) => {
 	switch (value.$path) {
 		case 'identifier':
 			return identifier$1(admittedStructure(value, slotWords1, 'Decorator.expression'));
+		case undefined:
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$242(value);
+		default:
+			return unbuilt('attribute.path', value);
+	}
+};
+type attribute$283_path$1$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| PathInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified'];
+const attribute$283_path$1 = (value: attribute$283_path$1$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, slotWords1, 'DecoratorCallExpression.function'));
+		return b.identifier(admittedWord(value, slotWords1, 'DecoratorCallExpression.function'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('attribute.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 242])) return value;
+		return unseated('attribute.path', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords1, 'DecoratorCallExpression.function'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -4103,8 +4124,8 @@ type clause_case_switch$228_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -4752,8 +4773,12 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('clause.case.switch.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -5227,8 +5252,8 @@ type clause_case_switch$229_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -5876,8 +5901,12 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('clause.case.switch.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -6312,10 +6341,10 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
-type clause_export$191_specifiers$item$Item =
+type clause_export$191_specifiers$Item =
 	| PathInput<TypeScriptMap, 'clause.export.specifier'>
 	| TypeScriptMap['nodes']['clause.export.specifier'];
-const clause_export$191_specifiers$item = (value: clause_export$191_specifiers$item$Item) => {
+const clause_export$191_specifiers = (value: clause_export$191_specifiers$Item) => {
 	if (typeof value === 'string') {
 		return untexted('clause.export.specifiers', value);
 	}
@@ -6958,10 +6987,10 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 			return unbuilt('clause.implements.types', value);
 	}
 };
-type clause_import_attributes$389_elements$item$Item =
+type clause_import_attributes$389_elements$Item =
 	| ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$468$Slots>
 	| TypeScriptMap['narrowings']['clause.import.attributes']['elements']['element.pair'];
-const clause_import_attributes$389_elements$item = (value: clause_import_attributes$389$Slots['elements']) => {
+const clause_import_attributes$389_elements = (value: clause_import_attributes$389$Slots['elements']) => {
 	if (typeof value === 'string') {
 		return untexted('clause.import.attributes.elements', value);
 	}
@@ -6974,12 +7003,10 @@ const clause_import_attributes$389_elements$item = (value: clause_import_attribu
 	}
 	return element_pair$468(value);
 };
-type clause_import_attributes_legacy$202_elements$item$Item =
+type clause_import_attributes_legacy$202_elements$Item =
 	| ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$468$Slots>
 	| TypeScriptMap['narrowings']['clause.import.attributes.legacy']['elements']['element.pair'];
-const clause_import_attributes_legacy$202_elements$item = (
-	value: clause_import_attributes_legacy$Slots['elements']
-) => {
+const clause_import_attributes_legacy$202_elements = (value: clause_import_attributes_legacy$Slots['elements']) => {
 	if (typeof value === 'string') {
 		return untexted('clause.import.attributes.legacy.elements', value);
 	}
@@ -7232,7 +7259,7 @@ const declaration_import_specifier$416_name = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
-type declaration_member_constructor$492_parameters$item$Item =
+type declaration_member_constructor$492_parameters$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -7265,9 +7292,7 @@ type declaration_member_constructor$492_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor$492_parameters$item = (
-	value: declaration_member_constructor$Slots['parameters']
-) => {
+const declaration_member_constructor$492_parameters = (value: declaration_member_constructor$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.parameters', value);
 	}
@@ -7319,7 +7344,7 @@ const declaration_member_constructor$492_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$492_statements$item$Item =
+type declaration_member_constructor$492_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7358,8 +7383,8 @@ type declaration_member_constructor$492_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -7910,9 +7935,7 @@ type declaration_member_constructor$492_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor$492_statements$item = (
-	value: declaration_member_constructor$Slots['statements']
-) => {
+const declaration_member_constructor$492_statements = (value: declaration_member_constructor$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -8026,8 +8049,12 @@ const declaration_member_constructor$492_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.member.constructor.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -8503,7 +8530,7 @@ const declaration_member_constructor$492_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$492_parameters$item$Item =
+type declaration_member_constructor_private$492_parameters$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -8536,7 +8563,7 @@ type declaration_member_constructor_private$492_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_private$492_parameters$item = (
+const declaration_member_constructor_private$492_parameters = (
 	value: declaration_member_constructor_private$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -8593,7 +8620,7 @@ const declaration_member_constructor_private$492_parameters$item = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$492_statements$item$Item =
+type declaration_member_constructor_private$492_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8632,8 +8659,8 @@ type declaration_member_constructor_private$492_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -9184,7 +9211,7 @@ type declaration_member_constructor_private$492_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_private$492_statements$item = (
+const declaration_member_constructor_private$492_statements = (
 	value: declaration_member_constructor_private$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -9300,8 +9327,12 @@ const declaration_member_constructor_private$492_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.member.constructor.private.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -9777,7 +9808,7 @@ const declaration_member_constructor_private$492_statements$item = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$492_parameters$item$Item =
+type declaration_member_constructor_protected$492_parameters$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -9810,7 +9841,7 @@ type declaration_member_constructor_protected$492_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_protected$492_parameters$item = (
+const declaration_member_constructor_protected$492_parameters = (
 	value: declaration_member_constructor_protected$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -9867,7 +9898,7 @@ const declaration_member_constructor_protected$492_parameters$item = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$492_statements$item$Item =
+type declaration_member_constructor_protected$492_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9906,8 +9937,8 @@ type declaration_member_constructor_protected$492_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -10458,7 +10489,7 @@ type declaration_member_constructor_protected$492_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_protected$492_statements$item = (
+const declaration_member_constructor_protected$492_statements = (
 	value: declaration_member_constructor_protected$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -10574,8 +10605,12 @@ const declaration_member_constructor_protected$492_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.member.constructor.protected.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -11051,7 +11086,7 @@ const declaration_member_constructor_protected$492_statements$item = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$492_parameters$item$Item =
+type declaration_member_constructor_public$492_parameters$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -11084,7 +11119,7 @@ type declaration_member_constructor_public$492_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_public$492_parameters$item = (
+const declaration_member_constructor_public$492_parameters = (
 	value: declaration_member_constructor_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -11141,7 +11176,7 @@ const declaration_member_constructor_public$492_parameters$item = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$492_statements$item$Item =
+type declaration_member_constructor_public$492_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -11180,8 +11215,8 @@ type declaration_member_constructor_public$492_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -11732,7 +11767,7 @@ type declaration_member_constructor_public$492_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_public$492_statements$item = (
+const declaration_member_constructor_public$492_statements = (
 	value: declaration_member_constructor_public$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -11848,8 +11883,12 @@ const declaration_member_constructor_public$492_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.member.constructor.public.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -14836,7 +14875,7 @@ const declaration_member_enum_member$375_name = (value: declaration_member_enum_
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
 };
-type declaration_member_signature_construct$363_parameters$item$Item =
+type declaration_member_signature_construct$363_parameters$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -14869,7 +14908,7 @@ type declaration_member_signature_construct$363_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_signature_construct$363_parameters$item = (
+const declaration_member_signature_construct$363_parameters = (
 	value: declaration_member_signature_construct$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -16283,7 +16322,7 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 			return unbuilt('declaration.member.signature.index.type', value);
 	}
 };
-type declaration_member_static_block$287_statements$item$Item =
+type declaration_member_static_block$287_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -16322,8 +16361,8 @@ type declaration_member_static_block$287_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -16874,9 +16913,7 @@ type declaration_member_static_block$287_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_static_block$287_statements$item = (
-	value: declaration_member_static_block$Slots['statements']
-) => {
+const declaration_member_static_block$287_statements = (value: declaration_member_static_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -16990,8 +17027,12 @@ const declaration_member_static_block$287_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.member.static_block.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -17509,7 +17550,7 @@ const declaration_module$312_name = (value: declaration_module$312_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$312_statements$item$Item =
+type declaration_module$312_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -17548,8 +17589,8 @@ type declaration_module$312_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -18100,7 +18141,7 @@ type declaration_module$312_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_module$312_statements$item = (value: declaration_module$Slots['statements']) => {
+const declaration_module$312_statements = (value: declaration_module$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -18214,8 +18255,12 @@ const declaration_module$312_statements$item = (value: declaration_module$Slots[
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.module.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -18733,7 +18778,7 @@ const declaration_module_external$311_name = (value: declaration_module_external
 			return unbuilt('declaration.module.external.name', value);
 	}
 };
-type declaration_module_external$311_statements$item$Item =
+type declaration_module_external$311_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -18772,8 +18817,8 @@ type declaration_module_external$311_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -19324,7 +19369,7 @@ type declaration_module_external$311_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_module_external$311_statements$item = (value: declaration_module_external$Slots['statements']) => {
+const declaration_module_external$311_statements = (value: declaration_module_external$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -19438,8 +19483,12 @@ const declaration_module_external$311_statements$item = (value: declaration_modu
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.module.external.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -19915,7 +19964,7 @@ const declaration_module_external$311_statements$item = (value: declaration_modu
 			return unbuilt('declaration.module.external.statements', value);
 	}
 };
-type declaration_module_global$411$309_statements$item$Item =
+type declaration_module_global$411$309_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -19954,8 +20003,8 @@ type declaration_module_global$411$309_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -20506,7 +20555,7 @@ type declaration_module_global$411$309_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_module_global$411$309_statements$item = (value: declaration_module_global$Slots['statements']) => {
+const declaration_module_global$411$309_statements = (value: declaration_module_global$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -20620,8 +20669,12 @@ const declaration_module_global$411$309_statements$item = (value: declaration_mo
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('declaration.module.global.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -33419,6 +33472,303 @@ const declaration_type_enum$318_name = (value: declaration_type_enum$318_name$It
 			return unbuilt('declaration.type.enum.name', value);
 	}
 };
+type declaration_type_interface$316_extends$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation'];
+const declaration_type_interface$316_extends = (value: declaration_type_interface$Slots['extends']) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, slotWords1, 'ExtendsTypeClause.types'));
+		return b.identifier(admittedWord(value, slotWords1, 'ExtendsTypeClause.types'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.interface.extends', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 315, 342])) return value;
+		return unseated('declaration.type.interface.extends', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords1, 'ExtendsTypeClause.types'));
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		default:
+			return unbuilt('declaration.type.interface.extends', value);
+	}
+};
+type declaration_type_interface$316_members$Item =
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature', 'getter.signature'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.private', 'getter.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.protected', 'getter.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter.signature.public', 'getter.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.getter.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature', 'setter.signature'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.private', 'setter.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.protected', 'setter.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.accessor.setter.signature.public', 'setter.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.accessor.setter.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.field.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.field.signature', 'field.signature'>
+	| TypeScriptMap['nodes']['declaration.member.field.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.field.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.field.signature.private', 'field.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.field.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.field.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.field.signature.protected', 'field.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.field.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.field.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.field.signature.public', 'field.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.field.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature', 'method.signature'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.private', 'method.signature.private'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.protected', 'method.signature.protected'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.public', 'method.signature.public'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static', 'static'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.private'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.private', 'static.private'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.private']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.protected'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.protected', 'static.protected'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.protected']
+	| BuildInput<TypeScriptMap, 'declaration.member.method.signature.static.public'>
+	| TailInput<TypeScriptMap, 'declaration.member.method.signature.static.public', 'static.public'>
+	| TypeScriptMap['nodes']['declaration.member.method.signature.static.public']
+	| BuildInput<TypeScriptMap, 'declaration.member.signature.call'>
+	| TailInput<TypeScriptMap, 'declaration.member.signature.call', 'call'>
+	| TypeScriptMap['nodes']['declaration.member.signature.call']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.member.signature.construct'>,
+			declaration_member_signature_construct$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.member.signature.construct', 'construct'>,
+			declaration_member_signature_construct$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.member.signature.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.signature.index'>, declaration_member_signature_index$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.member.signature.index', 'index'>,
+			declaration_member_signature_index$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.member.signature.index']
+	| ArmInput<BuildInput<TypeScriptMap, 'statement.export'>, statement_export$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
+	| TypeScriptMap['nodes']['statement.export']
+	| BuildInput<TypeScriptMap, 'statement.export.all'>
+	| TailInput<TypeScriptMap, 'statement.export.all', 'all'>
+	| TypeScriptMap['nodes']['statement.export.all']
+	| BuildInput<TypeScriptMap, 'statement.export.default'>
+	| TailInput<TypeScriptMap, 'statement.export.default', 'default'>
+	| TypeScriptMap['nodes']['statement.export.default'];
+const declaration_type_interface$316_members = (value: declaration_type_interface$Slots['members']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.interface.members', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.interface.members', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [189, 298, 357, 358, 363, 364, 419, 420, 421, 432, 433, 475, 476, 477])) return value;
+		return unseated('declaration.type.interface.members', value);
+	}
+	switch (value.$path) {
+		case 'getter.signature':
+		case 'declaration.member.accessor.getter.signature':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'getter.signature.private':
+		case 'declaration.member.accessor.getter.signature.private':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'getter.signature.protected':
+		case 'declaration.member.accessor.getter.signature.protected':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'getter.signature.public':
+		case 'declaration.member.accessor.getter.signature.public':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'setter.signature':
+		case 'declaration.member.accessor.setter.signature':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'setter.signature.private':
+		case 'declaration.member.accessor.setter.signature.private':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'setter.signature.protected':
+		case 'declaration.member.accessor.setter.signature.protected':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'setter.signature.public':
+		case 'declaration.member.accessor.setter.signature.public':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'field.signature':
+		case 'declaration.member.field.signature':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'field.signature.private':
+		case 'declaration.member.field.signature.private':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'field.signature.protected':
+		case 'declaration.member.field.signature.protected':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'field.signature.public':
+		case 'declaration.member.field.signature.public':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'method.signature':
+		case 'declaration.member.method.signature':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'method.signature.private':
+		case 'declaration.member.method.signature.private':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'method.signature.protected':
+		case 'declaration.member.method.signature.protected':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'method.signature.public':
+		case 'declaration.member.method.signature.public':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'static':
+		case 'declaration.member.method.signature.static':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'static.private':
+		case 'declaration.member.method.signature.static.private':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'static.protected':
+		case 'declaration.member.method.signature.static.protected':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'static.public':
+		case 'declaration.member.method.signature.static.public':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'call':
+		case 'declaration.member.signature.call':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'construct':
+		case 'declaration.member.signature.construct':
+			return declaration_member_signature_construct$363(value);
+		case 'index':
+		case 'declaration.member.signature.index':
+			return declaration_member_signature_index$364(value);
+		case 'export':
+		case 'statement.export':
+			if (
+				value.value !== undefined &&
+				value.attributes === undefined &&
+				value.declaration === undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.name === undefined
+			)
+				return statement_export$420(value);
+			if (
+				value.name !== undefined &&
+				value.attributes === undefined &&
+				value.declaration === undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.value === undefined
+			)
+				return statement_export$421(value);
+			if (
+				value.declaration !== undefined &&
+				value.exportClause === undefined &&
+				value.module === undefined &&
+				value.name === undefined &&
+				value.value === undefined
+			)
+				return statement_export$433(value);
+			return unbuilt('declaration.type.interface.members', value);
+		case 'all':
+		case 'statement.export.all':
+			return unbuilt('declaration.type.interface.members', value);
+		case 'default':
+		case 'statement.export.default':
+			return unbuilt('declaration.type.interface.members', value);
+		default:
+			return unbuilt('declaration.type.interface.members', value);
+	}
+};
+type declaration_type_interface$316_name$Item =
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const declaration_type_interface$316_name = (value: declaration_type_interface$316_name$Item) => {
+	if (typeof value === 'string') {
+		if (
+			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, slotWords1, 'InterfaceDeclaration.name'));
+		return b.identifier(admittedWord(value, slotWords1, 'InterfaceDeclaration.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.interface.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.interface.name', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(admittedStructure(value, slotWords1, 'InterfaceDeclaration.name'));
+		default:
+			return unbuilt('declaration.type.interface.name', value);
+	}
+};
+type declaration_type_interface$316_typeParameters$item$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
+	| TypeScriptMap['nodes']['declaration.type_parameter'];
+const declaration_type_interface$316_typeParameters$item = (
+	value: declaration_type_interface$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.interface.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.interface.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [360])) return value;
+		return unseated('declaration.type.interface.typeParameters', value);
+	}
+	return declaration_type_parameter$360(value);
+};
 type declaration_type_parameter$360_bounds$Item =
 	| 'any'
 	| 'boolean'
@@ -33632,53 +33982,53 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.constraint(58);
+				return 58;
 			case 'boolean':
-				return b.constraint(60);
+				return 60;
 			case 'const':
-				return b.constraint(12);
+				return 12;
 			case 'never':
-				return b.constraint(125);
+				return 125;
 			case 'number':
-				return b.constraint(59);
+				return 59;
 			case 'object':
-				return b.constraint(63);
+				return 63;
 			case 'string':
-				return b.constraint(61);
+				return 61;
 			case 'symbol':
-				return b.constraint(62);
+				return 62;
 			case 'this':
-				return b.constraint(532);
+				return 532;
 			case 'unique symbol':
-				return b.constraint(123);
+				return 123;
 			case 'unknown':
-				return b.constraint(124);
+				return 124;
 			case 'void':
-				return b.constraint(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.constraint(b.identifier(admittedWord(value, slotWords1, 'Constraint.type')));
-				return b.constraint(b.identifier(admittedWord(value, slotWords1, 'Constraint.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'Constraint.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'Constraint.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.constraint(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.constraint(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.constraint(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.constraint(b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value })));
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.constraint(b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value })));
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -33690,98 +34040,98 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 				]
 			)
 		)
-			return b.constraint(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.constraint(b.literalType(value));
+			return b.literalType(value);
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.constraint(identifier$1(admittedStructure(value, slotWords1, 'Constraint.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'Constraint.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.constraint(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.constraint(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.constraint(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.constraint(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.constraint(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.constraint(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.constraint(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.constraint(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.constraint(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.constraint(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.constraint(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.constraint(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.constraint(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.constraint(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.constraint(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.constraint(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.constraint(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.constraint(b.literalType(literal_string$425(value)));
-			return b.constraint(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.constraint(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.constraint(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.constraint(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.constraint(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.constraint(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.constraint(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.constraint(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.constraint(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('declaration.type_parameter.bounds', value);
@@ -33790,61 +34140,61 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 			return unbuilt('declaration.type_parameter.bounds', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.constraint(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.constraint(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.constraint(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.constraint(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.constraint(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.constraint(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.constraint(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.constraint(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.constraint(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.constraint(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.constraint(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.constraint(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.constraint(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.constraint(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.constraint(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.constraint(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.constraint(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.constraint(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.constraint(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.type_parameter.bounds', value);
 		default:
@@ -34072,53 +34422,53 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.defaultType(58);
+				return 58;
 			case 'boolean':
-				return b.defaultType(60);
+				return 60;
 			case 'const':
-				return b.defaultType(12);
+				return 12;
 			case 'never':
-				return b.defaultType(125);
+				return 125;
 			case 'number':
-				return b.defaultType(59);
+				return 59;
 			case 'object':
-				return b.defaultType(63);
+				return 63;
 			case 'string':
-				return b.defaultType(61);
+				return 61;
 			case 'symbol':
-				return b.defaultType(62);
+				return 62;
 			case 'this':
-				return b.defaultType(532);
+				return 532;
 			case 'unique symbol':
-				return b.defaultType(123);
+				return 123;
 			case 'unknown':
-				return b.defaultType(124);
+				return 124;
 			case 'void':
-				return b.defaultType(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.defaultType(b.identifier(admittedWord(value, slotWords1, 'DefaultType.type')));
-				return b.defaultType(b.identifier(admittedWord(value, slotWords1, 'DefaultType.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'DefaultType.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'DefaultType.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.defaultType(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.defaultType(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.defaultType(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.defaultType(b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value })));
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.defaultType(b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value })));
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -34130,98 +34480,98 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 				]
 			)
 		)
-			return b.defaultType(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.defaultType(b.literalType(value));
+			return b.literalType(value);
 		return unseated('declaration.type_parameter.default', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.defaultType(identifier$1(admittedStructure(value, slotWords1, 'DefaultType.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'DefaultType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.defaultType(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.defaultType(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.defaultType(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.defaultType(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.defaultType(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.defaultType(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.defaultType(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.defaultType(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.defaultType(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.defaultType(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.defaultType(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.defaultType(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.defaultType(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.defaultType(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.defaultType(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.defaultType(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.defaultType(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.defaultType(b.literalType(literal_string$425(value)));
-			return b.defaultType(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.defaultType(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.defaultType(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.defaultType(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.defaultType(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.defaultType(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.defaultType(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.defaultType(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.defaultType(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('declaration.type_parameter.default', value);
@@ -34230,61 +34580,61 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 			return unbuilt('declaration.type_parameter.default', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.defaultType(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.defaultType(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.defaultType(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.defaultType(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.defaultType(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.defaultType(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.defaultType(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.defaultType(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.defaultType(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.defaultType(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.defaultType(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.defaultType(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.defaultType(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.defaultType(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.defaultType(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.defaultType(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.defaultType(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.defaultType(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.defaultType(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('declaration.type_parameter.default', value);
 		default:
@@ -111515,7 +111865,7 @@ const expression_collection_list$240_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_object$236_properties$item$Item =
+type expression_collection_object$236_properties$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>
 	| TailInput<TypeScriptMap, 'declaration.member.accessor.getter', 'getter'>
@@ -111573,7 +111923,7 @@ type expression_collection_object$236_properties$item$Item =
 	| TypeScriptMap['nodes']['element.spread']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-const expression_collection_object$236_properties$item = (value: expression_collection_object$Slots['properties']) => {
+const expression_collection_object$236_properties = (value: expression_collection_object$Slots['properties']) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -130574,7 +130924,7 @@ const expression_yield$235_expression = (value: expression_yield$Slots['expressi
 type file$188_shebang$Item = string;
 const file$188_shebang = (value: file$188_shebang$Item) => {
 	if (typeof value === 'string') {
-		return b.hashBangLine(value);
+		return value;
 	}
 	if (typeof value === 'number') {
 		return unnumbered('file.shebang', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -130623,8 +130973,8 @@ type file$188_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -131289,8 +131639,12 @@ const file$188_statements = (value: file$Slots['statements']) => {
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('file.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -134331,7 +134685,7 @@ const pattern_expression_collection_list$241_elements = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
-type pattern_expression_collection_object$237_properties$item$Item =
+type pattern_expression_collection_object$237_properties$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
@@ -134347,7 +134701,7 @@ type pattern_expression_collection_object$237_properties$item$Item =
 			pattern_expression_assignment$239$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.assignment'];
-const pattern_expression_collection_object$237_properties$item = (
+const pattern_expression_collection_object$237_properties = (
 	value: pattern_expression_collection_object$Slots['properties']
 ) => {
 	if (typeof value === 'string') {
@@ -134452,8 +134806,8 @@ type statement_block$209_statements$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -135118,8 +135472,12 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.block.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -136549,8 +136907,8 @@ type statement_export$433_declaration$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -136637,8 +136995,12 @@ const statement_export$433_declaration = (value: statement_export$Slots['declara
 			throw new Error("declaration.type.enum: no seat of declaration's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.export.declaration', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of declaration's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -136676,7 +137038,7 @@ const statement_export$433_declaration = (value: statement_export$Slots['declara
 			return unbuilt('statement.export.declaration', value);
 	}
 };
-type statement_if$211_alternative$item$Item =
+type statement_if$211_alternative$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -136715,8 +137077,8 @@ type statement_if$211_alternative$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -137267,7 +137629,7 @@ type statement_if$211_alternative$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_if$211_alternative$item = (value: statement_if$Slots['alternative']) => {
+const statement_if$211_alternative = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -137381,8 +137743,12 @@ const statement_if$211_alternative$item = (value: statement_if$Slots['alternativ
 			throw new Error("declaration.type.enum: no seat of alternative's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.if.alternative', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of alternative's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -137865,13 +138231,13 @@ const statement_if$211_alternative$only = (
 	const item: statement_if$Slots['alternative'] | undefined = value[0];
 	if (item === undefined || typeof item !== 'object') return undefined;
 	if (isNode(item)) {
-		if (seated(item, [211])) return b.elseClause(item);
+		if (seated(item, [211])) return item;
 		return undefined;
 	}
 	switch (item.$path) {
 		case 'if':
 		case 'statement.if':
-			return b.elseClause(statement_if$211(item));
+			return statement_if$211(item);
 		default:
 			return undefined;
 	}
@@ -137899,7 +138265,7 @@ const statement_if$211_condition = (value: statement_if$Slots['condition']) => {
 		return expression_parenthesized$418(value);
 	return expression_parenthesized$417(value);
 };
-type statement_if$211_statements$item$Item =
+type statement_if$211_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -137938,8 +138304,8 @@ type statement_if$211_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -138490,7 +138856,7 @@ type statement_if$211_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_if$211_statements$item = (value: statement_if$Slots['statements']) => {
+const statement_if$211_statements = (value: statement_if$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -138604,8 +138970,12 @@ const statement_if$211_statements$item = (value: statement_if$Slots['statements'
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.if.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -142678,7 +143048,7 @@ const statement_loop_counted$213_label = (value: statement_loop_counted$213_labe
 			return unbuilt('statement.loop.counted.label', value);
 	}
 };
-type statement_loop_counted$213_statements$item$Item =
+type statement_loop_counted$213_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -142717,8 +143087,8 @@ type statement_loop_counted$213_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -143269,7 +143639,7 @@ type statement_loop_counted$213_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_loop_counted$213_statements$item = (value: statement_loop_counted$Slots['statements']) => {
+const statement_loop_counted$213_statements = (value: statement_loop_counted$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -143383,8 +143753,12 @@ const statement_loop_counted$213_statements$item = (value: statement_loop_counte
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.loop.counted.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -143911,7 +144285,7 @@ const statement_loop_do_while$217_label = (value: statement_loop_do_while$217_la
 			return unbuilt('statement.loop.do_while.label', value);
 	}
 };
-type statement_loop_do_while$217_statements$item$Item =
+type statement_loop_do_while$217_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -143950,8 +144324,8 @@ type statement_loop_do_while$217_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -144502,7 +144876,7 @@ type statement_loop_do_while$217_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_loop_do_while$217_statements$item = (value: statement_loop_do_while$Slots['statements']) => {
+const statement_loop_do_while$217_statements = (value: statement_loop_do_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -144616,8 +144990,12 @@ const statement_loop_do_while$217_statements$item = (value: statement_loop_do_wh
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.loop.do_while.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -145956,7 +146334,7 @@ const statement_loop_for_each$214_label = (value: statement_loop_for_each$214_la
 			return unbuilt('statement.loop.for_each.label', value);
 	}
 };
-type statement_loop_for_each$214_statements$item$Item =
+type statement_loop_for_each$214_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -145995,8 +146373,8 @@ type statement_loop_for_each$214_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -146547,7 +146925,7 @@ type statement_loop_for_each$214_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_loop_for_each$214_statements$item = (value: statement_loop_for_each$Slots['statements']) => {
+const statement_loop_for_each$214_statements = (value: statement_loop_for_each$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -146661,8 +147039,12 @@ const statement_loop_for_each$214_statements$item = (value: statement_loop_for_e
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.loop.for_each.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -148134,7 +148516,7 @@ const statement_loop_for_each_enumerate$214_label = (value: statement_loop_for_e
 			return unbuilt('statement.loop.for_each.enumerate.label', value);
 	}
 };
-type statement_loop_for_each_enumerate$214_statements$item$Item =
+type statement_loop_for_each_enumerate$214_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -148173,8 +148555,8 @@ type statement_loop_for_each_enumerate$214_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -148725,7 +149107,7 @@ type statement_loop_for_each_enumerate$214_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_loop_for_each_enumerate$214_statements$item = (
+const statement_loop_for_each_enumerate$214_statements = (
 	value: statement_loop_for_each_enumerate$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -148841,8 +149223,12 @@ const statement_loop_for_each_enumerate$214_statements$item = (
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.loop.for_each.enumerate.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -149502,7 +149888,7 @@ const statement_loop_while$216_label = (value: statement_loop_while$216_label$It
 			return unbuilt('statement.loop.while.label', value);
 	}
 };
-type statement_loop_while$216_statements$item$Item =
+type statement_loop_while$216_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -149541,8 +149927,8 @@ type statement_loop_while$216_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -150093,7 +150479,7 @@ type statement_loop_while$216_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_loop_while$216_statements$item = (value: statement_loop_while$Slots['statements']) => {
+const statement_loop_while$216_statements = (value: statement_loop_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -150207,8 +150593,12 @@ const statement_loop_while$216_statements$item = (value: statement_loop_while$Sl
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.loop.while.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -153444,7 +153834,7 @@ const statement_throw$224_expression = (value: statement_throw$Slots['expression
 			return unbuilt('statement.throw.expression', value);
 	}
 };
-type statement_try$218_finalizer$item$Item =
+type statement_try$218_finalizer$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -153483,8 +153873,8 @@ type statement_try$218_finalizer$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -154035,7 +154425,7 @@ type statement_try$218_finalizer$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer']) => {
+const statement_try$218_finalizer = (value: statement_try$Slots['finalizer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -154149,8 +154539,12 @@ const statement_try$218_finalizer$item = (value: statement_try$Slots['finalizer'
 			throw new Error("declaration.type.enum: no seat of finalizer's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.try.finalizer', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of finalizer's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -154650,7 +155044,7 @@ const statement_try$218_handlers$only = (
 	if (item === undefined) return undefined;
 	return statement_try$218_handlers(item);
 };
-type statement_try$218_statements$item$Item =
+type statement_try$218_statements$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -154689,8 +155083,8 @@ type statement_try$218_statements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| TypeScriptMap['nodes']['declaration.type.enum']
-	| BuildInput<TypeScriptMap, 'declaration.type.interface'>
-	| TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>
+	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
@@ -155241,7 +155635,7 @@ type statement_try$218_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const statement_try$218_statements$item = (value: statement_try$Slots['statements']) => {
+const statement_try$218_statements = (value: statement_try$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case ';':
@@ -155355,8 +155749,12 @@ const statement_try$218_statements$item = (value: statement_try$Slots['statement
 			throw new Error("declaration.type.enum: no seat of statements's seats sets the modifiers it states");
 		}
 		case 'interface':
-		case 'declaration.type.interface':
-			return unbuilt('statement.try.statements', value);
+		case 'declaration.type.interface': {
+			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(value);
+			if ((value.$modifiers ?? []).includes('ambient'))
+				return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(value, ['ambient'])));
+			throw new Error("declaration.type.interface: no seat of statements's seats sets the modifiers it states");
+		}
 		case 'type_alias':
 		case 'declaration.type.type_alias': {
 			if (!(value.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$321(value);
@@ -158671,7 +159069,7 @@ const type_expression_collection_object$356_opening = (value: type_expression_co
 	}
 	throw new Error('type.expression.collection.object.opening takes no structure');
 };
-type type_expression_collection_tuple$366_elements$item$Item =
+type type_expression_collection_tuple$366_elements$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -158894,9 +159292,7 @@ type type_expression_collection_tuple$366_elements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const type_expression_collection_tuple$366_elements$item = (
-	value: type_expression_collection_tuple$Slots['elements']
-) => {
+const type_expression_collection_tuple$366_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -164047,57 +164443,53 @@ const type_mapped$397_type = (value: type_mapped$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -164109,98 +164501,98 @@ const type_mapped$397_type = (value: type_mapped$Slots['type']) => {
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.type', value);
@@ -164209,61 +164601,61 @@ const type_mapped$397_type = (value: type_mapped$Slots['type']) => {
 			return unbuilt('type.mapped.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.type', value);
 		default:
@@ -164931,57 +165323,53 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$Slots['type']) 
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -164993,98 +165381,98 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$Slots['type']) 
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.mutable.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.mutable.type', value);
@@ -165093,61 +165481,61 @@ const type_mapped_mutable$397_type = (value: type_mapped_mutable$Slots['type']) 
 			return unbuilt('type.mapped.mutable.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.mutable.type', value);
 		default:
@@ -165815,57 +166203,53 @@ const type_mapped_mutable_optional$397_type = (value: type_mapped_mutable_option
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -165877,98 +166261,98 @@ const type_mapped_mutable_optional$397_type = (value: type_mapped_mutable_option
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.mutable.optional.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.mutable.optional.type', value);
@@ -165977,61 +166361,61 @@ const type_mapped_mutable_optional$397_type = (value: type_mapped_mutable_option
 			return unbuilt('type.mapped.mutable.optional.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.mutable.optional.type', value);
 		default:
@@ -166699,57 +167083,53 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -166761,98 +167141,98 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.mutable.required.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.mutable.required.type', value);
@@ -166861,61 +167241,61 @@ const type_mapped_mutable_required$397_type = (value: type_mapped_mutable_requir
 			return unbuilt('type.mapped.mutable.required.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.mutable.required.type', value);
 		default:
@@ -167583,57 +167963,53 @@ const type_mapped_optional$397_type = (value: type_mapped_optional$Slots['type']
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -167645,98 +168021,98 @@ const type_mapped_optional$397_type = (value: type_mapped_optional$Slots['type']
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.optional.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.optional.type', value);
@@ -167745,61 +168121,61 @@ const type_mapped_optional$397_type = (value: type_mapped_optional$Slots['type']
 			return unbuilt('type.mapped.optional.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.optional.type', value);
 		default:
@@ -168467,57 +168843,53 @@ const type_mapped_readonly$397_type = (value: type_mapped_readonly$Slots['type']
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -168529,98 +168901,98 @@ const type_mapped_readonly$397_type = (value: type_mapped_readonly$Slots['type']
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.readonly.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.readonly.type', value);
@@ -168629,61 +169001,61 @@ const type_mapped_readonly$397_type = (value: type_mapped_readonly$Slots['type']
 			return unbuilt('type.mapped.readonly.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.readonly.type', value);
 		default:
@@ -169351,57 +169723,53 @@ const type_mapped_readonly_optional$397_type = (value: type_mapped_readonly_opti
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -169413,98 +169781,98 @@ const type_mapped_readonly_optional$397_type = (value: type_mapped_readonly_opti
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.readonly.optional.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.readonly.optional.type', value);
@@ -169513,61 +169881,61 @@ const type_mapped_readonly_optional$397_type = (value: type_mapped_readonly_opti
 			return unbuilt('type.mapped.readonly.optional.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.readonly.optional.type', value);
 		default:
@@ -170237,57 +170605,53 @@ const type_mapped_readonly_required$397_type = (value: type_mapped_readonly_requ
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -170299,98 +170663,98 @@ const type_mapped_readonly_required$397_type = (value: type_mapped_readonly_requ
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.readonly.required.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.readonly.required.type', value);
@@ -170399,61 +170763,61 @@ const type_mapped_readonly_required$397_type = (value: type_mapped_readonly_requ
 			return unbuilt('type.mapped.readonly.required.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.readonly.required.type', value);
 		default:
@@ -171123,57 +171487,53 @@ const type_mapped_required$397_type = (value: type_mapped_required$Slots['type']
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
-				return b.typeAnnotation(58);
+				return 58;
 			case 'boolean':
-				return b.typeAnnotation(60);
+				return 60;
 			case 'const':
-				return b.typeAnnotation(12);
+				return 12;
 			case 'never':
-				return b.typeAnnotation(125);
+				return 125;
 			case 'number':
-				return b.typeAnnotation(59);
+				return 59;
 			case 'object':
-				return b.typeAnnotation(63);
+				return 63;
 			case 'string':
-				return b.typeAnnotation(61);
+				return 61;
 			case 'symbol':
-				return b.typeAnnotation(62);
+				return 62;
 			case 'this':
-				return b.typeAnnotation(532);
+				return 532;
 			case 'unique symbol':
-				return b.typeAnnotation(123);
+				return 123;
 			case 'unknown':
-				return b.typeAnnotation(124);
+				return 124;
 			case 'void':
-				return b.typeAnnotation(39);
+				return 39;
 			default:
 				if (
 					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
 						value
 					)
 				)
-					return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
-				return b.typeAnnotation(b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type')));
+					return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
+				return b.identifier(admittedWord(value, slotWords1, 'TypeAnnotation.type'));
 		}
 	}
 	if (typeof value === 'bigint') {
-		return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$142({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
-			return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value })));
+			return b.literalType(literal_number$136({ $path: 'literal.number', $value: value }));
 		}
-		return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value })));
+		return b.literalType(literal_number$132({ $path: 'literal.number', $value: value }));
 	}
 	if (typeof value === 'boolean') {
 		if (value === true)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
-			);
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
 		if (value === false)
-			return b.typeAnnotation(
-				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
-			);
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
 		if (
@@ -171185,98 +171545,98 @@ const type_mapped_required$397_type = (value: type_mapped_required$Slots['type']
 				]
 			)
 		)
-			return b.typeAnnotation(value);
+			return value;
 		if (
 			seated(
 				value,
 				[112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403, 425, 426]
 			)
 		)
-			return b.typeAnnotation(b.literalType(value));
+			return b.literalType(value);
 		return unseated('type.mapped.required.type', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return b.typeAnnotation(identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type')));
+			return identifier$1(admittedStructure(value, slotWords1, 'TypeAnnotation.type'));
 		case 'qualified':
 		case 'identifier.qualified':
-			return b.typeAnnotation(identifier_qualified$315(value));
+			return identifier_qualified$315(value);
 		case 'false':
 		case 'literal.boolean.false':
-			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+			return b.literalType(literal_boolean_false$280(value));
 		case 'true':
 		case 'literal.boolean.true':
-			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+			return b.literalType(literal_boolean_true$279(value));
 		case 'null':
 		case 'literal.null':
-			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+			return b.literalType(literal_null$281(value));
 		case 'undefined':
 		case 'literal.null.undefined':
-			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+			return b.literalType(literal_null_undefined$112(value));
 		case 'float':
 		case 'literal.number.float':
-			return b.typeAnnotation(b.literalType(literal_number_float$132(value)));
+			return b.literalType(literal_number_float$132(value));
 		case 'leading_point':
 		case 'literal.number.float.leading_point':
-			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$133(value)));
+			return b.literalType(literal_number_float_leading_point$133(value));
 		case 'scientific':
 		case 'literal.number.float.scientific':
-			return b.typeAnnotation(b.literalType(literal_number_float_scientific$134(value)));
+			return b.literalType(literal_number_float_scientific$134(value));
 		case 'integer':
 		case 'literal.number.integer':
-			return b.typeAnnotation(b.literalType(literal_number_integer$136(value)));
+			return b.literalType(literal_number_integer$136(value));
 		case 'big':
 		case 'literal.number.integer.big':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big$142(value)));
+			return b.literalType(literal_number_integer_big$142(value));
 		case 'big.binary':
 		case 'literal.number.integer.big.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$140(value)));
+			return b.literalType(literal_number_integer_big_binary$140(value));
 		case 'big.hex':
 		case 'literal.number.integer.big.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$139(value)));
+			return b.literalType(literal_number_integer_big_hex$139(value));
 		case 'big.octal':
 		case 'literal.number.integer.big.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$141(value)));
+			return b.literalType(literal_number_integer_big_octal$141(value));
 		case 'integer.binary':
 		case 'literal.number.integer.binary':
-			return b.typeAnnotation(b.literalType(literal_number_integer_binary$137(value)));
+			return b.literalType(literal_number_integer_binary$137(value));
 		case 'integer.hex':
 		case 'literal.number.integer.hex':
-			return b.typeAnnotation(b.literalType(literal_number_integer_hex$131(value)));
+			return b.literalType(literal_number_integer_hex$131(value));
 		case 'integer.octal':
 		case 'literal.number.integer.octal':
-			return b.typeAnnotation(b.literalType(literal_number_integer_octal$138(value)));
+			return b.literalType(literal_number_integer_octal$138(value));
 		case 'negative':
 		case 'literal.number.negative':
-			return b.typeAnnotation(literal_number_negative$402$351(value));
+			return literal_number_negative$402$351(value);
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return b.typeAnnotation(b.literalType(literal_string$425(value)));
-			return b.typeAnnotation(b.literalType(literal_string$426(value)));
+				return b.literalType(literal_string$425(value));
+			return b.literalType(literal_string$426(value));
 		case 'type_parameter':
 		case 'type.declaration.type_parameter':
-			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+			return type_declaration_type_parameter$340(value);
 		case 'and':
 		case 'type.expression.binary.logical.and':
-			return b.typeAnnotation(type_expression_binary_logical_and$451(value));
+			return type_expression_binary_logical_and$451(value);
 		case 'or':
 		case 'type.expression.binary.logical.or':
-			return b.typeAnnotation(type_expression_binary_logical_or$449(value));
+			return type_expression_binary_logical_or$449(value);
 		case 'import':
 		case 'type.expression.call.import':
-			return b.typeAnnotation(type_expression_call_import$392(value));
+			return type_expression_call_import$392(value);
 		case 'list':
 		case 'type.expression.collection.list':
-			return b.typeAnnotation(type_expression_collection_list$365(value));
+			return type_expression_collection_list$365(value);
 		case 'collection.object':
 		case 'type.expression.collection.object':
-			return b.typeAnnotation(type_expression_collection_object$356(value));
+			return type_expression_collection_object$356(value);
 		case 'tuple':
 		case 'type.expression.collection.tuple':
-			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+			return type_expression_collection_tuple$366(value);
 		case 'conditional':
 		case 'type.expression.conditional':
-			return b.typeAnnotation(type_expression_conditional$341(value));
+			return type_expression_conditional$341(value);
 		case 'function':
 		case 'type.expression.function':
 			return unbuilt('type.mapped.required.type', value);
@@ -171285,61 +171645,61 @@ const type_mapped_required$397_type = (value: type_mapped_required$Slots['type']
 			return unbuilt('type.mapped.required.type', value);
 		case 'instantiation':
 		case 'type.expression.instantiation':
-			return b.typeAnnotation(type_expression_instantiation$342(value));
+			return type_expression_instantiation$342(value);
 		case 'parenthesized':
 		case 'type.expression.parenthesized':
-			return b.typeAnnotation(type_expression_parenthesized$353(value));
+			return type_expression_parenthesized$353(value);
 		case 'subscript':
 		case 'type.expression.subscript':
-			return b.typeAnnotation(type_expression_subscript$350(value));
+			return type_expression_subscript$350(value);
 		case 'keyof':
 		case 'type.expression.unary.keyof':
-			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+			return type_expression_unary_keyof$349(value);
 		case 'unary.readonly':
 		case 'type.expression.unary.readonly':
-			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+			return type_expression_unary_readonly$367(value);
 		case 'typeof':
 		case 'type.expression.unary.typeof':
-			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+			return type_expression_unary_typeof$348(value);
 		case 'mapped':
 		case 'type.mapped':
-			return b.typeAnnotation(type_mapped$397(value));
+			return type_mapped$397(value);
 		case 'mutable':
 		case 'type.mapped.mutable':
-			return b.typeAnnotation(type_mapped_mutable$397(value));
+			return type_mapped_mutable$397(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return b.typeAnnotation(type_mapped_mutable_optional$397(value));
+			return type_mapped_mutable_optional$397(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
-			return b.typeAnnotation(type_mapped_mutable_required$397(value));
+			return type_mapped_mutable_required$397(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return b.typeAnnotation(type_mapped_optional$397(value));
+			return type_mapped_optional$397(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return b.typeAnnotation(type_mapped_readonly$397(value));
+			return type_mapped_readonly$397(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return b.typeAnnotation(type_mapped_readonly_optional$397(value));
+			return type_mapped_readonly_optional$397(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return b.typeAnnotation(type_mapped_readonly_required$397(value));
+			return type_mapped_readonly_required$397(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
-			return b.typeAnnotation(type_mapped_required$397(value));
+			return type_mapped_required$397(value);
 		case 'template':
 		case 'type.template':
-			return b.typeAnnotation(type_template$339(value));
+			return type_template$339(value);
 		case 'literal.number':
 			if (typeof value.$value === 'bigint') {
-				return b.typeAnnotation(b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$142({ $path: 'literal.number', $value: value.$value }));
 			}
 			if (typeof value.$value === 'number') {
 				if (Number.isSafeInteger(value.$value)) {
-					return b.typeAnnotation(b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value })));
+					return b.literalType(literal_number$136({ $path: 'literal.number', $value: value.$value }));
 				}
-				return b.typeAnnotation(b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value })));
+				return b.literalType(literal_number$132({ $path: 'literal.number', $value: value.$value }));
 			}
 			return unbuilt('type.mapped.required.type', value);
 		default:
@@ -171848,6 +172208,122 @@ const type_predicate$328_parameter = (value: type_predicate$328_parameter$Item) 
 	switch (value.$path) {
 		case 'identifier':
 			return statesOnly(value, 'this') ? 277 : identifier$1(admittedStructure(value, slotWords6, 'Asserts.content'));
+		default:
+			return unbuilt('type.predicate.parameter', value);
+	}
+};
+type type_predicate$328_parameter$1$Item =
+	| 'any'
+	| 'boolean'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
+const type_predicate$328_parameter$1 = (value: type_predicate$328_parameter$1$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 277;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				) {
+					if (value === 'this') return 277;
+					if (value === 'void') return 39;
+					if (value === 'any') return 58;
+					if (value === 'number') return 59;
+					if (value === 'boolean') return 60;
+					if (value === 'string') return 61;
+					if (value === 'symbol') return 62;
+					if (value === 'unknown') return 124;
+					if (value === 'never') return 125;
+					if (value === 'object') return 63;
+					return b.identifier(admittedWord(value, slotWords7, 'TypePredicate.parameter'));
+				}
+				if (value === 'this') return 277;
+				if (value === 'void') return 39;
+				if (value === 'any') return 58;
+				if (value === 'number') return 59;
+				if (value === 'boolean') return 60;
+				if (value === 'string') return 61;
+				if (value === 'symbol') return 62;
+				if (value === 'unknown') return 124;
+				if (value === 'never') return 125;
+				if (value === 'object') return 63;
+				return b.identifier(admittedWord(value, slotWords7, 'TypePredicate.parameter'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.predicate.parameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 277, 354])) return value;
+		return unseated('type.predicate.parameter', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return statesOnly(value, 'this')
+				? 277
+				: statesOnly(value, 'void')
+					? 39
+					: statesOnly(value, 'any')
+						? 58
+						: statesOnly(value, 'number')
+							? 59
+							: statesOnly(value, 'boolean')
+								? 60
+								: statesOnly(value, 'string')
+									? 61
+									: statesOnly(value, 'symbol')
+										? 62
+										: statesOnly(value, 'unknown')
+											? 124
+											: statesOnly(value, 'never')
+												? 125
+												: statesOnly(value, 'object')
+													? 63
+													: identifier$1(admittedStructure(value, slotWords7, 'TypePredicate.parameter'));
 		default:
 			return unbuilt('type.predicate.parameter', value);
 	}
@@ -173322,7 +173798,7 @@ const attribute$283 = (
 	)
 		return b.decorator(
 			b.decoratorCallExpression({
-				function: input.path === undefined ? missing('attribute.path') : attribute$283_path(input.path),
+				function: input.path === undefined ? missing('attribute.path') : attribute$283_path$1(input.path),
 				typeArguments:
 					typeArguments$first === undefined
 						? undefined
@@ -173334,13 +173810,15 @@ const attribute$283 = (
 							),
 				arguments:
 					input.arguments === undefined
-						? missing('attribute.arguments')
-						: b.arguments(...(input.arguments ?? []).map(attribute$283_arguments$item))
+						? b.arguments()
+						: b.arguments(...(input.arguments ?? []).map(attribute$283_arguments))
 			})
 		);
 	if (input.path === undefined && (input.typeArguments ?? []).length === 0 && input.arguments === undefined)
 		return b.decorator(
-			input.expression === undefined ? missing('attribute.expression') : attribute$283_expression(input.expression)
+			b.decoratorParenthesizedExpression(
+				input.expression === undefined ? missing('attribute.expression') : attribute$283_expression(input.expression)
+			)
 		);
 	throw new Error('attribute: no form of arm 283 takes the slots it states together');
 };
@@ -173380,8 +173858,8 @@ const clause_export$191 = (
 		specifiers$first === undefined
 			? undefined
 			: b.exportSpecifiers(
-					clause_export$191_specifiers$item(specifiers$first),
-					...specifiers$rest.map(clause_export$191_specifiers$item)
+					clause_export$191_specifiers(specifiers$first),
+					...specifiers$rest.map(clause_export$191_specifiers)
 				)
 	);
 };
@@ -173440,8 +173918,8 @@ const clause_import_attributes$389 = (
 		elements$first === undefined
 			? undefined
 			: b.importAttributeElements(
-					clause_import_attributes$389_elements$item(elements$first),
-					...elements$rest.map(clause_import_attributes$389_elements$item)
+					clause_import_attributes$389_elements(elements$first),
+					...elements$rest.map(clause_import_attributes$389_elements)
 				)
 	);
 };
@@ -173460,8 +173938,8 @@ const clause_import_attributes_legacy$202 = (
 			elements$first === undefined
 				? undefined
 				: b.importAttributeElements(
-						clause_import_attributes_legacy$202_elements$item(elements$first),
-						...elements$rest.map(clause_import_attributes_legacy$202_elements$item)
+						clause_import_attributes_legacy$202_elements(elements$first),
+						...elements$rest.map(clause_import_attributes_legacy$202_elements)
 					),
 		operator: 44
 	});
@@ -173571,21 +174049,20 @@ const declaration_member_constructor$492 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
-		parameters:
+		parameters: b.formalParameters(
 			parameters$first === undefined
-				? b.formalParameters()
-				: b.formalParameters(
-						b.formalParametersElements(
-							declaration_member_constructor$492_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor$492_parameters$item)
-						)
-					),
+				? undefined
+				: b.formalParametersElements(
+						declaration_member_constructor$492_parameters(parameters$first),
+						...parameters$rest.map(declaration_member_constructor$492_parameters)
+					)
+		),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor$492_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor$492_statements$item)
+						declaration_member_constructor$492_statements(statements$first),
+						...statements$rest.map(declaration_member_constructor$492_statements)
 					)
 	});
 };
@@ -173602,21 +174079,20 @@ const declaration_member_constructor_private$492 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
-		parameters:
+		parameters: b.formalParameters(
 			parameters$first === undefined
-				? b.formalParameters()
-				: b.formalParameters(
-						b.formalParametersElements(
-							declaration_member_constructor_private$492_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_private$492_parameters$item)
-						)
-					),
+				? undefined
+				: b.formalParametersElements(
+						declaration_member_constructor_private$492_parameters(parameters$first),
+						...parameters$rest.map(declaration_member_constructor_private$492_parameters)
+					)
+		),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_private$492_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_private$492_statements$item)
+						declaration_member_constructor_private$492_statements(statements$first),
+						...statements$rest.map(declaration_member_constructor_private$492_statements)
 					),
 		accessibilityModifier: 53
 	});
@@ -173634,21 +174110,20 @@ const declaration_member_constructor_protected$492 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
-		parameters:
+		parameters: b.formalParameters(
 			parameters$first === undefined
-				? b.formalParameters()
-				: b.formalParameters(
-						b.formalParametersElements(
-							declaration_member_constructor_protected$492_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$492_parameters$item)
-						)
-					),
+				? undefined
+				: b.formalParametersElements(
+						declaration_member_constructor_protected$492_parameters(parameters$first),
+						...parameters$rest.map(declaration_member_constructor_protected$492_parameters)
+					)
+		),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_protected$492_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$492_statements$item)
+						declaration_member_constructor_protected$492_statements(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected$492_statements)
 					),
 		accessibilityModifier: 54
 	});
@@ -173666,21 +174141,20 @@ const declaration_member_constructor_public$492 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
-		parameters:
+		parameters: b.formalParameters(
 			parameters$first === undefined
-				? b.formalParameters()
-				: b.formalParameters(
-						b.formalParametersElements(
-							declaration_member_constructor_public$492_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_public$492_parameters$item)
-						)
-					),
+				? undefined
+				: b.formalParametersElements(
+						declaration_member_constructor_public$492_parameters(parameters$first),
+						...parameters$rest.map(declaration_member_constructor_public$492_parameters)
+					)
+		),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_public$492_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_public$492_statements$item)
+						declaration_member_constructor_public$492_statements(statements$first),
+						...statements$rest.map(declaration_member_constructor_public$492_statements)
 					),
 		accessibilityModifier: 52
 	});
@@ -173728,15 +174202,14 @@ const declaration_member_signature_construct$363 = (
 						)
 					),
 		type: input.type === undefined ? undefined : declaration_member_signature_construct$363_type(input.type),
-		parameters:
+		parameters: b.formalParameters(
 			parameters$first === undefined
-				? b.formalParameters()
-				: b.formalParameters(
-						b.formalParametersElements(
-							declaration_member_signature_construct$363_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_signature_construct$363_parameters$item)
-						)
-					),
+				? undefined
+				: b.formalParametersElements(
+						declaration_member_signature_construct$363_parameters(parameters$first),
+						...parameters$rest.map(declaration_member_signature_construct$363_parameters)
+					)
+		),
 		abstract: (input.$modifiers ?? []).includes('abstract')
 	});
 };
@@ -173775,8 +174248,8 @@ const declaration_member_static_block$287 = (
 		statements$first === undefined
 			? b.statementBlock()
 			: b.statementBlock(
-					declaration_member_static_block$287_statements$item(statements$first),
-					...statements$rest.map(declaration_member_static_block$287_statements$item)
+					declaration_member_static_block$287_statements(statements$first),
+					...statements$rest.map(declaration_member_static_block$287_statements)
 				)
 	);
 };
@@ -173791,7 +174264,7 @@ const declaration_module$312 = (
 		body:
 			input.statements === undefined
 				? undefined
-				: b.statementBlock(...(input.statements ?? []).map(declaration_module$312_statements$item))
+				: b.statementBlock(...(input.statements ?? []).map(declaration_module$312_statements))
 	});
 };
 const declaration_module_external$311 = (
@@ -173808,7 +174281,7 @@ const declaration_module_external$311 = (
 		body:
 			input.statements === undefined
 				? undefined
-				: b.statementBlock(...(input.statements ?? []).map(declaration_module_external$311_statements$item))
+				: b.statementBlock(...(input.statements ?? []).map(declaration_module_external$311_statements))
 	});
 };
 const declaration_module_global$411$309 = (
@@ -173823,8 +174296,8 @@ const declaration_module_global$411$309 = (
 		statements$first === undefined
 			? b.statementBlock()
 			: b.statementBlock(
-					declaration_module_global$411$309_statements$item(statements$first),
-					...statements$rest.map(declaration_module_global$411$309_statements$item)
+					declaration_module_global$411$309_statements(statements$first),
+					...statements$rest.map(declaration_module_global$411$309_statements)
 				)
 	);
 };
@@ -174012,16 +174485,58 @@ const declaration_type_enum$318 = (
 	const members$rest = (input.members ?? []).slice(1);
 	return b.enumDeclaration({
 		name: declaration_type_enum$318_name(input.name),
-		body:
+		body: b.enumBody(
 			members$first === undefined
-				? b.enumBody()
-				: b.enumBody(
-						b.enumBodyElements(
-							declaration_type_enum$318_members$item(members$first),
-							...members$rest.map(declaration_type_enum$318_members$item)
+				? undefined
+				: b.enumBodyElements(
+						declaration_type_enum$318_members$item(members$first),
+						...members$rest.map(declaration_type_enum$318_members$item)
+					)
+		),
+		const: (input.$modifiers ?? []).includes('const')
+	});
+};
+const declaration_type_interface$316 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
+): ReturnType<typeof b.interfaceDeclaration> => {
+	const unroutedSlot = unroutedIn(input, ['extends', 'members', 'name', 'typeParameters']);
+	if (unroutedSlot !== undefined) return unrouted('declaration.type.interface', unroutedSlot);
+	if ((input.$modifiers ?? []).includes('ambient')) return unflagged('declaration.type.interface', 'ambient');
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const extends$first = (input.extends ?? [])[0];
+	const extends$rest = (input.extends ?? []).slice(1);
+	const members$first = (input.members ?? [])[0];
+	const members$rest = (input.members ?? []).slice(1);
+	return b.interfaceDeclaration({
+		name: declaration_type_interface$316_name(input.name),
+		typeParameters:
+			typeParameters$first === undefined
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_interface$316_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_interface$316_typeParameters$item)
 						)
 					),
-		const: (input.$modifiers ?? []).includes('const')
+		extendsTypeClause:
+			extends$first === undefined
+				? undefined
+				: b.extendsTypeClause(
+						declaration_type_interface$316_extends(extends$first),
+						...extends$rest.map(declaration_type_interface$316_extends)
+					),
+		body: b.interfaceBody({
+			members:
+				members$first === undefined
+					? undefined
+					: b.objectTypeContent(
+							declaration_type_interface$316_members(members$first),
+							...members$rest.map(declaration_type_interface$316_members)
+						),
+			opening: 5,
+			closing: 6
+		})
 	});
 };
 const declaration_type_parameter$360 = (
@@ -174036,8 +174551,9 @@ const declaration_type_parameter$360 = (
 				input.name === undefined
 					? missing('declaration.type_parameter.name')
 					: declaration_type_parameter$360_name(input.name),
-			default: input.default === undefined ? undefined : declaration_type_parameter$360_default(input.default),
-			constraint: bounds$only,
+			default:
+				input.default === undefined ? undefined : b.defaultType(declaration_type_parameter$360_default(input.default)),
+			constraint: bounds$only === undefined ? undefined : b.constraint(bounds$only),
 			const: (input.$modifiers ?? []).includes('const')
 		});
 	throw new Error('declaration.type_parameter: no form of arm 360 takes the slots it states together');
@@ -175292,8 +175808,8 @@ const expression_collection_object$236 = (
 		properties$first === undefined
 			? undefined
 			: b.objectProperties(
-					expression_collection_object$236_properties$item(properties$first),
-					...properties$rest.map(expression_collection_object$236_properties$item)
+					expression_collection_object$236_properties(properties$first),
+					...properties$rest.map(expression_collection_object$236_properties)
 				)
 	);
 };
@@ -175525,7 +176041,7 @@ const file$188 = (input: ArmInput<PathInput<TypeScriptMap, 'file'>, file$Slots>)
 	const unroutedSlot = unroutedIn(input, ['shebang', 'statements']);
 	if (unroutedSlot !== undefined) return unrouted('file', unroutedSlot);
 	return b.program({
-		shebang: input.shebang === undefined ? undefined : file$188_shebang(input.shebang),
+		shebang: input.shebang === undefined ? undefined : b.hashBangLine(file$188_shebang(input.shebang)),
 		statements: (input.statements ?? []).map(file$188_statements)
 	});
 };
@@ -175967,8 +176483,8 @@ const pattern_expression_collection_object$237 = (
 		properties$first === undefined
 			? undefined
 			: b.objectPatternProperties(
-					pattern_expression_collection_object$237_properties$item(properties$first),
-					...properties$rest.map(pattern_expression_collection_object$237_properties$item)
+					pattern_expression_collection_object$237_properties(properties$first),
+					...properties$rest.map(pattern_expression_collection_object$237_properties)
 				)
 	);
 };
@@ -176055,10 +176571,10 @@ const statement_if$211 = (
 					statements$first === undefined
 						? b.statementBlock()
 						: b.statementBlock(
-								statement_if$211_statements$item(statements$first),
-								...statements$rest.map(statement_if$211_statements$item)
+								statement_if$211_statements(statements$first),
+								...statements$rest.map(statement_if$211_statements)
 							),
-				alternative: alternative$only
+				alternative: alternative$only === undefined ? undefined : b.elseClause(alternative$only)
 			});
 	}
 	return b.ifStatement({
@@ -176067,13 +176583,13 @@ const statement_if$211 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_if$211_statements$item(statements$first),
-						...statements$rest.map(statement_if$211_statements$item)
+						statement_if$211_statements(statements$first),
+						...statements$rest.map(statement_if$211_statements)
 					),
 		alternative:
 			input.alternative === undefined
 				? undefined
-				: b.elseClause(b.statementBlock(...(input.alternative ?? []).map(statement_if$211_alternative$item)))
+				: b.elseClause(b.statementBlock(...(input.alternative ?? []).map(statement_if$211_alternative)))
 	});
 };
 const statement_labeled$226 = (
@@ -176101,8 +176617,8 @@ const statement_loop_counted$213 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_loop_counted$213_statements$item(statements$first),
-						...statements$rest.map(statement_loop_counted$213_statements$item)
+						statement_loop_counted$213_statements(statements$first),
+						...statements$rest.map(statement_loop_counted$213_statements)
 					)
 	});
 };
@@ -176119,8 +176635,8 @@ const statement_loop_do_while$217 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_loop_do_while$217_statements$item(statements$first),
-						...statements$rest.map(statement_loop_do_while$217_statements$item)
+						statement_loop_do_while$217_statements(statements$first),
+						...statements$rest.map(statement_loop_do_while$217_statements)
 					)
 	});
 };
@@ -176144,8 +176660,8 @@ const statement_loop_for_each$214 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_loop_for_each$214_statements$item(statements$first),
-						...statements$rest.map(statement_loop_for_each$214_statements$item)
+						statement_loop_for_each$214_statements(statements$first),
+						...statements$rest.map(statement_loop_for_each$214_statements)
 					),
 		operator: 128,
 		async: (input.$modifiers ?? []).includes('async')
@@ -176174,8 +176690,8 @@ const statement_loop_for_each_enumerate$214 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_loop_for_each_enumerate$214_statements$item(statements$first),
-						...statements$rest.map(statement_loop_for_each_enumerate$214_statements$item)
+						statement_loop_for_each_enumerate$214_statements(statements$first),
+						...statements$rest.map(statement_loop_for_each_enumerate$214_statements)
 					),
 		operator: 26,
 		async: (input.$modifiers ?? []).includes('async')
@@ -176194,8 +176710,8 @@ const statement_loop_while$216 = (
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						statement_loop_while$216_statements$item(statements$first),
-						...statements$rest.map(statement_loop_while$216_statements$item)
+						statement_loop_while$216_statements(statements$first),
+						...statements$rest.map(statement_loop_while$216_statements)
 					)
 	});
 };
@@ -176259,13 +176775,13 @@ const statement_try$218 = (
 				statements$first === undefined
 					? b.statementBlock()
 					: b.statementBlock(
-							statement_try$218_statements$item(statements$first),
-							...statements$rest.map(statement_try$218_statements$item)
+							statement_try$218_statements(statements$first),
+							...statements$rest.map(statement_try$218_statements)
 						),
 			finalizer:
 				input.finalizer === undefined
 					? undefined
-					: b.finallyClause(b.statementBlock(...(input.finalizer ?? []).map(statement_try$218_finalizer$item)))
+					: b.finallyClause(b.statementBlock(...(input.finalizer ?? []).map(statement_try$218_finalizer)))
 		});
 	throw new Error('statement.try: no form of arm 218 takes the slots it states together');
 };
@@ -176403,8 +176919,8 @@ const type_expression_collection_tuple$366 = (
 		elements$first === undefined
 			? undefined
 			: b.tupleTypeMembers(
-					type_expression_collection_tuple$366_elements$item(elements$first),
-					...elements$rest.map(type_expression_collection_tuple$366_elements$item)
+					type_expression_collection_tuple$366_elements(elements$first),
+					...elements$rest.map(type_expression_collection_tuple$366_elements)
 				)
 	);
 };
@@ -176509,7 +177025,7 @@ const type_mapped$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped$397_type(input.type)
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped$397_type(input.type))
 	});
 };
 const type_mapped_mutable$397 = (
@@ -176520,7 +177036,7 @@ const type_mapped_mutable$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_mutable$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_mutable$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_mutable$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_mutable$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken(100)
 	});
 };
@@ -176535,7 +177051,7 @@ const type_mapped_mutable_optional$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_mutable_optional$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_mutable_optional$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_mutable_optional$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_mutable_optional$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken(100),
 		questionToken: b.mappedTypeQuestionToken()
 	});
@@ -176551,7 +177067,7 @@ const type_mapped_mutable_required$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_mutable_required$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_mutable_required$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_mutable_required$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_mutable_required$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken(100),
 		questionToken: b.mappedTypeQuestionToken(100)
 	});
@@ -176564,7 +177080,7 @@ const type_mapped_optional$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_optional$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_optional$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_optional$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_optional$397_type(input.type)),
 		questionToken: b.mappedTypeQuestionToken()
 	});
 };
@@ -176579,7 +177095,7 @@ const type_mapped_readonly$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_readonly$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_readonly$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_readonly$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_readonly$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken()
 	});
 };
@@ -176594,7 +177110,7 @@ const type_mapped_readonly_optional$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_readonly_optional$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_readonly_optional$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_readonly_optional$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_readonly_optional$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken(),
 		questionToken: b.mappedTypeQuestionToken()
 	});
@@ -176610,7 +177126,7 @@ const type_mapped_readonly_required$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_readonly_required$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_readonly_required$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_readonly_required$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_readonly_required$397_type(input.type)),
 		readonlyToken: b.mappedTypeReadonlyToken(),
 		questionToken: b.mappedTypeQuestionToken(100)
 	});
@@ -176623,7 +177139,7 @@ const type_mapped_required$397 = (
 	return b.mappedType({
 		typeParameter: type_mapped_required$397_typeParameter(input.typeParameter),
 		nameType: input.nameType === undefined ? undefined : type_mapped_required$397_nameType(input.nameType),
-		type: input.type === undefined ? undefined : type_mapped_required$397_type(input.type),
+		type: input.type === undefined ? undefined : b.typeAnnotation(type_mapped_required$397_type(input.type)),
 		questionToken: b.mappedTypeQuestionToken(100)
 	});
 };
@@ -176654,7 +177170,7 @@ const type_predicate$328 = (
 				parameter:
 					input.parameter === undefined
 						? missing('type.predicate.parameter')
-						: type_predicate$328_parameter(input.parameter),
+						: type_predicate$328_parameter$1(input.parameter),
 				type: input.type === undefined ? missing('type.predicate.type') : type_predicate$328_type(input.type)
 			})
 		);
@@ -176957,6 +177473,14 @@ const declaration_type_enum = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$318(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
+};
+const declaration_type_interface = (
+	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+) => {
+	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_interface$316(input);
+	if ((input.$modifiers ?? []).includes('ambient'))
+		return b.ambientDeclaration(declaration_type_interface$316(withoutFlags(input, ['ambient'])));
+	throw new Error('declaration.type.interface: no seat of the root sets the modifiers it states');
 };
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
@@ -177872,7 +178396,11 @@ export const portableBuild = {
 			global: declaration_module_global
 		}),
 		parameter: { receiver: declaration_parameter_receiver },
-		type: { enum: declaration_type_enum, type_alias: declaration_type_type_alias },
+		type: {
+			enum: declaration_type_enum,
+			interface: declaration_type_interface,
+			type_alias: declaration_type_type_alias
+		},
 		type_parameter: declaration_type_parameter,
 		variable: {
 			constant: declaration_variable_constant,

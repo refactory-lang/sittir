@@ -612,7 +612,6 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
 		['rust', 'modifier.visibility.public.restricted', "path's step at visibilityModifierPubScope is mounted, not a plain slot"],
 		['java', 'declaration.member.field.private', "modifier static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm InterfaceDeclaration fills one slot twice'],
 		['python', 'clause.catch', 'arm ExceptClause builds type through more than one form'],
 		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form'],
 		['python', 'element.resource', 'a container at content with no builder of its own'],

@@ -421,10 +421,10 @@ type expression_call_member$Slots = {
 	readonly callee: expression_call_member$192_callee$Item;
 };
 type expression_collection_list$240$Slots = {
-	readonly elements: expression_collection_list$240_elements$item$Item;
+	readonly elements: expression_collection_list$240_elements$Item;
 };
 type expression_collection_list$287_240_183$Slots = {
-	readonly elements: expression_collection_list$240_elements$item$Item;
+	readonly elements: expression_collection_list$240_elements$Item;
 };
 type expression_conditional$Slots = {
 	readonly alternative: expression_conditional$179_alternative$Item;
@@ -28358,7 +28358,7 @@ const expression_call_member$192_typeArguments$item = (value: expression_call_me
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
 };
-type expression_collection_list$240_elements$item$Item =
+type expression_collection_list$240_elements$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
@@ -28663,9 +28663,7 @@ type expression_collection_list$240_elements$item$Item =
 	| BuildInput<JavaMap, 'statement.switch'>
 	| TailInput<JavaMap, 'statement.switch', 'switch'>
 	| JavaMap['nodes']['statement.switch'];
-const expression_collection_list$240_elements$item = (
-	value: expression_collection_list$287_240_183$Slots['elements']
-) => {
+const expression_collection_list$240_elements = (value: expression_collection_list$287_240_183$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
@@ -35360,8 +35358,8 @@ const expression_collection_list$240 = (
 		elements$first === undefined
 			? undefined
 			: b.elementValues(
-					expression_collection_list$240_elements$item(elements$first),
-					...elements$rest.map(expression_collection_list$240_elements$item)
+					expression_collection_list$240_elements(elements$first),
+					...elements$rest.map(expression_collection_list$240_elements)
 				)
 	);
 };

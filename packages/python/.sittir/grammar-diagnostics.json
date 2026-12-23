@@ -768,7 +768,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.equal: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.equal: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -776,7 +776,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.greater: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.greater: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -784,7 +784,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.greater_equal: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.greater_equal: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -792,7 +792,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.less: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.less: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -800,7 +800,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.less_equal: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.less_equal: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -808,7 +808,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.not_equal: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.not_equal: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -816,7 +816,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.comparison.not_equal.legacy: right's step at comparators has no builder"
+    "message": "expression.binary.comparison.not_equal.legacy: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -824,7 +824,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.identity.is: right's step at comparators has no builder"
+    "message": "expression.binary.identity.is: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -832,7 +832,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.identity.is_not: right's step at comparators has no builder"
+    "message": "expression.binary.identity.is_not: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -840,7 +840,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.membership.in: right's step at comparators has no builder"
+    "message": "expression.binary.membership.in: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -848,7 +848,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.binary.membership.not_in: right's step at comparators has no builder"
+    "message": "expression.binary.membership.not_in: a preset at comparators.operators below a holder with no builder"
   },
   {
     "scope": "grammar",
@@ -968,7 +968,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.expression.call.construct: arguments, which arguments and fields share, may be left out"
+    "message": "pattern.expression.call.construct: items is filled twice"
   },
   {
     "scope": "grammar",
