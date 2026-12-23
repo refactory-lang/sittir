@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 in part: `src/kinds.ts` is on the pinned builders, and `src/types.ts` and `src/types-internal.ts` are on them with their later sections still verbatim: the leaf maps, the kind-id lookups, the kind enums, the aliases, the supertype namespaces and unions, and every interface with its hints are built from declarations; the namespaces, the sugar types and `src/types-internal.ts` remain. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -468,6 +468,8 @@ The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emi
 ### Task 11: Client utils
 
 The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
+
+**Status:** done.
 
 ### Task 12: The builder namespace and the builder modules
 
