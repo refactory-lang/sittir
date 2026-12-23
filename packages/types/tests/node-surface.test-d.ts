@@ -190,13 +190,38 @@ describe('BoundOf / ParsedOf', () => {
 	});
 });
 
+interface Facts {
+	readonly nodes: {};
+	readonly scalars: {};
+	readonly slots: {};
+}
+interface SuperSlot {
+	readonly texts: { readonly super: K.Kw };
+	readonly leaf: never;
+}
+type HeldItems = readonly (Param.Bound | K.Kw)[];
+
 describe('FoldRead', () => {
 	it('reads a list item by item, as a list that is not written to', () => {
-		expectTypeOf<FoldRead<[Param, 'super'], { readonly super: K.Kw }, never>>().toEqualTypeOf<readonly [Param, K.Kw]>();
-		expectTypeOf<FoldRead<Param[], {}, never>>().toEqualTypeOf<readonly Param[]>();
+		expectTypeOf<FoldRead<[Param.Bound, 'super'], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound, K.Kw]>();
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, readonly [Param.Bound, ...Param.Bound[]], Facts>>().toEqualTypeOf<readonly [Param.Bound, ...Param.Bound[]]>();
+	});
+	it('reads one value given for a list as a list of it', () => {
+		expectTypeOf<FoldRead<'super', SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [K.Kw]>();
+		expectTypeOf<FoldRead<Param.Bound, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 	});
 	it('reads a left-out list as left out', () => {
-		expectTypeOf<FoldRead<Param[] | undefined, {}, never>>().toEqualTypeOf<readonly Param[] | undefined>();
+		expectTypeOf<FoldRead<Param.Bound[] | undefined, SuperSlot, HeldItems | undefined, Facts>>().toEqualTypeOf<readonly Param.Bound[] | undefined>();
+	});
+	it('reads what it cannot tell as the slot does', () => {
+		expectTypeOf<FoldRead<'a', { readonly texts: {}; readonly leaf: never }, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
+		expectTypeOf<FoldRead<{ readonly name: 'a' }, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
+		expectTypeOf<FoldRead<any, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
+	});
+	it('reads a kind id as itself, and a plain number as an id or nothing the slot holds', () => {
+		expectTypeOf<FoldRead<K.Kw, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<K.Kw>();
+		expectTypeOf<FoldRead<number, SuperSlot, Param.Bound, Facts>>().toEqualTypeOf<Param.Bound>();
 	});
 });
 

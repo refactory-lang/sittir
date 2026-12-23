@@ -8275,6 +8275,10 @@ The storage kind name of a node reference whose storage kind differs from its pa
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::foldedSlots`
+
+On a slot of a fold's display, the slots of the same name under each kind the fold holds, one group a kind, in the fold's order; absent on any other slot. `linkFolds` stamps it. A group holds the kind's own slot and those of the fold's other kinds it can hold in turn. Rust's type path holds an expression path as its `qualifier`, and that path's `name` holds `super` as a keyword. So a keyword counts as held under the type path too, though the type path's own `name` has no such arm, and `super` stays refused as a name under every kind of the fold.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
@@ -8409,6 +8413,14 @@ Derives `BareTextTables` once per node map. It reads each kind's bare-accept clo
 
 The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
+
+The kinds a bare text may build at a slot: the leaves it reaches directly or through a transparent wrapper, the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
+
+### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
+
+Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by the same rule (`textArmOf`), so the types say of a text what the resolver does with it. The routes answer for one given text; this answers for the slot, before any text is known. `textKinds` are the kinds that have a text check. A keyword branch whose text the slot reserves is left out, since the resolver refuses that text there.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
 Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
@@ -8440,4 +8452,3 @@ The source of a copy folded into the display that shows its source, stamped by `
 ### `packages/codegen/src/compiler/model/node-map.ts::DisplayRef`
 
 The facts `displayRefOf` gives a reference that is shown as a display: the display's name, the kind id stored there, and the source of a copy held at a fold's display.
-

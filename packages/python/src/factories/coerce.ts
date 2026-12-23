@@ -17,9 +17,6 @@ import type {
 	RefusingInput,
 	CoercedSpelling,
 	WithSpelling,
-	SupertypeSurface,
-	FoldRead,
-	FoldHoistedRead,
 	FoldItems,
 	FoldGiven,
 	FoldBuilt
@@ -2122,44 +2119,6 @@ const _S0: ReadonlyMap<string, string> = new Map([
 	['if', 'is a reserved word'],
 	['or', 'is a reserved word'],
 	['yield', 'is a reserved word']
-]);
-const _S1: ReadonlyMap<string, string> = new Map([
-	['False', 'is a reserved word'],
-	['await', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['pass', 'is a reserved word'],
-	['None', 'is a reserved word'],
-	['break', 'is a reserved word'],
-	['except', 'is a reserved word'],
-	['in', 'is a reserved word'],
-	['raise', 'is a reserved word'],
-	['True', 'is a reserved word'],
-	['class', 'is a reserved word'],
-	['finally', 'is a reserved word'],
-	['is', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['and', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['lambda', 'is a reserved word'],
-	['try', 'is a reserved word'],
-	['as', 'is a reserved word'],
-	['def', 'is a reserved word'],
-	['from', 'is a reserved word'],
-	['nonlocal', 'is a reserved word'],
-	['while', 'is a reserved word'],
-	['assert', 'is a reserved word'],
-	['del', 'is a reserved word'],
-	['global', 'is a reserved word'],
-	['not', 'is a reserved word'],
-	['with', 'is a reserved word'],
-	['async', 'is a reserved word'],
-	['elif', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['or', 'is a reserved word'],
-	['yield', 'is a reserved word'],
-	['_', "is this slot's keyword"]
 ]);
 
 export function coerceToModule(): T.EmptyModule;
@@ -9208,15 +9167,7 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 
 export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
-): FoldBuilt<
-	FoldGiven<A, true>,
-	TSKindId.BareTuplePattern,
-	SupertypeSurface<
-		{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldItems<A, {}, T.Identifier, true> },
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildBareTuplePattern>
->;
+): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, false>, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function coerceToBareTuplePattern(
 	...input: T.BareTuplePattern.LooseArgs
 ): ReturnType<typeof F.buildBareTuplePattern> {
@@ -9256,7 +9207,7 @@ export function resolveRestPattern_pattern(
 					_K13,
 					_K56,
 					undefined,
-					_S1,
+					_S0,
 					'RestPattern.pattern'
 				)
 			),
@@ -9267,22 +9218,7 @@ export function resolveRestPattern_pattern(
 
 export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.RestPattern.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.RestPattern,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.RestPattern;
-			readonly pattern: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
-				{ readonly _: TSKindId.Underscore },
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildRestPattern>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.RestPattern, 'pattern'>, TSKindId.RestPattern, T.FoldFacts>;
 export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<typeof F.buildRestPattern> {
 	if (isNodeOfKind(input, TSKindId.RestPattern)) return input as unknown as ReturnType<typeof F.buildRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.RestPattern))
@@ -9302,7 +9238,7 @@ export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<type
 								_K13,
 								_K56,
 								undefined,
-								_S1,
+								_S0,
 								'RestPattern.pattern'
 							)
 					),
@@ -9323,7 +9259,7 @@ export function resolveMapRestPattern_pattern(
 					_K13,
 					_K56,
 					undefined,
-					_S1,
+					_S0,
 					'MapRestPattern.pattern'
 				)
 			),
@@ -9334,22 +9270,7 @@ export function resolveMapRestPattern_pattern(
 
 export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.MapRestPattern.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.MapRestPattern,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.MapRestPattern;
-			readonly pattern: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
-				{ readonly _: TSKindId.Underscore },
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildMapRestPattern>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.MapRestPattern, 'pattern'>, TSKindId.MapRestPattern, T.FoldFacts>;
 export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnType<typeof F.buildMapRestPattern> {
 	if (isNodeOfKind(input, TSKindId.MapRestPattern)) return input as unknown as ReturnType<typeof F.buildMapRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapRestPattern))
@@ -9369,7 +9290,7 @@ export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnTyp
 								_K13,
 								_K56,
 								undefined,
-								_S1,
+								_S0,
 								'MapRestPattern.pattern'
 							)
 					),
@@ -9446,28 +9367,7 @@ export function resolveLambdaExpression_body(
 
 export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loose>(
 	input: I & RefuseUndeclared<I, T.LambdaExpression.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.LambdaExpression,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.LambdaExpression;
-			readonly parameters: () => FoldHoistedRead<
-				I extends { readonly parameters: infer X } ? X : undefined,
-				{},
-				never,
-				ReturnType<T.LambdaExpression['parameters']>
-			>;
-			readonly body: () => FoldRead<
-				I extends { readonly body: infer X } ? X : undefined,
-				{},
-				T.Identifier | T.IntegerDecimalImaginary | T.IntegerDecimalPlain
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildLambdaExpression>
->;
+): FoldBuilt<I, TSKindId.LambdaExpression, T.FoldFacts>;
 export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
 	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;

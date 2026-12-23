@@ -16,8 +16,7 @@ import type {
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
-	SupertypeSurface,
-	FoldRead,
+	FoldBuilt,
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
@@ -24582,14 +24581,7 @@ export function buildQualifiedIdentifier<
 		{ qualifier: QualifierSlot; name: NameSlot },
 		T.QualifiedIdentifier
 	>
-): SupertypeSurface<
-	{
-		readonly $type: TSKindId.QualifiedIdentifier;
-		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
-		readonly name: () => FoldRead<NameSlot, {}, never>;
-	},
-	T.BoundByKindId
->;
+): FoldBuilt<{ readonly qualifier: QualifierSlot; readonly name: NameSlot }, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
 	const _qualifier = config.qualifier;

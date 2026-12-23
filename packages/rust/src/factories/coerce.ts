@@ -18,8 +18,6 @@ import type {
 	RefuseUndeclared,
 	RefusingInput,
 	SiblingLeadRefusal,
-	SupertypeSurface,
-	FoldRead,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -12494,27 +12492,7 @@ export function resolveQualifiedIdentifier_name(
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.QualifiedIdentifier,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.QualifiedIdentifier;
-			readonly qualifier: () => FoldRead<
-				I extends { readonly qualifier: infer X } ? X : undefined,
-				{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
-				T.Identifier
-			>;
-			readonly name: () => FoldRead<
-				I extends { readonly name: infer X } ? X : undefined,
-				{ readonly super: TSKindId.Super },
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildQualifiedIdentifier>
->;
+): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 export function coerceToQualifiedIdentifier(
 	input: T.QualifiedIdentifier.Loose
 ): ReturnType<typeof F.buildQualifiedIdentifier> {

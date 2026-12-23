@@ -187,3 +187,165 @@ export function aTupleBuiltFromOneArrayReadsAsItsItemsGivenApart(): void {
 	const optioned = py.build.bareTuplePattern({ delimiter: undefined }, [a, b]).elements();
 	expectTrue<Equals<typeof optioned, typeof apart>>();
 }
+
+const pyStrict = await createEngine(python, { api: 'strict' });
+
+export function aConfigOfTheBuildersOwnKindReadsAsTheNodeItBuilds(): void {
+	const { build: ir, kinds } = py;
+	const rest = ir.restPattern({ $type: kinds.RestPattern, pattern: 'a' });
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Identifier.Bound>>();
+	const lambda = ir.lambdaExpression({ $type: kinds.LambdaExpression, parameters: ['a'], body: kinds.None });
+	expectTrue<Equals<ReturnType<typeof lambda.parameters>, readonly [T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof lambda.body>, typeof kinds.None>>();
+	const wide: [T.RestPattern.Bound, T.LambdaExpression.Bound] = [rest, lambda];
+	void wide;
+}
+
+export function aConfigTwoDeepReadsAsTheNodesItBuilds(): void {
+	const { build: ir, kinds } = py;
+	const { LambdaExpression: $type } = kinds;
+	const outer = ir.lambdaExpression({ body: { $type, body: { $type, parameters: ['a'], body: 5 } } });
+	const inner = outer.body().body();
+	expectTrue<Equals<ReturnType<typeof inner.parameters>, readonly [T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof inner.body>, T.IntegerDecimalPlain.Bound>>();
+	const wide: T.LambdaExpression.Bound = outer;
+	void wide;
+}
+
+export function aConfigOfAnotherKindReadsAsThatKind(): void {
+	const { build: ir, kinds } = py;
+	const rest = ir.restPattern({ $type: kinds.Attribute, object: 'x', property: 'y' });
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Attribute.Bound>>();
+	const lambda = ir.lambdaExpression({ body: { $type: kinds.Attribute, object: 'x', property: 'y' } });
+	expectTrue<Equals<ReturnType<typeof lambda.body>, T.Attribute.Bound>>();
+}
+
+export function aScalarReadsAsTheKindItBuilds(some: number): void {
+	const { build: ir, kinds } = py;
+	const [five, big, yes, no] = [ir.lambdaExpression({ body: 5 }), ir.lambdaExpression({ body: 5n }), ir.lambdaExpression({ body: true }), ir.lambdaExpression({ body: false })];
+	expectTrue<Equals<ReturnType<typeof five.body>, T.IntegerDecimalPlain.Bound>>();
+	expectTrue<Equals<ReturnType<typeof big.body>, T.IntegerDecimalPlain.Bound>>();
+	expectTrue<Equals<ReturnType<typeof yes.body>, typeof kinds.True>>();
+	expectTrue<Equals<ReturnType<typeof no.body>, typeof kinds.False>>();
+	const half = ir.lambdaExpression({ body: 1.5 });
+	expectTrue<Equals<T.FloatPoint.Bound extends ReturnType<typeof half.body> ? true : false, true>>();
+	const unknown = ir.lambdaExpression({ body: some });
+	expectTrue<Equals<T.IntegerDecimalPlain.Bound | T.FloatPoint.Bound extends ReturnType<typeof unknown.body> ? true : false, true>>();
+	const wide: T.LambdaExpression.Bound[] = [five, big, yes, no, half, unknown];
+	void wide;
+}
+
+export function aKeywordsTextReadsAsItsKindId(): void {
+	const { build: ir, kinds } = py;
+	const [yes, dots] = [ir.lambdaExpression({ body: 'True' }), ir.lambdaExpression({ body: '...' })];
+	expectTrue<Equals<ReturnType<typeof yes.body>, typeof kinds.True>>();
+	expectTrue<Equals<ReturnType<typeof dots.body>, typeof kinds.Ellipsis>>();
+	const float = ir.lambdaExpression({ body: '1.5' });
+	expectTrue<Equals<T.FloatPoint.Bound extends ReturnType<typeof float.body> ? true : false, true>>();
+}
+
+export function parametersGivenAsTextReadAsWhatTheyBuild(ids: readonly T.Identifier.Bound[]): void {
+	const { build: ir, kinds } = py;
+	const [two, one, separated, none, empty] = [
+		ir.lambdaExpression({ parameters: ['a', 'b'], body: 'x' }),
+		ir.lambdaExpression({ parameters: 'a', body: 'x' }),
+		ir.lambdaExpression({ parameters: ['a', '/'], body: 'x' }),
+		ir.lambdaExpression({ body: 'x' }),
+		ir.lambdaExpression({ parameters: [], body: 'x' })
+	];
+	expectTrue<Equals<ReturnType<typeof two.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof one.parameters>, readonly [T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof separated.parameters>, readonly [T.Identifier.Bound, typeof kinds.PositionalSeparator]>>();
+	expectTrue<Equals<ReturnType<typeof none.parameters>, undefined>>();
+	expectTrue<Equals<ReturnType<typeof empty.parameters>, undefined>>();
+	const any = ir.lambdaExpression({ parameters: ids, body: 'x' });
+	expectTrue<Equals<ReturnType<typeof any.parameters>, readonly [T.Identifier.Bound, ...T.Identifier.Bound[]] | undefined>>();
+	const wide: T.LambdaExpression.Bound[] = [two, one, separated, none, empty, any];
+	void wide;
+}
+
+export function anItemGivenAsAConfigFitsWhereItsNodeDoes(): void {
+	const { build: ir, kinds } = py;
+	type Target = T.ForStatement.LooseConfig['target'];
+	const names: Target = ir.bareTuplePattern('a', { $type: kinds.RestPattern, pattern: 'b' });
+	// @ts-expect-error a rest of _ is a case pattern
+	const wildcard: Target = ir.bareTuplePattern('a', { $type: kinds.RestPattern, pattern: '_' });
+	void [names, wildcard];
+}
+
+export function aStrictBuilderReadsTheNodesItIsGiven(): void {
+	const { build: ir, kinds } = pyStrict;
+	const [a, b] = [ir.identifier('a'), ir.identifier('b')];
+	const inner = ir.lambdaExpression({ parameters: [a, b] as const, body: kinds.True });
+	const outer = ir.lambdaExpression({ body: ir.lambdaExpression({ body: inner }) });
+	const read = outer.body().body();
+	expectTrue<Equals<ReturnType<typeof read.parameters>, readonly [T.Identifier.Bound, T.Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof read.body>, typeof kinds.True>>();
+	expectTrue<Equals<ReturnType<typeof outer.parameters>, undefined>>();
+	const rest = ir.restPattern(a);
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Identifier.Bound>>();
+	// @ts-expect-error the strict surface takes a node, not a number
+	ir.lambdaExpression({ body: 5 });
+	// @ts-expect-error the strict surface takes a kind id, not a boolean
+	ir.lambdaExpression({ body: true });
+	// @ts-expect-error the strict surface takes nodes, not text
+	ir.lambdaExpression({ parameters: ['a', 'b'], body: a });
+	// @ts-expect-error the strict surface takes a node, not a config
+	ir.lambdaExpression({ body: { $type: kinds.LambdaExpression, body: a } });
+	// @ts-expect-error the strict surface takes the value, not a config of its own kind
+	ir.restPattern({ $type: kinds.RestPattern, pattern: a });
+}
+
+export function anyInputABuilderTakesBuildsItsKind(
+	lambda: T.LambdaExpression.LooseConfig,
+	rest: T.RestPattern.Loose,
+	mapRest: T.MapRestPattern.Loose,
+	items: T.BareTuplePattern.LooseArgs,
+	strictLambda: T.LambdaExpression.Config
+): void {
+	const built: [T.LambdaExpression.Bound, T.RestPattern.Bound, T.MapRestPattern.Bound, T.BareTuplePattern.Bound] = [
+		py.build.lambdaExpression(lambda),
+		py.build.restPattern(rest),
+		py.build.mapRestPattern(mapRest),
+		py.build.bareTuplePattern(...items)
+	];
+	const strict: T.LambdaExpression.Bound = pyStrict.build.lambdaExpression(strictLambda);
+	void [built, strict];
+}
+
+export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {
+	const { build: ir, kinds } = py;
+	const { RestPattern, MapRestPattern } = kinds;
+	const pattern = ir.identifier('_');
+	ir.restPattern(pattern);
+	ir.restPattern({ pattern });
+	ir.mapRestPattern({ $type: MapRestPattern, pattern });
+	ir.typedParameter({ name: { $type: RestPattern, pattern }, type: 'int' });
+	ir.typedParameter({ name: { $type: MapRestPattern, pattern }, type: 'int' });
+	ir.typedParameter({ name: ir.restPattern({ pattern }), type: 'int' });
+	ir.typedParameter({ name: param.$with.pattern(pattern), type: ir.identifier('int') });
+	ir.typedParameter({ name: ir.restPattern('_').$with.pattern(pattern), type: 'int' });
+	const strict = pyStrict.build;
+	strict.typedParameter({ name: strict.restPattern(strict.identifier('_')), type: strict.identifier('int') });
+	strict.typedParameter({ name: strict.mapRestPattern(strict.identifier('_')), type: strict.identifier('int') });
+}
+
+export function aCasePatternStillRefusesItsWildcardAsAName(
+	rest: HeldAs<T.SplatPattern.Bound, T.RestPattern>,
+	body: ReturnType<T.CaseClause.Bound['body']>
+): void {
+	const { build: ir, kinds } = py;
+	const { RestPattern: $type, MapRestPattern, BareTuplePattern } = kinds;
+	const pattern = ir.identifier('_');
+	// @ts-expect-error a case pattern reads _ as the wildcard
+	ir.caseClause({ pattern: { $type, pattern }, body });
+	// @ts-expect-error a case pattern reads _ as the wildcard
+	ir.caseClause({ pattern: { $type: BareTuplePattern, elements: ['a', { $type, pattern }] }, body });
+	// @ts-expect-error a case pattern reads _ as the wildcard
+	ir.casePattern({ $type, pattern });
+	// @ts-expect-error a case pattern reads _ as the wildcard
+	ir.casePattern({ $type: MapRestPattern, pattern });
+	// @ts-expect-error a case pattern reads _ as the wildcard
+	rest.$with.pattern(pattern);
+	rest.$with.pattern(ir.identifier('a'));
+}

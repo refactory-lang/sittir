@@ -67,7 +67,7 @@ export type {
 	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
-import type { NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -1018,14 +1018,14 @@ type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, W
 			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
 			{
 				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
-				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
+				readonly __foldKeywords__?: N extends { readonly __foldKeywords__?: infer W } ? W : {};
+				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOfRead<Wide>, ItemOfRead<Read>, Strings> };
 			},
-			P
+			P,
+			ItemOfRead<Read>
 	  >;
 
 type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
-
-type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
 
 type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
 
