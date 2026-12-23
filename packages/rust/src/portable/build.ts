@@ -45,7 +45,8 @@ const unrouted = (owner: string, slot: string): never => {
 const unroutedIn = (input: unknown, routed: ReadonlyArray<string>): string | undefined =>
 	typeof input === 'object' && input !== null
 		? Object.entries(input).find(
-				(entry) => entry[1] !== undefined && !entry[0].startsWith('$') && !routed.includes(entry[0])
+				(entry) =>
+					entry[1] !== undefined && (!entry[0].startsWith('$') || entry[0] === '$value') && !routed.includes(entry[0])
 			)?.[0]
 		: undefined;
 const unflagged = (owner: string, flag: string): never => {
@@ -128928,7 +128929,7 @@ const clause_let_chain$286 = (
 	});
 };
 const comment_block$337 = (input: PathInput<RustMap, 'comment.block'>): ReturnType<typeof b.blockComment> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('comment.block', unroutedSlot);
 	const text = input.$value;
 	return b.blockComment(text === '' ? undefined : b.blockCommentRegular(text));
@@ -130268,22 +130269,22 @@ const file$176 = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): Retu
 	});
 };
 const identifier$1 = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return b.identifier(typeof input === 'string' ? input : input.$value);
 };
 const identifier$129 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 129;
 };
 const identifier$130 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 130;
 };
 const identifier$495 = (input: PathInput<RustMap, 'identifier'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
 	return 495;
 };
@@ -130330,27 +130331,27 @@ const identifier_qualified$262 = (
 	});
 };
 const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver', 'receiver'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.receiver', unroutedSlot);
 	return 128;
 };
 const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean', unroutedSlot);
 	return 118;
 };
 const literal_boolean$119 = (input: PathInput<RustMap, 'literal.boolean'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean', unroutedSlot);
 	return 119;
 };
 const literal_boolean_false$119 = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.false', unroutedSlot);
 	return 119;
 };
 const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.boolean.true', unroutedSlot);
 	return 118;
 };
@@ -130407,7 +130408,7 @@ const literal_character$150 = (
 const literal_number_float$162 = (
 	input: PathInput<RustMap, 'literal.number.float', 'float'>
 ): ReturnType<typeof b.floatLiteral> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.float', unroutedSlot);
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	return b.floatLiteral(input.$value);
@@ -130415,7 +130416,7 @@ const literal_number_float$162 = (
 const literal_number_integer$141 = (
 	input: PathInput<RustMap, 'literal.number.integer', 'integer'>
 ): ReturnType<typeof b.integerLiteralDecimal> => {
-	const unroutedSlot = unroutedIn(input, ['suffix']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer', unroutedSlot);
 	return b.integerLiteralDecimal({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer$141_suffix(input.suffix),
@@ -130425,7 +130426,7 @@ const literal_number_integer$141 = (
 const literal_number_integer_binary$143 = (
 	input: PathInput<RustMap, 'literal.number.integer.binary', 'binary'>
 ): ReturnType<typeof b.integerLiteralBinary> => {
-	const unroutedSlot = unroutedIn(input, ['suffix']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.binary', unroutedSlot);
 	return b.integerLiteralBinary({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_binary$143_suffix(input.suffix),
@@ -130435,7 +130436,7 @@ const literal_number_integer_binary$143 = (
 const literal_number_integer_hex$142 = (
 	input: PathInput<RustMap, 'literal.number.integer.hex', 'hex'>
 ): ReturnType<typeof b.integerLiteralHex> => {
-	const unroutedSlot = unroutedIn(input, ['suffix']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.hex', unroutedSlot);
 	return b.integerLiteralHex({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_hex$142_suffix(input.suffix),
@@ -130445,7 +130446,7 @@ const literal_number_integer_hex$142 = (
 const literal_number_integer_octal$144 = (
 	input: PathInput<RustMap, 'literal.number.integer.octal', 'octal'>
 ): ReturnType<typeof b.integerLiteralOctal> => {
-	const unroutedSlot = unroutedIn(input, ['suffix']);
+	const unroutedSlot = unroutedIn(input, ['$value', 'suffix']);
 	if (unroutedSlot !== undefined) return unrouted('literal.number.integer.octal', unroutedSlot);
 	return b.integerLiteralOctal({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_octal$144_suffix(input.suffix),
@@ -130482,7 +130483,7 @@ const literal_string_bytes$329 = (
 const literal_string_bytes_raw$330 = (
 	input: PathInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.bytes.raw', unroutedSlot);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'br' });
@@ -130500,7 +130501,7 @@ const literal_string_c$329 = (
 const literal_string_c_raw$330 = (
 	input: PathInput<RustMap, 'literal.string.c.raw', 'c.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.c.raw', unroutedSlot);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'cr' });
@@ -130508,7 +130509,7 @@ const literal_string_c_raw$330 = (
 const literal_string_escape$151 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
@@ -130516,7 +130517,7 @@ const literal_string_escape$151 = (
 const literal_string_escape$152 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
@@ -130524,7 +130525,7 @@ const literal_string_escape$152 = (
 const literal_string_escape$153 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeBraced> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeBraced(text);
@@ -130532,7 +130533,7 @@ const literal_string_escape$153 = (
 const literal_string_escape$154 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.escape', unroutedSlot);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
@@ -130540,7 +130541,7 @@ const literal_string_escape$154 = (
 const literal_string_raw$330 = (
 	input: PathInput<RustMap, 'literal.string.raw', 'string.raw'>
 ): ReturnType<typeof b.rawStringLiteral> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.raw', unroutedSlot);
 	const text = input.$value;
 	return b.rawStringLiteral({ stringContent: b.rawStringLiteralContent(text), prefix: 'r' });
@@ -130548,7 +130549,7 @@ const literal_string_raw$330 = (
 const literal_string_text$157 = (
 	input: PathInput<RustMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringContent> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('literal.string.text', unroutedSlot);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
 };
@@ -130601,7 +130602,7 @@ const macro_group_paren$416 = (
 const macro_identifier_metavariable$131 = (
 	input: PathInput<RustMap, 'macro.identifier.metavariable', 'metavariable'>
 ): ReturnType<typeof b.metavariable> => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('macro.identifier.metavariable', unroutedSlot);
 	const text = input.$value;
 	return b.metavariable(text);
@@ -131610,87 +131611,87 @@ const type_expression_unit$241 = (input: PathInput<RustMap, 'type.expression.uni
 	return 241;
 };
 const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 61;
 };
 const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 62;
 };
 const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 63;
 };
 const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 64;
 };
 const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 65;
 };
 const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 66;
 };
 const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 67;
 };
 const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 68;
 };
 const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 69;
 };
 const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 70;
 };
 const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 71;
 };
 const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 72;
 };
 const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 73;
 };
 const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 74;
 };
 const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 75;
 };
 const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 76;
 };
 const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive', unroutedSlot);
 	return 77;
 };
@@ -131721,62 +131722,62 @@ const type_primitive_floating_float64$74 = (
 	return 74;
 };
 const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
 	return 69;
 };
 const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128', 'int128'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int128', unroutedSlot);
 	return 70;
 };
 const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
 	return 63;
 };
 const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16', 'int16'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int16', unroutedSlot);
 	return 64;
 };
 const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
 	return 65;
 };
 const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32', 'int32'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int32', unroutedSlot);
 	return 66;
 };
 const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
 	return 67;
 };
 const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64', 'int64'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int64', unroutedSlot);
 	return 68;
 };
 const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
 	return 61;
 };
 const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8', 'int8'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.int8', unroutedSlot);
 	return 62;
 };
 const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
 	return 71;
 };
 const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size', 'size'>) => {
-	const unroutedSlot = unroutedIn(input, []);
+	const unroutedSlot = unroutedIn(input, ['$value']);
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.integral.size', unroutedSlot);
 	return 72;
 };
