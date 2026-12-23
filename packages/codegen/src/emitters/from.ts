@@ -142,7 +142,7 @@ function emitNamespaceImports(lines: string[]): void {
 	lines.push(`import { KIND_NAMES } from '../types.js';`);
 	lines.push(DELIMITER_IMPORT);
 	lines.push(`import type { ${[TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL].join(', ')} } from '@sittir/types';`);
-	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, memberStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
+	lines.push("import { coerceKindEnumStorage, coerceMixedEnumStorage, configArguments, configFieldOr, currentHandle, describeValue, isNodeOfKind, isNodeValue, isWrapperConfig, listStorage, memberStorage, numberRefusal, restItems, withOptions } from '@sittir/common/utils';");
 	lines.push('');
 	lines.push('const F = RawBuilders as PlainBuilders<typeof RawBuilders>;');
 	lines.push('');
@@ -742,7 +742,7 @@ function emitRestParamFromResolver(
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
 	ctx: InnerSideCtx,
-	unwrapConfigKey: string | undefined,
+	listKey: string,
 	itemSlot: AssembledNonterminal | undefined,
 	buildCallExpr: (varExpr: string) => string,
 	leadingOptions?: LeadingOptions
@@ -750,11 +750,16 @@ function emitRestParamFromResolver(
 	const { nodeMap } = ctx;
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const source = leadingOptions === undefined ? 'input' : '_rest';
-	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input', unwrapConfigKey === undefined ? undefined : { kind, listKey: unwrapConfigKey });
+	const split = leadingOptions === undefined ? [] : leadingOptionsSplit(leadingOptions, source, 'readonly unknown[]', 'input');
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
-	const items = `  const _elems = restItems(${source}${unwrapConfigKey === undefined ? '' : `, ${asciiJson(unwrapConfigKey)}`});`;
+	const optionKeys = leadingOptions === undefined ? '' : `, ${asciiJson(leadingOptions.keys)}`;
+	const listKeyArg = asciiJson(listKey);
 	const admit = admitStatement(kind, nodeMap, kindEntries, 'input');
 	const returnType = factoryReturnTypeExpr(factory);
+	const items = [
+		`  if (${source}.length === 1 && isWrapperConfig(${source}[0], ${listKeyArg}, ${typeCheck}${optionKeys})) return (${fn} as (...args: readonly unknown[]) => ${returnType})(...configArguments(${source}[0], ${listKeyArg}${optionKeys}${leadingOptions === undefined ? '' : ', options'}));`,
+		`  const _elems = restItems(${source});`
+	];
 	const inputType = `${tName}.LooseArgs`;
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
@@ -764,7 +769,7 @@ function emitRestParamFromResolver(
 	const foldBuilt =
 		node === undefined || canonical === undefined
 			? undefined
-			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: unwrapConfigKey !== undefined }, nodeMap, kindEntries);
+			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: true }, nodeMap, kindEntries);
 	const seat = (body: readonly string[]): string =>
 		foldBuilt === undefined
 			? seatFunction(ctx, kind, fn, [refusing], { params: `...input: ${inputType}`, returnType, body })
@@ -775,14 +780,14 @@ function emitRestParamFromResolver(
 					'}'
 				]).join('\n');
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
-		return seat([...admit, ...split, items, `  return ${buildCallExpr('_elems')};`]);
+		return seat([...admit, ...split, ...items, `  return ${buildCallExpr('_elems')};`]);
 	}
 	const sameKind = leadingOptions === undefined ? `${source}[0]` : `withOptions(${source}[0], options)`;
 	return seat([
 		...admit,
 		...split,
 		`  if (${source}.length === 1 && isNodeOfKind(${source}[0], ${typeCheck})) return ${sameKind} as unknown as ${returnType};`,
-		items,
+		...items,
 		`  return ${buildCallExpr('_elems')};`
 	]);
 }
@@ -964,7 +969,7 @@ function emitSeparatedListFrom(
 		node.kind,
 		kindEntries,
 		ctx,
-		undefined,
+		contentSlot.propertyName,
 		nodeStorage instanceof AssembledList && nodeStorage.slots.length === 1 ? nodeStorage.slots[0] : undefined,
 		(varExpr) =>
 			leadingOptions === undefined

@@ -9,6 +9,7 @@ import type { AnyUntypedNode, Admit, PlainBuilders, RefusingInput } from '@sitti
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -581,7 +582,11 @@ export function coerceToProgram(...input: T.Program.LooseArgs): ReturnType<typeo
 	currentHandle()?.admit?.(TSKindId.Program, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;
-	const _elems = restItems(input, 'definitions');
+	if (input.length === 1 && isWrapperConfig(input[0], 'definitions', TSKindId.Program))
+		return (coerceToProgram as (...args: readonly unknown[]) => ReturnType<typeof F.buildProgram>)(
+			...configArguments(input[0], 'definitions')
+		);
+	const _elems = restItems(input);
 	return F.buildProgram(
 		...(_resolveMany<T.Definition>(_elems, _K0, _K1) as unknown as Parameters<typeof F.buildProgram>)
 	);
@@ -740,7 +745,11 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.StringContent, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
-	const _elems = restItems(input, 'contents');
+	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.StringContent))
+		return (coerceToStringContent as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringContent>)(
+			...configArguments(input[0], 'contents')
+		);
+	const _elems = restItems(input);
 	return F.buildStringContent(
 		...(_resolveMany<T.StringContentText | T.EscapeSequence>(_elems, _K2, _K3) as unknown as Parameters<
 			typeof F.buildStringContent
@@ -765,7 +774,11 @@ export function coerceToParameters(...input: T.Parameters.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.Parameters, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Parameters))
 		return input[0] as unknown as ReturnType<typeof F.buildParameters>;
-	const _elems = restItems(input, 'elements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Parameters))
+		return (coerceToParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildParameters>)(
+			...configArguments(input[0], 'elements')
+		);
+	const _elems = restItems(input);
 	return F.buildParameters(
 		...(_resolveMany<T.Capture | T.String | T.Identifier>(_elems, _K4, _K5) as unknown as Parameters<
 			typeof F.buildParameters

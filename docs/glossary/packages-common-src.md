@@ -489,7 +489,11 @@ Whether a value is a node of one kind id, a coordinate of that kind included (`i
 
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
-Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. An object that fails it is the child's config, and the child's own admission checks it.
+Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. A list's coercer asks it of a sole argument, with the list's items key. An object that fails it is the child's config, and the child's own admission checks it.
+
+### `packages/common/src/utils.ts::configArguments`
+
+The arguments a config of a list stands for: its items, as one array, after the list's options where the list takes any (`optionKeys`). The items are the value under the list's key, one value alone counting as a list of it and a left-out key as no items. Each option key the config holds joins the options `given` before it, and one that is in both is refused, because neither outranks the other.
 
 ### `packages/common/src/utils.ts::configFieldOr`
 
@@ -585,7 +589,7 @@ The byte offset of the string index `index`, the inverse of `indexAt`, by the sa
 
 ### `packages/common/src/utils.ts::restItems`
 
-The items a list builder, coercer or setter was called with. Its arguments are the items, unless there is exactly one and it is an array, in which case that array is the item list. Given the list's items key, exactly one config object holding that key gives its items (the value itself when it is not an array). A node is never read as the array: nodes, list nodes included, are not arrays in either storage. Every call costs a `length === 1` check; only a single argument also pays `Array.isArray`, plus an object check when there is a key. A setter runs it and the builder it calls runs it again on the items, which are then no longer a lone array unless the list's one item is itself an array, which no list item is.
+The items a list builder, coercer or setter was called with. Its arguments are the items, unless there is exactly one and it is an array, in which case that array is the item list. A node is never read as the array: nodes, list nodes included, are not arrays in either storage. Every call costs a `length === 1` check; only a single argument also pays `Array.isArray`. A setter runs it and the builder it calls runs it again on the items, which are then no longer a lone array unless the list's one item is itself an array, which no list item is.
 
 ### `packages/common/src/engine-scope.ts::renderText`
 

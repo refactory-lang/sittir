@@ -24,6 +24,7 @@ import type {
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -2129,7 +2130,11 @@ export function coerceToModule(...input: T.Module.LooseArgs): ReturnType<typeof 
 	currentHandle()?.admit?.(TSKindId.Module, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Module))
 		return input[0] as unknown as ReturnType<typeof F.buildModule>;
-	const _elems = restItems(input, 'statements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.Module))
+		return (coerceToModule as (...args: readonly unknown[]) => ReturnType<typeof F.buildModule>)(
+			...configArguments(input[0], 'statements')
+		);
+	const _elems = restItems(input);
 	return F.buildModule(...(_resolveMany<T.Statement>(_elems, _K0, _K1) as unknown as Parameters<typeof F.buildModule>));
 }
 
@@ -2307,6 +2312,10 @@ export function coerceToImportList(...input: T.ImportList.LooseArgs): ReturnType
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ImportList))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildImportList>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'names', TSKindId.ImportList, ['delimiter']))
+		return (coerceToImportList as (...args: readonly unknown[]) => ReturnType<typeof F.buildImportList>)(
+			...configArguments(_rest[0], 'names', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildImportList as (...args: unknown[]) => ReturnType<typeof F.buildImportList>)(
 		options,
@@ -2770,7 +2779,11 @@ export function coerceToMatchBlock(...input: T.MatchBlock.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.MatchBlock, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.MatchBlock))
 		return input[0] as unknown as ReturnType<typeof F.buildMatchBlock>;
-	const _elems = restItems(input, 'alternatives');
+	if (input.length === 1 && isWrapperConfig(input[0], 'alternatives', TSKindId.MatchBlock))
+		return (coerceToMatchBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildMatchBlock>)(
+			...configArguments(input[0], 'alternatives')
+		);
+	const _elems = restItems(input);
 	return F.buildMatchBlock(
 		...(_resolveManyBranch<T.CaseClause>(_elems, 'case_clause') as unknown as Parameters<typeof F.buildMatchBlock>)
 	);
@@ -3294,7 +3307,11 @@ export function coerceToGlobalStatement(
 	currentHandle()?.admit?.(TSKindId.GlobalStatement, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.GlobalStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildGlobalStatement>;
-	const _elems = restItems(input, 'names');
+	if (input.length === 1 && isWrapperConfig(input[0], 'names', TSKindId.GlobalStatement))
+		return (coerceToGlobalStatement as (...args: readonly unknown[]) => ReturnType<typeof F.buildGlobalStatement>)(
+			...configArguments(input[0], 'names')
+		);
+	const _elems = restItems(input);
 	return F.buildGlobalStatement(
 		...(_resolveManyLeaf<T.Identifier>(_elems, 'identifier', _S0, 'GlobalStatement.names') as unknown as Parameters<
 			typeof F.buildGlobalStatement
@@ -3311,7 +3328,11 @@ export function coerceToNonlocalStatement(
 	currentHandle()?.admit?.(TSKindId.NonlocalStatement, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.NonlocalStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildNonlocalStatement>;
-	const _elems = restItems(input, 'names');
+	if (input.length === 1 && isWrapperConfig(input[0], 'names', TSKindId.NonlocalStatement))
+		return (coerceToNonlocalStatement as (...args: readonly unknown[]) => ReturnType<typeof F.buildNonlocalStatement>)(
+			...configArguments(input[0], 'names')
+		);
+	const _elems = restItems(input);
 	return F.buildNonlocalStatement(
 		...(_resolveManyLeaf<T.Identifier>(_elems, 'identifier', _S0, 'NonlocalStatement.names') as unknown as Parameters<
 			typeof F.buildNonlocalStatement
@@ -3600,7 +3621,11 @@ export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.
 	currentHandle()?.admit?.(TSKindId.Block, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Block))
 		return input[0] as unknown as ReturnType<typeof F.buildBlock>;
-	const _elems = restItems(input, 'statements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.Block))
+		return (coerceToBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildBlock>)(
+			...configArguments(input[0], 'statements')
+		);
+	const _elems = restItems(input);
 	return F.buildBlock(...(_resolveMany<T.Statement>(_elems, _K0, _K1) as unknown as Parameters<typeof F.buildBlock>));
 }
 
@@ -3621,6 +3646,10 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ExpressionList))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildExpressionList>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.ExpressionList, ['delimiter']))
+		return (coerceToExpressionList as (...args: readonly unknown[]) => ReturnType<typeof F.buildExpressionList>)(
+			...configArguments(_rest[0], 'elements', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildExpressionList as (...args: unknown[]) => ReturnType<typeof F.buildExpressionList>)(
 		options,
@@ -4205,6 +4234,10 @@ export function coerceToParametersElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ParametersElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildParametersElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ParametersElements, ['delimiter']))
+		return (
+			coerceToParametersElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildParametersElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildParametersElements as (...args: unknown[]) => ReturnType<typeof F.buildParametersElements>)(
 		options,
@@ -4250,6 +4283,10 @@ export function coerceToPatterns(...input: T.Patterns.LooseArgs): ReturnType<typ
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Patterns))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildPatterns>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.Patterns, ['delimiter']))
+		return (coerceToPatterns as (...args: readonly unknown[]) => ReturnType<typeof F.buildPatterns>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildPatterns as (...args: unknown[]) => ReturnType<typeof F.buildPatterns>)(
 		options,
@@ -5475,6 +5512,10 @@ export function coerceToCollectionElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.CollectionElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildCollectionElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.CollectionElements, ['delimiter']))
+		return (
+			coerceToCollectionElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildCollectionElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildCollectionElements as (...args: unknown[]) => ReturnType<typeof F.buildCollectionElements>)(
 		options,
@@ -5691,7 +5732,11 @@ export function coerceToConcatenatedString(
 	currentHandle()?.admit?.(TSKindId.ConcatenatedString, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ConcatenatedString))
 		return input[0] as unknown as ReturnType<typeof F.buildConcatenatedString>;
-	const _elems = restItems(input, 'strings');
+	if (input.length === 1 && isWrapperConfig(input[0], 'strings', TSKindId.ConcatenatedString))
+		return (
+			coerceToConcatenatedString as (...args: readonly unknown[]) => ReturnType<typeof F.buildConcatenatedString>
+		)(...configArguments(input[0], 'strings'));
+	const _elems = restItems(input);
 	return F.buildConcatenatedString(
 		...(_resolveManyBranch<T.String>(_elems, 'string') as unknown as Parameters<typeof F.buildConcatenatedString>)
 	);
@@ -5748,7 +5793,11 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.StringContent, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
-	const _elems = restItems(input, 'elements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.StringContent))
+		return (coerceToStringContent as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringContent>)(
+			...configArguments(input[0], 'elements')
+		);
+	const _elems = restItems(input);
 	return F.buildStringContent(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [TSKindId.NotEscapeSequence], (_v) =>
@@ -5827,7 +5876,11 @@ export function coerceToFormatSpecifier(
 	currentHandle()?.admit?.(TSKindId.FormatSpecifier, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.FormatSpecifier))
 		return input[0] as unknown as ReturnType<typeof F.buildFormatSpecifier>;
-	const _elems = restItems(input, 'elements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.FormatSpecifier))
+		return (coerceToFormatSpecifier as (...args: readonly unknown[]) => ReturnType<typeof F.buildFormatSpecifier>)(
+			...configArguments(input[0], 'elements')
+		);
+	const _elems = restItems(input);
 	return F.buildFormatSpecifier(
 		...(_resolveMany<T.FormatSpecifierText | T.FormatExpression>(_elems, _K39, _K40) as unknown as Parameters<
 			typeof F.buildFormatSpecifier
@@ -5960,6 +6013,12 @@ export function coerceToSimpleStatementsElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.SimpleStatementsElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildSimpleStatementsElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.SimpleStatementsElements, ['delimiter']))
+		return (
+			coerceToSimpleStatementsElements as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildSimpleStatementsElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildSimpleStatementsElements as (...args: unknown[]) => ReturnType<typeof F.buildSimpleStatementsElements>
@@ -6012,6 +6071,10 @@ export function coerceToSubjects(...input: T.Subjects.LooseArgs): ReturnType<typ
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Subjects))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildSubjects>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.Subjects, ['delimiter']))
+		return (coerceToSubjects as (...args: readonly unknown[]) => ReturnType<typeof F.buildSubjects>)(
+			...configArguments(_rest[0], 'elements', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildSubjects as (...args: unknown[]) => ReturnType<typeof F.buildSubjects>)(
 		options,
@@ -6094,6 +6157,10 @@ export function coerceToWithClauseWithItems(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.WithClauseWithItems))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildWithClauseWithItems>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.WithClauseWithItems, ['delimiter']))
+		return (
+			coerceToWithClauseWithItems as (...args: readonly unknown[]) => ReturnType<typeof F.buildWithClauseWithItems>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildWithClauseWithItems as (...args: unknown[]) => ReturnType<typeof F.buildWithClauseWithItems>)(
 		options,
@@ -6120,6 +6187,10 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Types))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypes>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.Types, ['delimiter']))
+		return (coerceToTypes as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypes>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildTypes as (...args: unknown[]) => ReturnType<typeof F.buildTypes>)(
 		options,
@@ -6148,6 +6219,10 @@ export function coerceToArgumentListElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ArgumentListElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildArgumentListElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ArgumentListElements, ['delimiter']))
+		return (
+			coerceToArgumentListElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildArgumentListElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildArgumentListElements as (...args: unknown[]) => ReturnType<typeof F.buildArgumentListElements>)(
 		options,
@@ -6243,6 +6318,12 @@ export function coerceToListPatternCasePatterns(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ListPatternCasePatterns))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildListPatternCasePatterns>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.ListPatternCasePatterns, ['delimiter']))
+		return (
+			coerceToListPatternCasePatterns as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildListPatternCasePatterns>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildListPatternCasePatterns as (...args: unknown[]) => ReturnType<typeof F.buildListPatternCasePatterns>)(
 		options,
@@ -6271,6 +6352,10 @@ export function coerceToDictPatternElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.DictPatternElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictPatternElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.DictPatternElements, ['delimiter']))
+		return (
+			coerceToDictPatternElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildDictPatternElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildDictPatternElements as (...args: unknown[]) => ReturnType<typeof F.buildDictPatternElements>)(
 		options,
@@ -6299,6 +6384,10 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Subscripts))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildSubscripts>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.Subscripts, ['delimiter']))
+		return (coerceToSubscripts as (...args: readonly unknown[]) => ReturnType<typeof F.buildSubscripts>)(
+			...configArguments(_rest[0], 'elements', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildSubscripts as (...args: unknown[]) => ReturnType<typeof F.buildSubscripts>)(
 		options,
@@ -6382,6 +6471,10 @@ export function coerceToDictionaryElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.DictionaryElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildDictionaryElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.DictionaryElements, ['delimiter']))
+		return (
+			coerceToDictionaryElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildDictionaryElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildDictionaryElements as (...args: unknown[]) => ReturnType<typeof F.buildDictionaryElements>)(
 		options,
@@ -6478,6 +6571,10 @@ export function coerceToTypeParamsItems(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TypeParamsItems))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTypeParamsItems>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TypeParamsItems, ['delimiter']))
+		return (coerceToTypeParamsItems as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeParamsItems>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildTypeParamsItems as (...args: unknown[]) => ReturnType<typeof F.buildTypeParamsItems>)(
 		options,
@@ -6508,6 +6605,10 @@ export function coerceToTuplePatternElements(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TuplePatternElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTuplePatternElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TuplePatternElements, ['delimiter']))
+		return (
+			coerceToTuplePatternElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildTuplePatternElements>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildTuplePatternElements as (...args: unknown[]) => ReturnType<typeof F.buildTuplePatternElements>)(
 		options,
@@ -6537,6 +6638,10 @@ export function coerceToTupleElements(...input: T.TupleElements.LooseArgs): Retu
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.TupleElements))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildTupleElements>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.TupleElements, ['delimiter']))
+		return (coerceToTupleElements as (...args: readonly unknown[]) => ReturnType<typeof F.buildTupleElements>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildTupleElements as (...args: unknown[]) => ReturnType<typeof F.buildTupleElements>)(
 		options,
@@ -6705,6 +6810,10 @@ export function coerceToPrintArguments(...input: T.PrintArguments.LooseArgs): Re
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.PrintArguments))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildPrintArguments>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.PrintArguments, ['delimiter']))
+		return (coerceToPrintArguments as (...args: readonly unknown[]) => ReturnType<typeof F.buildPrintArguments>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildPrintArguments as (...args: unknown[]) => ReturnType<typeof F.buildPrintArguments>)(
 		options,
@@ -6787,6 +6896,10 @@ export function coerceToPrintChevronArguments(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.PrintChevronArguments))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildPrintChevronArguments>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.PrintChevronArguments, ['delimiter']))
+		return (
+			coerceToPrintChevronArguments as (...args: readonly unknown[]) => ReturnType<typeof F.buildPrintChevronArguments>
+		)(...configArguments(_rest[0], 'items', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (F.buildPrintChevronArguments as (...args: unknown[]) => ReturnType<typeof F.buildPrintChevronArguments>)(
 		options,
@@ -6930,7 +7043,11 @@ export function coerceToComprehensionClauses(
 	currentHandle()?.admit?.(TSKindId.ComprehensionClauses, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ComprehensionClauses))
 		return input[0] as unknown as ReturnType<typeof F.buildComprehensionClauses>;
-	const _elems = restItems(input, 'contents');
+	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.ComprehensionClauses))
+		return (
+			coerceToComprehensionClauses as (...args: readonly unknown[]) => ReturnType<typeof F.buildComprehensionClauses>
+		)(...configArguments(input[0], 'contents'));
+	const _elems = restItems(input);
 	return F.buildComprehensionClauses(
 		...(_resolveMany<T.ForInClause | T.IfClause>(_elems, _K0, _K47) as unknown as Parameters<
 			typeof F.buildComprehensionClauses
@@ -8324,7 +8441,13 @@ export function coerceToExceptClauseExceptionList(
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionList, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExceptClauseExceptionList))
 		return input[0] as unknown as ReturnType<typeof F.buildExceptClauseExceptionList>;
-	const _elems = restItems(input, 'values');
+	if (input.length === 1 && isWrapperConfig(input[0], 'values', TSKindId.ExceptClauseExceptionList))
+		return (
+			coerceToExceptClauseExceptionList as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildExceptClauseExceptionList>
+		)(...configArguments(input[0], 'values'));
+	const _elems = restItems(input);
 	return F.buildExceptClauseExceptionList(
 		...(listStorage(
 			_resolveKindEnumItems(_elems, [], (_v) =>
@@ -8514,6 +8637,12 @@ export function coerceToExpressionStatementTuple(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.ExpressionStatementTuple))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildExpressionStatementTuple>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.ExpressionStatementTuple, ['delimiter']))
+		return (
+			coerceToExpressionStatementTuple as (
+				...args: readonly unknown[]
+			) => ReturnType<typeof F.buildExpressionStatementTuple>
+		)(...configArguments(_rest[0], 'elements', ['delimiter'], options));
 	const _elems = restItems(_rest);
 	return (
 		F.buildExpressionStatementTuple as (...args: unknown[]) => ReturnType<typeof F.buildExpressionStatementTuple>
@@ -8596,6 +8725,10 @@ export function coerceToWithClauseBare(...input: T.WithClauseBare.LooseArgs): Re
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.WithClauseBare))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildWithClauseBare>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'items', TSKindId.WithClauseBare, ['delimiter']))
+		return (coerceToWithClauseBare as (...args: readonly unknown[]) => ReturnType<typeof F.buildWithClauseBare>)(
+			...configArguments(_rest[0], 'items', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildWithClauseBare as (...args: unknown[]) => ReturnType<typeof F.buildWithClauseBare>)(
 		options,
@@ -9052,7 +9185,11 @@ export function coerceToBlockClassDeclaration(
 	currentHandle()?.admit?.(TSKindId.BlockClassDeclaration, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.BlockClassDeclaration))
 		return input[0] as unknown as ReturnType<typeof F.buildBlockClassDeclaration>;
-	const _elems = restItems(input, 'statements');
+	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.BlockClassDeclaration))
+		return (
+			coerceToBlockClassDeclaration as (...args: readonly unknown[]) => ReturnType<typeof F.buildBlockClassDeclaration>
+		)(...configArguments(input[0], 'statements'));
+	const _elems = restItems(input);
 	return F.buildBlockClassDeclaration(
 		...(_resolveMany<
 			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
@@ -9155,6 +9292,10 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Names))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildNames>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'names', TSKindId.Names, ['delimiter']))
+		return (coerceToNames as (...args: readonly unknown[]) => ReturnType<typeof F.buildNames>)(
+			...configArguments(_rest[0], 'names', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildNames as (...args: unknown[]) => ReturnType<typeof F.buildNames>)(
 		options,
@@ -9167,7 +9308,7 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 
 export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, false>, TSKindId.BareTuplePattern, T.FoldFacts>;
+): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, true>, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function coerceToBareTuplePattern(
 	...input: T.BareTuplePattern.LooseArgs
 ): ReturnType<typeof F.buildBareTuplePattern> {
@@ -9184,6 +9325,10 @@ export function coerceToBareTuplePattern(
 	const _rest = (_optsFirst ? input.slice(1) : input) as unknown as readonly unknown[];
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.BareTuplePattern))
 		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildBareTuplePattern>;
+	if (_rest.length === 1 && isWrapperConfig(_rest[0], 'elements', TSKindId.BareTuplePattern, ['delimiter']))
+		return (coerceToBareTuplePattern as (...args: readonly unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
+			...configArguments(_rest[0], 'elements', ['delimiter'], options)
+		);
 	const _elems = restItems(_rest);
 	return (F.buildBareTuplePattern as (...args: unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
 		options,

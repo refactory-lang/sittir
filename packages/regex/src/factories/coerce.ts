@@ -9,6 +9,7 @@ import type { AnyUntypedNode, Admit, PlainBuilders, RefusingInput } from '@sitti
 import {
 	coerceKindEnumStorage,
 	coerceMixedEnumStorage,
+	configArguments,
 	configFieldOr,
 	currentHandle,
 	describeValue,
@@ -719,7 +720,11 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.Alternation, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
-	const _elems = restItems(input, 'terms');
+	if (input.length === 1 && isWrapperConfig(input[0], 'terms', TSKindId.Alternation))
+		return (coerceToAlternation as (...args: readonly unknown[]) => ReturnType<typeof F.buildAlternation>)(
+			...configArguments(input[0], 'terms')
+		);
+	const _elems = restItems(input);
 	return F.buildAlternation(
 		...(_resolveManyBranch<T.Term>(_elems, 'term') as unknown as Parameters<typeof F.buildAlternation>)
 	);
@@ -732,7 +737,11 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Term, input);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
-	const _elems = restItems(input, 'termGroups');
+	if (input.length === 1 && isWrapperConfig(input[0], 'termGroups', TSKindId.Term))
+		return (coerceToTerm as (...args: readonly unknown[]) => ReturnType<typeof F.buildTerm>)(
+			...configArguments(input[0], 'termGroups')
+		);
+	const _elems = restItems(input);
 	return F.buildTerm(
 		...(_resolveManyBranch<T.TermGroup>(_elems, 'term_group') as unknown as Parameters<typeof F.buildTerm>)
 	);

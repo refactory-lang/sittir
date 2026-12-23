@@ -3666,10 +3666,6 @@ export function withLeadingOptions(optionsType: string, params: string): string 
 	return `options: ${listOptionsParam(optionsType)}, ${params}`;
 }
 
-export interface KeyedConfigSplit {
-	readonly kind: string;
-	readonly listKey: string;
-}
 
 function leadingOptionsTest(head: string, keys: readonly string[]): string {
 	return (
@@ -3684,33 +3680,12 @@ export function leadingOptionsSet(keys: readonly string[], set: (items: string) 
 	return `${leadingOptionsTest(`${param}[0]`, keys)} ? withOptions(${set(`(restItems(${param}.slice(1)) as unknown as typeof ${param})`)}, ${param}[0] as object) : ${items}`;
 }
 
-export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args', keyed?: KeyedConfigSplit): string[] {
+export function leadingOptionsSplit(options: LeadingOptions, restName: string, restType: string, source = 'args'): string[] {
 	const head = `${source}[0]`;
-	const optsFirst = `  const _optsFirst = ${leadingOptionsTest(head, options.keys)};`;
-	if (keyed === undefined) {
-		return [
-			optsFirst,
-			`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
-			`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
-		];
-	}
-	const tail = '_tail';
-	const reads = options.keys.flatMap((key, at) => [
-		`  const _own${at} = _keyed === undefined ? undefined : (_keyed as Record<string, unknown>)[${asciiJson(key)}];`,
-		`  const _held${at} = (_options as Record<string, unknown> | undefined)?.[${asciiJson(key)}];`,
-		`  if (_own${at} !== undefined && _held${at} !== undefined) throw new TypeError(${asciiJson(`${keyed.kind}: ${key} given twice, in the options and in the config`)});`
-	]);
-	const merged = options.keys.map((key, at) => `  if (_own${at} !== undefined) _merged[${asciiJson(key)}] = _own${at}; else if (_held${at} !== undefined) _merged[${asciiJson(key)}] = _held${at};`);
 	return [
-		optsFirst,
-		`  const ${tail} = (_optsFirst ? ${source}.slice(1) : ${source}) as readonly unknown[];`,
-		`  const _keyed = ${tail}.length === 1 && typeof ${tail}[0] === 'object' && ${tail}[0] !== null && !Array.isArray(${tail}[0]) && !isNodeValue(${tail}[0]) && ${asciiJson(keyed.listKey)} in (${tail}[0] as object) ? ${tail}[0] : undefined;`,
-		`  const _options = _optsFirst ? ${head} : undefined;`,
-		...reads,
-		`  const _merged: Record<string, unknown> = {};`,
-		...merged,
-		`  const options = (_keyed === undefined ? (_optsFirst ? ${head} : {}) : _merged) as ${options.type};`,
-		`  const ${restName} = ${tail} as unknown as ${restType};`
+		`  const _optsFirst = ${leadingOptionsTest(head, options.keys)};`,
+		`  const options = (_optsFirst ? (${head} as unknown) : {}) as ${options.type};`,
+		`  const ${restName} = (_optsFirst ? ${source}.slice(1) : ${source}) as unknown as ${restType};`
 	];
 }
 
