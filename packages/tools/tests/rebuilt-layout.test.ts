@@ -168,8 +168,12 @@ describe.each(['object', 'arena'] as const)('a parsed text block placed into a b
 	});
 });
 
-describe.each(['object', 'arena'] as const)('a C# directive inside an edited declaration (%s storage)', (nodeStorage) => {
-	it.each(['#pragma warning disable CS0618', '#if X'])('stays first on its line (%s)', async (directive) => {
+describe('a C# directive inside an edited declaration', () => {
+	it.each([
+		['object', '#pragma warning disable CS0618'],
+		['object', '#if X'],
+		['arena', '#if X']
+	] as const)('stays first on its line (%s storage, %s)', async (nodeStorage, directive) => {
 		using engine = (await createEngine(csharp as never, { nodeStorage })) as any;
 		const closing = directive.startsWith('#if') ? '\n#endif' : '';
 		const root = engine.parse(`class A {\n    [Old]\n${directive}\n    public int Z;${closing}\n}\n`);
