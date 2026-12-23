@@ -134,8 +134,9 @@ enum SlotEdge {
     Absent,
     /// A child the record's run holds.
     Content,
-    /// A unit, a set flag or a count above 0: its kind.
-    Unit(KindId),
+    /// A unit, a set flag or a count above 0: its kind, and for a unit its
+    /// cell's site.
+    Unit(KindId, Option<CellSite>),
 }
 
 /// One answer's read of the records, with the table held for it.
@@ -182,6 +183,12 @@ impl Listed {
     /// the record at `at` names, `named` being the parser's fact for a kind.
     fn leaf(at: Address, cell: CellShape, item: u32, kind: KindId, span: Span, named: fn(KindId) -> bool) -> Self {
         Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, named) }
+    }
+
+    /// The unit of `kind` that item `item` of the slot `cell` of the record
+    /// at `at` is, `named` being the parser's fact for a kind.
+    fn unit(at: Address, cell: CellShape, item: u32, kind: KindId, named: fn(KindId) -> bool) -> Self {
+        Listed::Unit { site: NodeSite::Unit(crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }), kind, alias: None, field: cell.field, listed: (cell.listed)(kind, named) }
     }
 }
 
@@ -801,8 +808,7 @@ impl<'a> Walk<'a> {
                 if let Some(word) = Self::row_ahead(rest, CellSite { word: cell.word, item })? {
                     Self::list_through(at, word, rest, seen, visit)
                 } else {
-                    let site = crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) };
-                    visit(Listed::Unit { site: NodeSite::Unit(site), kind, alias: None, field: cell.field, listed: (cell.listed)(kind, self.shape.1) })
+                    visit(Listed::unit(at, cell, item, kind, self.shape.1))
                 }
             }
             Cell::Leaf { kind, text, .. } => {
@@ -1049,12 +1055,13 @@ impl<'a> Walk<'a> {
         found.map(|(one, at)| self.listed_kid(index, one, at)).transpose()
     }
 
-    /// The fixed token, unit or list separator the render body of the
-    /// record of the node at `index` writes at its edge on `side`: its first
-    /// part there that writes anything. None for a node with no record, for a source's root with an
+    /// The kind of the fixed token, unit or list separator the render body
+    /// of the record of the node at `index` writes at its edge on `side`: its
+    /// first part there that writes anything, and for a unit its cell's site.
+    /// None for a node with no record, for a source's root with an
     /// extra or `ERROR` at that edge (the parser leaves one at no other
     /// node's edge), and where that part is a child of its run.
-    fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Result<Option<KindId>, ArenaError> {
+    fn edge_written(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Result<Option<(KindId, Option<CellSite>)>, ArenaError> {
         let (shape_of, _) = self.shape;
         let index = holder.index;
         let Some(NodeSite::Record(at)) = self.site(index) else { return Ok(None) };
@@ -1066,7 +1073,7 @@ impl<'a> Walk<'a> {
         let Some(shape) = shape_of(kind) else { return Ok(None) };
         for part in shape.edges[side as usize] {
             let (edge, guarded) = match *part {
-                EdgePart::Token(token) => return Ok(Some(token)),
+                EdgePart::Token(token) => return Ok(Some((token, None))),
                 EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side)?, None),
                 EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side)?, Some(token)),
                 EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side)?, None),
@@ -1077,19 +1084,39 @@ impl<'a> Walk<'a> {
                         let word = shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?.word;
                         let held = SideRecord::read_slots(self.arena, super::side_of(self.arena, at)?)?;
                         let stamped = held.slots.iter().find(|slot| slot.word == word).and_then(|slot| slot.separator);
-                        return Ok(Some(stamped.or_else(|| arm(kind)).unwrap_or(separator)));
+                        return Ok(Some((stamped.or_else(|| arm(kind)).unwrap_or(separator), None)));
                     }
                     (edge, None)
                 }
             };
             match (edge, guarded) {
                 (SlotEdge::Absent, _) => {}
-                (_, Some(token)) => return Ok(Some(token)),
-                (SlotEdge::Unit(kind), None) => return Ok(Some(kind)),
+                (_, Some(token)) => return Ok(Some((token, None))),
+                (SlotEdge::Unit(kind, site), None) => return Ok(Some((kind, site))),
                 (SlotEdge::Content, None) => return Ok(None),
             }
         }
         Ok(None)
+    }
+
+    /// The unit `edge_written` finds at the edge of `holder` on `side`, met
+    /// where a listing of its children places it. A record that keeps no run
+    /// lists no child after its last unit, so that unit stands at the end of
+    /// `placed` (`edge_kid`), as its first does at `holder`'s start; one that
+    /// keeps its run is listed, as `edge_kid` lists it, and a unit with a row
+    /// of its own there, which has a place, is none.
+    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Result<Option<Kid>, ArenaError> {
+        let Some(NodeSite::Record(at)) = self.site(holder.index) else { return Ok(None) };
+        let Some((kind, Some(site))) = self.edge_written(holder, side, &|_| None)? else { return Ok(None) };
+        let (shape_of, named) = self.shape;
+        let cell = shape_of(self.arena.header_kind(at)?).and_then(|shape| shape.cells.iter().copied().find(|cell| cell.word == site.word)).ok_or(malformed("body slot cell", at))?;
+        let unit = Listed::unit(at, cell, site.item, kind, named);
+        if self.side(at)?.run.is_some() {
+            let kids = self.kids_of(holder.index)?;
+            return Ok(kids.iter().copied().find(|kid| matches!(unit, Listed::Unit { site, .. } if self.site(kid.index) == Some(site))));
+        }
+        let start = placed.filter(|_| side == Side::After).map_or(holder.start, |before| before.end);
+        self.listed_kid(holder.index, unit, start).map(Some)
     }
 
     /// What `slot` of the record at `at` holds at its edge on `side`: a
@@ -1103,28 +1130,28 @@ impl<'a> Walk<'a> {
         let cell = match slot {
             BodySlot::Flag { word, bit, kind, .. } => {
                 let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
-                return Ok(if held >> bit & 1 == 1 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
+                return Ok(if held >> bit & 1 == 1 && picked(kind) { SlotEdge::Unit(kind, None) } else { SlotEdge::Absent });
             }
             BodySlot::Count { word, kind, .. } => {
                 let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
-                return Ok(if held > 0 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
+                return Ok(if held > 0 && picked(kind) { SlotEdge::Unit(kind, None) } else { SlotEdge::Absent });
             }
             BodySlot::Cell(cell) => *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?,
         };
         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
-        let decoded = if cell.run {
-            let mut items = ListCell::of_word(CellWord(held), arena)?.cells(arena)?;
+        let (item, value) = if cell.run {
+            let mut items = ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate();
             match next_from(side, &mut items) {
-                Some(item) => Cell::decode(item, arena)?,
-                None => Cell::Absent,
+                Some((item, value)) => (item, Cell::decode(value, arena)?),
+                None => (0, Cell::Absent),
             }
         } else {
-            Cell::decode(CellWord(held), arena)?
+            (0, Cell::decode(CellWord(held), arena)?)
         };
-        Ok(match decoded {
+        Ok(match value {
             Cell::Absent | Cell::Unit { kind: KindId::BLANK } => SlotEdge::Absent,
-            cell if !cell.kind().is_some_and(picked) => SlotEdge::Absent,
-            Cell::Unit { kind } => SlotEdge::Unit(kind),
+            value if !value.kind().is_some_and(picked) => SlotEdge::Absent,
+            Cell::Unit { kind } => SlotEdge::Unit(kind, Some(CellSite { word: cell.word, item: crate::types::narrow(item) })),
             _ => SlotEdge::Content,
         })
     }
@@ -1385,8 +1412,15 @@ impl<'t> Nodes<'t> for RunNodes<'t> {
 
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Option<KindId> {
         self.answering(|walk| {
-            let token = walk.edge_token(holder, side, arm);
-            walk.answer(token, None)
+            let written = walk.edge_written(holder, side, arm);
+            walk.answer(written, None).map(|(kind, _)| kind)
+        })
+    }
+
+    fn edge_unit(&mut self, holder: &Kid, side: Side, placed: Option<Kid>) -> Option<Kid> {
+        self.answering(|walk| {
+            let unit = walk.edge_unit(holder, side, placed);
+            walk.answer(unit, None)
         })
     }
 

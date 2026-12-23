@@ -422,6 +422,35 @@ fn a_list_child_renders_with_the_extras_and_errors_its_edge_items_hold() {
 }
 
 #[test]
+fn a_list_child_renders_with_the_comment_a_unit_at_its_edge_holds() {
+    let rust = rust();
+    for (source, kind, text, rendered) in [
+        ("type A = Vec<u8 /* c */>;", "type_argument", "u8", "u8 /* c */"),
+        ("type A = Vec</* c */ u8>;", "type_argument", "u8", "/* c */ u8"),
+        ("type A = Vec<T, u8 /* c */>;", "type_arguments_elements", "T, u8", "T, u8 /* c */"),
+        ("struct S(pub u8 /* c */);", "attributed_ordered_field", "pub u8", "pub u8 /* c */"),
+        ("type A = (i8, u8 /* c */);", "types", "i8, u8", "i8, u8 /* c */"),
+        ("fn f() { g(/* c */ true, x); }", "arguments_elements", "true, x", "/* c */ true, x"),
+        ("type A = Vec<u8 /* c */,>;", "type_arguments_elements", "u8 /* c */,", "u8 /* c */,"),
+        ("type A = Vec<u8 /* c */, T>;", "type_arguments_elements", "u8 /* c */, T", "u8 /* c */, T"),
+    ] {
+        renders_as(&rust, source, kind, text, &[rendered, rendered]);
+    }
+    let typescript = Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts };
+    for (source, kind, text, rendered) in [
+        ("let x: A<number /* c */>;", "types", "number", "number /* c */"),
+        ("let x: A</* c */ number>;", "types", "number", "/* c */ number"),
+        ("type A = [string, number /* c */];", "tuple_type_members", "string, number", "string, number /* c */"),
+        ("let x: A<number /* c */,>;", "types", "number /* c */,", "number /* c */,"),
+        ("f(null /* c */);", "arguments", "(null /* c */)", "(null /* c */)"),
+    ] {
+        renders_as(&typescript, source, kind, text, &[rendered, rendered]);
+    }
+    let csharp = Renders { grammar: sittir_csharp::CsharpGrammar, options: sittir_csharp::render::options::defaults, native: sittir_csharp::render::render_node_parts };
+    renders_as(&csharp, "var y = new[] { true /* c */ };", "expressions", "true", &["true /* c */", "true /* c */"]);
+}
+
+#[test]
 fn a_node_framed_by_errors_on_both_sides_renders_as_its_source_in_both_storages() {
     renders_as(&python(), "(x, =b=)", "tuple", "(x, =b=)", &["(x, =b=)"]);
 }
