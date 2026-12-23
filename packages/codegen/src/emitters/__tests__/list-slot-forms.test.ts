@@ -43,7 +43,7 @@ const ENUM_UPSTREAM = {
 	].join(', ')
 };
 
-async function emitDemo(upstream: typeof UPSTREAM | typeof ENUM_UPSTREAM): Promise<string> {
+async function emitDemo(upstream: Parameters<typeof evaluateTempGrammar>[0]): Promise<string> {
 	const raw = await evaluateTempGrammar(upstream, '');
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	return emitFactories({ grammar: 'demo', nodeMap, generatedIdTables });
@@ -58,4 +58,22 @@ it('a list slot names the stored members of an enum form as whole numbers, thoug
 
 it('a list slot names no whole numbers when every form is a node', async () => {
 	expect(await emitDemo(UPSTREAM)).not.toContain('units: [');
+});
+
+const nestedIn = (statement: string) => ({
+	extras: '/\\s/',
+	rules: [
+		'source: ($) => repeat($.loop)',
+		"loop: ($) => seq('loop', field('body', $.block))",
+		`block: ($) => seq('{', repeat(${statement}), '}')`,
+		'word: () => /[a-z]+/'
+	].join(', ')
+});
+
+it('a list slot says when one of its own kind can stand among its items', async () => {
+	const body = (text: string): string | undefined => /listSlotWith\(node, args, \{ slot: "body", ([^}]*)\}/.exec(text.replace(/\s+/g, ' '))?.[1];
+	expect(body(await emitDemo(nestedIn('choice($.word, $.block)')))).toContain('nests: true');
+	const flat = body(await emitDemo(nestedIn('$.word')));
+	expect(flat).toContain('items: ');
+	expect(flat).not.toContain('nests');
 });

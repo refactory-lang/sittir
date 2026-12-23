@@ -5,7 +5,7 @@ const seat = () => {
 	const seated: unknown[][] = [];
 	const spec = { slot: 'comparators', keys: ['operators', 'primaryExpression'], make: ((config: unknown) => ({ $type: 9, config })) as (config: never) => unknown };
 	const set = (...items: unknown[]) => (seated.push(items), 'rebuilt');
-	const node = { $type: 1, $with: { comparators: (...args: unknown[]) => elementsWith(args, spec, set) } };
+	const node: { readonly $type: number; readonly $with: { readonly comparators: (...args: unknown[]) => unknown } } = { $type: 1, $with: { comparators: (...args: unknown[]) => elementsWith(node, args, spec, set) } };
 	return { node, seated };
 };
 

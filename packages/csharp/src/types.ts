@@ -4249,16 +4249,22 @@ export interface InterfaceDeclaration {
 			| TSKindId.VolatileKeyword
 		>[];
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
+		readonly base_list?: readonly (Type | PrimaryConstructorBaseType)[] | undefined;
 		readonly declaration_list_body: KindEnum<';', TSKindId.Semi> | DeclarationListBody;
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameterList;
+		readonly base_list: BaseList;
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
+		readonly base_list?: NonEmptyArray<Type | PrimaryConstructorBaseType>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly baseList: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -4273,11 +4279,16 @@ export interface InterfaceDeclaration {
 			| ReturnType<T.InterfaceDeclaration['typeParameters']>,
 			true
 		>;
-		readonly baseList: SlotHint<T.BaseList, true>;
+		readonly baseList: SlotHint<
+			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['baseList'], readonly unknown[]>
+			| ReturnType<T.InterfaceDeclaration['baseList']>,
+			true
+		>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly declarationListBody: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>;
 		readonly $listSlots: {
 			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs>;
+			readonly baseList: ListSlotHint<T.BaseList.BuildArgs>;
 		};
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
@@ -4305,7 +4316,7 @@ export interface InterfaceDeclaration {
 	)[];
 	readonly name: () => Identifier;
 	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
-	readonly baseList: () => BaseList | undefined;
+	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly declarationListBody: () => DeclarationListBody;
 }
@@ -4674,14 +4685,12 @@ export interface TypeParameter {
 
 export interface BaseList {
 	readonly $type: TSKindId.BaseList;
-	readonly _type: readonly Type[];
-	readonly _argument_list: readonly ArgumentList[];
+	readonly _type: NonEmptyArray<Type | PrimaryConstructorBaseType>;
 	readonly __slotNames__?: {
 		readonly _type: 'types';
-		readonly _argument_list: 'argumentList';
 	};
 	readonly __inputHints__?: {
-		readonly type?: readonly (
+		readonly type: NonEmptyArray<
 			| KindEnum<
 					| 'var'
 					| 'bool'
@@ -4723,25 +4732,19 @@ export interface BaseList {
 					| TSKindId.VoidKeyword
 			  >
 			| Type
-		)[];
+			| PrimaryConstructorBaseType
+		>;
 	};
 	readonly __refusedWords__?: {
 		readonly types: _W0;
 	};
 	readonly __shadowedTexts__?: {
 		readonly types: _W2;
-		readonly argumentList: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly types: SlotHint<
-			Extract<NonNullable<NonNullable<T.BaseList.Config>['types']>, readonly unknown[]>[number][],
-			true,
-			true
-		>;
-		readonly argumentList: SlotHint<T.ArgumentList[], true, true>;
+		readonly types: SlotHint<NonEmptyArray<T.Type | T.PrimaryConstructorBaseType>, false, true>;
 	};
-	readonly types: () => readonly Type[];
-	readonly argumentList: () => readonly ArgumentList[];
+	readonly types: () => NonEmptyArray<Type | PrimaryConstructorBaseType>;
 }
 
 export interface TypeParameterConstraintsClause {
@@ -14784,18 +14787,24 @@ export interface EnumDeclarationWithBody {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
+		readonly base_list?: readonly (Type | PrimaryConstructorBaseType)[] | undefined;
 		readonly body: readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 	};
 	readonly __wrapperHints__?: {
+		readonly base_list: BaseList;
 		readonly body: EnumMemberDeclarationList;
 	};
 	readonly __looseHints__?: {
+		readonly base_list?: NonEmptyArray<Type | PrimaryConstructorBaseType>;
 		readonly body:
 			| NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration>
 			| EnumMemberDeclarationListElements;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly baseList: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -14805,9 +14814,14 @@ export interface EnumDeclarationWithBody {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly baseList: SlotHint<T.BaseList, true>;
+		readonly baseList: SlotHint<
+			| Exclude<NonNullable<T.EnumDeclarationWithBody.Config>['baseList'], readonly unknown[]>
+			| ReturnType<T.EnumDeclarationWithBody['baseList']>,
+			true
+		>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['body']>;
 		readonly $listSlots: {
+			readonly baseList: ListSlotHint<T.BaseList.BuildArgs>;
 			readonly body: ListSlotHint<T.EnumMemberDeclarationList.BuildArgs>;
 		};
 	};
@@ -14835,7 +14849,7 @@ export interface EnumDeclarationWithBody {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly name: () => Identifier;
-	readonly baseList: () => BaseList | undefined;
+	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
 	readonly body: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 }
 
@@ -14896,9 +14910,19 @@ export interface EnumDeclarationWithoutBody {
 			| TSKindId.VirtualKeyword
 			| TSKindId.VolatileKeyword
 		>[];
+		readonly base_list?: readonly (Type | PrimaryConstructorBaseType)[] | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly base_list: BaseList;
+	};
+	readonly __looseHints__?: {
+		readonly base_list?: NonEmptyArray<Type | PrimaryConstructorBaseType>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly baseList: _W2;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -14908,7 +14932,14 @@ export interface EnumDeclarationWithoutBody {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly baseList: SlotHint<T.BaseList, true>;
+		readonly baseList: SlotHint<
+			| Exclude<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList'], readonly unknown[]>
+			| ReturnType<T.EnumDeclarationWithoutBody['baseList']>,
+			true
+		>;
+		readonly $listSlots: {
+			readonly baseList: ListSlotHint<T.BaseList.BuildArgs>;
+		};
 	};
 	readonly attributeLists: () => readonly (AttributeList | PreprocIfInAttributeList)[];
 	readonly modifiers: () => readonly (
@@ -14934,7 +14965,7 @@ export interface EnumDeclarationWithoutBody {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly name: () => Identifier;
-	readonly baseList: () => BaseList | undefined;
+	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
 }
 
 export interface DeclarationListBodyWithBody {
@@ -16889,12 +16920,6 @@ export namespace BaseList {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
-			readonly argumentList?: {
-				readonly argumentList?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly separator?: WhitespaceKindId;
-			};
 			readonly before?: LayoutKindId;
 			readonly colon?: {
 				readonly after?: LayoutKindId;
@@ -16906,6 +16931,7 @@ export namespace BaseList {
 				readonly arrayType?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly end?: LayoutKindId;
 				readonly functionPointerType?: {
 					readonly after?: LayoutKindId;
 				};
@@ -16921,6 +16947,9 @@ export namespace BaseList {
 				readonly pointerType?: {
 					readonly after?: LayoutKindId;
 				};
+				readonly primaryConstructorBaseType?: {
+					readonly after?: LayoutKindId;
+				};
 				readonly qualifiedName?: {
 					readonly after?: LayoutKindId;
 				};
@@ -16930,7 +16959,13 @@ export namespace BaseList {
 				readonly scopedType?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly separator?: WhitespaceKindId;
+				readonly separator?: {
+					readonly comma?: {
+						readonly after?: WhitespaceKindId;
+						readonly before?: WhitespaceKindId;
+					};
+				};
+				readonly start?: LayoutKindId;
 				readonly tupleType?: {
 					readonly after?: LayoutKindId;
 				};
@@ -22607,7 +22642,7 @@ export interface BaseListNs extends NodeNs<
 	never,
 	TSKindId.BaseList,
 	BaseList.Parsed,
-	EmptyBaseList
+	never
 > {
 	readonly BuildArgs: BaseList.BuildArgs;
 	readonly LooseArgs: BaseList.LooseArgs;
@@ -28216,9 +28251,28 @@ export namespace BaseList {
 	}
 	export type Loose = LooseFor<TSKindId.BaseList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.BaseList>;
-	export type BuildArgs = [config?: Partial<ConfigOf<T.BaseList>>];
-	export type LooseArgs = [config?: T.BaseList.Loose];
+	export type BuildArgs =
+		| [...children: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>]
+		| [children: ListItems<NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>];
+	export type LooseArgs =
+		| [
+				...children:
+					| NonEmptyArgs<
+							LooseValue<T.Type | T.PrimaryConstructorBaseType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					  >
+					| [Admit<T.BaseList> | T.BaseList.LooseConfig]
+		  ]
+		| [
+				children: ListItems<
+					NonEmptyArgs<
+						LooseValue<T.Type | T.PrimaryConstructorBaseType, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					>
+				>
+		  ];
 	export type Kind = TSKindId.BaseList;
+	type NonEmptySlots = Proven<
+		[KeyRefusesEmpty<Config, 'types'>, KeyRefusesEmpty<LooseConfig, 'types'>, SetterRefusesEmpty<Bound, 'types'>]
+	>;
 }
 
 export namespace TypeParameterConstraintsClause {
@@ -36222,18 +36276,6 @@ export interface CsharpTypeMap extends GrammarTypeMap {
 				readonly empty: EmptyEnumMemberDeclarationList.Parsed;
 		  }
 		| {
-				readonly node: BaseList;
-				readonly empty: EmptyBaseList;
-		  }
-		| {
-				readonly node: BaseList.Bound;
-				readonly empty: EmptyBaseList;
-		  }
-		| {
-				readonly node: BaseList.Parsed;
-				readonly empty: EmptyBaseList.Parsed;
-		  }
-		| {
 				readonly node: DeclarationList;
 				readonly empty: EmptyDeclarationList;
 		  }
@@ -36522,16 +36564,6 @@ export namespace EmptyEnumMemberDeclarationList {
 	export type Parsed = EnumMemberDeclarationList.Parsed & {
 		readonly $trivia: TriviaSetterOf<EmptyEnumMemberDeclarationList.Parsed> &
 			InnerTrivia<EmptyEnumMemberDeclarationList.Parsed>;
-	};
-}
-
-export interface EmptyBaseList extends BaseList.Bound {
-	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-}
-
-export namespace EmptyBaseList {
-	export type Parsed = BaseList.Parsed & {
-		readonly $trivia: TriviaSetterOf<EmptyBaseList.Parsed> & InnerTrivia<EmptyBaseList.Parsed>;
 	};
 }
 

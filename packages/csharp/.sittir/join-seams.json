@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "7a60a29ff8dd227ab2086f263f3a068b70d38a1f05d66225d408f4a2fc42a582",
-		"wasm": "25065e3efa29db14d6fcce9d7f5bed1171db93dcc7109f9eb3472e2c59b401a4"
+		"source": "b6ab5ddc181a412edbb754f88acdbf10550df728f2d2825aec6d757f2858c311",
+		"wasm": "75f0a43faf53ce0f9716eea00bfa360445c3a88e2f3129d3de0837f6a22174ed"
 	},
 	"inputs": "829fa6194f60c31b00d83ad1973eaf991bd33f7db54176b701e473c092c2f0ec",
 	"seams": [
@@ -328,7 +328,7 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2072,2107,2117,2163,2173,2325,2341,2345,2355,2399,2445,2493,2506,2674,2869,2882,2889,4222,4391,4401,4422],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2072,2102,2119,2171,2173,2322,2335,2339,2343,2373,2447,2492,2499,2666,2813,2832,2891,4202,4400,4412,4414],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"character_literal:members.1/members.0","previous":"'","next":"0","witness":"corpus","reason":"the space lexes into the next token"},
