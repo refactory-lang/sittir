@@ -14,6 +14,7 @@ const EXPECTED = [
 	'classify',
 	'codemod-corpus',
 	'compare-parsers',
+	'compare-public-names',
 	'corpus-coverage-census',
 	'default-diff',
 	'defect-histogram',
