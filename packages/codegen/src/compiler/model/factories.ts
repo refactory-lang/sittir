@@ -131,8 +131,11 @@ export function formArgumentsOf(node: AssembledNode, residual: readonly Assemble
 			message: `'${node.kind}' has a form that leaves only the list '${slot.name}', and takes options too; no typed form covers items beside options`
 		});
 	}
-	const target = shape === 'forwarded' && !takesOptions ? forwardedChildTarget(node, nodeMap, kindEntries, slot) : null;
-	return target === null ? { shape: 'direct', slot } : { shape: 'forwarded', slot, target: nodeMap.nodes.get(target)! };
+	const targetKind = shape === 'forwarded' && !takesOptions ? forwardedChildTarget(node, nodeMap, kindEntries, slot) : null;
+	const target = targetKind === null ? undefined : nodeMap.nodes.get(targetKind)!;
+	const storage = storageNodeOf(target);
+	const sharesKey = storage instanceof AbstractAssembledCompound && storage.configSlots.some((held) => held.propertyName === slot.propertyName);
+	return target === undefined || sharesKey ? { shape: 'direct', slot } : { shape: 'forwarded', slot, target };
 }
 
 export function restForwardTarget(

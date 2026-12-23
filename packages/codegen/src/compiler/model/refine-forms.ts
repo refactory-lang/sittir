@@ -17,7 +17,7 @@ export interface BuilderForm {
 }
 
 function pinOf(node: AssembledNode, slots: readonly AssembledNonterminal[], form: LinkedRefineForm, field: NarrowedField, nodeMap: NodeMap): SlotPin {
-	const slot = slots.find((candidate) => (field.fieldName === undefined ? candidate.sourceRuleIds.includes(field.choiceId) : candidate.name === field.fieldName));
+	const slot = slots.find((candidate) => (field.fieldName === undefined ? candidate.sourceRuleIds.includes(field.ruleId) : candidate.name === field.fieldName));
 	const fail = (message: string): never => {
 		throw emitShapeFailure({ code: 'refine-config-invalid', ownerKind: node.kind, ...(slot === undefined ? {} : { slotName: slot.name }), message: `refine form '${form.name}': ${message}` });
 	};

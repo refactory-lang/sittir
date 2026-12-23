@@ -2355,7 +2355,7 @@ export const numberFloatLeadingPoint$branch =
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
 
-export const objectType$default =
+export const objectType$$default =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
@@ -3194,7 +3194,7 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	};
 };
 
-export const interfaceBody$default =
+export const interfaceBody$$default =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,

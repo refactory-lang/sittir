@@ -4237,7 +4237,7 @@ The text-token rules enrich minted (`mintInlineTextTokens`): each is a visible r
 
 ### `packages/codegen/src/compiler/types.ts::NarrowedField`
 
-One slot a refine form sets, as link reads it from a selection: what it selects (a literal, an arm by its index, or a text to match against the choice's strings and fixed-text arms) and where: the enclosing field's name, or the choice's own rule id when no field encloses it.
+One slot a refine form sets, as link reads it from a selection: what it selects (a literal, an arm by its index, or a text to match against the choice's strings and fixed-text arms) and where: the enclosing field's name, or, when no field encloses it, the id of the rule in the kind's own body that leads to the choice: the choice itself, or the symbol that names a hidden rule holding it. A choice in a hidden rule is one rule wherever it is named, so its own id would not tell two places apart.
 
 ### `packages/codegen/src/compiler/types.ts::LinkedRefineForm`
 
@@ -6161,7 +6161,7 @@ Records a `ConfigIssue` in link's sink as `groups-config-invalid` or `refine-con
  * selections (e.g. `opening` and `closing` simultaneously).
  *
  * @returns One `NarrowedField` per selection, placed by the enclosing
- *   field, or by the choice's rule id when it has none. Entries whose selection
+ *   field, or by a rule id when it has none. Entries whose selection
  *   can't be resolved to a string (e.g. numeric selection into a
  *   non-string branch) are omitted — those forms still narrow the
  *   choice shape at parse time but don't qualify for auto-stamp.

@@ -379,7 +379,7 @@ function bareFormOf(wireSet: PolymorphWireSet, wires: PolymorphWires): BareForm 
 	const read = readFormOf(node, { pins: [], residual: [defaultSlot] }, pinnedPropertiesOf(defaultFormOf(node, nodeMap)!), wires);
 	const { given } = read;
 	if (given.shape === 'config') return undefined;
-	const name = methodName(wireSet.parentKey, 'default');
+	const name = methodName(wireSet.parentKey, '$default');
 	const target = given.shape === 'forwarded' ? given.target : undefined;
 	const child = target === undefined ? undefined : seatChildRefs(target, node, wires);
 	return {

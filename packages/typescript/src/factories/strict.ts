@@ -304,7 +304,7 @@ export const numberFloatLeadingPoint$seated: Seat<
 export const objectType$seated: Seat<
 	T.ObjectType.BuildArgs,
 	ReturnType<typeof F.buildObjectType>
-> = K.objectType$default(
+> = K.objectType$$default(
 	F.buildObjectType,
 	F.buildObjectTypeContent,
 	TSKindId.ObjectTypeContent,
@@ -323,7 +323,7 @@ export const formalParametersElementsReceiver$seated: Seat<
 export const interfaceBody$seated: Seat<
 	T.InterfaceBody.BuildArgs,
 	ReturnType<typeof F.buildInterfaceBody>
-> = K.interfaceBody$default(
+> = K.interfaceBody$$default(
 	F.buildInterfaceBody,
 	F.buildObjectTypeContent,
 	TSKindId.ObjectTypeContent,

@@ -448,7 +448,7 @@ export const macroDefinitionBrace$seated: Seat<
 export const rangePatternUpperBounded$seated: Seat<
 	T.RangePatternUpperBounded.LooseArgs,
 	ReturnType<typeof C.coerceToRangePatternUpperBounded>
-> = K.rangePatternUpperBounded$default(C.coerceToRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
+> = K.rangePatternUpperBounded$$default(C.coerceToRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
 
 export const parametersElementsReceiverGroup$seated: Seat<
 	T.ParametersElementsReceiverGroup.LooseArgs,

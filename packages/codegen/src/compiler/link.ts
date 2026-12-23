@@ -2564,6 +2564,7 @@ function unwrapAliasForCheck(rule: Rule<'link'>): Rule<'link'> {
 
 export interface RefinePathResolution {
 	readonly fieldName: string | undefined;
+	readonly ruleId: RuleId | undefined;
 	readonly choice: ChoiceRule<'link'> | EnumRule<'link'>;
 }
 
@@ -2610,7 +2611,7 @@ export function resolveRefinePath(
 			`refine(${kind}) form '${formName}': path '${pathStr}' does not resolve to a choice (got '${cur.type}')`
 		);
 	}
-	return { fieldName, choice: final };
+	return { fieldName, ...final };
 }
 function stepPath(
 	rule: Rule<'link'>,
@@ -2668,11 +2669,12 @@ function stepPath(
 function unwrapToChoice(
 	rule: Rule<'link'>,
 	rules?: Readonly<Record<string, Rule<'link'>>>
-): ChoiceRule<'link'> | EnumRule<'link'> | undefined {
+): Pick<RefinePathResolution, 'choice' | 'ruleId'> | undefined {
 	let cur = rule;
+	let reference: Rule<'link'> | undefined;
 	const visitedSymbols = new Set<string>();
 	for (;;) {
-		if (isChoice(cur)) return cur;
+		if (isChoice(cur)) return { choice: cur, ruleId: (reference ?? cur).id };
 		if (isOptional(cur) || isRepeat(cur) || isRepeat1(cur)) {
 			cur = cur.content;
 			continue;
@@ -2682,6 +2684,7 @@ function unwrapToChoice(
 			visitedSymbols.add(cur.name);
 			const target = rules[cur.name];
 			if (target !== undefined) {
+				reference ??= cur;
 				cur = target;
 				continue;
 			}
@@ -2742,9 +2745,9 @@ export function narrowedFieldLiteralsForForm(
 	const out: NarrowedField[] = [];
 	for (const [pathStr, selection] of Object.entries(form.selections)) {
 		const resolution = resolveRefinePath('<emit>', form.name, pathStr, rule, rules);
-		const { fieldName, choice } = resolution;
-		if (fieldName === undefined && choice.id === undefined) throw new Error(`refine form '${form.name}': the choice at '${pathStr}' has no rule id`);
-		const at = fieldName === undefined ? { choiceId: choice.id! } : { fieldName };
+		const { fieldName, ruleId, choice } = resolution;
+		if (fieldName === undefined && ruleId === undefined) throw new Error(`refine form '${form.name}': the choice at '${pathStr}' has no rule id`);
+		const at = fieldName === undefined ? { ruleId: ruleId! } : { fieldName };
 		const literal = resolveSelectionLiteral(choice, selection);
 		const nodeArms = choice.members.flatMap((member) => nodeArmOf(member) ?? []);
 		if (typeof selection === 'string' && nodeArms.length > 0) {

@@ -406,7 +406,7 @@ export const macroDefinitionBrace$seated: Seat<
 export const rangePatternUpperBounded$seated: Seat<
 	T.RangePatternUpperBounded.BuildArgs,
 	ReturnType<typeof F.buildRangePatternUpperBounded>
-> = K.rangePatternUpperBounded$default(F.buildRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
+> = K.rangePatternUpperBounded$$default(F.buildRangePatternUpperBounded, TSKindId.RangePatternUpperBounded, {});
 
 export const parametersElementsReceiverGroup$seated: Seat<
 	T.ParametersElementsReceiverGroup.BuildArgs,

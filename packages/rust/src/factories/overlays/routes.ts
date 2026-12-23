@@ -1384,7 +1384,7 @@ export const macroDefinitionBrace$macroRules = <
 	};
 };
 
-export const rangePatternUpperBounded$default =
+export const rangePatternUpperBounded$$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);

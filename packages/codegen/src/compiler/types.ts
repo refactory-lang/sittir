@@ -214,7 +214,7 @@ import type { PatchSite, RefineForm } from '../dsl/wire/wire.ts';
 import type { DerivationRecords } from '../dsl/wire/derivation-records.ts';
 export type { RefineForm };
 
-export type NarrowedField = ({ readonly fieldName: string } | { readonly fieldName?: undefined; readonly choiceId: RuleId }) &
+export type NarrowedField = ({ readonly fieldName: string } | { readonly fieldName?: undefined; readonly ruleId: RuleId }) &
 	(
 		| { readonly via: 'literal'; readonly literal: string }
 		| { readonly via: 'arm'; readonly arm: string }

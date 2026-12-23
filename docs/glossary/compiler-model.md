@@ -8212,7 +8212,7 @@ What a form takes, by the slots it leaves: a `config`; the items of its one list
 
 ### `packages/codegen/src/compiler/model/factories.ts::formArgumentsOf`
 
-The arguments of a form that leaves the given slots. It asks `configFactoryShape`, the classification a kind with those slots has, so a form that leaves one slot is called as a kind with that one slot is. A kind that takes options cannot hand on another builder's arguments, since the options would follow them, so there a forwarded slot is a direct value. A form that leaves only a list on a kind that takes options is refused (`form-items-beside-options`): items and options have no typed order there.
+The arguments of a form that leaves the given slots. It asks `configFactoryShape`, the classification a kind with those slots has, so a form that leaves one slot is called as a kind with that one slot is. A kind that takes options cannot hand on another builder's arguments, since the options would follow them, so there a forwarded slot is a direct value. It is one too when the held kind has a config key of the slot's own name: an object with that key could then be either config, and only the held node, or its config with a `$type`, says which. A form that leaves only a list on a kind that takes options is refused (`form-items-beside-options`): items and options have no typed order there.
 
 ### `packages/codegen/src/compiler/model/refine-forms.ts::SlotPin`
 
@@ -8224,7 +8224,7 @@ A form of a kind's builder: its name, the slots it sets (`pins`) and the config 
 
 ### `packages/codegen/src/compiler/model/refine-forms.ts::declaredFormsOf`
 
-The forms a kind declares with `refine()`, with each selection resolved to the slot and the stored value it sets. A choice in a field names its slot by the field; a choice in no field names it by the choice's own rule id, which the slot keeps in `sourceRuleIds`, so such a choice needs no field and the grammar stays as it is. A selection whose slot or value the model does not have is refused as `refine-config-invalid`.
+The forms a kind declares with `refine()`, with each selection resolved to the slot and the stored value it sets. A choice in a field names its slot by the field; a choice in no field names it by the id of the rule that leads to it, which the slot keeps in `sourceRuleIds`, so such a choice needs no field and the grammar stays as it is. A selection whose slot or value the model does not have is refused as `refine-config-invalid`.
 
 ### `packages/codegen/src/compiler/model/refine-forms.ts::defaultFormOf`
 
