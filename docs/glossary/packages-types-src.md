@@ -154,7 +154,15 @@ The type of an engine's `build` for a surface: the builder namespace, its strict
 
 ### `packages/types/src/engine-api.ts::Engine`
 
-A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read`, `create` and `write` file verbs remain unimplemented. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+A language engine: the only value surface of a language. It carries its `EngineIdentity` (descriptor, render module hash, options, trivia facts), and builds, guards (the node guards narrow to this engine's language, by the language a node's engine carries), parses and renders. Its `read` parses a UTF-8 file into a root, and `create` and `write` save a root through the native writer. The engine's `types` member is type-only, mapping each kind to its node type for generic code. Its mode parameter is invariant (`in out`), so an engine built for either mode is not assignable to one built for the strict mode.
+
+### `packages/types/src/engine-api.ts::Engine::read`
+
+Reads and validates a regular UTF-8 file in native code and parses it on the calling thread. The promise resolves to the same root as `parse` of the text, with the same options, or rejects with the read or parse error. Only a parse hook asking for `call.source` needs the complete JavaScript string.
+
+### `packages/types/src/engine-api.ts::NativeLanguageEngine::readSource`
+
+Returns an opaque native input for arena parsing, a way to parse it into an object tree and a way to request the original text for an interceptor. A backend without this capability refuses file reads.
 
 ### `packages/types/src/engine-api.ts::RenderInput`
 

@@ -85,12 +85,19 @@ export declare class SittirEngine {
   get buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
   findAndRead(source: string, pattern: string): string
   /**
+   * Read and validate a file once. An interceptor can ask for its
+   * text after parsing, so only that case retains the snapshot.
+   */
+  readSource(path: string, retain: boolean): object
+  /** The snapshot a parse interceptor explicitly asked to see. */
+  sourceText(source: object): string
+  /**
    * Parse `source` and keep its tree, adopting its style when
    * `options` asks (`NativeParseOptions::adopt_style`). As JSON
    * `{ treeId, errors }`: the id `read` and `disposeTree` take, and
    * its error regions.
    */
-  parse(source: string, options?: NativeParseOptions | undefined | null): string
+  parse(source: string | object, options?: NativeParseOptions | undefined | null): string
   /**
    * Release the engine: it frees its built arena's chunks and
    * detaches every buffer over them (`arenaWords`, `arenaBytes`),
@@ -478,7 +485,7 @@ export type NodeIndex = number
  * r" side record; and its error regions. Refuses an engine in use, a parse that fails,
  * r" and what the read or the arena refuses.
  */
-export declare function parseRecords(engine: object, source: string, options?: NativeParseOptions | undefined | null): string
+export declare function parseRecords(engine: object, source: string | object, options?: NativeParseOptions | undefined | null): string
 
 /**
  * Whether each node `addresses` names (a JSON array of
@@ -500,13 +507,12 @@ export declare function planHolds(addresses: string, plan: string): Array<boolea
 export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | undefined | null): import('@sittir/types').WireNode
 
 /**
- * r" The text of the entry at `entry` of the built arena, a read's
- * r" or a builder's, as one string: V8 decodes its bytes, each
- * r" sequence that is not UTF-8 read as U+FFFD (`boundary::js_string`).
+ * r" The bytes of a built arena entry, optionally limited to a
+ * r" UTF-8 span. Only the requested text crosses to JavaScript.
  * r" Refuses an engine already disposed and an address naming no
  * r" entry the arena holds.
  */
-export declare function readEntryText(engine: object, entry: number): string
+export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null): string
 
 /**
  * r" The bytes of the unit the key `node` names, a site of a

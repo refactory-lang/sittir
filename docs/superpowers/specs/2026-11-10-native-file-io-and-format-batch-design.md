@@ -32,7 +32,7 @@ Status: approved by the maintainer (2026-11-10). Plan: `docs/superpowers/plans/2
 Earlier rulings this design keeps:
 - optimizations may be arena-only;
 - a parsed tree's source bytes and strings never cross to JavaScript in bulk;
-- no getters, setters or `defineProperty`;
+- no getters, setters or `defineProperty` on file operations or nodes. A file parse interceptor has one lazy property, `call.source`, to preserve its string contract without an eager copy.
 - explicit release is the contract;
 - tree-sitter's parser and tree never outlive the `parse` call in arena storage.
 
@@ -65,7 +65,8 @@ Earlier rulings this design keeps:
 
 - **`engine.read(path)`** reads and parses the file natively, so the source never enters JavaScript. It returns the root, as `parse` does.
   - A file that can't be read or isn't valid UTF-8 rejects, naming the path and the cause.
-  - When a `parse` interceptor is registered, the interceptor's `call.source` needs the text. In that case only, `read` loads the source into JavaScript for it.
+  - Validate a regular file once, before calling the interceptor. Parsing and inspection see the same bytes even if the file changes during the hook. Only reading `call.source` makes the complete JavaScript string, once per call.
+  - File access and parsing run synchronously on the calling thread. The promise carries the root or rejection. Batch scheduling remains a separate concern.
 - **`engine.write(path, root)`** returns a `Pending`.
   - Committing renders the root natively and writes it through the one native writer.
   - Commit semantics are unchanged: awaiting it commits once, `await using` commits at the end of the scope, and one that is neither awaited nor disposed writes nothing.
@@ -110,6 +111,22 @@ A test lists every napi function that takes or returns a string, a JSON string, 
 - an error message.
 
 A string crossing with no listed reason fails. A listed one that no longer exists fails too, asking for its entry to be removed. The list only shrinks.
+
+### Text ownership at the native boundary (2026-12-22)
+
+Use the same rules for both storage modes and both Node and Bun. A path selects input and output. It confers no identity on a root, declaration or project.
+
+| Operation | What crosses | Who owns the bytes |
+| --- | --- | --- |
+| `parse(source)` | The supplied string | JavaScript already has the string. The parser sees UTF-8. |
+| `read(path)` | Path in, opaque snapshot handle, then the usual parse metadata | Rust validates and holds UTF-8. An ordinary parse consumes the snapshot. An interceptor can retain the snapshot to inspect it after `next()`. |
+| `$text()` on a file-backed leaf | Only the requested string | Rust bounds-checks byte offsets and character boundaries. No borrowed arena memory backs the returned string. |
+| `write`, `create` and root save | Path and write result | The native writer consumes the render unless a hook or diff explicitly requests text. |
+| `toString()`, `$render()` and other requested output | A JavaScript string | A completed, independently owned allocation can pass to the runtime. Borrowed text always copies. |
+
+A final owned ASCII buffer of at least 4 KiB is eligible for Node-API's external Latin-1 string operation. This is an initial implementation threshold, not an API guarantee. UTF-8 coincides with Latin-1 only for ASCII. Decode other output as UTF-8 and copy short strings. A host can copy immediately, retain the buffer until collection, or refuse external storage. In the first two cases the host calls the finalizer exactly once. On refusal the caller retains ownership and copies. The finalizer owns only the output allocation and can run after the engine has been disposed. It never needs a live engine, tree, TextRef, or arena. A substring retained by the runtime can therefore keep at most that output allocation alive.
+
+This contract also applies when the storage behind a TextRef changes. A reader asks for a byte span while the entry is live. It never exports a shared source buffer. The public file API needs no runtime-specific types.
 
 ### What still crosses, by design
 
@@ -174,7 +191,7 @@ What it guarantees:
 2. The batch refuses object storage and engines with interceptors.
 3. A refused file is a result, not a failure of the whole batch.
 4. `Interceptor.file` receives `{ path, verb, diff() }`.
-5. `read(path)` loads the source into JavaScript only when a `parse` interceptor is registered.
+5. `read(path)` materializes a whole source in JavaScript only when a parse interceptor reads `call.source` or the caller explicitly asks for all the text. A leaf requests only its span.
 6. `$save` exists only on nodes of the grammar's root kind.
 7. `parse` returns an object, query plans go by handle, and a guard lists every remaining crossing.
 8. `Project` is out of scope.

@@ -27,16 +27,16 @@
 - **Arena Task 6** (the arena tree drop, prototype) changes what `parse` answers in arena storage. The tree lives only inside the read call, and only the nodes and the source text outlive it. There's no held-parse slot, held table or per-tree count (the arena spec's Tree lifetime section). Tasks 2 and 5 take `parse`, `parseTree` and the parse result as that task leaves them.
 - **Reference:** `origin/probe/threading` (`parse_render_batch`, `packages/tools/src/profile/threading/pipeline.ts`), and the oxc reference harness in `scripts/ci/paired-refs/reference/` on `origin/bench/oxc-reference`.
 
-**Executor:** sittir-engine-api for Tasks 1–8, sittir-prototype for Task 9 (the maintainer, 2026-11-10). **Reviewer:** sittir-brainstorm, at the end of every task.
+**Executor:** sittir-engine-api for Tasks 1–8, sittir-prototype for Task 9 (the maintainer, 2026-11-10). **Reviewer:** sittir-brainstorm, at the end of every task. The native text I/O branch carries Task 5 and its output ownership checks independently.
 
 **Base and order:**
 - Each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the maintainer's word.
-- Order: Tasks 1, 3, 4, 6, then Tasks 2, 5, 7 once the arena tree drop has merged, then 8, then 9. Tasks 2, 5 and 7 build on the drop rather than the drop riding on them.
+- Order: Tasks 1, 3, 4, 6, then Tasks 2, 5, 7 once the arena tree drop has merged, then 8, then 9. The arena tree drop is in place. Task 5 can land independently of Task 2 because both native inputs use the same parse metadata. Task 2 will change that result for both inputs together.
 - A task holds while an arena PR touching the same functions is open, and whichever lands second merges master in.
 
 ## Global Constraints
 
-- **No text in JavaScript on a file path.** `read` (with no parse interceptor), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
+- **No text in JavaScript on a file path.** `read` (unless a parse interceptor requests `call.source`), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
 - **One writer.** Every file write goes through `sittir-core::file_io::write_file`. No `writeFileSync` and no `std::fs::write` remain on a runtime write path. Codegen's `util/write-file-atomic.ts` writes generated outputs and is not a runtime path.
 - **The writer writes in place** (the maintainer, 2026-11-10: "In place, restore on error"). It never replaces the file, so every kind of metadata survives. It uses no scratch file, hard link or rename, and calls no `sync_data` or `sync_all`. A create whose write fails partway leaves the partial file and says so; nothing is removed by path (the maintainer, 2026-11-11).
 - **A parsed tree's source bytes and strings never cross to JavaScript in bulk.**
@@ -47,7 +47,7 @@
 - **No napi or V8 call runs off the JavaScript thread.** The batch's threads run Rust only. They never touch `LIVE_TREES` or an engine's held-parse table.
 - **Tree-sitter's parser and tree never outlive the `parse` call in arena storage.** At most one parse is live per batch thread.
 - **Byte identity.** The batch's output equals a one-thread run, and equals `engine.write` of each file on its own. Renders stay byte-identical and records word-identical in both storages after every task.
-- **No getters, setters or `defineProperty`.** `Pending.path` is a plain property.
+- **Keep `Pending.path` and nodes free of new accessors.** Only the parse hook’s `call.source` for a file is lazy so its existing string field can be read without forcing every hook to copy the file.
 - **Generated outputs are regenerated, never edited:** `packages/<grammar>/native/index.{d.ts,cjs}`, `src/backend.ts`, `src/api.ts`, `src/descriptor.ts`, `src/wrap.ts`, `src/types.ts` and the factories. Use `pnpm run regen:all`.
 - **Comments:** hand-written TypeScript in `packages/{codegen,common,tools,types}/src` carries none. Rust comments state live constraints. Neither names a spec, plan, PR or task.
 - **JSDoc:** each new or changed public declaration reachable through the engine carries its usage contract in source: `Pending`, `FileWrite`, `SavesFile`, `read`, `write`, `create`, `applyStyle`, `checkStyle`, `isSourcePath`, `SourcePath`, `StyleResult`, `StyleRefusal` and the `threads` option.
@@ -246,38 +246,19 @@ it('only the root kind has $save')        // child.$save === undefined
 - [x] **Step 4:** Run `pnpm run regen:all`, then the tests and `type-check:tests`. Expected: PASS.
 - [x] **Step 5:** Run the three-way verification, then commit (pathspec, generated outputs included). Message: `feat(codegen): a root saves itself through engine.write`.
 
-### Task 5: `engine.read(path)` (after the arena tree drop)
+### Task 5: Native file input and owned string output
 
-**Files:**
-- Modify: `napi_engine.rs` (`SittirEngine::parse_file(path) -> NativeParseResult`, answering as `parse` does; and `read_source(path) -> String`)
-- Modify: `engine.ts` (`NativeEngineLike.parseFile`, `readSource`, and `parseFileTree`, which is `treeFromParse(engine.parseFile(path))`)
-- Modify: `create-engine.ts` (`read`; `unimplementedVerb` goes)
-- Test: `packages/common/tests/file-read.test.ts`
+**Status (2026-12-22)** — `codex/native-text-io`, based on `721667feff80`. Implemented and checked on all eight grammars. Full workspace CI and review remain open.
 
-**Interfaces:**
-- Consumes: `file_io::read_source` (Task 1) and `treeFromParse` (Task 2).
-- Produces: `engine.read(path, options?) -> Promise<root>`, the same root and `$errors` as `parse` of the file's text.
+**Scope.** Preserve `engine.parse(string, options)`, `engine.read(path, options)` and the string-valued interceptor field. An opaque native snapshot lets the two storage modes share the same UTF-8 reader and parser without adding a second parser per storage mode. The file reader and optional text accessor are methods of `SittirEngine`, so the list of module-level functions stays unchanged. Parse metadata uses the current format until Task 2.
 
-- [ ] **Step 1: Write the failing tests,** in both storages:
-
-```ts
-it('reads a file to the root parse gives')        // (await engine.read(p)).toString() === engine.parse(text).toString(); $errors equal
-it('rejects an unreadable path, naming it')       // rejects /missing\.rs/
-it('rejects a file that is not UTF-8, naming it') // with no interceptor, and with a parse interceptor: both reject /not valid UTF-8/ and name p
-it('gives a parse interceptor the source')        // intercept: [{ parse(call, next) { seen = call.source; return next(); } }]; seen === text
-it("a read that throws holds nothing")            // errors: 'throw' on a source with errors rejects ParseErrors, and arena storage holds nothing more than before, by the arena tree drop's test-only accounting
-it('rejects a path that is not a regular file without blocking') // a directory, and on unix a FIFO with no writer: rejects /not a regular file/ and names p, within a timeout, on both routes
-```
-
-`file_io::read_source` reads with `fs::read` as Task 1 shipped it, so a FIFO blocks it. Before this task exposes it, it refuses a path whose metadata isn't a regular file before opening it, as `write_file` does, with its own Rust test beside `a_path_that_is_not_a_regular_file_is_refused`.
-
-- [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3: Implement.**
-  - With no parse interceptor, `read` calls `parseFile`, so the source stays native.
-  - With one, it calls `readSource(path)` and runs `parse`'s own path with that text. Both routes validate through `read_source`, so there's one refusal.
-  - The read is synchronous on the JavaScript thread. Its result comes back as a settled promise, and a refusal rejects it.
-- [ ] **Step 4:** Regenerate, add `readSource` to `ADDON_FUNCTIONS`, and run the tests. Expected: PASS.
-- [ ] **Step 5:** Run the three-way verification, then commit (pathspec). Message: `feat(common): read parses a file natively`.
+- [x] Reproduce the unimplemented read on both storages in `packages/common/tests/file-read.test.ts`. Cover malformed bytes, missing paths, non-files, diagnostics, disposal and source replacement during a hook.
+- [x] Refuse non-regular paths before opening them in `file_io::read_source`. Include a FIFO without a writer and a symlink to it in the Rust tests.
+- [x] In `napi_engine.rs` accept a string or a validated snapshot in both parsers. Consume ordinary snapshots immediately. Retain one for a parse hook, which can request the original text even after parsing. In `create-engine.ts` share the parse path, hook order, options and root wrapping. Release failed reads on `errors: 'throw'`.
+- [x] In `built-arena.ts` and `engine.ts`, send file-backed byte spans to `readEntryText`. Test the precise byte range, no whole-source request during save, non-BMP characters, and malformed spans. Keep the existing JavaScript string cache for caller-supplied input.
+- [x] In `boundary.rs` and `output_string.rs` allow an independent final ASCII allocation of at least 4 KiB to outlive the call. Test immediate copy, deferred finalization, refusal, UTF-8, CRLF and strings held beyond engine disposal. Keep borrowed spans on the copy path.
+- [x] Regenerate all eight native declarations with the native build script. Compare read, render and write with string parsing in each storage mode. Confirm exact bytes after read, edit, save and reread on Node, Bun and a compiled Bun consumer.
+- [ ] Confirm the full suite and the normal release-profile validation gate in CI. The local comparison uses development binaries. One core test requires Unix socket creation, which this environment denies on the baseline as well.
 
 ### Task 6: Query plans by handle, and walks in numbers
 
@@ -337,8 +318,8 @@ it.each(GRAMMARS)('%s crosses strings and buffers only where CROSSINGS says', (g
 });
 const CROSSINGS = {
 	render: 'requested text', renderRecord: 'requested text', renderBuilt: 'requested text', renderBuiltLeaf: 'requested text',
-	text: 'requested text', readSource: 'requested text',
-	'SittirEngine.parse': 'caller input', 'SittirEngine.parseFile': 'caller input', writeText: 'caller input',
+	text: 'requested text', readEntryText: 'requested text', 'SittirEngine.sourceText': 'requested text',
+	'SittirEngine.parse': 'caller input', 'SittirEngine.readSource': 'caller input', writeText: 'caller input',
 	renderToFile: 'caller input', renderRecordToFile: 'caller input', renderBuiltToFile: 'caller input', renderBuiltLeafToFile: 'caller input',
 	builtWords: 'built buffers', builtBytes: 'built buffers',
 	chunk: 'record words'
