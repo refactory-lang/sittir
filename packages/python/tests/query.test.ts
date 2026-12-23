@@ -210,6 +210,17 @@ describe('where', () => {
 		expect(children.map((fn) => firstLine(SOURCE, fn))).toEqual(['def a(x):', 'def e():']);
 	});
 
+	it('reads a variable of its callback again at each call, on a walk and on a slot view', () => {
+		type Named = { where(condition: (slots: { readonly name: { eq(text: string): never } }) => never): Iterable<unknown> };
+		const views = [descendants().ofType(K.FunctionDefinition), root.$query().statements] as unknown as readonly Named[];
+		let wanted = 'a';
+		const named = (slots: { readonly name: { eq(text: string): never } }): never => slots.name.eq(wanted);
+		const found = (): readonly string[][] => views.map((view) => [...view.where(named)].map((node) => firstLine(SOURCE, node)));
+		expect(found()).toEqual([['def a(x):'], ['def a(x):']]);
+		wanted = 'e';
+		expect(found()).toEqual([['def e():'], ['def e():']]);
+	});
+
 	it('an index-free filter gives the same items before or after ofType and where', () => {
 		const keep = (fn: { name(): unknown }) => textOf(SOURCE, fn.name()) !== 'e';
 		const before = Array.from(

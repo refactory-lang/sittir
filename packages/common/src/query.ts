@@ -241,10 +241,11 @@ type Source =
 	| { readonly from: NodeAddress; readonly depth: number | undefined };
 
 type Where = (slots: Recorder<unknown>) => Cond;
+type PlanFor = (kind: number) => QueryPlan;
 
 type Step =
 	| { readonly op: 'ofKinds'; readonly kinds: ReadonlySet<number> }
-	| { readonly op: 'where'; readonly condition: Where }
+	| { readonly op: 'where'; readonly planFor: PlanFor }
 	| { readonly op: 'slice'; readonly start: number; readonly end: number | undefined }
 	| { readonly op: 'filter'; readonly fn: (node: unknown, index: number) => unknown }
 	| { readonly op: 'map'; readonly fn: (node: unknown, index: number) => unknown }
@@ -344,9 +345,15 @@ function portablePathArgument(value: unknown): string | undefined {
 
 function whereStep(context: Context, steps: readonly Step[], condition: Where): Step {
 	const kinds = knownKinds(context, steps);
+	const plans = new Map<number, QueryPlan>();
+	const planFor: PlanFor = (kind) => {
+		const plan = plans.get(kind) ?? planOf(condition(recorder(context, kind)));
+		plans.set(kind, plan);
+		return plan;
+	};
 	if (kinds === undefined) planOf(condition(recorder(context, undefined)));
-	else for (const kind of kinds) compileFor(context, condition, kind);
-	return { op: 'where', condition };
+	else for (const kind of kinds) planFor(kind);
+	return { op: 'where', planFor };
 }
 
 function* run(context: Context, source: Source, steps: readonly Step[]): Iterable<unknown> {
@@ -387,7 +394,7 @@ function pushdown(
 			kinds = narrowed(kinds, step.kinds);
 			if (kinds.size === 0) return 'none';
 		} else if (step.op === 'where') {
-			const plan = kinds === undefined ? undefined : sharedPlan(context, step.condition, kinds);
+			const plan = kinds === undefined ? undefined : sharedPlan(step.planFor, kinds);
 			if (plan === undefined) break;
 			plans.push(plan);
 		} else break;
@@ -587,7 +594,7 @@ function declarativeStep(
 		case 'ofKinds':
 			return mapBatches(batches, (batch) => batch.filter((entry) => entry.kind !== undefined && step.kinds.has(entry.kind)));
 		case 'where':
-			return mapBatches(batches, (batch) => whereHolds(batch, step.condition, context));
+			return mapBatches(batches, (batch) => whereHolds(batch, step.planFor, context));
 		case 'slice':
 			return sliceBatches(batches, step.start, step.end);
 	}
@@ -622,7 +629,7 @@ function* sliceBatches(
 	}
 }
 
-function whereHolds(batch: readonly Entry[], condition: Where, context: Context): readonly Entry[] {
+function whereHolds(batch: readonly Entry[], planFor: PlanFor, context: Context): readonly Entry[] {
 	const groups: { readonly kind: number; readonly read: ReadIdentity | undefined; readonly entries: Entry[] }[] = [];
 	for (const entry of batch) {
 		const { kind } = entry;
@@ -637,7 +644,7 @@ function whereHolds(batch: readonly Entry[], condition: Where, context: Context)
 	for (const { kind, read, entries } of groups) {
 		const holds = context.query.planHolds(
 			entries.map((entry) => entry.address!),
-			compileFor(context, condition, kind),
+			planFor(kind),
 			read
 		);
 		entries.forEach((entry, index) => holds[index] && kept.add(entry));
@@ -652,7 +659,7 @@ function applyStep(step: Step, items: Iterable<unknown>, context: Context): Iter
 		case 'ofKinds':
 			return filterItems(items, (item) => context.hooks.kindTest(item, step.kinds));
 		case 'where':
-			return filterItems(items, (item) => whereHolds([entryOfItem(item)], step.condition, context).length > 0);
+			return filterItems(items, (item) => whereHolds([entryOfItem(item)], step.planFor, context).length > 0);
 		case 'filter':
 			return filterItems(items, step.fn);
 		case 'map':
@@ -705,21 +712,8 @@ function knownKinds(context: Context, steps: readonly Step[]): ReadonlySet<numbe
 	return kinds;
 }
 
-const compiled = new WeakMap<QuerySlots, WeakMap<Where, Map<number, QueryPlan>>>();
-
-function compileFor(context: Context, condition: Where, kind: number): QueryPlan {
-	const slots = context.hooks.querySlots;
-	let byCondition = compiled.get(slots);
-	if (byCondition === undefined) compiled.set(slots, (byCondition = new WeakMap()));
-	let byKind = byCondition.get(condition);
-	if (byKind === undefined) byCondition.set(condition, (byKind = new Map()));
-	let plan = byKind.get(kind);
-	if (plan === undefined) byKind.set(kind, (plan = planOf(condition(recorder(context, kind)))));
-	return plan;
-}
-
-function sharedPlan(context: Context, condition: Where, kinds: ReadonlySet<number>): QueryPlan | undefined {
-	const merged = mergedAt([...kinds].map((kind) => compileFor(context, condition, kind)), undefined);
+function sharedPlan(planFor: PlanFor, kinds: ReadonlySet<number>): QueryPlan | undefined {
+	const merged = mergedAt([...kinds].map(planFor), undefined);
 	return merged === CONFLICT ? undefined : (merged as QueryPlan | undefined);
 }
 

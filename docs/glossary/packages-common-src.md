@@ -246,7 +246,7 @@ The kinds a node can have after one more `ofKinds` step: the step's set for the 
 
 ### `packages/common/src/query.ts::whereStep`
 
-The `where` step. Compiles the condition when the step is added, so a malformed condition fails at the call: for each kind the earlier `ofKinds` steps allow when they are known, otherwise once against a recorder with no kind.
+The `where` step: the plan its callback records for each kind, kept with the step. The callback runs when the step is added, so a malformed condition fails at the call and a variable the callback reads has the value of that moment: for each kind the earlier `ofKinds` steps allow when they are known, otherwise once against a recorder with no kind, and then for each kind the first time the view meets a node of it. It runs against that kind's recorder, so each slot it reads compiles to that kind's number for the slot, keyed by the kind, and a kind lacking a slot the callback reads is refused there. A view run many times records nothing again. Another `where` call with the same callback does, since what the callback reads may have changed.
 
 ### `packages/common/src/query.ts::run`
 
@@ -310,15 +310,11 @@ The `at` terminal. A non-negative index stops at that item; a negative one must 
 
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the condition is compiled for each kind (`compileFor`) and evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
-
-### `packages/common/src/query.ts::compileFor`
-
-The plan a `where` callback records for elements of one kind, cached per immutable `querySlots` table, callback and kind. The callback runs against that kind's recorder, so each slot it reads compiles to that kind's number for the slot, keyed by the kind; a kind lacking a slot the callback reads is refused there. Contexts sharing a table share plans, while equal numeric kind ids in different grammars never reuse each other's numbers or validation.
+Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::sharedPlan`
 
-The one plan a `where` pushes down with a walk over several kinds: each kind's plan (`compileFor`) merged (`mergedAt`), or `undefined` when the kinds' plans differ in more than their slot numbers, and each batch then runs per kind.
+The one plan a `where` pushes down with a walk over several kinds: each kind's plan (`whereStep`) merged (`mergedAt`), or `undefined` when the kinds' plans differ in more than their slot numbers, and each batch then runs per kind.
 
 ### `packages/common/src/query.ts::mergedAt`
 
