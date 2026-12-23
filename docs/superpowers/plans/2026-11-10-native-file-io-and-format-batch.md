@@ -32,11 +32,11 @@
 **Base and order:**
 - Each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the maintainer's word.
 - Order: Tasks 1, 3, 4, 6, then Tasks 2, 5, 7 once the arena tree drop has merged, then 8, then 9. Tasks 2, 5 and 7 build on the drop rather than the drop riding on them.
-- A task holds while an arena PR touching the same functions is open, and whichever lands second merges master in.
+- A task holds while an arena PR touching the same functions is open, and whichever lands second merges master in. Task 5 lands before the TextRef switch, which merges master after it (the maintainer, 2026-12-22).
 
 ## Global Constraints
 
-- **No text in JavaScript on a file path.** `read` (with no parse interceptor), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
+- **No text in JavaScript on a file path.** `read` (unless a parse interceptor calls `source()`), `write`, `create`, `$save`, `Rendered.save`, `applyStyle` and `checkStyle` carry no source or rendered text through JavaScript. Text crosses only for `toString()`, `$render()`, `print()`, `$text()`, `diff()`, trivia sides, `parse(source)` and an interceptor's request.
 - **One writer.** Every file write goes through `sittir-core::file_io::write_file`. No `writeFileSync` and no `std::fs::write` remain on a runtime write path. Codegen's `util/write-file-atomic.ts` writes generated outputs and is not a runtime path.
 - **The writer writes in place** (the maintainer, 2026-11-10: "In place, restore on error"). It never replaces the file, so every kind of metadata survives. It uses no scratch file, hard link or rename, and calls no `sync_data` or `sync_all`. A create whose write fails partway leaves the partial file and says so; nothing is removed by path (the maintainer, 2026-11-11).
 - **A parsed tree's source bytes and strings never cross to JavaScript in bulk.**
@@ -256,7 +256,7 @@ it('only the root kind has $save')        // child.$save === undefined
 
 **Interfaces:**
 - Consumes: `file_io::read_source` (Task 1) and `treeFromParse` (Task 2).
-- Produces: `engine.read(path, options?) -> Promise<root>`, the same root and `$errors` as `parse` of the file's text.
+- Produces: `engine.read(path, options?) -> Promise<root>`, the same root and `$errors` as `parse` of the file's text; and `Interceptor.parse?(call: { source(): string }, next)`, for `parse` and `read` alike (the maintainer, 2026-12-22).
 
 - [ ] **Step 1: Write the failing tests,** in both storages:
 
@@ -264,7 +264,8 @@ it('only the root kind has $save')        // child.$save === undefined
 it('reads a file to the root parse gives')        // (await engine.read(p)).toString() === engine.parse(text).toString(); $errors equal
 it('rejects an unreadable path, naming it')       // rejects /missing\.rs/
 it('rejects a file that is not UTF-8, naming it') // with no interceptor, and with a parse interceptor: both reject /not valid UTF-8/ and name p
-it('gives a parse interceptor the source')        // intercept: [{ parse(call, next) { seen = call.source; return next(); } }]; seen === text
+it('gives a parse interceptor the source')        // intercept: [{ parse(call, next) { seen = call.source(); return next(); } }]; seen === text, for read and for parse
+it('loads no source for an interceptor that does not ask') // parse: (call, next) => next(): the whole text never crosses
 it("a read that throws holds nothing")            // errors: 'throw' on a source with errors rejects ParseErrors, and arena storage holds nothing more than before, by the arena tree drop's test-only accounting
 it('rejects a path that is not a regular file without blocking') // a directory, and on unix a FIFO with no writer: rejects /not a regular file/ and names p, within a timeout, on both routes
 ```
@@ -274,7 +275,7 @@ it('rejects a path that is not a regular file without blocking') // a directory,
 - [ ] **Step 2:** Run them. Expected: FAIL.
 - [ ] **Step 3: Implement.**
   - With no parse interceptor, `read` calls `parseFile`, so the source stays native.
-  - With one, it calls `readSource(path)` and runs `parse`'s own path with that text. Both routes validate through `read_source`, so there's one refusal.
+  - With one, the file is still read once and parsed natively. `call.source()` loads the text of that same read on its first call and keeps it. Both routes validate through `read_source`, so there's one refusal.
   - The read is synchronous on the JavaScript thread. Its result comes back as a settled promise, and a refusal rejects it.
 - [ ] **Step 4:** Regenerate, add `readSource` to `ADDON_FUNCTIONS`, and run the tests. Expected: PASS.
 - [ ] **Step 5:** Run the three-way verification, then commit (pathspec). Message: `feat(common): read parses a file natively`.

@@ -1,20 +1,8 @@
 import { stripTypeScriptTypes } from 'node:module';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
-import { emitThroughPin } from '../pinned/__tests__/support.ts';
-import { join } from 'node:path';
 import { beforeAll, describe as suite, expect, it } from 'vitest';
-import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
-import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { computeNodeSCC } from '../../compiler/scc.ts';
-import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
-import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
-import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
-import { stampStaticSpacing } from '../templates.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { emitAll, type EmitAllResult } from '../emit.ts';
-import { printTypesInput } from '../types.ts';
-import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
-import { REPO_ROOT } from '../../grammars.ts';
+import { emitted, typeProbe } from '../../__tests__/helpers/emitted-package.ts';
+import type { EmitAllResult } from '../emit.ts';
 import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
 
 const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
@@ -141,39 +129,6 @@ const transparentChain = {
 	],
 	options: "options: { inner: { 'inner_comma:': preference('blank') } }"
 };
-
-async function emitted(grammar: { rules: readonly string[]; options: string }): Promise<{ factories: string; loose: string; pkg: EmitAllResult }> {
-	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: grammar.rules.join(', ') }, grammar.options);
-	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
-	nodeMap.scc = computeNodeSCC(nodeMap);
-	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
-	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
-	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
-	const pkg = emitAll({ grammar: 'demo', nodeMap, generatedIdTables, joins: NO_JOINS, options: raw.options, renderAs: raw.renderAs, triviaKinds: [] });
-	return { factories: pkg.factories, loose: pkg.from, pkg };
-}
-
-const flatSpecifiers = (text: string): string => text.replace(/from '(?:\.\.?\/)+([^']+)\.js'/g, "from './$1.ts'");
-
-async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDiagnostic[]> {
-	return probeDiagnostics(
-		{
-			extends: join(REPO_ROOT, 'tsconfig.json'),
-			sources: {
-				'types.ts': flatSpecifiers(printTypesInput(pkg.types)),
-				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
-				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
-				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
-				'factories.ts': flatSpecifiers(pkg.factories),
-				'from.ts': flatSpecifiers(pkg.from),
-				'raw.ts': flatSpecifiers(pkg.factories),
-				'probe.ts': probe
-			}
-		},
-		REPO_ROOT
-	);
-}
 
 function emittedFunction(text: string, name: string): string {
 	const start = text.indexOf(`export function ${name}(`);

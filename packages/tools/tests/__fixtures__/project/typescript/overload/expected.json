@@ -1,0 +1,19 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.ts",
+			"sites": [
+				{ "label": "format, declared for a string", "text": "format", "at": [9, 15], "declares": "format" },
+				{ "label": "value, a string", "text": "value", "at": [16, 21], "declares": "value, a string" },
+				{ "label": "format, declared for a number", "text": "format", "at": [49, 55], "declares": "format" },
+				{ "label": "value, a number", "text": "value", "at": [56, 61], "declares": "value, a number" },
+				{ "label": "format, implemented", "text": "format", "at": [89, 95], "declares": "format" },
+				{ "label": "value, implemented", "text": "value", "at": [96, 101], "declares": "value, implemented" },
+				{ "label": "value, read", "text": "value", "at": [142, 147], "uses": "value, implemented" },
+				{ "label": "format, called with a string", "text": "format", "at": [155, 161], "uses": "format" },
+				{ "label": "format, called with a number", "text": "format", "at": [168, 174], "uses": "format" }
+			]
+		}
+	]
+}

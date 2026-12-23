@@ -381,6 +381,9 @@ type expression_unary_not$Slots = {
 type expression_yield$Slots = {
 	readonly expression: expression_yield$274_expression$Item;
 };
+type file$Slots = {
+	readonly statements: file$176_statements$Item;
+};
 type identifier_qualified$262$Slots = {
 	readonly qualifier: identifier_qualified$262_qualifier$Item;
 };
@@ -91277,6 +91280,1328 @@ const expression_yield$274_expression = (value: expression_yield$Slots['expressi
 			return unbuilt('expression.yield.expression', value);
 	}
 };
+type file$176_shebang$Item = string;
+const file$176_shebang = (value: file$176_shebang$Item) => {
+	if (typeof value === 'string') {
+		return b.shebang(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('file.shebang', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		return unseated('file.shebang', value);
+	}
+	throw new Error('file.shebang takes no structure');
+};
+type file$176_statements$Item =
+	| '()'
+	| ';'
+	| 'false'
+	| 'self'
+	| 'true'
+	| Text<RustMap, 'expression.unit'>
+	| Text<RustMap, 'identifier'>
+	| Text<RustMap, 'identifier.receiver'>
+	| Text<RustMap, 'literal.character'>
+	| Text<RustMap, 'literal.number.float'>
+	| Text<RustMap, 'statement.empty'>
+	| false
+	| number
+	| true
+	| BuildInput<RustMap, 'attribute'>
+	| RustMap['nodes']['attribute']
+	| ArmInput<BuildInput<RustMap, 'declaration.constant'>, declaration_constant$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
+	| RustMap['nodes']['declaration.constant']
+	| BuildInput<RustMap, 'declaration.constant.private'>
+	| TailInput<RustMap, 'declaration.constant.private', 'constant.private'>
+	| RustMap['nodes']['declaration.constant.private']
+	| BuildInput<RustMap, 'declaration.constant.public'>
+	| TailInput<RustMap, 'declaration.constant.public', 'constant.public'>
+	| RustMap['nodes']['declaration.constant.public']
+	| BuildInput<RustMap, 'declaration.constant.public.internal'>
+	| TailInput<RustMap, 'declaration.constant.public.internal', 'constant.public.internal'>
+	| RustMap['nodes']['declaration.constant.public.internal']
+	| BuildInput<RustMap, 'declaration.constant.public.parent'>
+	| TailInput<RustMap, 'declaration.constant.public.parent', 'constant.public.parent'>
+	| RustMap['nodes']['declaration.constant.public.parent']
+	| BuildInput<RustMap, 'declaration.constant.public.restricted'>
+	| TailInput<RustMap, 'declaration.constant.public.restricted', 'constant.public.restricted'>
+	| RustMap['nodes']['declaration.constant.public.restricted']
+	| BuildInput<RustMap, 'declaration.extension'>
+	| TailInput<RustMap, 'declaration.extension', 'extension'>
+	| RustMap['nodes']['declaration.extension']
+	| BuildInput<RustMap, 'declaration.extension.conformance'>
+	| TailInput<RustMap, 'declaration.extension.conformance', 'conformance'>
+	| RustMap['nodes']['declaration.extension.conformance']
+	| BuildInput<RustMap, 'declaration.function'>
+	| TailInput<RustMap, 'declaration.function', 'function'>
+	| RustMap['nodes']['declaration.function']
+	| BuildInput<RustMap, 'declaration.function.private'>
+	| TailInput<RustMap, 'declaration.function.private', 'function.private'>
+	| RustMap['nodes']['declaration.function.private']
+	| BuildInput<RustMap, 'declaration.function.public'>
+	| TailInput<RustMap, 'declaration.function.public', 'function.public'>
+	| RustMap['nodes']['declaration.function.public']
+	| BuildInput<RustMap, 'declaration.function.public.internal'>
+	| TailInput<RustMap, 'declaration.function.public.internal', 'function.public.internal'>
+	| RustMap['nodes']['declaration.function.public.internal']
+	| BuildInput<RustMap, 'declaration.function.public.parent'>
+	| TailInput<RustMap, 'declaration.function.public.parent', 'function.public.parent'>
+	| RustMap['nodes']['declaration.function.public.parent']
+	| BuildInput<RustMap, 'declaration.function.public.restricted'>
+	| TailInput<RustMap, 'declaration.function.public.restricted', 'function.public.restricted'>
+	| RustMap['nodes']['declaration.function.public.restricted']
+	| BuildInput<RustMap, 'declaration.function.signature'>
+	| TailInput<RustMap, 'declaration.function.signature', 'signature'>
+	| RustMap['nodes']['declaration.function.signature']
+	| BuildInput<RustMap, 'declaration.function.signature.private'>
+	| TailInput<RustMap, 'declaration.function.signature.private', 'signature.private'>
+	| RustMap['nodes']['declaration.function.signature.private']
+	| BuildInput<RustMap, 'declaration.function.signature.public'>
+	| TailInput<RustMap, 'declaration.function.signature.public', 'signature.public'>
+	| RustMap['nodes']['declaration.function.signature.public']
+	| BuildInput<RustMap, 'declaration.function.signature.public.internal'>
+	| TailInput<RustMap, 'declaration.function.signature.public.internal', 'signature.public.internal'>
+	| RustMap['nodes']['declaration.function.signature.public.internal']
+	| BuildInput<RustMap, 'declaration.function.signature.public.parent'>
+	| TailInput<RustMap, 'declaration.function.signature.public.parent', 'signature.public.parent'>
+	| RustMap['nodes']['declaration.function.signature.public.parent']
+	| BuildInput<RustMap, 'declaration.function.signature.public.restricted'>
+	| TailInput<RustMap, 'declaration.function.signature.public.restricted', 'signature.public.restricted'>
+	| RustMap['nodes']['declaration.function.signature.public.restricted']
+	| BuildInput<RustMap, 'declaration.macro.brace'>
+	| TailInput<RustMap, 'declaration.macro.brace', 'brace'>
+	| RustMap['nodes']['declaration.macro.brace']
+	| BuildInput<RustMap, 'declaration.macro.bracket'>
+	| TailInput<RustMap, 'declaration.macro.bracket', 'bracket'>
+	| RustMap['nodes']['declaration.macro.bracket']
+	| BuildInput<RustMap, 'declaration.macro.paren'>
+	| TailInput<RustMap, 'declaration.macro.paren', 'paren'>
+	| RustMap['nodes']['declaration.macro.paren']
+	| ArmInput<BuildInput<RustMap, 'declaration.module'>, declaration_module$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
+	| RustMap['nodes']['declaration.module']
+	| ArmInput<BuildInput<RustMap, 'declaration.module.foreign'>, declaration_module_foreign$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
+	| RustMap['nodes']['declaration.module.foreign']
+	| BuildInput<RustMap, 'declaration.module.private'>
+	| TailInput<RustMap, 'declaration.module.private', 'module.private'>
+	| RustMap['nodes']['declaration.module.private']
+	| BuildInput<RustMap, 'declaration.module.public'>
+	| TailInput<RustMap, 'declaration.module.public', 'module.public'>
+	| RustMap['nodes']['declaration.module.public']
+	| BuildInput<RustMap, 'declaration.module.public.internal'>
+	| TailInput<RustMap, 'declaration.module.public.internal', 'module.public.internal'>
+	| RustMap['nodes']['declaration.module.public.internal']
+	| BuildInput<RustMap, 'declaration.module.public.parent'>
+	| TailInput<RustMap, 'declaration.module.public.parent', 'module.public.parent'>
+	| RustMap['nodes']['declaration.module.public.parent']
+	| BuildInput<RustMap, 'declaration.module.public.restricted'>
+	| TailInput<RustMap, 'declaration.module.public.restricted', 'module.public.restricted'>
+	| RustMap['nodes']['declaration.module.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.enum'>
+	| TailInput<RustMap, 'declaration.type.enum', 'enum'>
+	| RustMap['nodes']['declaration.type.enum']
+	| BuildInput<RustMap, 'declaration.type.enum.private'>
+	| TailInput<RustMap, 'declaration.type.enum.private', 'enum.private'>
+	| RustMap['nodes']['declaration.type.enum.private']
+	| BuildInput<RustMap, 'declaration.type.enum.public'>
+	| TailInput<RustMap, 'declaration.type.enum.public', 'enum.public'>
+	| RustMap['nodes']['declaration.type.enum.public']
+	| BuildInput<RustMap, 'declaration.type.enum.public.internal'>
+	| TailInput<RustMap, 'declaration.type.enum.public.internal', 'enum.public.internal'>
+	| RustMap['nodes']['declaration.type.enum.public.internal']
+	| BuildInput<RustMap, 'declaration.type.enum.public.parent'>
+	| TailInput<RustMap, 'declaration.type.enum.public.parent', 'enum.public.parent'>
+	| RustMap['nodes']['declaration.type.enum.public.parent']
+	| BuildInput<RustMap, 'declaration.type.enum.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.enum.public.restricted', 'enum.public.restricted'>
+	| RustMap['nodes']['declaration.type.enum.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.interface.trait'>
+	| TailInput<RustMap, 'declaration.type.interface.trait', 'trait'>
+	| RustMap['nodes']['declaration.type.interface.trait']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.private'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.private', 'trait.private'>
+	| RustMap['nodes']['declaration.type.interface.trait.private']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public', 'trait.public'>
+	| RustMap['nodes']['declaration.type.interface.trait.public']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.internal'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.internal', 'trait.public.internal'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.internal']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.parent'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.parent', 'trait.public.parent'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.parent']
+	| BuildInput<RustMap, 'declaration.type.interface.trait.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.interface.trait.public.restricted', 'trait.public.restricted'>
+	| RustMap['nodes']['declaration.type.interface.trait.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct'>
+	| TailInput<RustMap, 'declaration.type.struct', 'type.struct'>
+	| RustMap['nodes']['declaration.type.struct']
+	| BuildInput<RustMap, 'declaration.type.struct.private'>
+	| TailInput<RustMap, 'declaration.type.struct.private', 'struct.private'>
+	| RustMap['nodes']['declaration.type.struct.private']
+	| BuildInput<RustMap, 'declaration.type.struct.public'>
+	| TailInput<RustMap, 'declaration.type.struct.public', 'struct.public'>
+	| RustMap['nodes']['declaration.type.struct.public']
+	| BuildInput<RustMap, 'declaration.type.struct.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.public.internal', 'struct.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.public.parent', 'struct.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.public.restricted', 'struct.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple', 'struct.tuple'>
+	| RustMap['nodes']['declaration.type.struct.tuple']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.private'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.private', 'tuple.private'>
+	| RustMap['nodes']['declaration.type.struct.tuple.private']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public', 'tuple.public'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.internal', 'tuple.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.parent', 'tuple.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.tuple.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.tuple.public.restricted', 'tuple.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.tuple.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.struct.unit'>
+	| TailInput<RustMap, 'declaration.type.struct.unit', 'struct.unit'>
+	| RustMap['nodes']['declaration.type.struct.unit']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.private'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.private', 'unit.private'>
+	| RustMap['nodes']['declaration.type.struct.unit.private']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public', 'unit.public'>
+	| RustMap['nodes']['declaration.type.struct.unit.public']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.internal'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.internal', 'unit.public.internal'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.internal']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.parent'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.parent', 'unit.public.parent'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.parent']
+	| BuildInput<RustMap, 'declaration.type.struct.unit.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.struct.unit.public.restricted', 'unit.public.restricted'>
+	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.type_alias'>
+	| TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>
+	| RustMap['nodes']['declaration.type.type_alias']
+	| BuildInput<RustMap, 'declaration.type.type_alias.associated'>
+	| TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>
+	| RustMap['nodes']['declaration.type.type_alias.associated']
+	| BuildInput<RustMap, 'declaration.type.type_alias.private'>
+	| TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>
+	| RustMap['nodes']['declaration.type.type_alias.private']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>
+	| RustMap['nodes']['declaration.type.type_alias.public']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>
+	| RustMap['nodes']['declaration.type.type_alias.public.internal']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.parent'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.parent', 'type_alias.public.parent'>
+	| RustMap['nodes']['declaration.type.type_alias.public.parent']
+	| BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>
+	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
+	| BuildInput<RustMap, 'declaration.type.union'>
+	| TailInput<RustMap, 'declaration.type.union', 'union'>
+	| RustMap['nodes']['declaration.type.union']
+	| BuildInput<RustMap, 'declaration.type.union.private'>
+	| TailInput<RustMap, 'declaration.type.union.private', 'union.private'>
+	| RustMap['nodes']['declaration.type.union.private']
+	| BuildInput<RustMap, 'declaration.type.union.public'>
+	| TailInput<RustMap, 'declaration.type.union.public', 'union.public'>
+	| RustMap['nodes']['declaration.type.union.public']
+	| BuildInput<RustMap, 'declaration.type.union.public.internal'>
+	| TailInput<RustMap, 'declaration.type.union.public.internal', 'union.public.internal'>
+	| RustMap['nodes']['declaration.type.union.public.internal']
+	| BuildInput<RustMap, 'declaration.type.union.public.parent'>
+	| TailInput<RustMap, 'declaration.type.union.public.parent', 'union.public.parent'>
+	| RustMap['nodes']['declaration.type.union.public.parent']
+	| BuildInput<RustMap, 'declaration.type.union.public.restricted'>
+	| TailInput<RustMap, 'declaration.type.union.public.restricted', 'union.public.restricted'>
+	| RustMap['nodes']['declaration.type.union.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'declaration.variable'>, declaration_variable$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
+	| RustMap['nodes']['declaration.variable']
+	| BuildInput<RustMap, 'declaration.variable.private'>
+	| TailInput<RustMap, 'declaration.variable.private', 'variable.private'>
+	| RustMap['nodes']['declaration.variable.private']
+	| BuildInput<RustMap, 'declaration.variable.public'>
+	| TailInput<RustMap, 'declaration.variable.public', 'variable.public'>
+	| RustMap['nodes']['declaration.variable.public']
+	| BuildInput<RustMap, 'declaration.variable.public.internal'>
+	| TailInput<RustMap, 'declaration.variable.public.internal', 'variable.public.internal'>
+	| RustMap['nodes']['declaration.variable.public.internal']
+	| BuildInput<RustMap, 'declaration.variable.public.parent'>
+	| TailInput<RustMap, 'declaration.variable.public.parent', 'variable.public.parent'>
+	| RustMap['nodes']['declaration.variable.public.parent']
+	| BuildInput<RustMap, 'declaration.variable.public.restricted'>
+	| TailInput<RustMap, 'declaration.variable.public.restricted', 'variable.public.restricted'>
+	| RustMap['nodes']['declaration.variable.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| RustMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.divide'>, expression_assignment_compound_divide$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<BuildInput<RustMap, 'expression.assignment.compound.modulo'>, expression_assignment_compound_modulo$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| RustMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<RustMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.await', 'await'>, expression_await$Slots>
+	| RustMap['nodes']['expression.await']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| RustMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| RustMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| RustMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.multiply'>, expression_binary_arithmetic_multiply$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| RustMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.arithmetic.subtract'>, expression_binary_arithmetic_subtract$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| RustMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| RustMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| RustMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| RustMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| RustMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| RustMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| RustMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
+	| RustMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| RustMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<RustMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| RustMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| RustMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| RustMap['nodes']['expression.binary.logical.or']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| RustMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<RustMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| RustMap['nodes']['expression.binary.shift.right']
+	| BuildInput<RustMap, 'expression.call'>
+	| TailInput<RustMap, 'expression.call', 'call'>
+	| RustMap['nodes']['expression.call']
+	| ArmInput<BuildInput<RustMap, 'expression.call.macro'>, expression_call_macro$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
+	| RustMap['nodes']['expression.call.macro']
+	| BuildInput<RustMap, 'expression.call.member'>
+	| TailInput<RustMap, 'expression.call.member', 'call.member'>
+	| RustMap['nodes']['expression.call.member']
+	| BuildInput<RustMap, 'expression.call.qualified'>
+	| TailInput<RustMap, 'expression.call.qualified', 'call.qualified'>
+	| RustMap['nodes']['expression.call.qualified']
+	| ArmInput<BuildInput<RustMap, 'expression.cast.conversion'>, expression_cast_conversion$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.cast.conversion', 'conversion'>, expression_cast_conversion$Slots>
+	| RustMap['nodes']['expression.cast.conversion']
+	| ArmInput<BuildInput<RustMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| RustMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<RustMap, 'expression.collection.list.repeat'>, expression_collection_list_repeat$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.collection.list.repeat', 'repeat'>, expression_collection_list_repeat$Slots>
+	| RustMap['nodes']['expression.collection.list.repeat']
+	| ArmInput<BuildInput<RustMap, 'expression.collection.struct'>, expression_collection_struct$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'expression.collection.struct', 'collection.struct'>,
+			expression_collection_struct$Slots
+	  >
+	| RustMap['nodes']['expression.collection.struct']
+	| ArmInput<BuildInput<RustMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.collection.tuple', 'collection.tuple'>, expression_collection_tuple$Slots>
+	| RustMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<RustMap, 'expression.instantiation'>, expression_instantiation$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.instantiation', 'instantiation'>, expression_instantiation$Slots>
+	| RustMap['nodes']['expression.instantiation']
+	| ArmInput<BuildInput<RustMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| RustMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<RustMap, 'expression.member'>, expression_member$Slots>
+	| RustMap['nodes']['expression.member']
+	| ArmInput<BuildInput<RustMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| RustMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<RustMap, 'expression.propagate'>, expression_propagate$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.propagate', 'propagate'>, expression_propagate$Slots>
+	| RustMap['nodes']['expression.propagate']
+	| ArmInput<BuildInput<RustMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+	| RustMap['nodes']['expression.range.exclusive']
+	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive'>, expression_range_inclusive$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.range.inclusive', 'inclusive'>, expression_range_inclusive$Slots>
+	| RustMap['nodes']['expression.range.inclusive']
+	| ArmInput<BuildInput<RustMap, 'expression.range.inclusive.legacy'>, expression_range_inclusive_legacy$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.range.inclusive.legacy', 'legacy'>, expression_range_inclusive_legacy$Slots>
+	| RustMap['nodes']['expression.range.inclusive.legacy']
+	| ArmInput<BuildInput<RustMap, 'expression.reference'>, expression_reference$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+	| RustMap['nodes']['expression.reference']
+	| ArmInput<BuildInput<RustMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| RustMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<RustMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+	| RustMap['nodes']['expression.unary.deref']
+	| ArmInput<BuildInput<RustMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| RustMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<RustMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| RustMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<RustMap, 'expression.yield'>, expression_yield$Slots>
+	| ArmInput<TailInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
+	| RustMap['nodes']['expression.yield']
+	| BuildInput<RustMap, 'identifier'>
+	| RustMap['nodes']['identifier']
+	| BuildInput<RustMap, 'identifier.metavariable'>
+	| TailInput<RustMap, 'identifier.metavariable', 'metavariable'>
+	| RustMap['nodes']['identifier.metavariable']
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified'>, identifier_qualified$262$Slots>
+	| RustMap['narrowings']['file']['statements']['identifier.qualified']
+	| BuildInput<RustMap, 'literal.boolean.false'>
+	| TailInput<RustMap, 'literal.boolean.false', 'false'>
+	| RustMap['nodes']['literal.boolean.false']
+	| BuildInput<RustMap, 'literal.boolean.true'>
+	| TailInput<RustMap, 'literal.boolean.true', 'true'>
+	| RustMap['nodes']['literal.boolean.true']
+	| BuildInput<RustMap, 'literal.character'>
+	| TailInput<RustMap, 'literal.character', 'character'>
+	| RustMap['nodes']['literal.character']
+	| BuildInput<RustMap, 'literal.number.float'>
+	| TailInput<RustMap, 'literal.number.float', 'float'>
+	| RustMap['nodes']['literal.number.float']
+	| BuildInput<RustMap, 'literal.number.integer'>
+	| TailInput<RustMap, 'literal.number.integer', 'integer'>
+	| RustMap['nodes']['literal.number.integer']
+	| BuildInput<RustMap, 'literal.number.integer.binary'>
+	| TailInput<RustMap, 'literal.number.integer.binary', 'binary'>
+	| RustMap['nodes']['literal.number.integer.binary']
+	| BuildInput<RustMap, 'literal.number.integer.hex'>
+	| TailInput<RustMap, 'literal.number.integer.hex', 'hex'>
+	| RustMap['nodes']['literal.number.integer.hex']
+	| BuildInput<RustMap, 'literal.number.integer.octal'>
+	| TailInput<RustMap, 'literal.number.integer.octal', 'octal'>
+	| RustMap['nodes']['literal.number.integer.octal']
+	| BuildInput<RustMap, 'literal.string'>
+	| TailInput<RustMap, 'literal.string', 'string'>
+	| RustMap['nodes']['literal.string']
+	| BuildInput<RustMap, 'literal.string.bytes'>
+	| TailInput<RustMap, 'literal.string.bytes', 'bytes'>
+	| RustMap['nodes']['literal.string.bytes']
+	| BuildInput<RustMap, 'literal.string.bytes.raw'>
+	| TailInput<RustMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| RustMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<RustMap, 'literal.string.c'>
+	| TailInput<RustMap, 'literal.string.c', 'c'>
+	| RustMap['nodes']['literal.string.c']
+	| BuildInput<RustMap, 'literal.string.c.raw'>
+	| TailInput<RustMap, 'literal.string.c.raw', 'c.raw'>
+	| RustMap['nodes']['literal.string.c.raw']
+	| BuildInput<RustMap, 'literal.string.raw'>
+	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
+	| RustMap['nodes']['literal.string.raw']
+	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
+	| RustMap['nodes']['statement.block']
+	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
+	| RustMap['nodes']['statement.block.async']
+	| ArmInput<BuildInput<RustMap, 'statement.block.const'>, statement_block_const$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block.const', 'const'>, statement_block_const$Slots>
+	| RustMap['nodes']['statement.block.const']
+	| ArmInput<BuildInput<RustMap, 'statement.block.generator'>, statement_block_generator$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block.generator', 'generator'>, statement_block_generator$Slots>
+	| RustMap['nodes']['statement.block.generator']
+	| ArmInput<BuildInput<RustMap, 'statement.block.try'>, statement_block_try$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block.try', 'try'>, statement_block_try$Slots>
+	| RustMap['nodes']['statement.block.try']
+	| ArmInput<BuildInput<RustMap, 'statement.block.unsafe'>, statement_block_unsafe$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block.unsafe', 'unsafe'>, statement_block_unsafe$Slots>
+	| RustMap['nodes']['statement.block.unsafe']
+	| ArmInput<BuildInput<RustMap, 'statement.break'>, statement_break$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.break', 'break'>, statement_break$Slots>
+	| RustMap['nodes']['statement.break']
+	| BuildInput<RustMap, 'statement.continue'>
+	| TailInput<RustMap, 'statement.continue', 'continue'>
+	| RustMap['nodes']['statement.continue']
+	| ArmInput<BuildInput<RustMap, 'statement.if'>, statement_if$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
+	| RustMap['nodes']['statement.if']
+	| ArmInput<BuildInput<RustMap, 'statement.import'>, statement_import$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
+	| RustMap['nodes']['statement.import']
+	| BuildInput<RustMap, 'statement.import.package'>
+	| TailInput<RustMap, 'statement.import.package', 'package'>
+	| RustMap['nodes']['statement.import.package']
+	| BuildInput<RustMap, 'statement.import.package.private'>
+	| TailInput<RustMap, 'statement.import.package.private', 'package.private'>
+	| RustMap['nodes']['statement.import.package.private']
+	| BuildInput<RustMap, 'statement.import.package.public'>
+	| TailInput<RustMap, 'statement.import.package.public', 'package.public'>
+	| RustMap['nodes']['statement.import.package.public']
+	| BuildInput<RustMap, 'statement.import.package.public.internal'>
+	| TailInput<RustMap, 'statement.import.package.public.internal', 'package.public.internal'>
+	| RustMap['nodes']['statement.import.package.public.internal']
+	| BuildInput<RustMap, 'statement.import.package.public.parent'>
+	| TailInput<RustMap, 'statement.import.package.public.parent', 'package.public.parent'>
+	| RustMap['nodes']['statement.import.package.public.parent']
+	| BuildInput<RustMap, 'statement.import.package.public.restricted'>
+	| TailInput<RustMap, 'statement.import.package.public.restricted', 'package.public.restricted'>
+	| RustMap['nodes']['statement.import.package.public.restricted']
+	| BuildInput<RustMap, 'statement.import.private'>
+	| TailInput<RustMap, 'statement.import.private', 'import.private'>
+	| RustMap['nodes']['statement.import.private']
+	| BuildInput<RustMap, 'statement.import.public'>
+	| TailInput<RustMap, 'statement.import.public', 'import.public'>
+	| RustMap['nodes']['statement.import.public']
+	| BuildInput<RustMap, 'statement.import.public.internal'>
+	| TailInput<RustMap, 'statement.import.public.internal', 'import.public.internal'>
+	| RustMap['nodes']['statement.import.public.internal']
+	| BuildInput<RustMap, 'statement.import.public.parent'>
+	| TailInput<RustMap, 'statement.import.public.parent', 'import.public.parent'>
+	| RustMap['nodes']['statement.import.public.parent']
+	| BuildInput<RustMap, 'statement.import.public.restricted'>
+	| TailInput<RustMap, 'statement.import.public.restricted', 'import.public.restricted'>
+	| RustMap['nodes']['statement.import.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'statement.loop'>, statement_loop$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.loop', 'loop'>, statement_loop$Slots>
+	| RustMap['nodes']['statement.loop']
+	| ArmInput<BuildInput<RustMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
+	| RustMap['nodes']['statement.loop.for_each']
+	| ArmInput<BuildInput<RustMap, 'statement.loop.while'>, statement_loop_while$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
+	| RustMap['nodes']['statement.loop.while']
+	| BuildInput<RustMap, 'statement.match'>
+	| TailInput<RustMap, 'statement.match', 'match'>
+	| RustMap['nodes']['statement.match']
+	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
+	| RustMap['nodes']['statement.return'];
+const file$176_statements = (value: file$Slots['statements']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case ';':
+				return 178;
+			case '()':
+				return b.expressionStatement.withSemi(280);
+			case 'self':
+				return b.expressionStatement.withSemi(128);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.expressionStatement.withSemi(b.identifier(value));
+				return b.expressionStatement.withSemi(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.expressionStatement.withSemi(
+				literal_number_integer$141({ $path: 'literal.number.integer', $value: value })
+			);
+		}
+		return b.expressionStatement.withSemi(literal_number_float$162({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.expressionStatement.withSemi(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.expressionStatement.withSemi(
+				literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value })
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 258, 376, 377,
+					383, 384, 395, 396, 416, 417, 418, 422, 423, 424
+				]
+			)
+		)
+			return value;
+		if (seated(value, [286, 291, 296, 297, 298, 299, 308, 309, 310, 311, 312])) return b.expressionStatement(value);
+		if (
+			seated(
+				value,
+				[
+					1, 118, 119, 128, 131, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 162, 244, 257, 262, 265, 266, 267,
+					268, 269, 270, 271, 272, 273, 274, 275, 277, 278, 279, 280, 281, 300, 303, 304, 305, 306, 307, 327, 330, 331,
+					332, 333, 335, 366, 368, 369, 370, 371, 372, 373, 390, 391, 392, 393, 435, 436
+				]
+			)
+		)
+			return b.expressionStatement.withSemi(value);
+		if (seated(value, [192])) return b.attributeItem(value);
+		return unseated('file.statements', value);
+	}
+	switch (value.$path) {
+		case 'attribute':
+			return unbuilt('file.statements', value);
+		case 'constant':
+		case 'declaration.constant':
+			return declaration_constant$205(value);
+		case 'constant.private':
+		case 'declaration.constant.private':
+			return unbuilt('file.statements', value);
+		case 'constant.public':
+		case 'declaration.constant.public':
+			return unbuilt('file.statements', value);
+		case 'constant.public.internal':
+		case 'declaration.constant.public.internal':
+			return unbuilt('file.statements', value);
+		case 'constant.public.parent':
+		case 'declaration.constant.public.parent':
+			return unbuilt('file.statements', value);
+		case 'constant.public.restricted':
+		case 'declaration.constant.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'extension':
+		case 'declaration.extension':
+			return unbuilt('file.statements', value);
+		case 'conformance':
+		case 'declaration.extension.conformance':
+			return unbuilt('file.statements', value);
+		case 'function':
+		case 'declaration.function':
+			return unbuilt('file.statements', value);
+		case 'function.private':
+		case 'declaration.function.private':
+			return unbuilt('file.statements', value);
+		case 'function.public':
+		case 'declaration.function.public':
+			return unbuilt('file.statements', value);
+		case 'function.public.internal':
+		case 'declaration.function.public.internal':
+			return unbuilt('file.statements', value);
+		case 'function.public.parent':
+		case 'declaration.function.public.parent':
+			return unbuilt('file.statements', value);
+		case 'function.public.restricted':
+		case 'declaration.function.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'signature':
+		case 'declaration.function.signature':
+			return unbuilt('file.statements', value);
+		case 'signature.private':
+		case 'declaration.function.signature.private':
+			return unbuilt('file.statements', value);
+		case 'signature.public':
+		case 'declaration.function.signature.public':
+			return unbuilt('file.statements', value);
+		case 'signature.public.internal':
+		case 'declaration.function.signature.public.internal':
+			return unbuilt('file.statements', value);
+		case 'signature.public.parent':
+		case 'declaration.function.signature.public.parent':
+			return unbuilt('file.statements', value);
+		case 'signature.public.restricted':
+		case 'declaration.function.signature.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'brace':
+		case 'declaration.macro.brace':
+			return declaration_macro_brace$418(value);
+		case 'bracket':
+		case 'declaration.macro.bracket':
+			return declaration_macro_bracket$417(value);
+		case 'paren':
+		case 'declaration.macro.paren':
+			return declaration_macro_paren$416(value);
+		case 'module':
+		case 'declaration.module':
+			if (value.name !== undefined && value.statements === undefined) return declaration_module$383(value);
+			return declaration_module$384(value);
+		case 'foreign':
+		case 'declaration.module.foreign':
+			if (value.extern !== undefined && value.statements === undefined) return declaration_module_foreign$395(value);
+			return declaration_module_foreign$396(value);
+		case 'module.private':
+		case 'declaration.module.private':
+			return unbuilt('file.statements', value);
+		case 'module.public':
+		case 'declaration.module.public':
+			return unbuilt('file.statements', value);
+		case 'module.public.internal':
+		case 'declaration.module.public.internal':
+			return unbuilt('file.statements', value);
+		case 'module.public.parent':
+		case 'declaration.module.public.parent':
+			return unbuilt('file.statements', value);
+		case 'module.public.restricted':
+		case 'declaration.module.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'enum':
+		case 'declaration.type.enum':
+			return unbuilt('file.statements', value);
+		case 'enum.private':
+		case 'declaration.type.enum.private':
+			return unbuilt('file.statements', value);
+		case 'enum.public':
+		case 'declaration.type.enum.public':
+			return unbuilt('file.statements', value);
+		case 'enum.public.internal':
+		case 'declaration.type.enum.public.internal':
+			return unbuilt('file.statements', value);
+		case 'enum.public.parent':
+		case 'declaration.type.enum.public.parent':
+			return unbuilt('file.statements', value);
+		case 'enum.public.restricted':
+		case 'declaration.type.enum.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'trait':
+		case 'declaration.type.interface.trait':
+			return unbuilt('file.statements', value);
+		case 'trait.private':
+		case 'declaration.type.interface.trait.private':
+			return unbuilt('file.statements', value);
+		case 'trait.public':
+		case 'declaration.type.interface.trait.public':
+			return unbuilt('file.statements', value);
+		case 'trait.public.internal':
+		case 'declaration.type.interface.trait.public.internal':
+			return unbuilt('file.statements', value);
+		case 'trait.public.parent':
+		case 'declaration.type.interface.trait.public.parent':
+			return unbuilt('file.statements', value);
+		case 'trait.public.restricted':
+		case 'declaration.type.interface.trait.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'type.struct':
+		case 'declaration.type.struct':
+			return unbuilt('file.statements', value);
+		case 'struct.private':
+		case 'declaration.type.struct.private':
+			return unbuilt('file.statements', value);
+		case 'struct.public':
+		case 'declaration.type.struct.public':
+			return unbuilt('file.statements', value);
+		case 'struct.public.internal':
+		case 'declaration.type.struct.public.internal':
+			return unbuilt('file.statements', value);
+		case 'struct.public.parent':
+		case 'declaration.type.struct.public.parent':
+			return unbuilt('file.statements', value);
+		case 'struct.public.restricted':
+		case 'declaration.type.struct.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'struct.tuple':
+		case 'declaration.type.struct.tuple':
+			return unbuilt('file.statements', value);
+		case 'tuple.private':
+		case 'declaration.type.struct.tuple.private':
+			return unbuilt('file.statements', value);
+		case 'tuple.public':
+		case 'declaration.type.struct.tuple.public':
+			return unbuilt('file.statements', value);
+		case 'tuple.public.internal':
+		case 'declaration.type.struct.tuple.public.internal':
+			return unbuilt('file.statements', value);
+		case 'tuple.public.parent':
+		case 'declaration.type.struct.tuple.public.parent':
+			return unbuilt('file.statements', value);
+		case 'tuple.public.restricted':
+		case 'declaration.type.struct.tuple.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'struct.unit':
+		case 'declaration.type.struct.unit':
+			return unbuilt('file.statements', value);
+		case 'unit.private':
+		case 'declaration.type.struct.unit.private':
+			return unbuilt('file.statements', value);
+		case 'unit.public':
+		case 'declaration.type.struct.unit.public':
+			return unbuilt('file.statements', value);
+		case 'unit.public.internal':
+		case 'declaration.type.struct.unit.public.internal':
+			return unbuilt('file.statements', value);
+		case 'unit.public.parent':
+		case 'declaration.type.struct.unit.public.parent':
+			return unbuilt('file.statements', value);
+		case 'unit.public.restricted':
+		case 'declaration.type.struct.unit.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'type_alias':
+		case 'declaration.type.type_alias':
+			return unbuilt('file.statements', value);
+		case 'associated':
+		case 'declaration.type.type_alias.associated':
+			return unbuilt('file.statements', value);
+		case 'type_alias.private':
+		case 'declaration.type.type_alias.private':
+			return unbuilt('file.statements', value);
+		case 'type_alias.public':
+		case 'declaration.type.type_alias.public':
+			return unbuilt('file.statements', value);
+		case 'type_alias.public.internal':
+		case 'declaration.type.type_alias.public.internal':
+			return unbuilt('file.statements', value);
+		case 'type_alias.public.parent':
+		case 'declaration.type.type_alias.public.parent':
+			return unbuilt('file.statements', value);
+		case 'type_alias.public.restricted':
+		case 'declaration.type.type_alias.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'union':
+		case 'declaration.type.union':
+			return unbuilt('file.statements', value);
+		case 'union.private':
+		case 'declaration.type.union.private':
+			return unbuilt('file.statements', value);
+		case 'union.public':
+		case 'declaration.type.union.public':
+			return unbuilt('file.statements', value);
+		case 'union.public.internal':
+		case 'declaration.type.union.public.internal':
+			return unbuilt('file.statements', value);
+		case 'union.public.parent':
+		case 'declaration.type.union.public.parent':
+			return unbuilt('file.statements', value);
+		case 'union.public.restricted':
+		case 'declaration.type.union.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'variable':
+		case 'declaration.variable':
+			if (
+				(value.$flags ?? []).includes('static') &&
+				value.name !== undefined &&
+				value.type !== undefined &&
+				value.alternative === undefined
+			)
+				return declaration_variable$206(value);
+			return declaration_variable$222(value);
+		case 'variable.private':
+		case 'declaration.variable.private':
+			return unbuilt('file.statements', value);
+		case 'variable.public':
+		case 'declaration.variable.public':
+			return unbuilt('file.statements', value);
+		case 'variable.public.internal':
+		case 'declaration.variable.public.internal':
+			return unbuilt('file.statements', value);
+		case 'variable.public.parent':
+		case 'declaration.variable.public.parent':
+			return unbuilt('file.statements', value);
+		case 'variable.public.restricted':
+		case 'declaration.variable.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'assignment':
+		case 'expression.assignment':
+			return b.expressionStatement.withSemi(expression_assignment$270(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.expressionStatement.withSemi(expression_assignment_compound_add$271(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_and$271(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_or$271(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.expressionStatement.withSemi(expression_assignment_compound_bitwise_xor$271(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.expressionStatement.withSemi(expression_assignment_compound_divide$271(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.expressionStatement.withSemi(expression_assignment_compound_modulo$271(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.expressionStatement.withSemi(expression_assignment_compound_multiply$271(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.expressionStatement.withSemi(expression_assignment_compound_shift_left$271(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.expressionStatement.withSemi(expression_assignment_compound_shift_right$271(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.expressionStatement.withSemi(expression_assignment_compound_subtract$271(value));
+		case 'await':
+		case 'expression.await':
+			return b.expressionStatement.withSemi(expression_await$306(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_add$269(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_divide$269(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_modulo$269(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_multiply$269(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.expressionStatement.withSemi(expression_binary_arithmetic_subtract$269(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_and$269(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_or$269(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.expressionStatement.withSemi(expression_binary_bitwise_xor$269(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_equal$269(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.expressionStatement.withSemi(expression_binary_comparison_greater$269(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_greater_equal$269(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.expressionStatement.withSemi(expression_binary_comparison_less$269(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_less_equal$269(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.expressionStatement.withSemi(expression_binary_comparison_not_equal$269(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.expressionStatement.withSemi(expression_binary_logical_and$269(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.expressionStatement.withSemi(expression_binary_logical_or$269(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.expressionStatement.withSemi(expression_binary_shift_left$269(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.expressionStatement.withSemi(expression_binary_shift_right$269(value));
+		case 'call':
+		case 'expression.call':
+			return unbuilt('file.statements', value);
+		case 'macro':
+		case 'expression.call.macro': {
+			if (!(value.$flags ?? []).includes('terminated')) return expression_call_macro$258(value);
+			if ((value.$flags ?? []).includes('terminated'))
+				return b.expressionStatement.withSemi(expression_call_macro$258(withoutFlags(value, ['terminated'])));
+			throw new Error("expression.call.macro: no seat of statements's seats sets the flags it states");
+		}
+		case 'call.member':
+		case 'expression.call.member':
+			return unbuilt('file.statements', value);
+		case 'call.qualified':
+		case 'expression.call.qualified':
+			return unbuilt('file.statements', value);
+		case 'conversion':
+		case 'expression.cast.conversion':
+			return b.expressionStatement.withSemi(expression_cast_conversion$272(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.expressionStatement.withSemi(expression_collection_list$436(value));
+		case 'repeat':
+		case 'expression.collection.list.repeat':
+			return b.expressionStatement.withSemi(expression_collection_list_repeat$435(value));
+		case 'collection.struct':
+		case 'expression.collection.struct':
+			return b.expressionStatement.withSemi(expression_collection_struct$281(value));
+		case 'collection.tuple':
+		case 'expression.collection.tuple':
+			return b.expressionStatement.withSemi(expression_collection_tuple$279(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.expressionStatement.withSemi(expression_instantiation$244(value));
+		case 'lambda':
+		case 'expression.lambda':
+			if (
+				(listed(value.parameters)
+					? value.parameters.every(
+							(item) => typeof item !== 'string' || /^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+						)
+					: typeof value.parameters !== 'string' ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.parameters)) &&
+				(typeof value.body !== 'string' ||
+					['()', '_', 'self'].includes(value.body) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.body)) &&
+				(value.statements ?? []).every(
+					(item) =>
+						typeof item !== 'string' ||
+						['()', ';', 'self'].includes(item) ||
+						/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+				) &&
+				(typeof value.trailingExpression !== 'string' ||
+					['()', 'self'].includes(value.trailingExpression) ||
+					/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value.trailingExpression)) &&
+				value.parameters !== undefined &&
+				value.returnType === undefined
+			)
+				return b.expressionStatement.withSemi(expression_lambda$369(value));
+			return b.expressionStatement.withSemi(expression_lambda$368(value));
+		case 'expression.member':
+			return b.expressionStatement.withSemi(expression_member$307(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.expressionStatement.withSemi(expression_parenthesized$278(value));
+		case 'propagate':
+		case 'expression.propagate':
+			return b.expressionStatement.withSemi(expression_propagate$267(value));
+		case 'exclusive':
+		case 'expression.range.exclusive':
+			if (value.end === undefined && value.start === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$393(value));
+			if (value.start !== undefined && value.end === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$391(value));
+			if (value.end !== undefined && value.start === undefined)
+				return b.expressionStatement.withSemi(expression_range_exclusive$392(value));
+			return b.expressionStatement.withSemi(expression_range_exclusive$390(value));
+		case 'inclusive':
+		case 'expression.range.inclusive':
+			return b.expressionStatement.withSemi(expression_range_inclusive$390(value));
+		case 'legacy':
+		case 'expression.range.inclusive.legacy':
+			return b.expressionStatement.withSemi(expression_range_inclusive_legacy$390(value));
+		case 'reference':
+		case 'expression.reference':
+			if ((value.$flags ?? []).includes('exclusive') && value.argument !== undefined)
+				return b.expressionStatement.withSemi(expression_reference$372(value));
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return b.expressionStatement.withSemi(expression_reference$371(value));
+			if (
+				!(value.$flags ?? []).includes('exclusive') &&
+				(value.$flags ?? []).includes('raw') &&
+				!(value.$flags ?? []).includes('writable') &&
+				value.argument !== undefined
+			)
+				return b.expressionStatement.withSemi(expression_reference$370(value));
+			return b.expressionStatement.withSemi(expression_reference$373(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.expressionStatement.withSemi(expression_subscript$305(value));
+		case 'deref':
+		case 'expression.unary.deref':
+			return b.expressionStatement.withSemi(expression_unary_deref$266(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.expressionStatement.withSemi(expression_unary_negation$266(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.expressionStatement.withSemi(expression_unary_not$266(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.expressionStatement.withSemi(expression_yield$274(value));
+		case 'identifier':
+			return b.expressionStatement.withSemi(identifier$1(value));
+		case 'metavariable':
+		case 'identifier.metavariable': {
+			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
+			return b.expressionStatement.withSemi(identifier_metavariable$131(value));
+		}
+		case 'identifier.qualified':
+			return b.expressionStatement.withSemi(identifier_qualified$262(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.expressionStatement.withSemi(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.expressionStatement.withSemi(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$145(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$150(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.expressionStatement.withSemi(literal_character$148(value));
+			return unbuilt('file.statements', value);
+		case 'float':
+		case 'literal.number.float':
+			return b.expressionStatement.withSemi(literal_number_float$162(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.expressionStatement.withSemi(literal_number_integer$141(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.expressionStatement.withSemi(literal_number_integer_binary$143(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.expressionStatement.withSemi(literal_number_integer_hex$142(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.expressionStatement.withSemi(literal_number_integer_octal$144(value));
+		case 'string':
+		case 'literal.string':
+			return b.expressionStatement.withSemi(literal_string$331(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.expressionStatement.withSemi(literal_string_bytes$331(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.expressionStatement.withSemi(literal_string_bytes_raw$332(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.expressionStatement.withSemi(literal_string_c$331(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.expressionStatement.withSemi(literal_string_c_raw$332(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.expressionStatement.withSemi(literal_string_raw$332(value));
+		case 'block':
+		case 'statement.block':
+			return b.expressionStatement(statement_block$312(value));
+		case 'async':
+		case 'statement.block.async':
+			return b.expressionStatement(statement_block_async$309(value));
+		case 'const':
+		case 'statement.block.const':
+			return b.expressionStatement(statement_block_const$299(value));
+		case 'generator':
+		case 'statement.block.generator':
+			return b.expressionStatement(statement_block_generator$310(value));
+		case 'try':
+		case 'statement.block.try':
+			return b.expressionStatement(statement_block_try$311(value));
+		case 'unsafe':
+		case 'statement.block.unsafe':
+			return b.expressionStatement(statement_block_unsafe$308(value));
+		case 'break':
+		case 'statement.break':
+			return b.expressionStatement.withSemi(statement_break$303(value));
+		case 'continue':
+		case 'statement.continue':
+			return b.expressionStatement.withSemi(statement_continue$304(value));
+		case 'if':
+		case 'statement.if':
+			return b.expressionStatement(statement_if$286(value));
+		case 'import':
+		case 'statement.import':
+			return statement_import$223(value);
+		case 'package':
+		case 'statement.import.package':
+			return statement_import_package$204(value);
+		case 'package.private':
+		case 'statement.import.package.private':
+			return unbuilt('file.statements', value);
+		case 'package.public':
+		case 'statement.import.package.public':
+			return unbuilt('file.statements', value);
+		case 'package.public.internal':
+		case 'statement.import.package.public.internal':
+			return unbuilt('file.statements', value);
+		case 'package.public.parent':
+		case 'statement.import.package.public.parent':
+			return unbuilt('file.statements', value);
+		case 'package.public.restricted':
+		case 'statement.import.package.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'import.private':
+		case 'statement.import.private':
+			return unbuilt('file.statements', value);
+		case 'import.public':
+		case 'statement.import.public':
+			return unbuilt('file.statements', value);
+		case 'import.public.internal':
+		case 'statement.import.public.internal':
+			return unbuilt('file.statements', value);
+		case 'import.public.parent':
+		case 'statement.import.public.parent':
+			return unbuilt('file.statements', value);
+		case 'import.public.restricted':
+		case 'statement.import.public.restricted':
+			return unbuilt('file.statements', value);
+		case 'loop':
+		case 'statement.loop':
+			return b.expressionStatement(statement_loop$297(value));
+		case 'for_each':
+		case 'statement.loop.for_each':
+			return b.expressionStatement(statement_loop_for_each$298(value));
+		case 'while':
+		case 'statement.loop.while':
+			return b.expressionStatement(statement_loop_while$296(value));
+		case 'match':
+		case 'statement.match':
+			return unbuilt('file.statements', value);
+		case 'return':
+		case 'statement.return':
+			return b.expressionStatement.withSemi(statement_return$273(value));
+		default:
+			return unbuilt('file.statements', value);
+	}
+};
 type identifier_label$302_name$Item =
 	| Text<RustMap, 'identifier'>
 	| BuildInput<RustMap, 'identifier'>
@@ -125590,6 +126915,14 @@ const expression_yield$274 = (
 		input.expression === undefined ? undefined : expression_yield$274_expression(input.expression)
 	);
 };
+const file$176 = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>): ReturnType<typeof b.sourceFile> => {
+	const unroutedSlot = unroutedIn(input, ['shebang', 'statements']);
+	if (unroutedSlot !== undefined) return unrouted('file', unroutedSlot);
+	return b.sourceFile({
+		shebang: input.shebang === undefined ? undefined : file$176_shebang(input.shebang),
+		statements: (input.statements ?? []).map(file$176_statements)
+	});
+};
 const identifier$1 = (input: PathInput<RustMap, 'identifier'>): ReturnType<typeof b.identifier> => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('identifier', unroutedSlot);
@@ -127859,6 +129192,9 @@ const expression_unit = (input: PathInput<RustMap, 'expression.unit'>) => {
 const expression_yield = (input: ArmInput<PathInput<RustMap, 'expression.yield'>, expression_yield$Slots>) => {
 	return expression_yield$274(input);
 };
+const file = (input: ArmInput<PathInput<RustMap, 'file'>, file$Slots>) => {
+	return file$176(input);
+};
 const identifier = (input: PathInput<RustMap, 'identifier'>) => {
 	return identifier$1(input);
 };
@@ -128296,6 +129632,7 @@ export const portableBuild = {
 		unit: expression_unit,
 		yield: expression_yield
 	},
+	file: file,
 	identifier: Object.assign(identifier, {
 		label: identifier_label,
 		lifetime: identifier_lifetime,
