@@ -94,11 +94,11 @@ export function portableReader({ language, table, kindName, classify, factsOf, f
 		readonly seat: PortableSeat;
 		readonly containers: readonly PortableContainer[];
 	}
-	const held = new WeakMap<object, readonly { readonly slot: PortableSlotRoute; readonly value: unknown }[]>();
-	const enclosing = new WeakMap<object, Node>();
+	let held = new WeakMap<object, readonly { readonly slot: PortableSlotRoute; readonly value: unknown }[]>();
+	let enclosing = new WeakMap<object, Node>();
 	const containing = containerSlots(table);
 	const respelled = respelledFlags(table);
-	const containerSet = new WeakMap<object, readonly string[]>();
+	let containerSet = new WeakMap<object, readonly string[]>();
 	const heldBy = (container: Node, element: unknown, slots: readonly PortableSlotRoute[]): void => {
 		if (slots.length === 0 || element === null || typeof element !== 'object' || Array.isArray(element)) return;
 		const values = [...new Map(slots.map((slot) => [slot.name, slot])).values()].flatMap((slot) => {
@@ -467,10 +467,13 @@ export function portableReader({ language, table, kindName, classify, factsOf, f
 		return undefined;
 	};
 	return (value, carried) => {
+		const outer = [held, enclosing, containerSet] as const;
+		[held, enclosing, containerSet] = [new WeakMap(), new WeakMap(), new WeakMap()];
 		touched.clear();
 		try {
 			return read(value, carried);
 		} finally {
+			[held, enclosing, containerSet] = outer;
 			touched.clear();
 		}
 	};

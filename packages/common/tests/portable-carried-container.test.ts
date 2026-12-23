@@ -44,3 +44,13 @@ describe('a node the read carries from inside a container', () => {
 		expect(carriedFrom('class C {\n  m(): T {}\n}\n')).toEqual([{ text: 'm(): T {}', carry: { reason: 'unread', slot: 'returnType' } }]);
 	});
 });
+
+describe('a read of a node by itself, after its file was read', () => {
+	it('returns the node, as a reader that never read the file does', () => {
+		const root = engine.parse('class C {\n  @dec\n  m() { return 1 }\n}\n') as any;
+		const method = () => root.statements()[0].body()[0].methodDefinition();
+		const alone = read(method());
+		read(root);
+		expect(read(method())).toEqual(alone);
+	});
+});

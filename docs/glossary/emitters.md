@@ -14278,7 +14278,7 @@ A path builds at the root through an arm every holder slot of the path takes. Wh
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::wrapperSeatsDiffering`
 
-The table's check that a built wrapper has one place: through each slot of a path, the seats that reach a wrapper kind leave one chain once the wrapper is dropped, and no two arm tests with different kinds both admit it. A build takes the first seat that holds a node's kind, so where this fails it would be choosing; each failure is `portable-wrapper-seats-differ`, which stops generation.
+The table's check that a built wrapper has one place. Within each arm, the seats of a slot that reach a wrapper kind leave one chain once the wrapper is dropped; and a wrapper that an arm's kind test admits can hold no kind the test refuses, since neither build looks inside a wrapper. A build takes the first seat that holds a node's kind, so where the first fails it would be choosing, and where the second fails it would take a node the arm refuses bare; each failure is `portable-wrapper-seats-differ`, which stops generation.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
 

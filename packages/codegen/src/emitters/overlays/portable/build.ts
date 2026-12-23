@@ -220,22 +220,24 @@ const unclaimedIn = (table: PortableBuildTable, structural: (kind: number) => st
 
 export const wrapperSeatsDiffering = (table: PortableBuildTable, kindName: (kind: number) => string = String): PickDiagnostic[] =>
 	Object.entries(table.paths).flatMap(([path, row]) => {
-		const chains = new Map<string, Map<number, Set<string>>>();
-		for (const route of row.arms.flatMap((arm) => arm.slots))
-			for (const seat of wrapperSeats(route.seats)) {
-				const slot = chains.get(route.name) ?? chains.set(route.name, new Map()).get(route.name)!;
-				const kind = seat.kinds[0]!;
-				(slot.get(kind) ?? slot.set(kind, new Set()).get(kind)!).add(JSON.stringify(seat.within));
+		const differing = new Set<string>();
+		const report = (slot: string, kind: number): void => void differing.add(JSON.stringify([slot, kind]));
+		for (const arm of row.arms) {
+			for (const route of arm.slots) {
+				const chains = new Map<number, string>();
+				for (const seat of wrapperSeats(route.seats)) {
+					const [kind, chain] = [seat.kinds[0]!, JSON.stringify(seat.within)];
+					if ((chains.get(kind) ?? chain) !== chain) report(route.name, kind);
+					chains.set(kind, chain);
+				}
 			}
-		const claims = new Map<string, Map<number, Set<string>>>();
-		for (const arm of row.arms)
 			for (const test of arm.when) {
 				if (!('kinds' in test)) continue;
 				const seats = arm.slots.filter((route) => route.name === test.slot).flatMap((route) => route.seats);
-				const slot = claims.get(test.slot) ?? claims.set(test.slot, new Map()).get(test.slot)!;
-				for (const kind of kindsWithWrappers(seats, test.kinds).filter((kind) => !test.kinds.includes(kind))) (slot.get(kind) ?? slot.set(kind, new Set()).get(kind)!).add(JSON.stringify(test.kinds));
+				const refused = seats.filter((seat) => seat.kinds.some((kind) => !test.kinds.includes(kind)));
+				for (const seat of wrapperSeats(refused)) if (kindsWithWrappers(seats, test.kinds).includes(seat.kinds[0]!)) report(test.slot, seat.kinds[0]!);
 			}
-		const differing = new Set([chains, claims].flatMap((held) => [...held].flatMap(([slot, kinds]) => [...kinds].flatMap(([kind, ways]) => (ways.size > 1 ? [JSON.stringify([slot, kind])] : [])))));
+		}
 		return [...differing].map((key): PickDiagnostic => {
 			const [slot, kind] = JSON.parse(key) as [string, number];
 			return { code: 'portable-wrapper-seats-differ', path, slot, kinds: [kindName(kind)] };
