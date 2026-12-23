@@ -15081,3 +15081,7 @@ Writes the generated `options.ts` through the pinned builders: the `DerivedOptio
 
 One labelled member of a tuple type, named for the grammar's `tuple_parameter`: a name, a type, and whether it is optional or a rest. It is valid only as an element of a `tupleType`; a parameter list typed as a tuple (`...input: [input?: I, options?: O]`) is built from these.
 
+### `packages/codegen/src/emitters/type-references.ts::typeParameterTypes`
+
+The types a declaration's type parameter list names: each parameter's constraint and default. Functions, interfaces and aliases share it, both for the import scan and for the pinned renderer's reading of verbatim text ahead of printing.
+

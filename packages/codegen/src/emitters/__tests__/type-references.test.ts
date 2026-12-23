@@ -21,6 +21,15 @@ describe('the names a types module refers to', () => {
 		expect([...names.names].sort()).toEqual(['Builders', 'Overlay']);
 	});
 
+	it('finds a name used only in a type parameter bound or default', () => {
+		const bound = [{ name: 'T', constraint: typeIdentifier('Cap') }];
+		const defaulted = [{ name: 'T', default: typeIdentifier('Cap') }];
+		for (const typeParameters of [bound, defaulted]) {
+			expect(referencesOf([{ kind: 'interface', name: 'Box', exported: true, typeParameters, members: [] }]).names.has('Cap')).toBe(true);
+			expect(referencesOf([{ kind: 'typeAlias', name: 'Box', exported: true, typeParameters, type: typeIdentifier('T') }]).names.has('Cap')).toBe(true);
+		}
+	});
+
 	it('keeps the import of a name the module exports', () => {
 		const candidates: ModuleImport[] = [
 			{ kind: 'import', source: './routes.js', typeOnly: true, specifiers: [{ name: 'Routes' }, { name: 'Other' }] },

@@ -8,7 +8,7 @@ import { genericType, keyofType, literalType, lookupType, objectType, typeIdenti
 import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 import { valueNodeOf } from './value-expression.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
-import { signatureTypes } from '../type-references.ts';
+import { signatureTypes, typeParameterTypes } from '../type-references.ts';
 import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE } from '../overlays/module.ts';
 
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
@@ -19,9 +19,9 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const typesOf = (item: TypesItem | NamespaceMember): readonly TypeExpression[] => {
 		switch (item.kind) {
 			case 'typeAlias':
-				return [item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint]))];
+				return [item.type, ...typeParameterTypes(item.typeParameters)];
 			case 'interface':
-				return [objectType(item.members), ...(item.extends ?? [])];
+				return [objectType(item.members), ...typeParameterTypes(item.typeParameters), ...(item.extends ?? [])];
 			case 'namespace':
 				return item.members.flatMap(typesOf);
 			case 'builderNamespace':
@@ -128,7 +128,7 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 	const kindValue = (ref: KindRefInput) => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const member = (item: NamespaceMember): unknown => leading((item.kind === 'typeAlias' ? alias(item) : item.kind === 'interface' ? declaredInterface(item) : namespace(item)) as never, undefined, item.doc);
 	const namespace = (item: NamespaceItem): unknown => exportedWhen(item.exported, t.internalModule({ name: item.name, body: t.statementBlock(...(item.members.map(member) as never[])) }));
-	const importSpecifierOf = (spec: ImportSpecifierInput) => (spec.local === undefined ? (spec.typeOnly === true ? typeSpecifier : specifier)(spec.name) : renamed(spec.name, spec.local));
+	const importSpecifierOf = (spec: ImportSpecifierInput) => (spec.local === undefined ? (spec.typeOnly === true ? typeSpecifier : specifier)(spec.name) : renamed(spec.name, spec.local, spec.typeOnly));
 	const exportFromOf = (item: ExportFromItem) => {
 		const [head, ...others] = item.specifiers.map((spec) => t.exportSpecifier(spec.local === undefined ? { name: spec.name } : { name: spec.name, alias: spec.local }));
 		return t.exportStatementDefaultFrom.clauseFrom({ exportClause: t.exportClause(head!, ...others), source: str(item.source) });

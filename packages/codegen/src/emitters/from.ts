@@ -1,5 +1,5 @@
 import { referencesOf, usedImports } from './type-references.ts';
-import { printItem, type DeclaredItem } from './type-items.ts';
+import type { DeclaredItem } from './type-items.ts';
 import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBlockItem, TypesEmitInput } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
@@ -323,10 +323,6 @@ const constantTable = (name: string, type: TypeExpression, value: ValueExpressio
 
 class TableMarks {
 	readonly #groups: (readonly DeclaredItem[])[] = [];
-
-	printed(): string[] {
-		return this.#groups.flatMap((group) => group.map(printItem));
-	}
 
 	mark(group: readonly DeclaredItem[]): string {
 		return `\u0000${this.#groups.push(group) - 1}`;
@@ -2132,7 +2128,7 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 			tail.push('');
 		}
 		emitFromMapDeclaration(tail, this.#ctx.nodeMap, this.#kindEntries, tables);
-		const usesArgs = [...lines, ...tail, ...tables.printed()].some((l) => l !== ARGS_HELPER && /\b_Args</.test(l));
+		const usesArgs = referencesOf(tables.items([...lines.filter((l) => l !== ARGS_HELPER), ...tail])).names.has('_Args');
 		const interned = tables.mark(internedKindTables(this.#kindTables));
 		const items = tables.items([...(usesArgs ? lines : lines.filter((l) => l !== ARGS_HELPER)), interned, ...tail]);
 		return { items: [...usedImports(IMPORT_CANDIDATES, referencesOf(items)), ...items] };

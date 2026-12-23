@@ -1,4 +1,4 @@
-import type { ModuleImport, NamespaceMember, SignatureInput, TypesItem } from './inputs/types.ts';
+import type { ModuleImport, NamespaceMember, SignatureInput, TypeParameter, TypesItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
@@ -13,9 +13,12 @@ export interface References {
 	readonly qualifiers: ReadonlySet<string>;
 }
 
+export function typeParameterTypes(typeParameters: readonly TypeParameter[] = []): TypeExpression[] {
+	return typeParameters.flatMap((parameter) => [parameter.constraint, parameter.default].filter((type) => type !== undefined));
+}
+
 export function signatureTypes({ typeParameters, parameters, returnType }: SignatureInput): TypeExpression[] {
-	const bounds = (typeParameters ?? []).flatMap((parameter) => [parameter.constraint, parameter.default].filter((type) => type !== undefined));
-	return [...bounds, ...parameters.map((parameter) => parameter.type), returnType];
+	return [...typeParameterTypes(typeParameters), ...parameters.map((parameter) => parameter.type), returnType];
 }
 
 export function referencesOf(items: readonly Declared[]): References {
@@ -27,10 +30,10 @@ export function referencesOf(items: readonly Declared[]): References {
 	const visit = (item: Declared): void => {
 		switch (item.kind) {
 			case 'typeAlias':
-				types.push(item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint])));
+				types.push(item.type, ...typeParameterTypes(item.typeParameters));
 				return;
 			case 'interface':
-				types.push(...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
+				types.push(...typeParameterTypes(item.typeParameters), ...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
 				members.push(...(item.verbatimMembers ?? []));
 				return;
 			case 'namespace':
