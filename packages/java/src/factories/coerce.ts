@@ -1065,44 +1065,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	]
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	string_interpolation: 'expression',
-	inferred_parameters: 'identifier',
-	parenthesized_expression: 'expression',
-	class_literal: '_unannotated_type',
-	argument_list: 'expression',
-	switch_label: 'switch_label_arm',
-	record_pattern_component: 'record_pattern_component_arm',
-	guard: 'expression',
-	block: 'statement',
-	expression_statement: 'expression',
-	break_statement: 'identifier',
-	continue_statement: 'identifier',
-	return_statement: 'expression',
-	yield_statement: 'expression',
-	throw_statement: 'expression',
-	catch_type: '_unannotated_type',
-	finally_clause: 'block',
-	resource_specification: 'resources',
-	element_value_array_initializer: 'element_values',
-	module_body: 'module_directive',
-	type_parameters: 'type_parameter',
-	type_bound: '_type',
-	superclass: '_type',
-	super_interfaces: 'type_list',
-	type_list: '_type',
-	permits: 'type_list',
-	static_initializer: 'block',
-	extends_interfaces: 'type_list',
-	array_initializer: 'variable_initializers',
-	throws: '_type',
-	resources: 'resource',
-	enum_constants: 'enum_constant',
-	wildcard_bounds_arm: '_type',
-	for_statement_arm: 'expression',
-	formal_parameters_receiver: 'receiver_parameter'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'string_interpolation',
 	'multiline_string_literal_arm1',
@@ -1138,14 +1100,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'qualified_super',
 	'qualified_this',
 	'formal_parameters_receiver'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'break_statement',
-	'continue_statement',
-	'return_statement',
-	'element_value_array_initializer',
-	'array_initializer'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1280,17 +1234,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

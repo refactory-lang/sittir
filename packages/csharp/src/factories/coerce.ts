@@ -1385,77 +1385,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	record_base_names: ['identifier', 'alias_qualified_name', 'qualified_name', 'generic_name']
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	global_statement: 'statement',
-	extern_alias_directive: 'identifier',
-	attribute_argument_list: 'attribute_argument',
-	enum_member_declaration_list: 'enum_member_declaration_list_elements',
-	type_parameter_list: 'type_parameter',
-	declaration_list: 'declaration',
-	accessor_list: 'accessor_declaration',
-	argument_list: 'argument',
-	tuple_pattern: '_tuple_pattern_element',
-	block: 'statement',
-	arrow_expression_clause: 'expression',
-	bracketed_argument_list: 'arguments',
-	array_rank_specifier: 'expression',
-	calling_convention: 'calling_convention_arm',
-	tuple_type: 'tuple_element',
-	return_statement: 'expression',
-	yield_statement: 'expression',
-	switch_body: 'switch_section',
-	throw_statement: 'expression',
-	catch_filter_clause: 'expression',
-	finally_clause: 'block',
-	unsafe_statement: 'block',
-	parenthesized_pattern: 'pattern',
-	type_pattern: 'type',
-	positional_pattern_clause: 'subpattern',
-	property_pattern_clause: 'subpatterns',
-	negated_pattern: 'pattern',
-	pointer_indirection_expression: 'lvalue_expression',
-	join_into_clause: 'identifier',
-	order_by_clause: 'ordering',
-	where_clause: 'expression',
-	select_clause: 'expression',
-	when_clause: 'expression',
-	await_expression: 'expression',
-	throw_expression: 'expression',
-	interpolation_alignment_clause: 'expression',
-	parenthesized_expression: 'non_lvalue_expression',
-	parenthesized_lvalue_expression: 'lvalue_expression',
-	anonymous_object_creation_expression: 'anonymous_object_member_declarators',
-	implicit_stackalloc_expression: 'initializer_expression',
-	collection_expression: 'collection_elements',
-	expression_element: 'expression',
-	spread_element: 'expression',
-	initializer_expression: 'expressions',
-	default_expression: 'type',
-	sizeof_expression: 'type',
-	typeof_expression: 'type',
-	makeref_expression: 'expression',
-	ref_expression: 'expression',
-	reftype_expression: 'expression',
-	tuple_expression: 'argument',
-	preproc_else: 'declaration',
-	preproc_else_in_expression: 'expression',
-	preproc_else_in_enum_member_declaration: 'enum_member_declaration',
-	preproc_else_in_attribute_list: 'attribute_list',
-	attributes: 'attribute',
-	arguments: 'argument',
-	list_pattern_elements: 'pattern',
-	subpatterns: 'subpattern',
-	switch_expression_arms: 'switch_expression_arm',
-	collection_elements: 'collection_element',
-	expressions: 'expression',
-	with_initializers: 'with_initializer',
-	calling_convention_arm: 'identifier',
-	type_parameter_constraint_default: 'type',
-	declaration_list_body_with_body: 'declaration_list',
-	type_argument_list_bound: 'type',
-	element_binding_expression: 'arguments'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'global_statement',
 	'extern_alias_directive',
@@ -1516,21 +1445,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'type_parameter_constraint_default',
 	'declaration_list_body_with_body',
 	'element_binding_expression'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'enum_member_declaration_list',
-	'return_statement',
-	'yield_statement',
-	'throw_statement',
-	'property_pattern_clause',
-	'anonymous_object_creation_expression',
-	'collection_expression',
-	'initializer_expression',
-	'default_expression',
-	'preproc_else_in_expression',
-	'preproc_else_in_enum_member_declaration',
-	'preproc_else_in_attribute_list'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1743,17 +1657,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

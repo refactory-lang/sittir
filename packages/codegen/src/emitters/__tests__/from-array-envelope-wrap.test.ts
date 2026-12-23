@@ -20,7 +20,8 @@ import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
  * (`type_arguments_elements`). An array handed to the outer slot names one
  * element per entry of the INNER list — the envelope itself is 'direct'
  * (its raw factory takes the built list positionally), so it never takes an
- * array as its own children, and `_wrapArray` has to build the list first
+ * array as its own children, and `_wrapArray` hands the array to the
+ * envelope's own coercer, which builds the list first
  * (rule 4, docs/factory-surface-issues.md).
  */
 const ELEMENT_SIMPLIFIED_RULE: SimplifiedRule = { type: SYMBOL, name: 'identifier' };
@@ -65,18 +66,16 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 describe('_wrapArray builds a nested list envelope from an array (rule 4)', () => {
 	const emitted = emitFrom({ grammar: 'synth', nodeMap: withIdTables((kindEntries) => makeNodeMap(kindEntries), ID_TABLES).nodeMap, generatedIdTables: ID_TABLES });
 
-	it('marks the envelope direct and its list target as its wrap element', () => {
+	it('marks the envelope direct', () => {
 		expect(emitted).toContain('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
 		expect(emitted).toContain('"type_arguments",');
-		expect(emitted).toContain('"type_arguments": "type_arguments_elements",');
 	});
 
-	it('recurses into the list target before wrapping the envelope, never collapsing to one element', () => {
+	it("reads the array with the envelope's own coercer, never collapsing it to one element", () => {
 		expect(emitted).toContain('function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {');
 		expect(emitted).toContain(
-			'if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {'
+			'return (_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)) as Admit<T>;'
 		);
-		expect(emitted).toContain('return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;');
 	});
 
 	it('routes the single-kind array branch through _wrapArray, not an inline duplicate', () => {

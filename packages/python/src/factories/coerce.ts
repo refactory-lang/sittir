@@ -1103,67 +1103,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	]
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	module: '_statement',
-	_simple_statements: 'simple_statements_elements',
-	import_statement: 'names',
-	chevron: 'expression',
-	else_clause: '_suite',
-	match_block: 'case_clause',
-	finally_clause: '_suite',
-	with_item: 'expression',
-	parameters: 'parameters_elements',
-	lambda_parameters: 'parameters_elements',
-	list_splat: 'expression',
-	dictionary_splat: 'expression',
-	global_statement: 'identifier',
-	nonlocal_statement: 'identifier',
-	type_parameter: 'types',
-	argument_list: 'argument_list_elements',
-	decorator: 'expression',
-	block: '_statement',
-	expression_list: 'expression',
-	dict_pattern: 'dict_pattern_elements',
-	parameters_elements: 'parameter',
-	patterns: 'pattern',
-	tuple_pattern: 'tuple_pattern_elements',
-	list_pattern: 'patterns',
-	not_operator: 'expression',
-	list: 'collection_elements',
-	set: 'collection_elements',
-	tuple: 'tuple_elements',
-	dictionary: 'dictionary_elements',
-	if_clause: 'expression',
-	concatenated_string: 'string',
-	await: 'primary_expression',
-	simple_statements_elements: '_simple_statement',
-	subjects: 'expression',
-	with_clause_with_items: 'with_item',
-	types: 'type',
-	list_pattern_case_patterns: 'case_pattern',
-	slice_group: 'expression',
-	type_params: 'type_params_items',
-	type_params_items: 'type_param',
-	tuple_pattern_elements: 'pattern',
-	case_tuple_pattern: 'list_pattern_case_patterns',
-	case_list_pattern: 'list_pattern_case_patterns',
-	print_arguments: 'expression',
-	print_chevron_arguments: 'expression',
-	print_statement_plain: 'print_arguments',
-	except_clause_exception_list: 'expression',
-	parenthesized_import_list: 'import_list',
-	expression_statement_tuple: 'expression',
-	with_clause_bare: 'with_item',
-	with_clause_paren: 'with_clause_with_items',
-	suite_inline: 'simple_statements_elements',
-	suite_block: 'block',
-	yield_from_clause: 'expression',
-	type_param_type_var_tuple: 'identifier',
-	type_param_param_spec: 'identifier',
-	suite_block_class_declaration: 'block_class_declaration',
-	as_pattern_target: 'expression'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'_simple_statements',
 	'import_statement',
@@ -1219,22 +1158,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'rest_pattern',
 	'map_rest_pattern',
 	'as_pattern_target'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'return_statement',
-	'parameters',
-	'argument_list',
-	'dict_pattern',
-	'tuple_pattern',
-	'list_pattern',
-	'yield',
-	'list',
-	'tuple',
-	'dictionary',
-	'slice_group',
-	'case_tuple_pattern',
-	'case_list_pattern'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1421,17 +1344,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

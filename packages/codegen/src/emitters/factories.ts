@@ -50,7 +50,7 @@ import {
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { arrayTypeOf, holdsOwnKind, optionsTypeOf, DELIMITER_IMPORT, LIST_ROW_TYPES, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
+import { arrayTypeOf, defaultArrayKind, holdsOwnKind, optionsTypeOf, DELIMITER_IMPORT, LIST_ROW_TYPES, finalSeatOf, itemsTypeOf, parenthesizeUnion, slotItemsTypeOf, slotListTypeOf, slotMaximum, isRequired, isMultiple, isNonEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, withEmptyOverload, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, optionalRefusing, plainParams, quoteKey, refuseUndeclared, refusingParam, refusingTypeParam, appendParam, withTrailingParam, type RefusingParams, spelledReadImports } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
@@ -1537,6 +1537,11 @@ function looseValueOf(elementType: string): string {
 	return `LooseValue<${elementType}, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>`;
 }
 
+function looseSlotOf(elementType: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	const array = defaultArrayKind(slot, nodeMap, kindEntries);
+	return looseValueOf(array === undefined ? elementType : `${elementType} | BareArray<T.${array.typeName}>`);
+}
+
 function looseNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], own = `T.${node.typeName}.Loose`): string {
 	return node.foldedInto === undefined ? own : looseValueOf(foldMemberTypeText(node, nodeMap, kindEntries, foldNarrowingsOf(nodeMap, kindEntries), 'T.'));
 }
@@ -1649,7 +1654,7 @@ function resolveConfigFactorySurface(
 		const looseChild = childElementType({ children: [spreadFacts.slot] }, nodeMap, kindEntries);
 		if (spreadFacts.multiple) {
 			const looseElementOf = (s: AssembledNonterminal): string =>
-				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map((type) => looseValueOf(withHoles(spreadFacts.slot, type))))].join(' | ');
+				[...new Set([childElementType({ children: [s] }, nodeMap, kindEntries), coercedChildElementType(s, nodeMap, kindEntries)].map((type) => looseSlotOf(withHoles(spreadFacts.slot, type), s, nodeMap, kindEntries)))].join(' | ');
 			const { nonEmpty } = spreadFacts;
 			const strictOf = (s: AssembledNonterminal): string => spreadElementType(s, nodeMap, kindEntries);
 			const param = refusingWhole(
@@ -1684,7 +1689,7 @@ function resolveConfigFactorySurface(
 				optional: !spreadFacts.required,
 				rest: false,
 				strictType: elementType,
-				looseType: looseValueOf(looseChild),
+				looseType: looseSlotOf(looseChild, spreadFacts.slot, nodeMap, kindEntries),
 				rowLooseType: looseNodeOf(node, nodeMap, kindEntries),
 				rowLooseOptional: !spreadFacts.required || nodeStorage.argumentOptional(nodeMap),
 				admitsNodes: true
@@ -1718,7 +1723,7 @@ function resolveConfigFactorySurface(
 			optional,
 			rest: false,
 			strictType: elemType,
-			looseType: looseValueOf(withNumber(childElementType({ children: [singleField] }, nodeMap, kindEntries))),
+			looseType: looseSlotOf(withNumber(childElementType({ children: [singleField] }, nodeMap, kindEntries)), singleField, nodeMap, kindEntries),
 			rowLooseType: looseNodeOf(node, nodeMap, kindEntries),
 			rowLooseOptional: optional || nodeStorage.argumentOptional(nodeMap),
 			admitsNodes: true
@@ -3642,7 +3647,7 @@ function listBuiltTypeSurface(
 		buildArgs: listRestParamType(nodeStorage.minimum, element(surface.strictElemType, 'BuildArgs'), surface.optionsType, surface.separatorRequired),
 		looseArgs: listRestParamType(
 			nodeStorage.minimum,
-			element([looseValueOf(surface.looseElemTypeForArray), ...(surface.wrapper === undefined ? [] : [`T.${surface.wrapper.typeName}.LooseConfig`])].join(' | '), 'LooseArgs'),
+			element([looseSlotOf(surface.looseElemTypeForArray, canonicalSeparatedListField(nodeStorage), nodeMap, kindEntries), ...(surface.wrapper === undefined ? [] : [`T.${surface.wrapper.typeName}.LooseConfig`])].join(' | '), 'LooseArgs'),
 			surface.optionsType,
 			surface.separatorRequired,
 			looseListOf(node, nodeMap, kindEntries)
@@ -4204,4 +4209,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

@@ -502,18 +502,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	term: ['term_group']
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	alternation: 'term',
-	term: 'term_group',
-	posix_character_class: 'posix_class_name',
-	anonymous_capturing_group: 'pattern',
-	non_capturing_group: 'pattern',
-	backreference_escape: 'group_name',
-	named_group_backreference: 'group_name',
-	count_quantifier_group: 'decimal_digits',
-	unicode_property_value_expression_group: 'unicode_property_name'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'pattern',
 	'lookaround_assertion',
@@ -526,8 +514,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'count_quantifier_group',
 	'unicode_property_value_expression_group'
 ]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['count_quantifier_group']);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
@@ -563,17 +549,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

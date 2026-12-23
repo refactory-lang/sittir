@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -1786,6 +1787,9 @@ export interface ConstDeclaration {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<ConstDeclarationArm>;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.ConstSpec | T.ConstDeclarationArm>;
 	};
@@ -1825,6 +1829,9 @@ export interface VarDeclaration {
 	readonly _content: VarSpec | VarSpecList;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
+	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<VarSpecList>;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.VarSpec | T.VarSpecList>;
@@ -1896,7 +1903,6 @@ export interface FunctionDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -1949,7 +1955,6 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly receiver: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -2378,9 +2383,6 @@ export interface StructType {
 	readonly __wrapperHints__?: {
 		readonly field_declaration_list: FieldDeclarationList;
 	};
-	readonly __looseHints__?: {
-		readonly field_declaration_list: readonly FieldDeclarations[];
-	};
 	readonly __slotHints__?: {
 		readonly fieldDeclarationList: SlotHint<NonNullable<T.FieldDeclarationList>>;
 	};
@@ -2448,17 +2450,6 @@ export interface FieldDeclaration {
 	};
 	readonly __wrapperHints__?: {
 		readonly field_declaration_arm: FieldDeclarationArm;
-	};
-	readonly __looseHints__?: {
-		readonly field_declaration_arm?: readonly (
-			| {
-					readonly $type: TSKindId.PointerType;
-					readonly type: () => Identifier | QualifiedType | GenericType;
-			  }
-			| Identifier
-			| QualifiedType
-			| GenericType
-		)[];
 	};
 	readonly __refusedWords__?: {
 		readonly names: _W0;
@@ -2623,9 +2614,6 @@ export interface Block {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly statementList: SlotHint<NonNullable<T.StatementList>, true>;
@@ -3034,9 +3022,6 @@ export interface IfStatement {
 	readonly __wrapperHints__?: {
 		readonly consequence: Block;
 	};
-	readonly __looseHints__?: {
-		readonly consequence: readonly (StatementListArm | EmptyLabeledStatement)[];
-	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
@@ -3070,9 +3055,6 @@ export interface ForStatement {
 	};
 	readonly __wrapperHints__?: {
 		readonly body: Block;
-	};
-	readonly __looseHints__?: {
-		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
@@ -3183,7 +3165,6 @@ export interface ExpressionCase {
 	};
 	readonly __looseHints__?: {
 		readonly value: NonEmptyArray<Expression>;
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly value: SlotHint<NonNullable<T.ExpressionCase.Config>['value']>;
@@ -3207,9 +3188,6 @@ export interface DefaultCase {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly statementList: SlotHint<NonNullable<T.StatementList>, true>;
@@ -3277,9 +3255,6 @@ export interface TypeCase {
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
 	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
-	};
 	readonly __refusedWords__?: {
 		readonly types: _W0;
 	};
@@ -3316,9 +3291,6 @@ export interface CommunicationCase {
 	};
 	readonly __wrapperHints__?: {
 		readonly statement_list: StatementList;
-	};
-	readonly __looseHints__?: {
-		readonly statement_list?: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __slotHints__?: {
 		readonly communication: SlotHint<T.SendStatement | T.ReceiveStatement>;
@@ -3722,6 +3694,9 @@ export interface LiteralElement {
 			| Expression
 			| LiteralValue;
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<LiteralValue>;
+	};
 	readonly __refusedWords__?: {
 		readonly content: _W0;
 	};
@@ -3748,8 +3723,8 @@ export interface KeyedElement {
 		readonly value: LiteralElement;
 	};
 	readonly __looseHints__?: {
-		readonly key: readonly (Expression | LiteralValue)[];
-		readonly value: readonly (Expression | LiteralValue)[];
+		readonly key: BareArray<LiteralValue>;
+		readonly value: BareArray<LiteralValue>;
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<NonNullable<T.KeyedElement.Config>['key']>;
@@ -3783,7 +3758,6 @@ export interface FuncLiteral {
 	};
 	readonly __looseHints__?: {
 		readonly parameters: NonEmptyArray<ParameterDeclaration | VariadicParameterDeclaration> | ParameterListElements;
-		readonly body: readonly (StatementListArm | EmptyLabeledStatement)[];
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W0;

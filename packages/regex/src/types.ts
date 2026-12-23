@@ -600,9 +600,6 @@ export interface LookaheadAssertion {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookaheadAssertion.Config>['operator']>;
 		readonly pattern: SlotHint<NonNullable<T.LookaheadAssertion.Config>['pattern']>;
@@ -625,9 +622,6 @@ export interface LookbehindAssertion {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.LookbehindAssertion.Config>['operator']>;
@@ -738,9 +732,6 @@ export interface AnonymousCapturingGroup {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
 	};
@@ -764,9 +755,6 @@ export interface NamedCapturingGroup {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly operator: SlotHint<NonNullable<T.NamedCapturingGroup.Config>['operator']>;
 		readonly groupName: SlotHint<T.GroupName>;
@@ -788,9 +776,6 @@ export interface NonCapturingGroup {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<NonNullable<T.Pattern>>;
@@ -1079,9 +1064,6 @@ export interface InlineFlagsGroupEnable {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly pattern: SlotHint<NonNullable<T.InlineFlagsGroupEnable.Config>['pattern'], true>;
@@ -1106,9 +1088,6 @@ export interface InlineFlagsGroupToggle {
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
 	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
-	};
 	readonly __slotHints__?: {
 		readonly enabled: SlotHint<T.Flags>;
 		readonly disabled: SlotHint<T.Flags>;
@@ -1132,9 +1111,6 @@ export interface InlineFlagsGroupDisable {
 	};
 	readonly __wrapperHints__?: {
 		readonly pattern: Pattern;
-	};
-	readonly __looseHints__?: {
-		readonly pattern?: readonly (Alternation | Term)[];
 	};
 	readonly __slotHints__?: {
 		readonly disabled: SlotHint<T.Flags>;

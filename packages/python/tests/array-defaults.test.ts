@@ -48,16 +48,23 @@ describe.each(engines)("an array where a call's arguments go ($nodeStorage stora
 });
 
 describe.each(engines)('an array where one type goes ($nodeStorage storage)', ({ engine }) => {
-	const { build, kinds } = engine;
+	const { build } = engine;
 	const rest = { name: 'f', parameters: [], body: [build.returnStatement('a')] } as const;
 
-	it('is its one item, read as the item alone is', () => {
-		expect(build.functionDefinition({ ...rest, returnType: ['a'] }).returnType()).toMatchObject({ $type: kinds.Identifier });
-		const type = build.type('a');
-		expect(String(build.functionDefinition({ ...rest, returnType: [type] as never }))).toBe(String(build.functionDefinition({ ...rest, returnType: type })));
+	it('is no list, and so is refused', () => {
+		// @ts-expect-error one type goes here, not a list
+		expect(() => build.functionDefinition({ ...rest, returnType: ['a'] })).toThrow('cannot resolve value');
+		// @ts-expect-error the same with two
+		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow('cannot resolve value');
 	});
+});
 
-	it('is refused, not cut short, with more', () => {
-		expect(() => build.functionDefinition({ ...rest, returnType: ['a', 'b'] })).toThrow('type takes one item, not 2');
+describe.each(engines)('an array where an else clause goes ($nodeStorage storage)', ({ engine }) => {
+	const { build } = engine;
+
+	it("is the block of the clause's statements, as in the loop's own body", () => {
+		const statements = [build.returnStatement('a'), build.returnStatement('b')];
+		const loop = build.whileStatement({ condition: 'x', body: statements, alternative: statements });
+		expect(String(loop)).toBe(String(build.whileStatement({ condition: 'x', body: build.suiteBlock(...statements), alternative: build.elseClause(build.suiteBlock(...statements)) })));
 	});
 });

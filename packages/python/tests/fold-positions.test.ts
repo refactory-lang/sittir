@@ -106,8 +106,11 @@ const calls = ({ build: ir, kinds }: Engine, names: T.Identifier.Bound[]) => ({
 	'names, a list pattern': () => ir.bareTuplePattern(...names, ir.listPattern('a')),
 	'an array of names and a word': () => ir.bareTuplePattern([...names, 'a']),
 	'a word, names, a config': () => ir.bareTuplePattern('a', ...names, { $type: kinds.Attribute, object: 'x', property: 'y' }),
+	// @ts-expect-error the array may be empty, and the tuple needs an item
 	'an array of names': () => ir.bareTuplePattern(names),
+	// @ts-expect-error after a name the array is an item, and no item takes one
 	'names, an empty array': () => ir.bareTuplePattern(...names, []),
+	// @ts-expect-error before a name the array is an item too
 	'an empty array, names': () => ir.bareTuplePattern([], ...names),
 	// @ts-expect-error after a name the object is an item, and an item's config needs its kind
 	'names, no options': () => ir.bareTuplePattern(...names, {})

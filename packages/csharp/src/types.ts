@@ -4968,7 +4968,6 @@ export interface OperatorDeclaration {
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
 	readonly __refusedWords__?: {
@@ -5616,7 +5615,6 @@ export interface MethodDeclaration {
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
-		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 	};
@@ -5794,7 +5792,6 @@ export interface EventDeclaration {
 		readonly explicit_interface_specifier: ExplicitInterfaceSpecifier;
 	};
 	readonly __looseHints__?: {
-		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
 		readonly accessors?: readonly AccessorDeclaration[];
 	};
 	readonly __refusedWords__?: {
@@ -6189,10 +6186,8 @@ export interface IndexerDeclaration {
 		readonly value: ArrowExpressionClause;
 	};
 	readonly __looseHints__?: {
-		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
 		readonly parameters: readonly (Parameter | ParameterArray)[];
 		readonly accessors?: readonly AccessorDeclaration[];
-		readonly value?: readonly Expression[];
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -6374,9 +6369,6 @@ export interface PropertyDeclaration {
 	};
 	readonly __wrapperHints__?: {
 		readonly explicit_interface_specifier: ExplicitInterfaceSpecifier;
-	};
-	readonly __looseHints__?: {
-		readonly explicit_interface_specifier?: readonly (AliasQualifiedName | QualifiedName | Identifier | GenericName)[];
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -7606,7 +7598,7 @@ export interface FunctionPointerType {
 			| Type;
 	};
 	readonly __looseHints__?: {
-		readonly calling_convention?: CallingConvention | 'unmanaged' | readonly ('managed' | CallingConventionArm)[];
+		readonly calling_convention?: CallingConvention | 'unmanaged';
 	};
 	readonly __refusedWords__?: {
 		readonly returns: _W0;
@@ -8251,9 +8243,6 @@ export interface SwitchSection {
 	readonly __inputHints__?: {
 		readonly switch_section_arm2: KindEnum<'default', TSKindId.DefaultKeyword> | SwitchSectionArm2;
 		readonly statements?: readonly (KindEnum<';', TSKindId.Semi> | Statement)[];
-	};
-	readonly __looseHints__?: {
-		readonly switch_section_arm2: readonly (Expression | SwitchSectionArm1)[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly switchSectionArm2: _W1;
@@ -9322,10 +9311,7 @@ export interface ListPattern {
 	};
 	readonly __looseHints__?: {
 		readonly elements?: NonEmptyArray<Pattern | '..'>;
-		readonly variable_designation?:
-			| VariableDesignation
-			| '_'
-			| readonly ('_' | ParenthesizedVariableDesignation | Identifier)[];
+		readonly variable_designation?: VariableDesignation | '_';
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<T.ListPatternElements, true>;
@@ -10942,9 +10928,6 @@ export interface SwitchExpressionArm {
 	readonly __wrapperHints__?: {
 		readonly when_clause: WhenClause;
 	};
-	readonly __looseHints__?: {
-		readonly when_clause?: readonly Expression[];
-	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
 	};
@@ -11216,9 +11199,6 @@ export interface Interpolation {
 	};
 	readonly __wrapperHints__?: {
 		readonly interpolation_alignment_clause: InterpolationAlignmentClause;
-	};
-	readonly __looseHints__?: {
-		readonly interpolation_alignment_clause?: readonly Expression[];
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -13984,9 +13964,6 @@ export interface SwitchSectionArm1 {
 	};
 	readonly __wrapperHints__?: {
 		readonly when_clause: WhenClause;
-	};
-	readonly __looseHints__?: {
-		readonly when_clause?: readonly Expression[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly whenClause: _W1;

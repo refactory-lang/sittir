@@ -415,17 +415,7 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	parameters: ['identifier', 'capture', 'string']
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	program: 'definition',
-	capture: '_immediate_identifier',
-	string: 'string_content',
-	immediate_string: 'string_content',
-	negated_field: 'identifier'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set(['capture', 'string', 'immediate_string', 'negated_field']);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set(['string', 'immediate_string']);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
 	const items = children.length === 1 && Array.isArray(children[0]) ? [children] : children;
@@ -449,17 +439,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

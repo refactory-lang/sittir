@@ -1248,65 +1248,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	for_initializer_var_kind: ['variable_declarator_plain', 'variable_declarator_definite']
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	export_clause: 'export_specifiers',
-	namespace_import: 'identifier',
-	named_imports: 'import_specifiers',
-	variable_declaration: 'variable_declarator',
-	statement_block: 'statement',
-	break_statement: 'identifier',
-	continue_statement: 'identifier',
-	finally_clause: 'statement_block',
-	await_expression: 'expression',
-	spread_element: 'expression',
-	sequence_expression: 'expression',
-	class_body: '_class_body_member',
-	class_static_block: 'statement_block',
-	computed_property_name: 'expression',
-	non_null_expression: 'expression',
-	extends_clause: 'extends_clause_single',
-	implements_clause: 'type',
-	enum_body: 'enum_body_elements',
-	omitting_type_annotation: 'type',
-	adding_type_annotation: 'type',
-	opting_type_annotation: 'type',
-	type_annotation: 'type',
-	asserts_annotation: 'asserts',
-	optional_type: 'type',
-	rest_type: 'type',
-	type_predicate_annotation: 'type_predicate',
-	type_query_call_expression: 'arguments',
-	index_type_query: 'primary_type',
-	flow_maybe_type: 'primary_type',
-	parenthesized_type: 'type',
-	type_arguments: 'types',
-	type_parameters: 'type_parameters_elements',
-	default_type: 'type',
-	constraint: 'type',
-	array_type: 'primary_type',
-	tuple_type: 'tuple_type_members',
-	readonly_type: 'type',
-	export_specifiers: 'export_specifier',
-	import_specifiers: 'import_specifier',
-	enum_body_elements: '_enum_body_element',
-	types: 'type',
-	type_parameters_elements: 'type_parameter',
-	literal_type_negative_number: 'number',
-	class_body_member_method_sig: 'method_signature',
-	ambient_declaration_global: 'statement_block',
-	yield_expression_delegate: 'expression',
-	parenthesized_expression_sequence: 'sequence_expression',
-	export_statement_equals_export: 'expression',
-	export_statement_namespace_export: 'identifier',
-	arrow_function_parameter: 'identifier',
-	export_statement_default_from_star_from: 'string',
-	export_statement_default_declaration_default_kw_value: 'expression',
-	for_declaration_var_kind: 'for_binding',
-	for_initializer_var_kind: 'variable_declarator',
-	setter_parameters: 'setter_parameter',
-	formal_parameters_elements_receiver_group: 'formal_parameters_elements'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'namespace_export',
 	'export_clause',
@@ -1375,19 +1316,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'export_statement_default_declaration_default_kw_value',
 	'for_declaration_var_kind',
 	'setter_parameters',
-	'formal_parameters_elements_receiver_group'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'export_clause',
-	'named_imports',
-	'break_statement',
-	'continue_statement',
-	'return_statement',
-	'yield_expression',
-	'formal_parameters',
-	'enum_body',
-	'tuple_type',
 	'formal_parameters_elements_receiver_group'
 ]);
 
@@ -1605,17 +1533,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(
@@ -6058,7 +5983,7 @@ export function resolveFormalParameters_elements(
 	value: T.FormalParameters.LooseConfig['elements']
 ): Admit<T.FormalParameters['_elements']> {
 	return _resolveOne<T.FormalParametersElements | T.FormalParametersElementsReceiver>(
-		value,
+		_filled(value),
 		_K2,
 		_K40,
 		'formal_parameters_elements'
@@ -6077,7 +6002,7 @@ export function coerceToFormalParameters(input?: T.FormalParameters.Loose): Retu
 		currentHandle()?.admit?.(TSKindId.FormalParameters, [input], undefined, true);
 	return F.buildFormalParameters(
 		_resolveOne<T.FormalParametersElements | T.FormalParametersElementsReceiver>(
-			configFieldOr(input, 'elements', () => input, TSKindId.FormalParameters),
+			_filled(configFieldOr(input, 'elements', () => input, TSKindId.FormalParameters)),
 			_K2,
 			_K40,
 			'formal_parameters_elements'

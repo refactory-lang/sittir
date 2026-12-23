@@ -1093,6 +1093,7 @@ type WidenValue<
 			| WidenScalarKindId<BareKindId<T>, Scalars>
 			| WidenStringKindId<BareKindId<T>, Strings>
 			| WidenBranches<BranchMembers<T>, Scalars, Strings, Depth, NsMap, Visited>
+			| WidenBareArrays<T, Scalars, Strings, Depth, NsMap, Visited>
 			| OtherMembers<T>;
 
 /** @internal — the keyword-presence brand members (boolean keyword, counted
@@ -1162,6 +1163,7 @@ type BranchMembers<T> = T extends { readonly $type: number }
 type OtherMembers<T> = T extends
 	| readonly unknown[]
 	| number
+	| BareArray<unknown>
 	| { readonly __booleanKeyword__?: unknown }
 	| { readonly $type: number }
 	? never
@@ -1182,16 +1184,34 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
 			| (IsSingleType<T> extends true
 					? BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
-					: ExceptUntaggedBags<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>>);
+					: ExceptBagsAndArrays<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited>>);
 
 /** @internal — the bare slots of the kinds in `T`, without the kinds `T` holds only in a narrower form. */
 type BareArmsHeld<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = [NarrowedKindsOf<T>] extends [never]
 	? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
 	: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>;
 
-/** @internal — `V` without the config bags that have no tag. Among several kinds the resolver reads a bag by its tag alone,
- *  so one a neighbour's bare slot would take untagged never gets there. */
-type ExceptUntaggedBags<V> = V extends string | number | bigint | boolean | null | undefined | readonly unknown[] | { readonly $type: unknown } ? V : never;
+/** @internal — `V` without the config bags that have no tag, and without the arrays. Among several kinds the resolver
+ *  reads a bag by its tag alone, so one a neighbour's bare slot would take untagged never gets there; and it hands an
+ *  array to the slot's default kind alone, whose arrays come with its {@link BareArray}. */
+type ExceptBagsAndArrays<V> = V extends string | number | bigint | boolean | null | undefined | { readonly $type: unknown } ? V : never;
+
+/**
+ * A bare array of the items of `T`. Among the kinds of a slot it stands for the arrays the slot takes: the grammar names
+ * `T` the slot's default, so an array there is `T`'s items. The generator writes it into loose types only, and the
+ * widening replaces it, so no value has this type.
+ */
+export interface BareArray<T> {
+	readonly __bareArray__: T;
+}
+
+/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of each kind's bare slot. A list may
+ *  hold its own kind, so a kind entered before is entered again, up to {@link MaxBareHops} hops. */
+type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = Visited['length'] extends MaxBareHops
+	? never
+	: T extends BareArray<infer K>
+		? Extract<HeldBareLoose<K, Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]>
+		: never;
 
 /** @internal — the kind ids of the nodes in `T`. */
 type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;
@@ -1290,9 +1310,16 @@ type BareArm<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends
 		? never
 		: Contains<Visited, K> extends true
 			? never
-			: NsMap[K] extends { readonly HeldBare: infer Key }
-				? BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
-				: never
+			: HeldBareLoose<T, Scalars, Strings, Depth, NsMap, Visited>
+	: never;
+
+/** @internal — the {@link BareLoose} of the slot a holder reaches bare through `T`, one hop on from `Visited`. */
+type HeldBareLoose<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = T extends {
+	readonly $type: infer K extends keyof NsMap & number;
+}
+	? NsMap[K] extends { readonly HeldBare: infer Key }
+		? BareLoose<T, Key, Scalars, Strings, Depth, NsMap, [...Visited, K]>
+		: never
 	: never;
 
 /**

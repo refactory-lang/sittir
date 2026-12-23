@@ -355,6 +355,7 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
 	target(ir.bareTuplePattern({ delimiter: Delimiter.None }, ...ids, []));
 	// @ts-expect-error with no names the object is the only argument, and so the options
 	target(ir.bareTuplePattern(...ids, {}));
+	// @ts-expect-error the tuple needs an item
 	const empty = ir.bareTuplePattern([]);
 	// @ts-expect-error with no names the tuple is the only argument, and comes back as it is
 	target(ir.bareTuplePattern(...ids, empty));

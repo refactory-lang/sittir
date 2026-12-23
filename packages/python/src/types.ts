@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -2435,6 +2436,9 @@ export interface IfStatement {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression;
 	};
+	readonly __looseHints__?: {
+		readonly consequence: BareArray<SuiteBlock>;
+	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
@@ -2463,6 +2467,9 @@ export interface ElifClause {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression;
 	};
+	readonly __looseHints__?: {
+		readonly consequence: BareArray<SuiteBlock>;
+	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
 	};
@@ -2481,6 +2488,9 @@ export interface ElseClause {
 	readonly _body: Suite;
 	readonly __slotNames__?: {
 		readonly _body: 'body';
+	};
+	readonly __looseHints__?: {
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Suite>;
@@ -2549,7 +2559,7 @@ export interface CaseClause {
 		readonly guard: IfClause;
 	};
 	readonly __looseHints__?: {
-		readonly guard?: readonly Expression[];
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly pattern: SlotHint<T.CasePattern | T.CasePatternList>;
@@ -2587,7 +2597,8 @@ export interface ForStatement {
 		readonly alternative: ElseClause;
 	};
 	readonly __looseHints__?: {
-		readonly alternative?: readonly Suite[];
+		readonly body: BareArray<SuiteBlock>;
+		readonly alternative?: BareArray<SuiteBlock>;
 	};
 	readonly __refusedWords__?: {
 		readonly target: _W0;
@@ -2627,7 +2638,8 @@ export interface WhileStatement {
 		readonly alternative: ElseClause;
 	};
 	readonly __looseHints__?: {
-		readonly alternative?: readonly Suite[];
+		readonly body: BareArray<SuiteBlock>;
+		readonly alternative?: BareArray<SuiteBlock>;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -2663,8 +2675,9 @@ export interface TryStatement {
 		readonly finally_clause: FinallyClause;
 	};
 	readonly __looseHints__?: {
-		readonly else_clause?: readonly Suite[];
-		readonly finally_clause?: readonly Suite[];
+		readonly body: BareArray<SuiteBlock>;
+		readonly else_clause?: BareArray<SuiteBlock>;
+		readonly finally_clause?: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Suite>;
@@ -2696,7 +2709,7 @@ export interface ExceptClause {
 		readonly exception: ExceptClauseException;
 	};
 	readonly __looseHints__?: {
-		readonly exception?: readonly (ExceptClauseExceptionAs | ExceptClauseExceptionList)[];
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly group: SlotHint<NonNullable<T.ExceptClause.Config>['group'], true>;
@@ -2717,6 +2730,9 @@ export interface FinallyClause {
 	readonly __slotNames__?: {
 		readonly _body: 'body';
 	};
+	readonly __looseHints__?: {
+		readonly body: BareArray<SuiteBlock>;
+	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Suite>;
 	};
@@ -2735,6 +2751,10 @@ export interface WithStatement {
 	};
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
+	};
+	readonly __looseHints__?: {
+		readonly resources: BareArray<WithClauseBare>;
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.WithStatement.Config>['async'], true>;
@@ -2796,7 +2816,7 @@ export interface FunctionDefinition {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters: NonEmptyArray<Parameter> | ParametersElements;
-		readonly return_type?: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3015,7 +3035,6 @@ export interface TypeAliasStatement {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
-		readonly value: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3058,6 +3077,7 @@ export interface ClassDefinition {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly bases?: NonEmptyArray<Expression | ListSplat | DictionarySplat | ParenthesizedListSplat | KeywordArgument>;
+		readonly body: BareArray<SuiteBlockClassDeclaration>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -3374,9 +3394,6 @@ export interface CaseAsPattern {
 	readonly __wrapperHints__?: {
 		readonly case_pattern: CasePattern;
 	};
-	readonly __looseHints__?: {
-		readonly case_pattern: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
-	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
 	};
@@ -3591,9 +3608,6 @@ export interface KeyValuePattern {
 	};
 	readonly __wrapperHints__?: {
 		readonly value: CasePattern;
-	};
-	readonly __looseHints__?: {
-		readonly value: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
 	};
 	readonly __slotHints__?: {
 		readonly key: SlotHint<NonNullable<T.KeyValuePattern.Config>['key']>;
@@ -3902,9 +3916,6 @@ export interface TypedDefaultParameter {
 	readonly __wrapperHints__?: {
 		readonly type: Type;
 	};
-	readonly __looseHints__?: {
-		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 		readonly default: _W0;
@@ -3931,9 +3942,6 @@ export interface AsPattern {
 		readonly expression:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression;
-	};
-	readonly __looseHints__?: {
-		readonly alias: readonly Expression[];
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -4300,9 +4308,6 @@ export interface Slice {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| Expression;
 	};
-	readonly __looseHints__?: {
-		readonly step?: readonly Expression[];
-	};
 	readonly __refusedWords__?: {
 		readonly start: _W0;
 		readonly stop: _W0;
@@ -4338,6 +4343,9 @@ export interface Call {
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.True | TSKindId.False | TSKindId.None | TSKindId.Ellipsis>
 			| PrimaryExpression;
 	};
+	readonly __looseHints__?: {
+		readonly arguments: BareArray<ArgumentList>;
+	};
 	readonly __refusedWords__?: {
 		readonly function: _W0;
 	};
@@ -4362,9 +4370,6 @@ export interface TypedParameter {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: Type;
-	};
-	readonly __looseHints__?: {
-		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -4477,10 +4482,6 @@ export interface UnionType {
 		readonly left: Type;
 		readonly right: Type;
 	};
-	readonly __looseHints__?: {
-		readonly left: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-		readonly right: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<NonNullable<T.UnionType.Config>['left']>;
 		readonly right: SlotHint<NonNullable<T.UnionType.Config>['right']>;
@@ -4505,10 +4506,6 @@ export interface ConstrainedType {
 		readonly base_type: Type;
 		readonly constraint: Type;
 	};
-	readonly __looseHints__?: {
-		readonly base_type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-		readonly constraint: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __slotHints__?: {
 		readonly baseType: SlotHint<NonNullable<T.ConstrainedType.Config>['baseType']>;
 		readonly constraint: SlotHint<NonNullable<T.ConstrainedType.Config>['constraint']>;
@@ -4530,9 +4527,6 @@ export interface MemberType {
 	};
 	readonly __wrapperHints__?: {
 		readonly qualifier: Type;
-	};
-	readonly __looseHints__?: {
-		readonly qualifier: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -5609,7 +5603,6 @@ export interface PrintStatementChevron {
 		readonly arguments: PrintChevronArguments;
 	};
 	readonly __looseHints__?: {
-		readonly chevron: readonly Expression[];
 		readonly arguments?: NonEmptyArray<Expression> | PrintChevronArguments;
 	};
 	readonly __slotHints__?: {
@@ -6181,9 +6174,6 @@ export interface AssignmentType {
 	readonly __wrapperHints__?: {
 		readonly type: Type;
 	};
-	readonly __looseHints__?: {
-		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
@@ -6216,9 +6206,6 @@ export interface AssignmentTyped {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: Type;
-	};
-	readonly __looseHints__?: {
-		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -6473,9 +6460,6 @@ export interface TypeParamTypeVar {
 	readonly __wrapperHints__?: {
 		readonly bounds: Type;
 	};
-	readonly __looseHints__?: {
-		readonly bounds?: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
@@ -6618,7 +6602,7 @@ export interface ConstructorDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters: NonEmptyArray<Parameter> | ParametersElements;
-		readonly return_type?: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['async'], true>;
@@ -6971,7 +6955,7 @@ export interface MethodDeclaration {
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParam> | TypeParamsItems;
 		readonly parameters: NonEmptyArray<Parameter> | ParametersElements;
-		readonly return_type?: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
+		readonly body: BareArray<SuiteBlock>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;

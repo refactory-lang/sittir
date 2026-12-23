@@ -849,55 +849,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	]
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	package_clause: 'identifier',
-	import_spec_list: 'import_spec_list_group',
-	var_spec_list: 'var_spec',
-	type_parameter_list: 'type_parameter_declarations',
-	parameter_list: 'parameter_list_elements',
-	expression_list: '_expression',
-	parenthesized_type: '_type',
-	type_arguments: 'type_elems',
-	pointer_type: '_type',
-	implicit_length_array_type: '_type',
-	slice_type: '_type',
-	struct_type: 'field_declaration_list',
-	negated_type: '_type',
-	field_declaration_list: 'field_declaration_list_group',
-	interface_type: 'interface_type_group',
-	type_elem: '_type',
-	block: 'statement_list',
-	expression_statement: '_expression',
-	inc_statement: '_expression',
-	dec_statement: '_expression',
-	empty_labeled_statement: 'identifier',
-	break_statement: 'identifier',
-	continue_statement: 'identifier',
-	goto_statement: 'identifier',
-	return_statement: 'expression_list',
-	go_statement: '_expression',
-	defer_statement: '_expression',
-	default_case: 'statement_list',
-	parenthesized_expression: '_expression',
-	variadic_argument: '_expression',
-	special_argument_list: 'special_argument_list_group',
-	argument_list: 'argument_list_elements',
-	literal_value: 'literal_value_elements',
-	raw_string_literal: 'raw_string_literal_content',
-	import_specs: 'import_spec',
-	type_parameter_declarations: 'type_parameter_declaration',
-	type_elems: 'type_elem',
-	field_declarations: 'field_declaration',
-	statements: '_statement',
-	types: '_type',
-	const_declaration_arm: 'const_spec',
-	type_declaration_arm: 'type_declaration_group',
-	channel_type_bidirectional: '_type',
-	channel_type_send_only: '_type',
-	channel_type_receive_only: '_type',
-	type_constraint: '_type'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'package_clause',
 	'import_declaration',
@@ -942,22 +893,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'channel_type_bidirectional',
 	'channel_type_send_only',
 	'channel_type_receive_only'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'import_spec_list',
-	'parameter_list',
-	'field_declaration_list',
-	'interface_type',
-	'block',
-	'break_statement',
-	'continue_statement',
-	'return_statement',
-	'default_case',
-	'special_argument_list',
-	'argument_list',
-	'literal_value',
-	'type_declaration_arm'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1090,17 +1025,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(

@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -3045,6 +3046,9 @@ export interface ImportClause {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<NamedImports>;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>;
 	};
@@ -3375,21 +3379,6 @@ export interface IfStatement {
 	};
 	readonly __wrapperHints__?: {
 		readonly alternative: ElseClause;
-	};
-	readonly __looseHints__?: {
-		readonly alternative?: readonly Exclude<
-			Statement,
-			| AmbientDeclaration
-			| ExportStatement
-			| ImportAlias
-			| ImportStatement
-			| InterfaceDeclaration
-			| InternalModule
-			| LexicalDeclaration
-			| Module
-			| TypeAliasDeclaration
-			| UsingDeclaration
-		>[];
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<T.ParenthesizedExpression>;
@@ -4389,7 +4378,6 @@ export interface Class {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly heritage?: readonly (ClassHeritageExtendsClause | ImplementsClause)[];
 		readonly body: readonly ClassBodyMember[];
 	};
 	readonly __refusedWords__?: {
@@ -4463,7 +4451,6 @@ export interface ClassDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly heritage?: readonly (ClassHeritageExtendsClause | ImplementsClause)[];
 		readonly body: readonly ClassBodyMember[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
@@ -4543,7 +4530,7 @@ export interface FunctionExpression {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 	};
 	readonly __refusedWords__?: {
@@ -4604,7 +4591,7 @@ export interface FunctionDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
@@ -4665,7 +4652,7 @@ export interface GeneratorFunction {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 	};
 	readonly __refusedWords__?: {
@@ -4726,7 +4713,7 @@ export interface GeneratorFunctionDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
@@ -5547,6 +5534,9 @@ export interface FormalParameters {
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
+	readonly __looseHints__?: {
+		readonly elements?: BareArray<FormalParametersElements> | readonly [];
+	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<T.FormalParametersElements | T.FormalParametersElementsReceiver, true>;
 	};
@@ -5766,7 +5756,7 @@ export interface FunctionSignature {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.FunctionSignatureAutomaticSemicolon;
 	};
 	readonly __refusedWords__?: {
@@ -6209,7 +6199,6 @@ export interface AbstractClassDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly heritage?: readonly (ClassHeritageExtendsClause | ImplementsClause)[];
 		readonly body: readonly ClassBodyMember[];
 	};
 	readonly __refusedWords__?: {
@@ -6623,7 +6612,6 @@ export interface RequiredParameter {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
@@ -6713,7 +6701,6 @@ export interface OptionalParameter {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
@@ -7045,7 +7032,7 @@ export interface AssertsAnnotation {
 		readonly asserts: Asserts;
 	};
 	readonly __looseHints__?: {
-		readonly asserts: Asserts | 'this' | readonly (TypePredicate | Identifier | 'this')[];
+		readonly asserts: Asserts | 'this';
 	};
 	readonly __slotHints__?: {
 		readonly asserts: SlotHint<NonNullable<T.Asserts>>;
@@ -7066,9 +7053,6 @@ export interface TupleParameter {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
-	};
-	readonly __looseHints__?: {
-		readonly type: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -7097,9 +7081,6 @@ export interface OptionalTupleParameter {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
-	};
-	readonly __looseHints__?: {
-		readonly type: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -7268,7 +7249,7 @@ export interface ConstructorType {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -8455,7 +8436,7 @@ export interface CallSignature {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __slotHints__?: {
 		readonly typeParameters: SlotHint<
@@ -8509,7 +8490,6 @@ export interface PropertySignature {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
@@ -8584,10 +8564,6 @@ export interface TypeParameter {
 	};
 	readonly __wrapperHints__?: {
 		readonly default: DefaultType;
-	};
-	readonly __looseHints__?: {
-		readonly constraint?: readonly ('extends' | ':')[];
-		readonly default?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -8741,8 +8717,7 @@ export interface ConstructSignature {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
-		readonly type?: readonly Type[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
@@ -9133,7 +9108,7 @@ export interface FunctionType {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __refusedWords__?: {
 		readonly returnType: _W0;
@@ -9343,6 +9318,9 @@ export interface ImportClauseGroup {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<NamedImports>;
+	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.NamespaceImport | T.NamedImports>;
 	};
@@ -9362,9 +9340,6 @@ export interface CatchClauseGroup {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
-	};
-	readonly __looseHints__?: {
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly parameter: _W0;
@@ -10176,7 +10151,7 @@ export interface ImportStatementClauseFrom {
 		readonly import_clause: ImportClause;
 	};
 	readonly __looseHints__?: {
-		readonly import_clause: readonly (NamespaceImport | NamedImports | ImportClauseDefaultImport)[];
+		readonly import_clause: BareArray<NamedImports>;
 	};
 	readonly __slotHints__?: {
 		readonly importClause: SlotHint<NonNullable<T.ImportStatementClauseFrom.Config>['importClause']>;
@@ -10291,9 +10266,6 @@ export interface ParenthesizedExpressionTyped {
 	};
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
-	};
-	readonly __looseHints__?: {
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W1;
@@ -10712,7 +10684,7 @@ export interface ImportClauseDefaultImport {
 		readonly import_clause_group: ImportClauseGroup;
 	};
 	readonly __looseHints__?: {
-		readonly import_clause_group?: readonly (NamespaceImport | NamedImports)[];
+		readonly import_clause_group?: BareArray<NamedImports>;
 	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
@@ -10823,9 +10795,6 @@ export interface ExportStatementDefaultFromNsFrom {
 	readonly __slotNames__?: {
 		readonly _namespace_export: 'namespaceExport';
 		readonly _source: 'source';
-	};
-	readonly __looseHints__?: {
-		readonly namespace_export: readonly (Identifier | String | 'default')[];
 	};
 	readonly __slotHints__?: {
 		readonly namespaceExport: SlotHint<T.NamespaceExport>;
@@ -10942,9 +10911,6 @@ export interface VariableDeclaratorPlain {
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
 	};
-	readonly __looseHints__?: {
-		readonly type?: readonly Type[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 		readonly value: _W1;
@@ -10976,9 +10942,6 @@ export interface VariableDeclaratorDefinite {
 	readonly __wrapperHints__?: {
 		readonly type: TypeAnnotation;
 	};
-	readonly __looseHints__?: {
-		readonly type: readonly Type[];
-	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
@@ -11005,9 +10968,6 @@ export interface ForDeclarationVarKind {
 	readonly __wrapperHints__?: {
 		readonly declarators: ForBinding;
 	};
-	readonly __looseHints__?: {
-		readonly declarators: readonly (Identifier | ObjectPattern | ArrayPattern)[];
-	};
 	readonly __slotHints__?: {
 		readonly declarators: SlotHint<NonNullable<T.ForBinding>>;
 	};
@@ -11033,7 +10993,6 @@ export interface ForDeclarationLetConstKind {
 		readonly declarators: ForBinding;
 	};
 	readonly __looseHints__?: {
-		readonly declarators: readonly (Identifier | ObjectPattern | ArrayPattern)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __slotHints__?: {
@@ -11065,7 +11024,6 @@ export interface ForDeclarationUsingKind {
 		readonly declarators: ForBinding;
 	};
 	readonly __looseHints__?: {
-		readonly declarators: readonly (Identifier | ObjectPattern | ArrayPattern)[];
 		readonly terminator?: TSKindId.AutomaticSemicolon | 0 | null;
 	};
 	readonly __slotHints__?: {
@@ -11188,7 +11146,6 @@ export interface SetterParameter {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
@@ -11271,7 +11228,7 @@ export interface MethodDefinitionPlain {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 	};
 	readonly __slotHints__?: {
@@ -11478,7 +11435,7 @@ export interface MethodSignaturePlain {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<NonNullable<T.MethodSignaturePlain.Config>['accessibilityModifier'], true>;
@@ -11653,7 +11610,7 @@ export interface AbstractMethodSignaturePlain {
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11839,7 +11796,6 @@ export interface PublicFieldDefinitionPlain {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
@@ -11945,7 +11901,6 @@ export interface PublicFieldDefinitionAccessor {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;
@@ -12013,7 +11968,7 @@ export interface ConstructorDeclaration {
 		readonly parameters: FormalParameters;
 	};
 	readonly __looseHints__?: {
-		readonly parameters: readonly (FormalParametersElements | FormalParametersElementsReceiver)[];
+		readonly parameters: BareArray<FormalParametersElements> | readonly [];
 		readonly body: readonly Statement[];
 	};
 	readonly __slotHints__?: {
@@ -12085,7 +12040,6 @@ export interface ReceiverParameterDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly type?: readonly Type[];
 	};
 	readonly __refusedWords__?: {
 		readonly value: _W1;

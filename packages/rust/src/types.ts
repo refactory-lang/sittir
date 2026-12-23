@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -3727,7 +3728,7 @@ export interface UnionItem {
 		readonly body: FieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedFieldDeclaration> | FieldDeclarationListElements;
@@ -3780,7 +3781,7 @@ export interface EnumItem {
 		readonly body: EnumVariantList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedEnumVariant> | EnumVariantListElements;
@@ -3863,7 +3864,8 @@ export interface EnumVariant {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
+		readonly body?: BareArray<FieldDeclarationList>;
 	};
 	readonly __shadowedTexts__?: {
 		readonly value: _W3;
@@ -3971,7 +3973,7 @@ export interface FieldDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W4;
@@ -4040,7 +4042,7 @@ export interface ExternCrateDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.ExternCrateDeclaration.Config>['visibilityModifier'], true>;
@@ -4114,7 +4116,7 @@ export interface ConstItem {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W4;
@@ -4200,7 +4202,7 @@ export interface StaticItem {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly mutable?: 'mut' | 'mut';
 	};
 	readonly __shadowedTexts__?: {
@@ -4288,7 +4290,7 @@ export interface TypeItem {
 		readonly type_parameters: TypeParameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly trailing_where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
@@ -4404,10 +4406,10 @@ export interface FunctionItem {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __shadowedTexts__?: {
@@ -4531,10 +4533,10 @@ export interface FunctionSignatureItem {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __shadowedTexts__?: {
@@ -4776,7 +4778,7 @@ export interface TraitItem {
 		readonly body: TraitInterfaceDeclarationBody;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly bounds?: NonEmptyArray<Type | Lifetime | HigherRankedTraitBound>;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
@@ -5404,7 +5406,8 @@ export interface UseDeclaration {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
+		readonly argument: BareArray<UseList>;
 	};
 	readonly __refusedWords__?: {
 		readonly argument: _W2;
@@ -5470,6 +5473,7 @@ export interface ScopedUseList {
 					| UseList
 					| ScopedUseList
 					| UseWildcard
+					| BareArray<UseList>
 			  >
 			| UseClauses;
 	};
@@ -5543,6 +5547,7 @@ export interface UseList {
 					| UseList
 					| ScopedUseList
 					| UseWildcard
+					| BareArray<UseList>
 			  >
 			| UseClauses;
 	};
@@ -5625,12 +5630,7 @@ export interface UseWildcard {
 		readonly _use_wildcard_group: 'useWildcardGroup';
 	};
 	readonly __looseHints__?: {
-		readonly use_wildcard_group?:
-			| UseWildcardGroup
-			| 'self'
-			| 'super'
-			| 'crate'
-			| readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
+		readonly use_wildcard_group?: UseWildcardGroup | 'self' | 'super' | 'crate';
 	};
 	readonly __slotHints__?: {
 		readonly useWildcardGroup: SlotHint<T.UseWildcardGroup, true>;
@@ -5651,6 +5651,9 @@ export interface Parameters {
 	readonly _elements?: ParametersElements | ParametersElementsReceiver;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
+	};
+	readonly __looseHints__?: {
+		readonly elements?: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<T.ParametersElements | T.ParametersElementsReceiver, true>;
@@ -7372,9 +7375,6 @@ export interface IfExpression {
 	readonly __wrapperHints__?: {
 		readonly alternative: ElseClause;
 	};
-	readonly __looseHints__?: {
-		readonly alternative?: readonly (Block | IfExpression)[];
-	};
 	readonly __shadowedTexts__?: {
 		readonly condition: _W3;
 	};
@@ -8461,6 +8461,21 @@ export interface UseClauses {
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
+	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<
+			| TSKindId.SelfModule
+			| Metavariable
+			| TSKindId.Super
+			| TSKindId.Crate
+			| Identifier
+			| ScopedIdentifier
+			| UseAsClause
+			| UseList
+			| ScopedUseList
+			| UseWildcard
+			| BareArray<UseList>
+		>;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W2;
@@ -9740,12 +9755,7 @@ export interface VisibilityModifierPub {
 		readonly visibility_modifier_pub_scope: VisibilityModifierPubScope;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier_pub_scope?:
-			| VisibilityModifierPubScope
-			| 'self'
-			| 'super'
-			| 'crate'
-			| readonly ('self' | 'super' | 'crate' | VisibilityModifierPubScopeInPath)[];
+		readonly visibility_modifier_pub_scope?: VisibilityModifierPubScope | 'self' | 'super' | 'crate';
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifierPubScope: SlotHint<NonNullable<T.VisibilityModifierPubScope>, true>;
@@ -9820,7 +9830,7 @@ export interface FunctionTypeTraitForm {
 	};
 	readonly __looseHints__?: {
 		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __shadowedTexts__?: {
 		readonly returnType: _W4;
@@ -9911,7 +9921,7 @@ export interface FunctionTypeFnForm {
 	readonly __looseHints__?: {
 		readonly for_lifetimes?: NonEmptyArray<Lifetime> | Lifetimes;
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 	};
 	readonly __shadowedTexts__?: {
 		readonly returnType: _W4;
@@ -9953,7 +9963,7 @@ export interface ModItemExternal {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __slotHints__?: {
 		readonly visibilityModifier: SlotHint<NonNullable<T.ModItemExternal.Config>['visibilityModifier'], true>;
@@ -9982,7 +9992,7 @@ export interface ModItemInline {
 		readonly body: DeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly body: readonly DeclarationStatement[];
 	};
 	readonly __slotHints__?: {
@@ -11031,7 +11041,7 @@ export interface StructItemBrace {
 		readonly body: FieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 		readonly body: NonEmptyArray<AttributedFieldDeclaration> | FieldDeclarationListElements;
@@ -11084,7 +11094,7 @@ export interface StructItemTuple {
 		readonly body: OrderedFieldDeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 		readonly body: NonEmptyArray<AttributedOrderedField> | OrderedFieldDeclarationListElements;
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
@@ -11134,7 +11144,7 @@ export interface StructItemUnit {
 		readonly type_parameters: TypeParameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
 	};
 	readonly __slotHints__?: {
@@ -11267,9 +11277,6 @@ export interface AttributedParameter {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
-	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
-	};
 	readonly __shadowedTexts__?: {
 		readonly content: _W4;
 	};
@@ -11401,7 +11408,7 @@ export interface AttributedOrderedField {
 		readonly visibility_modifier: VisibilityModifier;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W4;
@@ -11751,9 +11758,6 @@ export interface AttributedParameterReceiver {
 	readonly __wrapperHints__?: {
 		readonly attribute_item: AttributeItem;
 	};
-	readonly __looseHints__?: {
-		readonly attribute_item?: readonly ('self' | Metavariable | 'super' | 'crate' | Identifier | ScopedIdentifier)[];
-	};
 	readonly __slotHints__?: {
 		readonly attributeItem: SlotHint<NonNullable<T.AttributedParameterReceiver.Config>['attributeItem'], true>;
 		readonly content: SlotHint<T.ReceiverParameterDeclaration | T.SelfParameter>;
@@ -11990,10 +11994,10 @@ export interface MethodDeclaration {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __shadowedTexts__?: {
@@ -12117,10 +12121,10 @@ export interface SignatureMethodDeclaration {
 		readonly parameters: Parameters;
 	};
 	readonly __looseHints__?: {
-		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub' | readonly ('crate' | VisibilityModifierPub)[];
+		readonly visibility_modifier?: VisibilityModifier | 'crate' | 'pub';
 		readonly extern?: ExternModifier | 'extern' | readonly (EscapeSequence | StringContent)[];
 		readonly type_parameters?: NonEmptyArray<AttributedTypeParameter> | TypeParametersElements;
-		readonly parameters: readonly (ParametersElements | ParametersElementsReceiver)[];
+		readonly parameters: BareArray<ParametersElements> | readonly [];
 		readonly where_clause?: WhereClause | 'where' | NonEmptyArray<WherePredicate>;
 	};
 	readonly __shadowedTexts__?: {
@@ -27074,16 +27078,19 @@ export namespace UseClauses {
 		| [
 				...elements: NonEmptyArgs<
 					LooseValue<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.ScopedIdentifier
-						| T.UseAsClause
-						| T.UseList
-						| T.ScopedUseList
-						| T.UseWildcard,
+						| (
+								| TSKindId.SelfModule
+								| T.Metavariable
+								| TSKindId.Super
+								| TSKindId.Crate
+								| T.Identifier
+								| T.ScopedIdentifier
+								| T.UseAsClause
+								| T.UseList
+								| T.ScopedUseList
+								| T.UseWildcard
+						  )
+						| BareArray<T.UseList>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -27094,16 +27101,19 @@ export namespace UseClauses {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
 					LooseValue<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.ScopedIdentifier
-						| T.UseAsClause
-						| T.UseList
-						| T.ScopedUseList
-						| T.UseWildcard,
+						| (
+								| TSKindId.SelfModule
+								| T.Metavariable
+								| TSKindId.Super
+								| TSKindId.Crate
+								| T.Identifier
+								| T.ScopedIdentifier
+								| T.UseAsClause
+								| T.UseList
+								| T.ScopedUseList
+								| T.UseWildcard
+						  )
+						| BareArray<T.UseList>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -27114,16 +27124,19 @@ export namespace UseClauses {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							| TSKindId.SelfModule
-							| T.Metavariable
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
+							| (
+									| TSKindId.SelfModule
+									| T.Metavariable
+									| TSKindId.Super
+									| TSKindId.Crate
+									| T.Identifier
+									| T.ScopedIdentifier
+									| T.UseAsClause
+									| T.UseList
+									| T.ScopedUseList
+									| T.UseWildcard
+							  )
+							| BareArray<T.UseList>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -27136,16 +27149,19 @@ export namespace UseClauses {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							| TSKindId.SelfModule
-							| T.Metavariable
-							| TSKindId.Super
-							| TSKindId.Crate
-							| T.Identifier
-							| T.ScopedIdentifier
-							| T.UseAsClause
-							| T.UseList
-							| T.ScopedUseList
-							| T.UseWildcard,
+							| (
+									| TSKindId.SelfModule
+									| T.Metavariable
+									| TSKindId.Super
+									| TSKindId.Crate
+									| T.Identifier
+									| T.ScopedIdentifier
+									| T.UseAsClause
+									| T.UseList
+									| T.ScopedUseList
+									| T.UseWildcard
+							  )
+							| BareArray<T.UseList>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap

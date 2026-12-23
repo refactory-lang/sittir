@@ -7,7 +7,7 @@ import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
@@ -24,7 +24,7 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, DELIMITER_IMPORT, LIST_ROW_TYPES, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
+import { emptyArrayIsAbsent, finalSeatOf, DELIMITER_IMPORT, LIST_ROW_TYPES, withEmptyOverload, declaredOverload, refuseUndeclared, refusingParam, seatFunction, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, pruneUnusedImports, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -159,7 +159,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -1193,7 +1193,16 @@ function storedFieldCall(
 			'name' in field && !isRequired(field as AssembledNonterminal),
 			site
 		) ??
-		buildInternedArrayResolverCall(value, leafKinds, branchKinds, fieldMultiple, intern, elementType, defaultArmKindOf(field, nodeMap), site);
+		buildInternedArrayResolverCall(
+			'name' in field && emptyArrayIsAbsent(field as AssembledNonterminal, nodeMap, kindEntries) ? `_filled(${value})` : value,
+			leafKinds,
+			branchKinds,
+			fieldMultiple,
+			intern,
+			elementType,
+			defaultArmKindOf(field, nodeMap),
+			site
+		);
 	const baseCall = callFor(prop);
 	if (storageInfo?.kind !== 'kindEnum' && storageInfo?.kind !== 'mixedEnum') return baseCall;
 	const coercion =
@@ -1531,8 +1540,6 @@ interface WrapChildrenEntry {
 	readonly fromFunctionName: string | undefined;
 	readonly childSurface: 'direct' | 'spread' | 'array';
 	readonly kindIdExpr: string;
-	readonly elementKind: string | undefined;
-	readonly soleSlotOptional: boolean;
 	readonly forwardsFinalSeat: boolean;
 }
 
@@ -1573,8 +1580,6 @@ function collectWrapChildrenEntries(
 			fromFunctionName: node.fromFunctionName,
 			childSurface,
 			kindIdExpr: kindIdRef(entry),
-			elementKind: soleElementKindOf(node, nodeMap),
-			soleSlotOptional: childSurface === 'direct' && soleSlotFacts(node, nodeMap)?.required === false,
 			forwardsFinalSeat: childSurface === 'direct' && holdsFinalSeat(soleElementKindOf(node, nodeMap), nodeMap)
 		});
 	}
@@ -1606,34 +1611,10 @@ function emitWrapWithChildrenTable(
 	lines.push('};');
 	lines.push('');
 
-	// Emitted alongside `_wrapKindIds`, never on its own condition: the two
-	// are read by the same branch of `_resolveOneBranch`, so a gate that can
-	// admit one without the other emits a reference to a missing table.
-	lines.push('const _wrapElementKinds: { readonly [kind: string]: string } = {');
-	for (const e of entries) {
-		if (e.elementKind === undefined || isSupertypeCopy(nodeMap.nodes.get(e.elementKind))) continue;
-		lines.push(`  ${asciiJson(e.kind)}: ${asciiJson(e.elementKind)},`);
-	}
-	lines.push('};');
-	lines.push('');
-
-	// A 'direct' kind's own factory takes ONE child (`children[0]`): when that
-	// child is itself a list envelope (`_wrapElementKinds[kind]` names another
-	// `_wrapKindIds` member), an array given at this position names the
-	// envelope's elements, not this kind's own — `_wrapArray` has to build the
-	// inner envelope first. 'spread'/'array' kinds take the array as their own
-	// children directly and never recurse.
 	lines.push('const _wrapDirectKinds: ReadonlySet<string> = new Set([');
 	for (const e of entries) {
 		if (e.childSurface !== 'direct') continue;
 		lines.push(`  ${asciiJson(e.kind)},`);
-	}
-	lines.push(']);');
-	lines.push('');
-
-	lines.push('const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([');
-	for (const e of entries) {
-		if (e.soleSlotOptional) lines.push(`  ${asciiJson(e.kind)},`);
 	}
 	lines.push(']);');
 	lines.push('');
@@ -1667,22 +1648,12 @@ function emitWrapWithChildrenTable(
 	lines.push('}');
 	lines.push('');
 
-	// An array given where a wrap-children kind is expected: rule 4 (loose =
-	// strict + coercions) builds the envelope with one element per entry. A
-	// 'direct' kind's array is never its own children (it takes exactly one);
-	// when its sole child is itself a wrap-children kind (a nested list
-	// envelope), recurse into that kind first, then wrap the single result.
+	lines.push('function _filled(v: _LooseFieldInput): _LooseFieldInput {');
+	lines.push('  return Array.isArray(v) && v.length === 0 ? undefined : v;');
+	lines.push('}');
+	lines.push('');
 	lines.push('function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {');
-	lines.push('  const elementKind = _wrapElementKinds[kind];');
-	lines.push('  if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {');
-	lines.push('    if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;');
-	lines.push('    return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;');
-	lines.push('  }');
-	lines.push('  if (_wrapDirectKinds.has(kind) && arr.length > 0) {');
-	lines.push('    if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);');
-	lines.push('    return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);');
-	lines.push('  }');
-	lines.push('  return _wrapWithChildren(kind, arr) as Admit<T>;');
+	lines.push('  return (_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)) as Admit<T>;');
 	lines.push('}');
 	lines.push('');
 }

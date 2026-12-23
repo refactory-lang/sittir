@@ -1268,76 +1268,6 @@ const _wrapItemKinds: { readonly [kind: string]: readonly string[] | undefined }
 	]
 };
 
-const _wrapElementKinds: { readonly [kind: string]: string } = {
-	attribute_item: 'attribute',
-	inner_attribute_item: 'attribute',
-	declaration_list: '_declaration_statement',
-	enum_variant_list: 'enum_variant_list_elements',
-	field_declaration_list: 'field_declaration_list_elements',
-	ordered_field_declaration_list: 'ordered_field_declaration_list_elements',
-	where_clause: 'where_predicates',
-	removed_trait_bound: '_type',
-	type_parameters: 'type_parameters_elements',
-	use_list: 'use_clauses',
-	use_wildcard: 'use_wildcard_group',
-	extern_modifier: 'string_literal',
-	visibility_modifier: 'visibility_modifier_pub',
-	lifetime: 'identifier',
-	for_lifetimes: 'lifetimes',
-	tuple_type: 'types',
-	use_bounds: 'use_bounds_elements',
-	type_arguments: 'type_arguments_elements',
-	try_expression: '_expression',
-	return_expression: '_expression',
-	yield_expression: '_expression',
-	arguments: 'arguments_elements',
-	parenthesized_expression: '_expression',
-	tuple_expression: 'tuple_expression_elements',
-	field_initializer_list: 'field_initializer_list_elements',
-	base_field_initializer: '_expression',
-	match_block: 'match_block_arms',
-	const_block: 'block',
-	label: 'identifier',
-	continue_expression: 'label',
-	await_expression: '_expression',
-	unsafe_block: 'block',
-	try_block: 'block',
-	tuple_pattern: 'tuple_pattern_elements',
-	slice_pattern: 'patterns',
-	macro_rules: 'macro_rule',
-	enum_variant_list_elements: 'attributed_enum_variant',
-	field_declaration_list_elements: 'attributed_field_declaration',
-	ordered_field_declaration_list_elements: 'attributed_ordered_field',
-	where_predicates: 'where_predicate',
-	type_parameters_elements: 'attributed_type_parameter',
-	parameters_elements: 'attributed_parameter',
-	lifetimes: 'lifetime',
-	types: '_type',
-	type_arguments_elements: 'type_argument',
-	arguments_elements: 'argument',
-	patterns: '_pattern',
-	struct_pattern_elements: 'field_pattern',
-	reference_expression_raw_const: '_expression',
-	reference_expression_raw_mut: '_expression',
-	reference_expression_mut: '_expression',
-	reference_expression_bare: '_expression',
-	visibility_modifier_pub_scope: 'visibility_modifier_pub_scope_in_path',
-	visibility_modifier_pub: 'visibility_modifier_pub_scope',
-	or_pattern_prefix: '_pattern',
-	pointer_type_const: '_type',
-	pointer_type_mut: '_type',
-	range_expression_lower_bounded: '_expression',
-	range_expression_upper_bounded: '_expression',
-	expression_statement_with_semi: '_expression',
-	line_comment_doc_outer: 'doc_comment',
-	line_comment_doc_inner: 'doc_comment',
-	block_comment_doc_outer: '_block_comment_content',
-	block_comment_doc_inner: '_block_comment_content',
-	array_expression_list: 'array_expression_list_elements',
-	parameters_elements_receiver_group: 'parameters_elements',
-	closure_parameter: '_pattern'
-};
-
 const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'expression_statement',
 	'non_special_token',
@@ -1408,33 +1338,6 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'array_expression_list',
 	'parameters_elements_receiver_group',
 	'closure_parameter'
-]);
-
-const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
-	'enum_variant_list',
-	'field_declaration_list',
-	'ordered_field_declaration_list',
-	'where_clause',
-	'use_list',
-	'use_wildcard',
-	'parameters',
-	'extern_modifier',
-	'use_bounds',
-	'return_expression',
-	'yield_expression',
-	'arguments',
-	'field_initializer_list',
-	'match_block',
-	'continue_expression',
-	'tuple_pattern',
-	'slice_pattern',
-	'block_comment',
-	'use_wildcard_group',
-	'visibility_modifier_pub',
-	'block_comment_doc_outer',
-	'block_comment_doc_inner',
-	'array_expression_list',
-	'parameters_elements_receiver_group'
 ]);
 
 function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown {
@@ -1665,17 +1568,14 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	}
 }
 
+function _filled(v: _LooseFieldInput): _LooseFieldInput {
+	return Array.isArray(v) && v.length === 0 ? undefined : v;
+}
+
 function _wrapArray<T>(kind: string, arr: readonly unknown[]): Admit<T> {
-	const elementKind = _wrapElementKinds[kind];
-	if (_wrapDirectKinds.has(kind) && elementKind !== undefined && elementKind in _wrapKindIds) {
-		if (arr.length === 0 && _wrapOptionalSoleKinds.has(kind)) return _wrapWithChildren(kind, []) as Admit<T>;
-		return _wrapWithChildren(kind, [_wrapArray(elementKind, arr)]) as Admit<T>;
-	}
-	if (_wrapDirectKinds.has(kind) && arr.length > 0) {
-		if (arr.length > 1) throw new Error(`${kind} takes one item, not ${arr.length}: ${describeValue(arr)}`);
-		return _resolveOneBranch<T>(arr[0] as _LooseFieldInput, kind);
-	}
-	return _wrapWithChildren(kind, arr) as Admit<T>;
+	return (
+		_wrapDirectKinds.has(kind) ? _resolveByKind(kind as keyof _FromMap, arr) : _wrapWithChildren(kind, arr)
+	) as Admit<T>;
 }
 
 function _resolveOneBranch<T>(
@@ -5434,7 +5334,12 @@ export function coerceToUseWildcard(input?: T.UseWildcard.Loose): ReturnType<typ
 export function resolveParameters_elements(
 	value: T.Parameters.LooseConfig['elements']
 ): Admit<T.Parameters['_elements']> {
-	return _resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(value, _K2, _K26, 'parameters_elements');
+	return _resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(
+		_filled(value),
+		_K2,
+		_K26,
+		'parameters_elements'
+	);
 }
 
 export function coerceToParameters(): T.EmptyParameters;
@@ -5449,7 +5354,7 @@ export function coerceToParameters(input?: T.Parameters.Loose): ReturnType<typeo
 		currentHandle()?.admit?.(TSKindId.Parameters, [input], undefined, true);
 	return F.buildParameters(
 		_resolveOne<T.ParametersElements | T.ParametersElementsReceiver>(
-			configFieldOr(input, 'elements', () => input, TSKindId.Parameters),
+			_filled(configFieldOr(input, 'elements', () => input, TSKindId.Parameters)),
 			_K2,
 			_K26,
 			'parameters_elements'

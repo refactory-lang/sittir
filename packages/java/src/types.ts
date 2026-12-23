@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	WidenSlots,
 	LooseValue,
+	BareArray,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -3136,9 +3137,6 @@ export interface Wildcard {
 	readonly __wrapperHints__?: {
 		readonly wildcard_bounds: WildcardBounds;
 	};
-	readonly __looseHints__?: {
-		readonly wildcard_bounds?: readonly (Type | WildcardBoundsArm)[];
-	};
 	readonly __shadowedTexts__?: {
 		readonly wildcardBounds: _W1;
 	};
@@ -3213,7 +3211,6 @@ export interface SwitchExpression {
 		readonly body: SwitchBlock;
 	};
 	readonly __looseHints__?: {
-		readonly condition: readonly Expression[];
 		readonly body: readonly (SwitchBlockStatementGroup | SwitchRule)[];
 	};
 	readonly __slotHints__?: {
@@ -3269,9 +3266,6 @@ export interface SwitchRule {
 	readonly __slotNames__?: {
 		readonly _switch_label: 'switchLabel';
 		readonly _content: 'content';
-	};
-	readonly __looseHints__?: {
-		readonly switch_label: readonly (SwitchLabelArm | 'default')[];
 	};
 	readonly __slotHints__?: {
 		readonly switchLabel: SlotHint<T.SwitchLabel>;
@@ -3531,9 +3525,6 @@ export interface DoStatement {
 	readonly __wrapperHints__?: {
 		readonly condition: ParenthesizedExpression;
 	};
-	readonly __looseHints__?: {
-		readonly condition: readonly Expression[];
-	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<NonNullable<T.DoStatement.Config>['body']>;
 		readonly condition: SlotHint<NonNullable<T.DoStatement.Config>['condition']>;
@@ -3635,7 +3626,6 @@ export interface SynchronizedStatement {
 		readonly body: Block;
 	};
 	readonly __looseHints__?: {
-		readonly parenthesized_expression: readonly Expression[];
 		readonly body: readonly Statement[];
 	};
 	readonly __slotHints__?: {
@@ -3922,9 +3912,6 @@ export interface IfStatement {
 	readonly __wrapperHints__?: {
 		readonly condition: ParenthesizedExpression;
 	};
-	readonly __looseHints__?: {
-		readonly condition: readonly Expression[];
-	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.IfStatement.Config>['condition']>;
 		readonly consequence: SlotHint<NonNullable<T.IfStatement.Config>['consequence']>;
@@ -3949,9 +3936,6 @@ export interface WhileStatement {
 	};
 	readonly __wrapperHints__?: {
 		readonly condition: ParenthesizedExpression;
-	};
-	readonly __looseHints__?: {
-		readonly condition: readonly Expression[];
 	};
 	readonly __slotHints__?: {
 		readonly condition: SlotHint<NonNullable<T.WhileStatement.Config>['condition']>;
@@ -4139,6 +4123,7 @@ export interface Annotation {
 			| MarkerAnnotation
 			| Annotation
 			| ElementValuePair
+			| BareArray<ElementValueArrayInitializer>
 		)[];
 	};
 	readonly __refusedWords__?: {
@@ -4186,6 +4171,16 @@ export interface AnnotationArgumentList {
 			| ElementValuePair
 		)[];
 	};
+	readonly __looseHints__?: {
+		readonly content?: readonly (
+			| Expression
+			| ElementValueArrayInitializer
+			| MarkerAnnotation
+			| Annotation
+			| ElementValuePair
+			| BareArray<ElementValueArrayInitializer>
+		)[];
+	};
 	readonly __refusedWords__?: {
 		readonly contents: _W0;
 	};
@@ -4224,6 +4219,9 @@ export interface ElementValuePair {
 			| MarkerAnnotation
 			| Annotation;
 	};
+	readonly __looseHints__?: {
+		readonly value: BareArray<ElementValueArrayInitializer>;
+	};
 	readonly __refusedWords__?: {
 		readonly key: _W0;
 		readonly value: _W0;
@@ -4252,7 +4250,13 @@ export interface ElementValueArrayInitializer {
 	};
 	readonly __looseHints__?: {
 		readonly element_values?:
-			| NonEmptyArray<Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation>
+			| NonEmptyArray<
+					| Expression
+					| ElementValueArrayInitializer
+					| MarkerAnnotation
+					| Annotation
+					| BareArray<ElementValueArrayInitializer>
+			  >
 			| ElementValues;
 	};
 	readonly __slotHints__?: {
@@ -4785,7 +4789,6 @@ export interface ClassDeclaration {
 			| 'non-sealed'
 		>;
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
-		readonly extends?: readonly Type[];
 		readonly implements?: NonEmptyArray<Type>;
 		readonly permits?: NonEmptyArray<Type>;
 		readonly body: readonly (
@@ -5732,6 +5735,7 @@ export interface AnnotationTypeElementDeclaration {
 			| 'non-sealed'
 		>;
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
+		readonly value?: BareArray<ElementValueArrayInitializer>;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W0;
@@ -6028,6 +6032,7 @@ export interface VariableDeclarator {
 	};
 	readonly __looseHints__?: {
 		readonly dimensions?: readonly (MarkerAnnotation | Annotation)[];
+		readonly value?: BareArray<ArrayInitializer>;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W2;
@@ -6059,7 +6064,9 @@ export interface ArrayInitializer {
 		readonly variable_initializers: VariableInitializers;
 	};
 	readonly __looseHints__?: {
-		readonly variable_initializers?: NonEmptyArray<Expression | ArrayInitializer> | VariableInitializers;
+		readonly variable_initializers?:
+			| NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>>
+			| VariableInitializers;
 	};
 	readonly __slotHints__?: {
 		readonly variableInitializers: SlotHint<
@@ -6865,7 +6872,7 @@ export interface ArrayCreationExpressionArm2 {
 	};
 	readonly __looseHints__?: {
 		readonly dimensions: readonly (MarkerAnnotation | Annotation)[];
-		readonly value: NonEmptyArray<Expression | ArrayInitializer> | VariableInitializers;
+		readonly value: NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>> | VariableInitializers;
 	};
 	readonly __slotHints__?: {
 		readonly dimensions: SlotHint<T.Dimensions>;
@@ -6911,6 +6918,15 @@ export interface ElementValues {
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
+	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<
+			| Expression
+			| ElementValueArrayInitializer
+			| MarkerAnnotation
+			| Annotation
+			| BareArray<ElementValueArrayInitializer>
+		>;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W0;
@@ -7025,6 +7041,9 @@ export interface VariableInitializers {
 	readonly _delimiter?: Delimiter;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
+	};
+	readonly __looseHints__?: {
+		readonly item: NonEmptyArray<Expression | ArrayInitializer | BareArray<ArrayInitializer>>;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W0;
@@ -7270,9 +7289,6 @@ export interface SwitchLabelArm {
 	};
 	readonly __wrapperHints__?: {
 		readonly guard: Guard;
-	};
-	readonly __looseHints__?: {
-		readonly guard?: readonly Expression[];
 	};
 	readonly __refusedWords__?: {
 		readonly contents: _W0;
@@ -17302,7 +17318,8 @@ export namespace AnnotationArgumentList {
 		| [
 				...children:
 					| LooseValue<
-							T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair,
+							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)
+							| BareArray<T.ElementValueArrayInitializer>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -17312,7 +17329,8 @@ export namespace AnnotationArgumentList {
 		| [
 				children: ListItems<
 					LooseValue<
-						T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair,
+						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation | T.ElementValuePair)
+						| BareArray<T.ElementValueArrayInitializer>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -19742,7 +19760,8 @@ export namespace ElementValues {
 		| [
 				...elements: NonEmptyArgs<
 					LooseValue<
-						T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
+						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
+						| BareArray<T.ElementValueArrayInitializer>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -19753,7 +19772,8 @@ export namespace ElementValues {
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
 					LooseValue<
-						T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
+						| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
+						| BareArray<T.ElementValueArrayInitializer>,
 						T.LeafScalarMap,
 						T.LeafStringMap,
 						T.NamespaceMap
@@ -19764,7 +19784,8 @@ export namespace ElementValues {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
+							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
+							| BareArray<T.ElementValueArrayInitializer>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -19777,7 +19798,8 @@ export namespace ElementValues {
 				elements: ListItems<
 					NonEmptyArgs<
 						LooseValue<
-							T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation,
+							| (T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation)
+							| BareArray<T.ElementValueArrayInitializer>,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -19958,24 +19980,48 @@ export namespace VariableInitializers {
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
-					LooseValue<T.Expression | T.ArrayInitializer, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<
+						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				...elements: NonEmptyArgs<
-					LooseValue<T.Expression | T.ArrayInitializer, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+					LooseValue<
+						(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap
+					>
 				>
 		  ]
 		| [
 				elements: ListItems<
-					NonEmptyArgs<LooseValue<T.Expression | T.ArrayInitializer, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					NonEmptyArgs<
+						LooseValue<
+							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+						>
+					>
 				>
 		  ]
 		| [
 				options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 				elements: ListItems<
-					NonEmptyArgs<LooseValue<T.Expression | T.ArrayInitializer, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>>
+					NonEmptyArgs<
+						LooseValue<
+							(T.Expression | T.ArrayInitializer) | BareArray<T.ArrayInitializer>,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap
+						>
+					>
 				>
 		  ]
 		| [list: Admit<T.VariableInitializers> | T.VariableInitializers.LooseConfig]
