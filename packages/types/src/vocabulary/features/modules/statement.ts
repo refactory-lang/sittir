@@ -1,4 +1,4 @@
-import type { GrammarMap, Slot } from '../../map.ts';
+import type { GrammarMap } from '../../map.ts';
 import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Statement {

@@ -591,12 +591,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		);
 		return ternary(binary(spelling, '===', id('undefined')), items[0]!, named);
 	};
-	const factEntryOf = (owner: string, fact: PortableSpelledFact, value: Primary, built: string): Argument => {
-		const entry = obj([
-			['index', placeOf(value, fact.name, 'index')],
-			['item', call(id(built), spelledItemOf(owner, fact, value))]
-		]);
-		return fact.modifier === undefined ? entry : t.spreadElement(paren(ternary(flagged(value, fact.modifier), t.array(entry), t.array())));
+	const factEntriesOf = (owner: string, facts: readonly PortableSpelledFact[], value: Primary, built: string): Expression => {
+		const entries = facts.map((fact) => ({
+			fact,
+			entry: obj([
+				['index', placeOf(value, fact.name, 'index')],
+				['item', call(id(built), spelledItemOf(owner, fact, value))]
+			])
+		}));
+		const listed = ({ fact, entry }: (typeof entries)[number]): Expression => (fact.modifier === undefined ? t.array(entry) : ternary(flagged(value, fact.modifier), t.array(entry), t.array()));
+		return entries.length === 1 ? listed(entries[0]!) : t.array(...entries.map((held) => (held.fact.modifier === undefined ? held.entry : t.spreadElement(paren(listed(held))))));
 	};
 	const filledOf = (owner: string, route: PortableSlotRoute, items: Expression): Expression => (route.minimum === undefined ? items : call(id(uses('atLeast')), str(`${owner}.${route.name}`), num(route.minimum), items));
 	const ownedEntries = (container: PortableContainer, { owner, arm, value }: Held): (readonly [string, Expression])[] =>
@@ -608,7 +612,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (arm.slots.some((slot) => slot.name === route.name)) return fail(`arm ${arm.kind} routes ${route.name} itself and through its container ${container.builder}`);
 			if ((facts.length > 0 || route.minimum !== undefined) && !route.multiple) return fail(`${route.name} is spelled with facts or never empty, but holds one item`);
 			const held = stated ? slotValue(owner, arm, route, value, true) : t.array();
-			const spelled = facts.length === 0 ? held : call(id(uses('withSpelled')), held, t.array(...facts.map((fact) => factEntryOf(owner, fact, value, slotFunction(owner, arm, route, 0)))));
+			const spelled = facts.length === 0 ? held : call(id(uses('withSpelled')), held, factEntriesOf(owner, facts, value, slotFunction(owner, arm, route, 0)));
 			return [[route.steps[0]!.key, filledOf(owner, route, spelled)] as const];
 		});
 	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.minimum !== undefined));

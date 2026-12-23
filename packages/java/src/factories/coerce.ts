@@ -24,6 +24,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -3781,7 +3782,8 @@ export function coerceToFinallyClause<const I extends T.FinallyClause.Loose | un
 ): ReturnType<typeof F.buildFinallyClause>;
 export function coerceToFinallyClause(input?: undefined): ReturnType<typeof F.buildFinallyClause>;
 export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.buildFinallyClause> {
-	if (args.length > 1) return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.FinallyClause, TSKindId.Block))
+		return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.FinallyClause.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FinallyClause))
 		return input as unknown as ReturnType<typeof F.buildFinallyClause>;
@@ -5042,7 +5044,7 @@ export function coerceToSuperInterfaces<const I extends T.SuperInterfaces.Loose>
 	>
 ): ReturnType<typeof F.buildSuperInterfaces>;
 export function coerceToSuperInterfaces(...args: unknown[]): ReturnType<typeof F.buildSuperInterfaces> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.SuperInterfaces, TSKindId.TypeList))
 		return F.buildSuperInterfaces(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.SuperInterfaces.Loose;
 	if (isNodeOfKind(input, TSKindId.SuperInterfaces))
@@ -5089,7 +5091,8 @@ export function coerceToPermits<const I extends T.Permits.Loose>(
 	>
 ): ReturnType<typeof F.buildPermits>;
 export function coerceToPermits(...args: unknown[]): ReturnType<typeof F.buildPermits> {
-	if (args.length > 1) return F.buildPermits(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.Permits, TSKindId.TypeList))
+		return F.buildPermits(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.Permits.Loose;
 	if (isNodeOfKind(input, TSKindId.Permits)) return input as unknown as ReturnType<typeof F.buildPermits>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'typeList', TSKindId.Permits))
@@ -5150,7 +5153,8 @@ export function coerceToStaticInitializer<const I extends T.StaticInitializer.Lo
 ): ReturnType<typeof F.buildStaticInitializer>;
 export function coerceToStaticInitializer(input?: undefined): ReturnType<typeof F.buildStaticInitializer>;
 export function coerceToStaticInitializer(...args: unknown[]): ReturnType<typeof F.buildStaticInitializer> {
-	if (args.length > 1) return F.buildStaticInitializer(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.StaticInitializer, TSKindId.Block))
+		return F.buildStaticInitializer(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.StaticInitializer.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.StaticInitializer))
 		return input as unknown as ReturnType<typeof F.buildStaticInitializer>;
@@ -5654,7 +5658,7 @@ export function coerceToExtendsInterfaces<const I extends T.ExtendsInterfaces.Lo
 	>
 ): ReturnType<typeof F.buildExtendsInterfaces>;
 export function coerceToExtendsInterfaces(...args: unknown[]): ReturnType<typeof F.buildExtendsInterfaces> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ExtendsInterfaces, TSKindId.TypeList))
 		return F.buildExtendsInterfaces(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.ExtendsInterfaces.Loose;
 	if (isNodeOfKind(input, TSKindId.ExtendsInterfaces))

@@ -36989,8 +36989,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 				decorators: atLeast(
 					'declaration.member.method.decorators',
 					1,
-					withSpelled((value.decorators ?? []).map(declaration_member_method$373_decorators), [
-						...((value.$modifiers ?? []).includes('override')
+					withSpelled(
+						(value.decorators ?? []).map(declaration_member_method$373_decorators),
+						(value.$modifiers ?? []).includes('override')
 							? [
 									{
 										index: value.$at?.override?.index,
@@ -37005,8 +37006,8 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 										)
 									}
 								]
-							: [])
-					])
+							: []
+					)
 				)
 			});
 		}
@@ -37020,8 +37021,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 					decorators: atLeast(
 						'declaration.member.method.special.decorators',
 						1,
-						withSpelled((value.decorators ?? []).map(declaration_member_method_special$373_decorators), [
-							...((value.$modifiers ?? []).includes('override')
+						withSpelled(
+							(value.decorators ?? []).map(declaration_member_method_special$373_decorators),
+							(value.$modifiers ?? []).includes('override')
 								? [
 										{
 											index: value.$at?.override?.index,
@@ -37036,8 +37038,8 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 											)
 										}
 									]
-								: [])
-						])
+								: []
+						)
 					)
 				});
 			}
@@ -37049,8 +37051,9 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 					decorators: atLeast(
 						'declaration.member.method.special.decorators',
 						1,
-						withSpelled((value.decorators ?? []).map(declaration_member_method_special$373$1_decorators), [
-							...((value.$modifiers ?? []).includes('override')
+						withSpelled(
+							(value.decorators ?? []).map(declaration_member_method_special$373$1_decorators),
+							(value.$modifiers ?? []).includes('override')
 								? [
 										{
 											index: value.$at?.override?.index,
@@ -37065,8 +37068,8 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$S
 											)
 										}
 									]
-								: [])
-						])
+								: []
+						)
 					)
 				});
 			}
@@ -121027,8 +121030,9 @@ const declaration_member_method = (
 		decorators: atLeast(
 			'declaration.member.method.decorators',
 			1,
-			withSpelled((input.decorators ?? []).map(declaration_member_method$373_decorators), [
-				...((input.$modifiers ?? []).includes('override')
+			withSpelled(
+				(input.decorators ?? []).map(declaration_member_method$373_decorators),
+				(input.$modifiers ?? []).includes('override')
 					? [
 							{
 								index: input.$at?.override?.index,
@@ -121043,8 +121047,8 @@ const declaration_member_method = (
 								)
 							}
 						]
-					: [])
-			])
+					: []
+			)
 		)
 	});
 };
@@ -121101,8 +121105,9 @@ const declaration_member_method_special = (
 			decorators: atLeast(
 				'declaration.member.method.special.decorators',
 				1,
-				withSpelled((input.decorators ?? []).map(declaration_member_method_special$373_decorators), [
-					...((input.$modifiers ?? []).includes('override')
+				withSpelled(
+					(input.decorators ?? []).map(declaration_member_method_special$373_decorators),
+					(input.$modifiers ?? []).includes('override')
 						? [
 								{
 									index: input.$at?.override?.index,
@@ -121117,8 +121122,8 @@ const declaration_member_method_special = (
 									)
 								}
 							]
-						: [])
-				])
+						: []
+				)
 			)
 		});
 	}
@@ -121129,8 +121134,9 @@ const declaration_member_method_special = (
 		decorators: atLeast(
 			'declaration.member.method.special.decorators',
 			1,
-			withSpelled((input.decorators ?? []).map(declaration_member_method_special$373$1_decorators), [
-				...((input.$modifiers ?? []).includes('override')
+			withSpelled(
+				(input.decorators ?? []).map(declaration_member_method_special$373$1_decorators),
+				(input.$modifiers ?? []).includes('override')
 					? [
 							{
 								index: input.$at?.override?.index,
@@ -121145,8 +121151,8 @@ const declaration_member_method_special = (
 								)
 							}
 						]
-					: [])
-			])
+					: []
+			)
 		)
 	});
 };

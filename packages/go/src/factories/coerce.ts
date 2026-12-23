@@ -25,6 +25,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -3046,7 +3047,7 @@ export function coerceToReturnStatement<const I extends T.ReturnStatement.Loose 
 ): ReturnType<typeof F.buildReturnStatement>;
 export function coerceToReturnStatement(input?: undefined): ReturnType<typeof F.buildReturnStatement>;
 export function coerceToReturnStatement(...args: unknown[]): ReturnType<typeof F.buildReturnStatement> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ReturnStatement, TSKindId.ExpressionList))
 		return F.buildReturnStatement(coerceToExpressionList(...(args as Parameters<typeof coerceToExpressionList>)));
 	const input = args[0] as T.ReturnStatement.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))

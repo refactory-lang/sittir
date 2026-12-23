@@ -233,7 +233,9 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'type']
 		],
 		single: [
+			['_prefix', 'Predicate.prefix'],
 			['_name', 'Predicate.name'],
+			['_type', 'Predicate.type'],
 			['_parameters', 'Predicate.parameters']
 		],
 		nodeOnly: [
@@ -250,6 +252,7 @@ export const structure: StructureTable = Object.freeze({
 	54: {
 		kind: 'list_element_quantifier',
 		required: [['_quantifier', 'quantifier']],
+		single: [['_quantifier', 'ListElementQuantifier.quantifier']],
 		kindIds: [['_quantifier', 'ListElementQuantifier.quantifier', [2, 3, 4]]],
 		config: ['quantifier']
 	},
@@ -298,7 +301,10 @@ export const structure: StructureTable = Object.freeze({
 	58: {
 		kind: 'grouping_group',
 		required: [['_group_expression', 'groupExpression']],
-		single: [['_group_expression', 'GroupingGroup.groupExpression']],
+		single: [
+			['_group_expression', 'GroupingGroup.groupExpression'],
+			['_anchor', 'GroupingGroup.anchor']
+		],
 		nodeOnly: [
 			['_group_expression', 'GroupingGroup.groupExpression', 'a built Definition / GroupExpressionArm', [34, 56]]
 		],
@@ -342,6 +348,7 @@ export const structure: StructureTable = Object.freeze({
 	},
 	63: {
 		kind: 'named_node_group_children',
+		single: [['_anchor', 'NamedNodeGroupChildren.anchor']],
 		nonEmpty: [['_named_node_expressions', 'named_node_group_children.namedNodeExpressions']],
 		nodeOnly: [
 			[
@@ -358,7 +365,10 @@ export const structure: StructureTable = Object.freeze({
 	64: {
 		kind: 'named_node_group_anchored_last',
 		required: [['_last', 'last']],
-		single: [['_last', 'NamedNodeGroupAnchoredLast.last']],
+		single: [
+			['_anchor', 'NamedNodeGroupAnchoredLast.anchor'],
+			['_last', 'NamedNodeGroupAnchoredLast.last']
+		],
 		nodeOnly: [
 			[
 				'_named_node_expressions',

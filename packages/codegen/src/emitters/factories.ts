@@ -2114,13 +2114,13 @@ export function compoundStructureRow(
 	const nonEmpty = stored
 		.filter((f) => needsNonEmptyHoist(f, nodeMap))
 		.map((f) => [f.storageKey, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`] as const);
+	const emitted = emittedSlots(nodeStorage.slots, spreadFacts, registered);
 	const checks = slotStorageChecks(
-		emittedSlots(nodeStorage.slots, spreadFacts, registered).map((f) => [f, f.storageKey] as const),
+		emitted.map((f) => [f, f.storageKey] as const),
 		node.typeName,
 		nodeMap
 	);
-	const scalar = new Set([...checks.booleans, ...checks.kindIds, ...checks.texts].map(([key]) => key));
-	const single = stored.filter((f) => !isMultiple(f) && !scalar.has(f.storageKey)).map((f) => [f.storageKey, bareTextLabel(f, node.typeName)] as const);
+	const single = emitted.filter((f) => !isMultiple(f)).map((f) => [f.storageKey, bareTextLabel(f, node.typeName)] as const);
 	const shape = classifyFactoryShape(node, nodeMap);
 	const configFirst = shape === 'config';
 	const arrival = configFirst ? 'key' : leadingOptions === undefined ? 0 : 1;

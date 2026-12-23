@@ -30,6 +30,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -8804,7 +8805,8 @@ export function coerceToSuiteBlock<const I extends T.SuiteBlock.Loose | undefine
 ): ReturnType<typeof F.buildSuiteBlock>;
 export function coerceToSuiteBlock(input?: undefined): ReturnType<typeof F.buildSuiteBlock>;
 export function coerceToSuiteBlock(...args: unknown[]): ReturnType<typeof F.buildSuiteBlock> {
-	if (args.length > 1) return F.buildSuiteBlock(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.SuiteBlock, TSKindId.Block))
+		return F.buildSuiteBlock(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.SuiteBlock.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.SuiteBlock))
 		return input as unknown as ReturnType<typeof F.buildSuiteBlock>;
@@ -9404,7 +9406,7 @@ export function coerceToSuiteBlockClassDeclaration(
 export function coerceToSuiteBlockClassDeclaration(
 	...args: unknown[]
 ): ReturnType<typeof F.buildSuiteBlockClassDeclaration> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.SuiteBlockClassDeclaration, TSKindId.BlockClassDeclaration))
 		return F.buildSuiteBlockClassDeclaration(
 			coerceToBlockClassDeclaration(...(args as Parameters<typeof coerceToBlockClassDeclaration>))
 		);

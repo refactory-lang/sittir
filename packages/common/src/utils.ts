@@ -889,6 +889,10 @@ export function isWrapperConfig(
 	);
 }
 
+export function isItemConfig(input: unknown, ...holders: readonly unknown[]): boolean {
+	return input !== null && typeof input === 'object' && !Array.isArray(input) && !isNodeValue(input) && '$type' in input && !holders.includes(input.$type);
+}
+
 export function configFieldOr(
 	input: unknown,
 	key: string,

@@ -38,7 +38,7 @@ describe('the portable read', () => {
 	});
 
 	it('reads a metavariable as its path with its name as the value, and builds the $ back', () => {
-		const source = 'macro_rules! m {($t:ty) => {$t}}\n';
+		const source = 'macro_rules! m {\n    ($t:ty) => {$t};\n}\n';
 		expect(readFirst(source)).toMatchObject({ rules: [{ transcriber: { tokens: [{ $path: 'macro.identifier.metavariable', $value: 't' }] } }] });
 		expect(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never)).toBeDefined();
 		expect(String(runtime.engine.render(runtime.build({ $path: 'macro.identifier.metavariable', $value: 'x' } as never) as never))).toBe('$x');

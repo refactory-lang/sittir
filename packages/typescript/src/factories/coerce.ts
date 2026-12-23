@@ -29,6 +29,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -4029,7 +4030,7 @@ export function coerceToFinallyClause<const I extends T.FinallyClause.Loose | un
 ): ReturnType<typeof F.buildFinallyClause>;
 export function coerceToFinallyClause(input?: undefined): ReturnType<typeof F.buildFinallyClause>;
 export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.buildFinallyClause> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.FinallyClause, TSKindId.StatementBlock))
 		return F.buildFinallyClause(coerceToStatementBlock(...(args as Parameters<typeof coerceToStatementBlock>)));
 	const input = args[0] as T.FinallyClause.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FinallyClause))
@@ -10344,7 +10345,7 @@ export function coerceToAmbientDeclarationGlobal(input?: undefined): ReturnType<
 export function coerceToAmbientDeclarationGlobal(
 	...args: unknown[]
 ): ReturnType<typeof F.buildAmbientDeclarationGlobal> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.AmbientDeclarationGlobal, TSKindId.StatementBlock))
 		return F.buildAmbientDeclarationGlobal(
 			coerceToStatementBlock(...(args as Parameters<typeof coerceToStatementBlock>))
 		);
@@ -10570,7 +10571,7 @@ export function coerceToParenthesizedExpressionSequence<const I extends T.Parent
 export function coerceToParenthesizedExpressionSequence(
 	...args: unknown[]
 ): ReturnType<typeof F.buildParenthesizedExpressionSequence> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ParenthesizedExpressionSequence, TSKindId.SequenceExpression))
 		return F.buildParenthesizedExpressionSequence(
 			coerceToSequenceExpression(...(args as Parameters<typeof coerceToSequenceExpression>))
 		);

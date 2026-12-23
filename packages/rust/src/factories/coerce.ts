@@ -28,6 +28,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -5745,7 +5746,7 @@ export function coerceToBoundedType<const I extends T.BoundedType.Loose>(
 	input: RefusingInput<I, T.BoundedType.Loose>
 ): ReturnType<typeof F.buildBoundedType>;
 export function coerceToBoundedType(...args: unknown[]): ReturnType<typeof F.buildBoundedType> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.BoundedType, TSKindId.BoundedTypeElements))
 		return F.buildBoundedType(coerceToBoundedTypeElements(...(args as Parameters<typeof coerceToBoundedTypeElements>)));
 	const input = args[0] as T.BoundedType.Loose;
 	if (isNodeOfKind(input, TSKindId.BoundedType)) return input as unknown as ReturnType<typeof F.buildBoundedType>;
@@ -5930,7 +5931,7 @@ export function coerceToAbstractType<const I extends T.AbstractType.Loose>(
 	input: RefusingInput<I, T.AbstractType.Loose>
 ): ReturnType<typeof F.buildAbstractType>;
 export function coerceToAbstractType(...args: unknown[]): ReturnType<typeof F.buildAbstractType> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.AbstractType, TSKindId.AbstractTypeElements))
 		return F.buildAbstractType(
 			coerceToAbstractTypeElements(...(args as Parameters<typeof coerceToAbstractTypeElements>))
 		);
@@ -5964,7 +5965,7 @@ export function coerceToDynamicType<const I extends T.DynamicType.Loose>(
 	input: RefusingInput<I, T.DynamicType.Loose>
 ): ReturnType<typeof F.buildDynamicType>;
 export function coerceToDynamicType(...args: unknown[]): ReturnType<typeof F.buildDynamicType> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.DynamicType, TSKindId.DynamicTypeElements))
 		return F.buildDynamicType(coerceToDynamicTypeElements(...(args as Parameters<typeof coerceToDynamicTypeElements>)));
 	const input = args[0] as T.DynamicType.Loose;
 	if (isNodeOfKind(input, TSKindId.DynamicType)) return input as unknown as ReturnType<typeof F.buildDynamicType>;
@@ -7007,7 +7008,7 @@ export function coerceToMatchBlock<const I extends T.MatchBlock.Loose | undefine
 ): ReturnType<typeof F.buildMatchBlock>;
 export function coerceToMatchBlock(input?: undefined): ReturnType<typeof F.buildMatchBlock>;
 export function coerceToMatchBlock(...args: unknown[]): ReturnType<typeof F.buildMatchBlock> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.MatchBlock, TSKindId.MatchBlockArms))
 		return F.buildMatchBlock(coerceToMatchBlockArms(...(args as Parameters<typeof coerceToMatchBlockArms>)));
 	const input = args[0] as T.MatchBlock.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.MatchBlock))

@@ -12,6 +12,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -678,7 +679,7 @@ export function coerceToString<const I extends T.String.Loose | undefined>(
 ): ReturnType<typeof F.buildString>;
 export function coerceToString(input?: undefined): ReturnType<typeof F.buildString>;
 export function coerceToString(...args: unknown[]): ReturnType<typeof F.buildString> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.String, TSKindId.StringContent))
 		return F.buildString(coerceToStringContent(...(args as Parameters<typeof coerceToStringContent>)));
 	const input = args[0] as T.String.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.String))
@@ -716,7 +717,7 @@ export function coerceToImmediateString<const I extends T.ImmediateString.Loose 
 ): ReturnType<typeof F.buildImmediateString>;
 export function coerceToImmediateString(input?: undefined): ReturnType<typeof F.buildImmediateString>;
 export function coerceToImmediateString(...args: unknown[]): ReturnType<typeof F.buildImmediateString> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ImmediateString, TSKindId.StringContent))
 		return F.buildImmediateString(coerceToStringContent(...(args as Parameters<typeof coerceToStringContent>)));
 	const input = args[0] as T.ImmediateString.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImmediateString))
