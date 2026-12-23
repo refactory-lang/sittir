@@ -19,6 +19,8 @@ import type {
 	String,
 	Number,
 	Type,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -67,6 +69,23 @@ export namespace TupleTypeMember {
 
 export namespace ForBindingName {
 	export type Kind = '_for_binding_name';
+}
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.QualifiedIdentifier]: {
+			readonly qualifier: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+	};
 }
 
 export interface SubBuilderRowKind {
