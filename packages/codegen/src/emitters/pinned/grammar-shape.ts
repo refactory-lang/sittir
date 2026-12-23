@@ -15,7 +15,7 @@ export function emitGrammarShape(builders: B, input: GrammarShapeEmitInput, pin:
 	};
 	const declarator = t.variableDeclaratorPlain({
 		name: input.constName,
-		value: t.satisfiesExpression({ expression: t.asExpression({ expression: value(input.shape as unknown as Json), type: 'const' }), type: 'GrammarJson' })
+		value: t.satisfiesExpression({ expression: t.asExpression({ expression: value(input.shape), type: 'const' }), type: 'GrammarJson' })
 	});
 	const root = t.program({
 		statements: [
