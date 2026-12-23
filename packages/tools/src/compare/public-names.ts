@@ -40,7 +40,7 @@ export interface NamesComparison {
 	readonly goneKinds: readonly string[];
 	readonly newKinds: readonly string[];
 	readonly accessors: readonly AccessorChange[];
-	readonly optionality: readonly string[];
+	readonly returns: readonly string[];
 }
 
 export function accessorsOf(source: string): Record<string, Accessor[]> {
@@ -71,12 +71,10 @@ function callChangeOf(base: PublicNames, head: PublicNames, surface: Surface): C
 	return { noLongerCallable: kept.filter((name) => wasCallable.has(name) && !isCallable.has(name)), nowCallable: kept.filter((name) => isCallable.has(name) && !wasCallable.has(name)) };
 }
 
-const mayBeUndefined = (returns: string): boolean => /\bundefined\b/.test(returns);
-
 export function compareNames(base: PublicNames, head: PublicNames): NamesComparison {
 	const kinds = changeOf(Object.keys(base.accessors), Object.keys(head.accessors));
 	const grouped = new Map<string, { removed: readonly string[]; added: readonly string[]; kinds: string[] }>();
-	const optionality: string[] = [];
+	const returns: string[] = [];
 	for (const kind of Object.keys(base.accessors).sort()) {
 		const after = head.accessors[kind];
 		if (after === undefined) continue;
@@ -84,7 +82,7 @@ export function compareNames(base: PublicNames, head: PublicNames): NamesCompari
 		const change = changeOf(before.map((a) => a.name), after.map((a) => a.name));
 		for (const accessor of before) {
 			const now = after.find((a) => a.name === accessor.name);
-			if (now !== undefined && mayBeUndefined(accessor.returns) !== mayBeUndefined(now.returns)) optionality.push(`${kind}.${accessor.name}: ${accessor.returns} → ${now.returns}`);
+			if (now !== undefined && now.returns !== accessor.returns) returns.push(`${kind}.${accessor.name}: ${accessor.returns} → ${now.returns}`);
 		}
 		if (change.removed.length === 0 && change.added.length === 0) continue;
 		const key = JSON.stringify(change);
@@ -98,7 +96,7 @@ export function compareNames(base: PublicNames, head: PublicNames): NamesCompari
 		goneKinds: kinds.removed,
 		newKinds: kinds.added,
 		accessors: [...grouped.values()].sort((a, b) => b.kinds.length - a.kinds.length),
-		optionality
+		returns
 	};
 }
 
@@ -106,7 +104,7 @@ const changed = ({ removed, added }: NameChange): boolean => removed.length > 0 
 
 export function namesDiffer(comparison: NamesComparison): boolean {
 	const calls = Object.values(comparison.calls).some(({ noLongerCallable, nowCallable }) => noLongerCallable.length > 0 || nowCallable.length > 0);
-	return calls || Object.values(comparison.names).some(changed) || comparison.goneKinds.length > 0 || comparison.newKinds.length > 0 || comparison.accessors.length > 0 || comparison.optionality.length > 0;
+	return calls || Object.values(comparison.names).some(changed) || comparison.goneKinds.length > 0 || comparison.newKinds.length > 0 || comparison.accessors.length > 0 || comparison.returns.length > 0;
 }
 
 export function formatNamesComparison(grammar: string, comparison: NamesComparison, limit: number): string {
@@ -127,17 +125,14 @@ export function formatNamesComparison(grammar: string, comparison: NamesComparis
 	list('kind types gone', comparison.goneKinds);
 	list('kind types new', comparison.newKinds);
 	for (const { removed, added, kinds } of comparison.accessors) lines.push(`  accessors ${removed.join(', ') || '-'} → ${added.join(', ') || '-'} on ${kinds.length}: ${cut(kinds)}`);
-	if (comparison.optionality.length > 0) lines.push(`  may be undefined on one side only (${comparison.optionality.length}):`, ...comparison.optionality.slice(0, limit).map((line) => `    ${line.slice(0, 160)}`));
+	if (comparison.returns.length > 0) lines.push(`  accessors that return another type (${comparison.returns.length}):`, ...comparison.returns.slice(0, limit).map((line) => `    ${line.slice(0, 160)}`), ...(comparison.returns.length > limit ? [`    (+${comparison.returns.length - limit}; --json writes all of them)`] : []));
 	return lines.join('\n');
 }
 
-const BUILT_IN = new Set(['length', 'name', 'prototype', 'arguments', 'caller', 'constructor']);
-
 function membersOf(value: unknown, path: string, into: Map<string, boolean>, above: ReadonlySet<unknown>): Map<string, boolean> {
-	if (value === null || (typeof value !== 'function' && typeof value !== 'object') || above.has(value) || above.size > 5) return into;
+	if (value === null || (typeof value !== 'function' && typeof value !== 'object') || above.has(value)) return into;
 	const seen = new Set(above).add(value);
-	for (const key of Object.getOwnPropertyNames(value)) {
-		if (BUILT_IN.has(key)) continue;
+	for (const key of Object.keys(value)) {
 		const held = (value as Record<string, unknown>)[key];
 		if (typeof held !== 'function' && typeof held !== 'object') continue;
 		const at = path === '' ? key : `${path}.${key}`;
@@ -147,7 +142,7 @@ function membersOf(value: unknown, path: string, into: Map<string, boolean>, abo
 	return into;
 }
 
-function namesIn(value: unknown): { readonly all: string[]; readonly callable: string[] } {
+export function namesIn(value: unknown): { readonly all: string[]; readonly callable: string[] } {
 	const members = membersOf(value, '', new Map(), new Set());
 	const all = [...members.keys()].sort();
 	return { all, callable: all.filter((name) => members.get(name) === true) };

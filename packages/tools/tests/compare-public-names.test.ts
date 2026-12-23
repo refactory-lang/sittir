@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { accessorsOf, compareNames, formatNamesComparison, namesDiffer, publicNamesOf, runComparePublicNames, type PublicNames } from '../src/compare/public-names.ts';
+import { accessorsOf, compareNames, formatNamesComparison, namesDiffer, namesIn, publicNamesOf, runComparePublicNames, type PublicNames } from '../src/compare/public-names.ts';
 
 const names = (over: Partial<PublicNames>): PublicNames => ({ kinds: [], build: [], strictBuild: [], guards: [], callable: { build: [], strictBuild: [] }, accessors: {}, ...over });
 
@@ -19,6 +19,24 @@ describe('the public names of a checkout', () => {
 		expect(read.strictBuild.length).toBeGreaterThan(0);
 		expect(read.guards.length).toBeGreaterThan(0);
 		expect(read.accessors['FunctionItem']!.map((accessor) => accessor.name)).toContain('returnType');
+	});
+});
+
+describe('the members of a builder namespace', () => {
+	const build = (): void => {};
+
+	it('lists a name at any depth', () => {
+		const deep = { a: { b: { c: { d: { e: { f: { g: build } } } } } } };
+		expect(namesIn(deep).callable).toEqual(['a.b.c.d.e.f.g']);
+	});
+
+	it('lists builders named like a property a function already has', () => {
+		const specifier = Object.defineProperties(() => {}, {
+			arguments: { value: build, enumerable: true },
+			name: { value: build, enumerable: true }
+		});
+		expect(namesIn({ specifier }).callable).toEqual(['specifier', 'specifier.arguments', 'specifier.name']);
+		expect(namesIn({ type: { constructor: build } }).all).toEqual(['type', 'type.constructor']);
 	});
 });
 
@@ -44,8 +62,16 @@ describe('comparing the public names of two trees', () => {
 		expect(comparison.goneKinds).toEqual(['Gone']);
 		expect(comparison.newKinds).toEqual(['New']);
 		expect(comparison.accessors).toEqual([{ removed: ['y'], added: ['z'], kinds: ['A'] }]);
-		expect(comparison.optionality).toEqual(['A.x: X → X | undefined']);
+		expect(comparison.returns).toEqual(['A.x: X → X | undefined']);
 		expect(formatNamesComparison('toy', comparison, 5)).toContain('accessors y → z on 1: A');
+	});
+
+	it('lists an accessor that keeps its name and returns another type', () => {
+		const before = names({ accessors: { A: [{ name: 'name', returns: 'Identifier | Metavariable' }] } });
+		const after = names({ accessors: { A: [{ name: 'name', returns: 'Identifier' }] } });
+		const comparison = compareNames(before, after);
+		expect(comparison.returns).toEqual(['A.name: Identifier | Metavariable → Identifier']);
+		expect(namesDiffer(comparison)).toBe(true);
 	});
 
 	it('says so when nothing differs', () => {

@@ -58,9 +58,13 @@ Lists, per grammar, the public names that one of two checkouts has and the other
 
 One grammar's public names in one checkout, read from its generated modules: `ir` of `ir.ts` and `ir-strict.ts`, which an engine serves as `build`; `is`; `TSKindId`; and the accessors in `types.ts`. No engine is created, so a checkout needs no native build. The portable namespaces are not included.
 
+### `packages/tools/src/compare/public-names.ts::namesIn`
+
+Every member of a builder or guard namespace as a dotted path, at any depth, and which of them can be called. It reads enumerable own properties, which every builder and form is, so a builder named like a function's own `arguments`, `name` or `constructor` is listed; a member already on the path is not entered again.
+
 ### `packages/tools/src/compare/public-names.ts::compareNames`
 
-What went and what came in each group of names, the builders a surface keeps that stopped or started being callable (a kind whose builder gives way to its forms keeps its name), the node interfaces only one side has, and for kinds both have, the accessors that went or came, with kinds that changed alike in one row, and the accessors that may be `undefined` on one side only.
+What went and what came in each group of names, the builders a surface keeps that stopped or started being callable (a kind whose builder gives way to its forms keeps its name), the node interfaces only one side has, and for kinds both have, the accessors that went or came, with kinds that changed alike in one row, and every accessor that keeps its name and whose return type text changed.
 
 ### `packages/tools/src/compare/public-names.ts::formatNamesComparison`
 
