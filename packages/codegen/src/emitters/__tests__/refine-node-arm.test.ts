@@ -67,8 +67,8 @@ describe('a refine() form selects a fixed-text node arm', () => {
 
 	it('pins the arm kind in the form and drops the field from its config', () => {
 		const { wiring, typesSrc } = emit(chainRaw(DOT_OPTIONAL));
-		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
-		expect(wiring).toContain("K.chain$dot($at('buildChain'), TSKindId.Chain, { operator: TSKindId.Dot });");
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain }, $loose);");
+		expect(wiring).toContain("K.chain$dot($at('buildChain'), TSKindId.Chain, { operator: TSKindId.Dot }, $loose);");
 		expect(typesSrc).toMatch(/Optional \{\s+export type Config = Omit<ConfigFor<TSKindId\.Chain>, "operator">/);
 	});
 
@@ -77,12 +77,12 @@ describe('a refine() form selects a fixed-text node arm', () => {
 		linkPredicted(chainRaw(DOT_OPTIONAL, undefined, true), { diagnostics });
 		expect(diagnostics.all().filter((d) => d.code === 'refine-config-invalid').map((d) => d.message)).toEqual([]);
 		const { wiring } = emit(chainRaw(DOT_OPTIONAL, undefined, true));
-		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain }, $loose);");
 	});
 
 	it('pins the same arm when it is selected by index', () => {
 		const { wiring } = emit(chainRaw([{ name: 'optional', selections: { 'operator:': 1 } }]));
-		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain }, $loose);");
 	});
 
 	it('refuses an index that selects a node arm with no fixed text, naming the arm', () => {

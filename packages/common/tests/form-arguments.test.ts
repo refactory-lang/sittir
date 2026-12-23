@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { inEngine, type EngineHandle } from '../src/engine-scope.ts';
-import { formArgument, formConfig, formItems, isFormConfig, SOURCE } from '../src/utils.ts';
+import { formArgument, formConfig, isFormConfig, SOURCE } from '../src/utils.ts';
 
 const OWN = 7;
 const HELD = 9;
@@ -55,13 +55,11 @@ describe('formConfig hands the config to the check of the running engine', () =>
 
 describe('formArgument reads what a form holding one kind was given', () => {
 	const build = vi.fn((...args: readonly unknown[]) => ({ built: args }));
-	const read = (...args: readonly unknown[]): unknown => formArgument(args, 'operand', OWN, HELD, build, PINS);
+	const read = (...args: readonly unknown[]): unknown => formArgument(args, HELD, build);
 
-	it('keeps a node of that kind, the config, and nothing as they are', () => {
+	it('keeps a node of that kind, and nothing, as they are', () => {
 		const held = node(HELD);
-		const config = { operand: held };
 		expect(read(held)).toBe(held);
-		expect(read(config)).toBe(config);
 		expect(read()).toBeUndefined();
 		expect(build).not.toHaveBeenCalled();
 	});
@@ -72,25 +70,5 @@ describe('formArgument reads what a form holding one kind was given', () => {
 		expect(read(item, item)).toEqual({ built: [item, item] });
 		expect(read([item])).toEqual({ built: [[item]] });
 		expect(read(node(HELD), { trailing: true })).toMatchObject({ built: [{ $type: HELD }, { trailing: true }] });
-	});
-});
-
-describe('formItems reads what a form holding a list was given', () => {
-	const read = (...items: readonly unknown[]): unknown => formItems(items, 'operands', OWN, PINS);
-
-	it('takes the items one by one, as one array, or none', () => {
-		expect(read('a', 'b')).toEqual(['a', 'b']);
-		expect(read(['a', 'b'])).toEqual(['a', 'b']);
-		expect(read()).toEqual([]);
-	});
-
-	it('takes the config that holds them', () => {
-		const config = { operands: ['a'] };
-		expect(read(config)).toBe(config);
-	});
-
-	it('reads one node as one item', () => {
-		const item = node(HELD);
-		expect(read(item)).toEqual([item]);
 	});
 });

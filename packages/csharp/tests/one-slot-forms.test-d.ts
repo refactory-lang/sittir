@@ -51,6 +51,10 @@ export function theStrictSurfaceTakesTheValueOnly(): unknown[] {
 		// @ts-expect-error the form leaves one slot, so it takes the operand
 		strict.build.ordering.ascending({ expression: name }),
 		// @ts-expect-error the strict surface takes nodes
+		strict.build.checkedStatement.checked({ block: strict.build.block(statement) }),
+		// @ts-expect-error the strict surface takes nodes
+		strict.build.switchSection.default({ statements: [] }),
+		// @ts-expect-error the strict surface takes nodes
 		strict.build.prefixUnaryExpression.bang('x')
 	];
 }

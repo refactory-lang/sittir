@@ -170,7 +170,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
 	const importSpecList: Overlay.Routes<Builders>['importSpecList'] = $at('importSpecList$seated');
 	const importDeclaration$importSpec: Overlay.Routes<Builders>['importDeclaration$importSpec'] =
@@ -276,12 +276,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const statementListGroup$semi: Overlay.Routes<Builders>['statementListGroup$semi'] = K.statementListGroup$semi(
 		$at('buildStatementListGroup'),
 		TSKindId.StatementListGroup,
-		{ sourceFileText: TSKindId.Semi }
+		{ sourceFileText: TSKindId.Semi },
+		$loose
 	);
 	const statementListGroup$null: Overlay.Routes<Builders>['statementListGroup$null'] = K.statementListGroup$null(
 		$at('buildStatementListGroup'),
 		TSKindId.StatementListGroup,
-		{ sourceFileText: TSKindId.Null }
+		{ sourceFileText: TSKindId.Null },
+		$loose
 	);
 	const statementListGroup: Overlay.Routes<Builders>['statementListGroup'] = Object.freeze({
 		semi: statementListGroup$semi,
@@ -377,7 +379,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildExpressionList'),
 		TSKindId.ExpressionList,
 		TSKindId.ReceiveStatementGroup,
-		{ operator: TSKindId.Eq }
+		{ operator: TSKindId.Eq },
+		$loose
 	);
 	const receiveStatementGroup$colonEq: Overlay.Routes<Builders>['receiveStatementGroup$colonEq'] =
 		K.receiveStatementGroup$colonEq(
@@ -385,7 +388,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildExpressionList'),
 			TSKindId.ExpressionList,
 			TSKindId.ReceiveStatementGroup,
-			{ operator: TSKindId.ColonEq }
+			{ operator: TSKindId.ColonEq },
+			$loose
 		);
 	const receiveStatementGroup: Overlay.Routes<Builders>['receiveStatementGroup'] = Object.freeze({
 		eq: receiveStatementGroup$eq,

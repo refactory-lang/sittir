@@ -11135,11 +11135,11 @@ The emission carries its method's name, which `armPair` builds the flavor const 
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::emitForm`
 
-One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
+One form of a kind (`BuilderForm`), a declared one and one named after a token alike: the kind's own builder with the slots the form sets already given. The form is mounted on the builder the engine passes in, so it takes loose input where that builder does and strict input where it does not; a form has no raw builder of its own. A form that leaves one slot is also told which of the two it is on (`LOOSE_PARAM`), since only the default engine's takes a config there. Its arguments come from `formArgumentsOf`: the config without the slots it sets, or, when it leaves one slot, that slot's value.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formMethod`
 
-The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. What a call was given is read by `isFormConfig`, `formArgument` or `formItems` (`packages/common/src/utils.ts`), and a config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
+The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formRowsOf`
 
@@ -13718,7 +13718,7 @@ The members reference of each group namespace, by group key; the `Groups` interf
 
 ### `packages/codegen/src/emitters/ir.ts::emitIrModule`
 
-Emits the IR module source for one builder surface.
+Emits the IR module source for one builder surface. When a member of the namespace needs to know the surface (`asksSurface`), the module passes whether it is the default engine's; otherwise `builderNamespace` takes the builders alone.
 
 ### `packages/codegen/src/emitters/ir.ts::irModulePath`
 
@@ -13831,6 +13831,10 @@ The name of the builder module parameter in generated code (`$builders`).
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_TYPE`
 
 The name of the builder module type parameter in generated code (`Builders`).
+
+### `packages/codegen/src/emitters/overlays/module.ts::LOOSE_PARAM`
+
+The parameter of the generated `builderNamespace` that says whether the builders it was given take loose input. It is declared only where a form uses it.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_ACCESS`
 

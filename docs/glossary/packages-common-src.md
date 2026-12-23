@@ -501,11 +501,7 @@ The config a form was given, after the engine's check has seen it: a slot the fo
 
 ### `packages/common/src/utils.ts::formArgument`
 
-What a form whose one slot holds one kind was given: a node of that kind, the config or nothing, as it is; anything else is that kind's own arguments, so its builder is called with them.
-
-### `packages/common/src/utils.ts::formItems`
-
-What a form whose one slot is a list was given: the config, as it is; otherwise the items, given one by one or as one array.
+The value a form whose one slot holds one kind was given: a node of that kind, or nothing, as it is; anything else is that kind's own arguments, so its builder is called with them. A form that takes a config there has told it apart first (`isFormConfig`).
 
 ### `packages/common/src/utils.ts::configFieldOr`
 

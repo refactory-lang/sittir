@@ -986,19 +986,29 @@ export const interfaceType$flatten$interfaceTypeGroup =
 			: _fwd<ReturnType<PF>>(parent, _c(child)(config), options);
 
 export const statementListGroup$semi =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'emptyLabeledStatement', kind, pins)
+			loose && isFormConfig(value, 'emptyLabeledStatement', kind, pins)
 				? { ...formConfig(value, kind, pins), sourceFileText: pins.sourceFileText }
 				: { emptyLabeledStatement: value, sourceFileText: pins.sourceFileText },
 			options
 		);
 export const statementListGroup$null =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'emptyLabeledStatement', kind, pins)
+			loose && isFormConfig(value, 'emptyLabeledStatement', kind, pins)
 				? { ...formConfig(value, kind, pins), sourceFileText: pins.sourceFileText }
 				: { emptyLabeledStatement: value, sourceFileText: pins.sourceFileText },
 			options
@@ -1121,32 +1131,30 @@ export const receiveStatementGroup$eq =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'left', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'left', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { left: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'left', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { left: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const receiveStatementGroup$colonEq =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'left', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'left', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { left: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'left', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { left: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const receiveStatement$group =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

@@ -56,21 +56,23 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
 	const lookaheadAssertion$eq: Overlay.Routes<Builders>['lookaheadAssertion$eq'] = K.lookaheadAssertion$eq(
 		$at('buildLookaheadAssertion'),
 		$at('buildPattern'),
 		TSKindId.Pattern,
 		TSKindId.LookaheadAssertion,
-		{ operator: TSKindId.Eq }
+		{ operator: TSKindId.Eq },
+		$loose
 	);
 	const lookaheadAssertion$bang: Overlay.Routes<Builders>['lookaheadAssertion$bang'] = K.lookaheadAssertion$bang(
 		$at('buildLookaheadAssertion'),
 		$at('buildPattern'),
 		TSKindId.Pattern,
 		TSKindId.LookaheadAssertion,
-		{ operator: TSKindId.Bang }
+		{ operator: TSKindId.Bang },
+		$loose
 	);
 	const lookaheadAssertion: Overlay.Routes<Builders>['lookaheadAssertion'] = Object.freeze(
 		Object.assign(delegate($at('buildLookaheadAssertion')), {
@@ -83,14 +85,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildPattern'),
 		TSKindId.Pattern,
 		TSKindId.LookbehindAssertion,
-		{ operator: TSKindId.Eq }
+		{ operator: TSKindId.Eq },
+		$loose
 	);
 	const lookbehindAssertion$bang: Overlay.Routes<Builders>['lookbehindAssertion$bang'] = K.lookbehindAssertion$bang(
 		$at('buildLookbehindAssertion'),
 		$at('buildPattern'),
 		TSKindId.Pattern,
 		TSKindId.LookbehindAssertion,
-		{ operator: TSKindId.Bang }
+		{ operator: TSKindId.Bang },
+		$loose
 	);
 	const lookbehindAssertion: Overlay.Routes<Builders>['lookbehindAssertion'] = Object.freeze(
 		Object.assign(delegate($at('buildLookbehindAssertion')), {
@@ -155,19 +159,29 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const termGroup$startAssertion: Overlay.Routes<Builders>['termGroup$startAssertion'] = K.termGroup$startAssertion(
 		$at('buildTermGroup'),
 		TSKindId.TermGroup,
-		{ content: TSKindId.StartAssertion }
+		{ content: TSKindId.StartAssertion },
+		$loose
 	);
 	const termGroup$endAssertion: Overlay.Routes<Builders>['termGroup$endAssertion'] = K.termGroup$endAssertion(
 		$at('buildTermGroup'),
 		TSKindId.TermGroup,
-		{ content: TSKindId.EndAssertion }
+		{ content: TSKindId.EndAssertion },
+		$loose
 	);
 	const termGroup$boundaryAssertion: Overlay.Routes<Builders>['termGroup$boundaryAssertion'] =
-		K.termGroup$boundaryAssertion($at('buildTermGroup'), TSKindId.TermGroup, { content: TSKindId.BoundaryAssertion });
+		K.termGroup$boundaryAssertion(
+			$at('buildTermGroup'),
+			TSKindId.TermGroup,
+			{ content: TSKindId.BoundaryAssertion },
+			$loose
+		);
 	const termGroup$nonBoundaryAssertion: Overlay.Routes<Builders>['termGroup$nonBoundaryAssertion'] =
-		K.termGroup$nonBoundaryAssertion($at('buildTermGroup'), TSKindId.TermGroup, {
-			content: TSKindId.NonBoundaryAssertion
-		});
+		K.termGroup$nonBoundaryAssertion(
+			$at('buildTermGroup'),
+			TSKindId.TermGroup,
+			{ content: TSKindId.NonBoundaryAssertion },
+			$loose
+		);
 	const termGroup$lookaroundAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion'] =
 		K.termGroup$lookaroundAssertion($at('buildTermGroup'), $at('buildLookaroundAssertion'));
 	const termGroup$patternCharacter: Overlay.Routes<Builders>['termGroup$patternCharacter'] =
@@ -181,7 +195,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const termGroup$anyCharacter: Overlay.Routes<Builders>['termGroup$anyCharacter'] = K.termGroup$anyCharacter(
 		$at('buildTermGroup'),
 		TSKindId.TermGroup,
-		{ content: TSKindId.AnyCharacter }
+		{ content: TSKindId.AnyCharacter },
+		$loose
 	);
 	const termGroup$decimalEscape: Overlay.Routes<Builders>['termGroup$decimalEscape'] = K.termGroup$decimalEscape(
 		$at('buildTermGroup'),

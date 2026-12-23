@@ -684,32 +684,30 @@ export const lookaheadAssertion$eq =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'pattern', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'pattern', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { pattern: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const lookaheadAssertion$bang =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'pattern', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'pattern', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { pattern: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const lookbehindAssertion$eq =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
@@ -717,32 +715,30 @@ export const lookbehindAssertion$eq =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'pattern', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'pattern', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { pattern: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const lookbehindAssertion$bang =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'pattern', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'pattern', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { pattern: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const lookaroundAssertion$lookaheadAssertion =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -788,37 +784,57 @@ export const namedCapturingGroup$lparenQmarkPLt =
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const termGroup$startAssertion =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'quantifier', kind, pins)
+			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
 			options
 		);
 export const termGroup$endAssertion =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'quantifier', kind, pins)
+			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
 			options
 		);
 export const termGroup$boundaryAssertion =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'quantifier', kind, pins)
+			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
 			options
 		);
 export const termGroup$nonBoundaryAssertion =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'quantifier', kind, pins)
+			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
 			options
@@ -862,10 +878,15 @@ export const termGroup$posixCharacterClass =
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
 export const termGroup$anyCharacter =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'quantifier', kind, pins)
+			loose && isFormConfig(value, 'quantifier', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { quantifier: value, content: pins.content },
 			options

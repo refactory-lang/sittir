@@ -24,7 +24,7 @@ import {
 	type FlattenedSeat,
 	type SubFactory
 } from '../../compiler/model/sub-factories.ts';
-import { localRef, memberAt, moduleRef, propertyKey, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
+import { localRef, LOOSE_PARAM, memberAt, moduleRef, propertyKey, routesType, keyedRef, withMembers, type BuilderSurface, type Member, type Ref } from './module.ts';
 import { bundleKeyedNodes, flattenedVariantParents, hasOneSurface, isHoistedCompound, isNamespaceArm } from '../../compiler/model/ir-surface.ts';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
@@ -383,7 +383,7 @@ function bareFormOf(wireSet: PolymorphWireSet, wires: PolymorphWires): BareForm 
 	const target = given.shape === 'forwarded' ? given.target : undefined;
 	const child = target === undefined ? undefined : seatChildRefs(target, node, wires);
 	return {
-		method: formMethod(name, read),
+		method: formMethod(name, read, true),
 		apply: (parentExpr, surface) => `K.${name}${formMount(node, read, child?.[surface], wires)(parentExpr)}`,
 		rowOf: (whole, config, surface) => formRowOf(node, read, config, whole, surface, wires),
 		...(child?.set === undefined ? {} : { set: child.set })
@@ -987,7 +987,7 @@ function formParams({ given, pins, optional }: ReadForm, parentType: string, chi
 	return refusingParam('args', `FormArgs<${config}, ${key}, ArgsOf<${childType}>, ${optional}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) });
 }
 
-function formMethod(name: string, { given, pins, options: preset, optional, beside }: ReadForm): readonly string[] {
+function formMethod(name: string, { given, pins, options: preset, optional, beside }: ReadForm, takesConfig: boolean): readonly string[] {
 	const pinned = pins.map(({ slot }) => `${propertyKey(slot.propertyName)}: pins${propertyRead(slot.propertyName)}`);
 	const mount = `kind: number, pins: Readonly<Record<string, unknown>>${preset.length === 0 ? '' : ', preset: Record<string, unknown>'}`;
 	const options = preset.length === 0 ? 'options' : '_m(options, preset)';
@@ -1001,30 +1001,25 @@ function formMethod(name: string, { given, pins, options: preset, optional, besi
 		];
 	}
 	const key = given.slot.propertyName;
-	const read = `${asciiJson(key)}, kind`;
-	const others = beside.length === 0 ? '' : `, ${asciiJson(beside)}`;
-	const taken = (value: string): string => `isFormConfig(${value}, ${read}, pins${others}) ? ${merged(value)} : ${record(`${propertyKey(key)}: ${value}`, ...pinned)}`;
+	const read = `${asciiJson(key)}, kind, pins${beside.length === 0 ? '' : `, ${asciiJson(beside)}`}`;
+	const mounted = takesConfig ? mount : `${mount}, loose: boolean`;
+	const taken = (value: string, held: string): string =>
+		`${takesConfig ? '' : 'loose && '}isFormConfig(${value}, ${read}) ? ${merged(value)} : ${record(`${propertyKey(key)}: ${held}`, ...pinned)}`;
 	switch (given.shape) {
 		case 'direct':
 			return [
-				`export const ${name} = <${PFS}>(parent: PF, ${mount}) =>`,
-				`	(value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ReturnType<PF> => ${build(taken('value'), `, ${options}`)};`
+				`export const ${name} = <${PFS}>(parent: PF, ${mounted}) =>`,
+				`	(value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ReturnType<PF> => ${build(taken('value', 'value'), `, ${options}`)};`
 			];
 		case 'spread':
 			return [
-				`export const ${name} = <${PFS}>(parent: PF, ${mount}) =>`,
-				'	(...args: readonly unknown[]): ReturnType<PF> => {',
-				`		const items = formItems(args, ${read}, pins${others});`,
-				`		return ${build(taken('items'), '')};`,
-				'	};'
+				`export const ${name} = <${PFS}>(parent: PF, ${mounted}) =>`,
+				`	(...args: readonly unknown[]): ReturnType<PF> => ${build(`args.length === 1 && ${taken('args[0]', 'restItems(args)')}`, '')};`
 			];
 		case 'forwarded':
 			return [
-				`export const ${name} = <${PFS}, ${CF}>(parent: PF, child: CF, held: number, ${mount}) =>`,
-				'	(...args: readonly unknown[]): ReturnType<PF> => {',
-				`		const value = formArgument(args, ${read}, held, ${CALL_C}, pins${others});`,
-				`		return ${build(taken('value'), '')};`,
-				'	};'
+				`export const ${name} = <${PFS}, ${CF}>(parent: PF, child: CF, held: number, ${mounted}) =>`,
+				`	(...args: readonly unknown[]): ReturnType<PF> => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`
 			];
 	}
 }
@@ -1033,7 +1028,7 @@ function propertyRead(key: string): string {
 	return propertyKey(key) === key ? `.${key}` : `[${asciiJson(key)}]`;
 }
 
-function formMount(node: AssembledNode, { given, pins, options }: ReadForm, child: string | undefined, wires: PolymorphWires): (parent: string) => string {
+function formMount(node: AssembledNode, { given, pins, options }: ReadForm, child: string | undefined, wires: PolymorphWires, asks: readonly string[] = []): (parent: string) => string {
 	const { nodeMap, kindEntries } = wires;
 	const idOf = (kind: string): string => kindDiscriminantExpr(kind, nodeMap, kindEntries);
 	const record = (chosen: readonly SlotPin[]): string =>
@@ -1042,7 +1037,8 @@ function formMount(node: AssembledNode, { given, pins, options }: ReadForm, chil
 		...(given.shape === 'forwarded' ? [child!, idOf(given.target.kind)] : []),
 		idOf(node.kind),
 		record(pins),
-		...(options.length === 0 ? [] : [record(options)])
+		...(options.length === 0 ? [] : [record(options)]),
+		...asks
 	];
 	return (parent) => `(${[parent, ...rest].join(', ')})`;
 }
@@ -1059,8 +1055,8 @@ function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, w
 	return {
 		name,
 		...(child?.set === undefined ? {} : { set: child.set }),
-		method: formMethod(name, read),
-		apply: `K.${name}${formMount(parent, read, from?.value, wires)(on.value)}`,
+		method: formMethod(name, read, false),
+		apply: `K.${name}${formMount(parent, read, from?.value, wires, read.given.shape === 'config' ? [] : [LOOSE_PARAM])(on.value)}`,
 		type: functionTypeOf(formParams(read, on.type, from?.type, looseRefusal(nodeMap), words), `ReturnType<${on.type}>`),
 		coercible: refs.coerce !== undefined
 	};

@@ -284,7 +284,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
 	const namespaceExport$default: Overlay.Routes<Builders>['namespaceExport$default'] = K.namespaceExport$default(
 		$at('buildNamespaceExport'),
@@ -528,14 +528,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildObjectTypeContent'),
 		TSKindId.ObjectTypeContent,
 		TSKindId.ObjectType,
-		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace }
+		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
+		$loose
 	);
 	const objectType$flow: Overlay.Routes<Builders>['objectType$flow'] = K.objectType$flow(
 		$at('buildObjectType'),
 		$at('buildObjectTypeContent'),
 		TSKindId.ObjectTypeContent,
 		TSKindId.ObjectType,
-		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace }
+		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
+		$loose
 	);
 	const objectType: Overlay.Routes<Builders>['objectType'] = Object.freeze(
 		Object.assign(delegate($at('objectType$seated')), { curly: objectType$curly, flow: objectType$flow } as const)
@@ -1227,14 +1229,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildObjectTypeContent'),
 		TSKindId.ObjectTypeContent,
 		TSKindId.InterfaceBody,
-		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace }
+		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
+		$loose
 	);
 	const interfaceBody$flow: Overlay.Routes<Builders>['interfaceBody$flow'] = K.interfaceBody$flow(
 		$at('buildInterfaceBody'),
 		$at('buildObjectTypeContent'),
 		TSKindId.ObjectTypeContent,
 		TSKindId.InterfaceBody,
-		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace }
+		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
+		$loose
 	);
 	const interfaceBody: Overlay.Routes<Builders>['interfaceBody'] = Object.freeze(
 		Object.assign(delegate($at('interfaceBody$seated')), {

@@ -908,22 +908,9 @@ export function formConfig(config: unknown, own: number, pins: Readonly<Record<s
 	return config as Record<string, unknown>;
 }
 
-export function formArgument(
-	args: readonly unknown[],
-	sole: string,
-	own: number,
-	held: number,
-	build: (...args: readonly unknown[]) => unknown,
-	pins: Readonly<Record<string, unknown>>,
-	beside?: readonly string[]
-): unknown {
+export function formArgument(args: readonly unknown[], held: number, build: (...args: readonly unknown[]) => unknown): unknown {
 	const [head] = args;
-	const given = args.length <= 1 && (head === undefined || isNodeOfKind(head, held) || isFormConfig(head, sole, own, pins, beside));
-	return given ? head : build(...args);
-}
-
-export function formItems(items: readonly unknown[], sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): unknown {
-	return items.length === 1 && isFormConfig(items[0], sole, own, pins, beside) ? items[0] : restItems(items);
+	return args.length <= 1 && (head === undefined || isNodeOfKind(head, held)) ? head : build(...args);
 }
 
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */

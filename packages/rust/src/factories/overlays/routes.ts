@@ -1389,19 +1389,29 @@ export const rangePatternUpperBounded$$default =
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);
 export const rangePatternUpperBounded$exclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'end', kind, pins)
+			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options
 		);
 export const rangePatternUpperBounded$inclusive =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'end', kind, pins)
+			loose && isFormConfig(value, 'end', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { end: value, operator: pins.operator },
 			options

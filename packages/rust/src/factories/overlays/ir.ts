@@ -275,7 +275,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {
 	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
 	const expressionStatement$withSemi: Overlay.Routes<Builders>['expressionStatement$withSemi'] =
 		K.expressionStatement$withSemi(F.buildExpressionStatement, $at('buildExpressionStatementWithSemi'));
@@ -636,13 +636,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const macroDefinitionBrace: Overlay.Routes<Builders>['macroDefinitionBrace'] = $at('macroDefinitionBrace$seated');
 	const rangePatternUpperBounded$exclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$exclusive'] =
-		K.rangePatternUpperBounded$exclusive($at('buildRangePatternUpperBounded'), TSKindId.RangePatternUpperBounded, {
-			operator: TSKindId.DotDot
-		});
+		K.rangePatternUpperBounded$exclusive(
+			$at('buildRangePatternUpperBounded'),
+			TSKindId.RangePatternUpperBounded,
+			{ operator: TSKindId.DotDot },
+			$loose
+		);
 	const rangePatternUpperBounded$inclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$inclusive'] =
-		K.rangePatternUpperBounded$inclusive($at('buildRangePatternUpperBounded'), TSKindId.RangePatternUpperBounded, {
-			operator: TSKindId.DotDotEq
-		});
+		K.rangePatternUpperBounded$inclusive(
+			$at('buildRangePatternUpperBounded'),
+			TSKindId.RangePatternUpperBounded,
+			{ operator: TSKindId.DotDotEq },
+			$loose
+		);
 	const rangePatternUpperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'] = Object.freeze(
 		Object.assign(delegate($at('rangePatternUpperBounded$seated')), {
 			exclusive: rangePatternUpperBounded$exclusive,

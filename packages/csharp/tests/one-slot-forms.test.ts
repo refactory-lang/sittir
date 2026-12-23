@@ -100,6 +100,17 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 		expect(text(build.prefixUnaryExpression.bang('x').$with.expression(build.identifier('y')))).toBe('! y');
 	});
 
+	it.runIf(verifyStructure === 'runtime')('refuses on a strict engine the config its types refuse, as a kind with one slot does', () => {
+		const made = strict.build as unknown as Record<string, Builder>;
+		const block = strict.build.block();
+		const refusal = 'a strict factory takes a built node, not a object';
+		expect(() => made.awaitExpression!({ expression: strict.build.identifier('x') })).toThrow(refusal);
+		expect(() => made.prefixUnaryExpression!.bang!({ expression: strict.build.identifier('x') })).toThrow(refusal);
+		expect(() => made.unsafeStatement!({ block })).toThrow(refusal);
+		expect(() => made.checkedStatement!.checked!({ block })).toThrow(refusal);
+		expect(() => made.switchSection!.default!({ statements: [] })).toThrow(refusal);
+	});
+
 	it.runIf(verifyStructure === 'runtime')('refuses a config that gives the slot the form sets', () => {
 		expect(() => untyped.prefixUnaryExpression!.bang!({ expression: 'x', operator: '-' })).toThrow("prefix_unary_expression: undeclared config key 'operator'");
 		expect(() => untyped.memberAccessExpression!.dot!({ expression: 'x', name: 'y', operator: '->' })).toThrow("member_access_expression: undeclared config key 'operator'");

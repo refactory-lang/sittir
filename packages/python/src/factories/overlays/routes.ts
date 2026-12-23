@@ -3659,10 +3659,15 @@ export const futureImportStatement$parenthesizedImportList =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const importFromStatement$wildcardImport =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'moduleName', kind, pins)
+			loose && isFormConfig(value, 'moduleName', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { moduleName: value, content: pins.content },
 			options
@@ -3944,28 +3949,43 @@ export const keywordPattern$concatenatedString =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 export const keywordPattern$true =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { name: value, pattern: pins.pattern },
 			options
 		);
 export const keywordPattern$false =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { name: value, pattern: pins.pattern },
 			options
 		);
 export const keywordPattern$none =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { name: value, pattern: pins.pattern },
 			options
@@ -4092,10 +4112,15 @@ export const keywordPattern$dottedName =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 export const keywordPattern$wildcardPattern =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
 				: { name: value, pattern: pins.pattern },
 			options
@@ -4676,48 +4701,45 @@ export const keyValuePattern$true =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'value', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'value', kind, pins)
-				? { ...formConfig(value, kind, pins), key: pins.key }
-				: { value: value, key: pins.key }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
-	};
 export const keyValuePattern$false =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'value', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'value', kind, pins)
-				? { ...formConfig(value, kind, pins), key: pins.key }
-				: { value: value, key: pins.key }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
-	};
 export const keyValuePattern$none =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'value', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'value', kind, pins)
-				? { ...formConfig(value, kind, pins), key: pins.key }
-				: { value: value, key: pins.key }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
-	};
 export const keyValuePattern$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -4832,16 +4854,15 @@ export const keyValuePattern$wildcardPattern =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'value', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'value', kind, pins)
-				? { ...formConfig(value, kind, pins), key: pins.key }
-				: { value: value, key: pins.key }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
 		);
-	};
 export const keyValuePattern$hex$long =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {

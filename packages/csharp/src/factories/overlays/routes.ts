@@ -12,7 +12,7 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formArgument, formConfig, formItems, isFormConfig, isGroupConfig } from '@sittir/common/utils';
+import { formArgument, formConfig, isFormConfig, isGroupConfig, restItems } from '@sittir/common/utils';
 import type * as T from '../../types.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -4769,32 +4769,30 @@ export const checkedStatement$checked =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'block', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'block', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { block: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'block', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { block: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const checkedStatement$unchecked =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'block', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'block', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { block: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'block', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { block: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const forStatement$initializer = <
 	PF extends (config: never) => unknown,
@@ -4847,19 +4845,29 @@ export const foreachStatement$initializerArm =
 	};
 
 export const gotoStatement$case =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const gotoStatement$default =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
@@ -4905,47 +4913,55 @@ export const globalAttribute$assembly =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'attributes', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'attributes', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { attributes: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'attributes', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { attributes: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const globalAttribute$module =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'attributes', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'attributes', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { attributes: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'attributes', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { attributes: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const attributeArgumentArm$colon =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { name: value, operator: pins.operator },
 			options
 		);
 export const attributeArgumentArm$eq =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'name', kind, pins)
+			loose && isFormConfig(value, 'name', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { name: value, operator: pins.operator },
 			options
@@ -5161,32 +5177,30 @@ export const constructorInitializer$base =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'argumentList', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'argumentList', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { argumentList: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'argumentList', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { argumentList: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 export const constructorInitializer$this =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'argumentList', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'argumentList', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { argumentList: value, operator: pins.operator }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'argumentList', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { argumentList: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
-	};
 
 export const argument$declarationExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -5215,28 +5229,43 @@ export const callingConvention$arm =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const functionPointerParameter$ref =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'type', kind, pins)
+			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
 			options
 		);
 export const functionPointerParameter$out =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'type', kind, pins)
+			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
 			options
 		);
 export const functionPointerParameter$in =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'type', kind, pins)
+			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { type: value, operator: pins.operator },
 			options
@@ -5248,101 +5277,156 @@ export const interpolatedStringExpression$branch =
 		_s<R>(parent)(...args);
 
 export const postfixUnaryExpression$plusPlus =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const postfixUnaryExpression$dashDash =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const postfixUnaryExpression$bang =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 
 export const prefixUnaryExpression$plusPlus =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$dashDash =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$plus =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$dash =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$bang =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$tilde =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$amp =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const prefixUnaryExpression$caret =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
@@ -5379,10 +5463,15 @@ export const characterLiteral$arm4 =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const declarationPattern$discard =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'type', kind, pins)
+			loose && isFormConfig(value, 'type', kind, pins)
 				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
 				: { type: value, variableDesignation: pins.variableDesignation },
 			options
@@ -5434,10 +5523,15 @@ export const varPattern$parenthesizedVariableDesignation =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const parenthesizedPatternWithDesignation$discard =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'pattern', kind, pins)
+			loose && isFormConfig(value, 'pattern', kind, pins)
 				? { ...formConfig(value, kind, pins), variableDesignation: pins.variableDesignation }
 				: { pattern: value, variableDesignation: pins.variableDesignation },
 			options
@@ -5536,19 +5630,29 @@ export const conditionalAccessExpression$elementBindingExpression =
 	};
 
 export const checkedExpression$checked =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
 		);
 export const checkedExpression$unchecked =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), operator: pins.operator }
 				: { expression: value, operator: pins.operator },
 			options
@@ -5646,19 +5750,29 @@ export const preprocLineArm1$arm3 =
 	};
 
 export const preprocLine$default =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'preprocIfText2', kind, pins)
+			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { preprocIfText2: value, content: pins.content },
 			options
 		);
 export const preprocLine$hidden =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'preprocIfText2', kind, pins)
+			loose && isFormConfig(value, 'preprocIfText2', kind, pins)
 				? { ...formConfig(value, kind, pins), content: pins.content }
 				: { preprocIfText2: value, content: pins.content },
 			options
@@ -5719,25 +5833,31 @@ export const preprocLine$arm1$arm3 =
 	};
 
 export const preprocPragmaArm1$disable =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const items = formItems(args, 'elements', kind, pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(items, 'elements', kind, pins)
-				? { ...formConfig(items, kind, pins), operator: pins.operator }
-				: { elements: items, operator: pins.operator }
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: restItems(args), operator: pins.operator }
 		);
-	};
 export const preprocPragmaArm1$restore =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const items = formItems(args, 'elements', kind, pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(items, 'elements', kind, pins)
-				? { ...formConfig(items, kind, pins), operator: pins.operator }
-				: { elements: items, operator: pins.operator }
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+				: { elements: restItems(args), operator: pins.operator }
 		);
-	};
 
 export const preprocPragma$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -5791,19 +5911,29 @@ export const realLiteralArm2$branch =
 		_s<R>(parent)(...args);
 
 export const ordering$ascending =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
 			options
 		);
 export const ordering$descending =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'expression', kind, pins)
+			loose && isFormConfig(value, 'expression', kind, pins)
 				? { ...formConfig(value, kind, pins), direction: pins.direction }
 				: { expression: value, direction: pins.direction },
 			options
@@ -6153,16 +6283,15 @@ export const switchSectionArm1$discard =
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'whenClause', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'whenClause', kind, pins)
-				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
-				: { whenClause: value, pattern: pins.pattern }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'whenClause', kind, pins)
+				? { ...formConfig(args[0], kind, pins), pattern: pins.pattern }
+				: { whenClause: formArgument(args, held, _c(child)), pattern: pins.pattern }
 		);
-	};
 export const switchSectionArm1$recursive =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6887,15 +7016,18 @@ export const switchSection$arm2 =
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(seated) } as never, options as never);
 	};
 export const switchSection$default =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const items = formItems(args, 'statements', kind, pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(items, 'statements', kind, pins)
-				? { ...formConfig(items, kind, pins), switchSectionArm2: pins.switchSectionArm2 }
-				: { statements: items, switchSectionArm2: pins.switchSectionArm2 }
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'statements', kind, pins)
+				? { ...formConfig(args[0], kind, pins), switchSectionArm2: pins.switchSectionArm2 }
+				: { statements: restItems(args), switchSectionArm2: pins.switchSectionArm2 }
 		);
-	};
 export const switchSection$arm2$switchSectionArm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(

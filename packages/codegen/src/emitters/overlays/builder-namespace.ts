@@ -10,6 +10,7 @@ import {
 	GROUPS_TYPE,
 	IR_TYPE,
 	localRef,
+	LOOSE_PARAM,
 	moduleRef,
 	OVERLAY_NAMESPACE,
 	ROUTES_TYPE,
@@ -62,7 +63,7 @@ function reached(
 	return kept;
 }
 
-const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'formItems', 'isFormConfig', 'isGroupConfig'];
+const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'isFormConfig', 'isGroupConfig', 'restItems'];
 
 function combinatorUtilsImport(body: readonly string[]): string[] {
 	const text = body.join('\n');
@@ -132,10 +133,11 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		groupsBody
 	);
 
+	const asksSurface = decls.some((decl) => decl.value.includes(LOOSE_PARAM));
 	const irBody = [
 		`export interface ${IR_TYPE}${generic} ${namespace.type}`,
 		'',
-		`export function builderNamespace${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${IR_TYPE}<${BUILDERS_TYPE}> {`,
+		`export function builderNamespace${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}${asksSurface ? `, ${LOOSE_PARAM}: boolean` : ''}): ${IR_TYPE}<${BUILDERS_TYPE}> {`,
 		`\tconst ${BUILDERS_ACCESS} = <K extends keyof ${BUILDERS_TYPE}>(key: K): ${BUILDERS_TYPE}[K] => ${BUILDERS_PARAM}[key];`,
 		...decls.map((decl) => `\tconst ${decl.name}: ${localRef(decl.name).type} = ${decl.value};`),
 		`\treturn ${namespace.value};`,
@@ -189,7 +191,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		'factories/overlays/ir.ts': irFile,
 		...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [
 			[`factories/${surface}.ts`, builderModuleSource(surface)],
-			[irModulePath(surface), emitIrModule(surface)]
+			[irModulePath(surface), emitIrModule(surface, asksSurface)]
 		]))
 	};
 }

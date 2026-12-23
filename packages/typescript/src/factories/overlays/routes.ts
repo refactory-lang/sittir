@@ -2363,44 +2363,42 @@ export const objectType$$default =
 		kind: number,
 		pins: Readonly<Record<string, unknown>>
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins, ['opening', 'closing']);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins, ['opening', 'closing']) ? value : { members: value }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
+				? args[0]
+				: { members: formArgument(args, held, _c(child)) }
 		);
-	};
 export const objectType$curly =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins)
-				? { ...formConfig(value, kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: value, opening: pins.opening, closing: pins.closing }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
+				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
+				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
-	};
 export const objectType$flow =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins)
-				? { ...formConfig(value, kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: value, opening: pins.opening, closing: pins.closing }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
+				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
+				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
-	};
 
 export const constraint$extends =
 	<PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
@@ -3202,44 +3200,42 @@ export const interfaceBody$$default =
 		kind: number,
 		pins: Readonly<Record<string, unknown>>
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins, ['opening', 'closing']);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins, ['opening', 'closing']) ? value : { members: value }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
+				? args[0]
+				: { members: formArgument(args, held, _c(child)) }
 		);
-	};
 export const interfaceBody$curly =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins)
-				? { ...formConfig(value, kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: value, opening: pins.opening, closing: pins.closing }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
+				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
+				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
-	};
 export const interfaceBody$flow =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
 		child: CF,
 		held: number,
 		kind: number,
-		pins: Readonly<Record<string, unknown>>
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
 	) =>
-	(...args: readonly unknown[]): ReturnType<PF> => {
-		const value = formArgument(args, 'members', kind, held, _c(child), pins);
-		return _s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'members', kind, pins)
-				? { ...formConfig(value, kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: value, opening: pins.opening, closing: pins.closing }
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
+				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
+				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
 		);
-	};
 
 export const yieldExpressionDelegate$as =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
