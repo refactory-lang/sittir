@@ -4029,7 +4029,7 @@
                   54
                 ],
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             },
@@ -4040,7 +4040,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             }
@@ -4064,7 +4064,7 @@
                   54
                 ],
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             },
@@ -4075,7 +4075,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             }
@@ -4099,7 +4099,7 @@
                   54
                 ],
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             },
@@ -4110,7 +4110,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "487": 0
+                  "488": 0
                 }
               }
             }
@@ -8261,7 +8261,7 @@
                 "op": "eq",
                 "text": "{",
                 "slots": {
-                  "525": 0
+                  "526": 0
                 }
               }
             },
@@ -8278,7 +8278,7 @@
                 "op": "eq",
                 "text": "}",
                 "slots": {
-                  "525": 2
+                  "526": 2
                 }
               }
             }
@@ -13186,6 +13186,194 @@
         }
       ]
     },
+    "public_field_definition_accessor_definite": {
+      "vocab": "declaration.member.property.definite",
+      "read": [
+        {
+          "vocab": "declaration.member.property.definite.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "481": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "481": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.definite.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "481": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "481": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.definite.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  322,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "481": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "481": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.definite",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "attributes"
+            }
+          ]
+        },
+        {
+          "name": "override",
+          "route": "slot",
+          "slot": "override",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "override"
+            }
+          ],
+          "modifier": true
+        },
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "route": "slot",
+          "slot": "type",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "privateName",
+          "route": "kind",
+          "kind": "private_property_identifier",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "name"
+            }
+          ],
+          "modifier": true
+        },
+        {
+          "name": "computed",
+          "route": "kind",
+          "kind": "computed_property_name",
+          "path": [
+            {
+              "owner": "public_field_definition_accessor_definite",
+              "slot": "name"
+            }
+          ],
+          "modifier": true
+        }
+      ]
+    },
     "public_field_definition_plain": {
       "vocab": "declaration.member.field",
       "read": [
@@ -13877,7 +14065,7 @@
                   54
                 ],
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             },
@@ -13888,7 +14076,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             }
@@ -13912,7 +14100,7 @@
                   54
                 ],
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             },
@@ -13923,7 +14111,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             }
@@ -13947,7 +14135,7 @@
                   54
                 ],
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             },
@@ -13958,7 +14146,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "491": 1
+                  "492": 1
                 }
               }
             }
@@ -16735,15 +16923,15 @@
       },
       {
         "depth": 4,
-        "paths": 92,
-        "kinds": 43,
-        "refinements": 50
+        "paths": 93,
+        "kinds": 44,
+        "refinements": 51
       },
       {
         "depth": 5,
-        "paths": 31,
-        "kinds": 17,
-        "refinements": 28
+        "paths": 34,
+        "kinds": 18,
+        "refinements": 31
       },
       {
         "depth": 6,

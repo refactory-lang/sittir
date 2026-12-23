@@ -2153,6 +2153,32 @@ declare module './declaration.ts' {
 				>;
 			}
 			namespace Property {
+				interface Definite<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.property.definite'> = 'declaration.member.property.definite'
+				> extends nonNullAssertions.Declaration.Member.Property.Definite<G, K> {}
+				namespace Definite {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.definite.private'> =
+							'declaration.member.property.definite.private'
+					> extends classVisibility.Declaration.Member.Property.Definite.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.definite.protected'> =
+							'declaration.member.property.definite.protected'
+					> extends classVisibility.Declaration.Member.Property.Definite.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.definite.public'> =
+							'declaration.member.property.definite.public'
+					> extends classVisibility.Declaration.Member.Property.Definite.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Property.Definite<G>
+						| V.Declaration.Member.Property.Definite.Private<G>
+						| V.Declaration.Member.Property.Definite.Protected<G>
+						| V.Declaration.Member.Property.Definite.Public<G>;
+				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.private'> = 'declaration.member.property.private'
@@ -2181,6 +2207,10 @@ declare module './declaration.ts' {
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Property<G>
+					| V.Declaration.Member.Property.Definite<G>
+					| V.Declaration.Member.Property.Definite.Private<G>
+					| V.Declaration.Member.Property.Definite.Protected<G>
+					| V.Declaration.Member.Property.Definite.Public<G>
 					| V.Declaration.Member.Property.Private<G>
 					| V.Declaration.Member.Property.Protected<G>
 					| V.Declaration.Member.Property.Public<G>
@@ -2342,6 +2372,10 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Method.Static.Public.Parent<G>
 				| V.Declaration.Member.Method.Static.Public.Restricted<G>
 				| V.Declaration.Member.Property<G>
+				| V.Declaration.Member.Property.Definite<G>
+				| V.Declaration.Member.Property.Definite.Private<G>
+				| V.Declaration.Member.Property.Definite.Protected<G>
+				| V.Declaration.Member.Property.Definite.Public<G>
 				| V.Declaration.Member.Property.Private<G>
 				| V.Declaration.Member.Property.Protected<G>
 				| V.Declaration.Member.Property.Public<G>
@@ -3363,6 +3397,10 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Method.Static.Public.Parent<G>
 			| V.Declaration.Member.Method.Static.Public.Restricted<G>
 			| V.Declaration.Member.Property<G>
+			| V.Declaration.Member.Property.Definite<G>
+			| V.Declaration.Member.Property.Definite.Private<G>
+			| V.Declaration.Member.Property.Definite.Protected<G>
+			| V.Declaration.Member.Property.Definite.Public<G>
 			| V.Declaration.Member.Property.Private<G>
 			| V.Declaration.Member.Property.Protected<G>
 			| V.Declaration.Member.Property.Public<G>
@@ -7032,6 +7070,26 @@ declare module './map.ts' {
 			V.Declaration.Member.Method.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.Accessors, V.Declaration.Member.Property<G>>;
+		readonly 'declaration.member.property.definite': gate.In<
+			G,
+			features.NonNullAssertions,
+			V.Declaration.Member.Property.Definite<G>
+		>;
+		readonly 'declaration.member.property.definite.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Property.Definite.Private<G>
+		>;
+		readonly 'declaration.member.property.definite.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Property.Definite.Protected<G>
+		>;
+		readonly 'declaration.member.property.definite.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Property.Definite.Public<G>
+		>;
 		readonly 'declaration.member.property.private': gate.In<
 			G,
 			features.ClassVisibility,
@@ -9227,6 +9285,30 @@ declare module './utils.ts' {
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.member.property': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.property.definite': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.property.definite.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.property.definite.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly privateName: features.FieldEncapsulation;
+			readonly static: features.JavaScriptClasses;
+		};
+		readonly 'declaration.member.property.definite.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
 			readonly privateName: features.FieldEncapsulation;

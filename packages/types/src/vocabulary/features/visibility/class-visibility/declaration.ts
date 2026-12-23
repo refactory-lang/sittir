@@ -218,6 +218,20 @@ export namespace Declaration {
 				// claimed by t
 				readonly $path: K;
 			}
+			export namespace Definite {
+				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.property.definite.private'> = 'declaration.member.property.definite.private'> extends RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.Modifier.Visibility.Private<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.property.definite.protected'> = 'declaration.member.property.definite.protected'> extends RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.Modifier.Visibility.Protected<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Public<G extends GrammarMap, K extends Under<'declaration.member.property.definite.public'> = 'declaration.member.property.definite.public'> extends RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.Modifier.Visibility.Public<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+			}
 		}
 	}
 }

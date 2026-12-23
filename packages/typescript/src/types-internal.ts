@@ -153,6 +153,7 @@ export interface SubBuilderRowKind {
 	'pattern.lhs': TSKindId.LhsExpression;
 	'pattern.rest': TSKindId.RestPattern;
 	'publicFieldDefinition.accessor': TSKindId.PublicFieldDefinitionAccessor;
+	'publicFieldDefinition.accessorDefinite': TSKindId.PublicFieldDefinitionAccessorDefinite;
 	'publicFieldDefinition.plain': TSKindId.PublicFieldDefinitionPlain;
 	'statement.block': TSKindId.StatementBlock;
 	'statement.break': TSKindId.BreakStatement;

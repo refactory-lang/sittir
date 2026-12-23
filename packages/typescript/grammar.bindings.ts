@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "38a9868e82abe515d9ec14c23abd76a09b12a16e9b37fdd40d8efe08bb342009";
+export const hash = "84d22d006ab26c0d7b2f9128abb8a45b1f420379f9040cad0f6a8cd594d9ca1c";
 
 export const renames = {
 	program: "file",
@@ -20,6 +20,7 @@ export const renames = {
 	property_signature: "signature_field_declaration",
 	public_field_definition_plain: "field_declaration",
 	public_field_definition_accessor: "property_declaration",
+	public_field_definition_accessor_definite: "definite_property_declaration",
 	variable_declaration: "function_scoped_reassignable_variable_declaration",
 	required_parameter: "parameter_declaration",
 	type_parameter: "type_parameter_declaration",
@@ -167,6 +168,7 @@ export default grammar(
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
 			public_field_definition_accessor: { "0/0": field("attributes") },
+			public_field_definition_accessor_definite: { "0/0": field("attributes") },
 			public_field_definition_plain: { "0/0": field("attributes"), "1/0/0/0": field("ambient"), "1/0/1/1/0": field("ambient") },
 			satisfies_expression: { "2": field("type") },
 			switch_case: { "1": field("labels"), "3": field("statements") },

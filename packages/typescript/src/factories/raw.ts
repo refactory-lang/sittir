@@ -267,6 +267,9 @@ export const buildAbstractMethodSignatureGetter = dispatched(() => backend().bui
 export const buildAbstractMethodSignatureSetter = dispatched(() => backend().buildAbstractMethodSignatureSetter);
 export const buildPublicFieldDefinitionPlain = dispatched(() => backend().buildPublicFieldDefinitionPlain);
 export const buildPublicFieldDefinitionAccessor = dispatched(() => backend().buildPublicFieldDefinitionAccessor);
+export const buildPublicFieldDefinitionAccessorDefinite = dispatched(
+	() => backend().buildPublicFieldDefinitionAccessorDefinite
+);
 export const buildObjectProperties = dispatched(() => backend().buildObjectProperties);
 export const buildObjectPatternProperties = dispatched(() => backend().buildObjectPatternProperties);
 export const buildHtmlComment = dispatched(() => backend().buildHtmlComment);
@@ -543,6 +546,7 @@ export const _factoryMap = {
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
 	public_field_definition_plain: buildPublicFieldDefinitionPlain,
 	public_field_definition_accessor: buildPublicFieldDefinitionAccessor,
+	public_field_definition_accessor_definite: buildPublicFieldDefinitionAccessorDefinite,
 	object_properties: buildObjectProperties,
 	object_pattern_properties: buildObjectPatternProperties,
 	html_comment: buildHtmlComment,

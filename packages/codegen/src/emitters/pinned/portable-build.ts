@@ -1509,9 +1509,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (const preset of arm.presets) {
 			const leaf = preset.text !== undefined && preset.builder !== undefined && shapeOf(preset.builder) === 'text' ? preset.builder : undefined;
 			const where = preset.steps.map((step) => step.key).join('.');
-			if ((preset.builder !== undefined && leaf === undefined) || preset.among !== undefined || (preset.kind === undefined && preset.text === undefined))
+			const valued = preset.kind !== undefined || preset.text !== undefined;
+			const empty = valued || preset.steps.length !== 1 || slots.some((slot) => slot.steps[0]?.key === preset.steps[0]!.key) ? undefined : preset.builder;
+			if ((preset.builder !== undefined && leaf === undefined && empty === undefined) || preset.among !== undefined || (!valued && empty === undefined))
 				return fail(`a preset at ${where} that is not one keyword or text`);
-			const value = leaf !== undefined ? call(builderRef(leaf), str(preset.text!)) : preset.kind === undefined ? str(preset.text!) : preset.presence === true ? t.true : num(preset.kind);
+			const value = empty !== undefined ? builtWith(empty, []) : leaf !== undefined ? call(builderRef(leaf), str(preset.text!)) : preset.kind === undefined ? str(preset.text!) : preset.presence === true ? t.true : num(preset.kind);
 			const steps = preset.steps.filter((step) => step.flatten !== true);
 			if (steps.length === 1) {
 				entries.push([steps[0]!.key, value]);

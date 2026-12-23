@@ -206,6 +206,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly abstractMethodSignatureSetter: Builders['buildAbstractMethodSignatureSetter'];
 	readonly publicFieldDefinitionPlain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 	readonly publicFieldDefinitionAccessor: Builders['buildPublicFieldDefinitionAccessor'];
+	readonly publicFieldDefinitionAccessorDefinite: Builders['buildPublicFieldDefinitionAccessorDefinite'];
 	readonly objectProperties: Builders['buildObjectProperties'];
 	readonly objectPatternProperties: Builders['buildObjectPatternProperties'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
@@ -827,7 +828,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	} as const);
 	const publicFieldDefinition: Overlay.Routes<Builders>['publicFieldDefinition'] = Object.freeze({
 		plain: publicFieldDefinitionPlain,
-		accessor: $at('buildPublicFieldDefinitionAccessor')
+		accessor: $at('buildPublicFieldDefinitionAccessor'),
+		accessorDefinite: $at('buildPublicFieldDefinitionAccessorDefinite')
 	} as const);
 	const methodSignature: Overlay.Routes<Builders>['methodSignature'] = Object.freeze({
 		plain: $at('buildMethodSignaturePlain'),
@@ -1549,6 +1551,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		abstractMethodSignatureSetter: $at('buildAbstractMethodSignatureSetter'),
 		publicFieldDefinitionPlain: publicFieldDefinitionPlain,
 		publicFieldDefinitionAccessor: $at('buildPublicFieldDefinitionAccessor'),
+		publicFieldDefinitionAccessorDefinite: $at('buildPublicFieldDefinitionAccessorDefinite'),
 		objectProperties: $at('buildObjectProperties'),
 		objectPatternProperties: $at('buildObjectPatternProperties'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),

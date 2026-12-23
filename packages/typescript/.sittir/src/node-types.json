@@ -1226,6 +1226,10 @@
         "named": true
       },
       {
+        "type": "public_field_definition_accessor_definite",
+        "named": true
+      },
+      {
         "type": "public_field_definition_plain",
         "named": true
       }
@@ -7616,6 +7620,78 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "public_field_definition_accessor_definite",
+    "named": true,
+    "fields": {
+      "accessibility_modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "accessibility_modifier",
+            "named": true
+          }
+        ]
+      },
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "computed_property_name",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "private_property_identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "override": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "override_modifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_annotation",
             "named": true
           }
         ]

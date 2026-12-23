@@ -7614,6 +7614,14 @@
             "variant": "accessor",
             "variantOf": "public_field_definition"
           }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "public_field_definition_accessor_definite",
+          "annotations": {
+            "variant": "accessor_definite",
+            "variantOf": "public_field_definition"
+          }
         }
       ]
     },
@@ -20379,6 +20387,101 @@
         "hoisted": true
       }
     },
+    "public_field_definition_accessor_definite": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "accessibility_modifier",
+              "content": {
+                "type": "SYMBOL",
+                "name": "accessibility_modifier"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "override",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "override_modifier"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "value": "accessor"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_property_name"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "!"
+        },
+        {
+          "type": "FIELD",
+          "name": "type",
+          "content": {
+            "type": "SYMBOL",
+            "name": "type_annotation"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "BLANK"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "object_properties": {
       "type": "SEQ",
       "members": [
@@ -22524,7 +22627,8 @@
     [
       "class_body_member_method",
       "public_field_definition_plain",
-      "public_field_definition_accessor"
+      "public_field_definition_accessor",
+      "public_field_definition_accessor_definite"
     ],
     [
       "primary_expression",

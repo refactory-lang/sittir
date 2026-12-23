@@ -501,7 +501,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[257, 'member_expression'],
 	[258, 'subscript_expression'],
 	[259, '_lhs_expression'],
-	[526, '_lhs_expression'],
+	[527, '_lhs_expression'],
 	[260, 'assignment_expression'],
 	[261, '_augmented_assignment_lhs'],
 	[262, 'augmented_assignment_expression'],
@@ -709,48 +709,49 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[478, 'abstract_method_signature_setter'],
 	[479, 'public_field_definition_plain'],
 	[480, 'public_field_definition_accessor'],
-	[481, 'object_properties'],
-	[482, 'object_pattern_properties'],
-	[483, '_for_header_arm1_for_declaration'],
-	[484, '_for_header_arm2_for_declaration'],
-	[485, '_for_header_arm3_for_declaration'],
-	[486, '_for_binding_name'],
-	[487, 'constructor_declaration'],
-	[490, '_parameter_name_receiver'],
-	[491, 'receiver_parameter_declaration'],
-	[492, '_parameter_name_formal_parameter'],
-	[493, 'formal_parameters_elements_receiver'],
-	[494, 'formal_parameters_elements_receiver_group'],
-	[495, 'program_repeat1'],
-	[496, 'variable_declaration_repeat1'],
-	[497, 'switch_body_repeat1'],
-	[498, 'switch_case_repeat1'],
-	[499, 'array_repeat1'],
-	[500, 'array_pattern_repeat1'],
-	[501, 'class_repeat1'],
-	[502, 'sequence_expression_repeat1'],
-	[503, 'template_string_repeat1'],
-	[504, 'class_body_repeat1'],
-	[505, 'extends_clause_repeat1'],
-	[506, 'implements_clause_repeat1'],
-	[507, 'extends_type_clause_repeat1'],
-	[508, 'template_literal_type_repeat1'],
-	[509, 'export_specifiers_repeat1'],
-	[510, 'import_specifiers_repeat1'],
-	[511, 'formal_parameters_elements_repeat1'],
-	[512, 'enum_body_elements_repeat1'],
-	[513, 'types_repeat1'],
-	[514, 'type_parameters_elements_repeat1'],
-	[515, 'tuple_type_members_repeat1'],
-	[516, '_import_attribute_elements_repeat1'],
-	[517, 'object_type_content_repeat1'],
-	[518, 'class_body_member_method_repeat1'],
-	[519, 'string_double_repeat1'],
-	[520, 'string_single_repeat1'],
-	[521, 'union_type_list_repeat1'],
-	[522, 'intersection_type_list_repeat1'],
-	[525, 'interface_body'],
-	[527, 'this_type'],
+	[481, 'public_field_definition_accessor_definite'],
+	[482, 'object_properties'],
+	[483, 'object_pattern_properties'],
+	[484, '_for_header_arm1_for_declaration'],
+	[485, '_for_header_arm2_for_declaration'],
+	[486, '_for_header_arm3_for_declaration'],
+	[487, '_for_binding_name'],
+	[488, 'constructor_declaration'],
+	[491, '_parameter_name_receiver'],
+	[492, 'receiver_parameter_declaration'],
+	[493, '_parameter_name_formal_parameter'],
+	[494, 'formal_parameters_elements_receiver'],
+	[495, 'formal_parameters_elements_receiver_group'],
+	[496, 'program_repeat1'],
+	[497, 'variable_declaration_repeat1'],
+	[498, 'switch_body_repeat1'],
+	[499, 'switch_case_repeat1'],
+	[500, 'array_repeat1'],
+	[501, 'array_pattern_repeat1'],
+	[502, 'class_repeat1'],
+	[503, 'sequence_expression_repeat1'],
+	[504, 'template_string_repeat1'],
+	[505, 'class_body_repeat1'],
+	[506, 'extends_clause_repeat1'],
+	[507, 'implements_clause_repeat1'],
+	[508, 'extends_type_clause_repeat1'],
+	[509, 'template_literal_type_repeat1'],
+	[510, 'export_specifiers_repeat1'],
+	[511, 'import_specifiers_repeat1'],
+	[512, 'formal_parameters_elements_repeat1'],
+	[513, 'enum_body_elements_repeat1'],
+	[514, 'types_repeat1'],
+	[515, 'type_parameters_elements_repeat1'],
+	[516, 'tuple_type_members_repeat1'],
+	[517, '_import_attribute_elements_repeat1'],
+	[518, 'object_type_content_repeat1'],
+	[519, 'class_body_member_method_repeat1'],
+	[520, 'string_double_repeat1'],
+	[521, 'string_single_repeat1'],
+	[522, 'union_type_list_repeat1'],
+	[523, 'intersection_type_list_repeat1'],
+	[526, 'interface_body'],
+	[528, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1017,7 +1018,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[257, 'member_expression'],
 	[258, 'subscript_expression'],
 	[259, '_lhs_expression'],
-	[526, 'lhs_expression'],
+	[527, 'lhs_expression'],
 	[260, 'assignment_expression'],
 	[261, '_augmented_assignment_lhs'],
 	[262, 'augmented_assignment_expression'],
@@ -1225,48 +1226,49 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[478, 'abstract_method_signature_setter'],
 	[479, 'public_field_definition_plain'],
 	[480, 'public_field_definition_accessor'],
-	[481, 'object_properties'],
-	[482, 'object_pattern_properties'],
-	[483, '_for_header_arm1_for_declaration'],
-	[484, '_for_header_arm2_for_declaration'],
-	[485, '_for_header_arm3_for_declaration'],
-	[486, '_for_binding_name'],
-	[487, 'constructor_declaration'],
-	[490, '_parameter_name_receiver'],
-	[491, 'receiver_parameter_declaration'],
-	[492, '_parameter_name_formal_parameter'],
-	[493, 'formal_parameters_elements_receiver'],
-	[494, 'formal_parameters_elements_receiver_group'],
-	[495, 'program_repeat1'],
-	[496, 'variable_declaration_repeat1'],
-	[497, 'switch_body_repeat1'],
-	[498, 'switch_case_repeat1'],
-	[499, 'array_repeat1'],
-	[500, 'array_pattern_repeat1'],
-	[501, 'class_repeat1'],
-	[502, 'sequence_expression_repeat1'],
-	[503, 'template_string_repeat1'],
-	[504, 'class_body_repeat1'],
-	[505, 'extends_clause_repeat1'],
-	[506, 'implements_clause_repeat1'],
-	[507, 'extends_type_clause_repeat1'],
-	[508, 'template_literal_type_repeat1'],
-	[509, 'export_specifiers_repeat1'],
-	[510, 'import_specifiers_repeat1'],
-	[511, 'formal_parameters_elements_repeat1'],
-	[512, 'enum_body_elements_repeat1'],
-	[513, 'types_repeat1'],
-	[514, 'type_parameters_elements_repeat1'],
-	[515, 'tuple_type_members_repeat1'],
-	[516, '_import_attribute_elements_repeat1'],
-	[517, 'object_type_content_repeat1'],
-	[518, 'class_body_member_method_repeat1'],
-	[519, 'string_double_repeat1'],
-	[520, 'string_single_repeat1'],
-	[521, 'union_type_list_repeat1'],
-	[522, 'intersection_type_list_repeat1'],
-	[525, 'interface_body'],
-	[527, 'this_type'],
+	[481, 'public_field_definition_accessor_definite'],
+	[482, 'object_properties'],
+	[483, 'object_pattern_properties'],
+	[484, '_for_header_arm1_for_declaration'],
+	[485, '_for_header_arm2_for_declaration'],
+	[486, '_for_header_arm3_for_declaration'],
+	[487, '_for_binding_name'],
+	[488, 'constructor_declaration'],
+	[491, '_parameter_name_receiver'],
+	[492, 'receiver_parameter_declaration'],
+	[493, '_parameter_name_formal_parameter'],
+	[494, 'formal_parameters_elements_receiver'],
+	[495, 'formal_parameters_elements_receiver_group'],
+	[496, 'program_repeat1'],
+	[497, 'variable_declaration_repeat1'],
+	[498, 'switch_body_repeat1'],
+	[499, 'switch_case_repeat1'],
+	[500, 'array_repeat1'],
+	[501, 'array_pattern_repeat1'],
+	[502, 'class_repeat1'],
+	[503, 'sequence_expression_repeat1'],
+	[504, 'template_string_repeat1'],
+	[505, 'class_body_repeat1'],
+	[506, 'extends_clause_repeat1'],
+	[507, 'implements_clause_repeat1'],
+	[508, 'extends_type_clause_repeat1'],
+	[509, 'template_literal_type_repeat1'],
+	[510, 'export_specifiers_repeat1'],
+	[511, 'import_specifiers_repeat1'],
+	[512, 'formal_parameters_elements_repeat1'],
+	[513, 'enum_body_elements_repeat1'],
+	[514, 'types_repeat1'],
+	[515, 'type_parameters_elements_repeat1'],
+	[516, 'tuple_type_members_repeat1'],
+	[517, '_import_attribute_elements_repeat1'],
+	[518, 'object_type_content_repeat1'],
+	[519, 'class_body_member_method_repeat1'],
+	[520, 'string_double_repeat1'],
+	[521, 'string_single_repeat1'],
+	[522, 'union_type_list_repeat1'],
+	[523, 'intersection_type_list_repeat1'],
+	[526, 'interface_body'],
+	[528, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -2213,6 +2215,8 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.PublicFieldDefinitionPlain;
 		case 'public_field_definition_accessor':
 			return TSKindId.PublicFieldDefinitionAccessor;
+		case 'public_field_definition_accessor_definite':
+			return TSKindId.PublicFieldDefinitionAccessorDefinite;
 		case 'object_properties':
 			return TSKindId.ObjectProperties;
 		case 'object_pattern_properties':
@@ -2784,7 +2788,8 @@ export enum PropertyNameKind {
 
 export enum PublicFieldDefinitionKind {
 	PublicFieldDefinitionPlain = 'public_field_definition_plain',
-	PublicFieldDefinitionAccessor = 'public_field_definition_accessor'
+	PublicFieldDefinitionAccessor = 'public_field_definition_accessor',
+	PublicFieldDefinitionAccessorDefinite = 'public_field_definition_accessor_definite'
 }
 
 export enum MethodSignatureKind {
@@ -11616,6 +11621,78 @@ export interface PublicFieldDefinitionAccessor {
 	readonly value: () => Expression | undefined;
 }
 
+export interface PublicFieldDefinitionAccessorDefinite {
+	readonly $type: TSKindId.PublicFieldDefinitionAccessorDefinite;
+	readonly _attributes: readonly Decorator[];
+	readonly _accessibility_modifier?: TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword;
+	readonly _override: boolean;
+	readonly _name: Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
+	readonly _type: TypeAnnotation;
+	readonly __slotNames__?: {
+		readonly _attributes: 'attributes';
+		readonly _accessibility_modifier: 'accessibilityModifier';
+		readonly _override: 'override';
+		readonly _name: 'name';
+		readonly _type: 'type';
+	};
+	readonly __inputHints__?: {
+		readonly attributes?: readonly (
+			| Identifier
+			| QualifiedIdentifier
+			| DecoratorCallExpression
+			| DecoratorParenthesizedExpression
+		)[];
+		readonly accessibility_modifier?: KindEnum<
+			'public' | 'private' | 'protected',
+			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
+		>;
+		readonly override?: BaseBooleanKeyword<'override'>;
+		readonly type: Type;
+	};
+	readonly __wrapperHints__?: {
+		readonly attributes: Decorator;
+		readonly type: TypeAnnotation;
+	};
+	readonly __looseHints__?: {
+		readonly override?: 'override' | 'override';
+		readonly type: readonly Type[];
+	};
+	readonly __shadowedTexts__?: {
+		readonly type: _W3;
+	};
+	readonly __slotHints__?: {
+		readonly attributes: SlotHint<
+			Extract<
+				NonNullable<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['attributes']>,
+				readonly unknown[]
+			>[number][],
+			true,
+			true
+		>;
+		readonly accessibilityModifier: SlotHint<
+			NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['accessibilityModifier'],
+			true
+		>;
+		readonly override: SlotHint<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['override'], true>;
+		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
+		readonly type: SlotHint<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['type']>;
+	};
+	readonly attributes: () => readonly (
+		| Identifier
+		| QualifiedIdentifier
+		| DecoratorCallExpression
+		| DecoratorParenthesizedExpression
+	)[];
+	readonly accessibilityModifier: () =>
+		| TSKindId.PublicKeyword
+		| TSKindId.PrivateKeyword
+		| TSKindId.ProtectedKeyword
+		| undefined;
+	readonly override: () => boolean;
+	readonly name: () => Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
+	readonly type: () => Type;
+}
+
 export interface ObjectProperties {
 	readonly $type: TSKindId.ObjectProperties;
 	readonly _item: NonEmptyArray<Pair | SpreadElement | MethodDefinition | Identifier>;
@@ -12404,7 +12481,10 @@ export type Pattern = LhsExpression | RestPattern;
 
 export type MethodDefinition = MethodDefinitionPlain | MethodDefinitionGetter | MethodDefinitionSetter;
 
-export type PublicFieldDefinition = PublicFieldDefinitionPlain | PublicFieldDefinitionAccessor;
+export type PublicFieldDefinition =
+	| PublicFieldDefinitionPlain
+	| PublicFieldDefinitionAccessor
+	| PublicFieldDefinitionAccessorDefinite;
 
 export type MethodSignature = MethodSignaturePlain | MethodSignatureGetter | MethodSignatureSetter;
 
@@ -12858,6 +12938,7 @@ export interface OptionsHintMap {
 	abstractMethodSignatureSetter: AbstractMethodSignatureSetter.Hints;
 	publicFieldDefinitionPlain: PublicFieldDefinitionPlain.Hints;
 	publicFieldDefinitionAccessor: PublicFieldDefinitionAccessor.Hints;
+	publicFieldDefinitionAccessorDefinite: PublicFieldDefinitionAccessorDefinite.Hints;
 	objectProperties: ObjectProperties.Hints;
 	objectPatternProperties: ObjectPatternProperties.Hints;
 	constructorDeclaration: ConstructorDeclaration.Hints;
@@ -15666,6 +15747,25 @@ export namespace PublicFieldDefinitionAccessor {
 			readonly eq?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly overrideKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 			readonly staticKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace PublicFieldDefinitionAccessorDefinite {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly accessibilityModifier?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly accessorKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly after?: LayoutKindId;
+			readonly attributes?: {
+				readonly decorator?: { readonly after?: LayoutKindId };
+				readonly end?: LayoutKindId;
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+			};
+			readonly bang?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly before?: LayoutKindId;
+			readonly overrideKeyword?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -19263,6 +19363,21 @@ export interface PublicFieldDefinitionAccessorNs extends NodeNs<
 	readonly LooseArgs: PublicFieldDefinitionAccessor.LooseArgs;
 }
 
+export interface PublicFieldDefinitionAccessorDefiniteNs extends NodeNs<
+	PublicFieldDefinitionAccessorDefinite,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	PublicFieldDefinitionAccessorDefinite.Bound,
+	never,
+	TSKindId.PublicFieldDefinitionAccessorDefinite,
+	PublicFieldDefinitionAccessorDefinite.Parsed,
+	never
+> {
+	readonly BuildArgs: PublicFieldDefinitionAccessorDefinite.BuildArgs;
+	readonly LooseArgs: PublicFieldDefinitionAccessorDefinite.LooseArgs;
+}
+
 export interface ObjectPropertiesNs extends NodeNs<
 	ObjectProperties,
 	LeafScalarMap,
@@ -19758,6 +19873,7 @@ export interface NamespaceMap {
 	[TSKindId.AbstractMethodSignatureSetter]: AbstractMethodSignatureSetterNs;
 	[TSKindId.PublicFieldDefinitionPlain]: PublicFieldDefinitionPlainNs;
 	[TSKindId.PublicFieldDefinitionAccessor]: PublicFieldDefinitionAccessorNs;
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: PublicFieldDefinitionAccessorDefiniteNs;
 	[TSKindId.ObjectProperties]: ObjectPropertiesNs;
 	[TSKindId.ObjectPatternProperties]: ObjectPatternPropertiesNs;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclarationNs;
@@ -20033,6 +20149,7 @@ export interface BoundByKindId {
 	[TSKindId.AbstractMethodSignatureSetter]: AbstractMethodSignatureSetter.Bound;
 	[TSKindId.PublicFieldDefinitionPlain]: PublicFieldDefinitionPlain.Bound;
 	[TSKindId.PublicFieldDefinitionAccessor]: PublicFieldDefinitionAccessor.Bound;
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: PublicFieldDefinitionAccessorDefinite.Bound;
 	[TSKindId.ObjectProperties]: ObjectProperties.Bound;
 	[TSKindId.ObjectPatternProperties]: ObjectPatternProperties.Bound;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Bound;
@@ -20280,6 +20397,7 @@ export interface ParsedByKindId {
 	[TSKindId.AbstractMethodSignatureSetter]: AbstractMethodSignatureSetter.Parsed;
 	[TSKindId.PublicFieldDefinitionPlain]: PublicFieldDefinitionPlain.Parsed;
 	[TSKindId.PublicFieldDefinitionAccessor]: PublicFieldDefinitionAccessor.Parsed;
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: PublicFieldDefinitionAccessorDefinite.Parsed;
 	[TSKindId.ObjectProperties]: ObjectProperties.Parsed;
 	[TSKindId.ObjectPatternProperties]: ObjectPatternProperties.Parsed;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Parsed;
@@ -20699,6 +20817,7 @@ export interface TypeKeyOf {
 	[TSKindId.AbstractMethodSignatureSetter]: 'abstractMethodSignatureSetter';
 	[TSKindId.PublicFieldDefinitionPlain]: 'publicFieldDefinitionPlain';
 	[TSKindId.PublicFieldDefinitionAccessor]: 'publicFieldDefinitionAccessor';
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: 'publicFieldDefinitionAccessorDefinite';
 	[TSKindId.ObjectProperties]: 'objectProperties';
 	[TSKindId.ObjectPatternProperties]: 'objectPatternProperties';
 	[TSKindId.ConstructorDeclaration]: 'constructorDeclaration';
@@ -27823,6 +27942,33 @@ export namespace PublicFieldDefinitionAccessor {
 	export type BuildArgs = [config: ConfigOf<T.PublicFieldDefinitionAccessor>];
 	export type LooseArgs = [config: T.PublicFieldDefinitionAccessor.Loose];
 	export type Kind = TSKindId.PublicFieldDefinitionAccessor;
+}
+
+export namespace PublicFieldDefinitionAccessorDefinite {
+	export type Config = ConfigFor<TSKindId.PublicFieldDefinitionAccessorDefinite>;
+	export interface Bound
+		extends BoundOf<T.PublicFieldDefinitionAccessorDefinite, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.PublicFieldDefinitionAccessorDefinite['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.PublicFieldDefinitionAccessorDefinite, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.PublicFieldDefinitionAccessorDefinite['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.PublicFieldDefinitionAccessorDefinite['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.PublicFieldDefinitionAccessorDefinite>;
+	export type LooseConfig = LooseConfigFor<TSKindId.PublicFieldDefinitionAccessorDefinite>;
+	export type BuildArgs = [config: ConfigOf<T.PublicFieldDefinitionAccessorDefinite>];
+	export type LooseArgs = [config: T.PublicFieldDefinitionAccessorDefinite.Loose];
+	export type Kind = TSKindId.PublicFieldDefinitionAccessorDefinite;
 }
 
 export namespace ObjectProperties {

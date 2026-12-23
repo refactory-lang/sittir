@@ -2859,7 +2859,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor on 'export' resolved by AddConflict (default)",
+    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor, public_field_definition_accessor_definite on 'export' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -2867,7 +2867,8 @@
         "symbols": [
           "class_body_member_method",
           "public_field_definition_plain",
-          "public_field_definition_accessor"
+          "public_field_definition_accessor",
+          "public_field_definition_accessor_definite"
         ]
       },
       "step": "default",
@@ -2882,6 +2883,10 @@
         ],
         [
           "public_field_definition_accessor",
+          "public_field_definition"
+        ],
+        [
+          "public_field_definition_accessor_definite",
           "public_field_definition"
         ]
       ],
@@ -3804,6 +3809,38 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.member.property.definite: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.private: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.protected: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.member.property.definite.public: a seat at name with modifier-built contents"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.member.property.private: a seat at name with modifier-built contents"
   },
   {
@@ -3965,45 +4002,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.expression.function.constructor: parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.mapped.mutable.optional: a preset at questionToken that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.mapped.optional: a preset at questionToken that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.mapped.readonly: a preset at readonlyToken that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.mapped.readonly.optional: a preset at readonlyToken that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.mapped.readonly.required: a preset at readonlyToken that is not one keyword or text"
   }
 ]

@@ -7866,6 +7866,96 @@
 			"field": "public_field_definition_accessor_after"
 		}
 	],
+	"public_field_definition_accessor_definite": [
+		{
+			"kind": "seam",
+			"field": "public_field_definition_accessor_definite_before"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "accessibility_modifier",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_before"
+						},
+						{
+							"kind": "slot",
+							"name": "accessibility_modifier"
+						},
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "override",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "override_before"
+						},
+						{
+							"kind": "slot",
+							"name": "override"
+						},
+						{
+							"kind": "seam",
+							"field": "override_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "accessor_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "accessor"
+		},
+		{
+			"kind": "seam",
+			"field": "accessor_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_before"
+		},
+		{
+			"kind": "text",
+			"text": "!"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_after"
+		},
+		{
+			"kind": "slot",
+			"name": "type"
+		},
+		{
+			"kind": "seam",
+			"field": "public_field_definition_accessor_definite_after"
+		}
+	],
 	"public_field_definition_plain": [
 		{
 			"kind": "seam",

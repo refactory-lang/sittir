@@ -121,20 +121,20 @@ type clause_import_attributes_legacy$Slots = {
 	readonly elements: clause_import_attributes_legacy$202_elements$item$Item;
 };
 type declaration_member_constructor$Slots = {
-	readonly parameters: declaration_member_constructor$487_parameters$item$Item;
-	readonly statements: declaration_member_constructor$487_statements$item$Item;
+	readonly parameters: declaration_member_constructor$488_parameters$item$Item;
+	readonly statements: declaration_member_constructor$488_statements$item$Item;
 };
 type declaration_member_constructor_private$Slots = {
-	readonly parameters: declaration_member_constructor_private$487_parameters$item$Item;
-	readonly statements: declaration_member_constructor_private$487_statements$item$Item;
+	readonly parameters: declaration_member_constructor_private$488_parameters$item$Item;
+	readonly statements: declaration_member_constructor_private$488_statements$item$Item;
 };
 type declaration_member_constructor_protected$Slots = {
-	readonly parameters: declaration_member_constructor_protected$487_parameters$item$Item;
-	readonly statements: declaration_member_constructor_protected$487_statements$item$Item;
+	readonly parameters: declaration_member_constructor_protected$488_parameters$item$Item;
+	readonly statements: declaration_member_constructor_protected$488_statements$item$Item;
 };
 type declaration_member_constructor_public$Slots = {
-	readonly parameters: declaration_member_constructor_public$487_parameters$item$Item;
-	readonly statements: declaration_member_constructor_public$487_statements$item$Item;
+	readonly parameters: declaration_member_constructor_public$488_parameters$item$Item;
+	readonly statements: declaration_member_constructor_public$488_statements$item$Item;
 };
 type declaration_member_enum_member$Slots = {
 	readonly name: declaration_member_enum_member$320_name$Item | declaration_member_enum_member$375_name$Item;
@@ -240,9 +240,9 @@ type declaration_parameter_public$325_324$Slots = {
 	readonly type: declaration_parameter_public$324_type$Item | declaration_parameter_public$325_type$Item;
 };
 type declaration_parameter_receiver$Slots = {
-	readonly attributes: declaration_parameter_receiver$491_attributes$Item;
-	readonly default: declaration_parameter_receiver$491_default$Item;
-	readonly type: declaration_parameter_receiver$491_type$Item;
+	readonly attributes: declaration_parameter_receiver$492_attributes$Item;
+	readonly default: declaration_parameter_receiver$492_default$Item;
+	readonly type: declaration_parameter_receiver$492_type$Item;
 };
 type declaration_type_enum$Slots = {
 	readonly members: declaration_type_enum$318_members$item$Item;
@@ -736,10 +736,35 @@ type type_mapped_mutable$Slots = {
 	readonly type: type_mapped_mutable$395_type$Item;
 	readonly typeParameter: type_mapped_mutable$395_typeParameter$Item;
 };
+type type_mapped_mutable_optional$Slots = {
+	readonly nameType: type_mapped_mutable_optional$395_nameType$Item;
+	readonly type: type_mapped_mutable_optional$395_type$Item;
+	readonly typeParameter: type_mapped_mutable_optional$395_typeParameter$Item;
+};
 type type_mapped_mutable_required$Slots = {
 	readonly nameType: type_mapped_mutable_required$395_nameType$Item;
 	readonly type: type_mapped_mutable_required$395_type$Item;
 	readonly typeParameter: type_mapped_mutable_required$395_typeParameter$Item;
+};
+type type_mapped_optional$Slots = {
+	readonly nameType: type_mapped_optional$395_nameType$Item;
+	readonly type: type_mapped_optional$395_type$Item;
+	readonly typeParameter: type_mapped_optional$395_typeParameter$Item;
+};
+type type_mapped_readonly$Slots = {
+	readonly nameType: type_mapped_readonly$395_nameType$Item;
+	readonly type: type_mapped_readonly$395_type$Item;
+	readonly typeParameter: type_mapped_readonly$395_typeParameter$Item;
+};
+type type_mapped_readonly_optional$Slots = {
+	readonly nameType: type_mapped_readonly_optional$395_nameType$Item;
+	readonly type: type_mapped_readonly_optional$395_type$Item;
+	readonly typeParameter: type_mapped_readonly_optional$395_typeParameter$Item;
+};
+type type_mapped_readonly_required$Slots = {
+	readonly nameType: type_mapped_readonly_required$395_nameType$Item;
+	readonly type: type_mapped_readonly_required$395_type$Item;
+	readonly typeParameter: type_mapped_readonly_required$395_typeParameter$Item;
 };
 type type_mapped_required$Slots = {
 	readonly nameType: type_mapped_required$395_nameType$Item;
@@ -2639,8 +2664,11 @@ type attribute$283_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -2648,17 +2676,23 @@ type attribute$283_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -2690,7 +2724,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -2728,7 +2762,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -2856,22 +2890,22 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('attribute.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('attribute.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('attribute.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('attribute.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('attribute.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -6350,8 +6384,11 @@ type clause_implements$308_types$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -6359,17 +6396,23 @@ type clause_implements$308_types$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -6401,7 +6444,7 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -6439,7 +6482,7 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -6567,22 +6610,22 @@ const clause_implements$308_types = (value: clause_implements$Slots['types']) =>
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('clause.implements.types', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('clause.implements.types', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('clause.implements.types', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('clause.implements.types', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('clause.implements.types', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -6875,7 +6918,7 @@ const declaration_import_specifier$414_name = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
-type declaration_member_constructor$487_parameters$item$Item =
+type declaration_member_constructor$488_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -6908,7 +6951,7 @@ type declaration_member_constructor$487_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor$487_parameters$item = (
+const declaration_member_constructor$488_parameters$item = (
 	value: declaration_member_constructor$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -6962,7 +7005,7 @@ const declaration_member_constructor$487_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$487_statements$item$Item =
+type declaration_member_constructor$488_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7553,7 +7596,7 @@ type declaration_member_constructor$487_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor$487_statements$item = (
+const declaration_member_constructor$488_statements$item = (
 	value: declaration_member_constructor$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -8144,7 +8187,7 @@ const declaration_member_constructor$487_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$487_parameters$item$Item =
+type declaration_member_constructor_private$488_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -8177,7 +8220,7 @@ type declaration_member_constructor_private$487_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_private$487_parameters$item = (
+const declaration_member_constructor_private$488_parameters$item = (
 	value: declaration_member_constructor_private$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -8234,7 +8277,7 @@ const declaration_member_constructor_private$487_parameters$item = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$487_statements$item$Item =
+type declaration_member_constructor_private$488_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8825,7 +8868,7 @@ type declaration_member_constructor_private$487_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_private$487_statements$item = (
+const declaration_member_constructor_private$488_statements$item = (
 	value: declaration_member_constructor_private$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -9416,7 +9459,7 @@ const declaration_member_constructor_private$487_statements$item = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$487_parameters$item$Item =
+type declaration_member_constructor_protected$488_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -9449,7 +9492,7 @@ type declaration_member_constructor_protected$487_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_protected$487_parameters$item = (
+const declaration_member_constructor_protected$488_parameters$item = (
 	value: declaration_member_constructor_protected$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -9506,7 +9549,7 @@ const declaration_member_constructor_protected$487_parameters$item = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$487_statements$item$Item =
+type declaration_member_constructor_protected$488_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -10097,7 +10140,7 @@ type declaration_member_constructor_protected$487_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_protected$487_statements$item = (
+const declaration_member_constructor_protected$488_statements$item = (
 	value: declaration_member_constructor_protected$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -10688,7 +10731,7 @@ const declaration_member_constructor_protected$487_statements$item = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$487_parameters$item$Item =
+type declaration_member_constructor_public$488_parameters$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$324$Slots>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter'>, declaration_parameter$325$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>, declaration_parameter$324$Slots>
@@ -10721,7 +10764,7 @@ type declaration_member_constructor_public$487_parameters$item$Item =
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$324$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.parameter.public', 'public'>, declaration_parameter_public$325$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-const declaration_member_constructor_public$487_parameters$item = (
+const declaration_member_constructor_public$488_parameters$item = (
 	value: declaration_member_constructor_public$Slots['parameters']
 ) => {
 	if (typeof value === 'string') {
@@ -10778,7 +10821,7 @@ const declaration_member_constructor_public$487_parameters$item = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$487_statements$item$Item =
+type declaration_member_constructor_public$488_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -11369,7 +11412,7 @@ type declaration_member_constructor_public$487_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_public$487_statements$item = (
+const declaration_member_constructor_public$488_statements$item = (
 	value: declaration_member_constructor_public$Slots['statements']
 ) => {
 	if (typeof value === 'string') {
@@ -14720,8 +14763,11 @@ type declaration_member_signature_construct$363_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -14729,17 +14775,23 @@ type declaration_member_signature_construct$363_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -14773,7 +14825,7 @@ const declaration_member_signature_construct$363_type = (
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -14815,7 +14867,7 @@ const declaration_member_signature_construct$363_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -14943,22 +14995,22 @@ const declaration_member_signature_construct$363_type = (
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -15164,8 +15216,11 @@ type declaration_member_signature_index$364_indexType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -15173,17 +15228,23 @@ type declaration_member_signature_index$364_indexType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -15217,7 +15278,7 @@ const declaration_member_signature_index$364_indexType = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -15255,7 +15316,7 @@ const declaration_member_signature_index$364_indexType = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -15383,22 +15444,22 @@ const declaration_member_signature_index$364_indexType = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -15611,8 +15672,11 @@ type declaration_member_signature_index$364_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -15620,17 +15684,23 @@ type declaration_member_signature_index$364_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -15662,7 +15732,7 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -15704,7 +15774,7 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -15832,22 +15902,22 @@ const declaration_member_signature_index$364_type = (value: declaration_member_s
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -21765,8 +21835,11 @@ type declaration_parameter$324_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -21774,17 +21847,23 @@ type declaration_parameter$324_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -21816,7 +21895,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$325_324$Slo
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -21858,7 +21937,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$325_324$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -21986,22 +22065,22 @@ const declaration_parameter$324_type = (value: declaration_parameter$325_324$Slo
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -23118,8 +23197,11 @@ type declaration_parameter$325_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -23127,17 +23209,23 @@ type declaration_parameter$325_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -23169,7 +23257,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_324$Slo
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -23211,7 +23299,7 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_324$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -23339,22 +23427,22 @@ const declaration_parameter$325_type = (value: declaration_parameter$325_324$Slo
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -24468,8 +24556,11 @@ type declaration_parameter_private$324_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -24477,17 +24568,23 @@ type declaration_parameter_private$324_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -24519,7 +24616,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -24561,7 +24658,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -24689,22 +24786,22 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -25823,8 +25920,11 @@ type declaration_parameter_private$325_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -25832,17 +25932,23 @@ type declaration_parameter_private$325_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -25874,7 +25980,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -25916,7 +26022,7 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -26044,22 +26150,22 @@ const declaration_parameter_private$325_type = (value: declaration_parameter_pri
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -27175,8 +27281,11 @@ type declaration_parameter_protected$324_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -27184,17 +27293,23 @@ type declaration_parameter_protected$324_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -27226,7 +27341,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -27268,7 +27383,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -27396,22 +27511,22 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -28532,8 +28647,11 @@ type declaration_parameter_protected$325_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -28541,17 +28659,23 @@ type declaration_parameter_protected$325_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -28583,7 +28707,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -28625,7 +28749,7 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -28753,22 +28877,22 @@ const declaration_parameter_protected$325_type = (value: declaration_parameter_p
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -29882,8 +30006,11 @@ type declaration_parameter_public$324_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -29891,17 +30018,23 @@ type declaration_parameter_public$324_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -29933,7 +30066,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -29975,7 +30108,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -30103,22 +30236,22 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -31237,8 +31370,11 @@ type declaration_parameter_public$325_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -31246,17 +31382,23 @@ type declaration_parameter_public$325_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -31288,7 +31430,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -31330,7 +31472,7 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -31458,22 +31600,22 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -31495,10 +31637,10 @@ const declaration_parameter_public$325_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$491_attributes$Item =
+type declaration_parameter_receiver$492_attributes$Item =
 	| ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots>
 	| TypeScriptMap['nodes']['attribute'];
-const declaration_parameter_receiver$491_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
+const declaration_parameter_receiver$492_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.receiver.attributes', value);
 	}
@@ -31511,7 +31653,7 @@ const declaration_parameter_receiver$491_attributes = (value: declaration_parame
 	}
 	return attribute$283(value);
 };
-type declaration_parameter_receiver$491_default$Item =
+type declaration_parameter_receiver$492_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -31986,7 +32128,7 @@ type declaration_parameter_receiver$491_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$491_default = (value: declaration_parameter_receiver$Slots['default']) => {
+const declaration_parameter_receiver$492_default = (value: declaration_parameter_receiver$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -32340,7 +32482,7 @@ const declaration_parameter_receiver$491_default = (value: declaration_parameter
 			return unbuilt('declaration.parameter.receiver.default', value);
 	}
 };
-type declaration_parameter_receiver$491_type$Item =
+type declaration_parameter_receiver$492_type$Item =
 	| 'any'
 	| 'boolean'
 	| 'const'
@@ -32503,8 +32645,11 @@ type declaration_parameter_receiver$491_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -32512,17 +32657,23 @@ type declaration_parameter_receiver$491_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -32534,7 +32685,7 @@ type declaration_parameter_receiver$491_type$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$491_type = (value: declaration_parameter_receiver$Slots['type']) => {
+const declaration_parameter_receiver$492_type = (value: declaration_parameter_receiver$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -32554,7 +32705,7 @@ const declaration_parameter_receiver$491_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -32596,7 +32747,7 @@ const declaration_parameter_receiver$491_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -32724,22 +32875,22 @@ const declaration_parameter_receiver$491_type = (value: declaration_parameter_re
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -32969,8 +33120,11 @@ type declaration_type_parameter$360_bounds$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -32978,17 +33132,23 @@ type declaration_type_parameter$360_bounds$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -33020,7 +33180,7 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return b.constraint(62);
 			case 'this':
-				return b.constraint(527);
+				return b.constraint(528);
 			case 'unique symbol':
 				return b.constraint(123);
 			case 'unknown':
@@ -33058,7 +33218,7 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -33186,22 +33346,22 @@ const declaration_type_parameter$360_bounds = (value: declaration_type_parameter
 			return b.constraint(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.constraint(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.type_parameter.bounds', value);
+			return b.constraint(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.constraint(type_mapped_required$395(value));
@@ -33394,8 +33554,11 @@ type declaration_type_parameter$360_default$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -33403,17 +33566,23 @@ type declaration_type_parameter$360_default$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -33445,7 +33614,7 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 			case 'symbol':
 				return b.defaultType(62);
 			case 'this':
-				return b.defaultType(527);
+				return b.defaultType(528);
 			case 'unique symbol':
 				return b.defaultType(123);
 			case 'unknown':
@@ -33483,7 +33652,7 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -33611,22 +33780,22 @@ const declaration_type_parameter$360_default = (value: declaration_type_paramete
 			return b.defaultType(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.type_parameter.default', value);
+			return b.defaultType(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.defaultType(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.type_parameter.default', value);
+			return b.defaultType(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.type_parameter.default', value);
+			return b.defaultType(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.type_parameter.default', value);
+			return b.defaultType(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.type_parameter.default', value);
+			return b.defaultType(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.defaultType(type_mapped_required$395(value));
@@ -33885,8 +34054,11 @@ type declaration_type_type_alias$321_value$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -33894,17 +34066,23 @@ type declaration_type_type_alias$321_value$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -33936,7 +34114,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -33974,7 +34152,7 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -34102,22 +34280,22 @@ const declaration_type_type_alias$321_value = (value: declaration_type_type_alia
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -34397,8 +34575,11 @@ type declaration_variable$437_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -34406,17 +34587,23 @@ type declaration_variable$437_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -34448,7 +34635,7 @@ const declaration_variable$437_type = (value: declaration_variable$438_437$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -34490,7 +34677,7 @@ const declaration_variable$437_type = (value: declaration_variable$438_437$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -34618,22 +34805,22 @@ const declaration_variable$437_type = (value: declaration_variable$438_437$Slots
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -35675,8 +35862,11 @@ type declaration_variable$438_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -35684,17 +35874,23 @@ type declaration_variable$438_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -35726,7 +35922,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_437$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -35768,7 +35964,7 @@ const declaration_variable$438_type = (value: declaration_variable$438_437$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -35896,22 +36092,22 @@ const declaration_variable$438_type = (value: declaration_variable$438_437$Slots
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -36379,8 +36575,11 @@ type declaration_variable_pattern$437_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -36388,17 +36587,23 @@ type declaration_variable_pattern$437_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -36430,7 +36635,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -36472,7 +36677,7 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -36600,22 +36805,22 @@ const declaration_variable_pattern$437_type = (value: declaration_variable_patte
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -39621,8 +39826,11 @@ type element_template_substitution$338_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -39630,17 +39838,23 @@ type element_template_substitution$338_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -39672,7 +39886,7 @@ const element_template_substitution$338_type = (value: element_template_substitu
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -39710,7 +39924,7 @@ const element_template_substitution$338_type = (value: element_template_substitu
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 341, 342, 348, 349, 350, 353, 354, 356,
-					365, 366, 368, 369, 390, 395, 447, 449, 527
+					365, 366, 368, 369, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -39829,22 +40043,22 @@ const element_template_substitution$338_type = (value: element_template_substitu
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('element.template.substitution.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('element.template.substitution.type', value);
+			return type_mapped_optional$395(value);
 		case 'readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('element.template.substitution.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('element.template.substitution.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('element.template.substitution.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -40064,8 +40278,11 @@ type element_tuple_member$331_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -40073,17 +40290,23 @@ type element_tuple_member$331_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -40115,7 +40338,7 @@ const element_tuple_member$331_type = (value: element_tuple_member$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -40157,7 +40380,7 @@ const element_tuple_member$331_type = (value: element_tuple_member$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -40285,22 +40508,22 @@ const element_tuple_member$331_type = (value: element_tuple_member$Slots['type']
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -40513,8 +40736,11 @@ type element_tuple_member_optional$332_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -40522,17 +40748,23 @@ type element_tuple_member_optional$332_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -40564,7 +40796,7 @@ const element_tuple_member_optional$332_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -40606,7 +40838,7 @@ const element_tuple_member_optional$332_type = (value: element_tuple_member_opti
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -40734,22 +40966,22 @@ const element_tuple_member_optional$332_type = (value: element_tuple_member_opti
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -100058,8 +100290,11 @@ type expression_call$420_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -100067,17 +100302,23 @@ type expression_call$420_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -100109,7 +100350,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -100147,7 +100388,7 @@ const expression_call$420_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -100275,22 +100516,22 @@ const expression_call$420_typeArguments$item = (value: expression_call$Slots['ty
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -102428,8 +102669,11 @@ type expression_call$422_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -102437,17 +102681,23 @@ type expression_call$422_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -102479,7 +102729,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$Slots['ty
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -102517,7 +102767,7 @@ const expression_call$422_typeArguments$item = (value: expression_call$Slots['ty
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -102645,22 +102895,22 @@ const expression_call$422_typeArguments$item = (value: expression_call$Slots['ty
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.call.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -103960,8 +104210,11 @@ type expression_call_construct$255_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -103969,17 +104222,23 @@ type expression_call_construct$255_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -104011,7 +104270,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -104049,7 +104308,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -104177,22 +104436,22 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -104656,8 +104915,11 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -104665,17 +104927,23 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -104709,7 +104977,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -104747,7 +105015,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -104875,22 +105143,22 @@ const expression_call_construct_bare$255_typeArguments$item = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -106211,8 +106479,11 @@ type expression_cast_assertion$303_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -106220,17 +106491,23 @@ type expression_cast_assertion$303_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -106262,7 +106539,7 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -106300,7 +106577,7 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -106428,22 +106705,22 @@ const expression_cast_assertion$303_type = (value: expression_cast_assertion$Slo
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.cast.assertion.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.cast.assertion.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.cast.assertion.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.cast.assertion.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.cast.assertion.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -107459,8 +107736,11 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -107468,17 +107748,23 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -107512,7 +107798,7 @@ const expression_cast_assertion_angle_bracket$302_type = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -107550,7 +107836,7 @@ const expression_cast_assertion_angle_bracket$302_type = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -107678,22 +107964,22 @@ const expression_cast_assertion_angle_bracket$302_type = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -109536,8 +109822,11 @@ type expression_cast_satisfies$304_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -109545,17 +109834,23 @@ type expression_cast_satisfies$304_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -109587,7 +109882,7 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$Slo
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -109625,7 +109920,7 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$Slo
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -109753,22 +110048,22 @@ const expression_cast_satisfies$304_type = (value: expression_cast_satisfies$Slo
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -114242,8 +114537,11 @@ type expression_instantiation$305_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -114251,17 +114549,23 @@ type expression_instantiation$305_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -114293,7 +114597,7 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -114331,7 +114635,7 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -114459,22 +114763,22 @@ const expression_instantiation$305_typeArguments$item = (value: expression_insta
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -114732,8 +115036,11 @@ type expression_instantiation$347_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -114741,17 +115048,23 @@ type expression_instantiation$347_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -114785,7 +115098,7 @@ const expression_instantiation$347_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -114823,7 +115136,7 @@ const expression_instantiation$347_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -114951,22 +115264,22 @@ const expression_instantiation$347_typeArguments$item = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -116815,8 +117128,11 @@ type expression_parenthesized$415_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -116824,17 +117140,23 @@ type expression_parenthesized$415_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -116866,7 +117188,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$Slots
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -116908,7 +117230,7 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$Slots
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -117036,22 +117358,22 @@ const expression_parenthesized$415_type = (value: expression_parenthesized$Slots
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -153672,8 +153994,11 @@ type type_declaration_type_parameter$340_bounds$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -153681,17 +154006,23 @@ type type_declaration_type_parameter$340_bounds$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -153723,7 +154054,7 @@ const type_declaration_type_parameter$340_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -153761,7 +154092,7 @@ const type_declaration_type_parameter$340_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -153889,22 +154220,22 @@ const type_declaration_type_parameter$340_bounds = (value: type_declaration_type
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -154117,8 +154448,11 @@ type type_declaration_type_parameter$391_bounds$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -154126,17 +154460,23 @@ type type_declaration_type_parameter$391_bounds$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -154168,7 +154508,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -154206,7 +154546,7 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -154334,22 +154674,22 @@ const type_declaration_type_parameter$391_bounds = (value: type_declaration_type
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.declaration.type_parameter.bounds', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -154562,8 +154902,11 @@ type type_expression_binary_logical_and$449_types$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -154571,17 +154914,23 @@ type type_expression_binary_logical_and$449_types$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -154613,7 +154962,7 @@ const type_expression_binary_logical_and$449_types = (value: type_expression_bin
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -154651,7 +155000,7 @@ const type_expression_binary_logical_and$449_types = (value: type_expression_bin
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -154779,22 +155128,22 @@ const type_expression_binary_logical_and$449_types = (value: type_expression_bin
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.binary.logical.and.types', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.binary.logical.and.types', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.binary.logical.and.types', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.binary.logical.and.types', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.binary.logical.and.types', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -154979,8 +155328,11 @@ type type_expression_binary_logical_or$447_types$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -154988,17 +155340,23 @@ type type_expression_binary_logical_or$447_types$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -155030,7 +155388,7 @@ const type_expression_binary_logical_or$447_types = (value: type_expression_bina
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -155068,7 +155426,7 @@ const type_expression_binary_logical_or$447_types = (value: type_expression_bina
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -155196,22 +155554,22 @@ const type_expression_binary_logical_or$447_types = (value: type_expression_bina
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.binary.logical.or.types', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.binary.logical.or.types', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.binary.logical.or.types', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.binary.logical.or.types', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.binary.logical.or.types', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -155465,8 +155823,11 @@ type type_expression_call_import$390_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -155474,17 +155835,23 @@ type type_expression_call_import$390_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -155518,7 +155885,7 @@ const type_expression_call_import$390_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -155556,7 +155923,7 @@ const type_expression_call_import$390_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -155684,22 +156051,22 @@ const type_expression_call_import$390_typeArguments$item = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.call.import.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.call.import.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.call.import.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.call.import.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.call.import.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -155866,8 +156233,11 @@ type type_expression_collection_list$365_element$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -155875,17 +156245,23 @@ type type_expression_collection_list$365_element$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -155917,7 +156293,7 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -155955,7 +156331,7 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 341, 342, 348, 349, 350, 353, 354, 356, 365,
-					366, 368, 369, 390, 395, 447, 449, 527
+					366, 368, 369, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -156071,22 +156447,22 @@ const type_expression_collection_list$365_element = (value: type_expression_coll
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.collection.list.element', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.collection.list.element', value);
+			return type_mapped_optional$395(value);
 		case 'readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.collection.list.element', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.collection.list.element', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.collection.list.element', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -156532,8 +156908,11 @@ type type_expression_collection_tuple$366_elements$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -156541,17 +156920,23 @@ type type_expression_collection_tuple$366_elements$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -156590,7 +156975,7 @@ const type_expression_collection_tuple$366_elements$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -156628,7 +157013,7 @@ const type_expression_collection_tuple$366_elements$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 331, 332, 333, 334, 336, 337, 339, 340, 341, 342,
-					348, 349, 350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					348, 349, 350, 353, 354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -156762,22 +157147,22 @@ const type_expression_collection_tuple$366_elements$item = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.collection.tuple.elements', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.collection.tuple.elements', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.collection.tuple.elements', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.collection.tuple.elements', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.collection.tuple.elements', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -156967,8 +157352,11 @@ type type_expression_conditional$341_alternative$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -156976,17 +157364,23 @@ type type_expression_conditional$341_alternative$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -157018,7 +157412,7 @@ const type_expression_conditional$341_alternative = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -157056,7 +157450,7 @@ const type_expression_conditional$341_alternative = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -157184,22 +157578,22 @@ const type_expression_conditional$341_alternative = (value: type_expression_cond
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.conditional.alternative', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.conditional.alternative', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.conditional.alternative', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.conditional.alternative', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.conditional.alternative', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -157384,8 +157778,11 @@ type type_expression_conditional$341_checkType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -157393,17 +157790,23 @@ type type_expression_conditional$341_checkType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -157435,7 +157838,7 @@ const type_expression_conditional$341_checkType = (value: type_expression_condit
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -157473,7 +157876,7 @@ const type_expression_conditional$341_checkType = (value: type_expression_condit
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -157601,22 +158004,22 @@ const type_expression_conditional$341_checkType = (value: type_expression_condit
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.conditional.checkType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.conditional.checkType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.conditional.checkType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.conditional.checkType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.conditional.checkType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -157801,8 +158204,11 @@ type type_expression_conditional$341_consequence$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -157810,17 +158216,23 @@ type type_expression_conditional$341_consequence$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -157852,7 +158264,7 @@ const type_expression_conditional$341_consequence = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -157890,7 +158302,7 @@ const type_expression_conditional$341_consequence = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -158018,22 +158430,22 @@ const type_expression_conditional$341_consequence = (value: type_expression_cond
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.conditional.consequence', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.conditional.consequence', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.conditional.consequence', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.conditional.consequence', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.conditional.consequence', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -158218,8 +158630,11 @@ type type_expression_conditional$341_extendsType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -158227,17 +158642,23 @@ type type_expression_conditional$341_extendsType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -158269,7 +158690,7 @@ const type_expression_conditional$341_extendsType = (value: type_expression_cond
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -158307,7 +158728,7 @@ const type_expression_conditional$341_extendsType = (value: type_expression_cond
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -158435,22 +158856,22 @@ const type_expression_conditional$341_extendsType = (value: type_expression_cond
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.conditional.extendsType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.conditional.extendsType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.conditional.extendsType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.conditional.extendsType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.conditional.extendsType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -158670,8 +159091,11 @@ type type_expression_instantiation$342_typeArguments$item$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -158679,17 +159103,23 @@ type type_expression_instantiation$342_typeArguments$item$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -158723,7 +159153,7 @@ const type_expression_instantiation$342_typeArguments$item = (
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -158761,7 +159191,7 @@ const type_expression_instantiation$342_typeArguments$item = (
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -158889,22 +159319,22 @@ const type_expression_instantiation$342_typeArguments$item = (
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.instantiation.typeArguments', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.instantiation.typeArguments', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.instantiation.typeArguments', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.instantiation.typeArguments', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -159089,8 +159519,11 @@ type type_expression_parenthesized$353_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -159098,17 +159531,23 @@ type type_expression_parenthesized$353_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -159140,7 +159579,7 @@ const type_expression_parenthesized$353_type = (value: type_expression_parenthes
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159178,7 +159617,7 @@ const type_expression_parenthesized$353_type = (value: type_expression_parenthes
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -159306,22 +159745,22 @@ const type_expression_parenthesized$353_type = (value: type_expression_parenthes
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.parenthesized.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.parenthesized.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.parenthesized.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.parenthesized.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.parenthesized.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -159506,8 +159945,11 @@ type type_expression_subscript$350_indexType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -159515,17 +159957,23 @@ type type_expression_subscript$350_indexType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -159557,7 +160005,7 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159595,7 +160043,7 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -159723,22 +160171,22 @@ const type_expression_subscript$350_indexType = (value: type_expression_subscrip
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.subscript.indexType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.subscript.indexType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.subscript.indexType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.subscript.indexType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.subscript.indexType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -159905,8 +160353,11 @@ type type_expression_subscript$350_objectType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -159914,17 +160365,23 @@ type type_expression_subscript$350_objectType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -159956,7 +160413,7 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -159994,7 +160451,7 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 341, 342, 348, 349, 350, 353, 354, 356, 365,
-					366, 368, 369, 390, 395, 447, 449, 527
+					366, 368, 369, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -160110,22 +160567,22 @@ const type_expression_subscript$350_objectType = (value: type_expression_subscri
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.subscript.objectType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.subscript.objectType', value);
+			return type_mapped_optional$395(value);
 		case 'readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.subscript.objectType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.subscript.objectType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.subscript.objectType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -160304,8 +160761,11 @@ type type_expression_unary_keyof$349_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -160313,17 +160773,23 @@ type type_expression_unary_keyof$349_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -160355,7 +160821,7 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -160393,7 +160859,7 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 341, 342, 348, 349, 350, 353, 354, 356,
-					365, 366, 367, 368, 369, 390, 395, 447, 449, 527
+					365, 366, 367, 368, 369, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -160515,22 +160981,22 @@ const type_expression_unary_keyof$349_type = (value: type_expression_unary_keyof
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.unary.keyof.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.unary.keyof.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.unary.keyof.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.unary.keyof.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.unary.keyof.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -160715,8 +161181,11 @@ type type_expression_unary_readonly$367_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -160724,17 +161193,23 @@ type type_expression_unary_readonly$367_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -160766,7 +161241,7 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -160804,7 +161279,7 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -160932,22 +161407,22 @@ const type_expression_unary_readonly$367_type = (value: type_expression_unary_re
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.expression.unary.readonly.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.expression.unary.readonly.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.expression.unary.readonly.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.expression.unary.readonly.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.expression.unary.readonly.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -161186,8 +161661,11 @@ type type_mapped$395_nameType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -161195,17 +161673,23 @@ type type_mapped$395_nameType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -161237,7 +161721,7 @@ const type_mapped$395_nameType = (value: type_mapped$Slots['nameType']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -161275,7 +161759,7 @@ const type_mapped$395_nameType = (value: type_mapped$Slots['nameType']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -161403,22 +161887,22 @@ const type_mapped$395_nameType = (value: type_mapped$Slots['nameType']) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.nameType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.nameType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.nameType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.nameType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.nameType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -161603,8 +162087,11 @@ type type_mapped$395_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -161612,17 +162099,23 @@ type type_mapped$395_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -161654,7 +162147,7 @@ const type_mapped$395_type = (value: type_mapped$Slots['type']) => {
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -161696,7 +162189,7 @@ const type_mapped$395_type = (value: type_mapped$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -161824,22 +162317,22 @@ const type_mapped$395_type = (value: type_mapped$Slots['type']) => {
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -162040,8 +162533,11 @@ type type_mapped_mutable$395_nameType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -162049,17 +162545,23 @@ type type_mapped_mutable$395_nameType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -162091,7 +162593,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$Slots['name
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -162129,7 +162631,7 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$Slots['name
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -162257,22 +162759,22 @@ const type_mapped_mutable$395_nameType = (value: type_mapped_mutable$Slots['name
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.mutable.nameType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.mutable.nameType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.mutable.nameType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.mutable.nameType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.mutable.nameType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -162457,8 +162959,11 @@ type type_mapped_mutable$395_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -162466,17 +162971,23 @@ type type_mapped_mutable$395_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -162508,7 +163019,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$Slots['type']) 
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -162550,7 +163061,7 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$Slots['type']) 
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -162678,22 +163189,22 @@ const type_mapped_mutable$395_type = (value: type_mapped_mutable$Slots['type']) 
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.mutable.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.mutable.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.mutable.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.mutable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.mutable.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -162728,6 +163239,878 @@ const type_mapped_mutable$395_typeParameter = (value: type_mapped_mutable$Slots[
 	if (isNode(value)) {
 		if (seated(value, [391])) return value;
 		return unseated('type.mapped.mutable.typeParameter', value);
+	}
+	return type_declaration_type_parameter$391(value);
+};
+type type_mapped_mutable_optional$395_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_mutable_optional$395_nameType = (value: type_mapped_mutable_optional$Slots['nameType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 528;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.literalType(value);
+		return unseated('type.mapped.mutable.optional.nameType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$401$351(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$423(value));
+			return b.literalType(literal_string$424(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$340(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$449(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$447(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$390(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$365(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$356(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$366(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$341(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.mutable.optional.nameType', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.mutable.optional.nameType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$353(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$350(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$349(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$367(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$348(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$395(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$395(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return type_mapped_mutable_optional$395(value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$395(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return type_mapped_optional$395(value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return type_mapped_readonly$395(value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return type_mapped_readonly_optional$395(value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return type_mapped_readonly_required$395(value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$395(value);
+		case 'template':
+		case 'type.template':
+			return type_template$339(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.mutable.optional.nameType', value);
+		default:
+			return unbuilt('type.mapped.mutable.optional.nameType', value);
+	}
+};
+type type_mapped_mutable_optional$395_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_mutable_optional$395_type = (value: type_mapped_mutable_optional$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(528);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(value));
+				return b.typeAnnotation(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('type.mapped.mutable.optional.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$401$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$423(value)));
+			return b.typeAnnotation(b.literalType(literal_string$424(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$449(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$447(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$390(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.mutable.optional.type', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.mutable.optional.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$395(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$395(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$395(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$395(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$395(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$395(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.mutable.optional.type', value);
+		default:
+			return unbuilt('type.mapped.mutable.optional.type', value);
+	}
+};
+type type_mapped_mutable_optional$395_typeParameter$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$391$Slots>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+const type_mapped_mutable_optional$395_typeParameter = (value: type_mapped_mutable_optional$Slots['typeParameter']) => {
+	if (typeof value === 'string') {
+		return untexted('type.mapped.mutable.optional.typeParameter', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.mapped.mutable.optional.typeParameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [391])) return value;
+		return unseated('type.mapped.mutable.optional.typeParameter', value);
 	}
 	return type_declaration_type_parameter$391(value);
 };
@@ -162894,8 +164277,11 @@ type type_mapped_mutable_required$395_nameType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -162903,17 +164289,23 @@ type type_mapped_mutable_required$395_nameType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -162945,7 +164337,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -162983,7 +164375,7 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -163111,22 +164503,22 @@ const type_mapped_mutable_required$395_nameType = (value: type_mapped_mutable_re
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.mutable.required.nameType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.mutable.required.nameType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.mutable.required.nameType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.mutable.required.nameType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.mutable.required.nameType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -163311,8 +164703,11 @@ type type_mapped_mutable_required$395_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -163320,17 +164715,23 @@ type type_mapped_mutable_required$395_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -163362,7 +164763,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -163404,7 +164805,7 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -163532,22 +164933,22 @@ const type_mapped_mutable_required$395_type = (value: type_mapped_mutable_requir
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.mutable.required.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.mutable.required.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.mutable.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.mutable.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.mutable.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -163582,6 +164983,3498 @@ const type_mapped_mutable_required$395_typeParameter = (value: type_mapped_mutab
 	if (isNode(value)) {
 		if (seated(value, [391])) return value;
 		return unseated('type.mapped.mutable.required.typeParameter', value);
+	}
+	return type_declaration_type_parameter$391(value);
+};
+type type_mapped_optional$395_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_optional$395_nameType = (value: type_mapped_optional$Slots['nameType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 528;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.literalType(value);
+		return unseated('type.mapped.optional.nameType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$401$351(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$423(value));
+			return b.literalType(literal_string$424(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$340(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$449(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$447(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$390(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$365(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$356(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$366(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$341(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.optional.nameType', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.optional.nameType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$353(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$350(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$349(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$367(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$348(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$395(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$395(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return type_mapped_mutable_optional$395(value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$395(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return type_mapped_optional$395(value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return type_mapped_readonly$395(value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return type_mapped_readonly_optional$395(value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return type_mapped_readonly_required$395(value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$395(value);
+		case 'template':
+		case 'type.template':
+			return type_template$339(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.optional.nameType', value);
+		default:
+			return unbuilt('type.mapped.optional.nameType', value);
+	}
+};
+type type_mapped_optional$395_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_optional$395_type = (value: type_mapped_optional$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(528);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(value));
+				return b.typeAnnotation(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('type.mapped.optional.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$401$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$423(value)));
+			return b.typeAnnotation(b.literalType(literal_string$424(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$449(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$447(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$390(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.optional.type', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.optional.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$395(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$395(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$395(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$395(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$395(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$395(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.optional.type', value);
+		default:
+			return unbuilt('type.mapped.optional.type', value);
+	}
+};
+type type_mapped_optional$395_typeParameter$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$391$Slots>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+const type_mapped_optional$395_typeParameter = (value: type_mapped_optional$Slots['typeParameter']) => {
+	if (typeof value === 'string') {
+		return untexted('type.mapped.optional.typeParameter', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.mapped.optional.typeParameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [391])) return value;
+		return unseated('type.mapped.optional.typeParameter', value);
+	}
+	return type_declaration_type_parameter$391(value);
+};
+type type_mapped_readonly$395_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly$395_nameType = (value: type_mapped_readonly$Slots['nameType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 528;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.literalType(value);
+		return unseated('type.mapped.readonly.nameType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$401$351(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$423(value));
+			return b.literalType(literal_string$424(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$340(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$449(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$447(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$390(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$365(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$356(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$366(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$341(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.nameType', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.nameType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$353(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$350(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$349(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$367(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$348(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$395(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$395(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return type_mapped_mutable_optional$395(value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$395(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return type_mapped_optional$395(value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return type_mapped_readonly$395(value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return type_mapped_readonly_optional$395(value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return type_mapped_readonly_required$395(value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$395(value);
+		case 'template':
+		case 'type.template':
+			return type_template$339(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.readonly.nameType', value);
+		default:
+			return unbuilt('type.mapped.readonly.nameType', value);
+	}
+};
+type type_mapped_readonly$395_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly$395_type = (value: type_mapped_readonly$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(528);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(value));
+				return b.typeAnnotation(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('type.mapped.readonly.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$401$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$423(value)));
+			return b.typeAnnotation(b.literalType(literal_string$424(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$449(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$447(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$390(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.type', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$395(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$395(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$395(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$395(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$395(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$395(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.readonly.type', value);
+		default:
+			return unbuilt('type.mapped.readonly.type', value);
+	}
+};
+type type_mapped_readonly$395_typeParameter$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$391$Slots>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+const type_mapped_readonly$395_typeParameter = (value: type_mapped_readonly$Slots['typeParameter']) => {
+	if (typeof value === 'string') {
+		return untexted('type.mapped.readonly.typeParameter', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.mapped.readonly.typeParameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [391])) return value;
+		return unseated('type.mapped.readonly.typeParameter', value);
+	}
+	return type_declaration_type_parameter$391(value);
+};
+type type_mapped_readonly_optional$395_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly_optional$395_nameType = (value: type_mapped_readonly_optional$Slots['nameType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 528;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.literalType(value);
+		return unseated('type.mapped.readonly.optional.nameType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$401$351(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$423(value));
+			return b.literalType(literal_string$424(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$340(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$449(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$447(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$390(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$365(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$356(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$366(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$341(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.optional.nameType', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.optional.nameType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$353(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$350(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$349(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$367(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$348(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$395(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$395(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return type_mapped_mutable_optional$395(value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$395(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return type_mapped_optional$395(value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return type_mapped_readonly$395(value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return type_mapped_readonly_optional$395(value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return type_mapped_readonly_required$395(value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$395(value);
+		case 'template':
+		case 'type.template':
+			return type_template$339(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.readonly.optional.nameType', value);
+		default:
+			return unbuilt('type.mapped.readonly.optional.nameType', value);
+	}
+};
+type type_mapped_readonly_optional$395_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly_optional$395_type = (value: type_mapped_readonly_optional$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(528);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(value));
+				return b.typeAnnotation(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('type.mapped.readonly.optional.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$401$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$423(value)));
+			return b.typeAnnotation(b.literalType(literal_string$424(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$449(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$447(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$390(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.optional.type', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.optional.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$395(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$395(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$395(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$395(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$395(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$395(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.readonly.optional.type', value);
+		default:
+			return unbuilt('type.mapped.readonly.optional.type', value);
+	}
+};
+type type_mapped_readonly_optional$395_typeParameter$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$391$Slots>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+const type_mapped_readonly_optional$395_typeParameter = (
+	value: type_mapped_readonly_optional$Slots['typeParameter']
+) => {
+	if (typeof value === 'string') {
+		return untexted('type.mapped.readonly.optional.typeParameter', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.mapped.readonly.optional.typeParameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [391])) return value;
+		return unseated('type.mapped.readonly.optional.typeParameter', value);
+	}
+	return type_declaration_type_parameter$391(value);
+};
+type type_mapped_readonly_required$395_nameType$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly_required$395_nameType = (value: type_mapped_readonly_required$Slots['nameType']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return 58;
+			case 'boolean':
+				return 60;
+			case 'const':
+				return 12;
+			case 'never':
+				return 125;
+			case 'number':
+				return 59;
+			case 'object':
+				return 63;
+			case 'string':
+				return 61;
+			case 'symbol':
+				return 62;
+			case 'this':
+				return 528;
+			case 'unique symbol':
+				return 123;
+			case 'unknown':
+				return 124;
+			case 'void':
+				return 39;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.literalType(literal_number$143({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.literalType(literal_number$137({ $path: 'literal.number', $value: value }));
+		}
+		return b.literalType(literal_number$133({ $path: 'literal.number', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return value;
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.literalType(value);
+		return unseated('type.mapped.readonly.required.nameType', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$315(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.literalType(literal_boolean_false$280(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.literalType(literal_boolean_true$279(value));
+		case 'null':
+		case 'literal.null':
+			return b.literalType(literal_null$281(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.literalType(literal_null_undefined$112(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.literalType(literal_number_float$133(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.literalType(literal_number_float_leading_point$134(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.literalType(literal_number_float_scientific$135(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.literalType(literal_number_integer$137(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.literalType(literal_number_integer_big$143(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.literalType(literal_number_integer_big_binary$141(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.literalType(literal_number_integer_big_hex$140(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.literalType(literal_number_integer_big_octal$142(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.literalType(literal_number_integer_binary$138(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.literalType(literal_number_integer_hex$132(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.literalType(literal_number_integer_octal$139(value));
+		case 'negative':
+		case 'literal.number.negative':
+			return literal_number_negative$401$351(value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.literalType(literal_string$423(value));
+			return b.literalType(literal_string$424(value));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return type_declaration_type_parameter$340(value);
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return type_expression_binary_logical_and$449(value);
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return type_expression_binary_logical_or$447(value);
+		case 'import':
+		case 'type.expression.call.import':
+			return type_expression_call_import$390(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$365(value);
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return type_expression_collection_object$356(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$366(value);
+		case 'conditional':
+		case 'type.expression.conditional':
+			return type_expression_conditional$341(value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.required.nameType', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.required.nameType', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$342(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$353(value);
+		case 'subscript':
+		case 'type.expression.subscript':
+			return type_expression_subscript$350(value);
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return type_expression_unary_keyof$349(value);
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return type_expression_unary_readonly$367(value);
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return type_expression_unary_typeof$348(value);
+		case 'mapped':
+		case 'type.mapped':
+			return type_mapped$395(value);
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return type_mapped_mutable$395(value);
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return type_mapped_mutable_optional$395(value);
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return type_mapped_mutable_required$395(value);
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return type_mapped_optional$395(value);
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return type_mapped_readonly$395(value);
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return type_mapped_readonly_optional$395(value);
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return type_mapped_readonly_required$395(value);
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return type_mapped_required$395(value);
+		case 'template':
+		case 'type.template':
+			return type_template$339(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value }));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value }));
+				}
+				return b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value }));
+			}
+			return unbuilt('type.mapped.readonly.required.nameType', value);
+		default:
+			return unbuilt('type.mapped.readonly.required.nameType', value);
+	}
+};
+type type_mapped_readonly_required$395_type$Item =
+	| 'any'
+	| 'boolean'
+	| 'const'
+	| 'never'
+	| 'number'
+	| 'object'
+	| 'string'
+	| 'symbol'
+	| 'this'
+	| 'unique symbol'
+	| 'unknown'
+	| 'void'
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| Text<TypeScriptMap, 'type.expression.unary.unique'>
+	| Text<TypeScriptMap, 'type.primitive.boolean'>
+	| Text<TypeScriptMap, 'type.primitive.floating.float64'>
+	| Text<TypeScriptMap, 'type.primitive.never'>
+	| Text<TypeScriptMap, 'type.primitive.object'>
+	| Text<TypeScriptMap, 'type.primitive.string'>
+	| Text<TypeScriptMap, 'type.primitive.symbol'>
+	| Text<TypeScriptMap, 'type.primitive.unchecked'>
+	| Text<TypeScriptMap, 'type.primitive.unknown'>
+	| Text<TypeScriptMap, 'type.primitive.void'>
+	| Text<TypeScriptMap, 'type.receiver'>
+	| bigint
+	| false
+	| number
+	| true
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'identifier.qualified'>
+	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
+	| TypeScriptMap['nodes']['identifier.qualified']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.negative'>
+	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
+	| TypeScriptMap['nodes']['literal.number.negative']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.declaration.type_parameter', 'type_parameter'>,
+			type_declaration_type_parameter$Slots
+	  >
+	| TypeScriptMap['nodes']['type.declaration.type_parameter']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
+			type_expression_binary_logical_and$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
+			type_expression_binary_logical_or$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
+	| TypeScriptMap['nodes']['type.expression.call.import']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			type_expression_collection_object$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.collection.tuple', 'tuple'>,
+			type_expression_collection_tuple$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.conditional'>, type_expression_conditional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.conditional', 'conditional'>, type_expression_conditional$Slots>
+	| TypeScriptMap['nodes']['type.expression.conditional']
+	| BuildInput<TypeScriptMap, 'type.expression.function'>
+	| TailInput<TypeScriptMap, 'type.expression.function', 'function'>
+	| TypeScriptMap['nodes']['type.expression.function']
+	| BuildInput<TypeScriptMap, 'type.expression.function.constructor'>
+	| TailInput<TypeScriptMap, 'type.expression.function.constructor', 'constructor'>
+	| TypeScriptMap['nodes']['type.expression.function.constructor']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.instantiation']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.parenthesized', 'parenthesized'>,
+			type_expression_parenthesized$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.subscript'>, type_expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.subscript', 'subscript'>, type_expression_subscript$Slots>
+	| TypeScriptMap['nodes']['type.expression.subscript']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.keyof'>, type_expression_unary_keyof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.keyof', 'keyof'>, type_expression_unary_keyof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.keyof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.readonly'>, type_expression_unary_readonly$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.expression.unary.readonly', 'unary.readonly'>,
+			type_expression_unary_readonly$Slots
+	  >
+	| TypeScriptMap['nodes']['type.expression.unary.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.unary.typeof'>, type_expression_unary_typeof$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.expression.unary.typeof', 'typeof'>, type_expression_unary_typeof$Slots>
+	| TypeScriptMap['nodes']['type.expression.unary.typeof']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped'>, type_mapped$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped', 'mapped'>, type_mapped$Slots>
+	| TypeScriptMap['nodes']['type.mapped']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
+	| TypeScriptMap['nodes']['type.mapped.mutable']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
+			type_mapped_mutable_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.mutable.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+	| TypeScriptMap['nodes']['type.mapped.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
+	| TypeScriptMap['nodes']['type.mapped.readonly']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
+	| TypeScriptMap['nodes']['type.mapped.readonly.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
+	| TypeScriptMap['nodes']['type.mapped.required']
+	| ArmInput<BuildInput<TypeScriptMap, 'type.template'>, type_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>
+	| TypeScriptMap['nodes']['type.template']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+const type_mapped_readonly_required$395_type = (value: type_mapped_readonly_required$Slots['type']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(125);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(528);
+			case 'unique symbol':
+				return b.typeAnnotation(123);
+			case 'unknown':
+				return b.typeAnnotation(124);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(value));
+				return b.typeAnnotation(b.identifier(value));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$279({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$280({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[112, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 271, 275, 279, 280, 281, 401, 402, 423, 424]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('type.mapped.readonly.required.type', value);
+	}
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$315(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$280(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$279(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$281(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$112(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$133(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$134(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$135(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$137(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$143(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$141(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$140(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$142(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$138(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$132(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$139(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$401$351(value));
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$423(value)));
+			return b.typeAnnotation(b.literalType(literal_string$424(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$340(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$449(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$447(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$390(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$365(value));
+		case 'collection.object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$356(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$366(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$341(value));
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('type.mapped.readonly.required.type', value);
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return unbuilt('type.mapped.readonly.required.type', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$342(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$353(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$350(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$349(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$367(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$348(value));
+		case 'mapped':
+		case 'type.mapped':
+			return b.typeAnnotation(type_mapped$395(value));
+		case 'mutable':
+		case 'type.mapped.mutable':
+			return b.typeAnnotation(type_mapped_mutable$395(value));
+		case 'mutable.optional':
+		case 'type.mapped.mutable.optional':
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
+		case 'mutable.required':
+		case 'type.mapped.mutable.required':
+			return b.typeAnnotation(type_mapped_mutable_required$395(value));
+		case 'mapped.optional':
+		case 'type.mapped.optional':
+			return b.typeAnnotation(type_mapped_optional$395(value));
+		case 'mapped.readonly':
+		case 'type.mapped.readonly':
+			return b.typeAnnotation(type_mapped_readonly$395(value));
+		case 'readonly.optional':
+		case 'type.mapped.readonly.optional':
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
+		case 'readonly.required':
+		case 'type.mapped.readonly.required':
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
+		case 'mapped.required':
+		case 'type.mapped.required':
+			return b.typeAnnotation(type_mapped_required$395(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$339(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$143({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$137({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$133({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('type.mapped.readonly.required.type', value);
+		default:
+			return unbuilt('type.mapped.readonly.required.type', value);
+	}
+};
+type type_mapped_readonly_required$395_typeParameter$Item =
+	| ArmInput<PathInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$391$Slots>
+	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
+const type_mapped_readonly_required$395_typeParameter = (
+	value: type_mapped_readonly_required$Slots['typeParameter']
+) => {
+	if (typeof value === 'string') {
+		return untexted('type.mapped.readonly.required.typeParameter', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.mapped.readonly.required.typeParameter', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [391])) return value;
+		return unseated('type.mapped.readonly.required.typeParameter', value);
 	}
 	return type_declaration_type_parameter$391(value);
 };
@@ -163748,8 +168641,11 @@ type type_mapped_required$395_nameType$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -163757,17 +168653,23 @@ type type_mapped_required$395_nameType$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -163799,7 +168701,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$Slots['na
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -163837,7 +168739,7 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$Slots['na
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -163965,22 +168867,22 @@ const type_mapped_required$395_nameType = (value: type_mapped_required$Slots['na
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.required.nameType', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.required.nameType', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.required.nameType', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.required.nameType', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.required.nameType', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -164165,8 +169067,11 @@ type type_mapped_required$395_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -164174,17 +169079,23 @@ type type_mapped_required$395_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -164216,7 +169127,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$Slots['type']
 			case 'symbol':
 				return b.typeAnnotation(62);
 			case 'this':
-				return b.typeAnnotation(527);
+				return b.typeAnnotation(528);
 			case 'unique symbol':
 				return b.typeAnnotation(123);
 			case 'unknown':
@@ -164258,7 +169169,7 @@ const type_mapped_required$395_type = (value: type_mapped_required$Slots['type']
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -164386,22 +169297,22 @@ const type_mapped_required$395_type = (value: type_mapped_required$Slots['type']
 			return b.typeAnnotation(type_mapped_mutable$395(value));
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.mapped.required.type', value);
+			return b.typeAnnotation(type_mapped_mutable_optional$395(value));
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return b.typeAnnotation(type_mapped_mutable_required$395(value));
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.mapped.required.type', value);
+			return b.typeAnnotation(type_mapped_optional$395(value));
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.mapped.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly$395(value));
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.mapped.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly_optional$395(value));
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.mapped.required.type', value);
+			return b.typeAnnotation(type_mapped_readonly_required$395(value));
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return b.typeAnnotation(type_mapped_required$395(value));
@@ -164602,8 +169513,11 @@ type type_optional$333_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -164611,17 +169525,23 @@ type type_optional$333_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -164653,7 +169573,7 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -164691,7 +169611,7 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -164819,22 +169739,22 @@ const type_optional$333_type = (value: type_optional$Slots['type']) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.optional.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.optional.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.optional.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.optional.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.optional.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -165074,8 +169994,11 @@ type type_predicate$328_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -165083,17 +170006,23 @@ type type_predicate$328_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -165125,7 +170054,7 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -165163,7 +170092,7 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -165291,22 +170220,22 @@ const type_predicate$328_type = (value: type_predicate$Slots['type']) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -165566,8 +170495,11 @@ type type_predicate$343_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -165575,17 +170507,23 @@ type type_predicate$343_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -165617,7 +170555,7 @@ const type_predicate$343_type = (value: type_predicate$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -165655,7 +170593,7 @@ const type_predicate$343_type = (value: type_predicate$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -165783,22 +170721,22 @@ const type_predicate$343_type = (value: type_predicate$Slots['type']) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.predicate.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -165983,8 +170921,11 @@ type type_rest$334_type$Item =
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable'>, type_mapped_mutable$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.mutable', 'mutable'>, type_mapped_mutable$Slots>
 	| TypeScriptMap['nodes']['type.mapped.mutable']
-	| BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+			type_mapped_mutable_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.optional']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 	| ArmInput<
@@ -165992,17 +170933,23 @@ type type_rest$334_type$Item =
 			type_mapped_mutable_required$Slots
 	  >
 	| TypeScriptMap['nodes']['type.mapped.mutable.required']
-	| BuildInput<TypeScriptMap, 'type.mapped.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
 	| TypeScriptMap['nodes']['type.mapped.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly'>, type_mapped_readonly$Slots>
 	| TypeScriptMap['nodes']['type.mapped.readonly']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+			type_mapped_readonly_optional$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.optional']
-	| BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>
-	| TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>
+	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+	| ArmInput<
+			TailInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+			type_mapped_readonly_required$Slots
+	  >
 	| TypeScriptMap['nodes']['type.mapped.readonly.required']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.mapped.required', 'mapped.required'>, type_mapped_required$Slots>
@@ -166034,7 +170981,7 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 			case 'symbol':
 				return 62;
 			case 'this':
-				return 527;
+				return 528;
 			case 'unique symbol':
 				return 123;
 			case 'unknown':
@@ -166072,7 +171019,7 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 				value,
 				[
 					1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 330, 336, 337, 339, 340, 341, 342, 348, 349, 350, 353,
-					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 527
+					354, 356, 365, 366, 367, 368, 369, 370, 390, 395, 447, 449, 528
 				]
 			)
 		)
@@ -166200,22 +171147,22 @@ const type_rest$334_type = (value: type_rest$Slots['type']) => {
 			return type_mapped_mutable$395(value);
 		case 'mutable.optional':
 		case 'type.mapped.mutable.optional':
-			return unbuilt('type.rest.type', value);
+			return type_mapped_mutable_optional$395(value);
 		case 'mutable.required':
 		case 'type.mapped.mutable.required':
 			return type_mapped_mutable_required$395(value);
 		case 'mapped.optional':
 		case 'type.mapped.optional':
-			return unbuilt('type.rest.type', value);
+			return type_mapped_optional$395(value);
 		case 'mapped.readonly':
 		case 'type.mapped.readonly':
-			return unbuilt('type.rest.type', value);
+			return type_mapped_readonly$395(value);
 		case 'readonly.optional':
 		case 'type.mapped.readonly.optional':
-			return unbuilt('type.rest.type', value);
+			return type_mapped_readonly_optional$395(value);
 		case 'readonly.required':
 		case 'type.mapped.readonly.required':
-			return unbuilt('type.rest.type', value);
+			return type_mapped_readonly_required$395(value);
 		case 'mapped.required':
 		case 'type.mapped.required':
 			return type_mapped_required$395(value);
@@ -166531,7 +171478,7 @@ const declaration_import_specifier$414 = (
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
-const declaration_member_constructor$487 = (
+const declaration_member_constructor$488 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>,
 		declaration_member_constructor$Slots
@@ -166549,20 +171496,20 @@ const declaration_member_constructor$487 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor$487_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor$487_parameters$item)
+							declaration_member_constructor$488_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor$488_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor$487_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor$487_statements$item)
+						declaration_member_constructor$488_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor$488_statements$item)
 					)
 	});
 };
-const declaration_member_constructor_private$487 = (
+const declaration_member_constructor_private$488 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.private', 'constructor.private'>,
 		declaration_member_constructor_private$Slots
@@ -166580,21 +171527,21 @@ const declaration_member_constructor_private$487 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_private$487_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_private$487_parameters$item)
+							declaration_member_constructor_private$488_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_private$488_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_private$487_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_private$487_statements$item)
+						declaration_member_constructor_private$488_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_private$488_statements$item)
 					),
 		accessibilityModifier: 53
 	});
 };
-const declaration_member_constructor_protected$487 = (
+const declaration_member_constructor_protected$488 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.protected', 'constructor.protected'>,
 		declaration_member_constructor_protected$Slots
@@ -166612,21 +171559,21 @@ const declaration_member_constructor_protected$487 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_protected$487_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$487_parameters$item)
+							declaration_member_constructor_protected$488_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_protected$488_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_protected$487_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$487_statements$item)
+						declaration_member_constructor_protected$488_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected$488_statements$item)
 					),
 		accessibilityModifier: 54
 	});
 };
-const declaration_member_constructor_public$487 = (
+const declaration_member_constructor_public$488 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.public', 'constructor.public'>,
 		declaration_member_constructor_public$Slots
@@ -166644,16 +171591,16 @@ const declaration_member_constructor_public$487 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_public$487_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_public$487_parameters$item)
+							declaration_member_constructor_public$488_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_public$488_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_public$487_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_public$487_statements$item)
+						declaration_member_constructor_public$488_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_public$488_statements$item)
 					),
 		accessibilityModifier: 52
 	});
@@ -166959,7 +171906,7 @@ const declaration_parameter_public$325 = (
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_receiver$491 = (
+const declaration_parameter_receiver$492 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>,
 		declaration_parameter_receiver$Slots
@@ -166968,9 +171915,9 @@ const declaration_parameter_receiver$491 = (
 	const unroutedSlot = unroutedIn(input, ['attributes', 'default', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
 	return b.receiverParameterDeclaration({
-		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$491_attributes),
-		type: input.type === undefined ? undefined : declaration_parameter_receiver$491_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_receiver$491_default(input.default),
+		attributes: (input.attributes ?? []).map(declaration_parameter_receiver$492_attributes),
+		type: input.type === undefined ? undefined : declaration_parameter_receiver$492_type(input.type),
+		value: input.default === undefined ? undefined : declaration_parameter_receiver$492_default(input.default),
 		override: (input.$modifiers ?? []).includes('override'),
 		readonly: (input.$modifiers ?? []).includes('readonly')
 	});
@@ -169463,6 +174410,22 @@ const type_mapped_mutable$395 = (
 		readonlyToken: b.mappedTypeReadonlyToken(100)
 	});
 };
+const type_mapped_mutable_optional$395 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.mapped.mutable.optional', 'mutable.optional'>,
+		type_mapped_mutable_optional$Slots
+	>
+): ReturnType<typeof b.mappedType> => {
+	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
+	if (unroutedSlot !== undefined) return unrouted('type.mapped.mutable.optional', unroutedSlot);
+	return b.mappedType({
+		typeParameter: type_mapped_mutable_optional$395_typeParameter(input.typeParameter),
+		nameType: input.nameType === undefined ? undefined : type_mapped_mutable_optional$395_nameType(input.nameType),
+		type: input.type === undefined ? undefined : type_mapped_mutable_optional$395_type(input.type),
+		readonlyToken: b.mappedTypeReadonlyToken(100),
+		questionToken: b.mappedTypeQuestionToken()
+	});
+};
 const type_mapped_mutable_required$395 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.mapped.mutable.required', 'mutable.required'>,
@@ -169476,6 +174439,65 @@ const type_mapped_mutable_required$395 = (
 		nameType: input.nameType === undefined ? undefined : type_mapped_mutable_required$395_nameType(input.nameType),
 		type: input.type === undefined ? undefined : type_mapped_mutable_required$395_type(input.type),
 		readonlyToken: b.mappedTypeReadonlyToken(100),
+		questionToken: b.mappedTypeQuestionToken(100)
+	});
+};
+const type_mapped_optional$395 = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.optional', 'mapped.optional'>, type_mapped_optional$Slots>
+): ReturnType<typeof b.mappedType> => {
+	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
+	if (unroutedSlot !== undefined) return unrouted('type.mapped.optional', unroutedSlot);
+	return b.mappedType({
+		typeParameter: type_mapped_optional$395_typeParameter(input.typeParameter),
+		nameType: input.nameType === undefined ? undefined : type_mapped_optional$395_nameType(input.nameType),
+		type: input.type === undefined ? undefined : type_mapped_optional$395_type(input.type),
+		questionToken: b.mappedTypeQuestionToken()
+	});
+};
+const type_mapped_readonly$395 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.mapped.readonly', 'mapped.readonly' | 'readonly'>,
+		type_mapped_readonly$Slots
+	>
+): ReturnType<typeof b.mappedType> => {
+	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
+	if (unroutedSlot !== undefined) return unrouted('type.mapped.readonly', unroutedSlot);
+	return b.mappedType({
+		typeParameter: type_mapped_readonly$395_typeParameter(input.typeParameter),
+		nameType: input.nameType === undefined ? undefined : type_mapped_readonly$395_nameType(input.nameType),
+		type: input.type === undefined ? undefined : type_mapped_readonly$395_type(input.type),
+		readonlyToken: b.mappedTypeReadonlyToken()
+	});
+};
+const type_mapped_readonly_optional$395 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.mapped.readonly.optional', 'readonly.optional'>,
+		type_mapped_readonly_optional$Slots
+	>
+): ReturnType<typeof b.mappedType> => {
+	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
+	if (unroutedSlot !== undefined) return unrouted('type.mapped.readonly.optional', unroutedSlot);
+	return b.mappedType({
+		typeParameter: type_mapped_readonly_optional$395_typeParameter(input.typeParameter),
+		nameType: input.nameType === undefined ? undefined : type_mapped_readonly_optional$395_nameType(input.nameType),
+		type: input.type === undefined ? undefined : type_mapped_readonly_optional$395_type(input.type),
+		readonlyToken: b.mappedTypeReadonlyToken(),
+		questionToken: b.mappedTypeQuestionToken()
+	});
+};
+const type_mapped_readonly_required$395 = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.mapped.readonly.required', 'readonly.required'>,
+		type_mapped_readonly_required$Slots
+	>
+): ReturnType<typeof b.mappedType> => {
+	const unroutedSlot = unroutedIn(input, ['nameType', 'type', 'typeParameter']);
+	if (unroutedSlot !== undefined) return unrouted('type.mapped.readonly.required', unroutedSlot);
+	return b.mappedType({
+		typeParameter: type_mapped_readonly_required$395_typeParameter(input.typeParameter),
+		nameType: input.nameType === undefined ? undefined : type_mapped_readonly_required$395_nameType(input.nameType),
+		type: input.type === undefined ? undefined : type_mapped_readonly_required$395_type(input.type),
+		readonlyToken: b.mappedTypeReadonlyToken(),
 		questionToken: b.mappedTypeQuestionToken(100)
 	});
 };
@@ -169639,10 +174661,10 @@ const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.
 	if (unroutedSlot !== undefined) return unrouted('type.primitive.void', unroutedSlot);
 	return 39;
 };
-const type_receiver$527 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$528 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
-	return 527;
+	return 528;
 };
 const type_rest$334 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.rest', 'rest'>, type_rest$Slots>
@@ -169734,7 +174756,7 @@ const declaration_member_constructor = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor', 'attributes');
-	return declaration_member_constructor$487(input);
+	return declaration_member_constructor$488(input);
 };
 const declaration_member_constructor_private = (
 	input: ArmInput<
@@ -169743,7 +174765,7 @@ const declaration_member_constructor_private = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.private', 'attributes');
-	return declaration_member_constructor_private$487(input);
+	return declaration_member_constructor_private$488(input);
 };
 const declaration_member_constructor_protected = (
 	input: ArmInput<
@@ -169752,7 +174774,7 @@ const declaration_member_constructor_protected = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.protected', 'attributes');
-	return declaration_member_constructor_protected$487(input);
+	return declaration_member_constructor_protected$488(input);
 };
 const declaration_member_constructor_public = (
 	input: ArmInput<
@@ -169761,7 +174783,7 @@ const declaration_member_constructor_public = (
 	>
 ) => {
 	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.public', 'attributes');
-	return declaration_member_constructor_public$487(input);
+	return declaration_member_constructor_public$488(input);
 };
 const declaration_member_enum_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
@@ -169823,7 +174845,7 @@ const declaration_module_global = (
 const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ) => {
-	return declaration_parameter_receiver$491(input);
+	return declaration_parameter_receiver$492(input);
 };
 const declaration_type_enum = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
@@ -170650,10 +175672,35 @@ const type_mapped_mutable = (
 ) => {
 	return type_mapped_mutable$395(input);
 };
+const type_mapped_mutable_optional = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.mutable.optional'>, type_mapped_mutable_optional$Slots>
+) => {
+	return type_mapped_mutable_optional$395(input);
+};
 const type_mapped_mutable_required = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.mutable.required'>, type_mapped_mutable_required$Slots>
 ) => {
 	return type_mapped_mutable_required$395(input);
+};
+const type_mapped_optional = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.optional'>, type_mapped_optional$Slots>
+) => {
+	return type_mapped_optional$395(input);
+};
+const type_mapped_readonly = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.readonly'>, type_mapped_readonly$Slots>
+) => {
+	return type_mapped_readonly$395(input);
+};
+const type_mapped_readonly_optional = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.readonly.optional'>, type_mapped_readonly_optional$Slots>
+) => {
+	return type_mapped_readonly_optional$395(input);
+};
+const type_mapped_readonly_required = (
+	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.readonly.required'>, type_mapped_readonly_required$Slots>
+) => {
+	return type_mapped_readonly_required$395(input);
 };
 const type_mapped_required = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.mapped.required'>, type_mapped_required$Slots>
@@ -170708,7 +175755,7 @@ const type_primitive_void = (input: PathInput<TypeScriptMap, 'type.primitive.voi
 	return type_primitive_void$39(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return type_receiver$527(input);
+	return type_receiver$528(input);
 };
 const type_rest = (input: ArmInput<PathInput<TypeScriptMap, 'type.rest'>, type_rest$Slots>) => {
 	return type_rest$334(input);
@@ -170929,7 +175976,15 @@ export const portableBuild = {
 			}
 		},
 		mapped: Object.assign(type_mapped, {
-			mutable: Object.assign(type_mapped_mutable, { required: type_mapped_mutable_required }),
+			mutable: Object.assign(type_mapped_mutable, {
+				optional: type_mapped_mutable_optional,
+				required: type_mapped_mutable_required
+			}),
+			optional: type_mapped_optional,
+			readonly: Object.assign(type_mapped_readonly, {
+				optional: type_mapped_readonly_optional,
+				required: type_mapped_readonly_required
+			}),
 			required: type_mapped_required
 		}),
 		optional: type_optional,

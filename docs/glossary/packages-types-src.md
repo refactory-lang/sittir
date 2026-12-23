@@ -3554,9 +3554,13 @@ Variable declarations under ambient declarations: the `ambient` flag says a vari
 
 The `declaration.member.field.definite` node: a class field with a definite assignment assertion, `x!: number;`, which tells the checker the field is assigned before use though no initializer shows it. It holds what a field holds. A variable carries the same assertion as the `definite` flag instead.
 
+### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Property::Definite`
+
+The `declaration.member.property.definite` node: a class's auto-accessor with a definite assignment assertion, `accessor x!: number;`, which tells the checker the property is assigned before use though no initializer shows it. It holds what a property holds.
+
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Variable`
 
-Variable declarations under non-null assertions: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead.
+Variable declarations under non-null assertions: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead, and an auto-accessor as `Property.Definite`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/expression.ts::Expression::Cast::NonNull`
 
@@ -3564,7 +3568,7 @@ The `expression.cast.non_null` node: typescript's postfix `x!`, asserting that a
 
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/index.ts::NonNullAssertions`
 
-The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
+The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`), the definite auto-accessor `accessor x!: T` (`declaration.member.property.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
 
 ### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Private`
 
@@ -3580,15 +3584,27 @@ The `declaration.member.field.definite.public` node: a class field with a defini
 
 ### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Private`
 
-The `declaration.member.field.optional.private` node: a class field with a optional mark and an access level, `private x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+The `declaration.member.field.optional.private` node: a class field with an optional mark and an access level, `private x?: number;`. The mark comes before the level in the path. It holds what a field holds.
 
 ### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Protected`
 
-The `declaration.member.field.optional.protected` node: a class field with a optional mark and an access level, `protected x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+The `declaration.member.field.optional.protected` node: a class field with an optional mark and an access level, `protected x?: number;`. The mark comes before the level in the path. It holds what a field holds.
 
 ### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Public`
 
-The `declaration.member.field.optional.public` node: a class field with a optional mark and an access level, `public x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+The `declaration.member.field.optional.public` node: a class field with an optional mark and an access level, `public x?: number;`. The mark comes before the level in the path. It holds what a field holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Private`
+
+The `declaration.member.property.definite.private` node: a class's auto-accessor with a definite assignment assertion and an access level, `private accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Protected`
+
+The `declaration.member.property.definite.protected` node: a class's auto-accessor with a definite assignment assertion and an access level, `protected accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
+
+### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Public`
+
+The `declaration.member.property.definite.public` node: a class's auto-accessor with a definite assignment assertion and an access level, `public accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
 
 ### `packages/types/src/vocabulary/features/type-annotations/optional-members/declaration.ts::Declaration::Member::Field::Optional`
 

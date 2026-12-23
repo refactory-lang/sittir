@@ -46,7 +46,11 @@ describe('class accessor modifiers', () => {
 		['readonly getter', 'export class A { readonly get x() {} }\n'],
 		['declare accessor', 'export class A { declare accessor x: number }\n'],
 		['readonly accessor', 'export class A { readonly accessor x: number }\n'],
-		['optional accessor', 'export class A { accessor x?: number }\n']
+		['optional accessor', 'export class A { accessor x?: number }\n'],
+		['definite accessor with an initializer', 'export class A { accessor x!: number = 1 }\n'],
+		['definite accessor without a type', 'export class A { accessor x! }\n'],
+		['static definite accessor', 'export class A { static accessor x!: number }\n'],
+		['abstract definite accessor', 'export abstract class A { abstract accessor x!: number }\n']
 	])('rejects the %s', (_, source) => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
@@ -55,6 +59,9 @@ describe('class accessor modifiers', () => {
 		['abstract accessor in an abstract class', 'export abstract class A { abstract accessor x: number }\n'],
 		['static accessor with an initializer', 'export class A { static accessor y = 1 }\n'],
 		['private override accessor', 'export class B {}\nexport class A extends B { private override accessor x = 1 }\n'],
+		['accessor with a definite assignment assertion', 'export class A { accessor x!: number }\n'],
+		['private accessor with a definite assignment assertion', 'export class A { private accessor x!: number }\n'],
+		['private override accessor with a definite assignment assertion', 'export class B {}\nexport class A extends B { private override accessor x!: number }\n'],
 		// TS1243 (`static` with `abstract`) is a checker error, not a parse error: the grammar is context-free and the builder exclusions refuse it.
 		['static abstract accessor', 'export abstract class A { static abstract accessor x: number }\n']
 	])('accepts the %s', (_, source) => {

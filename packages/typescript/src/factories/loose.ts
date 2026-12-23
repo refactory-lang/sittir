@@ -248,6 +248,7 @@ export {
 	coerceToAbstractMethodSignatureSetter as buildAbstractMethodSignatureSetter,
 	coerceToPublicFieldDefinitionPlain as buildPublicFieldDefinitionPlain,
 	coerceToPublicFieldDefinitionAccessor as buildPublicFieldDefinitionAccessor,
+	coerceToPublicFieldDefinitionAccessorDefinite as buildPublicFieldDefinitionAccessorDefinite,
 	coerceToObjectProperties as buildObjectProperties,
 	coerceToObjectPatternProperties as buildObjectPatternProperties,
 	coerceToHtmlComment as buildHtmlComment,

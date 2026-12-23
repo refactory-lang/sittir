@@ -569,6 +569,14 @@ export const records = {
 		type_: { word: 6 },
 		value: { word: 7 }
 	},
+	PublicFieldDefinitionAccessorDefiniteNode: {
+		words: 7,
+		attributes: { word: 3, run: true },
+		accessibility_modifier: { word: 4 },
+		override_: { word: 2, bit: 0 },
+		name: { word: 5 },
+		type_: { word: 6 }
+	},
 	ObjectPropertiesNode: { words: 3, item: { word: 2, run: true } },
 	ObjectPatternPropertiesNode: { words: 3, item: { word: 2, run: true } },
 	HtmlCommentNode: { words: 2 },

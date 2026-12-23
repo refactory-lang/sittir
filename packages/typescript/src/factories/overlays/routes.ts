@@ -719,6 +719,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly publicFieldDefinition: {
 		readonly plain: Overlay.Routes<Builders>['publicFieldDefinitionPlain'];
 		readonly accessor: Builders['buildPublicFieldDefinitionAccessor'];
+		readonly accessorDefinite: Builders['buildPublicFieldDefinitionAccessorDefinite'];
 	};
 	readonly methodSignature: {
 		readonly plain: Builders['buildMethodSignaturePlain'];

@@ -5041,6 +5041,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('public_field_definition_accessor_definite', () => {
+		it('factory produces correct type', () => {
+			const node = ir.publicFieldDefinitionAccessorDefinite({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.PublicFieldDefinitionAccessorDefinite);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.publicFieldDefinitionAccessorDefinite({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('object_properties', () => {
 		it('factory produces correct type', () => {
 			const node = ir.objectProperties(...[{ $type: TSKindId.Identifier, text: 'test' } as never]);

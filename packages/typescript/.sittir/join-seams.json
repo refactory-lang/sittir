@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "85496167ec3ad20c8c85d41c3bc2678be19c63966ab246455536de711d509c79",
-		"wasm": "647647f6c7442f062fe17f50b7bbfe937706fab72ce8640c1b5df92623e03f9a"
+		"source": "4425d19e36e79ff0d073896f80a879d21196de428cbdba6b9fb75b3bf6de321f",
+		"wasm": "852b60a75f1a6adc06e4b8de3749227a7955dbfd30b52c4474722a872094c2d9"
 	},
-	"inputs": "19a5f5549eb2e5cb20a37cb6070b21a3ecfe20f1247ab3eeb36116934d9eeb43",
+	"inputs": "ed1d73cafac3b0d67ac40fee8130adaa38d97261ce835e418b7a00cdb0114dbb",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -27,7 +27,7 @@
 		{"seam":"_parameter_name_set_accessor_signature:members.4","next":"proven"},
 		{"seam":"_parameter_name_set_accessor_signature:members.4/members.0","next":"proven"},
 		{"seam":"_type_query_instantiation_expression:members.1","next":"proven"},
-		{"seam":"abstract_class_declaration:members.6","next":"proven"},
+		{"seam":"abstract_class_declaration:members.6","next":"unproven"},
 		{"seam":"arguments:members.1","next":"proven"},
 		{"seam":"arguments:members.1/members.0","next":"proven"},
 		{"seam":"arguments:members.1/members.0/members.0","next":"proven"},
@@ -107,8 +107,8 @@
 		{"seam":"binary_expression_in:members.2","next":"proven"},
 		{"seam":"call_expression_call:members.1","next":"proven"},
 		{"seam":"call_expression_call:members.1/members.0","next":"proven"},
-		{"seam":"class:members.5","next":"proven"},
-		{"seam":"class_declaration:members.5","next":"proven"},
+		{"seam":"class:members.5","next":"unproven"},
+		{"seam":"class_declaration:members.5","next":"unproven"},
 		{"seam":"computed_property_name:members.1","next":"proven"},
 		{"seam":"conditional_type:members.2","next":"proven"},
 		{"seam":"conditional_type:members.3","next":"proven"},
@@ -356,6 +356,7 @@
 		"property_signature",
 		"public_field_definition",
 		"public_field_definition_accessor",
+		"public_field_definition_accessor_definite",
 		"public_field_definition_plain",
 		"qmark",
 		"readonly_type",

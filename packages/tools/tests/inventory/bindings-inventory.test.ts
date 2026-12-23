@@ -218,6 +218,7 @@ describe('deriveVocabulary', () => {
 			'declaration.member.method.signature',
 			'declaration.member.method.signature.abstract',
 			'declaration.member.property',
+			'declaration.member.property.definite',
 			'declaration.member.signature.index',
 			'declaration.member.static_block'
 		]);

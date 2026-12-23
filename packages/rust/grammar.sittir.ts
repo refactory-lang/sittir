@@ -554,6 +554,7 @@ export default grammar(enrich(base), wire({
 		pointer_type_mut: { '"*"/after': preference('tight') },
 		function_type_fn_form: { '"fn"/after': preference('tight') },
 		delim_token_tree_paren: { before: preference('tight') },
+		paren_token_tree_macro: { before: preference('tight') },
 		token_binding_pattern: { '":"/after': preference('tight'), 'fragment:/before': preference('tight') },
 
 		block: { before: preference('space'), 'statements:/end': preference('newline') },

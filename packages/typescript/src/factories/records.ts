@@ -30647,6 +30647,270 @@ function withPublicFieldDefinitionAccessor(node: object, setter: string, args: r
 	throw new Error(`public_field_definition_accessor has no $with.${setter}`);
 }
 
+export function buildPublicFieldDefinitionAccessorDefinite<
+	AttributesSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['attributes'],
+	NameSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['name'],
+	TypeSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['type']
+>(
+	config: RefusingConfig<
+		T.PublicFieldDefinitionAccessorDefinite.Config,
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot }
+	>
+): T.PublicFieldDefinitionAccessorDefinite.Bound;
+export function buildPublicFieldDefinitionAccessorDefinite(
+	config: T.PublicFieldDefinitionAccessorDefinite.Config
+): T.PublicFieldDefinitionAccessorDefinite.Bound {
+	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessorDefinite, [config]);
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<
+		NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>
+	>(config.accessibilityModifier);
+	const _override = strictBooleanStorage(config.override);
+	const _name = config.name;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'public_field_definition_accessor_definite', {
+			attributes: _attributes,
+			accessibilityModifier: _accessibility_modifier,
+			override: _override,
+			name: _name,
+			type: _type
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.PublicFieldDefinitionAccessorDefinite as const, {
+		_attributes,
+		_accessibility_modifier,
+		_override,
+		_name,
+		_type
+	});
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.PublicFieldDefinitionAccessorDefinite as const);
+		storeList(arena, record, 3, _attributes);
+		storeCell(arena, record, 4, _accessibility_modifier);
+		if (_override) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 5, _name);
+		storeCell(arena, record, 6, _type);
+		const node = arena.view(record);
+		return node as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+	});
+}
+
+function buildPublicFieldDefinitionAccessorDefinite$patch(
+	source: object,
+	config: T.PublicFieldDefinitionAccessorDefinite.Config
+): T.PublicFieldDefinitionAccessorDefinite.Bound {
+	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessorDefinite, [config]);
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<
+		NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>
+	>(config.accessibilityModifier);
+	const _override = strictBooleanStorage(config.override);
+	const _name = config.name;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'public_field_definition_accessor_definite', {
+			attributes: _attributes,
+			accessibilityModifier: _accessibility_modifier,
+			override: _override,
+			name: _name,
+			type: _type
+		});
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.PublicFieldDefinitionAccessorDefinite as const, {
+		_attributes,
+		_accessibility_modifier,
+		_override,
+		_name,
+		_type
+	});
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.PublicFieldDefinitionAccessorDefinite as const);
+		patchList(arena, record, 3, _attributes);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchFlag(record, 2, 1, _override);
+		patchCell(arena, record, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
+		const node = arena.view(record);
+		return node as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+	});
+}
+function buildPublicFieldDefinitionAccessorDefinite$set(
+	source: object,
+	...[slot, input]:
+		| ['attributes', Partial<T.PublicFieldDefinitionAccessorDefinite.Config>]
+		| ['accessibilityModifier', Partial<T.PublicFieldDefinitionAccessorDefinite.Config>]
+		| ['override', Partial<T.PublicFieldDefinitionAccessorDefinite.Config>]
+		| ['name', Partial<T.PublicFieldDefinitionAccessorDefinite.Config>]
+		| ['type', Partial<T.PublicFieldDefinitionAccessorDefinite.Config>]
+): T.PublicFieldDefinitionAccessorDefinite.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'attributes':
+			case 'accessibilityModifier':
+			case 'override':
+			case 'name':
+			case 'type':
+				return buildPublicFieldDefinitionAccessorDefinite$patch(source, {
+					...(inputs.config as T.PublicFieldDefinitionAccessorDefinite.Config),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'attributes': {
+			const config = input;
+			const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>>(
+				wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+			);
+			return setSlot(
+				source,
+				TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+				'public_field_definition_accessor_definite',
+				0,
+				'attributes',
+				_attributes
+			) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+		}
+		case 'accessibilityModifier': {
+			const config = input;
+			const _accessibility_modifier = kindIdStorage<
+				NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>
+			>(config.accessibilityModifier);
+			return setSlot(
+				source,
+				TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+				'public_field_definition_accessor_definite',
+				1,
+				'accessibilityModifier',
+				_accessibility_modifier
+			) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+		}
+		case 'override': {
+			const config = input;
+			const _override = strictBooleanStorage(config.override);
+			return setSlot(
+				source,
+				TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+				'public_field_definition_accessor_definite',
+				2,
+				'override',
+				_override
+			) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+		}
+		case 'name': {
+			const config = input;
+			const _name = config.name;
+			return setSlot(
+				source,
+				TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+				'public_field_definition_accessor_definite',
+				3,
+				'name',
+				_name
+			) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+		}
+		case 'type': {
+			const config = input;
+			const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+			return setSlot(
+				source,
+				TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+				'public_field_definition_accessor_definite',
+				4,
+				'type',
+				_type
+			) as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+		}
+	}
+}
+function withPublicFieldDefinitionAccessorDefinite(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildPublicFieldDefinitionAccessorDefinite$set(node, 'attributes', { attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(v), TSKindId.Decorator)),
+				TSKindId.Decorator
+			);
+		case 'accessibilityModifier':
+			return applySetter(
+				args,
+				(value?: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['accessibilityModifier']>) =>
+					rebuilt(node, handle, () =>
+						buildPublicFieldDefinitionAccessorDefinite$set(node, 'accessibilityModifier', {
+							accessibilityModifier: value
+						})
+					)
+			);
+		case 'override':
+			return applySetter(
+				args,
+				(value?: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['override']>) =>
+					rebuilt(node, handle, () =>
+						buildPublicFieldDefinitionAccessorDefinite$set(node, 'override', { override: value })
+					)
+			);
+		case 'name':
+			return applySetter(
+				args,
+				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+					rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite$set(node, 'name', { name: value }))
+			);
+		case 'type':
+			return hoistedWith(
+				node,
+				'type',
+				'_type',
+				'type',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['type']>) =>
+						rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite$set(node, 'type', { type: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
+				TSKindId.TypeAnnotation
+			);
+	}
+	throw new Error(`public_field_definition_accessor_definite has no $with.${setter}`);
+}
+
 export function buildObjectProperties<
 	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
 >(
@@ -32620,6 +32884,7 @@ export type FluentKindMap = {
 	abstract_method_signature_setter: T.AbstractMethodSignatureSetter.Bound;
 	public_field_definition_plain: T.PublicFieldDefinitionPlain.Bound;
 	public_field_definition_accessor: T.PublicFieldDefinitionAccessor.Bound;
+	public_field_definition_accessor_definite: T.PublicFieldDefinitionAccessorDefinite.Bound;
 	object_properties: T.ObjectProperties.Bound;
 	object_pattern_properties: T.ObjectPatternProperties.Bound;
 	html_comment: T.HtmlComment;
@@ -32893,6 +33158,7 @@ export const _factoryMap = {
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
 	public_field_definition_plain: buildPublicFieldDefinitionPlain,
 	public_field_definition_accessor: buildPublicFieldDefinitionAccessor,
+	public_field_definition_accessor_definite: buildPublicFieldDefinitionAccessorDefinite,
 	object_properties: buildObjectProperties,
 	object_pattern_properties: buildObjectPatternProperties,
 	html_comment: buildHtmlComment,
@@ -33150,13 +33416,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		478: withAbstractMethodSignatureSetter,
 		479: withPublicFieldDefinitionPlain,
 		480: withPublicFieldDefinitionAccessor,
-		481: withObjectProperties,
-		482: withObjectPatternProperties,
-		487: withConstructorDeclaration,
-		491: withReceiverParameterDeclaration,
-		493: withFormalParametersElementsReceiver,
-		494: withFormalParametersElementsReceiverGroup,
-		525: withInterfaceBody
+		481: withPublicFieldDefinitionAccessorDefinite,
+		482: withObjectProperties,
+		483: withObjectPatternProperties,
+		488: withConstructorDeclaration,
+		492: withReceiverParameterDeclaration,
+		494: withFormalParametersElementsReceiver,
+		495: withFormalParametersElementsReceiverGroup,
+		526: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -33385,13 +33652,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		478: 6,
 		479: 9,
 		480: 8,
-		481: 3,
+		481: 7,
 		482: 3,
-		487: 5,
-		491: 7,
-		493: 4,
-		494: 3,
-		525: 5
+		483: 3,
+		488: 5,
+		492: 7,
+		494: 4,
+		495: 3,
+		526: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -33620,13 +33888,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		478: 3,
 		479: 3,
 		480: 3,
-		481: 2,
+		481: 3,
 		482: 2,
-		487: 2,
-		491: 3,
-		493: 2,
+		483: 2,
+		488: 2,
+		492: 3,
 		494: 2,
-		525: 2
+		495: 2,
+		526: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -34463,19 +34732,26 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_value']
 		],
 		481: [
-			[2, true, '_item'],
-			['side', true, false]
+			[3, true, '_attributes'],
+			[4, false, '_accessibility_modifier'],
+			[2, 0, '_override'],
+			[5, false, '_name'],
+			[6, false, '_type']
 		],
 		482: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		487: [
+		483: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		488: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		491: [
+		492: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -34483,12 +34759,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		493: [
+		494: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		494: [[2, false, '_elements']],
-		525: [
+		495: [[2, false, '_elements']],
+		526: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']

@@ -18647,6 +18647,163 @@ function wrapPublicFieldDefinitionAccessor$type$native(this: object) {
 	return hydrateSlot<T.TypeAnnotation | undefined>(this, '_type', tree);
 }
 
+export function wrapPublicFieldDefinitionAccessorDefinite(
+	data: T.PublicFieldDefinitionAccessorDefinite,
+	tree: TreeHandle
+): T.PublicFieldDefinitionAccessorDefinite.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+		$with: undefined as unknown as object,
+		attributes: O.objectPublicFieldDefinitionAccessorDefinite$attributes,
+		accessibilityModifier: O.objectPublicFieldDefinitionAccessorDefinite$accessibilityModifier,
+		override: O.objectPublicFieldDefinitionAccessorDefinite$override,
+		name: O.objectPublicFieldDefinitionAccessorDefinite$name,
+		type: O.objectPublicFieldDefinitionAccessorDefinite$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapPublicFieldDefinitionAccessorDefinite$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		attributes: O.objectPublicFieldDefinitionAccessorDefinite$with$attributes,
+		accessibilityModifier: O.objectPublicFieldDefinitionAccessorDefinite$with$accessibilityModifier,
+		override: O.objectPublicFieldDefinitionAccessorDefinite$with$override,
+		name: O.objectPublicFieldDefinitionAccessorDefinite$with$name,
+		type: O.objectPublicFieldDefinitionAccessorDefinite$with$type,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.PublicFieldDefinitionAccessorDefinite.Parsed;
+}
+function wrapPublicFieldDefinitionAccessorDefinite$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.PublicFieldDefinitionAccessorDefinite;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>[number][]) =>
+						rebuilt(node, handle, () =>
+							wrapPublicFieldDefinitionAccessorDefinite(
+								{
+									...$edited(data),
+									_attributes: admitSlot(
+										handle,
+										TSKindId.PublicFieldDefinitionAccessorDefinite,
+										'attributes',
+										restItems(v)
+									)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildDecorator(v), TSKindId.Decorator)),
+				TSKindId.Decorator
+			);
+		case 'accessibilityModifier':
+			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>) =>
+				rebuilt(node, handle, () =>
+					wrapPublicFieldDefinitionAccessorDefinite(
+						{
+							...$edited(data),
+							_accessibility_modifier: admitSlot(
+								handle,
+								TSKindId.PublicFieldDefinitionAccessorDefinite,
+								'accessibilityModifier',
+								v
+							)
+						},
+						tree
+					)
+				)
+			);
+		case 'override':
+			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionAccessorDefinite['_override']>) =>
+				rebuilt(node, handle, () =>
+					wrapPublicFieldDefinitionAccessorDefinite(
+						{
+							...$edited(data),
+							_override: admitSlot(handle, TSKindId.PublicFieldDefinitionAccessorDefinite, 'override', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.PublicFieldDefinitionAccessorDefinite['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapPublicFieldDefinitionAccessorDefinite(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.PublicFieldDefinitionAccessorDefinite, 'name', v) },
+						tree
+					)
+				)
+			);
+		case 'type':
+			return hoistedWith(
+				node,
+				'type',
+				'_type',
+				'type',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (v: NonNullable<T.PublicFieldDefinitionAccessorDefinite['_type']>) =>
+						rebuilt(node, handle, () =>
+							wrapPublicFieldDefinitionAccessorDefinite(
+								{
+									...$edited(data),
+									_type: admitSlot(handle, TSKindId.PublicFieldDefinitionAccessorDefinite, 'type', v)
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
+				TSKindId.TypeAnnotation
+			);
+	}
+	throw new Error(`public_field_definition_accessor_definite has no $with.${setter}`);
+}
+
+function wrapPublicFieldDefinitionAccessorDefinite$attributes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
+}
+
+function wrapPublicFieldDefinitionAccessorDefinite$type$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeAnnotation>(this, '_type', tree);
+}
+
 function wrapObjectProperties$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
 }
@@ -29313,6 +29470,84 @@ function viewPublicFieldDefinitionAccessor(
 	return node as unknown as T.PublicFieldDefinitionAccessor.Parsed;
 }
 
+function viewPublicFieldDefinitionAccessorDefinite$attributes(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.Decorator>(this, 3, true),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<
+					T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.DecoratorParenthesizedExpression
+				>(this, 2);
+			}
+		],
+		true
+	);
+}
+function viewPublicFieldDefinitionAccessorDefinite$accessibilityModifier(this: RecordHandle) {
+	return childSlot(this, 4);
+}
+function viewPublicFieldDefinitionAccessorDefinite$override(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
+}
+function viewPublicFieldDefinitionAccessorDefinite$name(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(this, 5);
+}
+function viewPublicFieldDefinitionAccessorDefinite$type(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeAnnotation>(this, 6),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.Type>(this, 2);
+			}
+		],
+		false
+	);
+}
+function viewPublicFieldDefinitionAccessorDefinite$attributes$native(this: RecordHandle) {
+	return viewSlots<T.Decorator>(this, 3, true);
+}
+function viewPublicFieldDefinitionAccessorDefinite$type$native(this: RecordHandle) {
+	return viewSlot<T.TypeAnnotation>(this, 6);
+}
+function viewPublicFieldDefinitionAccessorDefinite(
+	data: RecordPosition,
+	tree: TreeHandle
+): T.PublicFieldDefinitionAccessorDefinite.Parsed {
+	const node = {
+		$type: TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		attributes: viewPublicFieldDefinitionAccessorDefinite$attributes,
+		accessibilityModifier: viewPublicFieldDefinitionAccessorDefinite$accessibilityModifier,
+		override: viewPublicFieldDefinitionAccessorDefinite$override,
+		name: viewPublicFieldDefinitionAccessorDefinite$name,
+		type: viewPublicFieldDefinitionAccessorDefinite$type,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		attributes: $with$attributes,
+		accessibilityModifier: $with$accessibilityModifier,
+		override: $with$override,
+		name: $with$name,
+		type: $with$type,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.PublicFieldDefinitionAccessorDefinite.Parsed;
+}
+
 function viewObjectProperties$items(this: RecordHandle) {
 	return viewSlots<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>(this, 2, true);
 }
@@ -30525,6 +30760,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapPublicFieldDefinitionPlain(d as unknown as T.PublicFieldDefinitionPlain, t),
 	[TSKindId.PublicFieldDefinitionAccessor]: (d, t) =>
 		wrapPublicFieldDefinitionAccessor(d as unknown as T.PublicFieldDefinitionAccessor, t),
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: (d, t) =>
+		wrapPublicFieldDefinitionAccessorDefinite(d as unknown as T.PublicFieldDefinitionAccessorDefinite, t),
 	[TSKindId.ObjectProperties]: (d, t) => wrapObjectProperties(d as unknown as T.ObjectProperties, t),
 	[TSKindId.ObjectPatternProperties]: (d, t) =>
 		wrapObjectPatternProperties(d as unknown as T.ObjectPatternProperties, t),
@@ -30779,6 +31016,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.AbstractMethodSignatureSetter]: viewAbstractMethodSignatureSetter,
 	[TSKindId.PublicFieldDefinitionPlain]: viewPublicFieldDefinitionPlain,
 	[TSKindId.PublicFieldDefinitionAccessor]: viewPublicFieldDefinitionAccessor,
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: viewPublicFieldDefinitionAccessorDefinite,
 	[TSKindId.ObjectProperties]: viewObjectProperties,
 	[TSKindId.ObjectPatternProperties]: viewObjectPatternProperties,
 	[TSKindId.ConstructorDeclaration]: viewConstructorDeclaration,
@@ -31448,6 +31686,18 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewPublicFieldDefinitionAccessor$type$native.call(this as unknown as RecordHandle)
 				: wrapPublicFieldDefinitionAccessor$type$native.call(this);
+		}
+	}),
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: Object.freeze({
+		attributes(this: object) {
+			return isRecordPosition(this)
+				? viewPublicFieldDefinitionAccessorDefinite$attributes$native.call(this as unknown as RecordHandle)
+				: wrapPublicFieldDefinitionAccessorDefinite$attributes$native.call(this);
+		},
+		type(this: object) {
+			return isRecordPosition(this)
+				? viewPublicFieldDefinitionAccessorDefinite$type$native.call(this as unknown as RecordHandle)
+				: wrapPublicFieldDefinitionAccessorDefinite$type$native.call(this);
 		}
 	}),
 	[TSKindId.ConstructorDeclaration]: Object.freeze({

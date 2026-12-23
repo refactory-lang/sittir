@@ -9,6 +9,12 @@ export namespace Declaration {
 				readonly $path: K;
 			}
 		}
+		export namespace Property {
+			export interface Definite<G extends GrammarMap, K extends Under<'declaration.member.property.definite'> = 'declaration.member.property.definite'> extends SubKindOf<V.Declaration.Member.Property<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
+		}
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
 		readonly definite?: Flag;

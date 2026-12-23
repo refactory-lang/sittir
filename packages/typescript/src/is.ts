@@ -193,7 +193,10 @@ export interface KindMembers {
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.MethodDefinitionGetter
 		| TSKindId.MethodDefinitionSetter;
-	[TSKindId.PublicFieldDefinition]: TSKindId.PublicFieldDefinitionPlain | TSKindId.PublicFieldDefinitionAccessor;
+	[TSKindId.PublicFieldDefinition]:
+		| TSKindId.PublicFieldDefinitionPlain
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
 	[TSKindId.MethodSignature]:
 		| TSKindId.MethodSignaturePlain
 		| TSKindId.MethodSignatureGetter
@@ -448,7 +451,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[489]:
+	[490]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDefinitionGetter
@@ -4374,6 +4377,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.PublicFieldDefinitionAccessor;
 	};
+	publicFieldDefinitionAccessorDefinite<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.PublicFieldDefinitionAccessorDefinite;
+	};
 	objectProperties<
 		T extends
 			| {
@@ -5842,6 +5861,22 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.PublicFieldDefinitionAccessor;
 		};
+		accessorDefinite<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.PublicFieldDefinitionAccessorDefinite;
+		};
 	};
 	readonly methodSignature: {
 		<
@@ -6844,16 +6879,16 @@ const _supertype_number_ids = new Set<number>([132, 133, 134, 135, 136, 137, 138
 const _supertype_metaProperty_ids = new Set<number>([439, 440]);
 const _supertype_pattern_ids = new Set<number>([259, 289]);
 const _supertype_methodDefinition_ids = new Set<number>([468, 469, 470]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([479, 480]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([479, 480, 481]);
 const _supertype_methodSignature_ids = new Set<number>([471, 472, 473]);
 const _supertype_abstractMethodSignature_ids = new Set<number>([476, 477, 478]);
 const _supertype_importAlias_ids = new Set<number>([474, 475]);
 const _supertype_type_ids = new Set<number>([
-	242, 527, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
+	242, 528, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
 	447, 12, 395, 390, 370, 367, 336, 340
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	242, 527, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
+	242, 528, 353, 58, 59, 60, 61, 62, 123, 39, 124, 125, 63, 1, 342, 356, 365, 366, 348, 349, 351, 350, 341, 339, 449,
 	447, 12, 395, 390
 ]);
 const _supertype_unionType_ids = new Set<number>([447]);
@@ -6883,7 +6918,7 @@ const _supertype_465_ids = new Set<number>([
 	222, 204, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 223, 224, 225, 226
 ]);
 const _supertype_layout_ids = new Set<number>([178, 179, 180, 181, 182, 183, 184, 185]);
-const _supertype_489_ids = new Set<number>([468, 487, 469, 470]);
+const _supertype_490_ids = new Set<number>([468, 488, 469, 470]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
 	[TSKindId.Declaration, _supertype_declaration_ids],
@@ -6924,7 +6959,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[463, _supertype_463_ids],
 	[464, _supertype_464_ids],
 	[465, _supertype_465_ids],
-	[489, _supertype_489_ids],
+	[490, _supertype_490_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([52, 53, 54])],
 	[TSKindId.PredefinedType, new Set<number>([58, 59, 60, 61, 62, 123, 39, 124, 125, 63])]
 ]);
@@ -7056,6 +7091,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_MethodDefinitionSetter_guard = _g(TSKindId.MethodDefinitionSetter);
 	const _kind_PublicFieldDefinitionPlain_guard = _g(TSKindId.PublicFieldDefinitionPlain);
 	const _kind_PublicFieldDefinitionAccessor_guard = _g(TSKindId.PublicFieldDefinitionAccessor);
+	const _kind_PublicFieldDefinitionAccessorDefinite_guard = _g(TSKindId.PublicFieldDefinitionAccessorDefinite);
 	const _kind_MethodSignaturePlain_guard = _g(TSKindId.MethodSignaturePlain);
 	const _kind_MethodSignatureGetter_guard = _g(TSKindId.MethodSignatureGetter);
 	const _kind_MethodSignatureSetter_guard = _g(TSKindId.MethodSignatureSetter);
@@ -7367,7 +7403,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	});
 	const _supertype_publicFieldDefinition_guard = _vg(_mg(295), {
 		plain: _kind_PublicFieldDefinitionPlain_guard,
-		accessor: _kind_PublicFieldDefinitionAccessor_guard
+		accessor: _kind_PublicFieldDefinitionAccessor_guard,
+		accessorDefinite: _kind_PublicFieldDefinitionAccessorDefinite_guard
 	});
 	const _supertype_methodSignature_guard = _vg(_mg(298), {
 		plain: _kind_MethodSignaturePlain_guard,
@@ -7696,6 +7733,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractMethodSignatureSetter: _kind_AbstractMethodSignatureSetter_guard,
 		publicFieldDefinitionPlain: _kind_PublicFieldDefinitionPlain_guard,
 		publicFieldDefinitionAccessor: _kind_PublicFieldDefinitionAccessor_guard,
+		publicFieldDefinitionAccessorDefinite: _kind_PublicFieldDefinitionAccessorDefinite_guard,
 		objectProperties: _kind_ObjectProperties_guard,
 		objectPatternProperties: _kind_ObjectPatternProperties_guard,
 		constructorDeclaration: _kind_ConstructorDeclaration_guard,

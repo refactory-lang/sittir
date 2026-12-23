@@ -36,7 +36,7 @@ import {
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 
-const AUTO_ACCESSOR_RULING = 'An auto-accessor takes no declare, readonly or ?: its arm admits an accessibility modifier, static, abstract and override, then accessor.';
+const AUTO_ACCESSOR_RULING = 'An auto-accessor takes no declare, readonly or ?: its arm admits an accessibility modifier, static, abstract and override, then accessor. With ! after its name it is declared assigned: it takes a type and no initializer, and is neither static nor abstract.';
 
 const PUBLIC_FIELD_DEFINITION_ACCEPTED = [
 	{ text: 'abstract class A extends B { abstract override x: number; }\n', form: ['abstract', 'override', { symbol: 'identifier' }, { symbol: 'type_annotation' }], kind: 'public_field_definition' },
@@ -555,6 +555,7 @@ export default grammar(enrich(base), wire({
 		class_declaration: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
 		export_statement_default_declaration: decoratorsOnLines(),
 		public_field_definition_accessor: decoratorsOnLines(),
+		public_field_definition_accessor_definite: { ...decoratorsOnLines(), '"!"/before': preference('tight') },
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
 		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
@@ -1183,6 +1184,16 @@ export default grammar(enrich(base), wire({
 							1: optional(field('accessibility_modifier', $.accessibility_modifier)),
 							2: seq(optional(field('static', 'static')), optional(field('abstract', 'abstract')), optional(field('override', $.override_modifier)), 'accessor'),
 							4: blank()
+						})
+					),
+					variant(
+						'accessor_definite',
+						edit(original, {
+							1: optional(field('accessibility_modifier', $.accessibility_modifier)),
+							2: seq(optional(field('override', $.override_modifier)), 'accessor'),
+							4: '!',
+							5: field('type', $.type_annotation),
+							6: blank()
 						})
 					)
 				)

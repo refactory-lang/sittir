@@ -23717,6 +23717,210 @@ export function objectPublicFieldDefinitionAccessor$with$value(this: WithMembers
 	return callSetter(this, 'value', args);
 }
 
+export function buildPublicFieldDefinitionAccessorDefinite<
+	AttributesSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['attributes'],
+	NameSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['name'],
+	TypeSlot extends T.PublicFieldDefinitionAccessorDefinite.Config['type']
+>(
+	config: RefusingConfig<
+		T.PublicFieldDefinitionAccessorDefinite.Config,
+		{ attributes: AttributesSlot; name: NameSlot; type: TypeSlot }
+	>
+): T.PublicFieldDefinitionAccessorDefinite.Bound;
+export function buildPublicFieldDefinitionAccessorDefinite(
+	config: T.PublicFieldDefinitionAccessorDefinite.Config
+): T.PublicFieldDefinitionAccessorDefinite.Bound {
+	currentHandle()?.admit?.(TSKindId.PublicFieldDefinitionAccessorDefinite, [config]);
+	const _attributes = listStorage<NonNullable<T.PublicFieldDefinitionAccessorDefinite['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<
+		NonNullable<T.PublicFieldDefinitionAccessorDefinite['_accessibility_modifier']>
+	>(config.accessibilityModifier);
+	const _override = strictBooleanStorage(config.override);
+	const _name = config.name;
+	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'public_field_definition_accessor_definite', {
+			attributes: _attributes,
+			accessibilityModifier: _accessibility_modifier,
+			override: _override,
+			name: _name,
+			type: _type
+		});
+	const node = {
+		$type: TSKindId.PublicFieldDefinitionAccessorDefinite as const,
+		_attributes,
+		_accessibility_modifier,
+		_override,
+		_name,
+		_type,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		attributes: objectPublicFieldDefinitionAccessorDefinite$attributes,
+		accessibilityModifier: objectPublicFieldDefinitionAccessorDefinite$accessibilityModifier,
+		override: objectPublicFieldDefinitionAccessorDefinite$override,
+		name: objectPublicFieldDefinitionAccessorDefinite$name,
+		type: objectPublicFieldDefinitionAccessorDefinite$type,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildPublicFieldDefinitionAccessorDefinite$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		attributes: objectPublicFieldDefinitionAccessorDefinite$with$attributes,
+		accessibilityModifier: objectPublicFieldDefinitionAccessorDefinite$with$accessibilityModifier,
+		override: objectPublicFieldDefinitionAccessorDefinite$with$override,
+		name: objectPublicFieldDefinitionAccessorDefinite$with$name,
+		type: objectPublicFieldDefinitionAccessorDefinite$with$type,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.PublicFieldDefinitionAccessorDefinite.Bound;
+}
+
+function buildPublicFieldDefinitionAccessorDefinite$with(
+	node: Held,
+	setter: string,
+	args: readonly unknown[]
+): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.PublicFieldDefinitionAccessorDefinite.Config;
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildPublicFieldDefinitionAccessorDefinite({ ...config, attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(v), TSKindId.Decorator)),
+				TSKindId.Decorator
+			);
+		case 'accessibilityModifier':
+			return applySetter(
+				args,
+				(value?: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['accessibilityModifier']>) =>
+					rebuilt(node, handle, () =>
+						buildPublicFieldDefinitionAccessorDefinite({ ...config, accessibilityModifier: value })
+					)
+			);
+		case 'override':
+			return applySetter(
+				args,
+				(value?: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['override']>) =>
+					rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite({ ...config, override: value }))
+			);
+		case 'name':
+			return applySetter(
+				args,
+				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
+					rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite({ ...config, name: value }))
+			);
+		case 'type':
+			return hoistedWith(
+				node,
+				'type',
+				'_type',
+				'type',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.PublicFieldDefinitionAccessorDefinite.Config>['type']>) =>
+						rebuilt(node, handle, () => buildPublicFieldDefinitionAccessorDefinite({ ...config, type: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation)),
+				TSKindId.TypeAnnotation
+			);
+	}
+	throw new Error(`public_field_definition_accessor_definite has no $with.${setter}`);
+}
+const objectPublicFieldDefinitionAccessorDefinite$attributes$hops: readonly HoistHop[] = [
+	objectHop('expression', '_expression', false)
+];
+export function objectPublicFieldDefinitionAccessorDefinite$attributes(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionAccessorDefinite$attributes$hops, true);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$accessibilityModifier(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._accessibility_modifier;
+}
+export function objectPublicFieldDefinitionAccessorDefinite$override(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._override;
+}
+export function objectPublicFieldDefinitionAccessorDefinite$name(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_name');
+}
+const objectPublicFieldDefinitionAccessorDefinite$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
+export function objectPublicFieldDefinitionAccessorDefinite$type(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return hoistRead(objectSlot(this, '_type'), objectPublicFieldDefinitionAccessorDefinite$type$hops, false);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$with$attributes(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'attributes', args);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$with$accessibilityModifier(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'accessibilityModifier', args);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$with$override(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'override', args);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+export function objectPublicFieldDefinitionAccessorDefinite$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
+}
+
 export function buildObjectProperties<
 	A extends NonEmptyArgs<Admit<T.Pair | T.SpreadElement | T.MethodDefinition | T.Identifier>>
 >(
@@ -25516,6 +25720,7 @@ export type FluentKindMap = {
 	abstract_method_signature_setter: T.AbstractMethodSignatureSetter.Bound;
 	public_field_definition_plain: T.PublicFieldDefinitionPlain.Bound;
 	public_field_definition_accessor: T.PublicFieldDefinitionAccessor.Bound;
+	public_field_definition_accessor_definite: T.PublicFieldDefinitionAccessorDefinite.Bound;
 	object_properties: T.ObjectProperties.Bound;
 	object_pattern_properties: T.ObjectPatternProperties.Bound;
 	html_comment: T.HtmlComment;
@@ -25789,6 +25994,7 @@ export const _factoryMap = {
 	abstract_method_signature_setter: buildAbstractMethodSignatureSetter,
 	public_field_definition_plain: buildPublicFieldDefinitionPlain,
 	public_field_definition_accessor: buildPublicFieldDefinitionAccessor,
+	public_field_definition_accessor_definite: buildPublicFieldDefinitionAccessorDefinite,
 	object_properties: buildObjectProperties,
 	object_pattern_properties: buildObjectPatternProperties,
 	html_comment: buildHtmlComment,

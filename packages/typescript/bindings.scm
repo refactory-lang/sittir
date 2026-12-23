@@ -129,6 +129,12 @@
 (public_field_definition_accessor (accessibility_modifier "protected")) @declaration.member.property.protected
 (public_field_definition_accessor (accessibility_modifier "public")) @declaration.member.property.public
 (public_field_definition_accessor abstract: "abstract") @declaration.member.property.signature.abstract
+(public_field_definition_accessor_definite) @declaration.member.property.definite
+(public_field_definition_accessor_definite name: (private_property_identifier) @name @privateName)
+(public_field_definition_accessor_definite name: (computed_property_name) @name @computed)
+(public_field_definition_accessor_definite (accessibility_modifier "private")) @declaration.member.property.definite.private
+(public_field_definition_accessor_definite (accessibility_modifier "protected")) @declaration.member.property.definite.protected
+(public_field_definition_accessor_definite (accessibility_modifier "public")) @declaration.member.property.definite.public
 (class_body_member_declaration (_) @element)
 (class_body_member_method (decorator)* @attributes (_) @element)
 (class_body_member_method_sig (_) @element)
@@ -604,6 +610,7 @@
 (export_statement_default_declaration decorator: (_) @attributes)
 (optional_parameter decorator: (_) @attributes)
 (public_field_definition_accessor decorator: (_) @attributes)
+(public_field_definition_accessor_definite decorator: (_) @attributes)
 (public_field_definition_plain decorator: (_) @attributes)
 (required_parameter decorator: (_) @attributes)
 (setter_parameter decorator: (_) @attributes)

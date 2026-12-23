@@ -86,6 +86,7 @@ export interface PortableIds {
 		| TSKindId.OptionalParameter
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite
 		| TSKindId.PublicFieldDefinitionPlain
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
@@ -133,6 +134,7 @@ export interface PortableIds {
 		| TSKindId.MethodSignatureSetter
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite
 		| TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.accessor':
 		| TSKindId.AbstractMethodSignatureGetter
@@ -260,10 +262,22 @@ export interface PortableIds {
 	'declaration.member.method.static.private': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
 	'declaration.member.method.static.protected': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
 	'declaration.member.method.static.public': TSKindId.MethodDefinitionPlain | TSKindId.MethodSignaturePlain;
-	'declaration.member.property': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.private': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.protected': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.property.public': TSKindId.PublicFieldDefinitionAccessor;
+	'declaration.member.property':
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.definite': TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.definite.private': TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.definite.protected': TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.definite.public': TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.private':
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.protected':
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
+	'declaration.member.property.public':
+		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite;
 	'declaration.member.property.signature': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.signature.abstract': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.signature': TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
@@ -859,6 +873,7 @@ export interface PortableIds {
 		| TSKindId.PrivatePropertyIdentifier
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite
 		| TSKindId.PublicFieldDefinitionPlain
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.Regex
@@ -951,6 +966,7 @@ export interface PortableIds {
 		| TSKindId.OptionalParameter
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
+		| TSKindId.PublicFieldDefinitionAccessorDefinite
 		| TSKindId.PublicFieldDefinitionPlain
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
@@ -1352,6 +1368,10 @@ export interface PortableTexts {
 	'declaration.member.method.static.protected': never;
 	'declaration.member.method.static.public': never;
 	'declaration.member.property': never;
+	'declaration.member.property.definite': never;
+	'declaration.member.property.definite.private': never;
+	'declaration.member.property.definite.protected': never;
+	'declaration.member.property.definite.public': never;
 	'declaration.member.property.private': never;
 	'declaration.member.property.protected': never;
 	'declaration.member.property.public': never;
@@ -1924,11 +1944,23 @@ export interface PortableKindsAt {
 	'declaration.member.method.static.public': { readonly $path: 'declaration.member.method.static.public' };
 	'declaration.member.property': {
 		readonly $path: 'declaration.member.property';
+		readonly definite: PortableKindsAt['declaration.member.property.definite'];
 		readonly private: PortableKindsAt['declaration.member.property.private'];
 		readonly protected: PortableKindsAt['declaration.member.property.protected'];
 		readonly public: PortableKindsAt['declaration.member.property.public'];
 		readonly signature: PortableKindsAt['declaration.member.property.signature'];
 	};
+	'declaration.member.property.definite': {
+		readonly $path: 'declaration.member.property.definite';
+		readonly private: PortableKindsAt['declaration.member.property.definite.private'];
+		readonly protected: PortableKindsAt['declaration.member.property.definite.protected'];
+		readonly public: PortableKindsAt['declaration.member.property.definite.public'];
+	};
+	'declaration.member.property.definite.private': { readonly $path: 'declaration.member.property.definite.private' };
+	'declaration.member.property.definite.protected': {
+		readonly $path: 'declaration.member.property.definite.protected';
+	};
+	'declaration.member.property.definite.public': { readonly $path: 'declaration.member.property.definite.public' };
 	'declaration.member.property.private': { readonly $path: 'declaration.member.property.private' };
 	'declaration.member.property.protected': { readonly $path: 'declaration.member.property.protected' };
 	'declaration.member.property.public': { readonly $path: 'declaration.member.property.public' };
@@ -3232,11 +3264,40 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.property']
 	> & {
+		readonly definite: PortableIsAt['declaration.member.property.definite'];
 		readonly private: PortableIsAt['declaration.member.property.private'];
 		readonly protected: PortableIsAt['declaration.member.property.protected'];
 		readonly public: PortableIsAt['declaration.member.property.public'];
 		readonly signature: PortableIsAt['declaration.member.property.signature'];
 	};
+	'declaration.member.property.definite': PortableGuard<
+		PortableIds['declaration.member.property.definite'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.property.definite']
+	> & {
+		readonly private: PortableIsAt['declaration.member.property.definite.private'];
+		readonly protected: PortableIsAt['declaration.member.property.definite.protected'];
+		readonly public: PortableIsAt['declaration.member.property.definite.public'];
+	};
+	'declaration.member.property.definite.private': PortableGuard<
+		PortableIds['declaration.member.property.definite.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.property.definite.private']
+	> & {};
+	'declaration.member.property.definite.protected': PortableGuard<
+		PortableIds['declaration.member.property.definite.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.property.definite.protected']
+	> & {};
+	'declaration.member.property.definite.public': PortableGuard<
+		PortableIds['declaration.member.property.definite.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.property.definite.public']
+	> & {};
 	'declaration.member.property.private': PortableGuard<
 		PortableIds['declaration.member.property.private'],
 		TypescriptNode,
@@ -5078,6 +5139,7 @@ const table: PortableTable = {
 				TSKindId.OptionalParameter,
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
+				TSKindId.PublicFieldDefinitionAccessorDefinite,
 				TSKindId.PublicFieldDefinitionPlain,
 				TSKindId.ReceiverParameterDeclaration,
 				TSKindId.RequiredParameter,
@@ -5141,6 +5203,7 @@ const table: PortableTable = {
 				TSKindId.MethodSignatureSetter,
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
+				TSKindId.PublicFieldDefinitionAccessorDefinite,
 				TSKindId.PublicFieldDefinitionPlain
 			],
 			exact: true
@@ -5347,10 +5410,35 @@ const table: PortableTable = {
 			ids: [TSKindId.MethodDefinitionPlain, TSKindId.MethodSignaturePlain],
 			exact: false
 		},
-		'declaration.member.property': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: true },
-		'declaration.member.property.private': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
-		'declaration.member.property.protected': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
-		'declaration.member.property.public': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
+		'declaration.member.property': {
+			ids: [TSKindId.PublicFieldDefinitionAccessor, TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: true
+		},
+		'declaration.member.property.definite': { ids: [TSKindId.PublicFieldDefinitionAccessorDefinite], exact: true },
+		'declaration.member.property.definite.private': {
+			ids: [TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
+		'declaration.member.property.definite.protected': {
+			ids: [TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
+		'declaration.member.property.definite.public': {
+			ids: [TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
+		'declaration.member.property.private': {
+			ids: [TSKindId.PublicFieldDefinitionAccessor, TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
+		'declaration.member.property.protected': {
+			ids: [TSKindId.PublicFieldDefinitionAccessor, TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
+		'declaration.member.property.public': {
+			ids: [TSKindId.PublicFieldDefinitionAccessor, TSKindId.PublicFieldDefinitionAccessorDefinite],
+			exact: false
+		},
 		'declaration.member.property.signature': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
 		'declaration.member.property.signature.abstract': { ids: [TSKindId.PublicFieldDefinitionAccessor], exact: false },
 		'declaration.member.signature': {
@@ -6082,6 +6170,7 @@ const table: PortableTable = {
 				TSKindId.PrivatePropertyIdentifier,
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
+				TSKindId.PublicFieldDefinitionAccessorDefinite,
 				TSKindId.PublicFieldDefinitionPlain,
 				TSKindId.ReceiverParameterDeclaration,
 				TSKindId.Regex,
@@ -6179,6 +6268,7 @@ const table: PortableTable = {
 				TSKindId.OptionalParameter,
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
+				TSKindId.PublicFieldDefinitionAccessorDefinite,
 				TSKindId.PublicFieldDefinitionPlain,
 				TSKindId.ReceiverParameterDeclaration,
 				TSKindId.RequiredParameter,
@@ -6931,8 +7021,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '487': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '487': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '488': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '488': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			},
@@ -6940,8 +7030,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '487': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '487': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '488': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '488': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			},
@@ -6949,8 +7039,8 @@ const table: PortableTable = {
 				path: 'declaration.member.constructor.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '487': 0 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '487': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '488': 0 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '488': 0 } } }
 				],
 				refines: ['declaration.member.constructor']
 			}
@@ -7096,8 +7186,8 @@ const table: PortableTable = {
 				path: 'declaration.type.interface',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '{', slots: { '525': 0 } } },
-					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '}', slots: { '525': 2 } } }
+					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '{', slots: { '526': 0 } } },
+					{ up: 0, via: [{ slots: { '316': 3 } }], plan: { op: 'eq', text: '}', slots: { '526': 2 } } }
 				]
 			},
 			{ path: 'declaration.type.interface', within: [], test: [] }
@@ -7689,6 +7779,36 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.member.property', within: [], test: [] }
 		],
+		[TSKindId.PublicFieldDefinitionAccessorDefinite]: [
+			{
+				path: 'declaration.member.property.definite.private',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '481': 1 } } }
+				],
+				refines: ['declaration.member.property.definite']
+			},
+			{
+				path: 'declaration.member.property.definite.protected',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '481': 1 } } }
+				],
+				refines: ['declaration.member.property.definite']
+			},
+			{
+				path: 'declaration.member.property.definite.public',
+				within: [],
+				test: [
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '481': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '481': 1 } } }
+				],
+				refines: ['declaration.member.property.definite']
+			},
+			{ path: 'declaration.member.property.definite', within: [], test: [] }
+		],
 		[TSKindId.PublicFieldDefinitionPlain]: [
 			{
 				path: 'declaration.member.field.optional.private',
@@ -7802,8 +7922,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '491': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'private', slots: { '492': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -7811,8 +7931,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.protected',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '491': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'protected', slots: { '492': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -7820,8 +7940,8 @@ const table: PortableTable = {
 				path: 'declaration.parameter.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '491': 1 } } },
-					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '491': 1 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [322, 52, 53, 54], slots: { '492': 1 } } },
+					{ up: 0, via: [], plan: { op: 'eq', text: 'public', slots: { '492': 1 } } }
 				],
 				refines: ['declaration.parameter']
 			},
@@ -8350,6 +8470,11 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		privateName: { op: 'is', types: [111], slots: { '480': 5 } },
 		computed: { op: 'is', types: [294], slots: { '480': 5 } }
 	},
+	[TSKindId.PublicFieldDefinitionAccessorDefinite]: {
+		override: { op: 'present', slots: { '481': 2 } },
+		privateName: { op: 'is', types: [111], slots: { '481': 3 } },
+		computed: { op: 'is', types: [294], slots: { '481': 3 } }
+	},
 	[TSKindId.PublicFieldDefinitionPlain]: {
 		static: { op: 'present', slots: { '479': 3 } },
 		abstract: { op: 'present', slots: { '479': 4 } },
@@ -8360,8 +8485,8 @@ export const queryModifiers: QueryModifiers = Object.freeze({
 		computed: { op: 'is', types: [294], slots: { '479': 7 } }
 	},
 	[TSKindId.ReceiverParameterDeclaration]: {
-		override: { op: 'present', slots: { '491': 2 } },
-		readonly: { op: 'present', slots: { '491': 3 } }
+		override: { op: 'present', slots: { '492': 2 } },
+		readonly: { op: 'present', slots: { '492': 3 } }
 	},
 	[TSKindId.RequiredParameter]: {
 		override: { op: 'present', slots: { '324': 2 } },
@@ -8949,11 +9074,11 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			abstract: { types: [], kinds: [479] },
 			ambient: { types: [], kinds: [479] },
 			async: { types: [], kinds: [471] },
-			computed: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480] },
+			computed: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480, 481] },
 			generator: { types: [], kinds: [471, 476] },
 			optional: { types: [], kinds: [471, 476] },
-			override: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480] },
-			privateName: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480] },
+			override: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480, 481] },
+			privateName: { types: [], kinds: [471, 472, 473, 476, 477, 478, 479, 480, 481] },
 			readonly: { types: [], kinds: [364, 471, 479] },
 			static: { types: [], kinds: [472, 473, 479, 480] }
 		}
@@ -9097,7 +9222,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			privateName: { types: [], kinds: [257] }
 		}
 	},
-	481: {
+	482: {
 		items: {
 			async: { types: [], kinds: [468] },
 			computed: { types: [], kinds: [291, 468, 469, 470] },
@@ -9109,8 +9234,8 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			static: { types: [], kinds: [469, 470] }
 		}
 	},
-	482: { items: { computed: { types: [], kinds: [292] } } },
-	491: {
+	483: { items: { computed: { types: [], kinds: [292] } } },
+	492: {
 		value: {
 			async: { types: [], kinds: [246, 248, 250] },
 			generator: { types: [248], kinds: [] },
@@ -9119,7 +9244,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			privateName: { types: [], kinds: [257] }
 		}
 	},
-	493: { receiver: { override: { types: [], kinds: [491] }, readonly: { types: [], kinds: [491] } } }
+	494: { receiver: { override: { types: [], kinds: [492] }, readonly: { types: [], kinds: [492] } } }
 } satisfies QuerySlotModifiers);
 
 declare module '../types.js' {
@@ -9234,6 +9359,9 @@ declare module '../types.js' {
 	}
 	interface PublicFieldDefinitionAccessor {
 		readonly __modifiers__?: 'static' | 'override' | 'privateName' | 'computed';
+	}
+	interface PublicFieldDefinitionAccessorDefinite {
+		readonly __modifiers__?: 'override' | 'privateName' | 'computed';
 	}
 	interface PublicFieldDefinitionPlain {
 		readonly __modifiers__?: 'static' | 'abstract' | 'override' | 'readonly' | 'ambient' | 'privateName' | 'computed';
