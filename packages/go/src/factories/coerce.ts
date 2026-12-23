@@ -923,89 +923,89 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'package_clause':
-			return F.buildPackageClause(children[0] as Parameters<typeof F.buildPackageClause>[0]);
+			return (coerceToPackageClause as (child: unknown) => unknown)(children[0]);
 		case 'import_declaration':
-			return F.buildImportDeclaration(children[0] as Parameters<typeof F.buildImportDeclaration>[0]);
+			return (coerceToImportDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'import_spec_list':
-			return F.buildImportSpecList(children[0] as Parameters<typeof F.buildImportSpecList>[0]);
+			return (coerceToImportSpecList as (child: unknown) => unknown)(children[0]);
 		case 'const_declaration':
-			return F.buildConstDeclaration(children[0] as Parameters<typeof F.buildConstDeclaration>[0]);
+			return (coerceToConstDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'var_declaration':
-			return F.buildVarDeclaration(children[0] as Parameters<typeof F.buildVarDeclaration>[0]);
+			return (coerceToVarDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'var_spec_list':
 			return (coerceToVarSpecList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_parameter_list':
-			return F.buildTypeParameterList(children[0] as Parameters<typeof F.buildTypeParameterList>[0]);
+			return (coerceToTypeParameterList as (child: unknown) => unknown)(children[0]);
 		case 'parameter_list':
-			return F.buildParameterList(children[0] as Parameters<typeof F.buildParameterList>[0]);
+			return (coerceToParameterList as (child: unknown) => unknown)(children[0]);
 		case 'type_declaration':
-			return F.buildTypeDeclaration(children[0] as Parameters<typeof F.buildTypeDeclaration>[0]);
+			return (coerceToTypeDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'expression_list':
 			return (coerceToExpressionList as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_type':
-			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
+			return (coerceToParenthesizedType as (child: unknown) => unknown)(children[0]);
 		case 'type_arguments':
-			return F.buildTypeArguments(children[0] as Parameters<typeof F.buildTypeArguments>[0]);
+			return (coerceToTypeArguments as (child: unknown) => unknown)(children[0]);
 		case 'pointer_type':
-			return F.buildPointerType(children[0] as Parameters<typeof F.buildPointerType>[0]);
+			return (coerceToPointerType as (child: unknown) => unknown)(children[0]);
 		case 'implicit_length_array_type':
-			return F.buildImplicitLengthArrayType(children[0] as Parameters<typeof F.buildImplicitLengthArrayType>[0]);
+			return (coerceToImplicitLengthArrayType as (child: unknown) => unknown)(children[0]);
 		case 'slice_type':
-			return F.buildSliceType(children[0] as Parameters<typeof F.buildSliceType>[0]);
+			return (coerceToSliceType as (child: unknown) => unknown)(children[0]);
 		case 'struct_type':
-			return F.buildStructType(children[0] as Parameters<typeof F.buildStructType>[0]);
+			return (coerceToStructType as (child: unknown) => unknown)(children[0]);
 		case 'negated_type':
-			return F.buildNegatedType(children[0] as Parameters<typeof F.buildNegatedType>[0]);
+			return (coerceToNegatedType as (child: unknown) => unknown)(children[0]);
 		case 'field_declaration_list':
-			return F.buildFieldDeclarationList(children[0] as Parameters<typeof F.buildFieldDeclarationList>[0]);
+			return (coerceToFieldDeclarationList as (child: unknown) => unknown)(children[0]);
 		case 'interface_type':
-			return F.buildInterfaceType(children[0] as Parameters<typeof F.buildInterfaceType>[0]);
+			return (coerceToInterfaceType as (child: unknown) => unknown)(children[0]);
 		case 'type_elem':
 			return (coerceToTypeElem as (...args: readonly unknown[]) => unknown)(...items);
 		case 'block':
-			return F.buildBlock(children[0] as Parameters<typeof F.buildBlock>[0]);
+			return (coerceToBlock as (child: unknown) => unknown)(children[0]);
 		case 'statement_list':
-			return F.buildStatementList(children[0] as Parameters<typeof F.buildStatementList>[0]);
+			return (coerceToStatementList as (child: unknown) => unknown)(children[0]);
 		case 'expression_statement':
-			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
+			return (coerceToExpressionStatement as (child: unknown) => unknown)(children[0]);
 		case 'inc_statement':
-			return F.buildIncStatement(children[0] as Parameters<typeof F.buildIncStatement>[0]);
+			return (coerceToIncStatement as (child: unknown) => unknown)(children[0]);
 		case 'dec_statement':
-			return F.buildDecStatement(children[0] as Parameters<typeof F.buildDecStatement>[0]);
+			return (coerceToDecStatement as (child: unknown) => unknown)(children[0]);
 		case 'empty_labeled_statement':
-			return F.buildEmptyLabeledStatement(children[0] as Parameters<typeof F.buildEmptyLabeledStatement>[0]);
+			return (coerceToEmptyLabeledStatement as (child: unknown) => unknown)(children[0]);
 		case 'break_statement':
-			return F.buildBreakStatement(children[0] as Parameters<typeof F.buildBreakStatement>[0]);
+			return (coerceToBreakStatement as (child: unknown) => unknown)(children[0]);
 		case 'continue_statement':
-			return F.buildContinueStatement(children[0] as Parameters<typeof F.buildContinueStatement>[0]);
+			return (coerceToContinueStatement as (child: unknown) => unknown)(children[0]);
 		case 'goto_statement':
-			return F.buildGotoStatement(children[0] as Parameters<typeof F.buildGotoStatement>[0]);
+			return (coerceToGotoStatement as (child: unknown) => unknown)(children[0]);
 		case 'return_statement':
-			return F.buildReturnStatement(children[0] as Parameters<typeof F.buildReturnStatement>[0]);
+			return (coerceToReturnStatement as (child: unknown) => unknown)(children[0]);
 		case 'go_statement':
-			return F.buildGoStatement(children[0] as Parameters<typeof F.buildGoStatement>[0]);
+			return (coerceToGoStatement as (child: unknown) => unknown)(children[0]);
 		case 'defer_statement':
-			return F.buildDeferStatement(children[0] as Parameters<typeof F.buildDeferStatement>[0]);
+			return (coerceToDeferStatement as (child: unknown) => unknown)(children[0]);
 		case 'default_case':
-			return F.buildDefaultCase(children[0] as Parameters<typeof F.buildDefaultCase>[0]);
+			return (coerceToDefaultCase as (child: unknown) => unknown)(children[0]);
 		case 'select_statement':
 			return (coerceToSelectStatement as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parenthesized_expression':
-			return F.buildParenthesizedExpression(children[0] as Parameters<typeof F.buildParenthesizedExpression>[0]);
+			return (coerceToParenthesizedExpression as (child: unknown) => unknown)(children[0]);
 		case 'call_expression':
-			return F.buildCallExpression(children[0] as Parameters<typeof F.buildCallExpression>[0]);
+			return (coerceToCallExpression as (child: unknown) => unknown)(children[0]);
 		case 'variadic_argument':
-			return F.buildVariadicArgument(children[0] as Parameters<typeof F.buildVariadicArgument>[0]);
+			return (coerceToVariadicArgument as (child: unknown) => unknown)(children[0]);
 		case 'special_argument_list':
-			return F.buildSpecialArgumentList(children[0] as Parameters<typeof F.buildSpecialArgumentList>[0]);
+			return (coerceToSpecialArgumentList as (child: unknown) => unknown)(children[0]);
 		case 'argument_list':
-			return F.buildArgumentList(children[0] as Parameters<typeof F.buildArgumentList>[0]);
+			return (coerceToArgumentList as (child: unknown) => unknown)(children[0]);
 		case 'literal_value':
-			return F.buildLiteralValue(children[0] as Parameters<typeof F.buildLiteralValue>[0]);
+			return (coerceToLiteralValue as (child: unknown) => unknown)(children[0]);
 		case 'literal_element':
-			return F.buildLiteralElement(children[0] as Parameters<typeof F.buildLiteralElement>[0]);
+			return (coerceToLiteralElement as (child: unknown) => unknown)(children[0]);
 		case 'raw_string_literal':
-			return F.buildRawStringLiteral(children[0] as Parameters<typeof F.buildRawStringLiteral>[0]);
+			return (coerceToRawStringLiteral as (child: unknown) => unknown)(children[0]);
 		case 'interpreted_string_literal':
 			return (coerceToInterpretedStringLiteral as (...args: readonly unknown[]) => unknown)(...items);
 		case 'import_specs':
@@ -1033,15 +1033,15 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'const_declaration_arm':
 			return (coerceToConstDeclarationArm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_declaration_arm':
-			return F.buildTypeDeclarationArm(children[0] as Parameters<typeof F.buildTypeDeclarationArm>[0]);
+			return (coerceToTypeDeclarationArm as (child: unknown) => unknown)(children[0]);
 		case 'field_declaration_arm':
-			return F.buildFieldDeclarationArm(children[0] as Parameters<typeof F.buildFieldDeclarationArm>[0]);
+			return (coerceToFieldDeclarationArm as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_bidirectional':
-			return F.buildChannelTypeBidirectional(children[0] as Parameters<typeof F.buildChannelTypeBidirectional>[0]);
+			return (coerceToChannelTypeBidirectional as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_send_only':
-			return F.buildChannelTypeSendOnly(children[0] as Parameters<typeof F.buildChannelTypeSendOnly>[0]);
+			return (coerceToChannelTypeSendOnly as (child: unknown) => unknown)(children[0]);
 		case 'channel_type_receive_only':
-			return F.buildChannelTypeReceiveOnly(children[0] as Parameters<typeof F.buildChannelTypeReceiveOnly>[0]);
+			return (coerceToChannelTypeReceiveOnly as (child: unknown) => unknown)(children[0]);
 		case 'type_constraint':
 			return (coerceToTypeConstraint as (...args: readonly unknown[]) => unknown)(...items);
 		default:

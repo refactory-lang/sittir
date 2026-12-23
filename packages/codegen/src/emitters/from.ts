@@ -1753,6 +1753,8 @@ function emitWrapWithChildrenTable(
 			lines.push(
 				`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (...args: readonly unknown[]) => unknown)(...items);`
 			);
+		} else if (e.fromFunctionName !== undefined) {
+			lines.push(`    case ${asciiJson(e.kind)}: return (${e.fromFunctionName} as (child: unknown) => unknown)(children[0]);`);
 		} else if (e.forwardsFinalSeat) {
 			lines.push(`    case ${asciiJson(e.kind)}: return (F.${e.factoryName} as (child: unknown) => unknown)(children[0]);`);
 		} else {

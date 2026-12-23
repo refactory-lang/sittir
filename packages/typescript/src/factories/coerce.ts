@@ -1345,39 +1345,39 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'namespace_export':
-			return F.buildNamespaceExport(children[0] as Parameters<typeof F.buildNamespaceExport>[0]);
+			return (coerceToNamespaceExport as (child: unknown) => unknown)(children[0]);
 		case 'export_clause':
-			return F.buildExportClause(children[0] as Parameters<typeof F.buildExportClause>[0]);
+			return (coerceToExportClause as (child: unknown) => unknown)(children[0]);
 		case 'import_clause':
-			return F.buildImportClause(children[0] as Parameters<typeof F.buildImportClause>[0]);
+			return (coerceToImportClause as (child: unknown) => unknown)(children[0]);
 		case 'namespace_import':
-			return F.buildNamespaceImport(children[0] as Parameters<typeof F.buildNamespaceImport>[0]);
+			return (coerceToNamespaceImport as (child: unknown) => unknown)(children[0]);
 		case 'named_imports':
-			return F.buildNamedImports(children[0] as Parameters<typeof F.buildNamedImports>[0]);
+			return (coerceToNamedImports as (child: unknown) => unknown)(children[0]);
 		case 'expression_statement':
-			return F.buildExpressionStatement(children[0] as Parameters<typeof F.buildExpressionStatement>[0]);
+			return (coerceToExpressionStatement as (child: unknown) => unknown)(children[0]);
 		case 'variable_declaration':
 			return (coerceToVariableDeclaration as (...args: readonly unknown[]) => unknown)(...items);
 		case 'statement_block':
 			return (coerceToStatementBlock as (...args: readonly unknown[]) => unknown)(...items);
 		case 'else_clause':
-			return F.buildElseClause(children[0] as Parameters<typeof F.buildElseClause>[0]);
+			return (coerceToElseClause as (child: unknown) => unknown)(children[0]);
 		case 'break_statement':
-			return F.buildBreakStatement(children[0] as Parameters<typeof F.buildBreakStatement>[0]);
+			return (coerceToBreakStatement as (child: unknown) => unknown)(children[0]);
 		case 'continue_statement':
-			return F.buildContinueStatement(children[0] as Parameters<typeof F.buildContinueStatement>[0]);
+			return (coerceToContinueStatement as (child: unknown) => unknown)(children[0]);
 		case 'return_statement':
-			return F.buildReturnStatement(children[0] as Parameters<typeof F.buildReturnStatement>[0]);
+			return (coerceToReturnStatement as (child: unknown) => unknown)(children[0]);
 		case 'throw_statement':
-			return F.buildThrowStatement(children[0] as Parameters<typeof F.buildThrowStatement>[0]);
+			return (coerceToThrowStatement as (child: unknown) => unknown)(children[0]);
 		case 'switch_body':
 			return (coerceToSwitchBody as (...args: readonly unknown[]) => unknown)(...items);
 		case 'switch_default':
 			return (coerceToSwitchDefault as (...args: readonly unknown[]) => unknown)(...items);
 		case 'finally_clause':
-			return F.buildFinallyClause(children[0] as Parameters<typeof F.buildFinallyClause>[0]);
+			return (coerceToFinallyClause as (child: unknown) => unknown)(children[0]);
 		case 'yield_expression':
-			return F.buildYieldExpression(children[0] as Parameters<typeof F.buildYieldExpression>[0]);
+			return (coerceToYieldExpression as (child: unknown) => unknown)(children[0]);
 		case 'object':
 			return (coerceToObject as (...args: readonly unknown[]) => unknown)(...items);
 		case 'object_pattern':
@@ -1387,97 +1387,95 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'array_pattern':
 			return (coerceToArrayPattern as (...args: readonly unknown[]) => unknown)(...items);
 		case 'class_heritage':
-			return F.buildClassHeritage(children[0] as Parameters<typeof F.buildClassHeritage>[0]);
+			return (coerceToClassHeritage as (child: unknown) => unknown)(children[0]);
 		case 'await_expression':
-			return F.buildAwaitExpression(children[0] as Parameters<typeof F.buildAwaitExpression>[0]);
+			return (coerceToAwaitExpression as (child: unknown) => unknown)(children[0]);
 		case '_lhs_expression':
-			return F.buildLhsExpression(children[0] as Parameters<typeof F.buildLhsExpression>[0]);
+			return (coerceToLhsExpression as (child: unknown) => unknown)(children[0]);
 		case 'spread_element':
-			return F.buildSpreadElement(children[0] as Parameters<typeof F.buildSpreadElement>[0]);
+			return (coerceToSpreadElement as (child: unknown) => unknown)(children[0]);
 		case 'sequence_expression':
 			return (coerceToSequenceExpression as (...args: readonly unknown[]) => unknown)(...items);
 		case 'template_string':
 			return (coerceToTemplateString as (...args: readonly unknown[]) => unknown)(...items);
 		case 'template_substitution':
-			return F.buildTemplateSubstitution(children[0] as Parameters<typeof F.buildTemplateSubstitution>[0]);
+			return (coerceToTemplateSubstitution as (child: unknown) => unknown)(children[0]);
 		case 'arguments':
 			return (coerceToArguments as (...args: readonly unknown[]) => unknown)(...items);
 		case 'decorator':
-			return F.buildDecorator(children[0] as Parameters<typeof F.buildDecorator>[0]);
+			return (coerceToDecorator as (child: unknown) => unknown)(children[0]);
 		case 'class_body':
 			return (coerceToClassBody as (...args: readonly unknown[]) => unknown)(...items);
 		case 'formal_parameters':
-			return F.buildFormalParameters(children[0] as Parameters<typeof F.buildFormalParameters>[0]);
+			return (coerceToFormalParameters as (child: unknown) => unknown)(children[0]);
 		case 'class_static_block':
-			return F.buildClassStaticBlock(children[0] as Parameters<typeof F.buildClassStaticBlock>[0]);
+			return (coerceToClassStaticBlock as (child: unknown) => unknown)(children[0]);
 		case 'rest_pattern':
-			return F.buildRestPattern(children[0] as Parameters<typeof F.buildRestPattern>[0]);
+			return (coerceToRestPattern as (child: unknown) => unknown)(children[0]);
 		case 'computed_property_name':
-			return F.buildComputedPropertyName(children[0] as Parameters<typeof F.buildComputedPropertyName>[0]);
+			return (coerceToComputedPropertyName as (child: unknown) => unknown)(children[0]);
 		case 'non_null_expression':
-			return F.buildNonNullExpression(children[0] as Parameters<typeof F.buildNonNullExpression>[0]);
+			return (coerceToNonNullExpression as (child: unknown) => unknown)(children[0]);
 		case 'decorator_parenthesized_expression':
-			return F.buildDecoratorParenthesizedExpression(
-				children[0] as Parameters<typeof F.buildDecoratorParenthesizedExpression>[0]
-			);
+			return (coerceToDecoratorParenthesizedExpression as (child: unknown) => unknown)(children[0]);
 		case 'extends_clause':
 			return (coerceToExtendsClause as (...args: readonly unknown[]) => unknown)(...items);
 		case 'implements_clause':
 			return (coerceToImplementsClause as (...args: readonly unknown[]) => unknown)(...items);
 		case 'ambient_declaration':
-			return F.buildAmbientDeclaration(children[0] as Parameters<typeof F.buildAmbientDeclaration>[0]);
+			return (coerceToAmbientDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'extends_type_clause':
 			return (coerceToExtendsTypeClause as (...args: readonly unknown[]) => unknown)(...items);
 		case 'enum_body':
-			return F.buildEnumBody(children[0] as Parameters<typeof F.buildEnumBody>[0]);
+			return (coerceToEnumBody as (child: unknown) => unknown)(children[0]);
 		case 'omitting_type_annotation':
-			return F.buildOmittingTypeAnnotation(children[0] as Parameters<typeof F.buildOmittingTypeAnnotation>[0]);
+			return (coerceToOmittingTypeAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'adding_type_annotation':
-			return F.buildAddingTypeAnnotation(children[0] as Parameters<typeof F.buildAddingTypeAnnotation>[0]);
+			return (coerceToAddingTypeAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'opting_type_annotation':
-			return F.buildOptingTypeAnnotation(children[0] as Parameters<typeof F.buildOptingTypeAnnotation>[0]);
+			return (coerceToOptingTypeAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'type_annotation':
-			return F.buildTypeAnnotation(children[0] as Parameters<typeof F.buildTypeAnnotation>[0]);
+			return (coerceToTypeAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'asserts':
-			return F.buildAsserts(children[0] as Parameters<typeof F.buildAsserts>[0]);
+			return (coerceToAsserts as (child: unknown) => unknown)(children[0]);
 		case 'asserts_annotation':
-			return F.buildAssertsAnnotation(children[0] as Parameters<typeof F.buildAssertsAnnotation>[0]);
+			return (coerceToAssertsAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'optional_type':
-			return F.buildOptionalType(children[0] as Parameters<typeof F.buildOptionalType>[0]);
+			return (coerceToOptionalType as (child: unknown) => unknown)(children[0]);
 		case 'rest_type':
-			return F.buildRestType(children[0] as Parameters<typeof F.buildRestType>[0]);
+			return (coerceToRestType as (child: unknown) => unknown)(children[0]);
 		case 'template_type':
-			return F.buildTemplateType(children[0] as Parameters<typeof F.buildTemplateType>[0]);
+			return (coerceToTemplateType as (child: unknown) => unknown)(children[0]);
 		case 'template_literal_type':
 			return (coerceToTemplateLiteralType as (...args: readonly unknown[]) => unknown)(...items);
 		case 'type_predicate_annotation':
-			return F.buildTypePredicateAnnotation(children[0] as Parameters<typeof F.buildTypePredicateAnnotation>[0]);
+			return (coerceToTypePredicateAnnotation as (child: unknown) => unknown)(children[0]);
 		case 'type_query_call_expression':
-			return F.buildTypeQueryCallExpression(children[0] as Parameters<typeof F.buildTypeQueryCallExpression>[0]);
+			return (coerceToTypeQueryCallExpression as (child: unknown) => unknown)(children[0]);
 		case 'type_query':
-			return F.buildTypeQuery(children[0] as Parameters<typeof F.buildTypeQuery>[0]);
+			return (coerceToTypeQuery as (child: unknown) => unknown)(children[0]);
 		case 'index_type_query':
-			return F.buildIndexTypeQuery(children[0] as Parameters<typeof F.buildIndexTypeQuery>[0]);
+			return (coerceToIndexTypeQuery as (child: unknown) => unknown)(children[0]);
 		case 'literal_type':
-			return F.buildLiteralType(children[0] as Parameters<typeof F.buildLiteralType>[0]);
+			return (coerceToLiteralType as (child: unknown) => unknown)(children[0]);
 		case 'flow_maybe_type':
-			return F.buildFlowMaybeType(children[0] as Parameters<typeof F.buildFlowMaybeType>[0]);
+			return (coerceToFlowMaybeType as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_type':
-			return F.buildParenthesizedType(children[0] as Parameters<typeof F.buildParenthesizedType>[0]);
+			return (coerceToParenthesizedType as (child: unknown) => unknown)(children[0]);
 		case 'type_arguments':
-			return F.buildTypeArguments(children[0] as Parameters<typeof F.buildTypeArguments>[0]);
+			return (coerceToTypeArguments as (child: unknown) => unknown)(children[0]);
 		case 'type_parameters':
-			return F.buildTypeParameters(children[0] as Parameters<typeof F.buildTypeParameters>[0]);
+			return (coerceToTypeParameters as (child: unknown) => unknown)(children[0]);
 		case 'default_type':
-			return F.buildDefaultType(children[0] as Parameters<typeof F.buildDefaultType>[0]);
+			return (coerceToDefaultType as (child: unknown) => unknown)(children[0]);
 		case 'constraint':
-			return F.buildConstraint(children[0] as Parameters<typeof F.buildConstraint>[0]);
+			return (coerceToConstraint as (child: unknown) => unknown)(children[0]);
 		case 'array_type':
-			return F.buildArrayType(children[0] as Parameters<typeof F.buildArrayType>[0]);
+			return (coerceToArrayType as (child: unknown) => unknown)(children[0]);
 		case 'tuple_type':
-			return F.buildTupleType(children[0] as Parameters<typeof F.buildTupleType>[0]);
+			return (coerceToTupleType as (child: unknown) => unknown)(children[0]);
 		case 'readonly_type':
-			return F.buildReadonlyType(children[0] as Parameters<typeof F.buildReadonlyType>[0]);
+			return (coerceToReadonlyType as (child: unknown) => unknown)(children[0]);
 		case 'export_specifiers':
 			return (coerceToExportSpecifiers as (...args: readonly unknown[]) => unknown)(...items);
 		case 'import_specifiers':
@@ -1485,7 +1483,7 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'formal_parameters_elements':
 			return (coerceToFormalParametersElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'enum_body_element_name':
-			return F.buildEnumBodyElementName(children[0] as Parameters<typeof F.buildEnumBodyElementName>[0]);
+			return (coerceToEnumBodyElementName as (child: unknown) => unknown)(children[0]);
 		case 'enum_body_elements':
 			return (coerceToEnumBodyElements as (...args: readonly unknown[]) => unknown)(...items);
 		case 'types':
@@ -1495,61 +1493,47 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'tuple_type_members':
 			return (coerceToTupleTypeMembers as (...args: readonly unknown[]) => unknown)(...items);
 		case 'import_clause_group':
-			return F.buildImportClauseGroup(children[0] as Parameters<typeof F.buildImportClauseGroup>[0]);
+			return (coerceToImportClauseGroup as (child: unknown) => unknown)(children[0]);
 		case 'for_binding':
-			return F.buildForBinding(children[0] as Parameters<typeof F.buildForBinding>[0]);
+			return (coerceToForBinding as (child: unknown) => unknown)(children[0]);
 		case 'object_type_content':
 			return (coerceToObjectTypeContent as (...args: readonly unknown[]) => unknown)(...items);
 		case 'literal_type_negative_number':
-			return F.buildLiteralTypeNegativeNumber(children[0] as Parameters<typeof F.buildLiteralTypeNegativeNumber>[0]);
+			return (coerceToLiteralTypeNegativeNumber as (child: unknown) => unknown)(children[0]);
 		case 'class_body_member_method_sig':
-			return F.buildClassBodyMemberMethodSig(children[0] as Parameters<typeof F.buildClassBodyMemberMethodSig>[0]);
+			return (coerceToClassBodyMemberMethodSig as (child: unknown) => unknown)(children[0]);
 		case 'class_body_member_declaration':
-			return F.buildClassBodyMemberDeclaration(children[0] as Parameters<typeof F.buildClassBodyMemberDeclaration>[0]);
+			return (coerceToClassBodyMemberDeclaration as (child: unknown) => unknown)(children[0]);
 		case 'ambient_declaration_global':
-			return F.buildAmbientDeclarationGlobal(children[0] as Parameters<typeof F.buildAmbientDeclarationGlobal>[0]);
+			return (coerceToAmbientDeclarationGlobal as (child: unknown) => unknown)(children[0]);
 		case 'yield_expression_delegate':
-			return F.buildYieldExpressionDelegate(children[0] as Parameters<typeof F.buildYieldExpressionDelegate>[0]);
+			return (coerceToYieldExpressionDelegate as (child: unknown) => unknown)(children[0]);
 		case 'parenthesized_expression_sequence':
-			return F.buildParenthesizedExpressionSequence(
-				children[0] as Parameters<typeof F.buildParenthesizedExpressionSequence>[0]
-			);
+			return (coerceToParenthesizedExpressionSequence as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_equals_export':
-			return F.buildExportStatementEqualsExport(
-				children[0] as Parameters<typeof F.buildExportStatementEqualsExport>[0]
-			);
+			return (coerceToExportStatementEqualsExport as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_namespace_export':
-			return F.buildExportStatementNamespaceExport(
-				children[0] as Parameters<typeof F.buildExportStatementNamespaceExport>[0]
-			);
+			return (coerceToExportStatementNamespaceExport as (child: unknown) => unknown)(children[0]);
 		case 'string_double':
 			return (coerceToStringDouble as (...args: readonly unknown[]) => unknown)(...items);
 		case 'string_single':
 			return (coerceToStringSingle as (...args: readonly unknown[]) => unknown)(...items);
 		case 'arrow_function_parameter':
-			return F.buildArrowFunctionParameter(children[0] as Parameters<typeof F.buildArrowFunctionParameter>[0]);
+			return (coerceToArrowFunctionParameter as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_default_from_star_from':
-			return F.buildExportStatementDefaultFromStarFrom(
-				children[0] as Parameters<typeof F.buildExportStatementDefaultFromStarFrom>[0]
-			);
+			return (coerceToExportStatementDefaultFromStarFrom as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_default_declaration_default_kw':
-			return F.buildExportStatementDefaultDeclarationDefaultKw(
-				children[0] as Parameters<typeof F.buildExportStatementDefaultDeclarationDefaultKw>[0]
-			);
+			return (coerceToExportStatementDefaultDeclarationDefaultKw as (child: unknown) => unknown)(children[0]);
 		case 'export_statement_default_declaration_default_kw_value':
-			return F.buildExportStatementDefaultDeclarationDefaultKwValue(
-				children[0] as Parameters<typeof F.buildExportStatementDefaultDeclarationDefaultKwValue>[0]
-			);
+			return (coerceToExportStatementDefaultDeclarationDefaultKwValue as (child: unknown) => unknown)(children[0]);
 		case 'for_declaration_var_kind':
-			return F.buildForDeclarationVarKind(children[0] as Parameters<typeof F.buildForDeclarationVarKind>[0]);
+			return (coerceToForDeclarationVarKind as (child: unknown) => unknown)(children[0]);
 		case 'for_initializer_var_kind':
 			return (coerceToForInitializerVarKind as (...args: readonly unknown[]) => unknown)(...items);
 		case 'setter_parameters':
-			return F.buildSetterParameters(children[0] as Parameters<typeof F.buildSetterParameters>[0]);
+			return (coerceToSetterParameters as (child: unknown) => unknown)(children[0]);
 		case 'formal_parameters_elements_receiver_group':
-			return F.buildFormalParametersElementsReceiverGroup(
-				children[0] as Parameters<typeof F.buildFormalParametersElementsReceiverGroup>[0]
-			);
+			return (coerceToFormalParametersElementsReceiverGroup as (child: unknown) => unknown)(children[0]);
 		default:
 			return undefined;
 	}

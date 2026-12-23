@@ -106,7 +106,7 @@ import { classifyFactoryEmission, classifyFactoryShape, classifyFromEmission, cl
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareContentSlot, bareTextTables, defaultArmKindOf, isAffixedLeaf } from '../compiler/model/bare-text.ts';
-import { slotResolverKinds } from '../compiler/model/from.ts';
+import { bareNodeKindsOf, slotResolverKinds } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -790,6 +790,25 @@ export function defaultArrayKind(slot: AssembledNonterminal, nodeMap: NodeMap, k
 	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries) || fromBareInput(node, nodeMap) === null) return undefined;
 	const target = storageNodeOf(constructorHolderOf(slot, node, nodeMap).kind);
 	return target instanceof AssembledList || (isSlotBearingCompound(target) && target.slots.some(isMultiple)) ? node : undefined;
+}
+
+export function soleWrappedKindOf(
+	slot: AssembledNonterminal,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[]
+): { readonly holder: AssembledNonterminal; readonly slots: readonly AssembledNonterminal[]; readonly list: AssembledNonterminal | undefined } | undefined {
+	const kinds = isMultiple(slot) ? [] : slotKindNames(slot);
+	const kind = kinds.length === 1 ? kinds[0]! : undefined;
+	const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
+	if (kind === undefined || node === undefined || !isWrapChildrenKind(kind, node, nodeMap, kindEntries)) return undefined;
+	const { holder, kind: target } = constructorHolderOf(slot, node, nodeMap);
+	const storage = storageNodeOf(target);
+	return isSlotBearingCompound(storage) ? { holder, slots: storage.slots, list: storage.slots.find((held) => isMultiple(held)) } : undefined;
+}
+
+export function bareNodeKindsAt(owner: string, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] | undefined {
+	const content = wrapperChainFor(nodeMap, owner, slot.name)?.slots.at(-1) ?? slot;
+	return bareNodeKindsOf(soleWrappedKindOf(content, nodeMap, kindEntries)?.list ?? content, nodeMap);
 }
 
 export function emptyArrayIsAbsent(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): boolean {

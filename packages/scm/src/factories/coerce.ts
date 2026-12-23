@@ -447,17 +447,17 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 		case 'program':
 			return (coerceToProgram as (...args: readonly unknown[]) => unknown)(...items);
 		case 'capture':
-			return F.buildCapture(children[0] as Parameters<typeof F.buildCapture>[0]);
+			return (coerceToCapture as (child: unknown) => unknown)(children[0]);
 		case 'string':
-			return F.buildString(children[0] as Parameters<typeof F.buildString>[0]);
+			return (coerceToString as (child: unknown) => unknown)(children[0]);
 		case 'immediate_string':
-			return F.buildImmediateString(children[0] as Parameters<typeof F.buildImmediateString>[0]);
+			return (coerceToImmediateString as (child: unknown) => unknown)(children[0]);
 		case 'string_content':
 			return (coerceToStringContent as (...args: readonly unknown[]) => unknown)(...items);
 		case 'parameters':
 			return (coerceToParameters as (...args: readonly unknown[]) => unknown)(...items);
 		case 'negated_field':
-			return F.buildNegatedField(children[0] as Parameters<typeof F.buildNegatedField>[0]);
+			return (coerceToNegatedField as (child: unknown) => unknown)(children[0]);
 		default:
 			return undefined;
 	}

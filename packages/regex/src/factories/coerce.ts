@@ -540,31 +540,29 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 	const items = children.length === 1 && isNodeValue(children[0]) ? children : [children];
 	switch (kind) {
 		case 'pattern':
-			return F.buildPattern(children[0] as Parameters<typeof F.buildPattern>[0]);
+			return (coerceToPattern as (child: unknown) => unknown)(children[0]);
 		case 'alternation':
 			return (coerceToAlternation as (...args: readonly unknown[]) => unknown)(...items);
 		case 'term':
 			return (coerceToTerm as (...args: readonly unknown[]) => unknown)(...items);
 		case 'lookaround_assertion':
-			return F.buildLookaroundAssertion(children[0] as Parameters<typeof F.buildLookaroundAssertion>[0]);
+			return (coerceToLookaroundAssertion as (child: unknown) => unknown)(children[0]);
 		case 'posix_character_class':
-			return F.buildPosixCharacterClass(children[0] as Parameters<typeof F.buildPosixCharacterClass>[0]);
+			return (coerceToPosixCharacterClass as (child: unknown) => unknown)(children[0]);
 		case 'anonymous_capturing_group':
-			return F.buildAnonymousCapturingGroup(children[0] as Parameters<typeof F.buildAnonymousCapturingGroup>[0]);
+			return (coerceToAnonymousCapturingGroup as (child: unknown) => unknown)(children[0]);
 		case 'non_capturing_group':
-			return F.buildNonCapturingGroup(children[0] as Parameters<typeof F.buildNonCapturingGroup>[0]);
+			return (coerceToNonCapturingGroup as (child: unknown) => unknown)(children[0]);
 		case 'backreference_escape':
-			return F.buildBackreferenceEscape(children[0] as Parameters<typeof F.buildBackreferenceEscape>[0]);
+			return (coerceToBackreferenceEscape as (child: unknown) => unknown)(children[0]);
 		case 'named_group_backreference':
-			return F.buildNamedGroupBackreference(children[0] as Parameters<typeof F.buildNamedGroupBackreference>[0]);
+			return (coerceToNamedGroupBackreference as (child: unknown) => unknown)(children[0]);
 		case 'character_class_escape':
-			return F.buildCharacterClassEscape(children[0] as Parameters<typeof F.buildCharacterClassEscape>[0]);
+			return (coerceToCharacterClassEscape as (child: unknown) => unknown)(children[0]);
 		case 'count_quantifier_group':
-			return F.buildCountQuantifierGroup(children[0] as Parameters<typeof F.buildCountQuantifierGroup>[0]);
+			return (coerceToCountQuantifierGroup as (child: unknown) => unknown)(children[0]);
 		case 'unicode_property_value_expression_group':
-			return F.buildUnicodePropertyValueExpressionGroup(
-				children[0] as Parameters<typeof F.buildUnicodePropertyValueExpressionGroup>[0]
-			);
+			return (coerceToUnicodePropertyValueExpressionGroup as (child: unknown) => unknown)(children[0]);
 		default:
 			return undefined;
 	}

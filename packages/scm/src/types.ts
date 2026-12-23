@@ -2,6 +2,7 @@
 import type {
 	ConfigOf,
 	LooseValue,
+	BareNodesAt,
 	NodeNs,
 	KeywordNs,
 	LayoutNs,
@@ -480,6 +481,9 @@ export interface Program {
 	readonly __slotNames__?: {
 		readonly _definitions: 'definitions';
 	};
+	readonly __bareNodes__?: {
+		readonly definitions: never;
+	};
 	readonly __slotHints__?: {
 		readonly definitions: SlotHint<T.Definition[], false, true>;
 	};
@@ -525,6 +529,9 @@ export interface String {
 	readonly __looseHints__?: {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
+	readonly __bareNodes__?: {
+		readonly string_content: never;
+	};
 	readonly __slotHints__?: {
 		readonly stringContent: SlotHint<
 			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.String['stringContent']>,
@@ -552,6 +559,9 @@ export interface ImmediateString {
 	readonly __looseHints__?: {
 		readonly string_content?: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
+	readonly __bareNodes__?: {
+		readonly string_content: never;
+	};
 	readonly __slotHints__?: {
 		readonly stringContent: SlotHint<
 			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.ImmediateString['stringContent']>,
@@ -570,6 +580,9 @@ export interface StringContent {
 	readonly __slotNames__?: {
 		readonly _content: 'contents';
 	};
+	readonly __bareNodes__?: {
+		readonly content: never;
+	};
 	readonly __slotHints__?: {
 		readonly contents: SlotHint<NonEmptyArray<T.StringContentText | T.EscapeSequence>, false, true>;
 	};
@@ -581,6 +594,9 @@ export interface Parameters {
 	readonly _elements: NonEmptyArray<Capture | String | Identifier>;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
+	};
+	readonly __bareNodes__?: {
+		readonly elements: _N0;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonEmptyArray<T.Capture | T.String | T.Identifier>, false, true>;
@@ -608,6 +624,10 @@ export interface List {
 		readonly _definitions: 'definitions';
 		readonly _elements: 'elements';
 	};
+	readonly __bareNodes__?: {
+		readonly definitions: never;
+		readonly elements: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly definitions: SlotHint<NonEmptyArray<T.Definition>, false, true>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
@@ -624,6 +644,9 @@ export interface Grouping {
 		readonly _grouping_group: 'groupingGroups';
 		readonly _elements: 'elements';
 	};
+	readonly __bareNodes__?: {
+		readonly elements: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly groupingGroups: SlotHint<NonEmptyArray<T.GroupingGroup>, false, true, T.GroupingGroup.Config>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
@@ -639,6 +662,10 @@ export interface MissingNode {
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _elements: 'elements';
+	};
+	readonly __bareNodes__?: {
+		readonly name: _N2;
+		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier | T.String, true>;
@@ -662,6 +689,10 @@ export interface AnonymousNode {
 	readonly __looseHints__?: {
 		readonly name: NonEmptyArray<StringContentText | EscapeSequence>;
 	};
+	readonly __bareNodes__?: {
+		readonly name: never;
+		readonly elements: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.AnonymousNode.Config>['name']>;
 		readonly elements: SlotHint<T.ListElement[], true, true>;
@@ -677,6 +708,9 @@ export interface FieldDefinition {
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _definition: 'definition';
+	};
+	readonly __bareNodes__?: {
+		readonly definition: never;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -721,6 +755,9 @@ export interface Predicate {
 	readonly __looseHints__?: {
 		readonly parameters?: NonEmptyArray<Capture | String | Identifier>;
 	};
+	readonly __bareNodes__?: {
+		readonly parameters: _N0;
+	};
 	readonly __slotHints__?: {
 		readonly prefix: SlotHint<NonNullable<T.Predicate.Config>['prefix']>;
 		readonly name: SlotHint<T.ImmediateIdentifier>;
@@ -763,6 +800,10 @@ export interface GroupExpressionArm {
 		readonly _left: 'left';
 		readonly _right: 'right';
 	};
+	readonly __bareNodes__?: {
+		readonly left: never;
+		readonly right: never;
+	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.Definition | T.GroupExpressionArm>;
 		readonly right: SlotHint<T.Definition | T.GroupExpressionArm>;
@@ -778,6 +819,10 @@ export interface NamedNodeExpressionArm {
 	readonly __slotNames__?: {
 		readonly _left: 'left';
 		readonly _right: 'right';
+	};
+	readonly __bareNodes__?: {
+		readonly left: _N3;
+		readonly right: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly left: SlotHint<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>;
@@ -797,6 +842,9 @@ export interface GroupingGroup {
 	};
 	readonly __inputHints__?: {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
+	};
+	readonly __bareNodes__?: {
+		readonly group_expression: never;
 	};
 	readonly __slotHints__?: {
 		readonly groupExpression: SlotHint<T.Definition | T.GroupExpressionArm>;
@@ -818,6 +866,10 @@ export interface NamedNodePlain {
 	};
 	readonly __inputHints__?: {
 		readonly name: KindEnum<'_', TSKindId.Underscore> | Identifier;
+	};
+	readonly __bareNodes__?: {
+		readonly named_node_group: never;
+		readonly elements: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.NamedNodePlain.Config>['name']>;
@@ -841,6 +893,11 @@ export interface NamedNodeSupertyped {
 		readonly _named_node_group: 'namedNodeGroup';
 		readonly _elements: 'elements';
 	};
+	readonly __bareNodes__?: {
+		readonly name: _N2;
+		readonly named_node_group: never;
+		readonly elements: _N1;
+	};
 	readonly __slotHints__?: {
 		readonly supertype: SlotHint<T.Identifier>;
 		readonly name: SlotHint<T.ImmediateIdentifier | T.ImmediateString>;
@@ -863,6 +920,9 @@ export interface NamedNodeGroupChildren {
 	};
 	readonly __inputHints__?: {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
+	};
+	readonly __bareNodes__?: {
+		readonly named_node_expressions: _N3;
 	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupChildren.Config>['anchor'], true>;
@@ -890,6 +950,10 @@ export interface NamedNodeGroupAnchoredLast {
 	readonly __inputHints__?: {
 		readonly anchor?: BaseBooleanKeyword<'.'>;
 	};
+	readonly __bareNodes__?: {
+		readonly named_node_expressions: _N3;
+		readonly last: _N3;
+	};
 	readonly __slotHints__?: {
 		readonly anchor: SlotHint<NonNullable<T.NamedNodeGroupAnchoredLast.Config>['anchor'], true>;
 		readonly namedNodeExpressions: SlotHint<
@@ -905,6 +969,10 @@ export interface NamedNodeGroupAnchoredLast {
 	readonly last: () => Definition | NegatedField | NamedNodeExpressionArm;
 }
 
+type _N0 = TSKindId.ImmediateIdentifier | TSKindId.StringContent;
+type _N1 = TSKindId.ImmediateIdentifier;
+type _N2 = TSKindId.StringContent;
+type _N3 = TSKindId.Identifier;
 // Leaf node types
 export type Quantifier = TSKindId.Star | TSKindId.Plus | TSKindId.Qmark;
 
@@ -2058,10 +2126,26 @@ export namespace Program {
 	export type LooseArgs =
 		| [
 				...children:
-					| LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]
+					| LooseValue<
+							T.Definition,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.Program, 'definitions'>
+					  >[]
 					| [Admit<T.Program> | T.Program.LooseConfig]
 		  ]
-		| [children: ListItems<LooseValue<T.Definition, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>[]>];
+		| [
+				children: ListItems<
+					LooseValue<
+						T.Definition,
+						T.LeafScalarMap,
+						T.LeafStringMap,
+						T.NamespaceMap,
+						BareNodesAt<T.Program, 'definitions'>
+					>[]
+				>
+		  ];
 	export type Kind = TSKindId.Program;
 }
 
@@ -2192,14 +2276,26 @@ export namespace StringContent {
 		| [
 				...children:
 					| NonEmptyArgs<
-							LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+							LooseValue<
+								T.StringContentText | T.EscapeSequence,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.StringContent, 'content'>
+							>
 					  >
 					| [Admit<T.StringContent> | T.StringContent.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
 					NonEmptyArgs<
-						LooseValue<T.StringContentText | T.EscapeSequence, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						LooseValue<
+							T.StringContentText | T.EscapeSequence,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.StringContent, 'content'>
+						>
 					>
 				>
 		  ];
@@ -2240,14 +2336,26 @@ export namespace Parameters {
 		| [
 				...children:
 					| NonEmptyArgs<
-							LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+							LooseValue<
+								T.Capture | T.String | T.Identifier,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								BareNodesAt<T.Parameters, 'elements'>
+							>
 					  >
 					| [Admit<T.Parameters> | T.Parameters.LooseConfig]
 		  ]
 		| [
 				children: ListItems<
 					NonEmptyArgs<
-						LooseValue<T.Capture | T.String | T.Identifier, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						LooseValue<
+							T.Capture | T.String | T.Identifier,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							BareNodesAt<T.Parameters, 'elements'>
+						>
 					>
 				>
 		  ];
