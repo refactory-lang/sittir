@@ -85,7 +85,7 @@ describe('deriveVocabulary', () => {
 	it('reads a minted text kind as the token text it replaced', () => {
 		const format = d.slots.get('expression.interpolation.format');
 		const kinds = [...(format?.values() ?? [])].flatMap((slot) => [...slot.kinds]);
-		expect(kinds).toContain('text:[^{}\\n]+');
+		expect(kinds).toContain('text:[^{}]+');
 		expect(d.unmapped.has('<python:format_specifier_text>')).toBe(false);
 	});
 	it('claims every namespace the spec names and derives no inclusion cycle', () => {
