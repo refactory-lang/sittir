@@ -46250,13 +46250,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file elements: (source_file_arm2 (package_clause (identifier)) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (identifier) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content)))) item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content))))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (qualified_type package: (identifier) name: (identifier)) body: (literal_value)))))) terminator: (source_file_text)) elements: (source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))) body: (literal_value)))))) terminator: (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int ;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n",
+    "expectedSourceOut": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int ;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -46421,7 +46421,7 @@
     "wrappedText": "const s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\n"
   },
   {
-    "expectedOutput": "const s2 = struct {\n  i int ;}{i: 5}\n\n",
+    "expectedOutput": "const s2 = struct {\n  i int;}{i: 5}\n\n",
     "grammar": "go",
     "input": {
       "$type": 236,
@@ -46517,13 +46517,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(source_file_arm1 (const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))))) terminator: (source_file_text))",
-    "expectedSourceOut": "const s2 = struct {\n  i int ;}{i: 5}\n\n",
+    "expectedSourceOut": "const s2 = struct {\n  i int;}{i: 5}\n\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file_arm1",
     "sourceIn": "const s2 = struct{i int;}{i: 5}\n\n",
     "wrappedOffset": 0,
-    "wrappedText": "const s2 = struct {\n  i int ;}{i: 5}\n\n"
+    "wrappedText": "const s2 = struct {\n  i int;}{i: 5}\n\n"
   },
   {
     "expectedOutput": "const s3 = time.Time{}\n\n",
@@ -46697,7 +46697,7 @@
     "wrappedText": "const s1 = Person{name: \"Frank\", Age: \"5 months\",}\n"
   },
   {
-    "expectedOutput": "const s2 = struct {\n  i int ;}{i: 5}",
+    "expectedOutput": "const s2 = struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "input": {
       "$type": 140,
@@ -46786,13 +46786,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(const_declaration (const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3))))))))))",
-    "expectedSourceOut": "const s2 = struct {\n  i int ;}{i: 5}",
+    "expectedSourceOut": "const s2 = struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_declaration",
     "sourceIn": "const s2 = struct{i int;}{i: 5}",
     "wrappedOffset": 0,
-    "wrappedText": "const s2 = struct {\n  i int ;}{i: 5}\n"
+    "wrappedText": "const s2 = struct {\n  i int;}{i: 5}\n"
   },
   {
     "expectedOutput": "const s3 = time.Time{}",
@@ -46956,7 +46956,7 @@
     "wrappedText": "const s1 = Person{name: \"Frank\", Age: \"5 months\",}\n"
   },
   {
-    "expectedOutput": "s2 = struct {\n  i int ;}{i: 5}",
+    "expectedOutput": "s2 = struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "input": {
       "$type": 141,
@@ -47042,13 +47042,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(const_spec name: (identifier) (const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))))",
-    "expectedSourceOut": "s2 = struct {\n  i int ;}{i: 5}",
+    "expectedSourceOut": "s2 = struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_spec",
     "sourceIn": "s2 = struct{i int;}{i: 5}",
     "wrappedOffset": 6,
-    "wrappedText": "const s2 = struct {\n  i int ;}{i: 5}\n"
+    "wrappedText": "const s2 = struct {\n  i int;}{i: 5}\n"
   },
   {
     "expectedOutput": "s3 = time.Time{}",
@@ -47200,7 +47200,7 @@
     "wrappedText": "const a = Person{name: \"Frank\", Age: \"5 months\",}\n"
   },
   {
-    "expectedOutput": "= struct {\n  i int ;}{i: 5}",
+    "expectedOutput": "= struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "input": {
       "$type": 254,
@@ -47277,13 +47277,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(const_spec_group value: (expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3))))))))",
-    "expectedSourceOut": "= struct {\n  i int ;}{i: 5}",
+    "expectedSourceOut": "= struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_spec_group",
     "sourceIn": "= struct{i int;}{i: 5}",
     "wrappedOffset": 8,
-    "wrappedText": "const a = struct {\n  i int ;}{i: 5}\n"
+    "wrappedText": "const a = struct {\n  i int;}{i: 5}\n"
   },
   {
     "expectedOutput": "= time.Time{}",
@@ -47423,7 +47423,7 @@
     "wrappedText": "a := Person{name: \"Frank\", Age: \"5 months\",}\n"
   },
   {
-    "expectedOutput": "struct {\n  i int ;}{i: 5}",
+    "expectedOutput": "struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "input": {
       "$type": 155,
@@ -47497,13 +47497,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_list expression: (composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3)))))))",
-    "expectedSourceOut": "struct {\n  i int ;}{i: 5}",
+    "expectedSourceOut": "struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_list",
     "sourceIn": "struct{i int;}{i: 5}",
     "wrappedOffset": 5,
-    "wrappedText": "a := struct {\n  i int ;}{i: 5}\n"
+    "wrappedText": "a := struct {\n  i int;}{i: 5}\n"
   },
   {
     "expectedOutput": "time.Time{}",
@@ -47635,7 +47635,7 @@
     "wrappedText": "a := Person{name: \"Frank\", Age: \"5 months\",}\n"
   },
   {
-    "expectedOutput": "struct {\n  i int ;}{i: 5}",
+    "expectedOutput": "struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "input": {
       "$type": 219,
@@ -47704,13 +47704,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(composite_literal type: (struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_arm3))))))",
-    "expectedSourceOut": "struct {\n  i int ;}{i: 5}",
+    "expectedSourceOut": "struct {\n  i int;}{i: 5}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "composite_literal",
     "sourceIn": "struct{i int;}{i: 5}",
     "wrappedOffset": 5,
-    "wrappedText": "a := struct {\n  i int ;}{i: 5}\n"
+    "wrappedText": "a := struct {\n  i int;}{i: 5}\n"
   },
   {
     "expectedOutput": "time.Time{}",
@@ -48344,7 +48344,7 @@
     "wrappedText": "import \"5 months\"\n"
   },
   {
-    "expectedOutput": "struct {\n  i int ;}",
+    "expectedOutput": "struct {\n  i int;}",
     "grammar": "go",
     "input": {
       "$type": 164,
@@ -48384,16 +48384,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(struct_type field_declaration_list: (field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm))))",
-    "expectedSourceOut": "struct {\n  i int ;}",
+    "expectedSourceOut": "struct {\n  i int;}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct{i int;}",
     "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {\n  i int ;}\n"
+    "wrappedText": "type s1 struct {\n  i int;}\n"
   },
   {
-    "expectedOutput": "{\n  i int ;}",
+    "expectedOutput": "{\n  i int;}",
     "grammar": "go",
     "input": {
       "$type": 166,
@@ -48430,16 +48430,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(field_declaration_list (field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm)))",
-    "expectedSourceOut": "{\n  i int ;}",
+    "expectedSourceOut": "{\n  i int;}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{i int;}",
     "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{\n  i int ;}\n"
+    "wrappedText": "type s1 struct{\n  i int;}\n"
   },
   {
-    "expectedOutput": "i int ;",
+    "expectedOutput": "i int;",
     "grammar": "go",
     "input": {
       "$type": 258,
@@ -48473,13 +48473,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(field_declaration_list_group (field_declarations item: (field_declaration name: (identifier) type: (identifier))) (import_spec_list_arm))",
-    "expectedSourceOut": "i int ;",
+    "expectedSourceOut": "i int;",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "field_declaration_list_group",
     "sourceIn": "i int;",
     "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{i int ;}\n"
+    "wrappedText": "type s1 struct{i int;}\n"
   },
   {
     "expectedOutput": "i int",

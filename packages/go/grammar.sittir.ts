@@ -33,7 +33,7 @@ export default grammar(enrich(base), wire({
 		pointer_type: { '"*"/after': preference('tight') },
 		unary_expression: { 'operator:/after': preference('tight') },
 		const_declaration_arm: { 'const_spec:/separator/kind': preference('source_file_text') },
-		field_declarations: { 'item:/separator/kind': preference('source_file_text') },
+		field_declarations: { 'item:/separator/kind': preference('source_file_text'), after: preference('tight') },
 		import_specs: { 'item:/separator/kind': preference('source_file_text') },
 		interface_elems: { 'item:/separator/kind': preference('source_file_text') },
 		special_argument_list_group: { 'trailing_comma:': preference('blank'), 'expression:/start': preference('tight') },

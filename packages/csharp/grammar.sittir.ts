@@ -54,7 +54,7 @@ export default grammar(enrich(base), wire({
 		if_statement: { '"("/before': preference('space'), '"else"/before': preference('newline') },
 		foreach_statement: { '"("/before': preference('space') },
 		while_statement: { '"("/before': preference('space') },
-		do_statement: { '"("/before': preference('space'), '"while"/before': preference('newline') },
+		do_statement: { '"("/before': preference('space') },
 		switch_statement: { '"("/before': preference('space') },
 		lock_statement: { '"("/before': preference('space') },
 		using_statement: { '"("/before': preference('space') },
