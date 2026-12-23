@@ -364,6 +364,25 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
 	void [none, unknown, surrounded];
 }
 
+export function aTupleGivenWhatIsNoItemIsNotSaidToBuildItsKind(unchecked: any): void {
+	const ir = py.build;
+	const tuple = ir.bareTuplePattern('a');
+	// @ts-expect-error a tuple doesn't hold a tuple
+	const first: T.BareTuplePattern.Bound = ir.bareTuplePattern(tuple, 'a');
+	// @ts-expect-error the same, after an item
+	const last: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', tuple);
+	// @ts-expect-error nor a config of one
+	const config: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', { $type: kinds.BareTuplePattern, elements: ['b'] });
+	// @ts-expect-error undefined is not an item
+	const absent: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', undefined);
+	// @ts-expect-error nor in an array
+	const listedAbsent: T.BareTuplePattern.Bound = ir.bareTuplePattern([undefined, 'a']);
+	const alone: T.BareTuplePattern.Bound = ir.bareTuplePattern(unchecked);
+	const beside: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked);
+	const listed: T.BareTuplePattern.Bound = ir.bareTuplePattern([unchecked]);
+	void [first, last, config, absent, listedAbsent, alone, beside, listed];
+}
+
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {
 	const { build: ir, kinds } = py;
 	const { RestPattern, MapRestPattern } = kinds;

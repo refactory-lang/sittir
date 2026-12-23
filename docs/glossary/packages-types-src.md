@@ -1048,6 +1048,10 @@ A slot whose read is a list goes to `FoldList`, any other to `FoldValue`. Some n
 
 What a list slot reads from the value given for it. A tuple keeps its length and each item's own read, taken apart by first and rest because a mapped type over a tuple that carries a marker is no longer a tuple. An array with no items reads as `undefined` where it leaves the slot absent, and as an empty list elsewhere, which a slot that needs an item doesn't take. An array of unknown length may be either (`FoldArray`). One value given alone is a list of that value. A node that is not one of the slot's items is the list node or the wrapper passed whole, so it reads as the slot's own read. The read is `readonly`, as the kind's accessor declares it: without that, the kind's bound node would not be assignable to what its builder returns.
 
+### `packages/types/src/node-surface.ts::FoldItem`
+
+One item of a list slot, read from the value given for it. An item that is `undefined` builds no kind, so it reads as `undefined`, and a slot whose items are nodes doesn't take the list. Only an item known to be `undefined` reads so: the arguments and configs of a list let `undefined` in beside each kind whose one slot may be left out, so an item that may be `undefined` reads as its other kinds. An item typed `any` reads as any item of the list. Any other reads as `FoldValue` reads it.
+
 ### `packages/types/src/node-surface.ts::FoldArray`
 
 What a list slot reads from an array of unknown length (`V`). One that has an item at its end, as `[...names, 'last']` does, is never empty, and reads as a list with at least one. Any other may turn out empty. Where the slot may be absent (`Absent` is `undefined`) an empty array leaves it so, and any other gives the slot's list, with at least one item where the list always has one. Where the slot is always there, nothing tells an empty array from another, so it reads as an array of any length: a slot that needs an item doesn't take it, as it doesn't take the empty array the caller may be holding.
@@ -1096,7 +1100,9 @@ The type-level side of how a generated list builder finds its items: after a lea
 
 ### `packages/types/src/node-surface.ts::FoldSpread`
 
-The arguments of a list builder as its items, where their number isn't known. A call written `(...names, last)` has one argument when `names` is empty, and an argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. So the arguments are certainly items when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Otherwise they read as an array of any length, which may be empty (`FoldArray`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options.
+The arguments of a list builder as its items. An argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. `FoldArguments` has read a call of one argument already, so here such a node stands among others, where the list doesn't hold it, or in a call that may turn out to have no other. Either way the arguments read as an array of any length, which may be empty (`FoldArray`), and a slot that needs an item doesn't take it.
+
+Where the number of arguments isn't known, the same holds for the other two: a call written `(...names, last)` has one argument when `names` is empty. So the arguments are certainly items only when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options. An argument typed `any` tells nothing against the others.
 
 ### `packages/types/src/node-surface.ts::ItemArgument`
 

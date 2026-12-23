@@ -238,11 +238,11 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 /**
  * A fold builder's read of one slot value it was given: the node, kind id or list the slot holds once the value is built.
  *
- * A node reads as itself, whether or not the slot holds such a node, a config as the node it builds, with the slots of a
- * fold read the same way, and text and scalars as the kinds they build. What the types can't tell reads as the slot does,
- * `Read`: a node or config the slot reads through its wrapper, or a config with no kind. A fold's config more than four
- * configs down reads as the slot's node of that fold; the builder's parameter has already refused one the slot doesn't
- * hold. An array of unknown length may be empty: where the slot may be absent it reads as absent or as the slot's list,
+ * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
+ * way, and text and scalars as the kinds they build. A list item given as `undefined` reads as `undefined`, which no list of
+ * nodes takes. What the types can't tell reads as the slot does, `Read`: a node or config the slot reads through its
+ * wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of that fold; the
+ * builder's parameter has already refused one the slot doesn't hold. An array of unknown length may be empty: where the slot may be absent it reads as absent or as the slot's list,
  * and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only at run time reads
  * as the leaf text builds, though it may spell a keyword.
  *
@@ -291,12 +291,13 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 	: V extends { readonly $type: unknown }
 		? FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>
 		: V extends readonly [infer First, ...infer Rest]
-			? readonly [FoldValue<First, Slot, List[number], Facts, List[number], Depth>, ...{ [I in keyof Rest]: FoldValue<Rest[I], Slot, List[number], Facts, List[number], Depth> }]
+			? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
 			: V extends readonly []
 				? OrElse<Extract<Read, undefined>, readonly []>
 				: V extends readonly (infer Item)[]
-					? FoldArray<V, List, FoldValue<Item, Slot, List[number], Facts, List[number], Depth>, Extract<Read, undefined>>
+					? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
 					: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? Each : [V] extends [undefined] ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;
 type FoldArray<V, List extends readonly unknown[], Item, Absent> = [] extends V
 	? [Absent] extends [never]
 		? readonly Item[]
@@ -329,13 +330,15 @@ type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfH
 				: { readonly [P in Slot]: A }
 	: { readonly [P in Slot]: FoldSpread<A, FoldSelf<Id, SelfHeld>> };
 type FoldSpread<A, Self> = A extends readonly unknown[]
-	? number extends A['length']
-		? A extends readonly [unknown, unknown, ...unknown[]] | readonly [unknown, ...unknown[], unknown]
-			? A
-			: [Exclude<A[number], ItemArgument> | Extract<A[number], Self>] extends [never]
+	? [0 extends 1 & A[number] ? never : Extract<A[number], Self>] extends [never]
+		? number extends A['length']
+			? A extends readonly [unknown, unknown, ...unknown[]] | readonly [unknown, ...unknown[], unknown]
 				? A
-				: readonly A[number][]
-		: A
+				: [Exclude<A[number], ItemArgument>] extends [never]
+					? A
+					: readonly A[number][]
+			: A
+		: readonly A[number][]
 	: A;
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
