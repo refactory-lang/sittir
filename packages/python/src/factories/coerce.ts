@@ -207,10 +207,20 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'escape_interpolation'
 ]);
 
+function _refuseMember(
+	v: unknown,
+	members: (() => readonly (readonly [string, number])[]) | undefined,
+	where: string | undefined
+): void {
+	const member = members?.().find(([text]) => text === v);
+	if (member !== undefined)
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`);
+}
+
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
-	refused: ReadonlyMap<string, string>,
+	refused: ReadonlyMap<string | number, string>,
 	where: string | undefined
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
@@ -221,11 +231,13 @@ function _wordAt(
 function _buildGuardedText(
 	v: string,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const entry = _leafRegistry[kind]!;
 	if (entry.values !== undefined && !entry.values.includes(v)) {
+		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
 	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
@@ -281,7 +293,7 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -319,7 +331,7 @@ function _resolveByName(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options, refused, where);
@@ -362,7 +374,7 @@ function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
@@ -389,66 +401,27 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
-function _admit(v: _LooseFieldInput, refused: ReadonlyMap<number, string>, where: string): _LooseFieldInput {
-	if (typeof v === 'number') {
-		const reason = refused.get(v);
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
-	} else if (Array.isArray(v)) {
-		for (const item of v) _admit(item, refused, where);
-	}
-	return v;
-}
-
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
-function _memberRefusal(
-	v: _LooseFieldInput,
-	error: unknown,
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
-): unknown {
-	if (where !== undefined && error instanceof Error && error.message.startsWith(`${where}: `)) return error;
-	const member = typeof v === 'string' ? members?.().find(([text]) => text === v) : undefined;
-	return member === undefined
-		? error
-		: new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`, { cause: error });
-}
-
-function _resolveKindEnum<T>(
-	v: _LooseFieldInput,
-	stored: readonly number[],
-	resolve: () => T,
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
-): T {
-	if (typeof v === 'number' && stored.includes(v)) return v as T;
-	try {
-		return resolve();
-	} catch (error) {
-		throw _memberRefusal(v, error, members, where);
-	}
+function _resolveKindEnum<T>(v: _LooseFieldInput, stored: readonly number[], resolve: () => T): T {
+	return typeof v === 'number' && stored.includes(v) ? (v as T) : resolve();
 }
 
 function _resolveKindEnumItems<T>(
 	v: _LooseFieldInput,
 	stored: readonly number[],
-	resolve: (v: _LooseFieldInput) => readonly T[],
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
+	resolve: (v: _LooseFieldInput) => readonly T[]
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v), members, where);
-	return v.flatMap((item: _LooseFieldInput) => {
-		if (typeof item === 'number' && stored.includes(item)) return [item as T];
-		try {
-			return resolve([item]);
-		} catch (error) {
-			throw _memberRefusal(item, error, members, where);
-		}
-	});
+	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
+	return v.flatMap((item: _LooseFieldInput) =>
+		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
+	);
 }
 
-function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
+function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T, enumId?: number, where?: string): T {
+	if (enumId !== undefined && v === enumId)
+		throw new Error(`${where}: kind id ${enumId} is the enum itself, not one of its members`);
 	return typeof v === 'number' || typeof v === 'string' ? (v as T) : resolve();
 }
 
@@ -788,8 +761,9 @@ function _resolveOne<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -813,14 +787,18 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
+		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
-		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+		if (branchKinds.length === 0 && leafKinds.length === 1)
+			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 		if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 			);
@@ -862,6 +840,7 @@ function _resolveOne<T>(
 		}
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 			);
@@ -878,6 +857,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+		_refuseMember(v, members, where);
 		throw new Error(
 			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 		);
@@ -890,12 +870,13 @@ function _resolveMany<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 }
 
 function _listElements(
@@ -930,17 +911,20 @@ function _listElements(
 function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
+		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined)
-		return _buildGuardedText(v, kind, refused, where) as Admit<T>;
+		return _buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined)
 		return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -1411,12 +1395,13 @@ function _resolveOneBranch<T>(
 function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where));
+	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where, members));
 }
 
 function _resolveManyBranch<T>(
@@ -2127,12 +2112,12 @@ const _K55: readonly string[] = [
 	'case_pattern'
 ];
 const _K56: readonly string[] = ['subscript', 'attribute'];
-const _S0: ReadonlyMap<number, string> = new Map<number, string>([
+const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	[8, "is not the id this slot holds for '*'"],
 	[29, "is not the id this slot holds for '*'"],
 	[264, "is not the id this slot holds for '*'"]
 ]);
-const _S1: ReadonlyMap<string, string> = new Map<string, string>([
+const _S1: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	['False', 'is a reserved word'],
 	['await', 'is a reserved word'],
 	['else', 'is a reserved word'],
@@ -2169,20 +2154,59 @@ const _S1: ReadonlyMap<string, string> = new Map<string, string>([
 	['or', 'is a reserved word'],
 	['yield', 'is a reserved word']
 ]);
-const _S2: ReadonlyMap<number, string> = new Map<number, string>([[89, "is not the id this slot holds for '_'"]]);
-const _S3: ReadonlyMap<number, string> = new Map<number, string>([
+const _S2: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[89, "is not the id this slot holds for '_'"]
+]);
+const _S3: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	['False', 'is a reserved word'],
+	['await', 'is a reserved word'],
+	['else', 'is a reserved word'],
+	['import', 'is a reserved word'],
+	['pass', 'is a reserved word'],
+	['None', 'is a reserved word'],
+	['break', 'is a reserved word'],
+	['except', 'is a reserved word'],
+	['in', 'is a reserved word'],
+	['raise', 'is a reserved word'],
+	['True', 'is a reserved word'],
+	['class', 'is a reserved word'],
+	['finally', 'is a reserved word'],
+	['is', 'is a reserved word'],
+	['return', 'is a reserved word'],
+	['and', 'is a reserved word'],
+	['continue', 'is a reserved word'],
+	['for', 'is a reserved word'],
+	['lambda', 'is a reserved word'],
+	['try', 'is a reserved word'],
+	['as', 'is a reserved word'],
+	['def', 'is a reserved word'],
+	['from', 'is a reserved word'],
+	['nonlocal', 'is a reserved word'],
+	['while', 'is a reserved word'],
+	['assert', 'is a reserved word'],
+	['del', 'is a reserved word'],
+	['global', 'is a reserved word'],
+	['not', 'is a reserved word'],
+	['with', 'is a reserved word'],
+	['async', 'is a reserved word'],
+	['elif', 'is a reserved word'],
+	['if', 'is a reserved word'],
+	['or', 'is a reserved word'],
+	['yield', 'is a reserved word'],
 	[8, "is not the id this slot holds for '*'"],
 	[29, "is not the id this slot holds for '*'"],
 	[143, "is not the id this slot holds for '*'"],
 	[53, "is not the id this slot holds for '/'"]
 ]);
-const _S4: ReadonlyMap<number, string> = new Map<number, string>([[64, "is not the id this slot holds for '\\'"]]);
-const _S5: ReadonlyMap<number, string> = new Map<number, string>([
+const _S4: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[64, "is not the id this slot holds for '\\'"]
+]);
+const _S5: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	[15, "is not the id this slot holds for 'pass'"],
 	[16, "is not the id this slot holds for 'break'"],
 	[17, "is not the id this slot holds for 'continue'"]
 ]);
-const _S6: ReadonlyMap<string, string> = new Map<string, string>([
+const _S6: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	['False', 'is a reserved word'],
 	['await', 'is a reserved word'],
 	['else', 'is a reserved word'],
@@ -2368,8 +2392,15 @@ export function resolveImportFromStatement_content(
 	value: T.ImportFromStatement.LooseConfig['content']
 ): Admit<T.ImportFromStatement['_content']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S0, 'ImportFromStatement.content'), [TSKindId.WildcardImport], () =>
-			_resolveOne<TSKindId.WildcardImport | T.ImportList | T.ParenthesizedImportList>(value, _K4, _K2)
+		_resolveKindEnum(value, [TSKindId.WildcardImport], () =>
+			_resolveOne<TSKindId.WildcardImport | T.ImportList | T.ParenthesizedImportList>(
+				value,
+				_K4,
+				_K2,
+				undefined,
+				_S0,
+				'ImportFromStatement.content'
+			)
 		),
 		[['*', TSKindId.WildcardImport] as const]
 	);
@@ -3841,29 +3872,26 @@ export function resolveSimplePattern_content(
 		],
 		() =>
 			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					_admit(value, _S2, 'SimplePattern.content'),
-					[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
-					() =>
-						_resolveOne<
-							| T.ClassPattern
-							| T.SplatPattern
-							| T.UnionPattern
-							| T.CaseListPattern
-							| T.CaseTuplePattern
-							| T.DictPattern
-							| T.String
-							| T.ConcatenatedString
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.None
-							| T.Integer
-							| T.Float
-							| T.SimplePatternNegative
-							| T.ComplexPattern
-							| T.DottedName
-							| TSKindId.WildcardPattern
-						>(value, _K19, _K20)
+				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+					_resolveOne<
+						| T.ClassPattern
+						| T.SplatPattern
+						| T.UnionPattern
+						| T.CaseListPattern
+						| T.CaseTuplePattern
+						| T.DictPattern
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| T.DottedName
+						| TSKindId.WildcardPattern
+					>(value, _K19, _K20, undefined, _S2, 'SimplePattern.content')
 				),
 				[
 					['True', TSKindId.True] as const,
@@ -3894,11 +3922,7 @@ export function coerceToSimplePattern(input: T.SimplePattern.Loose): ReturnType<
 			() =>
 				coerceMixedEnumStorage(
 					_resolveKindEnum(
-						_admit(
-							configFieldOr(input, 'content', () => input, TSKindId.SimplePattern),
-							_S2,
-							'SimplePattern.content'
-						),
+						configFieldOr(input, 'content', () => input, TSKindId.SimplePattern),
 						[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
 						() =>
 							_resolveOne<
@@ -3922,7 +3946,10 @@ export function coerceToSimplePattern(input: T.SimplePattern.Loose): ReturnType<
 							>(
 								configFieldOr(input, 'content', () => input, TSKindId.SimplePattern),
 								_K19,
-								_K20
+								_K20,
+								undefined,
+								_S2,
+								'SimplePattern.content'
 							)
 					),
 					[
@@ -3972,29 +3999,26 @@ export function resolveUnionPattern_left(value: T.UnionPattern.LooseConfig['left
 		],
 		() =>
 			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					_admit(value, _S2, 'UnionPattern.left'),
-					[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
-					() =>
-						_resolveOne<
-							| T.ClassPattern
-							| T.SplatPattern
-							| T.UnionPattern
-							| T.CaseListPattern
-							| T.CaseTuplePattern
-							| T.DictPattern
-							| T.String
-							| T.ConcatenatedString
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.None
-							| T.Integer
-							| T.Float
-							| T.SimplePatternNegative
-							| T.ComplexPattern
-							| T.DottedName
-							| TSKindId.WildcardPattern
-						>(value, _K19, _K20)
+				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+					_resolveOne<
+						| T.ClassPattern
+						| T.SplatPattern
+						| T.UnionPattern
+						| T.CaseListPattern
+						| T.CaseTuplePattern
+						| T.DictPattern
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| T.DottedName
+						| TSKindId.WildcardPattern
+					>(value, _K19, _K20, undefined, _S2, 'UnionPattern.left')
 				),
 				[
 					['True', TSKindId.True] as const,
@@ -4017,29 +4041,26 @@ export function resolveUnionPattern_right(value: T.UnionPattern.LooseConfig['rig
 		],
 		() =>
 			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					_admit(value, _S2, 'UnionPattern.right'),
-					[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
-					() =>
-						_resolveOne<
-							| T.ClassPattern
-							| T.SplatPattern
-							| T.UnionPattern
-							| T.CaseListPattern
-							| T.CaseTuplePattern
-							| T.DictPattern
-							| T.String
-							| T.ConcatenatedString
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.None
-							| T.Integer
-							| T.Float
-							| T.SimplePatternNegative
-							| T.ComplexPattern
-							| T.DottedName
-							| TSKindId.WildcardPattern
-						>(value, _K19, _K20)
+				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+					_resolveOne<
+						| T.ClassPattern
+						| T.SplatPattern
+						| T.UnionPattern
+						| T.CaseListPattern
+						| T.CaseTuplePattern
+						| T.DictPattern
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| T.DottedName
+						| TSKindId.WildcardPattern
+					>(value, _K19, _K20, undefined, _S2, 'UnionPattern.right')
 				),
 				[
 					['True', TSKindId.True] as const,
@@ -4116,29 +4137,26 @@ export function resolveKeyValuePattern_key(
 		],
 		() =>
 			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					_admit(value, _S2, 'KeyValuePattern.key'),
-					[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
-					() =>
-						_resolveOne<
-							| T.ClassPattern
-							| T.SplatPattern
-							| T.UnionPattern
-							| T.CaseListPattern
-							| T.CaseTuplePattern
-							| T.DictPattern
-							| T.String
-							| T.ConcatenatedString
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.None
-							| T.Integer
-							| T.Float
-							| T.SimplePatternNegative
-							| T.ComplexPattern
-							| T.DottedName
-							| TSKindId.WildcardPattern
-						>(value, _K19, _K20)
+				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+					_resolveOne<
+						| T.ClassPattern
+						| T.SplatPattern
+						| T.UnionPattern
+						| T.CaseListPattern
+						| T.CaseTuplePattern
+						| T.DictPattern
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| T.DottedName
+						| TSKindId.WildcardPattern
+					>(value, _K19, _K20, undefined, _S2, 'KeyValuePattern.key')
 				),
 				[
 					['True', TSKindId.True] as const,
@@ -4188,29 +4206,26 @@ export function resolveKeywordPattern_pattern(
 		],
 		() =>
 			coerceMixedEnumStorage(
-				_resolveKindEnum(
-					_admit(value, _S2, 'KeywordPattern.pattern'),
-					[TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern],
-					() =>
-						_resolveOne<
-							| T.ClassPattern
-							| T.SplatPattern
-							| T.UnionPattern
-							| T.CaseListPattern
-							| T.CaseTuplePattern
-							| T.DictPattern
-							| T.String
-							| T.ConcatenatedString
-							| TSKindId.True
-							| TSKindId.False
-							| TSKindId.None
-							| T.Integer
-							| T.Float
-							| T.SimplePatternNegative
-							| T.ComplexPattern
-							| T.DottedName
-							| TSKindId.WildcardPattern
-						>(value, _K19, _K20)
+				_resolveKindEnum(value, [TSKindId.True, TSKindId.False, TSKindId.None, TSKindId.WildcardPattern], () =>
+					_resolveOne<
+						| T.ClassPattern
+						| T.SplatPattern
+						| T.UnionPattern
+						| T.CaseListPattern
+						| T.CaseTuplePattern
+						| T.DictPattern
+						| T.String
+						| T.ConcatenatedString
+						| TSKindId.True
+						| TSKindId.False
+						| TSKindId.None
+						| T.Integer
+						| T.Float
+						| T.SimplePatternNegative
+						| T.ComplexPattern
+						| T.DottedName
+						| TSKindId.WildcardPattern
+					>(value, _K19, _K20, undefined, _S2, 'KeywordPattern.pattern')
 				),
 				[
 					['True', TSKindId.True] as const,
@@ -4332,8 +4347,8 @@ export function coerceToParametersElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S3, 'ParametersElements.items'), [], (_v) =>
-						_resolveMany<T.Parameter>(_v, _K23, _K24, undefined, _S1, 'ParametersElements.items')
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Parameter>(_v, _K23, _K24, undefined, _S3, 'ParametersElements.items')
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -5870,11 +5885,14 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	const _elems = restItems(input, 'elements');
 	return F.buildStringContent(
 		...(listStorage(
-			_resolveKindEnumItems(_admit(_elems, _S4, 'StringContent.elements'), [TSKindId.NotEscapeSequence], (_v) =>
+			_resolveKindEnumItems(_elems, [TSKindId.NotEscapeSequence], (_v) =>
 				_resolveMany<T.EscapeInterpolation | T.EscapeSequence | TSKindId.NotEscapeSequence | T.StringFragment>(
 					_v,
 					_K38,
-					_super_escape_sequence
+					_super_escape_sequence,
+					undefined,
+					_S4,
+					'StringContent.elements'
 				)
 			),
 			(item) => coerceMixedEnumStorage(item, [['\\', TSKindId.NotEscapeSequence] as const])
@@ -6089,8 +6107,8 @@ export function coerceToSimpleStatementsElements(
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S5, 'SimpleStatementsElements.items'), [], (_v) =>
-						_resolveMany<T.SimpleStatement>(_v, _K41, _K42)
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.SimpleStatement>(_v, _K41, _K42, undefined, _S5, 'SimpleStatementsElements.items')
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),

@@ -171,10 +171,20 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'import_spec_list_arm'
 ]);
 
+function _refuseMember(
+	v: unknown,
+	members: (() => readonly (readonly [string, number])[]) | undefined,
+	where: string | undefined
+): void {
+	const member = members?.().find(([text]) => text === v);
+	if (member !== undefined)
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`);
+}
+
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
-	refused: ReadonlyMap<string, string>,
+	refused: ReadonlyMap<string | number, string>,
 	where: string | undefined
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
@@ -185,11 +195,13 @@ function _wordAt(
 function _buildGuardedText(
 	v: string,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const entry = _leafRegistry[kind]!;
 	if (entry.values !== undefined && !entry.values.includes(v)) {
+		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
 	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
@@ -224,7 +236,7 @@ const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {};
 function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
@@ -262,7 +274,7 @@ function _resolveByName(
 	kind: string,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): unknown {
 	if (_isFromKind(kind)) return _resolveByKind(kind, rest, options, refused, where);
@@ -305,7 +317,7 @@ function _resolveByKind<K extends keyof _FromMap>(
 	kind: K,
 	rest: _LooseFieldInput,
 	options?: object,
-	refused?: ReadonlyMap<string, string>,
+	refused?: ReadonlyMap<string | number, string>,
 	where?: string
 ): ReturnType<_FromMap[K]> {
 	const config = typeof rest === 'object' && rest !== null && !Array.isArray(rest) && !isNodeValue(rest);
@@ -332,66 +344,27 @@ function _keywordOr<R>(
 	return _keywordOf(v, keywords) ?? orElse();
 }
 
-function _admit(v: _LooseFieldInput, refused: ReadonlyMap<number, string>, where: string): _LooseFieldInput {
-	if (typeof v === 'number') {
-		const reason = refused.get(v);
-		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
-	} else if (Array.isArray(v)) {
-		for (const item of v) _admit(item, refused, where);
-	}
-	return v;
-}
-
 /** A kind-enum slot's loose input. A stored kind id is already the slot's
  *  own discriminant; any other number is a numeric value and resolves as a
  *  leaf like every other shape. */
-function _memberRefusal(
-	v: _LooseFieldInput,
-	error: unknown,
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
-): unknown {
-	if (where !== undefined && error instanceof Error && error.message.startsWith(`${where}: `)) return error;
-	const member = typeof v === 'string' ? members?.().find(([text]) => text === v) : undefined;
-	return member === undefined
-		? error
-		: new Error(`${where}: '${member[0]}' is an enum member, given by its kind id ${member[1]}`, { cause: error });
-}
-
-function _resolveKindEnum<T>(
-	v: _LooseFieldInput,
-	stored: readonly number[],
-	resolve: () => T,
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
-): T {
-	if (typeof v === 'number' && stored.includes(v)) return v as T;
-	try {
-		return resolve();
-	} catch (error) {
-		throw _memberRefusal(v, error, members, where);
-	}
+function _resolveKindEnum<T>(v: _LooseFieldInput, stored: readonly number[], resolve: () => T): T {
+	return typeof v === 'number' && stored.includes(v) ? (v as T) : resolve();
 }
 
 function _resolveKindEnumItems<T>(
 	v: _LooseFieldInput,
 	stored: readonly number[],
-	resolve: (v: _LooseFieldInput) => readonly T[],
-	members?: () => readonly (readonly [string, number])[],
-	where?: string
+	resolve: (v: _LooseFieldInput) => readonly T[]
 ): readonly T[] {
-	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v), members, where);
-	return v.flatMap((item: _LooseFieldInput) => {
-		if (typeof item === 'number' && stored.includes(item)) return [item as T];
-		try {
-			return resolve([item]);
-		} catch (error) {
-			throw _memberRefusal(item, error, members, where);
-		}
-	});
+	if (!Array.isArray(v)) return _resolveKindEnum(v, stored, () => resolve(v));
+	return v.flatMap((item: _LooseFieldInput) =>
+		typeof item === 'number' && stored.includes(item) ? [item as T] : resolve([item])
+	);
 }
 
-function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T): T {
+function _resolveKindEnumScalar<T>(v: _LooseFieldInput, resolve: () => T, enumId?: number, where?: string): T {
+	if (enumId !== undefined && v === enumId)
+		throw new Error(`${where}: kind id ${enumId} is the enum itself, not one of its members`);
 	return typeof v === 'number' || typeof v === 'string' ? (v as T) : resolve();
 }
 
@@ -568,8 +541,9 @@ function _resolveOne<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -593,14 +567,18 @@ function _resolveOne<T>(
 		}
 	}
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
+		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
 		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
 		if (leaf !== undefined) return leaf as Admit<T>;
-		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+		if (branchKinds.length === 0 && leafKinds.length === 1)
+			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 		if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 			);
@@ -642,6 +620,7 @@ function _resolveOne<T>(
 		}
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 			);
@@ -658,6 +637,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+		_refuseMember(v, members, where);
 		throw new Error(
 			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 		);
@@ -670,12 +650,13 @@ function _resolveMany<T>(
 	leafKinds: readonly string[],
 	branchKinds: readonly string[],
 	defaultArm?: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 }
 
 function _listElements(
@@ -710,17 +691,20 @@ function _listElements(
 function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
 	if (typeof v === 'boolean' || typeof v === 'number' || typeof v === 'bigint') {
+		const reason = typeof v === 'number' ? refused?.get(v) : undefined;
+		if (reason !== undefined) throw new Error(`${where}: kind id ${v} ${reason}`);
 		const scalar = _resolveScalar(v);
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined)
-		return _buildGuardedText(v, kind, refused, where) as Admit<T>;
+		return _buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined)
 		return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -1087,12 +1071,13 @@ function _resolveOneBranch<T>(
 function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
-	refused?: ReadonlyMap<string, string>,
-	where?: string
+	refused?: ReadonlyMap<string | number, string>,
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where));
+	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where, members));
 }
 
 function _resolveManyBranch<T>(
@@ -1408,7 +1393,7 @@ const _K33: readonly string[] = [
 ];
 const _K34: readonly string[] = ['literal_element', 'keyed_element'];
 const _K35: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
-const _S0: ReadonlyMap<string, string> = new Map<string, string>([
+const _S0: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
 	['func', 'is a reserved word'],
@@ -1435,7 +1420,7 @@ const _S0: ReadonlyMap<string, string> = new Map<string, string>([
 	['return', 'is a reserved word'],
 	['var', 'is a reserved word']
 ]);
-const _S1: ReadonlyMap<string, string> = new Map<string, string>([
+const _S1: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	['break', 'is a reserved word'],
 	['default', 'is a reserved word'],
 	['func', 'is a reserved word'],
@@ -1461,14 +1446,16 @@ const _S1: ReadonlyMap<string, string> = new Map<string, string>([
 	['import', 'is a reserved word'],
 	['return', 'is a reserved word'],
 	['var', 'is a reserved word'],
-	['_', "is this slot's keyword"]
+	['_', "is this slot's keyword"],
+	[5, "is not the id this slot holds for '.'"]
 ]);
-const _S2: ReadonlyMap<number, string> = new Map<number, string>([[5, "is not the id this slot holds for '.'"]]);
-const _S3: ReadonlyMap<number, string> = new Map<number, string>([
+const _S2: ReadonlyMap<string | number, string> = new Map<string | number, string>([
 	[33, "is not the id this slot holds for 'fallthrough'"],
 	[13, "is not the id this slot holds for ';'"]
 ]);
-const _S4: ReadonlyMap<number, string> = new Map<number, string>([[176, "is not the id this slot holds for ';'"]]);
+const _S3: ReadonlyMap<string | number, string> = new Map<string | number, string>([
+	[176, "is not the id this slot holds for ';'"]
+]);
 
 export function resolveSourceFile_elements(
 	value: T.SourceFile.LooseConfig['elements']
@@ -1560,7 +1547,7 @@ export function coerceToImportDeclaration(
 export function resolveImportSpec_name(value: T.ImportSpec.LooseConfig['name']): Admit<T.ImportSpec['_name']> {
 	return _keywordOr(value, [['_', TSKindId.BlankIdentifier] as const], () =>
 		coerceMixedEnumStorage(
-			_resolveKindEnum(_admit(value, _S2, 'ImportSpec.name'), [TSKindId.Dot, TSKindId.BlankIdentifier], () =>
+			_resolveKindEnum(value, [TSKindId.Dot, TSKindId.BlankIdentifier], () =>
 				_resolveOne<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier>(
 					value,
 					_K4,
@@ -2942,8 +2929,8 @@ export function resolveLabeledStatement_statement(
 	value: T.LabeledStatement.LooseConfig['statement']
 ): Admit<T.LabeledStatement['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S3, 'LabeledStatement.statement'), [], () =>
-			_resolveOne<T.Statement>(value, _K17, _K18)
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Statement>(value, _K17, _K18, undefined, _S2, 'LabeledStatement.statement')
 		),
 		[]
 	);
@@ -5148,8 +5135,8 @@ export function resolveSourceFileArm1_statement(
 	value: T.SourceFileArm1.LooseConfig['statement']
 ): Admit<T.SourceFileArm1['_statement']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S3, 'SourceFileArm1.statement'), [], () =>
-			_resolveOne<T.Statement>(value, _K17, _K18)
+		_resolveKindEnum(value, [], () =>
+			_resolveOne<T.Statement>(value, _K17, _K18, undefined, _S2, 'SourceFileArm1.statement')
 		),
 		[]
 	);
@@ -5159,8 +5146,13 @@ export function resolveSourceFileArm1_terminator(
 	value: T.SourceFileArm1.LooseConfig['terminator']
 ): Admit<T.SourceFileArm1['_terminator']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S4, 'SourceFileArm1.terminator'), [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
+		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
+				value,
+				'source_file_text',
+				_S3,
+				'SourceFileArm1.terminator'
+			)
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);
@@ -5193,8 +5185,13 @@ export function resolveSourceFileArm2_terminator(
 	value: T.SourceFileArm2.LooseConfig['terminator']
 ): Admit<T.SourceFileArm2['_terminator']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S4, 'SourceFileArm2.terminator'), [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
+		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
+				value,
+				'source_file_text',
+				_S3,
+				'SourceFileArm2.terminator'
+			)
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);
@@ -5442,8 +5439,8 @@ export function coerceToStatements(...input: T.Statements.LooseArgs): ReturnType
 			undefined,
 			(els) =>
 				listStorage(
-					_resolveKindEnumItems(_admit(els, _S3, 'Statements.items'), [], (_v) =>
-						_resolveMany<T.Statement>(_v, _K17, _K18)
+					_resolveKindEnumItems(els, [], (_v) =>
+						_resolveMany<T.Statement>(_v, _K17, _K18, undefined, _S2, 'Statements.items')
 					),
 					(item) => coerceMixedEnumStorage(item, [])
 				),
@@ -6013,8 +6010,13 @@ export function resolveStatementListGroup_sourceFileText(
 	value: T.StatementListGroup.LooseConfig['sourceFileText']
 ): Admit<T.StatementListGroup['_source_file_text']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(_admit(value, _S4, 'StatementListGroup.sourceFileText'), [TSKindId.Semi, TSKindId.Null], () =>
-			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(value, 'source_file_text')
+		_resolveKindEnum(value, [TSKindId.Semi, TSKindId.Null], () =>
+			_resolveOneLeaf<T.SourceFileText | TSKindId.Semi | TSKindId.Null>(
+				value,
+				'source_file_text',
+				_S3,
+				'StatementListGroup.sourceFileText'
+			)
 		),
 		[[';', TSKindId.Semi] as const, ['\u0000', TSKindId.Null] as const]
 	);
