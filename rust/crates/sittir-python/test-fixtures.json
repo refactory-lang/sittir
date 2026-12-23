@@ -28327,7 +28327,7 @@
     "wrappedText": "def _f():\n    pass"
   },
   {
-    "expectedOutput": "yield\n  yield 1\n  x = yield 2\n  yield from a\n  yield from (yield from (x for x in range(1, 10)))\n",
+    "expectedOutput": "yield\nyield 1\nx = yield 2\nyield from a\nyield from (yield from (x for x in range(1, 10)))\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -28500,13 +28500,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (yield))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (yield (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (yield (integer_decimal_plain))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (yield (yield_from_clause (identifier))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (yield (yield_from_clause (parenthesized_expression expression: (yield (yield_from_clause (generator_expression body: (identifier) clauses: (comprehension_clauses content: (for_in_clause target: (identifier) iterables: (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (integer_decimal_plain) item: (integer_decimal_plain)))))))))))))) (newline)) (dedent)))",
-    "expectedSourceOut": "yield\n  yield 1\n  x = yield 2\n  yield from a\n  yield from (yield from (x for x in range(1, 10)))\n",
+    "expectedSourceOut": "yield\nyield 1\nx = yield 2\nyield from a\nyield from (yield from (x for x in range(1, 10)))\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  yield\n  yield 1\n  x = yield 2\n  yield from a\n  yield from (yield from (x for x in range(1, 10)))",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  yield\n    yield 1\n    x = yield 2\n    yield from a\n    yield from (yield from (x for x in range(1, 10)))\n  "
+    "wrappedText": "if a:\n  yield\n  yield 1\n  x = yield 2\n  yield from a\n  yield from (yield from (x for x in range(1, 10)))\n  "
   },
   {
     "expectedOutput": "yield\nyield 1\nx = yield 2\nyield from a\nyield from (yield from (x for x in range(1, 10)))\n",
@@ -35079,7 +35079,7 @@
     "wrappedText": "_ = (a as b)"
   },
   {
-    "expectedOutput": "async for c in d:\n        [e async for f in g]\n",
+    "expectedOutput": "async for c in d:\n    [e async for f in g]\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -35155,13 +35155,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (list_comprehension body: (identifier) clauses: (comprehension_clauses content: (for_in_clause target: (identifier) iterables: (identifier)))))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "async for c in d:\n        [e async for f in g]\n",
+    "expectedSourceOut": "async for c in d:\n    [e async for f in g]\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  async for c in d:\n     [e async for f in g]",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  async for c in d:\n          [e async for f in g]\n  "
+    "wrappedText": "if a:\n  async for c in d:\n      [e async for f in g]\n  "
   },
   {
     "expectedOutput": "[e async for f in g]\n",
@@ -35976,7 +35976,7 @@
     "wrappedText": "def _f():\n    pass"
   },
   {
-    "expectedOutput": "b(1, 2)\n\n    c = [3]\n",
+    "expectedOutput": "b(1, 2)\n\nc = [3]\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -36068,13 +36068,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (integer_decimal_plain) item: (integer_decimal_plain)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (list elements: (collection_elements item: (integer_decimal_plain)))))) (newline)) (dedent)))",
-    "expectedSourceOut": "b(1, 2)\n\n    c = [3]\n",
+    "expectedSourceOut": "b(1, 2)\n\nc = [3]\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    b(\n1,\n2\n    )\n\n    c = [\n3\n    ]",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  b(1, 2)\n  \n      c = [3]\n  "
+    "wrappedText": "if a:\n  b(1, 2)\n  \n  c = [3]\n  "
   },
   {
     "expectedOutput": "b(1, 2)\n\nc = [3]\n",
@@ -55108,7 +55108,7 @@
     "wrappedText": "if a:\n  return f\"\"\"\n{\"string1\" if True else \"string2\"}\"\"\"\n  "
   },
   {
-    "expectedOutput": "self.assertEqual(f'''A complex trick: {2 # two\n    }''', 'A complex trick: 2')\n",
+    "expectedOutput": "self.assertEqual(f'''A complex trick: {2 # two\n}''', 'A complex trick: 2')\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -55225,13 +55225,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (integer_decimal_plain) (comment)) string_end: (string_end)) item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))",
-    "expectedSourceOut": "self.assertEqual(f'''A complex trick: {2 # two\n    }''', 'A complex trick: 2')\n",
+    "expectedSourceOut": "self.assertEqual(f'''A complex trick: {2 # two\n}''', 'A complex trick: 2')\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    self.assertEqual(f'''A complex trick: {\n2  # two\n}''', 'A complex trick: 2')",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  self.assertEqual(f'''A complex trick: {2 # two\n      }''', 'A complex trick: 2')\n  "
+    "wrappedText": "if a:\n  self.assertEqual(f'''A complex trick: {2 # two\n  }''', 'A complex trick: 2')\n  "
   },
   {
     "expectedOutput": "return f\"\"\"\n{\"string1\" if True else \"string2\"}\"\"\"\n",
@@ -78575,7 +78575,7 @@
     "wrappedText": "_f(direction)"
   },
   {
-    "expectedOutput": "case [\"quit\"]:\n        print(\"Goodbye!\")\n        quit_game()\n    case [\"look\"]:\n        current_room.describe()\n    case [\"get\", obj]:\n        character.get(obj, current_room)\n    case [\"go\", direction]:\n        current_room = current_room.neighbor(direction)\n    # The rest of your commands go here\n",
+    "expectedOutput": "case [\"quit\"]:\n    print(\"Goodbye!\")\n    quit_game()\ncase [\"look\"]:\n    current_room.describe()\ncase [\"get\", obj]:\n    character.get(obj, current_room)\ncase [\"go\", direction]:\n    current_room = current_room.neighbor(direction)\n# The rest of your commands go here\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -79037,13 +79037,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier))))))) (newline)) (dedent)))) (comment) (dedent))",
-    "expectedSourceOut": "case [\"quit\"]:\n        print(\"Goodbye!\")\n        quit_game()\n    case [\"look\"]:\n        current_room.describe()\n    case [\"get\", obj]:\n        character.get(obj, current_room)\n    case [\"go\", direction]:\n        current_room = current_room.neighbor(direction)\n    # The rest of your commands go here\n",
+    "expectedSourceOut": "case [\"quit\"]:\n    print(\"Goodbye!\")\n    quit_game()\ncase [\"look\"]:\n    current_room.describe()\ncase [\"get\", obj]:\n    character.get(obj, current_room)\ncase [\"go\", direction]:\n    current_room = current_room.neighbor(direction)\n# The rest of your commands go here\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case [\"quit\"]:\n        print(\"Goodbye!\")\n        quit_game()\n    case [\"look\"]:\n        current_room.describe()\n    case [\"get\", obj]:\n        character.get(obj, current_room)\n    case [\"go\", direction]:\n        current_room = current_room.neighbor(direction)\n    # The rest of your commands go here",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case [\"quit\"]:\n            print(\"Goodbye!\")\n            quit_game()\n        case [\"look\"]:\n            current_room.describe()\n        case [\"get\", obj]:\n            character.get(obj, current_room)\n        case [\"go\", direction]:\n            current_room = current_room.neighbor(direction)\n        # The rest of your commands go here\n    "
+    "wrappedText": "match 0:\n    case [\"quit\"]:\n        print(\"Goodbye!\")\n        quit_game()\n    case [\"look\"]:\n        current_room.describe()\n    case [\"get\", obj]:\n        character.get(obj, current_room)\n    case [\"go\", direction]:\n        current_room = current_room.neighbor(direction)\n    # The rest of your commands go here\n    "
   },
   {
     "expectedOutput": "case [\"quit\"]:\n    print(\"Goodbye!\")\n    quit_game()\n",
@@ -81266,7 +81266,7 @@
     "wrappedText": "_ = (\"go\")"
   },
   {
-    "expectedOutput": "print(\"Goodbye!\")\n    quit_game()\n",
+    "expectedOutput": "print(\"Goodbye!\")\nquit_game()\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -81356,13 +81356,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))",
-    "expectedSourceOut": "print(\"Goodbye!\")\n    quit_game()\n",
+    "expectedSourceOut": "print(\"Goodbye!\")\nquit_game()\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n        print(\"Goodbye!\")\n        quit_game()",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  print(\"Goodbye!\")\n      quit_game()\n  "
+    "wrappedText": "if a:\n  print(\"Goodbye!\")\n  quit_game()\n  "
   },
   {
     "expectedOutput": "current_room.describe()\n",
@@ -83441,7 +83441,7 @@
     "wrappedText": "_f(obj, current_room)"
   },
   {
-    "expectedOutput": "case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n",
+    "expectedOutput": "case [\"drop\", *objects]:\n    for obj in objects:\n        character.drop(obj, current_room)\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -83586,13 +83586,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))))))) body: (suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))) (dedent))",
-    "expectedSourceOut": "case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n",
+    "expectedSourceOut": "case [\"drop\", *objects]:\n    for obj in objects:\n        character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case [\"drop\", *objects]:\n            for obj in objects:\n                character.drop(obj, current_room)\n    "
+    "wrappedText": "match 0:\n    case [\"drop\", *objects]:\n        for obj in objects:\n            character.drop(obj, current_room)\n    "
   },
   {
     "expectedOutput": "case [\"drop\", *objects]:\n    for obj in objects:\n        character.drop(obj, current_room)\n",
@@ -84242,7 +84242,7 @@
     "wrappedText": "match 0:\n    \n    case *objects: pass"
   },
   {
-    "expectedOutput": "for obj in objects:\n        character.drop(obj, current_room)\n",
+    "expectedOutput": "for obj in objects:\n    character.drop(obj, current_room)\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -84322,13 +84322,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (for_statement target: (identifier) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "for obj in objects:\n        character.drop(obj, current_room)\n",
+    "expectedSourceOut": "for obj in objects:\n    character.drop(obj, current_room)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n        for obj in objects:\n            character.drop(obj, current_room)",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  for obj in objects:\n          character.drop(obj, current_room)\n  "
+    "wrappedText": "if a:\n  for obj in objects:\n      character.drop(obj, current_room)\n  "
   },
   {
     "expectedOutput": "character.drop(obj, current_room)\n",
@@ -85803,7 +85803,7 @@
     "wrappedText": "_f(f\"Sorry, I couldn't understand {command!r}\")"
   },
   {
-    "expectedOutput": "# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n",
+    "expectedOutput": "# ^ conditional\ncase [\"quit\"]: ... # Code omitted for brevity\ncase [\"go\", direction]: pass\ncase [\"drop\", *objects]: pass\ncase _:\n    print(f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -86119,13 +86119,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) (comment) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_inline statements: (simple_statements_elements item: (expression_statement (ellipsis))) (comment) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))))))) body: (suite_inline statements: (simple_statements_elements item: (pass_statement)) (newline))) alternative: (case_clause pattern: (case_pattern (simple_pattern (wildcard_pattern))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier) type_conversion: (type_conversion)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n",
+    "expectedSourceOut": "# ^ conditional\ncase [\"quit\"]: ... # Code omitted for brevity\ncase [\"go\", direction]: pass\ncase [\"drop\", *objects]: pass\ncase _:\n    print(f\"Sorry, I couldn't understand {command!r}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n# ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    # ^ conditional\n        case [\"quit\"]: ... # Code omitted for brevity\n        case [\"go\", direction]: pass\n        case [\"drop\", *objects]: pass\n        case _:\n            print(f\"Sorry, I couldn't understand {command!r}\")\n    "
+    "wrappedText": "match 0:\n    # ^ conditional\n    case [\"quit\"]: ... # Code omitted for brevity\n    case [\"go\", direction]: pass\n    case [\"drop\", *objects]: pass\n    case _:\n        print(f\"Sorry, I couldn't understand {command!r}\")\n    "
   },
   {
     "expectedOutput": "case [\"quit\"]: ... # Code omitted for brevity\n",
@@ -89900,7 +89900,7 @@
     "wrappedText": "_f(\"north\")"
   },
   {
-    "expectedOutput": "case [\"north\"] | [\"go\", \"north\"]:\n        current_room = current_room.neighbor(\"north\")\n    case [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n        pass\n",
+    "expectedOutput": "case [\"north\"] | [\"go\", \"north\"]:\n    current_room = current_room.neighbor(\"north\")\ncase [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n    pass\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -90348,13 +90348,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) right: (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))) right: (union_pattern left: (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))) right: (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))) item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case [\"north\"] | [\"go\", \"north\"]:\n        current_room = current_room.neighbor(\"north\")\n    case [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n        pass\n",
+    "expectedSourceOut": "case [\"north\"] | [\"go\", \"north\"]:\n    current_room = current_room.neighbor(\"north\")\ncase [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case [\"north\"] | [\"go\", \"north\"]:\n        current_room = current_room.neighbor(\"north\")\n    case [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n        pass",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case [\"north\"] | [\"go\", \"north\"]:\n            current_room = current_room.neighbor(\"north\")\n        case [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n            pass\n    "
+    "wrappedText": "match 0:\n    case [\"north\"] | [\"go\", \"north\"]:\n        current_room = current_room.neighbor(\"north\")\n    case [\"get\", obj] | [\"pick\", \"up\", obj] | [\"pick\", obj, \"up\"]:\n        pass\n    "
   },
   {
     "expectedOutput": "case [\"north\"] | [\"go\", \"north\"]:\n    current_room = current_room.neighbor(\"north\")\n",
@@ -95712,7 +95712,7 @@
     "wrappedText": "_f(direction)"
   },
   {
-    "expectedOutput": "case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n        current_room = current_room.neighbor(direction)\n",
+    "expectedOutput": "case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n    current_room = current_room.neighbor(direction)\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -95959,13 +95959,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (case_list_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) item: (case_pattern (case_as_pattern (case_pattern (simple_pattern (case_tuple_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (union_pattern left: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) right: (union_pattern left: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) right: (union_pattern left: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) right: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))))) (identifier))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier))))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n        current_room = current_room.neighbor(direction)\n",
+    "expectedSourceOut": "case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n    current_room = current_room.neighbor(direction)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n        current_room = current_room.neighbor(direction)",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n            current_room = current_room.neighbor(direction)\n    "
+    "wrappedText": "match 0:\n    case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n        current_room = current_room.neighbor(direction)\n    "
   },
   {
     "expectedOutput": "case [\"go\", (\"north\" | \"south\" | \"east\" | \"west\") as direction]:\n    current_room = current_room.neighbor(direction)\n",
@@ -103887,7 +103887,7 @@
     "wrappedText": "match 0:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case 0 if False:\n        x = False\n    case 0 if True:\n        x = True\n",
+    "expectedOutput": "case 0 if False:\n    x = False\ncase 0 if True:\n    x = True\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -103991,13 +103991,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (integer_decimal_plain))) guard: (if_clause condition: (false)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (false)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (integer_decimal_plain))) guard: (if_clause condition: (true)) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (true)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case 0 if False:\n        x = False\n    case 0 if True:\n        x = True\n",
+    "expectedSourceOut": "case 0 if False:\n    x = False\ncase 0 if True:\n    x = True\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case 0 if False:\n        x = False\n    case 0 if True:\n        x = True",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case 0 if False:\n            x = False\n        case 0 if True:\n            x = True\n    "
+    "wrappedText": "match 0:\n    case 0 if False:\n        x = False\n    case 0 if True:\n        x = True\n    "
   },
   {
     "expectedOutput": "case 0 if False:\n    x = False\n",
@@ -105360,7 +105360,7 @@
     "wrappedText": "match xxx:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case 3 | -3:\n    pass\n  case \"something\":\n    pass\n  case \"something\" \"else\":\n    pass\n  case 1.0 | -1.0:\n    pass\n  case True | False:\n    pass\n  case None:\n    pass\n",
+    "expectedOutput": "case 3 | -3:\n  pass\ncase \"something\":\n  pass\ncase \"something\" \"else\":\n  pass\ncase 1.0 | -1.0:\n  pass\ncase True | False:\n  pass\ncase None:\n  pass\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -105646,13 +105646,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (integer_decimal_plain) right: (simple_pattern_negative value: (integer_decimal_plain))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (concatenated_string (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (float_point) right: (simple_pattern_negative value: (float_point))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (true) right: (false)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (none))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case 3 | -3:\n    pass\n  case \"something\":\n    pass\n  case \"something\" \"else\":\n    pass\n  case 1.0 | -1.0:\n    pass\n  case True | False:\n    pass\n  case None:\n    pass\n",
+    "expectedSourceOut": "case 3 | -3:\n  pass\ncase \"something\":\n  pass\ncase \"something\" \"else\":\n  pass\ncase 1.0 | -1.0:\n  pass\ncase True | False:\n  pass\ncase None:\n  pass\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case 3 | -3:\n      pass\n    case \"something\":\n      pass\n    case \"something\" \"else\":\n      pass\n    case 1.0 | -1.0:\n      pass\n    case True | False:\n      pass\n    case None:\n      pass",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case 3 | -3:\n        pass\n      case \"something\":\n        pass\n      case \"something\" \"else\":\n        pass\n      case 1.0 | -1.0:\n        pass\n      case True | False:\n        pass\n      case None:\n        pass\n    "
+    "wrappedText": "match 0:\n    case 3 | -3:\n      pass\n    case \"something\":\n      pass\n    case \"something\" \"else\":\n      pass\n    case 1.0 | -1.0:\n      pass\n    case True | False:\n      pass\n    case None:\n      pass\n    "
   },
   {
     "expectedOutput": "case 3 | -3:\n  pass\n",
@@ -108113,7 +108113,7 @@
     "wrappedText": "_ = ((0, 1, 2))"
   },
   {
-    "expectedOutput": "case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n",
+    "expectedOutput": "case 0, 1:\n    x = 0\ncase 0, *x:\n    x = 0\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -108250,13 +108250,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (integer_decimal_plain)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (integer_decimal_plain))) elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n",
+    "expectedSourceOut": "case 0, 1:\n    x = 0\ncase 0, *x:\n    x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case 0,1:\n        x = 0\n    case 0, *x:\n        x = 0",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case 0, 1:\n            x = 0\n        case 0, *x:\n            x = 0\n    "
+    "wrappedText": "match 0:\n    case 0, 1:\n        x = 0\n    case 0, *x:\n        x = 0\n    "
   },
   {
     "expectedOutput": "case 0, 1:\n    x = 0\n",
@@ -109434,7 +109434,7 @@
     "wrappedText": "match x,:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case *x,:\n        y = 0\n",
+    "expectedOutput": "case *x,:\n    y = 0\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -109501,13 +109501,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case *x,:\n        y = 0\n",
+    "expectedSourceOut": "case *x,:\n    y = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case *x,:\n        y = 0",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case *x,:\n            y = 0\n    "
+    "wrappedText": "match 0:\n    case *x,:\n        y = 0\n    "
   },
   {
     "expectedOutput": "case *x,:\n    y = 0\n",
@@ -110167,7 +110167,7 @@
     "wrappedText": "match ..., ...:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case a, b:\n        return locals()\n",
+    "expectedOutput": "case a, b:\n    return locals()\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -110246,13 +110246,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case a, b:\n        return locals()\n",
+    "expectedSourceOut": "case a, b:\n    return locals()\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case a, b:\n        return locals()",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case a, b:\n            return locals()\n    "
+    "wrappedText": "match 0:\n    case a, b:\n        return locals()\n    "
   },
   {
     "expectedOutput": "case a, b:\n    return locals()\n",
@@ -111373,7 +111373,7 @@
     "wrappedText": "match match:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case case:\n        x = 0\n",
+    "expectedOutput": "case case:\n    x = 0\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -111434,13 +111434,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (dotted_name name: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case case:\n        x = 0\n",
+    "expectedSourceOut": "case case:\n    x = 0\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case case:\n        x = 0",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case case:\n            x = 0\n    "
+    "wrappedText": "match 0:\n    case case:\n        x = 0\n    "
   },
   {
     "expectedOutput": "case case:\n    x = 0\n",
@@ -114090,7 +114090,7 @@
     "wrappedText": "_f(f\"Unrecognized event: {other_event}\")"
   },
   {
-    "expectedOutput": "case Click(position=(x, y)):\n        handle_click_at(x, y)\n    case KeyPress(key_name=\"Q\") | Quit():\n        game.quit()\n    case KeyPress(key_name=\"up arrow\"):\n        game.go_north()\n        ...\n    case KeyPress():\n        pass # Ignore other keystrokes\n    case other_event:\n        raise ValueError(f\"Unrecognized event: {other_event}\")\n",
+    "expectedOutput": "case Click(position=(x, y)):\n    handle_click_at(x, y)\ncase KeyPress(key_name=\"Q\") | Quit():\n    game.quit()\ncase KeyPress(key_name=\"up arrow\"):\n    game.go_north()\n    ...\ncase KeyPress():\n    pass # Ignore other keystrokes\ncase other_event:\n    raise ValueError(f\"Unrecognized event: {other_event}\")\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -114565,13 +114565,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (keyword_pattern name: (identifier) pattern: (case_tuple_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (union_pattern left: (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (keyword_pattern name: (identifier) pattern: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))) right: (class_pattern type: (dotted_name name: (identifier)))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (keyword_pattern name: (identifier) pattern: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (ellipsis))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (comment) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dotted_name name: (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (raise_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) content: (interpolation expression: (identifier)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case Click(position=(x, y)):\n        handle_click_at(x, y)\n    case KeyPress(key_name=\"Q\") | Quit():\n        game.quit()\n    case KeyPress(key_name=\"up arrow\"):\n        game.go_north()\n        ...\n    case KeyPress():\n        pass # Ignore other keystrokes\n    case other_event:\n        raise ValueError(f\"Unrecognized event: {other_event}\")\n",
+    "expectedSourceOut": "case Click(position=(x, y)):\n    handle_click_at(x, y)\ncase KeyPress(key_name=\"Q\") | Quit():\n    game.quit()\ncase KeyPress(key_name=\"up arrow\"):\n    game.go_north()\n    ...\ncase KeyPress():\n    pass # Ignore other keystrokes\ncase other_event:\n    raise ValueError(f\"Unrecognized event: {other_event}\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case Click(position=(x, y)):\n        handle_click_at(x, y)\n    case KeyPress(key_name=\"Q\") | Quit():\n        game.quit()\n    case KeyPress(key_name=\"up arrow\"):\n        game.go_north()\n        ...\n    case KeyPress():\n        pass # Ignore other keystrokes\n    case other_event:\n        raise ValueError(f\"Unrecognized event: {other_event}\")",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case Click(position=(x, y)):\n            handle_click_at(x, y)\n        case KeyPress(key_name=\"Q\") | Quit():\n            game.quit()\n        case KeyPress(key_name=\"up arrow\"):\n            game.go_north()\n            ...\n        case KeyPress():\n            pass # Ignore other keystrokes\n        case other_event:\n            raise ValueError(f\"Unrecognized event: {other_event}\")\n    "
+    "wrappedText": "match 0:\n    case Click(position=(x, y)):\n        handle_click_at(x, y)\n    case KeyPress(key_name=\"Q\") | Quit():\n        game.quit()\n    case KeyPress(key_name=\"up arrow\"):\n        game.go_north()\n        ...\n    case KeyPress():\n        pass # Ignore other keystrokes\n    case other_event:\n        raise ValueError(f\"Unrecognized event: {other_event}\")\n    "
   },
   {
     "expectedOutput": "case Click(position=(x, y)):\n    handle_click_at(x, y)\n",
@@ -117039,7 +117039,7 @@
     "wrappedText": "if a:\n  game.quit()\n  "
   },
   {
-    "expectedOutput": "game.go_north()\n    ...\n",
+    "expectedOutput": "game.go_north()\n...\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -117098,13 +117098,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (ellipsis))) (newline)) (dedent)))",
-    "expectedSourceOut": "game.go_north()\n    ...\n",
+    "expectedSourceOut": "game.go_north()\n...\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n        game.go_north()\n        ...",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  game.go_north()\n      ...\n  "
+    "wrappedText": "if a:\n  game.go_north()\n  ...\n  "
   },
   {
     "expectedOutput": "pass # Ignore other keystrokes\n",
@@ -119168,7 +119168,7 @@
     "wrappedText": "_f(x, y)"
   },
   {
-    "expectedOutput": "case Click((x, y)):\n        handle_click_at(x, y)\n",
+    "expectedOutput": "case Click((x, y)):\n    handle_click_at(x, y)\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -119292,13 +119292,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (case_tuple_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case Click((x, y)):\n        handle_click_at(x, y)\n",
+    "expectedSourceOut": "case Click((x, y)):\n    handle_click_at(x, y)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case Click((x, y)):\n        handle_click_at(x, y)",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case Click((x, y)):\n            handle_click_at(x, y)\n    "
+    "wrappedText": "match 0:\n    case Click((x, y)):\n        handle_click_at(x, y)\n    "
   },
   {
     "expectedOutput": "case Click((x, y)):\n    handle_click_at(x, y)\n",
@@ -121133,7 +121133,7 @@
     "wrappedText": "_f(x, y)"
   },
   {
-    "expectedOutput": "case Click((x, y), button=Button.LEFT): # This is a left click\n        handle_click_at(x, y)\n    case Click():\n        pass # ignore other clicks\n",
+    "expectedOutput": "case Click((x, y), button=Button.LEFT): # This is a left click\n    handle_click_at(x, y)\ncase Click():\n    pass # ignore other clicks\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -121339,13 +121339,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (case_tuple_pattern elements: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier)))) item: (case_pattern (simple_pattern (dotted_name name: (identifier)))))))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (identifier) item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (comment) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case Click((x, y), button=Button.LEFT): # This is a left click\n        handle_click_at(x, y)\n    case Click():\n        pass # ignore other clicks\n",
+    "expectedSourceOut": "case Click((x, y), button=Button.LEFT): # This is a left click\n    handle_click_at(x, y)\ncase Click():\n    pass # ignore other clicks\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case Click((x, y), button=Button.LEFT):  # This is a left click\n        handle_click_at(x, y)\n    case Click():\n        pass  # ignore other clicks",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case Click((x, y), button=Button.LEFT): # This is a left click\n            handle_click_at(x, y)\n        case Click():\n            pass # ignore other clicks\n    "
+    "wrappedText": "match 0:\n    case Click((x, y), button=Button.LEFT): # This is a left click\n        handle_click_at(x, y)\n    case Click():\n        pass # ignore other clicks\n    "
   },
   {
     "expectedOutput": "case Click((x, y), button=Button.LEFT): # This is a left click\n    handle_click_at(x, y)\n",
@@ -124543,7 +124543,7 @@
     "wrappedText": "for action in actions:\n    match action:\n        case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n"
   },
   {
-    "expectedOutput": "match action:\n        case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n",
+    "expectedOutput": "match action:\n    case {\"text\": message, \"color\": c}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": duration}:\n        ui.wait(duration)\n    case {\"sound\": url, \"format\": \"ogg\"}:\n        ui.play(url)\n    case {a.b: c}:\n        action()\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -125244,16 +125244,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))) (dedent)))",
-    "expectedSourceOut": "match action:\n        case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n",
+    "expectedSourceOut": "match action:\n    case {\"text\": message, \"color\": c}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": duration}:\n        ui.wait(duration)\n    case {\"sound\": url, \"format\": \"ogg\"}:\n        ui.play(url)\n    case {a.b: c}:\n        action()\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    match action:\n        case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  match action:\n          case {\"text\": message, \"color\": c}:\n              ui.set_text_color(c)\n              ui.display(message)\n          case {\"sleep\": duration}:\n              ui.wait(duration)\n          case {\"sound\": url, \"format\": \"ogg\"}:\n              ui.play(url)\n          case {a.b: c}:\n              action()\n          case {\"sound\": _, \"format\": _}:\n              warning(\"Unsupported audio format\")\n  "
+    "wrappedText": "if a:\n  match action:\n      case {\"text\": message, \"color\": c}:\n          ui.set_text_color(c)\n          ui.display(message)\n      case {\"sleep\": duration}:\n          ui.wait(duration)\n      case {\"sound\": url, \"format\": \"ogg\"}:\n          ui.play(url)\n      case {a.b: c}:\n          action()\n      case {\"sound\": _, \"format\": _}:\n          warning(\"Unsupported audio format\")\n  "
   },
   {
-    "expectedOutput": "ui.set_text_color(c)\n    ui.display(message)\n",
+    "expectedOutput": "ui.set_text_color(c)\nui.display(message)\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -125348,13 +125348,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))",
-    "expectedSourceOut": "ui.set_text_color(c)\n    ui.display(message)\n",
+    "expectedSourceOut": "ui.set_text_color(c)\nui.display(message)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n            ui.set_text_color(c)\n            ui.display(message)",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  ui.set_text_color(c)\n      ui.display(message)\n  "
+    "wrappedText": "if a:\n  ui.set_text_color(c)\n  ui.display(message)\n  "
   },
   {
     "expectedOutput": "ui.wait(duration)\n",
@@ -127393,7 +127393,7 @@
     "wrappedText": "match action:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case {\"text\": message, \"color\": c}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": duration}:\n        ui.wait(duration)\n    case {\"sound\": url, \"format\": \"ogg\"}:\n        ui.play(url)\n    case {a.b: c}:\n        action()\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
+    "expectedOutput": "case {\"text\": message, \"color\": c}:\n    ui.set_text_color(c)\n    ui.display(message)\ncase {\"sleep\": duration}:\n    ui.wait(duration)\ncase {\"sound\": url, \"format\": \"ogg\"}:\n    ui.play(url)\ncase {a.b: c}:\n    action()\ncase {\"sound\": _, \"format\": _}:\n    warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -128073,13 +128073,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier)) value: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case {\"text\": message, \"color\": c}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": duration}:\n        ui.wait(duration)\n    case {\"sound\": url, \"format\": \"ogg\"}:\n        ui.play(url)\n    case {a.b: c}:\n        action()\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
+    "expectedSourceOut": "case {\"text\": message, \"color\": c}:\n    ui.set_text_color(c)\n    ui.display(message)\ncase {\"sleep\": duration}:\n    ui.wait(duration)\ncase {\"sound\": url, \"format\": \"ogg\"}:\n    ui.play(url)\ncase {a.b: c}:\n    action()\ncase {\"sound\": _, \"format\": _}:\n    warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n        case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case {\"text\": message, \"color\": c}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": duration}:\n            ui.wait(duration)\n        case {\"sound\": url, \"format\": \"ogg\"}:\n            ui.play(url)\n        case {a.b: c}:\n            action()\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n    "
+    "wrappedText": "match 0:\n    case {\"text\": message, \"color\": c}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": duration}:\n        ui.wait(duration)\n    case {\"sound\": url, \"format\": \"ogg\"}:\n        ui.play(url)\n    case {a.b: c}:\n        action()\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n    "
   },
   {
     "expectedOutput": "case {\"text\": message, \"color\": c}:\n    ui.set_text_color(c)\n    ui.display(message)\n",
@@ -135262,7 +135262,7 @@
     "wrappedText": "for action in actions:\n    match action:\n        case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n"
   },
   {
-    "expectedOutput": "match action:\n        case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n",
+    "expectedOutput": "match action:\n    case {\"text\": str(message), \"color\": str(c)}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": float(duration)}:\n        ui.wait(duration)\n    case {\"sound\": str(url), \"format\": \"ogg\"}:\n        ui.play(url)\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -135973,16 +135973,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (match_statement subject: (subjects elements: (identifier)) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))) (dedent)))",
-    "expectedSourceOut": "match action:\n        case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n",
+    "expectedSourceOut": "match action:\n    case {\"text\": str(message), \"color\": str(c)}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": float(duration)}:\n        ui.wait(duration)\n    case {\"sound\": str(url), \"format\": \"ogg\"}:\n        ui.play(url)\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    match action:\n        case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  match action:\n          case {\"text\": str(message), \"color\": str(c)}:\n              ui.set_text_color(c)\n              ui.display(message)\n          case {\"sleep\": float(duration)}:\n              ui.wait(duration)\n          case {\"sound\": str(url), \"format\": \"ogg\"}:\n              ui.play(url)\n          case {\"sound\": _, \"format\": _}:\n              warning(\"Unsupported audio format\")\n  "
+    "wrappedText": "if a:\n  match action:\n      case {\"text\": str(message), \"color\": str(c)}:\n          ui.set_text_color(c)\n          ui.display(message)\n      case {\"sleep\": float(duration)}:\n          ui.wait(duration)\n      case {\"sound\": str(url), \"format\": \"ogg\"}:\n          ui.play(url)\n      case {\"sound\": _, \"format\": _}:\n          warning(\"Unsupported audio format\")\n  "
   },
   {
-    "expectedOutput": "ui.set_text_color(c)\n    ui.display(message)\n",
+    "expectedOutput": "ui.set_text_color(c)\nui.display(message)\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -136077,13 +136077,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))",
-    "expectedSourceOut": "ui.set_text_color(c)\n    ui.display(message)\n",
+    "expectedSourceOut": "ui.set_text_color(c)\nui.display(message)\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n            ui.set_text_color(c)\n            ui.display(message)",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  ui.set_text_color(c)\n      ui.display(message)\n  "
+    "wrappedText": "if a:\n  ui.set_text_color(c)\n  ui.display(message)\n  "
   },
   {
     "expectedOutput": "ui.wait(duration)\n",
@@ -138049,7 +138049,7 @@
     "wrappedText": "match action:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case {\"text\": str(message), \"color\": str(c)}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": float(duration)}:\n        ui.wait(duration)\n    case {\"sound\": str(url), \"format\": \"ogg\"}:\n        ui.play(url)\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
+    "expectedOutput": "case {\"text\": str(message), \"color\": str(c)}:\n    ui.set_text_color(c)\n    ui.display(message)\ncase {\"sleep\": float(duration)}:\n    ui.wait(duration)\ncase {\"sound\": str(url), \"format\": \"ogg\"}:\n    ui.play(url)\ncase {\"sound\": _, \"format\": _}:\n    warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -138739,13 +138739,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (dotted_name name: (identifier))))))))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (attribute object: (identifier) property: (identifier)) arguments: (argument_list arguments: (argument_list_elements item: (identifier)))))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (dict_pattern elements: (dict_pattern_elements item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))) item: (key_value_pattern key: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end)) value: (case_pattern (simple_pattern (wildcard_pattern)))))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (string string_start: (string_start) content: (string_content elements: (string_fragment)) string_end: (string_end))))))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case {\"text\": str(message), \"color\": str(c)}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": float(duration)}:\n        ui.wait(duration)\n    case {\"sound\": str(url), \"format\": \"ogg\"}:\n        ui.play(url)\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n",
+    "expectedSourceOut": "case {\"text\": str(message), \"color\": str(c)}:\n    ui.set_text_color(c)\n    ui.display(message)\ncase {\"sleep\": float(duration)}:\n    ui.wait(duration)\ncase {\"sound\": str(url), \"format\": \"ogg\"}:\n    ui.play(url)\ncase {\"sound\": _, \"format\": _}:\n    warning(\"Unsupported audio format\")\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n        case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case {\"text\": str(message), \"color\": str(c)}:\n            ui.set_text_color(c)\n            ui.display(message)\n        case {\"sleep\": float(duration)}:\n            ui.wait(duration)\n        case {\"sound\": str(url), \"format\": \"ogg\"}:\n            ui.play(url)\n        case {\"sound\": _, \"format\": _}:\n            warning(\"Unsupported audio format\")\n    "
+    "wrappedText": "match 0:\n    case {\"text\": str(message), \"color\": str(c)}:\n        ui.set_text_color(c)\n        ui.display(message)\n    case {\"sleep\": float(duration)}:\n        ui.wait(duration)\n    case {\"sound\": str(url), \"format\": \"ogg\"}:\n        ui.play(url)\n    case {\"sound\": _, \"format\": _}:\n        warning(\"Unsupported audio format\")\n    "
   },
   {
     "expectedOutput": "case {\"text\": str(message), \"color\": str(c)}:\n    ui.set_text_color(c)\n    ui.display(message)\n",
@@ -146806,7 +146806,7 @@
     "wrappedText": "match x:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case Something(): # no args\n        foo1()\n    case Something.Else(): # more complex class name\n        foo2()\n    case Point2D(0, 1, 2): # three args\n        foo3()\n    case Point3D(x=0, y=0, z=0): # kw args\n        foo4()\n    case Point3D(34, x=0, y=0, z=0): # positional + kw args\n        foo5()\n    case Point2D(0, 1, 2,): # three args + trail comma\n        foo6()\n    case Point3D(x=0, y=0, z=0,): # kw args + trail comma\n        foo7()\n    case Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n        foo8()\n",
+    "expectedOutput": "case Something(): # no args\n    foo1()\ncase Something.Else(): # more complex class name\n    foo2()\ncase Point2D(0, 1, 2): # three args\n    foo3()\ncase Point3D(x=0, y=0, z=0): # kw args\n    foo4()\ncase Point3D(34, x=0, y=0, z=0): # positional + kw args\n    foo5()\ncase Point2D(0, 1, 2,): # three args + trail comma\n    foo6()\ncase Point3D(x=0, y=0, z=0,): # kw args + trail comma\n    foo7()\ncase Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n    foo8()\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -147591,13 +147591,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name qualifier: (dotted_name name: (identifier)) name: (identifier))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (simple_pattern (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (simple_pattern (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (class_pattern type: (dotted_name name: (identifier)) arguments: (list_pattern_case_patterns item: (case_pattern (simple_pattern (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))) item: (case_pattern (keyword_pattern name: (identifier) pattern: (integer_decimal_plain))))))) (comment) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case Something(): # no args\n        foo1()\n    case Something.Else(): # more complex class name\n        foo2()\n    case Point2D(0, 1, 2): # three args\n        foo3()\n    case Point3D(x=0, y=0, z=0): # kw args\n        foo4()\n    case Point3D(34, x=0, y=0, z=0): # positional + kw args\n        foo5()\n    case Point2D(0, 1, 2,): # three args + trail comma\n        foo6()\n    case Point3D(x=0, y=0, z=0,): # kw args + trail comma\n        foo7()\n    case Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n        foo8()\n",
+    "expectedSourceOut": "case Something(): # no args\n    foo1()\ncase Something.Else(): # more complex class name\n    foo2()\ncase Point2D(0, 1, 2): # three args\n    foo3()\ncase Point3D(x=0, y=0, z=0): # kw args\n    foo4()\ncase Point3D(34, x=0, y=0, z=0): # positional + kw args\n    foo5()\ncase Point2D(0, 1, 2,): # three args + trail comma\n    foo6()\ncase Point3D(x=0, y=0, z=0,): # kw args + trail comma\n    foo7()\ncase Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n    foo8()\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case Something(): # no args\n        foo1()\n    case Something.Else(): # more complex class name\n        foo2()\n    case Point2D(0, 1, 2): # three args\n        foo3()\n    case Point3D(x=0, y=0, z=0): # kw args\n        foo4()\n    case Point3D(34, x=0, y=0, z=0): # positional + kw args\n        foo5()\n    case Point2D(0, 1, 2,): # three args + trail comma\n        foo6()\n    case Point3D(x=0, y=0, z=0,): # kw args + trail comma\n        foo7()\n    case Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n        foo8()",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case Something(): # no args\n            foo1()\n        case Something.Else(): # more complex class name\n            foo2()\n        case Point2D(0, 1, 2): # three args\n            foo3()\n        case Point3D(x=0, y=0, z=0): # kw args\n            foo4()\n        case Point3D(34, x=0, y=0, z=0): # positional + kw args\n            foo5()\n        case Point2D(0, 1, 2,): # three args + trail comma\n            foo6()\n        case Point3D(x=0, y=0, z=0,): # kw args + trail comma\n            foo7()\n        case Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n            foo8()\n    "
+    "wrappedText": "match 0:\n    case Something(): # no args\n        foo1()\n    case Something.Else(): # more complex class name\n        foo2()\n    case Point2D(0, 1, 2): # three args\n        foo3()\n    case Point3D(x=0, y=0, z=0): # kw args\n        foo4()\n    case Point3D(34, x=0, y=0, z=0): # positional + kw args\n        foo5()\n    case Point2D(0, 1, 2,): # three args + trail comma\n        foo6()\n    case Point3D(x=0, y=0, z=0,): # kw args + trail comma\n        foo7()\n    case Point3D(34, x=0, y=0, z=0,): # positional + kw args + trail comma\n        foo8()\n    "
   },
   {
     "expectedOutput": "case Something(): # no args\n    foo1()\n",
@@ -154512,7 +154512,7 @@
     "wrappedText": "match x:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case -3 + 5j:\n        pass\n    case -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case -3. + 5j:\n        pass\n    case 3 - 5.j:\n        pass\n",
+    "expectedOutput": "case -3 + 5j:\n    pass\ncase -3 + 5j as b2:\n    pass\ncase 3j as b1, -3 + 5j as b2:\n    pass\ncase -3. + 5j:\n    pass\ncase 3 - 5.j:\n    pass\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -154773,13 +154773,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case -3 + 5j:\n        pass\n    case -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case -3. + 5j:\n        pass\n    case 3 - 5.j:\n        pass\n",
+    "expectedSourceOut": "case -3 + 5j:\n    pass\ncase -3 + 5j as b2:\n    pass\ncase 3j as b1, -3 + 5j as b2:\n    pass\ncase -3. + 5j:\n    pass\ncase 3 - 5.j:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case  -3 + 5j:\n        pass\n    case  -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case  -3. + 5j:\n        pass\n    case  3 - 5.j:\n        pass",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case -3 + 5j:\n            pass\n        case -3 + 5j as b2:\n            pass\n        case 3j as b1, -3 + 5j as b2:\n            pass\n        case -3. + 5j:\n            pass\n        case 3 - 5.j:\n            pass\n    "
+    "wrappedText": "match 0:\n    case -3 + 5j:\n        pass\n    case -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case -3. + 5j:\n        pass\n    case 3 - 5.j:\n        pass\n    "
   },
   {
     "expectedOutput": "case -3 + 5j:\n    pass\n",
@@ -156906,7 +156906,7 @@
     "wrappedText": "match x:\n    case *x,:\n        y = 0"
   },
   {
-    "expectedOutput": "case a1, *a2, a3:\n        pass\n",
+    "expectedOutput": "case a1, *a2, a3:\n    pass\n",
     "grammar": "python",
     "input": {
       "$type": 160,
@@ -156986,13 +156986,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (simple_pattern (dotted_name name: (identifier)))) elements: (case_pattern (simple_pattern (rest_pattern pattern: (identifier)))) elements: (case_pattern (simple_pattern (dotted_name name: (identifier))))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
-    "expectedSourceOut": "case a1, *a2, a3:\n        pass\n",
+    "expectedSourceOut": "case a1, *a2, a3:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "match_block",
     "sourceIn": "\n    case a1, *a2, a3:\n        pass",
     "wrappedOffset": 13,
-    "wrappedText": "match 0:\n    case a1, *a2, a3:\n            pass\n    "
+    "wrappedText": "match 0:\n    case a1, *a2, a3:\n        pass\n    "
   },
   {
     "expectedOutput": "case a1, *a2, a3:\n    pass\n",
@@ -165321,7 +165321,7 @@
     "wrappedText": "while true:\n  pass\n  break\n  continue\n"
   },
   {
-    "expectedOutput": "pass\n  break\n  continue\n",
+    "expectedOutput": "pass\nbreak\ncontinue\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -165368,13 +165368,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (break_statement)) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (continue_statement)) (newline)) (dedent)))",
-    "expectedSourceOut": "pass\n  break\n  continue\n",
+    "expectedSourceOut": "pass\nbreak\ncontinue\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  pass\n  break\n  continue",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  pass\n    break\n    continue\n  "
+    "wrappedText": "if a:\n  pass\n  break\n  continue\n  "
   },
   {
     "expectedOutput": "pass\nbreak\ncontinue\n",
@@ -166230,7 +166230,7 @@
     "wrappedText": "if a:\n  b\n  c\n"
   },
   {
-    "expectedOutput": "b\n  c\n",
+    "expectedOutput": "b\nc\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -166279,13 +166279,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))",
-    "expectedSourceOut": "b\n  c\n",
+    "expectedSourceOut": "b\nc\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  b\n  c",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  b\n    c\n  "
+    "wrappedText": "if a:\n  b\n  c\n  "
   },
   {
     "expectedOutput": "b\nc\n",
@@ -168654,7 +168654,7 @@
     "wrappedText": "if e:\n  f\n"
   },
   {
-    "expectedOutput": "if b:\n    c\n  else:\n    if e:\n      f\n",
+    "expectedOutput": "if b:\n  c\nelse:\n  if e:\n    f\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -168744,13 +168744,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (if_statement condition: (identifier) consequence: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))) alternative: (else_clause body: (suite_block (indent) (block statements: (if_statement condition: (identifier) consequence: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent))))) (dedent)))",
-    "expectedSourceOut": "if b:\n    c\n  else:\n    if e:\n      f\n",
+    "expectedSourceOut": "if b:\n  c\nelse:\n  if e:\n    f\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  if b:\n    c\n  else:\n    if e:\n      f",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  if b:\n      c\n    else:\n      if e:\n        f\n  "
+    "wrappedText": "if a:\n  if b:\n    c\n  else:\n    if e:\n      f\n  "
   },
   {
     "expectedOutput": "c\n",
@@ -168795,7 +168795,7 @@
     "wrappedText": "if a:\n  c\n  "
   },
   {
-    "expectedOutput": "if e:\n    f\n",
+    "expectedOutput": "if e:\n  f\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -168843,13 +168843,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (if_statement condition: (identifier) consequence: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "if e:\n    f\n",
+    "expectedSourceOut": "if e:\n  f\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    if e:\n      f",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  if e:\n      f\n  "
+    "wrappedText": "if a:\n  if e:\n    f\n  "
   },
   {
     "expectedOutput": "f\n",
@@ -169813,7 +169813,7 @@
     "wrappedText": "if a:\n  d\n  "
   },
   {
-    "expectedOutput": "e\n  f\n",
+    "expectedOutput": "e\nf\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -169862,13 +169862,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))",
-    "expectedSourceOut": "e\n  f\n",
+    "expectedSourceOut": "e\nf\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  e\n  f",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  e\n    f\n  "
+    "wrappedText": "if a:\n  e\n  f\n  "
   },
   {
     "expectedOutput": "b\n",
@@ -171121,7 +171121,7 @@
     "wrappedText": "x, = d"
   },
   {
-    "expectedOutput": "print line\n  for character, j in line:\n    print character\n",
+    "expectedOutput": "print line\nfor character, j in line:\n  print character\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -171218,13 +171218,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier))))) (newline)) statements: (for_statement target: (bare_tuple_pattern elements: (identifier) elements: (identifier)) iterable: (identifier) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier))))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "print line\n  for character, j in line:\n    print character\n",
+    "expectedSourceOut": "print line\nfor character, j in line:\n  print character\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  print line\n  for character, j in line:\n    print character",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  print line\n    for character, j in line:\n      print character\n  "
+    "wrappedText": "if a:\n  print line\n  for character, j in line:\n    print character\n  "
   },
   {
     "expectedOutput": "print character\n",
@@ -173893,7 +173893,7 @@
     "wrappedText": "if a:\n  a\n  "
   },
   {
-    "expectedOutput": "c\n  d\n",
+    "expectedOutput": "c\nd\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -173942,13 +173942,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))",
-    "expectedSourceOut": "c\n  d\n",
+    "expectedSourceOut": "c\nd\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  c\n  d",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  c\n    d\n  "
+    "wrappedText": "if a:\n  c\n  d\n  "
   },
   {
     "expectedOutput": "e\n",
@@ -185799,7 +185799,7 @@
     "wrappedText": "if a:\n  return h, i, j, k, kwarg\n  "
   },
   {
-    "expectedOutput": "i((*a))\n  j(((*a)))\n",
+    "expectedOutput": "i((*a))\nj(((*a)))\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -185895,13 +185895,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (list_splat expression: (identifier)))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (parenthesized_list_splat expression: (parenthesized_list_splat expression: (list_splat expression: (identifier))))))))) (newline)) (dedent)))",
-    "expectedSourceOut": "i((*a))\n  j(((*a)))\n",
+    "expectedSourceOut": "i((*a))\nj(((*a)))\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  i((*a))\n  j(((*a)))",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  i((*a))\n    j(((*a)))\n  "
+    "wrappedText": "if a:\n  i((*a))\n  j(((*a)))\n  "
   },
   {
     "expectedOutput": "pass\n",
@@ -188216,7 +188216,7 @@
     "wrappedText": "if d:\n  print e\n  while f():\n"
   },
   {
-    "expectedOutput": "print e\n  while f():\n",
+    "expectedOutput": "print e\nwhile f():\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -188275,13 +188275,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier))))) (newline)) statements: (while_statement condition: (call function: (identifier) arguments: (argument_list)) body: (suite_empty (newline))) (dedent)))",
-    "expectedSourceOut": "print e\n  while f():\n",
+    "expectedSourceOut": "print e\nwhile f():\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  print e\n  while f():",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  print e\n    while f():\n  "
+    "wrappedText": "if a:\n  print e\n  while f():\n  "
   },
   {
     "expectedOutput": "print e\nwhile f():\n",
@@ -189257,7 +189257,7 @@
     "wrappedText": "class D(Sequence[T, U]):\n  pass\n"
   },
   {
-    "expectedOutput": "def b(self):\n    return c\n",
+    "expectedOutput": "def b(self):\n  return c\n",
     "grammar": "python",
     "input": {
       "$type": 320,
@@ -189319,13 +189319,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "def b(self):\n    return c\n",
+    "expectedSourceOut": "def b(self):\n  return c\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block_class_declaration",
     "sourceIn": "\n  def b(self):\n    return c",
     "wrappedOffset": 11,
-    "wrappedText": "class A:\n  def b(self):\n      return c\n  "
+    "wrappedText": "class A:\n  def b(self):\n    return c\n  "
   },
   {
     "expectedOutput": "pass\n",
@@ -189364,7 +189364,7 @@
     "wrappedText": "class A:\n  pass\n  "
   },
   {
-    "expectedOutput": "def method1(self):\n    return\n",
+    "expectedOutput": "def method1(self):\n  return\n",
     "grammar": "python",
     "input": {
       "$type": 320,
@@ -189422,13 +189422,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (return_statement)) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "def method1(self):\n    return\n",
+    "expectedSourceOut": "def method1(self):\n  return\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block_class_declaration",
     "sourceIn": "\n  def method1(self):\n    return",
     "wrappedOffset": 11,
-    "wrappedText": "class A:\n  def method1(self):\n      return\n  "
+    "wrappedText": "class A:\n  def method1(self):\n    return\n  "
   },
   {
     "expectedOutput": "pass\n",
@@ -191098,7 +191098,7 @@
     "wrappedText": "_f(B, C)"
   },
   {
-    "expectedOutput": "def d():\n    e\n",
+    "expectedOutput": "def d():\n  e\n",
     "grammar": "python",
     "input": {
       "$type": 320,
@@ -191150,13 +191150,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))) (dedent)))",
-    "expectedSourceOut": "def d():\n    e\n",
+    "expectedSourceOut": "def d():\n  e\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block_class_declaration",
     "sourceIn": "\n  def d():\n    e",
     "wrappedOffset": 11,
-    "wrappedText": "class A:\n  def d():\n      e\n  "
+    "wrappedText": "class A:\n  def d():\n    e\n  "
   },
   {
     "expectedOutput": "def d():\n  e\n",
@@ -192662,7 +192662,7 @@
     "wrappedText": "class C:\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g\n"
   },
   {
-    "expectedOutput": "@d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g\n",
+    "expectedOutput": "@d(1)\n@e[2].f.g\ndef f():\n  g\n\n@f()\nasync def f():\n  g\n",
     "grammar": "python",
     "input": {
       "$type": 320,
@@ -192836,13 +192836,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block_class_declaration (indent) (block_class_declaration statements: (decorated_definition_class_declaration (decorator expression: (call function: (identifier) arguments: (argument_list arguments: (argument_list_elements item: (integer_decimal_plain)))) newline: (newline)) (decorator expression: (attribute object: (attribute object: (subscript object: (identifier) index: (subscripts elements: (integer_decimal_plain))) property: (identifier)) property: (identifier)) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))) statements: (decorated_definition_class_declaration (decorator expression: (call function: (identifier) arguments: (argument_list)) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent))))) (dedent)))",
-    "expectedSourceOut": "@d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g\n",
+    "expectedSourceOut": "@d(1)\n@e[2].f.g\ndef f():\n  g\n\n@f()\nasync def f():\n  g\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block_class_declaration",
     "sourceIn": "\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g",
     "wrappedOffset": 11,
-    "wrappedText": "class A:\n  @d(1)\n    @e[2].f.g\n    def f():\n      g\n  \n    @f()\n    async def f():\n      g\n  "
+    "wrappedText": "class A:\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n  \n  @f()\n  async def f():\n    g\n  "
   },
   {
     "expectedOutput": "@d(1)\n@e[2].f.g\ndef f():\n  g\n\n@f()\nasync def f():\n  g\n",
@@ -196071,7 +196071,7 @@
     "wrappedText": "if a:\n  # one\n  # two\n  # three\n  b\n  # four\n  c\n"
   },
   {
-    "expectedOutput": "# one\n  # two\n  # three\n  b\n  # four\n  c\n",
+    "expectedOutput": "# one\n# two\n# three\nb\n# four\nc\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -196148,13 +196148,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (comment) (comment) (comment) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (comment) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (dedent)))",
-    "expectedSourceOut": "# one\n  # two\n  # three\n  b\n  # four\n  c\n",
+    "expectedSourceOut": "# one\n# two\n# three\nb\n# four\nc\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  # one\n# two\n    # three\n  b\n    # four\n  c",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  # one\n    # two\n    # three\n    b\n    # four\n    c\n  "
+    "wrappedText": "if a:\n  # one\n  # two\n  # three\n  b\n  # four\n  c\n  "
   },
   {
     "expectedOutput": "b\n# four\nc\n",
@@ -197214,7 +197214,7 @@
     "wrappedText": "if b:\n  b # comment\n"
   },
   {
-    "expectedOutput": "b\n  # one\n  # two\n",
+    "expectedOutput": "b\n# one\n# two\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -197262,16 +197262,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (comment) (comment) (dedent)))",
-    "expectedSourceOut": "b\n  # one\n  # two\n",
+    "expectedSourceOut": "b\n# one\n# two\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  b\n  # one\n  # two",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  b\n    # one\n    # two\n  "
+    "wrappedText": "if a:\n  b\n  # one\n  # two\n  "
   },
   {
-    "expectedOutput": "d\n  # three\n  # four\n",
+    "expectedOutput": "d\n# three\n# four\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -197319,16 +197319,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (newline)) (comment) (comment) (dedent)))",
-    "expectedSourceOut": "d\n  # three\n  # four\n",
+    "expectedSourceOut": "d\n# three\n# four\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n  d\n    # three\n      # four",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  d\n    # three\n    # four\n  "
+    "wrappedText": "if a:\n  d\n  # three\n  # four\n  "
   },
   {
-    "expectedOutput": "if b:\n    b # comment\n  b # comment\n",
+    "expectedOutput": "if b:\n  b # comment\nb # comment\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -197412,13 +197412,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (if_statement condition: (identifier) consequence: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (comment) (newline)) (dedent)))) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (identifier))) (comment) (newline)) (dedent)))",
-    "expectedSourceOut": "if b:\n    b # comment\n  b # comment\n",
+    "expectedSourceOut": "if b:\n  b # comment\nb # comment\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    if b:\n        b # comment\n    b # comment",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  if b:\n      b # comment\n    b # comment\n  "
+    "wrappedText": "if a:\n  if b:\n    b # comment\n  b # comment\n  "
   },
   {
     "expectedOutput": "b # comment\n",
@@ -200427,7 +200427,7 @@
     "wrappedText": "if a:\n    b()\n\n\n    c()\n\n\n    def d():\n        e()\n\n\n    f()\n"
   },
   {
-    "expectedOutput": "b()\n\n\n    c()\n\n\n    def d():\n        e()\n\n\n    f()\n",
+    "expectedOutput": "b()\n\n\nc()\n\n\ndef d():\n    e()\n\n\nf()\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -200572,13 +200572,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) statements: (function_definition name: (identifier) parameters: (parameters) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (call function: (identifier) arguments: (argument_list)))) (newline)) (dedent)))",
-    "expectedSourceOut": "b()\n\n\n    c()\n\n\n    def d():\n        e()\n\n\n    f()\n",
+    "expectedSourceOut": "b()\n\n\nc()\n\n\ndef d():\n    e()\n\n\nf()\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n\n\n    b()\n\n\n    c()\n\n\n    def d():\n\n\n        e()\n\n\n    f()",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  b()\n  \n  \n      c()\n  \n  \n      def d():\n          e()\n  \n  \n      f()\n  "
+    "wrappedText": "if a:\n  b()\n  \n  \n  c()\n  \n  \n  def d():\n      e()\n  \n  \n  f()\n  "
   },
   {
     "expectedOutput": "e()\n",
@@ -207775,7 +207775,7 @@
     "wrappedText": "def _f():\n    pass"
   },
   {
-    "expectedOutput": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA\n",
+    "expectedOutput": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\nreturn TA\n",
     "grammar": "python",
     "input": {
       "$type": 310,
@@ -207997,13 +207997,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (type_alias_statement name: (identifier) type_parameters: (type_params items: (type_params_items item: (type_param_type_var name: (identifier)) item: (type_param_type_var_tuple name: (identifier)) item: (type_param_param_spec name: (identifier)))) value: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (generic_type name: (identifier) type_parameter: (type_parameter (types item: (type (identifier)) item: (type (splat_type type: (identifier))))))))))))))))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (return_statement (identifier))) (newline)) (dedent)))",
-    "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA\n",
+    "expectedSourceOut": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\nreturn TA\n",
     "grammar": "python",
     "kind": "roundtrip",
     "pattern": "suite_block",
     "sourceIn": "\n    type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n    return TA",
     "wrappedOffset": 8,
-    "wrappedText": "if a:\n  type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n      return TA\n  "
+    "wrappedText": "if a:\n  type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\n  return TA\n  "
   },
   {
     "expectedOutput": "type TA[T2, *Ts2, **P2] = tuple[Callable[P, tuple[T, *Ts]], Callable[P2, tuple[T2, *Ts2]]]\nreturn TA\n",

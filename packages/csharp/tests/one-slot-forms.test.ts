@@ -55,10 +55,10 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 	it('takes the items of a list slot, one array of them, or none', () => {
 		const statement = kinds.BreakStatement;
 		const plain = text(build.switchSection.default(statement, statement));
-		expect(plain).toBe('default : break; break;');
+		expect(plain).toBe('default: break; break;');
 		expect(text(build.switchSection.default([statement, statement]))).toBe(plain);
 		expect(text(build.switchSection.default({ statements: [statement, statement] }))).toBe(plain);
-		expect(text(build.switchSection.default())).toBe('default :');
+		expect(text(build.switchSection.default())).toBe('default:');
 	});
 
 	it('takes what a kind with one slot takes when that slot holds one kind', () => {
@@ -86,8 +86,8 @@ describe.each(engines)('a form that leaves one slot takes its value ($nodeStorag
 
 	it('takes the arguments of a constructor initializer', () => {
 		const [a, b] = [build.argument({ content: 'a' }), build.argument({ content: 'b' })];
-		expect(text(build.constructorInitializer.base(a, b))).toBe(': base (a, b)');
-		expect(text(build.constructorInitializer.this())).toBe(': this ()');
+		expect(text(build.constructorInitializer.base(a, b))).toBe(': base(a, b)');
+		expect(text(build.constructorInitializer.this())).toBe(': this()');
 	});
 
 	it('takes the value through a parent that seats the form', () => {

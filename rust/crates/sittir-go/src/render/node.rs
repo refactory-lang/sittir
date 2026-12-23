@@ -25169,9 +25169,11 @@ fn render_return_statement<N: ReturnStatementFields + ?Sized>(node: &N, w: &mut 
     let expression_list = View::new(node.expression_list(), "{}");
     w.edge(::sittir_core::types::KindId(192), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("return")?;
-    w.site_at(options::SITE_RETURN_STATEMENT_RETURN_KEYWORD_AFTER);
-    if expression_list.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression_list", ::sittir_core::types::ItemIndex(0), w, |w| expression_list.render(w))?;
+    if expression_list.is_present() {
+        w.site_at(options::SITE_RETURN_STATEMENT_RETURN_KEYWORD_AFTER);
+        if expression_list.is_present() { w.join_arm(::sittir_core::render::JoinArm::NEXT); }
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression_list", ::sittir_core::types::ItemIndex(0), w, |w| expression_list.render(w))?;
+    }
     w.edge(::sittir_core::types::KindId(192), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }

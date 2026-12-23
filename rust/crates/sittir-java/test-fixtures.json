@@ -651,7 +651,7 @@
     "wrappedText": "int c = 5;\n"
   },
   {
-    "expectedOutput": "\nString [] nodeNames = internalCluster().getNodeNames();\nInteger [] inputArrays = new Integer [0x100] [];\n",
+    "expectedOutput": "\nString[] nodeNames = internalCluster().getNodeNames();\nInteger[] inputArrays = new Integer[0x100][];\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -762,16 +762,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (method_invocation name: (identifier) arguments: (argument_list)) property: (identifier)) arguments: (argument_list)))) toplevel_statements: (local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (hex_integer_literal)) dimensions: (dimensions))))))",
-    "expectedSourceOut": "\nString [] nodeNames = internalCluster().getNodeNames();\nInteger [] inputArrays = new Integer [0x100] [];\n",
+    "expectedSourceOut": "\nString[] nodeNames = internalCluster().getNodeNames();\nInteger[] inputArrays = new Integer[0x100][];\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nString[] nodeNames = internalCluster().getNodeNames();\nInteger[][] inputArrays = new Integer[0x100][];\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nString [] nodeNames = internalCluster().getNodeNames();\nInteger [] inputArrays = new Integer [0x100] [];\n"
+    "wrappedText": "\nString[] nodeNames = internalCluster().getNodeNames();\nInteger[] inputArrays = new Integer[0x100][];\n"
   },
   {
-    "expectedOutput": "String [] nodeNames = internalCluster().getNodeNames();",
+    "expectedOutput": "String[] nodeNames = internalCluster().getNodeNames();",
     "grammar": "java",
     "input": {
       "$type": 303,
@@ -828,16 +828,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (method_invocation (method_invocation_arm object: (method_invocation name: (identifier) arguments: (argument_list)) property: (identifier)) arguments: (argument_list))))",
-    "expectedSourceOut": "String [] nodeNames = internalCluster().getNodeNames();",
+    "expectedSourceOut": "String[] nodeNames = internalCluster().getNodeNames();",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "local_variable_declaration",
     "sourceIn": "String[] nodeNames = internalCluster().getNodeNames();",
     "wrappedOffset": 0,
-    "wrappedText": "String [] nodeNames = internalCluster().getNodeNames();\n"
+    "wrappedText": "String[] nodeNames = internalCluster().getNodeNames();\n"
   },
   {
-    "expectedOutput": "String []",
+    "expectedOutput": "String[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -857,13 +857,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "String []",
+    "expectedSourceOut": "String[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "String[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -960,7 +960,7 @@
     "wrappedText": "int nodeNames = internalCluster().getNodeNames();\n"
   },
   {
-    "expectedOutput": "inputArrays = new Integer [0x100] []",
+    "expectedOutput": "inputArrays = new Integer[0x100][]",
     "grammar": "java",
     "input": {
       "$type": 285,
@@ -1001,13 +1001,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) value: (array_creation_expression type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (hex_integer_literal)) dimensions: (dimensions))))",
-    "expectedSourceOut": "inputArrays = new Integer [0x100] []",
+    "expectedSourceOut": "inputArrays = new Integer[0x100][]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "inputArrays = new Integer[0x100][]",
     "wrappedOffset": 4,
-    "wrappedText": "int inputArrays = new Integer [0x100] [];\n"
+    "wrappedText": "int inputArrays = new Integer[0x100][];\n"
   },
   {
     "expectedOutput": "internalCluster().getNodeNames()",
@@ -1162,7 +1162,7 @@
     "wrappedText": "class _H { Object _r = c(); }"
   },
   {
-    "expectedOutput": "new Integer [0x100] []",
+    "expectedOutput": "new Integer[0x100][]",
     "grammar": "java",
     "input": {
       "$type": 183,
@@ -1196,16 +1196,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_creation_expression type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (hex_integer_literal)) dimensions: (dimensions)))",
-    "expectedSourceOut": "new Integer [0x100] []",
+    "expectedSourceOut": "new Integer[0x100][]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_creation_expression",
     "sourceIn": "new Integer[0x100][]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = new Integer [0x100] []; }"
+    "wrappedText": "class _H { Object _r = new Integer[0x100][]; }"
   },
   {
-    "expectedOutput": "[0x100] []",
+    "expectedOutput": "[0x100][]",
     "grammar": "java",
     "input": {
       "$type": 309,
@@ -1231,13 +1231,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_creation_expression_arm1 dimensions: (dimensions_expr expression: (hex_integer_literal)) dimensions: (dimensions))",
-    "expectedSourceOut": "[0x100] []",
+    "expectedSourceOut": "[0x100][]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_creation_expression_arm1",
     "sourceIn": "[0x100][]",
     "wrappedOffset": 34,
-    "wrappedText": "class _H { Object _r = new Integer[0x100] []; }"
+    "wrappedText": "class _H { Object _r = new Integer[0x100][]; }"
   },
   {
     "expectedOutput": "[0x100]",
@@ -7280,7 +7280,7 @@
     "wrappedText": "class _H { Object _r = x = 2; }"
   },
   {
-    "expectedOutput": "\ninterface Top { }\n",
+    "expectedOutput": "\ninterface Top {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -7306,16 +7306,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (interface_declaration name: (identifier) body: (interface_body)))",
-    "expectedSourceOut": "\ninterface Top { }\n",
+    "expectedSourceOut": "\ninterface Top {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ninterface Top {\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ninterface Top { }\n"
+    "wrappedText": "\ninterface Top {}\n"
   },
   {
-    "expectedOutput": "interface Top { }",
+    "expectedOutput": "interface Top {}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -7335,16 +7335,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body))",
-    "expectedSourceOut": "interface Top { }",
+    "expectedSourceOut": "interface Top {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface Top {\n}",
     "wrappedOffset": 0,
-    "wrappedText": "interface Top { }\n"
+    "wrappedText": "interface Top {}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -7357,16 +7357,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{\n}",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { }\n"
+    "wrappedText": "interface I {}\n"
   },
   {
-    "expectedOutput": "\ninterface Left extends Top { }\n\ninterface Bottom extends Left, Right { }\n",
+    "expectedOutput": "\ninterface Left extends Top {}\n\ninterface Bottom extends Left, Right {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -7438,16 +7438,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (interface_declaration name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier))) body: (interface_body)) toplevel_statements: (interface_declaration name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier) type: (identifier))) body: (interface_body)))",
-    "expectedSourceOut": "\ninterface Left extends Top { }\n\ninterface Bottom extends Left, Right { }\n",
+    "expectedSourceOut": "\ninterface Left extends Top {}\n\ninterface Bottom extends Left, Right {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ninterface Left extends Top {\n}\n\ninterface Bottom extends Left, Right {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ninterface Left extends Top { }\n\ninterface Bottom extends Left, Right { }\n"
+    "wrappedText": "\ninterface Left extends Top {}\n\ninterface Bottom extends Left, Right {}\n"
   },
   {
-    "expectedOutput": "interface Left extends Top { }",
+    "expectedOutput": "interface Left extends Top {}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -7479,16 +7479,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier))) body: (interface_body))",
-    "expectedSourceOut": "interface Left extends Top { }",
+    "expectedSourceOut": "interface Left extends Top {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface Left extends Top {\n}",
     "wrappedOffset": 0,
-    "wrappedText": "interface Left extends Top { }\n"
+    "wrappedText": "interface Left extends Top {}\n"
   },
   {
-    "expectedOutput": "interface Bottom extends Left, Right { }",
+    "expectedOutput": "interface Bottom extends Left, Right {}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -7524,13 +7524,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier) type: (identifier))) body: (interface_body))",
-    "expectedSourceOut": "interface Bottom extends Left, Right { }",
+    "expectedSourceOut": "interface Bottom extends Left, Right {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface Bottom extends Left, Right {}",
     "wrappedOffset": 0,
-    "wrappedText": "interface Bottom extends Left, Right { }\n"
+    "wrappedText": "interface Bottom extends Left, Right {}\n"
   },
   {
     "expectedOutput": "extends Top",
@@ -7655,7 +7655,7 @@
     "wrappedText": "interface Left extends Left, Right {\n}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -7668,16 +7668,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{\n}",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { }\n"
+    "wrappedText": "interface I {}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -7690,16 +7690,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{}",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { }\n"
+    "wrappedText": "interface I {}\n"
   },
   {
-    "expectedOutput": "\n@interface SelfRef { }\n",
+    "expectedOutput": "\n@interface SelfRef {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -7725,16 +7725,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (annotation_type_declaration name: (identifier) body: (annotation_type_body)))",
-    "expectedSourceOut": "\n@interface SelfRef { }\n",
+    "expectedSourceOut": "\n@interface SelfRef {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\n@interface SelfRef {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n@interface SelfRef { }\n"
+    "wrappedText": "\n@interface SelfRef {}\n"
   },
   {
-    "expectedOutput": "@interface SelfRef { }",
+    "expectedOutput": "@interface SelfRef {}",
     "grammar": "java",
     "input": {
       "$type": 276,
@@ -7754,16 +7754,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_declaration name: (identifier) body: (annotation_type_body))",
-    "expectedSourceOut": "@interface SelfRef { }",
+    "expectedSourceOut": "@interface SelfRef {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_declaration",
     "sourceIn": "@interface SelfRef {}",
     "wrappedOffset": 0,
-    "wrappedText": "@interface SelfRef { }\n"
+    "wrappedText": "@interface SelfRef {}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 277,
@@ -7776,13 +7776,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_body",
     "sourceIn": "{}",
     "wrappedOffset": 19,
-    "wrappedText": "@interface SelfRef { }\n"
+    "wrappedText": "@interface SelfRef {}\n"
   },
   {
     "expectedOutput": "\nclass Beyonce {\n    void calculateAnswer(double wingSpan, int numberOfEngines, double length, double grossTons) {\n        //do the calculation here\n    }\n}\n",
@@ -14240,7 +14240,7 @@
     "wrappedText": "enum HandSign {\n   STONE, PAPER, STONE\n}\n"
   },
   {
-    "expectedOutput": "\npublic @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }\n",
+    "expectedOutput": "\npublic @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -14310,16 +14310,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (annotation_type_declaration modifiers: (modifiers) name: (identifier) body: (annotation_type_body elements: (enum_declaration name: (identifier) body: (enum_body (enum_constants item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier))))))))",
-    "expectedSourceOut": "\npublic @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }\n",
+    "expectedSourceOut": "\npublic @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic @interface Foo {\n  enum HandSign {\n     SCISSOR, PAPER, STONE\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }\n"
+    "wrappedText": "\npublic @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n"
   },
   {
-    "expectedOutput": "public @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }",
+    "expectedOutput": "public @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 276,
@@ -14383,13 +14383,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_declaration modifiers: (modifiers) name: (identifier) body: (annotation_type_body elements: (enum_declaration name: (identifier) body: (enum_body (enum_constants item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier)))))))",
-    "expectedSourceOut": "public @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }",
+    "expectedSourceOut": "public @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_declaration",
     "sourceIn": "public @interface Foo {\n  enum HandSign {\n     SCISSOR, PAPER, STONE\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "public @interface Foo { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }\n"
+    "wrappedText": "public @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n"
   },
   {
     "expectedOutput": "public",
@@ -14416,7 +14416,7 @@
     "wrappedText": "public class Point {\n}"
   },
   {
-    "expectedOutput": "{ enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }",
+    "expectedOutput": "{\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 277,
@@ -14467,13 +14467,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_body elements: (enum_declaration name: (identifier) body: (enum_body (enum_constants item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier)) item: (enum_constant name: (identifier))))))",
-    "expectedSourceOut": "{ enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }",
+    "expectedSourceOut": "{\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_body",
     "sourceIn": "{\n  enum HandSign {\n     SCISSOR, PAPER, STONE\n  }\n}",
     "wrappedOffset": 19,
-    "wrappedText": "@interface SelfRef { enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n} }\n"
+    "wrappedText": "@interface SelfRef {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n"
   },
   {
     "expectedOutput": "enum HandSign {\n    SCISSOR,\n    PAPER,\n    STONE\n}",
@@ -16298,7 +16298,7 @@
     "wrappedText": "class _H { Object _r = \"\"; }"
   },
   {
-    "expectedOutput": "\ninterface I { record R(int a) {} }\n",
+    "expectedOutput": "\ninterface I {\n    record R(int a) {}\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -16349,16 +16349,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (interface_declaration name: (identifier) body: (interface_body elements: (record_declaration name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (integral_type) name: (identifier))) body: (class_body)))))",
-    "expectedSourceOut": "\ninterface I { record R(int a) {} }\n",
+    "expectedSourceOut": "\ninterface I {\n    record R(int a) {}\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ninterface I { record R(int a) {} }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ninterface I { record R(int a) {} }\n"
+    "wrappedText": "\ninterface I {\n    record R(int a) {}\n}\n"
   },
   {
-    "expectedOutput": "interface I { record R(int a) {} }",
+    "expectedOutput": "interface I {\n    record R(int a) {}\n}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -16403,16 +16403,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body elements: (record_declaration name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (integral_type) name: (identifier))) body: (class_body))))",
-    "expectedSourceOut": "interface I { record R(int a) {} }",
+    "expectedSourceOut": "interface I {\n    record R(int a) {}\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface I { record R(int a) {} }",
     "wrappedOffset": 0,
-    "wrappedText": "interface I { record R(int a) {} }\n"
+    "wrappedText": "interface I {\n    record R(int a) {}\n}\n"
   },
   {
-    "expectedOutput": "{ record R(int a) {} }",
+    "expectedOutput": "{\n    record R(int a) {}\n}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -16450,13 +16450,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body elements: (record_declaration name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (integral_type) name: (identifier))) body: (class_body)))",
-    "expectedSourceOut": "{ record R(int a) {} }",
+    "expectedSourceOut": "{\n    record R(int a) {}\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{ record R(int a) {} }",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { record R(int a) {} }\n"
+    "wrappedText": "interface I {\n    record R(int a) {}\n}\n"
   },
   {
     "expectedOutput": "record R(int a) {}",
@@ -18139,7 +18139,7 @@
     "wrappedText": "class _H { Object _r = c(); }"
   },
   {
-    "expectedOutput": "\nsealed interface A permits B, C { }\n\nfinal class B implements A {}\nnon-sealed interface C extends A { }\n",
+    "expectedOutput": "\nsealed interface A permits B, C {}\n\nfinal class B implements A {}\nnon-sealed interface C extends A {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -18252,16 +18252,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (interface_declaration modifiers: (modifiers) name: (identifier) permits: (permits type_list: (type_list type: (identifier) type: (identifier))) body: (interface_body)) toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) implements: (super_interfaces type_list: (type_list type: (identifier))) body: (class_body)) toplevel_statements: (interface_declaration modifiers: (modifiers) name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier))) body: (interface_body)))",
-    "expectedSourceOut": "\nsealed interface A permits B, C { }\n\nfinal class B implements A {}\nnon-sealed interface C extends A { }\n",
+    "expectedSourceOut": "\nsealed interface A permits B, C {}\n\nfinal class B implements A {}\nnon-sealed interface C extends A {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nsealed interface A permits B, C {\n\n}\n\nfinal class B implements A {}\nnon-sealed interface C extends A {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nsealed interface A permits B, C { }\n\nfinal class B implements A {}\nnon-sealed interface C extends A { }\n"
+    "wrappedText": "\nsealed interface A permits B, C {}\n\nfinal class B implements A {}\nnon-sealed interface C extends A {}\n"
   },
   {
-    "expectedOutput": "sealed interface A permits B, C { }",
+    "expectedOutput": "sealed interface A permits B, C {}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -18303,16 +18303,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration modifiers: (modifiers) name: (identifier) permits: (permits type_list: (type_list type: (identifier) type: (identifier))) body: (interface_body))",
-    "expectedSourceOut": "sealed interface A permits B, C { }",
+    "expectedSourceOut": "sealed interface A permits B, C {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "sealed interface A permits B, C {\n\n}",
     "wrappedOffset": 0,
-    "wrappedText": "sealed interface A permits B, C { }\n"
+    "wrappedText": "sealed interface A permits B, C {}\n"
   },
   {
-    "expectedOutput": "non-sealed interface C extends A { }",
+    "expectedOutput": "non-sealed interface C extends A {}",
     "grammar": "java",
     "input": {
       "$type": 280,
@@ -18350,13 +18350,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration modifiers: (modifiers) name: (identifier) extends_interfaces: (extends_interfaces type_list: (type_list type: (identifier))) body: (interface_body))",
-    "expectedSourceOut": "non-sealed interface C extends A { }",
+    "expectedSourceOut": "non-sealed interface C extends A {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "non-sealed interface C extends A {}",
     "wrappedOffset": 0,
-    "wrappedText": "non-sealed interface C extends A { }\n"
+    "wrappedText": "non-sealed interface C extends A {}\n"
   },
   {
     "expectedOutput": "sealed",
@@ -18550,7 +18550,7 @@
     "wrappedText": "interface Left extends A {\n}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -18563,16 +18563,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{\n\n}",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { }\n"
+    "wrappedText": "interface I {}\n"
   },
   {
-    "expectedOutput": "{ }",
+    "expectedOutput": "{}",
     "grammar": "java",
     "input": {
       "$type": 282,
@@ -18585,13 +18585,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{}",
     "wrappedOffset": 12,
-    "wrappedText": "interface I { }\n"
+    "wrappedText": "interface I {}\n"
   },
   {
     "expectedOutput": "final class B implements A {}",
@@ -18723,7 +18723,7 @@
     "wrappedText": "interface Left extends A {\n}\n"
   },
   {
-    "expectedOutput": "\npublic @interface Reserved { String module(); }\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
+    "expectedOutput": "\npublic @interface Reserved {\n  String module();\n}\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -18873,16 +18873,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (annotation_type_declaration modifiers: (modifiers) name: (identifier) body: (annotation_type_body elements: (annotation_type_element_declaration type: (identifier) name: (identifier)))) toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (false))) statements: (expression_statement expression: (method_invocation name: (identifier) arguments: (argument_list expression: (decimal_integer_literal_arm2) expression: (decimal_integer_literal_arm2)))))))))",
-    "expectedSourceOut": "\npublic @interface Reserved { String module(); }\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
+    "expectedSourceOut": "\npublic @interface Reserved {\n  String module();\n}\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic @interface Reserved {\n    String module();\n}\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic @interface Reserved { String module(); }\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n"
+    "wrappedText": "\npublic @interface Reserved {\n  String module();\n}\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n"
   },
   {
-    "expectedOutput": "public @interface Reserved { String module(); }",
+    "expectedOutput": "public @interface Reserved {\n  String module();\n}",
     "grammar": "java",
     "input": {
       "$type": 276,
@@ -18920,13 +18920,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_declaration modifiers: (modifiers) name: (identifier) body: (annotation_type_body elements: (annotation_type_element_declaration type: (identifier) name: (identifier))))",
-    "expectedSourceOut": "public @interface Reserved { String module(); }",
+    "expectedSourceOut": "public @interface Reserved {\n  String module();\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_declaration",
     "sourceIn": "public @interface Reserved {\n    String module();\n}",
     "wrappedOffset": 0,
-    "wrappedText": "public @interface Reserved { String module(); }\n"
+    "wrappedText": "public @interface Reserved {\n  String module();\n}\n"
   },
   {
     "expectedOutput": "public",
@@ -19001,7 +19001,7 @@
     "wrappedText": "public class Point {\n}"
   },
   {
-    "expectedOutput": "{ String module(); }",
+    "expectedOutput": "{\n  String module();\n}",
     "grammar": "java",
     "input": {
       "$type": 277,
@@ -19026,13 +19026,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(annotation_type_body elements: (annotation_type_element_declaration type: (identifier) name: (identifier)))",
-    "expectedSourceOut": "{ String module(); }",
+    "expectedSourceOut": "{\n  String module();\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "annotation_type_body",
     "sourceIn": "{\n    String module();\n}",
     "wrappedOffset": 19,
-    "wrappedText": "@interface SelfRef { String module(); }\n"
+    "wrappedText": "@interface SelfRef {\n  String module();\n}\n"
   },
   {
     "expectedOutput": "String module();",
@@ -23428,7 +23428,7 @@
     "wrappedText": "class _H { Object _r = 9 / 3; }"
   },
   {
-    "expectedOutput": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C [];\nc instanceof C foo;\nd instanceof final D bar;\n",
+    "expectedOutput": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C[];\nc instanceof C foo;\nd instanceof final D bar;\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -23556,13 +23556,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (instanceof_expression left: (identifier) right: (scoped_type_identifier qualifier: (identifier) name: (identifier)))) toplevel_statements: (expression_statement expression: (instanceof_expression left: (identifier) right: (generic_type (identifier) type_arguments: (type_arguments element: (identifier))))) toplevel_statements: (expression_statement expression: (instanceof_expression left: (identifier) right: (array_type element: (identifier) dimensions: (dimensions)))) toplevel_statements: (expression_statement expression: (instanceof_expression left: (identifier) right: (type_pattern type: (identifier) name: (identifier)))) toplevel_statements: (expression_statement expression: (instanceof_expression left: (identifier) right: (type_pattern type: (identifier) name: (identifier)))))",
-    "expectedSourceOut": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C [];\nc instanceof C foo;\nd instanceof final D bar;\n",
+    "expectedSourceOut": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C[];\nc instanceof C foo;\nd instanceof final D bar;\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C[];\nc instanceof C foo;\nd instanceof final D bar;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C [];\nc instanceof C foo;\nd instanceof final D bar;\n"
+    "wrappedText": "\na instanceof C.D;\na instanceof List<B>;\nc instanceof C[];\nc instanceof C foo;\nd instanceof final D bar;\n"
   },
   {
     "expectedOutput": "a instanceof C.D;",
@@ -23649,7 +23649,7 @@
     "wrappedText": "a instanceof List<B>;\n"
   },
   {
-    "expectedOutput": "c instanceof C [];",
+    "expectedOutput": "c instanceof C[];",
     "grammar": "java",
     "input": {
       "$type": 212,
@@ -23679,13 +23679,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (instanceof_expression left: (identifier) right: (array_type element: (identifier) dimensions: (dimensions))))",
-    "expectedSourceOut": "c instanceof C [];",
+    "expectedSourceOut": "c instanceof C[];",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "c instanceof C[];",
     "wrappedOffset": 0,
-    "wrappedText": "c instanceof C [];\n"
+    "wrappedText": "c instanceof C[];\n"
   },
   {
     "expectedOutput": "c instanceof C foo;",
@@ -23846,7 +23846,7 @@
     "wrappedText": "class _H { Object _r = a instanceof List<B>; }"
   },
   {
-    "expectedOutput": "c instanceof C []",
+    "expectedOutput": "c instanceof C[]",
     "grammar": "java",
     "input": {
       "$type": 176,
@@ -23873,13 +23873,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(instanceof_expression left: (identifier) right: (array_type element: (identifier) dimensions: (dimensions)))",
-    "expectedSourceOut": "c instanceof C []",
+    "expectedSourceOut": "c instanceof C[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "instanceof_expression",
     "sourceIn": "c instanceof C[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = c instanceof C []; }"
+    "wrappedText": "class _H { Object _r = c instanceof C[]; }"
   },
   {
     "expectedOutput": "c instanceof C foo",
@@ -24047,7 +24047,7 @@
     "wrappedText": "class _H { Object _r = Box<B>::apply; }"
   },
   {
-    "expectedOutput": "C []",
+    "expectedOutput": "C[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -24067,13 +24067,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "C []",
+    "expectedSourceOut": "C[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "C[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = C []::new; }"
+    "wrappedText": "class _H { Object _r = C[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -25677,7 +25677,7 @@
     "wrappedText": "class _H { Object _r = c(); }"
   },
   {
-    "expectedOutput": "\nmax =(a > b) ? a : b;\n",
+    "expectedOutput": "\nmax = (a > b) ? a : b;\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -25729,16 +25729,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (assignment_expression left: (identifier) right: (ternary_expression condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) consequence: (identifier) alternative: (identifier)))))",
-    "expectedSourceOut": "\nmax =(a > b) ? a : b;\n",
+    "expectedSourceOut": "\nmax = (a > b) ? a : b;\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nmax = (a > b) ? a : b;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nmax =(a > b) ? a : b;\n"
+    "wrappedText": "\nmax = (a > b) ? a : b;\n"
   },
   {
-    "expectedOutput": "max =(a > b) ? a : b;",
+    "expectedOutput": "max = (a > b) ? a : b;",
     "grammar": "java",
     "input": {
       "$type": 212,
@@ -25784,16 +25784,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (assignment_expression left: (identifier) right: (ternary_expression condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) consequence: (identifier) alternative: (identifier))))",
-    "expectedSourceOut": "max =(a > b) ? a : b;",
+    "expectedSourceOut": "max = (a > b) ? a : b;",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "max = (a > b) ? a : b;",
     "wrappedOffset": 0,
-    "wrappedText": "max =(a > b) ? a : b;\n"
+    "wrappedText": "max = (a > b) ? a : b;\n"
   },
   {
-    "expectedOutput": "max =(a > b) ? a : b",
+    "expectedOutput": "max = (a > b) ? a : b",
     "grammar": "java",
     "input": {
       "$type": 174,
@@ -25836,13 +25836,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(assignment_expression left: (identifier) right: (ternary_expression condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (identifier))) consequence: (identifier) alternative: (identifier)))",
-    "expectedSourceOut": "max =(a > b) ? a : b",
+    "expectedSourceOut": "max = (a > b) ? a : b",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "assignment_expression",
     "sourceIn": "max = (a > b) ? a : b",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = max =(a > b) ? a : b; }"
+    "wrappedText": "class _H { Object _r = max = (a > b) ? a : b; }"
   },
   {
     "expectedOutput": "(a > b) ? a : b",
@@ -27724,7 +27724,7 @@
     "wrappedText": "class _H { Object _r = c(b); }"
   },
   {
-    "expectedOutput": "\nclass WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
+    "expectedOutput": "\nclass WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -27892,16 +27892,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (while_statement condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (decimal_integer_literal_arm2))) body: (block statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (binary_expression left: (string_literal_line elements: (string_fragment)) right: (identifier))))) statements: (expression_statement expression: (update_expression_postfix expression: (identifier))))))))))",
-    "expectedSourceOut": "\nclass WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
+    "expectedSourceOut": "\nclass WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nclass WhileDemo {\n    public static void main(String[] args){\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n"
+    "wrappedText": "\nclass WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n"
   },
   {
-    "expectedOutput": "class WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
+    "expectedOutput": "class WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -28063,16 +28063,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (while_statement condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (decimal_integer_literal_arm2))) body: (block statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (binary_expression left: (string_literal_line elements: (string_fragment)) right: (identifier))))) statements: (expression_statement expression: (update_expression_postfix expression: (identifier)))))))))",
-    "expectedSourceOut": "class WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
+    "expectedSourceOut": "class WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "class WhileDemo {\n    public static void main(String[] args){\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class WhileDemo {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}"
+    "wrappedText": "class WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}"
   },
   {
-    "expectedOutput": "{\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
+    "expectedOutput": "{\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 267,
@@ -28227,16 +28227,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (while_statement condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (decimal_integer_literal_arm2))) body: (block statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (binary_expression left: (string_literal_line elements: (string_fragment)) right: (identifier))))) statements: (expression_statement expression: (update_expression_postfix expression: (identifier))))))))",
-    "expectedSourceOut": "{\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
+    "expectedSourceOut": "{\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_body",
     "sourceIn": "{\n    public static void main(String[] args){\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}",
     "wrappedOffset": 8,
-    "wrappedText": "class A {\n    public static void main(String [] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}"
+    "wrappedText": "class A {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}"
   },
   {
-    "expectedOutput": "public static void main(String [] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}",
+    "expectedOutput": "public static void main(String[] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -28386,13 +28386,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (while_statement condition: (parenthesized_expression expression: (binary_expression left: (identifier) right: (decimal_integer_literal_arm2))) body: (block statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (binary_expression left: (string_literal_line elements: (string_fragment)) right: (identifier))))) statements: (expression_statement expression: (update_expression_postfix expression: (identifier)))))))",
-    "expectedSourceOut": "public static void main(String [] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}",
+    "expectedSourceOut": "public static void main(String[] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "public static void main(String[] args){\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }",
     "wrappedOffset": 0,
-    "wrappedText": "public static void main(String [] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}\n"
+    "wrappedText": "public static void main(String[] args) {\n    int count = 1;\n    while (count < 11) {\n        System.out.println(\"Count is: \" + count);\n        count++;\n    }\n}\n"
   },
   {
     "expectedOutput": "public static",
@@ -28420,7 +28420,7 @@
     "wrappedText": "public static class Point {\n}"
   },
   {
-    "expectedOutput": "(String [] args)",
+    "expectedOutput": "(String[] args)",
     "grammar": "java",
     "input": {
       "$type": 329,
@@ -28452,16 +28452,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier)))",
-    "expectedSourceOut": "(String [] args)",
+    "expectedSourceOut": "(String[] args)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "formal_parameters_list",
     "sourceIn": "(String[] args)",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = (String [] args) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (String[] args) -> x + x; }"
   },
   {
-    "expectedOutput": "String [] args",
+    "expectedOutput": "String[] args",
     "grammar": "java",
     "input": {
       "$type": 299,
@@ -28488,16 +28488,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))",
-    "expectedSourceOut": "String [] args",
+    "expectedSourceOut": "String[] args",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "formal_parameter",
     "sourceIn": "String[] args",
     "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (String [] args) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (String[] args) -> x + x; }"
   },
   {
-    "expectedOutput": "String []",
+    "expectedOutput": "String[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -28517,13 +28517,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "String []",
+    "expectedSourceOut": "String[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "String[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -31986,7 +31986,7 @@
     "wrappedText": "class A {}"
   },
   {
-    "expectedOutput": "\nString [] allMyStrings = new @Nullable String [5];\n",
+    "expectedOutput": "\nString[] allMyStrings = new @Nullable String[5];\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -32053,16 +32053,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))))",
-    "expectedSourceOut": "\nString [] allMyStrings = new @Nullable String [5];\n",
+    "expectedSourceOut": "\nString[] allMyStrings = new @Nullable String[5];\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nString[] allMyStrings = new @Nullable String[5];\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nString [] allMyStrings = new @Nullable String [5];\n"
+    "wrappedText": "\nString[] allMyStrings = new @Nullable String[5];\n"
   },
   {
-    "expectedOutput": "String [] allMyStrings = new @Nullable String [5];",
+    "expectedOutput": "String[] allMyStrings = new @Nullable String[5];",
     "grammar": "java",
     "input": {
       "$type": 303,
@@ -32123,16 +32123,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_variable_declaration type: (array_type element: (identifier) dimensions: (dimensions)) declarator: (variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))))",
-    "expectedSourceOut": "String [] allMyStrings = new @Nullable String [5];",
+    "expectedSourceOut": "String[] allMyStrings = new @Nullable String[5];",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "local_variable_declaration",
     "sourceIn": "String[] allMyStrings = new @Nullable String[5];",
     "wrappedOffset": 0,
-    "wrappedText": "String [] allMyStrings = new @Nullable String [5];\n"
+    "wrappedText": "String[] allMyStrings = new @Nullable String[5];\n"
   },
   {
-    "expectedOutput": "String []",
+    "expectedOutput": "String[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -32152,13 +32152,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "String []",
+    "expectedSourceOut": "String[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "String[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -32183,7 +32183,7 @@
     "wrappedText": "class _H { Object _r = C[]::new; }"
   },
   {
-    "expectedOutput": "allMyStrings = new @Nullable String [5]",
+    "expectedOutput": "allMyStrings = new @Nullable String[5]",
     "grammar": "java",
     "input": {
       "$type": 285,
@@ -32228,16 +32228,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) value: (array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2)))))",
-    "expectedSourceOut": "allMyStrings = new @Nullable String [5]",
+    "expectedSourceOut": "allMyStrings = new @Nullable String[5]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "allMyStrings = new @Nullable String[5]",
     "wrappedOffset": 4,
-    "wrappedText": "int allMyStrings = new @Nullable String [5];\n"
+    "wrappedText": "int allMyStrings = new @Nullable String[5];\n"
   },
   {
-    "expectedOutput": "new @Nullable String [5]",
+    "expectedOutput": "new @Nullable String[5]",
     "grammar": "java",
     "input": {
       "$type": 183,
@@ -32275,13 +32275,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_creation_expression annotations: (marker_annotation name: (identifier)) type: (identifier) (array_creation_expression_arm1 dimensions: (dimensions_expr expression: (decimal_integer_literal_arm2))))",
-    "expectedSourceOut": "new @Nullable String [5]",
+    "expectedSourceOut": "new @Nullable String[5]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_creation_expression",
     "sourceIn": "new @Nullable String[5]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = new @Nullable String [5]; }"
+    "wrappedText": "class _H { Object _r = new @Nullable String[5]; }"
   },
   {
     "expectedOutput": "@Nullable",
@@ -33032,7 +33032,7 @@
     "wrappedText": "class _H { Object _r = record + b; }"
   },
   {
-    "expectedOutput": "\npublic class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n",
+    "expectedOutput": "\npublic class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -33350,16 +33350,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier))) statements: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)))) statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (identifier)))))))))",
-    "expectedSourceOut": "\npublic class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n",
+    "expectedSourceOut": "\npublic class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\npublic class SwitchDemo {\n  public static void main(String[] args) {\n    int destinysChild = 2;\n    String destinysChildString;\n    switch (destinysChild) {\n        case 1:  destinysChildString = \"Beyonce\";\n                 break;\n        case 2:  destinysChildString = \"Kelly\";\n                 break;\n        case 3:  destinysChildString = \"Michelle\";\n                 break;\n        default: destinysChildString = \"Invalid\";\n                 break;\n    }\n    System.out.println(destinysChildString);\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npublic class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n"
+    "wrappedText": "\npublic class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n"
   },
   {
-    "expectedOutput": "public class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
+    "expectedOutput": "public class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -33671,13 +33671,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration modifiers: (modifiers) name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier))) statements: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)))) statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (identifier))))))))",
-    "expectedSourceOut": "public class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
+    "expectedSourceOut": "public class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "public class SwitchDemo {\n  public static void main(String[] args) {\n    int destinysChild = 2;\n    String destinysChildString;\n    switch (destinysChild) {\n        case 1:  destinysChildString = \"Beyonce\";\n                 break;\n        case 2:  destinysChildString = \"Kelly\";\n                 break;\n        case 3:  destinysChildString = \"Michelle\";\n                 break;\n        default: destinysChildString = \"Invalid\";\n                 break;\n    }\n    System.out.println(destinysChildString);\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "public class SwitchDemo {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}"
+    "wrappedText": "public class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}"
   },
   {
     "expectedOutput": "public",
@@ -33729,7 +33729,7 @@
     "wrappedText": "public static class Point {\n}"
   },
   {
-    "expectedOutput": "{\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
+    "expectedOutput": "{\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
     "grammar": "java",
     "input": {
       "$type": 267,
@@ -34028,16 +34028,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier))) statements: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)))) statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (identifier)))))))",
-    "expectedSourceOut": "{\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
+    "expectedSourceOut": "{\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_body",
     "sourceIn": "{\n  public static void main(String[] args) {\n    int destinysChild = 2;\n    String destinysChildString;\n    switch (destinysChild) {\n        case 1:  destinysChildString = \"Beyonce\";\n                 break;\n        case 2:  destinysChildString = \"Kelly\";\n                 break;\n        case 3:  destinysChildString = \"Michelle\";\n                 break;\n        default: destinysChildString = \"Invalid\";\n                 break;\n    }\n    System.out.println(destinysChildString);\n  }\n}",
     "wrappedOffset": 8,
-    "wrappedText": "class A {\n         public static void main(String [] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}"
+    "wrappedText": "class A {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1: destinysChildString = \"Beyonce\";\n                           break;\n                           case 2: destinysChildString = \"Kelly\";\n                           break;\n                           case 3: destinysChildString = \"Michelle\";\n                           break;\n                           default: destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}"
   },
   {
-    "expectedOutput": "public static void main(String [] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}",
+    "expectedOutput": "public static void main(String[] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -34331,16 +34331,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier))) statements: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label (switch_label_arm expression: (decimal_integer_literal_arm2))) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)) (switch_block_statement_group (switch_label) statements: (expression_statement expression: (assignment_expression left: (identifier) right: (string_literal_line elements: (string_fragment)))) statements: (break_statement)))) statements: (expression_statement expression: (method_invocation (method_invocation_arm object: (field_access object: (identifier) property: (identifier)) property: (identifier)) arguments: (argument_list expression: (identifier))))))",
-    "expectedSourceOut": "public static void main(String [] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}",
+    "expectedSourceOut": "public static void main(String[] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "public static void main(String[] args) {\n    int destinysChild = 2;\n    String destinysChildString;\n    switch (destinysChild) {\n        case 1:  destinysChildString = \"Beyonce\";\n                 break;\n        case 2:  destinysChildString = \"Kelly\";\n                 break;\n        case 3:  destinysChildString = \"Michelle\";\n                 break;\n        default: destinysChildString = \"Invalid\";\n                 break;\n    }\n    System.out.println(destinysChildString);\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "public static void main(String [] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}\n"
+    "wrappedText": "public static void main(String[] args) {\n         int destinysChild = 2;\n         String destinysChildString;\n         switch (destinysChild) {\n                  case 1: destinysChildString = \"Beyonce\";\n                  break;\n                  case 2: destinysChildString = \"Kelly\";\n                  break;\n                  case 3: destinysChildString = \"Michelle\";\n                  break;\n                  default: destinysChildString = \"Invalid\";\n                  break;\n         }\n         System.out.println(destinysChildString);\n}\n"
   },
   {
-    "expectedOutput": "(String [] args)",
+    "expectedOutput": "(String[] args)",
     "grammar": "java",
     "input": {
       "$type": 329,
@@ -34372,16 +34372,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(formal_parameters_list element: (formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier)))",
-    "expectedSourceOut": "(String [] args)",
+    "expectedSourceOut": "(String[] args)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "formal_parameters_list",
     "sourceIn": "(String[] args)",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = (String [] args) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (String[] args) -> x + x; }"
   },
   {
-    "expectedOutput": "String [] args",
+    "expectedOutput": "String[] args",
     "grammar": "java",
     "input": {
       "$type": 299,
@@ -34408,16 +34408,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(formal_parameter type: (array_type element: (identifier) dimensions: (dimensions)) name: (identifier))",
-    "expectedSourceOut": "String [] args",
+    "expectedSourceOut": "String[] args",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "formal_parameter",
     "sourceIn": "String[] args",
     "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (String [] args) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (String[] args) -> x + x; }"
   },
   {
-    "expectedOutput": "String []",
+    "expectedOutput": "String[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -34437,13 +34437,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "String []",
+    "expectedSourceOut": "String[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "String[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -41121,7 +41121,7 @@
     "wrappedText": "class _H { Object _r = \"hmmm...\"; }"
   },
   {
-    "expectedOutput": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
+    "expectedOutput": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -41303,16 +41303,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))))",
-    "expectedSourceOut": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
+    "expectedSourceOut": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n"
+    "wrappedText": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n"
   },
   {
-    "expectedOutput": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
+    "expectedOutput": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -41488,16 +41488,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))))",
-    "expectedSourceOut": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
+    "expectedSourceOut": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}"
+    "wrappedText": "class Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}"
   },
   {
-    "expectedOutput": "{\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
+    "expectedOutput": "{\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "grammar": "java",
     "input": {
       "$type": 267,
@@ -41666,13 +41666,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))",
-    "expectedSourceOut": "{\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
+    "expectedSourceOut": "{\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_body",
     "sourceIn": "{\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}",
     "wrappedOffset": 8,
-    "wrappedText": "class A {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}"
+    "wrappedText": "class A {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}"
   },
   {
     "expectedOutput": "int i;",
@@ -41802,7 +41802,7 @@
     "wrappedText": "int ZERO = 0;\n"
   },
   {
-    "expectedOutput": "a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedOutput": "a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "input": {
       "$type": 285,
@@ -41905,13 +41905,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))",
-    "expectedSourceOut": "a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedSourceOut": "a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        }",
     "wrappedOffset": 4,
-    "wrappedText": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n};\n"
+    "wrappedText": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n};\n"
   },
   {
     "expectedOutput": "static final",
@@ -41939,7 +41939,7 @@
     "wrappedText": "static final class Point {\n}"
   },
   {
-    "expectedOutput": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}",
+    "expectedOutput": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -42066,13 +42066,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))",
-    "expectedSourceOut": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}",
+    "expectedSourceOut": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }",
     "wrappedOffset": 0,
-    "wrappedText": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}\n"
+    "wrappedText": "void main() {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}\n"
   },
   {
     "expectedOutput": "()",
@@ -42097,7 +42097,7 @@
     "wrappedText": "class _H { Object _r = () -> x + x; }"
   },
   {
-    "expectedOutput": "{\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}",
+    "expectedOutput": "{\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}",
     "grammar": "java",
     "input": {
       "$type": 211,
@@ -42211,16 +42211,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))",
-    "expectedSourceOut": "{\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}",
+    "expectedSourceOut": "{\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }",
     "wrappedOffset": 7,
-    "wrappedText": "if (x) {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int)(2.0) -> 7;\n        default -> 8;\n    };\n}\n"
+    "wrappedText": "if (x) {\n    int a = switch (i) {\n        case ZERO, 1 -> 6;\n        case (int) (2.0) -> 7;\n        default -> 8;\n    };\n}\n"
   },
   {
-    "expectedOutput": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n};",
+    "expectedOutput": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n};",
     "grammar": "java",
     "input": {
       "$type": 303,
@@ -42329,16 +42329,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))",
-    "expectedSourceOut": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n};",
+    "expectedSourceOut": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n};",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "local_variable_declaration",
     "sourceIn": "int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };",
     "wrappedOffset": 0,
-    "wrappedText": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n};\n"
+    "wrappedText": "int a = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n};\n"
   },
   {
-    "expectedOutput": "switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedOutput": "switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "input": {
       "$type": 199,
@@ -42434,13 +42434,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))",
-    "expectedSourceOut": "switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedSourceOut": "switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_expression",
     "sourceIn": "switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        }",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}; }"
+    "wrappedText": "class _H { Object _r = switch (i) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}; }"
   },
   {
     "expectedOutput": "(i)",
@@ -42494,7 +42494,7 @@
     "wrappedText": "class _H { Object _r = (2.0); }"
   },
   {
-    "expectedOutput": "{\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedOutput": "{\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "input": {
       "$type": 200,
@@ -42580,13 +42580,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))",
-    "expectedSourceOut": "{\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}",
+    "expectedSourceOut": "{\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_block",
     "sourceIn": "{\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        }",
     "wrappedOffset": 34,
-    "wrappedText": "class _H { Object _r = switch (d) {\n    case ZERO, 1 -> 6;\n    case (int)(2.0) -> 7;\n    default -> 8;\n}; }"
+    "wrappedText": "class _H { Object _r = switch (d) {\n    case ZERO, 1 -> 6;\n    case (int) (2.0) -> 7;\n    default -> 8;\n}; }"
   },
   {
     "expectedOutput": "case ZERO, 1 -> 6;",
@@ -42633,7 +42633,7 @@
     "wrappedText": "class _H { Object _r = switch (d) { case ZERO, 1 -> 6; }; }"
   },
   {
-    "expectedOutput": "case (int)(2.0) -> 7;",
+    "expectedOutput": "case (int) (2.0) -> 7;",
     "grammar": "java",
     "input": {
       "$type": 202,
@@ -42674,13 +42674,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2)))",
-    "expectedSourceOut": "case (int)(2.0) -> 7;",
+    "expectedSourceOut": "case (int) (2.0) -> 7;",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_rule",
     "sourceIn": "case (int)(2.0) -> 7;",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case (int)(2.0) -> 7; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case (int) (2.0) -> 7; }; }"
   },
   {
     "expectedOutput": "default -> 8;",
@@ -42749,7 +42749,7 @@
     "wrappedText": "class _H { Object _r = switch (d) { case ZERO, 1 -> 6; }; }"
   },
   {
-    "expectedOutput": "case (int)(2.0)",
+    "expectedOutput": "case (int) (2.0)",
     "grammar": "java",
     "input": {
       "$type": 203,
@@ -42780,13 +42780,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1)))))",
-    "expectedSourceOut": "case (int)(2.0)",
+    "expectedSourceOut": "case (int) (2.0)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_label",
     "sourceIn": "case (int)(2.0)",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case (int)(2.0) -> 6; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case (int) (2.0) -> 6; }; }"
   },
   {
     "expectedOutput": "default",
@@ -42842,7 +42842,7 @@
     "wrappedText": "class _H { Object _r = switch (d) { case ZERO, 1 -> 6; }; }"
   },
   {
-    "expectedOutput": "case (int)(2.0)",
+    "expectedOutput": "case (int) (2.0)",
     "grammar": "java",
     "input": {
       "$type": 321,
@@ -42870,13 +42870,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))",
-    "expectedSourceOut": "case (int)(2.0)",
+    "expectedSourceOut": "case (int) (2.0)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_label_arm",
     "sourceIn": "case (int)(2.0)",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case (int)(2.0) -> 6; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case (int) (2.0) -> 6; }; }"
   },
   {
     "expectedOutput": "6;",
@@ -42954,7 +42954,7 @@
     "wrappedText": "8;\n"
   },
   {
-    "expectedOutput": "(int)(2.0)",
+    "expectedOutput": "(int) (2.0)",
     "grammar": "java",
     "input": {
       "$type": 173,
@@ -42977,13 +42977,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "(int)(2.0)",
+    "expectedSourceOut": "(int) (2.0)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "cast_expression",
     "sourceIn": "(int)(2.0)",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = (int)(2.0); }"
+    "wrappedText": "class _H { Object _r = (int) (2.0); }"
   },
   {
     "expectedOutput": "2.0",
@@ -60029,7 +60029,7 @@
     "wrappedText": "class _H { Object _r = c(); }"
   },
   {
-    "expectedOutput": "\naction = bar::method;\nfoo.bar::method;\nString []::new;\nFoo<T>::apply;\nsuper::something;\n",
+    "expectedOutput": "\naction = bar::method;\nfoo.bar::method;\nString[]::new;\nFoo<T>::apply;\nsuper::something;\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -60142,13 +60142,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (assignment_expression left: (identifier) right: (method_reference (identifier) name: (identifier)))) toplevel_statements: (expression_statement expression: (method_reference (field_access object: (identifier) property: (identifier)) name: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (array_type element: (identifier) dimensions: (dimensions)))) toplevel_statements: (expression_statement expression: (method_reference (generic_type (identifier) type_arguments: (type_arguments element: (identifier))) name: (identifier))) toplevel_statements: (expression_statement expression: (method_reference (super) name: (identifier))))",
-    "expectedSourceOut": "\naction = bar::method;\nfoo.bar::method;\nString []::new;\nFoo<T>::apply;\nsuper::something;\n",
+    "expectedSourceOut": "\naction = bar::method;\nfoo.bar::method;\nString[]::new;\nFoo<T>::apply;\nsuper::something;\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\naction = bar::method;\nfoo.bar::method;\nString[]::new;\nFoo<T>::apply;\nsuper::something;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\naction = bar::method;\nfoo.bar::method;\nString []::new;\nFoo<T>::apply;\nsuper::something;\n"
+    "wrappedText": "\naction = bar::method;\nfoo.bar::method;\nString[]::new;\nFoo<T>::apply;\nsuper::something;\n"
   },
   {
     "expectedOutput": "action = bar::method;",
@@ -60230,7 +60230,7 @@
     "wrappedText": "foo.bar::method;\n"
   },
   {
-    "expectedOutput": "String []::new;",
+    "expectedOutput": "String[]::new;",
     "grammar": "java",
     "input": {
       "$type": 212,
@@ -60257,13 +60257,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement expression: (method_reference (array_type element: (identifier) dimensions: (dimensions))))",
-    "expectedSourceOut": "String []::new;",
+    "expectedSourceOut": "String[]::new;",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "String[]::new;",
     "wrappedOffset": 0,
-    "wrappedText": "String []::new;\n"
+    "wrappedText": "String[]::new;\n"
   },
   {
     "expectedOutput": "Foo<T>::apply;",
@@ -60441,7 +60441,7 @@
     "wrappedText": "class _H { Object _r = foo.bar::method; }"
   },
   {
-    "expectedOutput": "String []::new",
+    "expectedOutput": "String[]::new",
     "grammar": "java",
     "input": {
       "$type": 194,
@@ -60465,13 +60465,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_reference (array_type element: (identifier) dimensions: (dimensions)))",
-    "expectedSourceOut": "String []::new",
+    "expectedSourceOut": "String[]::new",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_reference",
     "sourceIn": "String[]::new",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "Foo<T>::apply",
@@ -60570,7 +60570,7 @@
     "wrappedText": "class _H { Object _r = foo.bar; }"
   },
   {
-    "expectedOutput": "String []",
+    "expectedOutput": "String[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -60590,13 +60590,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (identifier) dimensions: (dimensions))",
-    "expectedSourceOut": "String []",
+    "expectedSourceOut": "String[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "String[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = String []::new; }"
+    "wrappedText": "class _H { Object _r = String[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -64949,7 +64949,7 @@
     "wrappedText": "class _H { Object _r = \"foo\"; }"
   },
   {
-    "expectedOutput": "\nswitch (c) {\n    case int [] a -> {}\n}\n",
+    "expectedOutput": "\nswitch (c) {\n    case int[] a -> {}\n}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -65013,16 +65013,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))))) (block)))))",
-    "expectedSourceOut": "\nswitch (c) {\n    case int [] a -> {}\n}\n",
+    "expectedSourceOut": "\nswitch (c) {\n    case int[] a -> {}\n}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nswitch (c) {\n    case int[] a -> {\n    }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nswitch (c) {\n    case int [] a -> {}\n}\n"
+    "wrappedText": "\nswitch (c) {\n    case int[] a -> {}\n}\n"
   },
   {
-    "expectedOutput": "switch (c) {\n    case int [] a -> {}\n}",
+    "expectedOutput": "switch (c) {\n    case int[] a -> {}\n}",
     "grammar": "java",
     "input": {
       "$type": 199,
@@ -65080,13 +65080,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))))) (block))))",
-    "expectedSourceOut": "switch (c) {\n    case int [] a -> {}\n}",
+    "expectedSourceOut": "switch (c) {\n    case int[] a -> {}\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_expression",
     "sourceIn": "switch (c) {\n    case int[] a -> {\n    }\n}",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = switch (c) {\n    case int [] a -> {}\n}; }"
+    "wrappedText": "class _H { Object _r = switch (c) {\n    case int[] a -> {}\n}; }"
   },
   {
     "expectedOutput": "(c)",
@@ -65114,7 +65114,7 @@
     "wrappedText": "class _H { Object _r = (c); }"
   },
   {
-    "expectedOutput": "{\n    case int [] a -> {}\n}",
+    "expectedOutput": "{\n    case int[] a -> {}\n}",
     "grammar": "java",
     "input": {
       "$type": 200,
@@ -65162,16 +65162,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_block (switch_rule switch_label: (switch_label (switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))))) (block)))",
-    "expectedSourceOut": "{\n    case int [] a -> {}\n}",
+    "expectedSourceOut": "{\n    case int[] a -> {}\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_block",
     "sourceIn": "{\n    case int[] a -> {\n    }\n}",
     "wrappedOffset": 34,
-    "wrappedText": "class _H { Object _r = switch (d) {\n    case int [] a -> {}\n}; }"
+    "wrappedText": "class _H { Object _r = switch (d) {\n    case int[] a -> {}\n}; }"
   },
   {
-    "expectedOutput": "case int [] a -> {}",
+    "expectedOutput": "case int[] a -> {}",
     "grammar": "java",
     "input": {
       "$type": 202,
@@ -65214,16 +65214,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_rule switch_label: (switch_label (switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))))) (block))",
-    "expectedSourceOut": "case int [] a -> {}",
+    "expectedSourceOut": "case int[] a -> {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_rule",
     "sourceIn": "case int[] a -> {\n    }",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case int [] a -> {} }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case int[] a -> {} }; }"
   },
   {
-    "expectedOutput": "case int [] a",
+    "expectedOutput": "case int[] a",
     "grammar": "java",
     "input": {
       "$type": 203,
@@ -65259,16 +65259,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_label (switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier)))))",
-    "expectedSourceOut": "case int [] a",
+    "expectedSourceOut": "case int[] a",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_label",
     "sourceIn": "case int[] a",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case int [] a -> 6; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case int[] a -> 6; }; }"
   },
   {
-    "expectedOutput": "case int [] a",
+    "expectedOutput": "case int[] a",
     "grammar": "java",
     "input": {
       "$type": 321,
@@ -65301,16 +65301,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(switch_label_arm (pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))))",
-    "expectedSourceOut": "case int [] a",
+    "expectedSourceOut": "case int[] a",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "switch_label_arm",
     "sourceIn": "case int[] a",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = switch (d) { case int [] a -> 6; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case int[] a -> 6; }; }"
   },
   {
-    "expectedOutput": "int [] a",
+    "expectedOutput": "int[] a",
     "grammar": "java",
     "input": {
       "$type": 204,
@@ -65338,16 +65338,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(pattern (type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier)))",
-    "expectedSourceOut": "int [] a",
+    "expectedSourceOut": "int[] a",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "pattern",
     "sourceIn": "int[] a",
     "wrappedOffset": 41,
-    "wrappedText": "class _H { Object _r = switch (d) { case int [] a -> 6; }; }"
+    "wrappedText": "class _H { Object _r = switch (d) { case int[] a -> 6; }; }"
   },
   {
-    "expectedOutput": "int [] a",
+    "expectedOutput": "int[] a",
     "grammar": "java",
     "input": {
       "$type": 205,
@@ -65372,16 +65372,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(type_pattern type: (array_type element: (integral_type) dimensions: (dimensions)) name: (identifier))",
-    "expectedSourceOut": "int [] a",
+    "expectedSourceOut": "int[] a",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "type_pattern",
     "sourceIn": "int[] a",
     "wrappedOffset": 36,
-    "wrappedText": "class _H { Object _r = c instanceof int [] a; }"
+    "wrappedText": "class _H { Object _r = c instanceof int[] a; }"
   },
   {
-    "expectedOutput": "int []",
+    "expectedOutput": "int[]",
     "grammar": "java",
     "input": {
       "$type": 293,
@@ -65398,13 +65398,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(array_type element: (integral_type) dimensions: (dimensions))",
-    "expectedSourceOut": "int []",
+    "expectedSourceOut": "int[]",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "array_type",
     "sourceIn": "int[]",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = int []::new; }"
+    "wrappedText": "class _H { Object _r = int[]::new; }"
   },
   {
     "expectedOutput": "[]",
@@ -67927,7 +67927,7 @@
     "wrappedText": "class _H { Object _r = i++; }"
   },
   {
-    "expectedOutput": "\nvoid foo(int ... @Foo x) {}\n",
+    "expectedOutput": "\nvoid foo(int... @Foo x) {}\n",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -67980,16 +67980,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block)))",
-    "expectedSourceOut": "\nvoid foo(int ... @Foo x) {}\n",
+    "expectedSourceOut": "\nvoid foo(int... @Foo x) {}\n",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nvoid foo(int... @Foo x) {\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvoid foo(int ... @Foo x) {}\n"
+    "wrappedText": "\nvoid foo(int... @Foo x) {}\n"
   },
   {
-    "expectedOutput": "void foo(int ... @Foo x) {}",
+    "expectedOutput": "void foo(int... @Foo x) {}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -68036,16 +68036,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))) body: (block))",
-    "expectedSourceOut": "void foo(int ... @Foo x) {}",
+    "expectedSourceOut": "void foo(int... @Foo x) {}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "void foo(int... @Foo x) {\n}",
     "wrappedOffset": 0,
-    "wrappedText": "void foo(int ... @Foo x) {}\n"
+    "wrappedText": "void foo(int... @Foo x) {}\n"
   },
   {
-    "expectedOutput": "(int ... @Foo x)",
+    "expectedOutput": "(int... @Foo x)",
     "grammar": "java",
     "input": {
       "$type": 329,
@@ -68079,16 +68079,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(formal_parameters_list element: (spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier))))",
-    "expectedSourceOut": "(int ... @Foo x)",
+    "expectedSourceOut": "(int... @Foo x)",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "formal_parameters_list",
     "sourceIn": "(int... @Foo x)",
     "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = (int ... @Foo x) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (int... @Foo x) -> x + x; }"
   },
   {
-    "expectedOutput": "int ... @Foo x",
+    "expectedOutput": "int... @Foo x",
     "grammar": "java",
     "input": {
       "$type": 301,
@@ -68117,13 +68117,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(spread_parameter unannotated_type: (integral_type) annotations: (marker_annotation name: (identifier)) variable_declarator: (variable_declarator name: (identifier)))",
-    "expectedSourceOut": "int ... @Foo x",
+    "expectedSourceOut": "int... @Foo x",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "spread_parameter",
     "sourceIn": "int... @Foo x",
     "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (int ... @Foo x) -> x + x; }"
+    "wrappedText": "class _H { Object _r = (int... @Foo x) -> x + x; }"
   },
   {
     "expectedOutput": "@Foo",
@@ -73726,7 +73726,7 @@
     "wrappedText": "class _H { Object _r = String.class; }"
   },
   {
-    "expectedOutput": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedOutput": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "input": {
       "$errors": [],
@@ -73909,16 +73909,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (binary_expression left: (identifier) right: (identifier))))))))))",
-    "expectedSourceOut": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedSourceOut": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1*1) + a > 5;\n    bool d = a+b == a+b;\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
+    "wrappedText": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
   },
   {
-    "expectedOutput": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedOutput": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "input": {
       "$type": 258,
@@ -74095,16 +74095,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (binary_expression left: (identifier) right: (identifier)))))))))",
-    "expectedSourceOut": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedSourceOut": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_declaration",
     "sourceIn": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1*1) + a > 5;\n    bool d = a+b == a+b;\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
+    "wrappedText": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
   },
   {
-    "expectedOutput": "{\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedOutput": "{\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "input": {
       "$type": 267,
@@ -74274,16 +74274,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (binary_expression left: (identifier) right: (identifier))))))))",
-    "expectedSourceOut": "{\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
+    "expectedSourceOut": "{\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "class_body",
     "sourceIn": "{\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1*1) + a > 5;\n    bool d = a+b == a+b;\n  }\n}",
     "wrappedOffset": 8,
-    "wrappedText": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c =(1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
+    "wrappedText": "class A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}"
   },
   {
-    "expectedOutput": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
+    "expectedOutput": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
     "grammar": "java",
     "input": {
       "$type": 304,
@@ -74448,13 +74448,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (binary_expression left: (identifier) right: (identifier)))))))",
-    "expectedSourceOut": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
+    "expectedSourceOut": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1*1) + a > 5;\n    bool d = a+b == a+b;\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}\n"
+    "wrappedText": "public void b() {\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}\n"
   },
   {
     "expectedOutput": "public",
@@ -74503,7 +74503,7 @@
     "wrappedText": "class _H { Object _r = () -> x + x; }"
   },
   {
-    "expectedOutput": "{\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
+    "expectedOutput": "{\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
     "grammar": "java",
     "input": {
       "$type": 211,
@@ -74649,13 +74649,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm2))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))) statements: (local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (identifier) right: (identifier)) right: (binary_expression left: (identifier) right: (identifier))))))",
-    "expectedSourceOut": "{\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
+    "expectedSourceOut": "{\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n    int a = 1;\n    int b = 2;\n\n    bool c = (1*1) + a > 5;\n    bool d = a+b == a+b;\n  }",
     "wrappedOffset": 7,
-    "wrappedText": "if (x) {\n  int a = 1;\n  int b = 2;\n\n  bool c =(1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}\n"
+    "wrappedText": "if (x) {\n  int a = 1;\n  int b = 2;\n\n  bool c = (1 * 1) + a > 5;\n  bool d = a + b == a + b;\n}\n"
   },
   {
     "expectedOutput": "int a = 1;",
@@ -74728,7 +74728,7 @@
     "wrappedText": "int b = 2;\n"
   },
   {
-    "expectedOutput": "bool c =(1 * 1) + a > 5;",
+    "expectedOutput": "bool c = (1 * 1) + a > 5;",
     "grammar": "java",
     "input": {
       "$type": 303,
@@ -74784,13 +74784,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(local_variable_declaration type: (identifier) declarator: (variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2))))",
-    "expectedSourceOut": "bool c =(1 * 1) + a > 5;",
+    "expectedSourceOut": "bool c = (1 * 1) + a > 5;",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "local_variable_declaration",
     "sourceIn": "bool c = (1*1) + a > 5;",
     "wrappedOffset": 0,
-    "wrappedText": "bool c =(1 * 1) + a > 5;\n"
+    "wrappedText": "bool c = (1 * 1) + a > 5;\n"
   },
   {
     "expectedOutput": "bool d = a + b == a + b;",
@@ -74913,7 +74913,7 @@
     "wrappedText": "int b = 2;\n"
   },
   {
-    "expectedOutput": "c =(1 * 1) + a > 5",
+    "expectedOutput": "c = (1 * 1) + a > 5",
     "grammar": "java",
     "input": {
       "$type": 285,
@@ -74960,13 +74960,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) value: (binary_expression left: (binary_expression left: (parenthesized_expression expression: (binary_expression left: (decimal_integer_literal_arm2) right: (decimal_integer_literal_arm2))) right: (identifier)) right: (decimal_integer_literal_arm2)))",
-    "expectedSourceOut": "c =(1 * 1) + a > 5",
+    "expectedSourceOut": "c = (1 * 1) + a > 5",
     "grammar": "java",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "c = (1*1) + a > 5",
     "wrappedOffset": 4,
-    "wrappedText": "int c =(1 * 1) + a > 5;\n"
+    "wrappedText": "int c = (1 * 1) + a > 5;\n"
   },
   {
     "expectedOutput": "d = a + b == a + b",

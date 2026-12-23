@@ -6,16 +6,16 @@
   "const_spec_group": 1,
   "expression_list": 1,
   "function_declaration": 13,
-  "interface_type": 4,
+  "interface_type": 3,
   "literal_value": 1,
   "method_declaration": 2,
-  "source_file": 6,
-  "source_file_arm1": 3,
+  "source_file": 5,
+  "source_file_arm1": 2,
   "source_file_arm2": 15,
   "type_constraint": 3,
-  "type_declaration": 2,
+  "type_declaration": 1,
   "type_parameter_declaration": 3,
   "type_parameter_declarations": 3,
   "type_parameter_list": 3,
-  "type_spec": 2
+  "type_spec": 1
 }
