@@ -49,18 +49,8 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const grammar = cfg.package.name;
 	const bound = readsGrammarBindings(cfg.package, cfg.evaluation);
 	const evaluated = await evaluatePackage(cfg.package, cfg.evaluation);
-	const judgesText = judgesWitnessText(evaluated);
-	using upstreamParser = judgesText ? treeParser(await upstreamLanguageOf(cfg.package)) : undefined;
 	const generatedIdTables = cfg.generatedIdTables ?? (await evaluationIdTables(cfg.package, cfg.evaluation, evaluated));
-	using authoredParser = judgesText && generatedIdTables.parser ? treeParser(generatedIdTables.parser.language) : undefined;
-	const diagnosis = diagnoseGrammar({
-		grammar,
-		evaluated,
-		generatedIdTables,
-		allowDiagnostics: cfg.allowDiagnostics,
-		upstreamParser,
-		authoredParser
-	});
+	const diagnosis = await diagnosePackageGrammar(cfg.package, { grammar, evaluated, generatedIdTables, allowDiagnostics: cfg.allowDiagnostics });
 	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics, diagnosis.assembled);
 	const { stages, grammarDiagnostics, diagnosticRecords } = diagnosis;
 	const { surfacedCompilerAt } = diagnosis.assembled;
@@ -139,6 +129,16 @@ export type GrammarDiagnosis =
 			readonly assembled: AssembledDiagnosis;
 			readonly diagnosticRecords: readonly DiagnosticRecord[];
 		});
+
+export async function diagnosePackageGrammar(
+	pkg: GrammarPackage,
+	cfg: Omit<DiagnoseGrammarConfig, 'upstreamParser' | 'authoredParser'>
+): Promise<GrammarDiagnosis> {
+	const judgesText = judgesWitnessText(cfg.evaluated);
+	using upstreamParser = judgesText ? treeParser(await upstreamLanguageOf(pkg)) : undefined;
+	using authoredParser = judgesText && cfg.generatedIdTables.parser ? treeParser(cfg.generatedIdTables.parser.language) : undefined;
+	return diagnoseGrammar({ ...cfg, upstreamParser, authoredParser });
+}
 
 export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 	const { grammar, evaluated, allowDiagnostics } = cfg;

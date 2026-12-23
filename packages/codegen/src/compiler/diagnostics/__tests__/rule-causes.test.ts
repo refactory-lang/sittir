@@ -1244,6 +1244,7 @@ describe('a narrowing the derivation cannot see, because the lexer makes it', ()
 		["upstream's parser refuses the text", { upstream: parserRefusing('--x') }, "upstream's parser reads its text with an error"],
 		['our parser refuses the counterpart', { ours: parserRefusing('--x', '- -x') }, 'our parser reads its counterpart with an error'],
 		['no counterpart is given', { witness: { counterpart: undefined } }, 'it gives no counterpart'],
+		['the counterpart is not the text with its tokens kept apart', { witness: { counterpart: 'x' } }, 'differs from its text in more than white space'],
 		['the rule holds no arm that needs a sentinel', { sentinels: [] }, 'the authored rule still derives the witness form']
 	])('fails when %s', (_, over, reason) => {
 		const ds = judged(over as never);

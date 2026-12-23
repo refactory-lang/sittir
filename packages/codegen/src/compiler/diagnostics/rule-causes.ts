@@ -558,6 +558,7 @@ function needsSentinelWithin(rule: Rule<'evaluate'>, sentinels: ReadonlySet<stri
 function textJudgement(grammar: string, parsers: WitnessParsers, witness: OtherKindWitness): string | undefined {
 	const counterpart: unknown = Reflect.get(witness, 'counterpart');
 	if (typeof counterpart !== 'string' || counterpart.length === 0) return 'it gives no counterpart the grammar still reads';
+	if (counterpart.replace(/\s+/g, '') !== witness.text.replace(/\s+/g, '')) return 'its counterpart differs from its text in more than white space';
 	if (rejects(grammar, parsers.upstream, 'upstream', witness.text)) return "upstream's parser reads its text with an error";
 	if (!rejects(grammar, parsers.authored, 'our', witness.text)) return 'our parser reads its text without an error';
 	if (rejects(grammar, parsers.upstream, 'upstream', counterpart)) return "upstream's parser reads its counterpart with an error";

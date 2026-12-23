@@ -1663,9 +1663,13 @@ The compile resolves its own id tables from what it evaluated (`evaluationIdTabl
 With `unbound` it evaluates the package without its grammar bindings: the
 base grammar's compilation, whose model the grammar bindings are derived against. With `base` it evaluates the upstream grammar alone, as it does for a package with no `grammar.sittir.ts`.
 
+### `packages/codegen/src/compiler/compile.ts::diagnosePackageGrammar`
+
+`diagnoseGrammar` over a grammar package, with the parsers a text-judged witness needs (`diagnostics/rule-causes.ts::judgesWitnessText`): upstream's from the package and the built one from the id tables, both disposed when it returns. The compile and the `grammar-diagnostics` command both go through it, so both judge a witness.
+
 ### `packages/codegen/src/compiler/compile.ts::diagnoseGrammar`
 
-The one gate over a grammar's final diagnostics, shared by `compileGrammar` and the `grammar-diagnostics` tool so
+The one gate over a grammar's final diagnostics, shared by `compileGrammar` and the `grammar-diagnostics` tool (both through `diagnosePackageGrammar`) so
 the tool reports exactly what generation rejects. It gates
 twice, each time with the floors its records are named against. Before link it checks the evaluate-time records
 (`evaluateRecords`, the conflict records `diagnostics/conflicts.ts::conflictRecords` and
@@ -1890,7 +1894,7 @@ The one slot a choice writes when each of its arms is that slot alone, or `undef
 
 ### `packages/codegen/src/compiler/link.ts::withoutReferences`
 
-The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
+The grammar with everything that needs a named external gone from its rules (`dsl/primitives/role.ts::needsSentinel`), and every other reference to one, applied to the `sentinel` externals before link reads any rule. A sequence that needs one goes whole, so none of its other tokens reaches the model. A rule, sequence or choice a removal empties goes with it, and a choice that loses a repetition or optional, which could match nothing, becomes optional; a rule left with nothing is refused. A rule that held none of them is returned as the same object, so a grammar without sentinels is untouched.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 

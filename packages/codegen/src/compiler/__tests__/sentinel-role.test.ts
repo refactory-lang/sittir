@@ -40,4 +40,15 @@ describe('a sentinel: an external the scanner never emits, read for where it is 
 		expect(linked).not.toContain('"?"');
 		expect(linked).toContain('"!"');
 	}, 60_000);
+
+	it('keeps the empty match of a repetition that can repeat nothing', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', choice(repeat(seq('+', $._never)), '-'), ')')" },
+			"externals: ($, previous) => { role($._never, 'sentinel'); return previous; }"
+		);
+		const linked = JSON.stringify(diagnosePredicted(raw).linked.rules['group']);
+
+		expect(linked).not.toContain('"+"');
+		expect(linked).toContain('"OPTIONAL"');
+	}, 60_000);
 });

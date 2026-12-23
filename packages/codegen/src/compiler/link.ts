@@ -389,7 +389,10 @@ function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGram
 		if (members === undefined) return rule;
 		const kept = members.flatMap((member) => pruned(member) ?? []);
 		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
-		return kept.length === 0 ? undefined : ({ ...rule, members: kept } as Rule<'evaluate'>);
+		if (kept.length === 0) return undefined;
+		const pruning = { ...rule, members: kept } as Rule<'evaluate'>;
+		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => (member.type === OPTIONAL || member.type === REPEAT) && pruned(member) === undefined);
+		return lostAnEmptyArm ? ({ type: OPTIONAL, content: pruning } as Rule<'evaluate'>) : pruning;
 	};
 	const rules = Object.fromEntries(
 		Object.entries(raw.rules).map(([name, rule]) => {
