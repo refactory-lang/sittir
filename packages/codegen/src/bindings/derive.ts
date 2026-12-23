@@ -1,9 +1,9 @@
 import { type ContainerCapture, KNOWN_PREDICATE_OPERATORS, WILDCARD, isFixedText } from './facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { camel, snake } from './names.ts';
-import type { Vocabulary } from './vocabulary.ts';
+import { HOST_NAMESPACES, SUB_GRAMMARS, type Vocabulary } from './vocabulary.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, unenteredForms } from './routes.ts';
+import { type GrammarInput, type GrammarRoutes, capturedKinds, concreteKinds, containerCaptureSlot, containerSlots, declaredContainerKinds, formsOf, guaranteedBy, holdsContainer, isLayout, modelNode, readsList, resolveRoutes, slotFor, spelledMemberText, unenteredForms } from './routes.ts';
 
 interface Resolution {
 	readonly tokens: readonly string[];
@@ -179,7 +179,7 @@ const addsSlots = (vocabulary: Vocabulary, path: string): boolean => {
 	const kind = vocabulary.kinds.get(path);
 	if (kind === undefined) return false;
 	const inherited = kind.parent === undefined ? new Map<string, unknown>() : vocabulary.slots(kind.parent);
-	return [...kind.own].some(([name, slot]) => !slot.flag && !inherited.has(name));
+	return [...kind.own].some(([name, slot]) => !slot.modifier && !inherited.has(name));
 };
 
 export function derive(inputs: readonly GrammarInput[]): Derivation {
@@ -375,8 +375,9 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 						continue;
 					}
 					if (route.route === 'kind') {
-						f.kinds.add('boolean');
-						f.optional = true;
+						const spelled = spelledMemberText(input.model, route);
+						f.kinds.add(spelled === undefined ? 'boolean' : `text:${spelled}`);
+						f.optional ||= spelled === undefined;
 						f.scalar = true;
 						f.grammars.add(input.grammar);
 						continue;
@@ -437,7 +438,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 				untargeted.push(`${input.grammar}: ${container.kind} (${container.captures.map((c) => c.name).join(', ')})`);
 				continue;
 			}
-			for (const { capture, name, slot, flag } of resolved.slots) {
+			for (const { capture, name, slot, modifier: flag } of resolved.slots) {
 				let kinds: string[];
 				let multiple = false;
 				if (flag) kinds = ['boolean'];
@@ -462,7 +463,7 @@ export function derive(inputs: readonly GrammarInput[]): Derivation {
 
 	const collapse = (kinds: Set<string>): void => {
 		if ([...kinds].some((k) => k.startsWith('text:'))) kinds.delete('number');
-		for (const ns of ['expression', 'statement', 'pattern', 'type', 'declaration']) {
+		for (const ns of [...HOST_NAMESPACES, ...SUB_GRAMMARS]) {
 			if (!kinds.has(ns)) continue;
 			for (const k of kinds) if (k.startsWith(`${ns}.`)) kinds.delete(k);
 		}

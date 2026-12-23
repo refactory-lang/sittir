@@ -146,13 +146,24 @@ fn list<'a>(
     leading: bool,
     trailing: bool,
 ) -> ListView<'a, &'a [SlotValue<Word>]> {
+    list_of(items, before, token, after, leading, trailing)
+}
+
+fn list_of<'a, R: Render>(
+    items: &'a [SlotValue<R>],
+    before: KindId,
+    token: &'a str,
+    after: KindId,
+    leading: bool,
+    trailing: bool,
+) -> ListView<'a, &'a [SlotValue<R>]> {
     ListView {
         items,
         template: "{}",
         before: stamped(before),
         token,
         after: stamped(after),
-        leading,
+        leading: if leading { sittir_core::view::Leading::Written } else { sittir_core::view::Leading::No },
         trailing: if trailing { sittir_core::view::Trailing::Always } else { sittir_core::view::Trailing::No },
         head: None,
         tail: None,
@@ -204,6 +215,78 @@ fn both_flanks_are_independent() {
     let items = [node("a")];
     assert_eq!(rt(&list(&items, TIGHT, ";", TIGHT, true, true)), ";a;");
     assert_eq!(rt(&list(&items, TIGHT, ",", SPACE, true, true)), ", a,");
+}
+
+/// An item whose trailing side ends with a blank line, after a line comment
+/// when it has one.
+struct SetApart {
+    text: &'static str,
+    comment: bool,
+}
+
+impl Render for SetApart {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text(self.text)?;
+        if self.comment {
+            w.text(" // c")?;
+            w.hold_line_end(sittir_core::render::LineHold::Terminated);
+        }
+        w.trivia_seam(sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok(())
+    }
+}
+
+fn set_apart(text: &'static str, comment: bool) -> SlotValue<SetApart> {
+    SlotValue::Node(SetApart { text, comment })
+}
+
+#[test]
+fn a_blank_line_after_an_item_goes_after_its_separator() {
+    let items = [set_apart("a", false), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a,\n\nb");
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, true)), "a,\n\nb,");
+}
+
+#[test]
+fn a_separator_after_a_line_comment_and_a_blank_line_starts_its_own_line() {
+    let items = [set_apart("a", true), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a // c\n,\n\nb");
+    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, false, false)), "a // c\n|\n\nb");
+}
+
+#[test]
+fn a_blank_line_stays_before_a_separator_that_opens_the_item_after_it() {
+    let items = [set_apart("a", false), set_apart("b", true), set_apart("c", false)];
+    let list = ListView { leading: sittir_core::view::Leading::OpensItems, ..list_of(&items, SPACE, "|", SPACE, false, false) };
+    assert_eq!(rt(&list), "| a\n\n| b // c\n\n| c");
+}
+
+#[test]
+fn a_blank_line_goes_after_a_separator_that_ends_an_item_in_another_slot_too() {
+    let items = [set_apart("a", false), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, true, false)), ", a,\n\nb");
+}
+
+#[test]
+fn a_leading_separator_is_written_as_its_list_asks_for_it() {
+    use sittir_core::{types::Delimiter, view::Leading};
+    for (delimiter, asked) in [(None, false), (Some(Delimiter::TRAILING), false), (Some(Delimiter::LEADING), true)] {
+        for leading in [Leading::Written, Leading::OpensItems] {
+            assert_eq!(leading.if_asked(delimiter), if asked { leading } else { Leading::No });
+        }
+    }
+}
+
+#[test]
+fn a_last_item_drops_its_blank_line_and_keeps_its_comments_line_end() {
+    let closed = |comment: bool, trailing: bool| {
+        let items = [set_apart("a", comment)];
+        rt(&ListView { template: "[{}]", ..list_of(&items, TIGHT, ",", SPACE, false, trailing) })
+    };
+    assert_eq!(closed(false, false), "[a]");
+    assert_eq!(closed(false, true), "[a,]");
+    assert_eq!(closed(true, false), "[a // c\n]");
+    assert_eq!(closed(true, true), "[a // c\n,]");
 }
 
 /// A list between two quotes on an indented line of its own, the first quote
@@ -279,7 +362,7 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(SPACE),
-        leading: true,
+        leading: sittir_core::view::Leading::Written,
         trailing: sittir_core::view::Trailing::Always,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
@@ -293,7 +376,7 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -312,7 +395,7 @@ fn template_is_outside_head_and_tail() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
@@ -331,7 +414,7 @@ fn optional_elements_still_take_separators() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -369,7 +452,7 @@ fn spelled_list<L: sittir_core::view::SlotItems>(items: L) -> ListView<'static, 
         before: stamped(TIGHT),
         token: ",",
         after: stamped(SPACE),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::Always,
         head: None,
         tail: None,

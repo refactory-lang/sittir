@@ -63,13 +63,13 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 		(await engine).dispose();
 	});
 
-	it('gives a tagged ambient module its terminator', async () => {
+	it('gives a tagged ambient class its terminator', async () => {
 		const ts = await engine;
 		const ambient = ts.build.ambientDeclaration({
 			content: {
-				$type: ts.kinds.AmbientDeclarationModule,
-				name: ts.build.identifier('a'),
-				type: ts.kinds.Type,
+				$type: ts.kinds.ClassDeclaration,
+				name: ts.build.identifier('A'),
+				body: ts.build.classBody(),
 				terminator: ts.kinds.AutomaticSemicolon
 			}
 		} as never) as unknown as { content(): { terminator(): unknown } };

@@ -37,6 +37,7 @@ import type {
 	WhereClauses
 } from '../src/vocabulary/index.ts';
 import type { Flag } from '../src/vocabulary/utils.ts';
+import type { Paths } from '../src/vocabulary/map.ts';
 
 // The core contract: no features and no overrides, so each slot takes its default.
 type Core = Contract<{}>;
@@ -64,11 +65,11 @@ type Composed = Contract<Accessors & BoundedQuantification & ScopedVisibility & 
 type Bare = Contract<{}>;
 type Targets = Contract<ForEachTargets>;
 
-// A getter is a property's accessor kind, which `accessors` owns: no slot holds `get`.
-export function getter(name: Declaration.Member.Property.Getter<Composed>['name']): Declaration.Member.Property.Getter<Composed> {
-	return { $path: 'declaration.member.property.getter', name, statements: [] };
+// A getter is an accessor kind, which `accessors` owns: no slot holds `get`.
+export function getter(name: Declaration.Member.Accessor.Getter<Composed>['name']): Declaration.Member.Accessor.Getter<Composed> {
+	return { $path: 'declaration.member.accessor.getter', name, statements: [] };
 }
-export function getterWithAccessor(name: Declaration.Member.Property.Getter<Composed>['name']): Declaration.Member.Property.Getter<Composed> {
+export function getterWithAccessor(name: Declaration.Member.Accessor.Getter<Composed>['name']): Declaration.Member.Accessor.Getter<Composed> {
 	return {
 		...getter(name),
 		// @ts-expect-error no slot holds the accessor kind
@@ -76,24 +77,16 @@ export function getterWithAccessor(name: Declaration.Member.Property.Getter<Comp
 	};
 }
 
-// An auto-accessor holds a field's optionality marker (`accessor x!: T`), under the feature that owns it on a field.
-export function accessorOptionality(
-	p: Declaration.Member.Property<Core>
-): Declaration.Member.Field<Core>['optionality'] | undefined {
-	return p.optionality;
+// A field's `?` is its path, which `optional-members` owns, and a contract without the feature has no such path.
+type Optional = Contract<OptionalMembers>;
+export function optionalField(name: Declaration.Member.Field<Optional>['name']): Paths<Optional>['declaration.member.field.optional'] {
+	return { $path: 'declaration.member.field.optional', name };
 }
-type Optional = Contract<Accessors & OptionalMembers>;
-export function markedAccessor(name: Declaration.Member.Property<Optional>['name']): Declaration.Member.Property<Optional> {
-	return { $path: 'declaration.member.property', name, optionality: '!' };
-}
-export function bareMarked(name: Declaration.Member.Property<Bare>['name']): Declaration.Member.Property<Bare> {
-	return {
-		$path: 'declaration.member.property',
-		name,
-		// @ts-expect-error a context without optional slots has no optionality
-		optionality: '!'
-	};
-}
+export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
+	// @ts-expect-error a context without optional members has no optional field
+	$path: 'declaration.member.field.optional',
+	name: { $path: 'identifier', $value: 'x' }
+};
 
 // An owner's access level is its refinement kind, and no slot holds the level. A deeper level refines it further.
 export function crateFn(name: Identifier.Any<Composed>): Declaration.Function.Public.Internal<Composed> {
@@ -109,12 +102,12 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 		visibility: 'private'
 	};
 }
-// The restricted level adds the module it names, and every owner's restricted refinement has it.
-export function superFn(name: Identifier.Any<Composed>, scope: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
-	return { $path: 'declaration.function.public.restricted', name, parameters: [], scope };
+// The restricted level adds the path it names, and every owner's restricted refinement has it.
+export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
+	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
-// @ts-expect-error a context without scoped visibility has no scope
-export const noScope: Declaration.Function.Public.Restricted<Bare>['scope'] = { $path: 'identifier', $value: 'crate' };
+// @ts-expect-error a context without scoped visibility has no path
+export const noPath: Declaration.Function.Public.Restricted<Bare>['path'] = { $path: 'identifier', $value: 'crate' };
 
 // A slot the contract's features lack holds no value: code over the core reads it as the feature it needs or
 // undefined, and a contract without the feature refuses a value for it.
@@ -132,7 +125,7 @@ export const bareAsync: Declaration.Function<Bare> = {
 
 // A call carries no operator; a binary expression carries no arguments.
 export function call(callee: Identifier.Any<Core>): Expression.Call<Core> {
-	return { $path: 'expression.call', function: callee, arguments: [] };
+	return { $path: 'expression.call', callee, arguments: [] };
 }
 export function binary(left: Identifier.Any<Core>, right: Identifier.Any<Core>): Expression.Binary<Core> {
 	return { $path: 'expression.binary', left, right };
@@ -187,13 +180,13 @@ export function restatedNegative(): Literal.Number.Negative<Core> {
 }
 
 // A trait is an interface with more: a refinement carries its own kind and the slots its parent lacks.
-export function trait(name: Declaration.Type.Interface.Trait<Composed>['name'], whereClause: Clause.Where<Composed>): Declaration.Type.Interface.Trait<Composed> {
-	return { $path: 'declaration.type.interface.trait', name, members: [], whereClause };
+export function trait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
+	return { $path: 'declaration.type.interface.trait', name, members: [], bounds };
 }
-// A flag is no slot: a structure states its flags in `$flags`.
-export function unsafeTrait(name: Declaration.Type.Interface.Trait<Composed>['name'], whereClause: Clause.Where<Composed>): Declaration.Type.Interface.Trait<Composed> {
+// A flag is no slot: a structure states its flags in `$modifiers`.
+export function unsafeTrait(name: Declaration.Type.Interface.Trait<Composed>['name'], bounds: Declaration.Type.Interface.Trait<Composed>['bounds']): Declaration.Type.Interface.Trait<Composed> {
 	return {
-		...trait(name, whereClause),
+		...trait(name, bounds),
 		// @ts-expect-error a flag is no slot
 		unsafe: true
 	};
@@ -281,10 +274,10 @@ export function unchecked(any: Text<Core, 'type.primitive.unchecked'>): Type.Pri
 
 // A hole in a list literal or list pattern is null, and only a context composing elisions admits one.
 type Elided = Contract<Elisions>;
-export function elided(x: Expression.Any<Elided>, p: Pattern.Any<Elided>): readonly [Expression.Collection.List<Elided>, Pattern.List<Elided>] {
+export function elided(x: Expression.Any<Elided>, p: Pattern.Any<Elided>): readonly [Expression.Collection.List<Elided>, Pattern.Expression.Collection.List<Elided>] {
 	return [
 		{ $path: 'expression.collection.list', elements: [x, null, x] },
-		{ $path: 'pattern.list', elements: [p, null, p] }
+		{ $path: 'pattern.expression.collection.list', elements: [p, null, p] }
 	];
 }
 export function unelided(x: Expression.Any<Bare>): Expression.Collection.List<Bare> {
@@ -303,6 +296,6 @@ declare const docText: Unmapped<'g:doc_text'>;
 export const docTextRead: string = docText.text;
 export const unclaimedName: Declaration.Function<Core>['name'] = docText;
 export const unclaimedExpression: Statement.Return<Core>['expression'] = docText;
-export const unclaimedBody: Declaration.Ambient<Core>['body'] = docText;
+export const unclaimedValue: Declaration.Variable<Core>['value'] = docText;
 // @ts-expect-error the narrowed name admits no unclaimed kind
 export const narrowedUnclaimed: Declaration.Function<Narrowed>['name'] = docText;

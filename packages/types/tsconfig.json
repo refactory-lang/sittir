@@ -3,31 +3,7 @@
 	"compilerOptions": {},
 	"include": [
 		"src",
-		"tests/vocabulary-consumers.test-d.ts",
-		"tests/engine-api.test-d.ts",
-		"tests/function-utils.test-d.ts",
-		"tests/type-projections.test-d.ts",
-		"tests/polymorph-config.test-d.ts",
-		"tests/render-options-check.test-d.ts",
-		"tests/node-surface.test-d.ts",
-		"tests/non-empty-surfaces.test-d.ts",
-		"tests/final-seat-surfaces.test-d.ts",
-		"tests/narrow-to.test-d.ts",
-		"tests/keyword-slot-config.test-d.ts",
-		"tests/row-is-the-call.test-d.ts",
-		"tests/co-optional-rows.test-d.ts",
-		"tests/arm-rows.test-d.ts",
-		"tests/numeric-literal.test-d.ts",
-		"tests/widen-slots.test-d.ts",
-		"tests/literal-values.test-d.ts",
-		"tests/query-plan.test-d.ts",
-		"tests/kind-id-only.test-d.ts",
-		"tests/grammar-map.test-d.ts",
-		"tests/input-derivation.test-d.ts",
-		"tests/feature-gating.test-d.ts",
-		"tests/full-form.test-d.ts",
-		"tests/refused-words.test-d.ts",
-		"tests/narrowed-config.test-d.ts"
+		"tests/*.test-d.ts"
 	],
 	"exclude": ["node_modules", "dist"]
 }

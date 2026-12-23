@@ -34,6 +34,19 @@ describe.each(Object.entries(engines))('a Go node that holds a type, in %s stora
 	});
 });
 
+describe.each(Object.entries(engines))('an array type and a slice type, in %s storage', (_, engine) => {
+	it.each([
+		['var x [3]int', 'ArrayType', { $path: 'type.expression.collection.list.sized', element: 'int', length: { $path: 'literal.number.integer' } }],
+		['var x []int', 'SliceType', { $path: 'type.expression.collection.list', element: 'int' }]
+	])('%s reads its length where the source writes one', async (source, kind, expected) => {
+		const { read } = await portableRuntime(engine);
+		const node = [...engine.parse(`package p\n${source}\n`).$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0]!;
+		const found = read(node);
+		expect(found).toMatchObject(expected);
+		expect(Object.keys(found as object).includes('length')).toBe('length' in expected);
+	});
+});
+
 describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine) => {
 	const textsOf = (source: string, kind: string): string[] => {
 		const id = (engine.kinds as unknown as Record<string, number>)[kind] as never;
@@ -53,5 +66,25 @@ describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine
 		['var x pkg.List[int]']
 	])('%s still parses', (source) => {
 		expect(engine.parse(`package p\n${source}\n`).$errors).toHaveLength(0);
+	});
+});
+
+describe("go's function literal is a declaration too, by its alias", () => {
+	it('func() {} is the function expression and the alias of it', async () => {
+		using engine = await createEngine(language);
+		const portable = (await createEngine(language, { api: 'portable' })) as unknown as { is: Record<string, Record<string, (node: unknown) => boolean>> };
+		const literal = [...engine.parse('package p\nvar f = func() {}\n').$query().$descendants.ofType(engine.kinds.FuncLiteral)][0]!;
+		expect(portable.is.expression!.function!(literal)).toBe(true);
+		expect(portable.is.declaration!.function_expression!(literal)).toBe(true);
+	});
+});
+
+describe.each(Object.entries(engines))('a value no path claims, in %s storage', (_, engine) => {
+	it('reads as its node, which builds back as it is', async () => {
+		const runtime = await portableRuntime(engine);
+		const declaration = [...engine.parse('package p\nimport (\n\t"a"\n)\n').$query().$descendants.ofType(engine.kinds.ImportDeclaration)][0]!;
+		const read = runtime.read(declaration) as { readonly content?: { readonly $type?: number } };
+		expect(read.content?.$type).toBe(engine.kinds.ImportSpecListGroup);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(String(declaration)));
 	});
 });

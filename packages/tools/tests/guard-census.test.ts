@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { generate } from '../../codegen/src/generate.ts';
-import { AssembledEnum, isDeclaredSupertype } from '../../codegen/src/compiler/model/node-map.ts';
+import { AssembledEnum, isDeclaredSupertype, isReadAsItsFold } from '../../codegen/src/compiler/model/node-map.ts';
 import { armIsForm, armRoutesOf, buildsHost, flattenedVariantParents, formRoutesOf, seatedFormKinds, type FormRoute } from '../../codegen/src/compiler/model/ir-surface.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { collectKindEntries } from '../../codegen/src/compiler/model/kind-discriminant.ts';
@@ -64,7 +64,7 @@ async function censusOf(grammar: string): Promise<Census> {
 	const ir = ((await import(`../../${grammar}/src/ir.ts`)) as { ir: Tree }).ir;
 	const seated = seatedFormKinds(nodeMap);
 	const readSide = [...nodeMap.nodes.values()].filter(
-		(n: any) => !n.hidden && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined && findOwnKindEntry(entries, n.kind)!.nameless !== true
+		(n: any) => !n.hidden && !isReadAsItsFold(n) && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined && findOwnKindEntry(entries, n.kind)!.nameless !== true
 	) as any[];
 	const selfPath = (n: any): string[] => {
 		const path = n.builderPath;

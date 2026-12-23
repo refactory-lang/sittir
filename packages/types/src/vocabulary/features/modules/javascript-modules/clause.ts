@@ -5,13 +5,13 @@ export namespace Clause {
 	export interface Export<G extends GrammarMap, K extends Under<'clause.export'> = 'clause.export'> extends SubKindOf<V.Clause<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly exportSpecifiers?: Slot<G, K, 'exportSpecifiers', V.Clause.Export.Specifier.Any<G>>[];
+		readonly specifiers?: Slot<G, K, 'specifiers', V.Clause.Export.Specifier<G>>[];
 	}
 	export namespace Export {
 		export interface Namespace<G extends GrammarMap, K extends Under<'clause.export.namespace'> = 'clause.export.namespace'> extends SubKindOf<V.Clause.Export<G, K>> {
 			// claimed by t
 			readonly $path: K;
-			readonly moduleExportName: Slot<G, K, 'moduleExportName', V.Identifier.Any<G> | V.Literal.String<G>>;
+			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
 		}
 		export interface Specifier<G extends GrammarMap, K extends Under<'clause.export.specifier'> = 'clause.export.specifier'> extends SubKindOf<V.Clause.Export<G, K>> {
 			// claimed by t
@@ -19,51 +19,15 @@ export namespace Clause {
 			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G> | V.Literal.String<G>>;
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G>>;
 		}
-		export namespace Specifier {
-			export interface Typeof<G extends GrammarMap, K extends Under<'clause.export.specifier.typeof'> = 'clause.export.specifier.typeof'> extends SubKindOf<V.Clause.Export.Specifier<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
-		}
 	}
 	export namespace Import {
-		export interface Attribute<G extends GrammarMap, K extends Under<'clause.import.attribute'> = 'clause.import.attribute'> extends SubKindOf<V.Clause.Import<G, K>> {
+		export interface Attributes<G extends GrammarMap, K extends Under<'clause.import.attributes'> = 'clause.import.attributes'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t
 			readonly $path: K;
-			readonly attributeKind: Slot<G, K, 'attributeKind', string>;
-			readonly object: Slot<G, K, 'object', V.Expression.Collection.Object<G>>;
+			readonly elements?: Slot<G, K, 'elements', V.Element.Any<G>>[];
 		}
-		export interface Names<G extends GrammarMap, K extends Under<'clause.import.names'> = 'clause.import.names'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly specifiers?: Slot<
-				G,
-				K,
-				'specifiers',
-				| V.Clause.Import.Namespace<G>
-				| V.Clause.Import.Specifier.Any<G>
-			>[];
-			readonly default?: Slot<G, K, 'default', V.Identifier.Any<G>>;
-		}
-		export interface Namespace<G extends GrammarMap, K extends Under<'clause.import.namespace'> = 'clause.import.namespace'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		}
-		export interface Require<G extends GrammarMap, K extends Under<'clause.import.require'> = 'clause.import.require'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly source: Slot<G, K, 'source', V.Literal.String<G>>;
-		}
-		export interface Specifier<G extends GrammarMap, K extends Under<'clause.import.specifier'> = 'clause.import.specifier'> extends SubKindOf<V.Clause.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G> | string>;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.String<G> | string>;
-		}
-		export namespace Specifier {
-			export interface Typeof<G extends GrammarMap, K extends Under<'clause.import.specifier.typeof'> = 'clause.import.specifier.typeof'> extends SubKindOf<V.Clause.Import.Specifier<G, K>> {
+		export namespace Attributes {
+			export interface Legacy<G extends GrammarMap, K extends Under<'clause.import.attributes.legacy'> = 'clause.import.attributes.legacy'> extends SubKindOf<V.Clause.Import.Attributes<G, K>> {
 				// claimed by t
 				readonly $path: K;
 			}

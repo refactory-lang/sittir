@@ -23,6 +23,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -1556,7 +1557,7 @@ export function resolveImportSpec_name(value: T.ImportSpec.LooseConfig['name']):
 	);
 }
 
-export function resolveImportSpec_path(value: T.ImportSpec.LooseConfig['path']): Admit<T.ImportSpec['_path']> {
+export function resolveImportSpec_module(value: T.ImportSpec.LooseConfig['module']): Admit<T.ImportSpec['_module']> {
 	return _resolveOne<T.RawStringLiteral | T.InterpretedStringLiteral>(value, _K0, _K5);
 }
 
@@ -1569,7 +1570,7 @@ export function coerceToImportSpec(input: T.ImportSpec.Loose): ReturnType<typeof
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [input]);
 	return F.buildImportSpec({
 		name: resolveImportSpec_name(input.name),
-		path: resolveImportSpec_path(input.path)
+		module: resolveImportSpec_module(input.module)
 	});
 }
 
@@ -3129,7 +3130,7 @@ export function coerceToReturnStatement<const I extends T.ReturnStatement.Loose 
 export function coerceToReturnStatement(input?: undefined): ReturnType<typeof F.buildReturnStatement>;
 
 export function coerceToReturnStatement(...args: unknown[]): ReturnType<typeof F.buildReturnStatement> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ReturnStatement, TSKindId.ExpressionList))
 		return F.buildReturnStatement(coerceToExpressionList(...(args as Parameters<typeof coerceToExpressionList>)));
 	const input = args[0] as T.ReturnStatement.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement))
@@ -7082,7 +7083,7 @@ export const _slotKeys: {
 	source_file: ['elements', 'topLevelDeclaration'],
 	package_clause: ['identifier'],
 	import_declaration: ['content'],
-	import_spec: ['name', 'path'],
+	import_spec: ['name', 'module'],
 	import_spec_list: ['importSpecListGroup'],
 	const_declaration: ['content'],
 	const_spec: ['names', 'constSpecGroup'],

@@ -26,6 +26,7 @@ The planner. It works in five parts.
 - a parent that is not a level above the kind (a prefix of its path);
 - a value the kind is refined by that is not a kind, such as a level's `Any`, which would leave the value's members off the kind;
 - a path segment that the path before it declares as a flag (`flagSegments`);
+- two unrelated features that declare one flag, at the kind and at a kind beneath it (`flagOwners`);
 - a base kind under a kind a feature adds.
 
 A feature kind under another feature's kind is only a note, when its own feature does not extend that feature.
@@ -42,7 +43,7 @@ A member that some kinds gate while base kinds leave it ungated is a note naming
 
 **Direct references.** `directReferences` reports, as issues, the members that reach a restated kind without the slot table.
 
-**Aliases.** Every alias of the base and the features (`declaredAliases`) joins the levels above it. These are issues: a path that is already a kind or a namespace; two owners; a target that is neither a kind nor a namespace; a path that is not its namespace and its target's last segment; a target with kinds beneath it not written as its `Any`; and an alias that closes a cycle through the aliases.
+**Aliases.** Every alias of the base and the features (`declaredAliases`) joins the levels above it. These are issues: a path that is already a kind or a namespace; two owners; a target that is neither a kind nor a namespace; a path that is not its namespace and its target's last segment, where it may not depart from it (`aliasIssues`); a target with kinds beneath it not written as its `Any`; and an alias that closes a cycle through the aliases.
 
 **Shared unions.** Each `AnyWith…` type a feature declares has one owner and lies in a namespace that is a level. A base file declares its own directly.
 
@@ -60,6 +61,14 @@ These are issues:
 Every other declaration must restate the owner: required, gated, with the same printed type as the owner's optional declaration, and from a feature that extends the owner's feature. This is how a feature that needs a member requires it. Each restating feature is recorded against the kind in `restated`.
 
 A gated owner is recorded in `owned`. A kind's own declaration is not, since the kind already carries it.
+
+### `packages/tools/src/vocabulary/plan.ts::aliasIssues`
+
+The issues of the vocabulary's aliases. An alias path ends in its target's last segment, and may end in another name in two cases. Inside one sub-grammar it may take the construct's own word, as `type.union` does for `type.expression.binary.logical.or`. Elsewhere it may where the target's last segment already names a kind or a namespace beneath the alias's namespace, at any depth: `declaration.function_expression` covers `expression.function`, since `declaration.function` is the function statement. Another alias that has the segment doesn't count. The check allows the other name and never asks for it. An alias from one sub-grammar to another is `crossingsOf`'s to report, whatever its name.
+
+### `packages/tools/src/vocabulary/plan.ts::flagOwners`
+
+The flags two owners declare at a kind and at a kind beneath it by its path, where the lower one doesn't inherit from the upper. A guard and a builder step use a flag's bare name (`declaration.function.public.default(…)`), so one name may mean only one thing from a kind down. A feature that extends the owner restates its flag and is no second owner. Where the lower kind inherits from the upper, the planner's ownership check reports the same conflict for every member, flags included, so this leaves those pairs out.
 
 ### `packages/tools/src/vocabulary/plan.ts::flagSegments`
 
@@ -197,3 +206,7 @@ The plan that builds a vocabulary.
 ### `packages/tools/src/vocabulary/plan.ts::restatedAt`
 
 The members a kind restates, which become its `Kind::restated`: those declared at the kind (its own, and those member-only stubs add there) that a kind above it on its inheritance line also declares, its refined-by value's line included, in codepoint order. They are exactly the keys of its parent type that it redeclares, base and augmentations together, so they are the keys its `SubKindOf` heritage names. Naming them stops TypeScript relating each one to the parent's member at the declaration, a check over deferred `Slot` types whose cost grows with everything else the checker has related; each grammar's restated-member test makes that check instead, at the grammar's concrete map.
+
+### `packages/tools/src/vocabulary/plan.ts::crossingsOf`
+
+Lists what crosses a sub-grammar boundary in the vocabulary plan: an alias whose target lies at another level than its own path, and a slot whose type spells kinds of two levels outside an `AnyWith` type. Declaration, expression and statement make up the host level; macro, pattern and type are each a level of their own. The plan carries the list as `crossings`, which `vocabulary-features --check` prints without failing, since a crossing is a finding to weigh rather than a drift.

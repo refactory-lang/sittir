@@ -14,7 +14,7 @@ import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf, isFoldedCopy, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
@@ -183,6 +183,7 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'configFieldOr',
 		'currentHandle',
 		'describeValue',
+		'isItemConfig',
 		'isNodeOfKind',
 		'isNodeValue',
 		'isWrapperConfig',
@@ -684,8 +685,12 @@ function emitBranchFrom(
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
 		const row = refusingParam('input', heldArgumentsType(nodeStorage.soleSlot!, spreadNode, 'LooseArgs', nodeMap, kindEntries), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const oneItem =
+			fromBareInput(spreadNode, nodeMap) === null
+				? ` || isItemConfig(args[0], ${[node.kind, spreadTarget].map((kind) => kindDiscriminantCheck(kind, kindEntries, nodeMap)).join(', ')})`
+				: '';
 		const prelude = [
-			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
+			`  if (args.length > 1${oneItem}) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
 		const spreadParams: readonly Parameter[] = [{ label: 'args', rest: true, type: arrayType(predefinedType('unknown')) }];
@@ -1801,6 +1806,7 @@ function emitResolverHelpers(
 	lines.push(marks.mark([constantTable('_TEXT_KINDS_BY_RANK', KIND_LIST_TYPE, stringList(textChecks.map((check) => check.kind)))]));
 	lines.push('');
 	const envelopeTextLeaves = [...nodeMap.nodes]
+		.filter(([, node]) => !isFoldedCopy(node))
 		.map(([kind, node]) => [kind, node.textLeavesThrough] as const)
 		.filter(([, leaves]) => leaves.length > 0);
 	lines.push(
@@ -1903,7 +1909,7 @@ function emitResolverHelpers(
 				objectValue(buildByKind.map(([kind, call]) => ({ key: kind, value: arrowValue([], call) })), false)
 			),
 			constantTable('_KEYWORD_BRANCH_BY_KIND_ID', recordType('number', predefinedType('string')), objectValue(byKeywordKindId.map(([id, kind]) => ({ computed: id, value: stringValue(kind) })), false)),
-			constantTable('_STRING_CAPABLE_BRANCHES', KIND_SET_TYPE, stringSet(tables.stringCapable))
+			constantTable('_STRING_CAPABLE_BRANCHES', KIND_SET_TYPE, stringSet(tables.stringCapable.filter((kind) => !isFoldedCopy(nodeMap.nodes.get(kind)))))
 		])
 	);
 	lines.push(marks.mark(bareRoutingTables(nodeMap, kindEntries)));

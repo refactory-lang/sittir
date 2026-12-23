@@ -5,7 +5,7 @@ import { uncoveredListPresets, type ListPresetInput } from '../list-presets.ts';
 const route = (...keys: string[]): PortablePreset['steps'] => keys.map((key) => ({ key }));
 
 const tableOf = (arm: Partial<PortableBuildArm>): PortableBuildTable =>
-	({ paths: { getter: { arms: [{ kind: 1, presets: [], flags: {}, slots: [], when: [], ...arm }] } } }) as unknown as PortableBuildTable;
+	({ paths: { getter: { arms: [{ kind: 1, presets: [], modifiers: {}, slots: [], when: [], ...arm }] } } }) as unknown as PortableBuildTable;
 
 const input = (arm: Partial<PortableBuildArm>, claims: unknown = [], planned: readonly string[] = []): ListPresetInput => ({
 	table: tableOf(arm),
@@ -14,7 +14,7 @@ const input = (arm: Partial<PortableBuildArm>, claims: unknown = [], planned: re
 		kind === 'method' && key === 'parameters' ? { list: false, kinds: ['parameters'] } : kind === 'parameters' && key === 'items' ? { list: true, kinds: ['identifier'] } : undefined,
 	textOfKind: (id) => (id === 7 ? 'static' : undefined),
 	claimsAt: () => claims,
-	flagPlanned: (_kind, flag) => planned.includes(flag)
+	modifierPlanned: (_kind, modifier) => planned.includes(modifier)
 });
 
 const self: PortablePreset = { steps: route('parameters', 'items'), text: 'self' };
@@ -45,10 +45,10 @@ describe('a preset whose route crosses a list', () => {
 		expect(uncoveredListPresets(input({ presets: [self] }, [{ plan: { op: 'and', of: [other, { op: 'child', of: eq }] } }]))).toEqual([]);
 	});
 
-	it('is covered, for a flag\'s preset, by the flag\'s own read plan', () => {
-		const flags = { static: { presets: [{ steps: route('parameters', 'items'), kind: 7 }] } };
-		expect(uncoveredListPresets(input({ flags }, [], ['static']))).toEqual([]);
-		expect(uncoveredListPresets(input({ flags }))).toEqual(['getter (method) flag static parameters.items kind 7']);
+	it('is covered, for a modifier\'s preset, by the modifier\'s own read plan', () => {
+		const modifiers = { static: { presets: [{ steps: route('parameters', 'items'), kind: 7 }] } };
+		expect(uncoveredListPresets(input({ modifiers }, [], ['static']))).toEqual([]);
+		expect(uncoveredListPresets(input({ modifiers }))).toEqual(['getter (method) modifier static parameters.items kind 7']);
 	});
 
 	it('is not asked of a route with no list on it', () => {

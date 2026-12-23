@@ -94,6 +94,23 @@ describe('narrow.except', () => {
 	});
 });
 
+describe('a choice narrowed to the one arm enrich lifted out of it', () => {
+	const body = seq(field('name', sym('b')), str(':'), field('type', sym('c')));
+	const lifted = { ...sym('owner_arm'), annotations: { symbolSource: 'group-lift', variant: 'arm', variantOf: 'owner', definedBy: 'enrich' } };
+	const lifting = () => grammar({ owner: seq(str('['), choice(lifted, sym('a')), str(']')), owner_arm: { ...body, annotations: { hoisted: true } } });
+
+	it('holds the body itself, since a lift tells apart arms and no other is left', () => {
+		const ctx = lifting();
+		expect(narrowAt(ctx, choice(lifted, sym('a')), [match('a')], 'except')).toEqual(body);
+		expect(ctx.created).toEqual([]);
+	});
+
+	it('keeps the lifted arm while another arm is left, and an arm that is a kind of its own', () => {
+		expect(narrowAt(lifting(), choice(lifted, sym('a'), sym('b')), [match('a')], 'except')).toEqual(choice(lifted, sym('b')));
+		expect(narrowAt(lifting(), choice(sym('b'), sym('a')), [match('a')], 'except')).toEqual(sym('b'));
+	});
+});
+
 describe('narrow through a supertype', () => {
 	const prec = (value: number, content: unknown) => ({ type: 'PREC', value, content });
 	const SUPER = choice(sym('a'), sym('b'), sym('_inner'), sym('_hidden'));

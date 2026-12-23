@@ -306,6 +306,7 @@ function buildSlot(
 		hasLeadingDelimiter,
 		trailingDelimiter,
 		leadingDelimiter,
+		singleElementNeedsLeading: isMultiSlot ? sep?.singleElementNeedsLeading : undefined,
 		sourceRuleIds,
 		reservedWordsets: slotReservedWordsets(rule),
 		...(rule.coOptional === undefined ? {} : { coOptional: { required: rule.coOptional.required } })

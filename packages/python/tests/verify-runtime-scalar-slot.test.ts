@@ -7,6 +7,6 @@ describe.each(['arena', 'object'] as const)('a scalar slot under verifyStructure
 		using engine = await createEngine(python, { api: 'strict', nodeStorage, verifyStructure: 'runtime' });
 		const build = engine.build as unknown as Record<string, (config: unknown) => unknown>;
 		const identifier = (engine.build as unknown as Record<string, (text: string) => unknown>).identifier!;
-		expect(() => build.aliasedImport!({ name: identifier('x'), rename: identifier('y') })).toThrow(/AliasedImport\.name/);
+		expect(() => build.aliasedImport!({ export: identifier('x'), name: identifier('y') })).toThrow(/AliasedImport\.export/);
 	});
 });

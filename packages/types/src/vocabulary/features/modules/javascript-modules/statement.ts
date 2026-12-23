@@ -2,14 +2,18 @@ import type { GrammarMap, Slot } from '../../../map.ts';
 import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
+	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
+		readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attributes.Any<G>>;
+		readonly importClause?: Slot<G, K, 'importClause', V.Declaration.Import.Clause<G>>;
+	}
 	export interface Export<G extends GrammarMap, K extends Under<'statement.export'> = 'statement.export'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Statement.Import.Alias<G>>;
-		readonly decorators?: Slot<G, K, 'decorators', V.Attribute.AnyWithExpression<G>>[];
+		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
+		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Declaration.Import.Alias<G>>;
 		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Clause.Export.Namespace<G>>;
+		readonly module?: Slot<G, K, 'module', V.Literal.String<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly source?: Slot<G, K, 'source', V.Literal.String<G>>;
 		readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
 	}
 	export namespace Export {
@@ -18,18 +22,6 @@ export namespace Statement {
 			readonly $path: K;
 		}
 		export interface Default<G extends GrammarMap, K extends Under<'statement.export.default'> = 'statement.export.default'> extends SubKindOf<V.Statement.Export<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
-	}
-	export namespace Import {
-		export interface Alias<G extends GrammarMap, K extends Under<'statement.import.alias'> = 'statement.import.alias'> extends SubKindOf<V.Statement.Import<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-			readonly value: Slot<G, K, 'value', V.Identifier.Any<G>>;
-		}
-		export interface Typeof<G extends GrammarMap, K extends Under<'statement.import.typeof'> = 'statement.import.typeof'> extends SubKindOf<V.Statement.Import<G, K>> {
 			// claimed by t
 			readonly $path: K;
 		}

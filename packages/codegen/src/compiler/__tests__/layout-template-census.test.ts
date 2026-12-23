@@ -6,22 +6,27 @@ import type { Body, BodyNode, IfNode } from '@sittir/model/render-body';
 import { runTemplateEmitter } from '../../emitters/templates.ts';
 import { allGrammars } from '../../grammars.ts';
 import type { RenderRule } from '@sittir/model/rule';
-import { STRING, SYMBOL } from '@sittir/model/rule-types';
-import { AbstractAssembledCompound, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
+import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types';
+import { AbstractAssembledCompound, isMergeDisplay, isNodeRef, isUnresolvedRef, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
+import { shapeOf } from '../alias-envelopes.ts';
+import { mergeDifference, withoutLeading } from '../merge-shape.ts';
 import type { NodeMap } from '../types.ts';
 
 const FIXED_TOKEN = 'a fixed token written as its text';
 const GATED_SEAM = 'a seam gated by the kinds a slot holds';
-type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM;
+const LEAD_TOKEN = "a separator before a list's first item, which one kind always writes and the other never does";
+const EDGE_SEAM = "the seams at a kind's own edges, which a kind whose rule is a choice doesn't take";
+type Cause = typeof FIXED_TOKEN | typeof GATED_SEAM | typeof LEAD_TOKEN | typeof EDGE_SEAM;
 
 interface Side {
 	readonly node: AbstractAssembledCompound;
 	readonly fixed: ReadonlyMap<string, string>;
+	readonly choice: boolean;
 }
 
 interface Census {
 	readonly causes: Set<Cause>;
-	readonly third: string[];
+	readonly others: string[];
 }
 
 const walker = new RuleWalker<RenderRule>();
@@ -82,6 +87,7 @@ const fixedFieldsWriting = (side: Side, part: BodyNode): readonly string[] =>
 const writtenBoth = (a: Side, left: BodyNode, b: Side, right: BodyNode): string | undefined =>
 	fixedFieldsWriting(a, left).find((field) => fixedFieldsWriting(b, right).includes(field));
 
+
 function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string, census: Census): void {
 	const sameTests =
 		left.padded === right.padded &&
@@ -89,12 +95,14 @@ function compareGates(a: Side, left: IfNode, b: Side, right: IfNode, at: string,
 		left.arms.every((arm, k) => arm.test === right.arms[k]!.test && JSON.stringify(arm.kinds) === JSON.stringify(right.arms[k]!.kinds)) &&
 		(left.fallback === undefined) === (right.fallback === undefined);
 	if (!sameTests) {
-		census.third.push(`${at}: the gates test different slots or kinds`);
+		census.others.push(`${at}: the gates test different slots or kinds`);
 		return;
 	}
 	left.arms.forEach((arm, k) => compareBodies(a, arm.body, b, right.arms[k]!.body, `${at}.arms[${k}]`, census));
 	if (left.fallback !== undefined) compareBodies(a, left.fallback, b, right.fallback!, `${at}.fallback`, census);
 }
+
+const ownEdges = (side: Side, gap: readonly BodyNode[]): boolean => gap.length > 0 && gap.every((part) => part.kind === 'seam' && ['before', 'after'].some((edge) => part.field === `${stemOf(side.node.kind)}_${edge}`));
 
 function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, census: Census): void {
 	const skeleton = (body: Body) => {
@@ -111,7 +119,7 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 	};
 	const [l, r] = [skeleton(left), skeleton(right)];
 	if (l.parts.length !== r.parts.length) {
-		census.third.push(`${at}: ${l.parts.length} parts against ${r.parts.length}`);
+		census.others.push(`${at}: ${l.parts.length} parts against ${r.parts.length}`);
 		return;
 	}
 	const slots = l.parts.map((part, k): string | undefined => {
@@ -123,14 +131,15 @@ function compareBodies(a: Side, left: Body, b: Side, right: Body, at: string, ce
 		if (normalized(a, part) === normalized(b, other)) return part.kind === 'slot' ? part.name : undefined;
 		const written = writtenSlot(a, part, other) ?? writtenSlot(b, other, part) ?? writtenBoth(a, part, b, other);
 		if (written !== undefined) census.causes.add(FIXED_TOKEN);
-		else census.third.push(`${at}[${k}]: ${normalized(a, part)} against ${normalized(b, other)}`);
+		else census.others.push(`${at}[${k}]: ${normalized(a, part)} against ${normalized(b, other)}`);
 		return written;
 	});
 	l.gaps.forEach((gap, k) => {
 		if (sameParts(a, gap, b, r.gaps[k]!)) return;
 		const beside = [slots[k - 1], slots[k]].filter((slot): slot is string => slot !== undefined);
 		if (beside.some((slot) => heldOf(a, slot) !== heldOf(b, slot))) census.causes.add(GATED_SEAM);
-		else census.third.push(`${at} before part ${k}: seams ${gap.map((part) => normalized(a, part)).join(' ')} against ${r.gaps[k]!.map((part) => normalized(b, part)).join(' ')}`);
+		else if ((a.choice && gap.length === 0 && ownEdges(b, r.gaps[k]!)) || (b.choice && r.gaps[k]!.length === 0 && ownEdges(a, gap))) census.causes.add(EDGE_SEAM);
+		else census.others.push(`${at} before part ${k}: seams ${gap.map((part) => normalized(a, part)).join(' ')} against ${r.gaps[k]!.map((part) => normalized(b, part)).join(' ')}`);
 	});
 }
 
@@ -142,31 +151,49 @@ async function censusOf(grammar: string): Promise<Census> {
 		if (kind.modelType === 'alias' || !bodies.has(kind.kind)) continue;
 		const node = storageNodeOf(kind);
 		if (!(node instanceof AbstractAssembledCompound)) continue;
-		const key = JSON.stringify(node.templateLayout);
-		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap) }]);
+		const key = JSON.stringify(withoutLeading(node.templateLayout));
+		groups.set(key, [...(groups.get(key) ?? []), { node, fixed: fixedFieldsOf(node, nodeMap), choice: nodeMap.normalizedRules[node.kind]!.type === CHOICE }]);
 	}
-	const census: Census = { causes: new Set(), third: [] };
+	const census: Census = { causes: new Set(), others: [] };
+	const ctx = { nodes: nodeMap.nodes };
+	const layoutsDiffer = (a: AbstractAssembledCompound, b: AbstractAssembledCompound): boolean => JSON.stringify(a.templateLayout) !== JSON.stringify(b.templateLayout);
+	const leadOnly = (a: AbstractAssembledCompound, b: AbstractAssembledCompound): boolean =>
+		JSON.stringify(withoutLeading(a.templateLayout)) === JSON.stringify(withoutLeading(b.templateLayout)) && mergeDifference(shapeOf(a, ctx), shapeOf(b, ctx)) === undefined;
 	for (const [first, ...rest] of groups.values()) {
-		for (const other of rest) compareBodies(first!, bodies.get(first!.node.kind)!, other, bodies.get(other.node.kind)!, `${first!.node.kind} against ${other.node.kind}`, census);
+		for (const other of rest) {
+			if (layoutsDiffer(first!.node, other.node)) {
+				if (!leadOnly(first!.node, other.node)) continue;
+				census.causes.add(LEAD_TOKEN);
+			}
+			compareBodies(first!, bodies.get(first!.node.kind)!, other, bodies.get(other.node.kind)!, `${first!.node.kind} against ${other.node.kind}`, census);
+		}
+	}
+	for (const display of nodeMap.nodes.values()) {
+		if (!isMergeDisplay(display)) continue;
+		const forms = display.foldedKinds.flatMap((form) => {
+			const node = storageNodeOf(form);
+			return node instanceof AbstractAssembledCompound ? [node] : [];
+		});
+		for (const [index, form] of forms.entries()) for (const other of forms.slice(index + 1)) if (layoutsDiffer(form, other) && leadOnly(form, other)) census.causes.add(LEAD_TOKEN);
 	}
 	return census;
 }
 
-describe('kinds that agree by structure have templates that agree, once join stamps and the two specializations are taken together', () => {
+describe('kinds that agree by structure have templates that agree, once join stamps and the four specializations are taken together', () => {
 	const causes = new Set<Cause>();
 	for (const grammar of allGrammars()) {
 		it(
-			`${grammar}: every difference between two templates of one structure is one of the two specializations`,
+			`${grammar}: every difference between two templates of one structure is one of the four specializations`,
 			async () => {
 				const census = await censusOf(grammar);
 				for (const cause of census.causes) causes.add(cause);
-				expect(census.third).toEqual([]);
+				expect(census.others).toEqual([]);
 			},
 			FULL_PIPELINE_TIMEOUT
 		);
 	}
 
-	it('meets both specializations across the grammars', () => {
-		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM].sort());
+	it('meets the four specializations across the grammars', () => {
+		expect([...causes].sort()).toEqual([FIXED_TOKEN, GATED_SEAM, LEAD_TOKEN, EDGE_SEAM].sort());
 	});
 });

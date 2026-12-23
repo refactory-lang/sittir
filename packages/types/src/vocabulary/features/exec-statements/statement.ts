@@ -17,14 +17,23 @@ export namespace Statement {
 			| V.Literal.String.Interpolated.Any<G>
 			| V.Literal.String.Unicode<G>
 		>;
-		readonly inClauses?: Slot<
+		readonly globals?: Slot<
 			G,
 			K,
-			'inClauses',
+			'globals',
 			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
 			| V.Pattern.Any<G>
-		>[];
+		>;
+		readonly locals?: Slot<
+			G,
+			K,
+			'locals',
+			| V.Expression.Any<G>
+			| V.Identifier.Any<G>
+			| V.Literal.Any<G>
+			| V.Pattern.Any<G>
+		>;
 	}
 }

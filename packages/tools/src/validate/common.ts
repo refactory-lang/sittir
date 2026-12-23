@@ -107,6 +107,8 @@ export type TSNode = TS.Node;
 
 
 export { errorNodesOf, languageAt, languageOf, treeParser };
+
+export const parseHoldsError = (root: { readonly $errors: readonly unknown[] }): boolean => root.$errors.length > 0;
 export type { ParsedTree, ParserLanguage, TreeParser } from '../codegen-surface.ts';
 
 export type NativeEngine = Engine<LanguageAPI>;

@@ -151,7 +151,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [293, 'types'],
@@ -3284,7 +3284,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -3351,7 +3351,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['types', 'value'],
@@ -3372,7 +3372,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [199, 'value'],
@@ -3458,14 +3458,13 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['types'],
 							required: ['value']
 						}
-					],
-					holders: [[198, 'elements']]
+					]
 				},
 				{
 					kind: 203,
@@ -3479,7 +3478,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [203, 'types'],
@@ -6660,122 +6659,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['value'],
 							required: ['types']
-						}
-					],
-					holders: [[201, 'elements']]
-				}
-			]
-		},
-		'clause.import': {
-			root: true,
-			arms: [
-				{
-					kind: 135,
-					builder: 'importSpec',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'name'],
-									kinds: [6],
-									tokens: {
-										_: 6
-									}
-								}
-							]
-						},
-						{
-							name: 'path',
-							steps: [
-								{
-									key: 'path'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'path'],
-									kinds: [226, 227]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['path']
-						}
-					]
-				}
-			]
-		},
-		'clause.import.alias': {
-			root: true,
-			arms: [
-				{
-					kind: 135,
-					builder: 'importSpec',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [135, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 25,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'path',
-							steps: [
-								{
-									key: 'path'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [135, 'path'],
-									kinds: [226, 227]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'path']
 						}
 					]
 				}
@@ -6789,17 +6677,17 @@ export const build: PortableBuildTable = {
 					builder: 'importSpec',
 					slots: [
 						{
-							name: 'path',
+							name: 'module',
 							steps: [
 								{
-									key: 'path'
+									key: 'module'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [135, 'path'],
+									at: [135, 'module'],
 									kinds: [226, 227]
 								}
 							]
@@ -6816,11 +6704,11 @@ export const build: PortableBuildTable = {
 							kind: 136
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['path']
+							required: ['module']
 						}
 					]
 				}
@@ -6834,7 +6722,7 @@ export const build: PortableBuildTable = {
 					builder: 'commentArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -6872,7 +6760,7 @@ export const build: PortableBuildTable = {
 					builder: 'commentArm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -10091,7 +9979,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10116,7 +10004,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -10151,7 +10039,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10176,7 +10064,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -10211,7 +10099,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10236,7 +10124,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -10271,7 +10159,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13548,7 +13436,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16826,7 +16714,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20104,7 +19992,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -23367,11 +23255,73 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['name', 'parameters']
+						}
+					]
+				}
+			]
+		},
+		'declaration.import.namespace': {
+			root: true,
+			arms: [
+				{
+					kind: 135,
+					builder: 'importSpec',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [135, 'name'],
+									kinds: [1, 6],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 25,
+									tokens: {
+										_: 6
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [135, 'module'],
+									kinds: [226, 227]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['module']
 						}
 					]
 				}
@@ -26583,7 +26533,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -29793,7 +29743,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -33008,7 +32958,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -36287,7 +36237,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -36296,7 +36246,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -39567,7 +39517,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -39576,7 +39526,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -42847,7 +42797,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -42856,7 +42806,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static']
+			modifiers: ['default']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -46078,7 +46028,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -46087,7 +46037,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['static', 'default']
+			modifiers: ['default']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -49261,7 +49211,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -52442,7 +52392,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -52552,7 +52502,7 @@ export const build: PortableBuildTable = {
 							builder: 'interfaceType'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -52651,7 +52601,7 @@ export const build: PortableBuildTable = {
 							builder: 'structType'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -55872,7 +55822,7 @@ export const build: PortableBuildTable = {
 							builder: 'structType'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -59093,7 +59043,7 @@ export const build: PortableBuildTable = {
 							builder: 'structType'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -62305,7 +62255,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -65517,7 +65467,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -68729,7 +68679,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -68754,7 +68704,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -68780,7 +68730,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -68791,7 +68741,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -68800,7 +68750,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.variable': {
 			root: false,
@@ -68817,7 +68767,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -68842,7 +68792,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [142, 'content'],
@@ -68880,7 +68830,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['left', 'right'],
@@ -68905,7 +68855,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [184, 'left'],
@@ -68950,7 +68900,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [184, 'right'],
@@ -68988,7 +68938,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['content', 'names'],
@@ -69007,7 +68957,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference']
+			modifiers: ['byReference']
 		},
 		'declaration.variable.private': {
 			root: true,
@@ -69024,7 +68974,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -69049,7 +68999,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [142, 'content'],
@@ -69087,7 +69037,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69096,7 +69046,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference']
+			modifiers: ['byReference']
 		},
 		'declaration.variable.public': {
 			root: true,
@@ -69113,7 +69063,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -69138,7 +69088,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [142, 'content'],
@@ -69176,7 +69126,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69185,7 +69135,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byReference']
+			modifiers: ['byReference']
 		},
 		'element.pair': {
 			root: true,
@@ -69218,7 +69168,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 61,
 									tokens: {
 										iota: 73
 									},
@@ -69282,7 +69232,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 61,
 									tokens: {
 										iota: 73
 									},
@@ -69324,7 +69274,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69360,7 +69310,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 59,
+									wordSite: 60,
 									tokens: {
 										iota: 73
 									},
@@ -69376,7 +69326,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69402,7 +69352,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69477,7 +69427,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69516,7 +69466,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69542,7 +69492,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69588,7 +69538,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69636,7 +69586,7 @@ export const build: PortableBuildTable = {
 							kind: 113
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69662,7 +69612,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69708,7 +69658,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69756,7 +69706,7 @@ export const build: PortableBuildTable = {
 							kind: 111
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69782,7 +69732,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69828,7 +69778,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69876,7 +69826,7 @@ export const build: PortableBuildTable = {
 							kind: 115
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -69902,7 +69852,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69948,7 +69898,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -69996,7 +69946,7 @@ export const build: PortableBuildTable = {
 							kind: 116
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70022,7 +69972,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70068,7 +70018,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70116,7 +70066,7 @@ export const build: PortableBuildTable = {
 							kind: 107
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70142,7 +70092,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70188,7 +70138,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70236,7 +70186,7 @@ export const build: PortableBuildTable = {
 							kind: 108
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70262,7 +70212,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70308,7 +70258,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70356,7 +70306,7 @@ export const build: PortableBuildTable = {
 							kind: 106
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70382,7 +70332,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70428,7 +70378,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70476,7 +70426,7 @@ export const build: PortableBuildTable = {
 							kind: 109
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70502,7 +70452,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70548,7 +70498,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70596,7 +70546,7 @@ export const build: PortableBuildTable = {
 							kind: 110
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70622,7 +70572,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70668,7 +70618,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: false,
 							seats: [
 								{
@@ -70716,7 +70666,7 @@ export const build: PortableBuildTable = {
 							kind: 114
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70752,7 +70702,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -70822,7 +70772,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -70838,7 +70788,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70874,7 +70824,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -70907,7 +70857,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -70932,7 +70882,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -70968,7 +70918,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71001,7 +70951,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71026,7 +70976,7 @@ export const build: PortableBuildTable = {
 							kind: 54
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71062,7 +71012,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71095,7 +71045,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71120,7 +71070,7 @@ export const build: PortableBuildTable = {
 							kind: 55
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71156,7 +71106,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71189,7 +71139,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71214,7 +71164,7 @@ export const build: PortableBuildTable = {
 							kind: 20
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71250,7 +71200,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71283,7 +71233,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71308,7 +71258,7 @@ export const build: PortableBuildTable = {
 							kind: 50
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71344,7 +71294,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71377,7 +71327,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71402,7 +71352,7 @@ export const build: PortableBuildTable = {
 							kind: 53
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71438,7 +71388,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71471,7 +71421,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71496,7 +71446,7 @@ export const build: PortableBuildTable = {
 							kind: 26
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71532,7 +71482,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71565,7 +71515,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71590,7 +71540,7 @@ export const build: PortableBuildTable = {
 							kind: 52
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71626,7 +71576,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71659,7 +71609,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71684,7 +71634,7 @@ export const build: PortableBuildTable = {
 							kind: 59
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71720,7 +71670,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71753,7 +71703,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71778,7 +71728,7 @@ export const build: PortableBuildTable = {
 							kind: 63
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71814,7 +71764,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71847,7 +71797,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71872,7 +71822,7 @@ export const build: PortableBuildTable = {
 							kind: 64
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -71908,7 +71858,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -71941,7 +71891,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -71966,7 +71916,7 @@ export const build: PortableBuildTable = {
 							kind: 61
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72002,7 +71952,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72035,7 +71985,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72060,7 +72010,7 @@ export const build: PortableBuildTable = {
 							kind: 62
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72096,7 +72046,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72129,7 +72079,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72154,7 +72104,7 @@ export const build: PortableBuildTable = {
 							kind: 60
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72190,7 +72140,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72223,7 +72173,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72248,7 +72198,7 @@ export const build: PortableBuildTable = {
 							kind: 65
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72284,7 +72234,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72317,7 +72267,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72342,7 +72292,7 @@ export const build: PortableBuildTable = {
 							kind: 66
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72377,7 +72327,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72409,7 +72359,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72434,7 +72384,7 @@ export const build: PortableBuildTable = {
 							kind: 56
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72469,7 +72419,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 62,
+									wordSite: 63,
 									tokens: {
 										iota: 73
 									},
@@ -72501,7 +72451,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 63,
+									wordSite: 64,
 									tokens: {
 										iota: 73
 									},
@@ -72526,7 +72476,7 @@ export const build: PortableBuildTable = {
 							kind: 57
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -72558,22 +72508,9598 @@ export const build: PortableBuildTable = {
 								}
 							],
 							reads: [245]
+						},
+						{
+							name: 'callee',
+							steps: [
+								{
+									key: 'content',
+									builder: 'callExpression.arm2',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [246]
+								},
+								{
+									key: 'function'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [246, 'function'],
+									kinds: [
+										1, 70, 71, 72, 73, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+										101, 102, 118, 119, 120, 121, 122, 123, 207, 208, 213, 214, 215, 216, 217, 218, 222, 223, 224, 226,
+										227, 229, 230, 231, 232, 233, 234, 267
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 42,
+									tokens: {
+										iota: 73
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								float: 'literal.number.integer.imaginary'
+							}
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'content',
+									builder: 'callExpression.arm2',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [246]
+								},
+								{
+									key: 'typeArguments',
+									stored: '_type_arguments',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [246, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [241, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [169, 'types'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 43,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										}
+									],
+									many: true
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								}
+							],
+							requires: [['callee']]
 						}
 					],
+					owners: [[0], [1, 2]],
 					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['content']
-						}
-					]
+					modifiers: {},
+					when: []
 				}
 			]
 		},
 		'expression.call.member': {
-			root: false,
-			arms: []
+			root: true,
+			arms: [
+				{
+					kind: 208,
+					builder: 'callExpression',
+					slots: [
+						{
+							name: 'content',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [208, 'content'],
+									kinds: [245, 246]
+								}
+							],
+							reads: [245]
+						},
+						{
+							name: 'callee',
+							steps: [
+								{
+									key: 'content',
+									builder: 'callExpression.arm2',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [246]
+								},
+								{
+									key: 'function'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [246, 'function'],
+									kinds: [206, 212]
+								}
+							]
+						},
+						{
+							name: 'typeArguments',
+							steps: [
+								{
+									key: 'content',
+									builder: 'callExpression.arm2',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [246]
+								},
+								{
+									key: 'typeArguments',
+									stored: '_type_arguments',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [246, 'typeArguments'],
+									kinds: []
+								},
+								{
+									at: [241, 'items'],
+									kinds: [],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [169, 'types'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 43,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										}
+									],
+									many: true
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'typeArguments',
+											key: 'typeElems'
+										},
+										{
+											builder: 'typeElems',
+											key: 'items'
+										},
+										{
+											builder: 'typeElem',
+											key: 'types'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								}
+							]
+						}
+					],
+					owners: [[0], [1, 2]],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'content',
+									builder: 'callExpression.arm2',
+									mounted: {
+										call: 'child',
+										key: 'content'
+									},
+									kinds: [246]
+								},
+								{
+									key: 'function'
+								}
+							],
+							builder: 'selectorExpression'
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['callee']
+						}
+					]
+				}
+			]
 		},
 		'expression.cast': {
 			root: true,
@@ -72600,7 +82126,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 53,
+									wordSite: 54,
 									tokens: {
 										iota: 73
 									},
@@ -72628,7 +82154,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 54,
+									wordSite: 55,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -75753,7 +85279,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -75785,7 +85311,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 55,
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -78926,7 +88452,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 56,
+									wordSite: 57,
 									tokens: {
 										iota: 73
 									},
@@ -78961,7 +88487,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -79034,7 +88560,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 61,
 									tokens: {
 										iota: 73
 									},
@@ -79074,7 +88600,7 @@ export const build: PortableBuildTable = {
 							builder: 'sliceType'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -79146,7 +88672,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 61,
 									tokens: {
 										iota: 73
 									},
@@ -79177,7 +88703,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -79202,13 +88728,14 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [218, 'type'],
 									kinds: [1, 157, 163, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -79255,7 +88782,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 61,
 									tokens: {
 										iota: 73
 									},
@@ -79295,7 +88822,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -79361,7 +88888,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 52,
+									wordSite: 53,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -82518,7 +92045,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -82549,7 +92076,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 57,
+									wordSite: 58,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -85681,7 +95208,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [217, 'types'],
@@ -85692,7 +95219,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 58,
+									wordSite: 59,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89340,7 +98867,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89375,7 +98902,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 43,
+									wordSite: 44,
 									tokens: {
 										iota: 73
 									},
@@ -89403,7 +98930,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 44,
+									wordSite: 45,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -89413,7 +98940,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89449,7 +98976,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 51,
+									wordSite: 52,
 									tokens: {
 										iota: 73
 									},
@@ -89465,7 +98992,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89500,7 +99027,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -89525,7 +99052,7 @@ export const build: PortableBuildTable = {
 							kind: 53
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89534,7 +99061,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['exclusive', 'raw', 'writable']
+			modifiers: ['exclusive', 'raw', 'writable']
 		},
 		'expression.slice': {
 			root: true,
@@ -89561,7 +99088,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 47,
+									wordSite: 48,
 									tokens: {
 										iota: 73
 									},
@@ -89595,7 +99122,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 48,
+									wordSite: 49,
 									tokens: {
 										iota: 73
 									},
@@ -89628,7 +99155,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 49,
+									wordSite: 50,
 									tokens: {
 										iota: 73
 									},
@@ -89662,7 +99189,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 50,
+									wordSite: 51,
 									tokens: {
 										iota: 73
 									},
@@ -89678,7 +99205,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89713,7 +99240,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 45,
+									wordSite: 46,
 									tokens: {
 										iota: 73
 									},
@@ -89746,7 +99273,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 46,
+									wordSite: 47,
 									tokens: {
 										iota: 73
 									},
@@ -89762,7 +99289,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89821,7 +99348,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -89837,7 +99364,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89872,7 +99399,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -89897,7 +99424,7 @@ export const build: PortableBuildTable = {
 							kind: 52
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89932,7 +99459,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -89957,7 +99484,7 @@ export const build: PortableBuildTable = {
 							kind: 20
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -89992,7 +99519,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -90017,7 +99544,7 @@ export const build: PortableBuildTable = {
 							kind: 50
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90052,7 +99579,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -90077,7 +99604,7 @@ export const build: PortableBuildTable = {
 							kind: 51
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90112,7 +99639,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 65,
 									tokens: {
 										iota: 73
 									},
@@ -90137,7 +99664,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90188,7 +99715,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90197,7 +99724,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		'expression.update.increment': {
 			root: true,
@@ -90240,7 +99767,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90249,7 +99776,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		file: {
 			root: true,
@@ -90310,7 +99837,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -90323,7 +99850,7 @@ export const build: PortableBuildTable = {
 					builder: 'identifier',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90354,7 +99881,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 73,
+									wordSite: 74,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90377,7 +99904,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 74,
+									wordSite: 75,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -90387,7 +99914,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -90405,7 +99932,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -90418,7 +99945,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -90453,7 +99980,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90494,7 +100021,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90534,7 +100061,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90574,7 +100101,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90614,7 +100141,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90654,7 +100181,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'rune_literal',
@@ -90667,7 +100194,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byte']
+			modifiers: ['byte']
 		},
 		'literal.null': {
 			root: true,
@@ -90677,7 +100204,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -90691,7 +100218,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -90710,7 +100237,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90724,7 +100251,7 @@ export const build: PortableBuildTable = {
 					builder: 'floatLiteralArm4Arm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'float_literal_arm4',
@@ -90742,7 +100269,7 @@ export const build: PortableBuildTable = {
 					builder: 'floatLiteralArm4Arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'float_literal_arm4',
@@ -90759,7 +100286,7 @@ export const build: PortableBuildTable = {
 					builder: 'floatLiteralArm4Arm3',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'float_literal_arm4',
@@ -90777,7 +100304,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -90804,7 +100331,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							literal: 0
@@ -90820,7 +100347,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90843,7 +100370,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90865,7 +100392,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90887,7 +100414,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90915,7 +100442,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90942,7 +100469,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90970,7 +100497,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -90994,7 +100521,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -91017,7 +100544,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -91040,7 +100567,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -91063,7 +100590,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -91082,7 +100609,7 @@ export const build: PortableBuildTable = {
 					numeric: ['content'],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -91097,7 +100624,7 @@ export const build: PortableBuildTable = {
 					numeric: ['content'],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -91112,7 +100639,7 @@ export const build: PortableBuildTable = {
 					numeric: ['content'],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -91126,7 +100653,7 @@ export const build: PortableBuildTable = {
 					builder: 'imaginaryLiteralArm9Arm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91157,7 +100684,7 @@ export const build: PortableBuildTable = {
 					builder: 'imaginaryLiteralArm9Arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91187,7 +100714,7 @@ export const build: PortableBuildTable = {
 					builder: 'imaginaryLiteralArm9Arm3',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91231,7 +100758,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -91279,7 +100806,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91292,7 +100819,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91330,7 +100857,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91367,7 +100894,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm3',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91404,7 +100931,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm4',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91441,7 +100968,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm5',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91505,7 +101032,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -91523,7 +101050,7 @@ export const build: PortableBuildTable = {
 					builder: 'rawStringLiteral',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -91562,7 +101089,7 @@ export const build: PortableBuildTable = {
 					builder: 'interpretedStringLiteralContent',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -91576,7 +101103,7 @@ export const build: PortableBuildTable = {
 					builder: 'rawStringLiteralContent',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -91594,7 +101121,7 @@ export const build: PortableBuildTable = {
 					kind: 6,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91656,7 +101183,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91694,7 +101221,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91732,7 +101259,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91744,7 +101271,7 @@ export const build: PortableBuildTable = {
 					kind: 176,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -91868,7 +101395,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -91913,7 +101440,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92149,7 +101676,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92217,7 +101744,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92267,7 +101794,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92317,7 +101844,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92326,7 +101853,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['define']
+			modifiers: ['define']
 		},
 		'statement.return': {
 			root: true,
@@ -92382,7 +101909,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -92491,7 +102018,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['alias'],
@@ -92644,7 +102171,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -92654,8 +102181,8 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.array': {
-			root: false,
+		'type.expression.collection.list': {
+			root: true,
 			arms: [
 				{
 					kind: 162,
@@ -92673,3191 +102200,6 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [162, 'element'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 68,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [164, 'type'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 6,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [266, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 5,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [265, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								},
-								{
-									at: [264, 'value'],
-									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										}
-									]
-								},
-								{
-									at: [167, 'interfaceTypeGroup'],
-									kinds: [259],
-									within: [
-										{
-											builder: 'negatedType',
-											key: 'type'
-										},
-										{
-											builder: 'channelTypeReceiveOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeSendOnly',
-											key: 'value'
-										},
-										{
-											builder: 'channelTypeBidirectional',
-											key: 'value'
-										},
-										{
-											builder: 'interfaceType',
-											key: 'interfaceTypeGroup',
-											optional: true
-										}
-									]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: ['length'],
-							required: ['element']
-						}
-					],
-					holders: [
-						[144, 'returnType'],
-						[145, 'returnType'],
-						[149, 'type'],
-						[150, 'type'],
-						[151, 'type'],
-						[153, 'type'],
-						[155, 'type'],
-						[159, 'type'],
-						[160, 'element'],
-						[161, 'element'],
-						[162, 'element'],
-						[164, 'type'],
-						[166, 'type'],
-						[168, 'returnType'],
-						[169, 'types'],
-						[170, 'key'],
-						[170, 'value'],
-						[172, 'result'],
-						[203, 'types'],
-						[215, 'type'],
-						[216, 'type'],
-						[217, 'type'],
-						[222, 'returnType'],
-						[248, 'items'],
-						[253, 'type'],
-						[254, 'type'],
-						[263, 'type'],
-						[264, 'value'],
-						[265, 'value'],
-						[266, 'value'],
-						[293, 'types']
-					]
-				},
-				{
-					kind: 161,
-					builder: 'implicitLengthArrayType',
-					slots: [
-						{
-							name: 'element',
-							steps: [
-								{
-									key: 'element'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [161, 'element'],
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
@@ -98986,52 +105328,18 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: ['length'],
+							absent: [],
 							required: ['element']
 						}
-					],
-					holders: [[218, 'type']]
+					]
 				},
 				{
-					kind: 160,
-					builder: 'arrayType',
+					kind: 161,
+					builder: 'implicitLengthArrayType',
 					slots: [
-						{
-							name: 'length',
-							steps: [
-								{
-									key: 'length'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [160, 'length'],
-									kinds: [
-										1, 70, 71, 72, 73, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
-										101, 102, 118, 119, 120, 121, 122, 123, 206, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223,
-										224, 226, 227, 229, 230, 231, 232, 233, 234, 267
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 66,
-									tokens: {
-										iota: 73
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								float: 'literal.number.integer.imaginary'
-							}
-						},
 						{
 							name: 'element',
 							steps: [
@@ -99043,11 +105351,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [160, 'element'],
+									at: [161, 'element'],
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 67,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -102172,7 +108480,3198 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['element']
+						}
+					],
+					holders: [[218, 'type']]
+				}
+			]
+		},
+		'type.expression.collection.list.sized': {
+			root: true,
+			arms: [
+				{
+					kind: 160,
+					builder: 'arrayType',
+					slots: [
+						{
+							name: 'length',
+							steps: [
+								{
+									key: 'length'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [160, 'length'],
+									kinds: [
+										1, 70, 71, 72, 73, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100,
+										101, 102, 118, 119, 120, 121, 122, 123, 206, 207, 208, 212, 213, 214, 215, 216, 217, 218, 222, 223,
+										224, 226, 227, 229, 230, 231, 232, 233, 234, 267
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 67,
+									tokens: {
+										iota: 73
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								float: 'literal.number.integer.imaginary'
+							}
+						},
+						{
+							name: 'element',
+							steps: [
+								{
+									key: 'element'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [160, 'element'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 68,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [164, 'type'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 6,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [266, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 5,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [265, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								},
+								{
+									at: [264, 'value'],
+									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 264, 265, 266],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										}
+									]
+								},
+								{
+									at: [167, 'interfaceTypeGroup'],
+									kinds: [259],
+									within: [
+										{
+											builder: 'negatedType',
+											key: 'type'
+										},
+										{
+											builder: 'channelTypeReceiveOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeSendOnly',
+											key: 'value'
+										},
+										{
+											builder: 'channelTypeBidirectional',
+											key: 'value'
+										},
+										{
+											builder: 'interfaceType',
+											key: 'interfaceTypeGroup',
+											optional: true
+										}
+									]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -102182,7 +111681,48 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.function': {
+		'type.expression.collection.object': {
+			root: true,
+			arms: [
+				{
+					kind: 163,
+					builder: 'structType',
+					slots: [
+						{
+							name: 'fieldDeclarationList',
+							steps: [
+								{
+									key: 'fieldDeclarationList',
+									stored: '_field_declaration_list'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [163, 'fieldDeclarationList'],
+									kinds: []
+								},
+								{
+									at: [165, 'fieldDeclarationListGroup'],
+									kinds: [257],
+									within: [
+										{
+											builder: 'fieldDeclarationList',
+											key: 'fieldDeclarationListGroup',
+											optional: true
+										}
+									]
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: []
+				}
+			]
+		},
+		'type.expression.function': {
 			root: true,
 			arms: [
 				{
@@ -102237,7 +111777,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 70,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105378,7 +114918,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -105388,7 +114928,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -105410,7 +114950,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 71,
+									wordSite: 72,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -105427,7 +114967,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -105454,7 +114994,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 42,
+									wordSite: 43,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -110142,7 +119682,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -110152,48 +119692,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.object': {
-			root: true,
-			arms: [
-				{
-					kind: 163,
-					builder: 'structType',
-					slots: [
-						{
-							name: 'fieldDeclarationList',
-							steps: [
-								{
-									key: 'fieldDeclarationList',
-									stored: '_field_declaration_list'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [163, 'fieldDeclarationList'],
-									kinds: []
-								},
-								{
-									at: [165, 'fieldDeclarationListGroup'],
-									kinds: [257],
-									within: [
-										{
-											builder: 'fieldDeclarationList',
-											key: 'fieldDeclarationListGroup',
-											optional: true
-										}
-									]
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: []
-				}
-			]
-		},
-		'type.parenthesized': {
+		'type.expression.parenthesized': {
 			root: true,
 			arms: [
 				{
@@ -110215,7 +119714,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 72,
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113340,7 +122839,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -113350,7 +122849,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.pointer': {
+		'type.expression.reference': {
 			root: false,
 			arms: [
 				{
@@ -113372,7 +122871,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 157, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -113382,7 +122881,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'type',
@@ -113414,7 +122913,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 155, 156, 157, 159, 160, 162, 163, 170, 171, 172, 225],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -116539,7 +126038,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'type',
@@ -116585,7 +126084,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['writable']
+			modifiers: ['exclusive']
 		}
 	},
 	features: [
@@ -116616,7 +126115,7 @@ export const build: PortableBuildTable = {
 		'GoTypes',
 		'GotoStatements',
 		'IfAlternative',
-		'ImportAliases',
+		'ImportLists',
 		'ImportTrees',
 		'Interfaces',
 		'JavaScriptExpressions',
@@ -116634,6 +126133,7 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultilineStrings',
 		'MultiwayBranch',
+		'NamespaceImports',
 		'PackageClauses',
 		'ParametricPolymorphism',
 		'RawStrings',
@@ -116826,6 +126326,10 @@ export const build: PortableBuildTable = {
 		},
 		{
 			site: 'DecStatement.expression',
+			words: 0
+		},
+		{
+			site: 'CallExpressionArm2.function',
 			words: 0
 		},
 		{

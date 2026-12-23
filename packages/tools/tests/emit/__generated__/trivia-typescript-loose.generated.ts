@@ -6,7 +6,7 @@ const ts = await typescript.createEngine();
 export function rebuildTriviaTypescriptLoose() {
 	return ts.build.program({
 		statements: [ts.build.expressionStatement(ts.build.callExpressionCall({
-			function: "f",
+			callee: "f",
 			arguments: ts.build.arguments().$trivia.inner(ts.build.commentBlock(" b ")),
 		})).$trivia.leading(ts.build.commentBlock(" a ")), ts.build.lexicalDeclaration({
 			kind: ts.kinds.LetKeyword,

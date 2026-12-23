@@ -2,17 +2,17 @@ import type * as V from '../../types/src/vocabulary/index.ts';
 import type { RustMap } from '../src/portable/map.ts';
 import { TSKindId } from '../src/kinds.ts';
 
-type Binding = V.BuildInput<RustMap, 'element.macro.token_binding'>;
-type BindingRead = V.Read<RustMap, 'element.macro.token_binding'>;
+type Binding = V.BuildInput<RustMap, 'macro.identifier.metavariable.expression'>;
+type BindingRead = V.Read<RustMap, 'macro.identifier.metavariable.expression'>;
 
-export const readName: BindingRead['name'] = { $path: 'identifier.metavariable', $value: 'x' };
-export const valuedName: Binding['name'] = { $path: 'identifier.metavariable', $value: 'y' };
+export const readName: BindingRead['name'] = { $path: 'macro.identifier.metavariable', $value: 'x' };
+export const valuedName: Binding['name'] = { $path: 'macro.identifier.metavariable', $value: 'y' };
 // @ts-expect-error a metavariable builds from its name's text, so a path without a $value builds nothing
-export const pathOnlyName: Binding['name'] = { $path: 'identifier.metavariable' };
+export const pathOnlyName: Binding['name'] = { $path: 'macro.identifier.metavariable' };
 // @ts-expect-error no route seats a metavariable's bare text
 export const textName: Binding['name'] = 'y';
 
-export const repetitionSeparator: V.Read<RustMap, 'element.macro.token_repetition.pattern'>['separator'] = ',';
+export const repetitionSeparator: V.Read<RustMap, 'macro.repetition.zero_or_more'>['separator'] = ',';
 
 declare const lifetimeRead: V.Read<RustMap, 'identifier.lifetime'>;
 // @ts-expect-error a function's name never reads as a lifetime
@@ -30,10 +30,8 @@ export const statements: V.BuildInput<RustMap, 'statement.block'>['statements'] 
 // @ts-expect-error a statement list holds an expression itself, so no expression statement wraps it
 export const expressionStatement: V.BuildInput<RustMap, 'statement.expression'> = { $path: 'statement.expression' };
 
+// @ts-expect-error a metavariable's fragment is its path, so no slot holds it
 export const fragment: Binding['fragment'] = 'expr';
-// @ts-expect-error a fragment specifier is one of the grammar's fragment tokens
-export const notFragment: Binding['fragment'] = 'expression';
-export const readFragment: BindingRead['fragment'] = 'ident';
 
 type Integer = V.BuildInput<RustMap, 'literal.number.integer'>;
 
@@ -64,13 +62,13 @@ export const letRange: LetValue = rangeRead;
 export const bareRange: V.BuildInput<RustMap, 'expression.range'> = { $path: 'expression.range' };
 export const postfixRange: V.BuildInput<RustMap, 'expression.range'> = { $path: 'expression.range', start: 1 };
 
-type FunctionName = V.BuildInput<RustMap, 'declaration.function'>['name'];
+type UseBound = NonNullable<V.BuildInput<RustMap, 'clause.bounds.use'>['bounds']>[number];
 
-export const tailName: FunctionName = { $path: 'metavariable', $value: 'y' };
-export const fullName: FunctionName = { $path: 'identifier.metavariable', $value: 'y' };
-export const ownTailName: FunctionName = { $path: 'identifier', $value: 'y' };
+export const tailBound: UseBound = { $path: 'lifetime', name: 'a' };
+export const fullBound: UseBound = { $path: 'identifier.lifetime', name: 'a' };
+export const ownTailBound: UseBound = { $path: 'identifier', $value: 'T' };
 // @ts-expect-error a root build takes only the full path, never a tail
-export const rootTail: V.PathInput<RustMap, 'identifier.metavariable'> = { $path: 'metavariable', $value: 'y' };
+export const rootTail: V.PathInput<RustMap, 'identifier.lifetime'> = { $path: 'lifetime', name: 'a' };
 
 export const arithmeticTail: Returned = { $path: 'arithmetic.add', left: 'a', right: 'b' };
 export const compoundTail: Returned = { $path: 'compound.add', left: 'a', right: 'b' };
@@ -89,4 +87,21 @@ export const sizeKindId: LetType = TSKindId.UsizeKeyword;
 // @ts-expect-error a fixed word builds from its text, never from a bare kind id
 export const unitKindId: LetType = TSKindId.UnitType;
 // @ts-expect-error a fixed word reads as its text, never as a bare kind id
-export const crateName: V.Read<RustMap, 'type.generic'>['name'] = TSKindId.Crate;
+export const crateName: V.Read<RustMap, 'type.expression.instantiation'>['type'] = TSKindId.Crate;
+
+type ImportSpecifier = V.BuildInput<RustMap, 'declaration.import.specifier'>;
+
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: 'a', name: 'b' };
+// @ts-expect-error a use tree renames the item a path reaches, never an export of a module
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: 'a', name: 'b' };
+
+type StructType = V.BuildInput<RustMap, 'expression.collection.struct'>['type'];
+
+export const structTail: StructType = { $path: 'qualified', qualifier: 'a', name: 'P' };
+export const structPath: StructType = { $path: 'identifier.qualified', qualifier: 'a', name: 'P' };
+export const structText: StructType = 'P';
+export const structIdentifier: StructType = { $path: 'identifier', $value: 'P' };
+
+export const metavariable: V.BuildInput<RustMap, 'macro.identifier.metavariable'> = { $path: 'macro.identifier.metavariable', $value: 'x' };
+// @ts-expect-error a metavariable is its name's text, so it has no name slot
+export const namedMetavariable: V.BuildInput<RustMap, 'macro.identifier.metavariable'> = { $path: 'macro.identifier.metavariable', name: 'x' };

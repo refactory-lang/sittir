@@ -23,7 +23,7 @@ export namespace Type {
 	}
 	export namespace Expression {
 		export namespace Unary {
-			export interface Underlying<G extends GrammarMap, K extends Under<'type.expression.unary.underlying'> = 'type.expression.unary.underlying'> extends SubKindOf<V.Type<G, K>> {
+			export interface Underlying<G extends GrammarMap, K extends Under<'type.expression.unary.underlying'> = 'type.expression.unary.underlying'> extends SubKindOf<V.Type.Expression.Unary<G, K>, 'type'> {
 				readonly $path: K;
 				readonly type: Slot<G, K, 'type', V.Type.Any<G>>;
 			}

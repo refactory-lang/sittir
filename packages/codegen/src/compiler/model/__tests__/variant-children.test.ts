@@ -22,7 +22,7 @@ const supertype = (name: string, ...subtypes: Rule<'link'>[]): Rule<'link'> =>
 
 describe('armNameOf', () => {
 	it('matches a visible parent + visible target', () => {
-		expect(armNameOf('array_expression', 'array_expression_semi', false)).toBe('semi');
+		expect(armNameOf('array_expression', 'array_expression_repeat', false)).toBe('repeat');
 	});
 
 	it('strips a hidden parent before comparing', () => {

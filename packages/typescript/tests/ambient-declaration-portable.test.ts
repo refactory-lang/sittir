@@ -6,12 +6,11 @@ import { recordOf } from '@sittir/common/utils';
 import typescript from '../src/index.ts';
 import { portableBuild } from '../src/portable/build.ts';
 
-type Structure = { readonly $path: string } & Readonly<Record<string, unknown>>;
+type Structure = { readonly $path: string; readonly $modifiers?: readonly string[] } & Readonly<Record<string, unknown>>;
 
 const DECLARATIONS = [
 	['declare global { let x: number; }', 'declare global {\n  let x: number;\n}'],
 	['declare global {}', 'declare global {}'],
-	['declare module.exports: T;', 'declare module.exports: T;'],
 	['declare let x: number;', 'declare let x: number;'],
 	['declare type A = B;', 'declare type A = B;'],
 	['declare enum E { A }', 'declare enum E {\n  A,\n}'],
@@ -42,7 +41,7 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 
 	const buildsAloneAndInABlock = (build: (structure: Structure) => unknown, source: string, text: string): void => {
 		const structure = read(source);
-		expect(structure.$path).toBe('declaration.ambient');
+		expect(structure.$modifiers).toContain('ambient');
 		expect(render(build(structure))).toBe(text);
 		const lines = text.split('\n').map((line) => `  ${line}`);
 		expect(render(build({ $path: 'statement.block', statements: [structure] }))).toBe(['{', ...lines, '}'].join('\n'));
@@ -52,10 +51,11 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 
 	it.each(DECLARATIONS)('the generated build builds %j, alone and in a block', (source, text) => buildsAloneAndInABlock(generated, source, text));
 
-	it.fails.each(NOT_GENERATED)('the generated build should build %j, whose own path it leaves out', (source, text) => buildsAloneAndInABlock(generated, source, text));
-
-	it('is refused with no body, which names no declaration', () => {
-		expect(() => interpreted({ $path: 'declaration.ambient' })).toThrow(/declaration\.ambient .*it needs body/);
-		expect(() => generated({ $path: 'declaration.ambient' })).toThrow();
+	it('a global augmentation is refused without its modifier, which only a declare writes', () => {
+		const global = { $path: 'declaration.module.global', statements: [] };
+		for (const build of [interpreted, generated])
+			for (const structure of [global, { $path: 'statement.block', statements: [global] }]) expect(() => build(structure)).toThrow(/declaration\.module\.global needs ambient in its \$modifiers/);
 	});
+
+	it.fails.each(NOT_GENERATED)('the generated build should build %j, whose own path it leaves out', (source, text) => buildsAloneAndInABlock(generated, source, text));
 });

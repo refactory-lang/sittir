@@ -139,7 +139,7 @@ describe('the facets of a delimiter token', () => {
 
 describe('the verdict of a skipped delimited composite', () => {
 	it('judges a regular token safe and the same leaf as an external unguarded', async () => {
-		const { nodeMap } = await compileGrammar({ package: grammarPackage('rust') });
+		const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript') });
 		const externals = new Set(ruleListParts(nodeMap.externals ?? []).names);
 		const verdicts = (declared: ReadonlySet<string>) =>
 			delimitedLeafVerdicts({ nodes: nodeMap.nodes, rules: nodeMap.normalizedRules }, nodeMap.wordMatcher, { word: nodeMap.word, reserved: nodeMap.reserved, externals: declared });

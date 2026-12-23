@@ -9,6 +9,8 @@ export namespace Expression {
 			K,
 			'body',
 			| V.Element.Pair<G>
+			| V.Element.Spread<G>
+			| V.Element.Spread.Map<G>
 			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
@@ -26,6 +28,7 @@ export namespace Expression {
 				G,
 				K,
 				'body',
+				| V.Element.Spread<G>
 				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
@@ -40,6 +43,7 @@ export namespace Expression {
 				G,
 				K,
 				'body',
+				| V.Element.Spread<G>
 				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
@@ -50,7 +54,7 @@ export namespace Expression {
 		export interface Map<G extends GrammarMap, K extends Under<'expression.comprehension.map'> = 'expression.comprehension.map'> extends SubKindOf<V.Expression.Comprehension<G, K>, 'body' | 'clauses'> {
 			// claimed by p
 			readonly $path: K;
-			readonly body: Slot<G, K, 'body', V.Element.Pair<G>>;
+			readonly body: Slot<G, K, 'body', V.Element.Pair<G> | V.Element.Spread.Map<G>>;
 			readonly clauses: Slot<G, K, 'clauses', V.Clause.Comprehension.For<G> | V.Clause.Comprehension.If<G>>[];
 		}
 		export interface Set<G extends GrammarMap, K extends Under<'expression.comprehension.set'> = 'expression.comprehension.set'> extends SubKindOf<V.Expression.Comprehension<G, K>, 'body' | 'clauses'> {
@@ -60,6 +64,7 @@ export namespace Expression {
 				G,
 				K,
 				'body',
+				| V.Element.Spread<G>
 				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>

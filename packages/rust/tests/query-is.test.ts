@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { queryFlags } from '../src/portable/index.ts';
+import { queryModifiers } from '../src/portable/index.ts';
 import { TSKindId } from '../src/types.ts';
 
 const rs = await createEngine(rust);
@@ -16,10 +16,10 @@ const textOf = (node: unknown): string => {
 };
 const nameOf = (fn: unknown): string => textOf((fn as { name(): unknown }).name());
 
-describe('c.is(flag) in a where condition', () => {
+describe('c.is(modifier) in a where condition', () => {
 	const fns = () => rs.parse(SOURCE).$query().$descendants.ofType(rs.kinds.FunctionItem);
 
-	it('selects the nodes that carry the flag, and its negation the others', () => {
+	it('selects the nodes that carry the modifier, and its negation the others', () => {
 		expect([...fns().where((c) => c.is('async'))].map(nameOf)).toEqual(['a', 'd']);
 		expect([...fns().where((c) => c.is('async').not())].map(nameOf)).toEqual(['b', 'c']);
 		expect([...fns().where((c) => c.is('async').and(c.is('unsafe')))].map(nameOf)).toEqual(['d']);
@@ -34,7 +34,7 @@ describe('c.is(flag) in a where condition', () => {
 		}
 	});
 
-	it('pushes the flag\'s plan down with the kind', () => {
+	it('pushes the modifier\'s plan down with the kind', () => {
 		const { root: data, tree: native } = rs.diagnostics.parseAndRead(SOURCE);
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
 		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
@@ -45,34 +45,24 @@ describe('c.is(flag) in a where condition', () => {
 		};
 		const found = [...hooks.wrap(data, native).$query().$descendants.ofType(rs.kinds.FunctionItem).where((c) => c.is('const'))];
 		expect(found).toHaveLength(1);
-		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.FunctionItem], plan: queryFlags[TSKindId.FunctionItem]!['const'] }));
+		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.FunctionItem], plan: queryModifiers[TSKindId.FunctionItem]!['const'] }));
 	});
 
-	it('refuses a flag the kind does not declare, naming the kind', () => {
+	it('refuses a modifier the kind does not declare, naming the kind', () => {
 		const loose = (c: unknown) => c as { is(flag: string): never };
-		expect(() => [...fns().where((c) => loose(c).is('mutable'))]).toThrow(/function_item declares no flag mutable/);
+		expect(() => [...fns().where((c) => loose(c).is('mutable'))]).toThrow(/function_item declares no modifier mutable/);
 	});
 
-	it('reads a method\'s static from its own parameter list: neither a self nor a typed self receiver', () => {
-		const METHODS = 'struct S;\nimpl S {\n    fn a() {}\n    fn b(&self) {}\n    fn c(self: Box<Self>) {}\n}\ntrait T {\n    fn d();\n    fn e(&self);\n}\n';
-		const nodes = () => rs.parse(METHODS).$query().$descendants;
-		const spelled = (node: unknown): string => {
-			const { start, end } = (node as Node).$_layout.at.$span;
-			return METHODS.slice(start, end);
-		};
-		expect([...nodes().ofType(rs.kinds.MethodDeclaration).where((c) => c.is('static'))].map(spelled)).toEqual(['fn a() {}']);
-		expect([...nodes().ofType(rs.kinds.MethodDeclaration).where((c) => c.is('static').not())].map(spelled)).toEqual(['fn b(&self) {}', 'fn c(self: Box<Self>) {}']);
-		expect([...nodes().ofType(rs.kinds.SignatureMethodDeclaration).where((c) => c.is('static'))].map(spelled)).toEqual(['fn d();']);
-	});
-
-	it('refuses static on a function, which declares no such flag', () => {
+	it('refuses static on a function and on a method, whose receiver is kept in its path', () => {
 		const loose = (c: unknown) => c as { is(flag: string): never };
-		expect(() => [...fns().where((c) => loose(c).is('static'))]).toThrow(/function_item declares no flag static/);
+		expect(() => [...fns().where((c) => loose(c).is('static'))]).toThrow(/function_item declares no modifier static/);
+		const methods = () => rs.parse('struct S;\nimpl S {\n    fn a() {}\n}\n').$query().$descendants.ofType(rs.kinds.MethodDeclaration);
+		expect(() => [...methods().where((c) => loose(c).is('static'))]).toThrow(/method_declaration declares no modifier static/);
 	});
 
-	it('checks a flag before the view\'s kinds are known by the flags the grammar declares, and runs it per kind', () => {
+	it('checks a modifier before the view\'s kinds are known by the modifiers the grammar declares, and runs it per kind', () => {
 		const all = () => rs.parse(SOURCE).$query().$descendants as unknown as { where(c: (r: { is(flag: string): unknown }) => unknown): Iterable<unknown> };
-		expect(() => all().where((c) => c.is('nope'))).toThrow(/no kind of this grammar declares the flag nope/);
+		expect(() => all().where((c) => c.is('nope'))).toThrow(/no kind of this grammar declares the modifier nope/);
 		expect(() => all().where((c) => c.is('async'))).not.toThrow();
 	});
 });

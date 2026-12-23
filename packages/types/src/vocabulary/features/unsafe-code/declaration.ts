@@ -4,11 +4,6 @@ export namespace Declaration {
 	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
 		readonly unsafe?: Flag;
 	}
-	export namespace Extension {
-		export interface Conformance<G extends GrammarMap, K extends Under<'declaration.extension.conformance'> = 'declaration.extension.conformance'> {
-			readonly unsafe?: Flag;
-		}
-	}
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
 		readonly unsafe?: Flag;
 		// r only

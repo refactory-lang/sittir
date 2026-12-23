@@ -6,7 +6,7 @@ export namespace Declaration {
 		// claimed by r
 		readonly $path: K;
 		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | string>;
-		readonly rules?: Slot<G, K, 'rules', V.Clause.Macro.Rule<G>>[];
+		readonly rules?: Slot<G, K, 'rules', V.Macro.Clause.Case.Match<G>>[];
 	}
 	export namespace Macro {
 		export interface Paren<G extends GrammarMap, K extends Under<'declaration.macro.paren'> = 'declaration.macro.paren'> extends SubKindOf<V.Declaration.Macro<G, K>> {

@@ -23,6 +23,7 @@ import {
 	configFieldOr,
 	currentHandle,
 	describeValue,
+	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
@@ -2948,13 +2949,13 @@ export function resolveMethodReference_typeArguments(
 	return _resolveOneBranch<T.TypeArguments>(value, 'type_arguments', undefined, true);
 }
 
-export function resolveMethodReference_name(
-	value: T.MethodReference.LooseConfig['name']
-): Admit<T.MethodReference['_name']> {
+export function resolveMethodReference_method(
+	value: T.MethodReference.LooseConfig['method']
+): Admit<T.MethodReference['_method']> {
 	return _keywordOr(value, [['new', TSKindId.NewKeyword] as const], () =>
 		coerceMixedEnumStorage(
 			_resolveKindEnum(value, [TSKindId.NewKeyword], () =>
-				_resolveOneLeaf<TSKindId.NewKeyword | T.Identifier>(value, 'identifier', _S1, 'MethodReference.name')
+				_resolveOneLeaf<TSKindId.NewKeyword | T.Identifier>(value, 'identifier', _S1, 'MethodReference.method')
 			),
 			[['new', TSKindId.NewKeyword] as const]
 		)
@@ -2972,7 +2973,7 @@ export function coerceToMethodReference(input: T.MethodReference.Loose): ReturnT
 	return F.buildMethodReference({
 		content: resolveMethodReference_content(input.content),
 		typeArguments: resolveMethodReference_typeArguments(input.typeArguments),
-		name: resolveMethodReference_name(input.name)
+		method: resolveMethodReference_method(input.method)
 	});
 }
 
@@ -3921,7 +3922,8 @@ export function coerceToFinallyClause<const I extends T.FinallyClause.Loose | un
 export function coerceToFinallyClause(input?: undefined): ReturnType<typeof F.buildFinallyClause>;
 
 export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.buildFinallyClause> {
-	if (args.length > 1) return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.FinallyClause, TSKindId.Block))
+		return F.buildFinallyClause(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.FinallyClause.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.FinallyClause))
 		return input as unknown as ReturnType<typeof F.buildFinallyClause>;
@@ -4251,10 +4253,10 @@ export function coerceToEnhancedForStatement(
 	});
 }
 
-export function resolveMarkerAnnotation_name(
-	value: T.MarkerAnnotation.LooseConfig['name']
-): Admit<T.MarkerAnnotation['_name']> {
-	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38, undefined, _S0, 'MarkerAnnotation.name');
+export function resolveMarkerAnnotation_path(
+	value: T.MarkerAnnotation.LooseConfig['path']
+): Admit<T.MarkerAnnotation['_path']> {
+	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38, undefined, _S0, 'MarkerAnnotation.path');
 }
 
 export function coerceToMarkerAnnotation<const I extends T.MarkerAnnotation.Loose>(
@@ -4264,22 +4266,22 @@ export function coerceToMarkerAnnotation<const I extends T.MarkerAnnotation.Loos
 export function coerceToMarkerAnnotation(input: T.MarkerAnnotation.Loose): ReturnType<typeof F.buildMarkerAnnotation> {
 	if (isNodeOfKind(input, TSKindId.MarkerAnnotation))
 		return input as unknown as ReturnType<typeof F.buildMarkerAnnotation>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.MarkerAnnotation))
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'path', TSKindId.MarkerAnnotation))
 		currentHandle()?.admit?.(TSKindId.MarkerAnnotation, [input], undefined, true);
 	return F.buildMarkerAnnotation(
 		_resolveOne<T.Identifier | T.ScopedIdentifier>(
-			configFieldOr(input, 'name', () => input, TSKindId.MarkerAnnotation),
+			configFieldOr(input, 'path', () => input, TSKindId.MarkerAnnotation),
 			_K8,
 			_K38,
 			undefined,
 			_S0,
-			'MarkerAnnotation.name'
+			'MarkerAnnotation.path'
 		)
 	);
 }
 
-export function resolveAnnotation_name(value: T.Annotation.LooseConfig['name']): Admit<T.Annotation['_name']> {
-	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38, undefined, _S0, 'Annotation.name');
+export function resolveAnnotation_path(value: T.Annotation.LooseConfig['path']): Admit<T.Annotation['_path']> {
+	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K8, _K38, undefined, _S0, 'Annotation.path');
 }
 
 export function resolveAnnotation_arguments(
@@ -4301,7 +4303,7 @@ export function coerceToAnnotation(input: T.Annotation.Loose): ReturnType<typeof
 	if (!_isLooseConfig<T.Annotation.LooseConfig>(input)) return input as unknown as ReturnType<typeof F.buildAnnotation>;
 	currentHandle()?.admit?.(TSKindId.Annotation, [input]);
 	return F.buildAnnotation({
-		name: resolveAnnotation_name(input.name),
+		path: resolveAnnotation_path(input.path),
 		arguments: resolveAnnotation_arguments(input.arguments)
 	});
 }
@@ -4329,10 +4331,10 @@ export function coerceToAnnotationArgumentList(
 	);
 }
 
-export function resolveElementValuePair_key(
-	value: T.ElementValuePair.LooseConfig['key']
-): Admit<T.ElementValuePair['_key']> {
-	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S0, 'ElementValuePair.key');
+export function resolveElementValuePair_parameter(
+	value: T.ElementValuePair.LooseConfig['parameter']
+): Admit<T.ElementValuePair['_parameter']> {
+	return _resolveOneLeaf<T.Identifier>(value, 'identifier', _S0, 'ElementValuePair.parameter');
 }
 
 export function resolveElementValuePair_value(
@@ -4362,7 +4364,7 @@ export function coerceToElementValuePair(input: T.ElementValuePair.Loose): Retur
 		return input as unknown as ReturnType<typeof F.buildElementValuePair>;
 	currentHandle()?.admit?.(TSKindId.ElementValuePair, [input]);
 	return F.buildElementValuePair({
-		key: resolveElementValuePair_key(input.key),
+		parameter: resolveElementValuePair_parameter(input.parameter),
 		value: resolveElementValuePair_value(input.value)
 	});
 }
@@ -5228,7 +5230,7 @@ export function coerceToSuperInterfaces<const I extends T.SuperInterfaces.Loose>
 ): ReturnType<typeof F.buildSuperInterfaces>;
 
 export function coerceToSuperInterfaces(...args: unknown[]): ReturnType<typeof F.buildSuperInterfaces> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.SuperInterfaces, TSKindId.TypeList))
 		return F.buildSuperInterfaces(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.SuperInterfaces.Loose;
 	if (isNodeOfKind(input, TSKindId.SuperInterfaces))
@@ -5280,7 +5282,8 @@ export function coerceToPermits<const I extends T.Permits.Loose>(
 ): ReturnType<typeof F.buildPermits>;
 
 export function coerceToPermits(...args: unknown[]): ReturnType<typeof F.buildPermits> {
-	if (args.length > 1) return F.buildPermits(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.Permits, TSKindId.TypeList))
+		return F.buildPermits(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.Permits.Loose;
 	if (isNodeOfKind(input, TSKindId.Permits)) return input as unknown as ReturnType<typeof F.buildPermits>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'typeList', TSKindId.Permits))
@@ -5346,7 +5349,8 @@ export function coerceToStaticInitializer<const I extends T.StaticInitializer.Lo
 export function coerceToStaticInitializer(input?: undefined): ReturnType<typeof F.buildStaticInitializer>;
 
 export function coerceToStaticInitializer(...args: unknown[]): ReturnType<typeof F.buildStaticInitializer> {
-	if (args.length > 1) return F.buildStaticInitializer(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.StaticInitializer, TSKindId.Block))
+		return F.buildStaticInitializer(coerceToBlock(...(args as Parameters<typeof coerceToBlock>)));
 	const input = args[0] as T.StaticInitializer.Loose | undefined;
 	if (input !== undefined && isNodeOfKind(input, TSKindId.StaticInitializer))
 		return input as unknown as ReturnType<typeof F.buildStaticInitializer>;
@@ -5873,7 +5877,7 @@ export function coerceToExtendsInterfaces<const I extends T.ExtendsInterfaces.Lo
 ): ReturnType<typeof F.buildExtendsInterfaces>;
 
 export function coerceToExtendsInterfaces(...args: unknown[]): ReturnType<typeof F.buildExtendsInterfaces> {
-	if (args.length > 1)
+	if (args.length > 1 || isItemConfig(args[0], TSKindId.ExtendsInterfaces, TSKindId.TypeList))
 		return F.buildExtendsInterfaces(coerceToTypeList(...(args as Parameters<typeof coerceToTypeList>)));
 	const input = args[0] as T.ExtendsInterfaces.Loose;
 	if (isNodeOfKind(input, TSKindId.ExtendsInterfaces))
@@ -8614,7 +8618,7 @@ export const _slotKeys: {
 	array_access: ['array', 'index'],
 	method_invocation: ['content', 'arguments'],
 	argument_list: ['expressions'],
-	method_reference: ['content', 'typeArguments', 'name'],
+	method_reference: ['content', 'typeArguments', 'method'],
 	type_arguments: ['elements'],
 	wildcard: ['annotations', 'wildcardBounds'],
 	wildcard_bounds: ['content'],
@@ -8652,10 +8656,10 @@ export const _slotKeys: {
 	while_statement: ['condition', 'body'],
 	for_statement: ['content', 'condition', 'updates', 'body'],
 	enhanced_for_statement: ['modifiers', 'type', 'name', 'dimensions', 'value', 'body'],
-	marker_annotation: ['name'],
-	annotation: ['name', 'arguments'],
+	marker_annotation: ['path'],
+	annotation: ['path', 'arguments'],
 	annotation_argument_list: ['contents'],
-	element_value_pair: ['key', 'value'],
+	element_value_pair: ['parameter', 'value'],
 	element_value_array_initializer: ['elementValues'],
 	module_declaration: ['annotations', 'reflective', 'name', 'body'],
 	module_body: ['moduleDirectives'],

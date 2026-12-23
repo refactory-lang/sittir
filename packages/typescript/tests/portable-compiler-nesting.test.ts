@@ -7,7 +7,7 @@ import language from '../src/index.ts';
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
-const call = (name: string, ...args: unknown[]) => ({ $path: 'expression.call', function: name, arguments: args });
+const call = (name: string, ...args: unknown[]) => ({ $path: 'expression.call', callee: name, arguments: args });
 
 const engines = {
 	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
@@ -53,7 +53,7 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	it.each([
 		['for (const k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm', statements: [call('f', 'k')] }],
 		['for (let k of m) { f(k); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.reassignable', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],
-		['for (const [a, b] of m) { f(a); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable.pattern', name: { $path: 'pattern.list', elements: ['a', 'b'] } }] }, iterable: 'm' }],
+		['for (const [a, b] of m) { f(a); }', { $path: 'statement.loop.for_each', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable.pattern', name: { $path: 'pattern.expression.collection.list', elements: ['a', 'b'] } }] }, iterable: 'm' }],
 		['for (k of m) { f(k); }', { $path: 'statement.loop.for_each', target: 'k', iterable: 'm' }],
 		['for (k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: 'k', iterable: 'm' }],
 		['for (const k in m) { f(k); }', { $path: 'statement.loop.for_each.enumerate', target: { $path: 'declaration.variable.constant', declarators: [{ $path: 'declaration.variable', name: 'k' }] }, iterable: 'm' }],
@@ -82,7 +82,7 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	])('a using declaration is a disposable variable declaration, and await using an async one too: %s', async (source, flags) => {
 		const declaration = usingDeclarationOf(await statementOf(source));
 		expect(declaration).toMatchObject({ $path: 'declaration.variable' });
-		expect([...((declaration.$flags as readonly string[] | undefined) ?? [])].sort()).toEqual(flags);
+		expect([...((declaration.$modifiers as readonly string[] | undefined) ?? [])].sort()).toEqual(flags);
 		expect(declaration).not.toHaveProperty('kind');
 		await buildsBack(source);
 	});
@@ -94,8 +94,8 @@ describe.each(Object.entries(engines))('typescript reads nest as tsc nests them,
 	])('a using declaration built with async set renders await using: %s', async (source, rendered) => {
 		const { read, build } = await runtime;
 		const file = read(engine.parse(source) as never) as { statements: Read[] };
-		const declaration = usingDeclarationOf(file.statements[0]!) as { $flags?: readonly string[] };
-		(declaration as { $flags: readonly string[] }).$flags = [...(declaration.$flags ?? []), 'async'];
+		const declaration = usingDeclarationOf(file.statements[0]!) as { $modifiers?: readonly string[] };
+		(declaration as { $modifiers: readonly string[] }).$modifiers = [...(declaration.$modifiers ?? []), 'async'];
 		expect(withoutSpace(String(engine.render(build(file as never) as never)))).toBe(withoutSpace(rendered));
 	});
 

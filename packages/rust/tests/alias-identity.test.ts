@@ -69,7 +69,7 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 
 	it.each([
 		['a field access', 'fn f() { s.field }\n', (f: Build) => f.fieldExpression({ object: 's', property: 'field' } as never)],
-		['a struct expression with a shorthand field', 'fn f() { S { field } }\n', (f: Build) => f.structExpression({ name: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer({ name: 'field' } as never) as never) } as never)]
+		['a struct expression with a shorthand field', 'fn f() { S { field } }\n', (f: Build) => f.structExpression({ type: 'S', body: f.fieldInitializerList(f.shorthandFieldInitializer({ name: 'field' } as never) as never) } as never)]
 	])('builds %s with the kinds its parse has', async (_case, source, build) => {
 		using e = await createEngine(rust, { nodeStorage });
 		const rendered = `fn f() { ${String(e.render(build(e.build) as never))} }\n`;
@@ -83,7 +83,7 @@ describe.each(['arena', 'object'] as const)('a name at a slot the word displays 
 		const [shorthand] = [...e.query(root).$descendants.ofType(e.kinds.FieldPatternShorthand)];
 		expect(kindsIn(shorthand!)).toEqual([e.kinds.Identifier]);
 		expect(kindsIn(e.parse(String(e.render(root))))).toEqual(kindsIn(root));
-		const pattern = e.build.structPattern({ type: 'S', fields: e.build.fieldPatternShorthand({ name: 'field' } as never) } as never);
+		const pattern = e.build.structPattern({ type: 'S', fields: e.build.fieldPatternShorthand({ member: 'field' } as never) } as never);
 		const built = `fn f() { ${String(e.render(e.build.letDeclaration({ name: pattern, value: 's' } as never)))} }\n`;
 		expect(kindsIn(e.parse(built))).toEqual(kindsIn(root));
 	});
