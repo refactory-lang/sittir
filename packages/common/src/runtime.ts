@@ -28,16 +28,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export function rejectBareText<T>(value: T, where: string, expected: string): T {
-	if (Array.isArray(value)) {
-		for (const item of value) rejectBareText(item, where, expected);
-		return value;
-	}
-	if (typeof value === 'string' || typeof value === 'bigint' || (isRecord(value) && !('$type' in value))) {
+	if (Array.isArray(value)) value.forEach((item, i) => refuseBareText(item, where, expected, ` at index ${i}`));
+	else refuseBareText(value, where, expected, '');
+	return value;
+}
+
+function refuseBareText(value: unknown, where: string, expected: string, at: string): void {
+	if (Array.isArray(value)) rejectBareText(value, where, expected);
+	else if (typeof value === 'string' || typeof value === 'bigint' || (isRecord(value) && !('$type' in value))) {
 		throw new Error(
-			`${where}: a strict factory takes a built node, not a ${typeof value}; expected ${expected}, or the default engine's builder, which takes loose input`
+			`${where}: a strict factory takes a built node, not a ${typeof value}${at}; expected ${expected}, or the default engine's builder, which takes loose input`
 		);
 	}
-	return value;
 }
 
 export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];

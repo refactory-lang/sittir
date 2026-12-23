@@ -363,6 +363,8 @@ These are ports or authored structure, each with a witness array: `rejects-valid
 | 5.7 | python | py#346, PEP 696 type-parameter defaults | authored | `type_parameter` takes `= default` after its bound |
 | 5.8 | rust | rust#276, two attributes on a parameter | authored | `parameters`' `optional($.attribute_item)` becomes `repeat($.attribute_item)` |
 | 5.9 | typescript | `bigint` missing from `predefined_type` (mis-parse; no upstream issue or PR) | authored | `predefined_type` gains `'bigint'`; afterwards `bindings.scm` claims it as a primitive, named by the vocabulary's primitives-by-width ruling |
+| 5.10 | typescript | `global { … }` without `declare`, inside `declare module '…' { }` (upstream's trackers not looked up) | authored | the body of `declare module '…'` takes `global { … }`, and no other place does: tsc refuses it in a namespace (2669) and without `declare` elsewhere (2670). `@types/node` writes it in its `stream`, `process` and `buffer` modules. `declare global { … }` parses there today |
+| 5.11 | typescript | a NUL character inside a template string (upstream's trackers not looked up) | authored, in the scanner | a template's text ends at the end of the file, a backtick or `${`, and not at a NUL; tsc keeps the character. One of our own sources has it |
 
 For each port, fetch the PR's diff with `gh pr diff <n> -R tree-sitter/tree-sitter-typescript` and author it against the pinned rule. Use its corpus case as the witness, and add that case to `local.txt`.
 

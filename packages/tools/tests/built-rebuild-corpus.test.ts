@@ -9,8 +9,8 @@
 // on the ir surface, where a seated group is read apart into its parent's call
 // and so is never built on its own. A case whose build refuses releases the
 // children it built for it too, so a corpus with refused cases holds no record
-// either.
-import { afterAll, describe, expect, it } from 'vitest';
+// either; the refusal is made here, by one kind's factory throwing.
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { isLeafLiteral, isNode, snapshotOf, storedSlotValues } from '@sittir/common/utils';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
@@ -29,6 +29,23 @@ import {
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { structureOf } from '../../../examples/helpers.ts';
+
+const refusing = vi.hoisted(() => ({ kind: undefined as string | undefined }));
+
+vi.mock('../src/grammar-internals.ts', async (original) => {
+	const real = await original<typeof import('../src/grammar-internals.ts')>();
+	const refuse = (): never => {
+		throw new Error('refused by the test');
+	};
+	return {
+		...real,
+		requireGrammarModule: async (grammar: string, module: string) => {
+			const loaded = await real.requireGrammarModule(grammar, module as 'factories/raw.ts');
+			const kind = refusing.kind;
+			return module !== 'factories/raw.ts' || kind === undefined ? loaded : { ...loaded, _factoryMap: { ...loaded._factoryMap, [kind]: refuse } };
+		}
+	};
+});
 
 afterAll(disposeNativeEngines);
 
@@ -119,8 +136,13 @@ describe.each(['csharp', 'java'])('the %s corpus, built as records, with cases w
 			const engine = await loadNativeEngine(grammar);
 			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
 			const before = live();
-			const result = await validateFactoryStorage(grammar, 'native');
-			expect(result.errors.some((error) => error.message.startsWith('factory threw'))).toBe(true);
+			refusing.kind = 'class_declaration';
+			try {
+				const result = await validateFactoryStorage(grammar, 'native');
+				expect(result.errors.some((error) => error.message === 'factory threw: refused by the test')).toBe(true);
+			} finally {
+				refusing.kind = undefined;
+			}
 			expect(live()).toBe(before);
 		},
 		FULL_PIPELINE_TIMEOUT
