@@ -69,7 +69,7 @@ const show = (value: unknown): string => inspect(value, { depth: 6, breakLength:
 
 const member = (text: string): string => `class C:\n${text}`;
 
-const EXTRA_SOURCES: Readonly<Record<string, readonly string[]>> = {
+const ERROR_SOURCES: Readonly<Record<string, readonly string[]>> = {
 	rust: [
 		'fn f(#[a] #[b] x: i32) { }\n',
 		'fn f() { g(1, $); }\n',
@@ -98,22 +98,41 @@ const EXTRA_SOURCES: Readonly<Record<string, readonly string[]>> = {
 		'class C(A, $):\n    pass\n'
 	],
 	typescript: [
-		'b: for (;;) { x; }\n',
-		'b: for (const a of c) { x; }\n',
-		'b: while (y) { x; }\n',
-		'b: do { x; } while (y);\n',
-		'f(1, $);\n',
+		'f(1, #);\n',
 		'f(1, ));\n',
-		'[1, $];\n',
-		'({ a: 1, $ });\n',
-		'function f(a, $) {}\n',
-		'import { a, $ } from "b";\n',
-		'enum E { A, $ }\n',
-		'let a = 1, $;\n',
-		'let a: [b, $];\n',
-		'interface I { a: b; $ }\n'
+		'[1, #];\n',
+		'({ a: 1, # });\n',
+		'function f(a, #) {}\n',
+		'import { a, # } from "b";\n',
+		'enum E { A, # }\n',
+		'let a = 1, #;\n',
+		'let a: [b, #];\n',
+		'interface I { a: b; # }\n'
+	],
+	go: [
+		'package p\nfunc f() { g(1, $) }\n',
+		'package p\nfunc f(a int, $) {}\n',
+		'package p\nvar a = []int{1, $}\n',
+		'package p\ntype S struct { a int; $ }\n',
+		'package p\nvar a, $ = 1, 2\n',
+		'package p\ntype I interface { m(); $ }\n'
+	],
+	java: [
+		'class C { void f() { g(1, #); } }\n',
+		'class C { void f(int a, #) {} }\n',
+		'class C { int[] a = {1, #}; }\n',
+		'enum E { A, # }\n',
+		'class C { int a = 1, #; }\n',
+		'class C<T, #> {}\n'
 	]
 };
+
+const LABELLED_LOOPS = [
+	'b: for (;;) { x; }\n',
+	'b: for (const a of c) { x; }\n',
+	'b: while (y) { x; }\n',
+	'b: do { x; } while (y);\n'
+];
 
 const GETTER_CASES = [
 	member('    @property\n    def x(self):\n        return 1\n'),
@@ -275,11 +294,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
 		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
 		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(EXTRA_SOURCES[grammar] ?? []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
+		const erring = ERROR_SOURCES[grammar] ?? [];
+		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(grammar === 'typescript' ? LABELLED_LOOPS : []), ...erring, ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 			const today = (await portableRuntime(engine)).read;
+			expect(erring.filter((source) => (engine.parse(source).$errors?.length ?? 0) === 0)).toEqual([]);
 			for (const source of sources) {
 				const root = engine.parse(source);
 				const want: unknown[] = [];
