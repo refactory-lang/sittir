@@ -2970,8 +2970,8 @@ mod sink_tests {
         use crate::layout_kinds::LayoutKinds as K;
         let after = |trailing: K| {
             run(|w| {
-                w.indent();
                 w.text("(").unwrap();
+                w.indent();
                 w.leaf_edges(K::TIGHT, trailing);
                 w.text("a\n").unwrap();
                 w.seam(K(K::NEWLINE.0 | K::BLANKLINE.0));
@@ -2988,8 +2988,8 @@ mod sink_tests {
         use crate::layout_kinds::LayoutKinds as K;
         let opened = |first: &str| {
             run(|w| {
-                w.indent();
                 w.text("(").unwrap();
+                w.indent();
                 w.seam(K::NEWLINE);
                 w.leaf_edges(K::TIGHT, K::ALL);
                 w.text(first).unwrap();
