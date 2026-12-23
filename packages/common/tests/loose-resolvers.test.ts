@@ -33,6 +33,7 @@ const tables = (extra: Partial<LooseResolverTables<FromMap>> = {}): LooseResolve
 	wrapDirectKinds: new Set(),
 	wrapOptionalSoleKinds: new Set(),
 	wrapWithChildren: (kind, children) => ({ kind, children }),
+	kindIdNames: {},
 	...extra
 });
 
@@ -106,5 +107,14 @@ describe('looseResolvers', () => {
 		const { resolveOne, splitTag } = looseResolvers<FromMap>(tables());
 		expect(() => resolveOne({ $type: POINT }, [], ['other'])).toThrow('the $type tag 2 is not a kind id of [other]');
 		expect(splitTag({ kind: 'point' })).toBeUndefined();
+	});
+
+	it('names the kind id to give where bare text is an enum member of the slot', () => {
+		const { resolveOne, wordAt } = looseResolvers<FromMap>(tables({ kindIdNames: { 4: 'Comma' } }));
+		const members = () => [[',', 4]] as const;
+		const refusal = "slot.separator: ',' is an enum member, given by its kind id: kinds.Comma";
+
+		expect(() => resolveOne(',', ['identifier'], ['point'], undefined, undefined, 'slot.separator', members)).toThrow(refusal);
+		expect(() => wordAt(',', (text) => text as never, new Map([[',', 'is reserved']]), 'slot.separator', members)).toThrow(refusal);
 	});
 });

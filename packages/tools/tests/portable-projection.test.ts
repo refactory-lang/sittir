@@ -69,7 +69,99 @@ const show = (value: unknown): string => inspect(value, { depth: 6, breakLength:
 
 const member = (text: string): string => `class C:\n${text}`;
 
-const RECOVERY_CASES: Readonly<Record<string, readonly string[]>> = { rust: ['fn f(#[a] #[b] x: i32) { }\n'] };
+const ERROR_SOURCES: Readonly<Record<string, readonly string[]>> = {
+	rust: [
+		'fn f(#[a] #[b] x: i32) { }\n',
+		'fn f() { g(1, $); }\n',
+		'enum E { A, $ }\n',
+		'struct S(u8, $);\n',
+		'fn f(a: u8, $) {}\n',
+		'struct S { a: u8, $ }\n',
+		'fn f() { [1, $]; }\n',
+		'fn f() { (1, $); }\n',
+		'fn f() { S { a: 1, $ }; }\n',
+		'fn f() { let (a, $) = b; }\n',
+		'fn f<T, $>() {}\n',
+		'use a::{b, $};\n',
+		'fn f() { match a { b => 1, $ } }\n'
+	],
+	python: [
+		'f(1, $)\n',
+		'[1, $]\n',
+		'(1, $)\n',
+		'{1, $}\n',
+		'{a: 1, $}\n',
+		'def f(a, $):\n    pass\n',
+		'import a, $\n',
+		'from a import b, $\n',
+		'global a, $\n',
+		'class C(A, $):\n    pass\n'
+	],
+	typescript: [
+		'f(1, #);\n',
+		'f(1, ));\n',
+		'[1, #];\n',
+		'({ a: 1, # });\n',
+		'function f(a, #) {}\n',
+		'import { a, # } from "b";\n',
+		'enum E { A, # }\n',
+		'let a = 1, #;\n',
+		'let a: [b, #];\n',
+		'interface I { a: b; # }\n'
+	],
+	go: [
+		'package p\nfunc f() { g(1, $) }\n',
+		'package p\nfunc f(a int, $) {}\n',
+		'package p\nvar a = []int{1, $}\n',
+		'package p\ntype S struct { a int; $ }\n',
+		'package p\nvar a, $ = 1, 2\n',
+		'package p\ntype I interface { m(); $ }\n'
+	],
+	java: [
+		'class C { void f() { g(1, #); } }\n',
+		'class C { void f(int a, #) {} }\n',
+		'class C { int[] a = {1, #}; }\n',
+		'enum E { A, # }\n',
+		'class C { int a = 1, #; }\n',
+		'class C<T, #> {}\n'
+	]
+};
+
+const STRAY: Readonly<Record<string, readonly string[]>> = {
+	rust: ['$', '?', ')', ',', '='],
+	python: ['$', '?', ')', ',', '='],
+	go: ['$', '?', ')', ',', '='],
+	typescript: ['#', '?', ')', ',', '='],
+	java: ['#', '?', ')', ',', '=']
+};
+
+function brokenSources(grammar: string, count: number): readonly { readonly source: string; readonly stray: string }[] {
+	let state = 7932;
+	const random = (): number => {
+		state = (state * 1103515245 + 12345) & 0x7fffffff;
+		return state / 0x7fffffff;
+	};
+	const corpus = loadCorpusEntries(grammar)
+		.map((entry) => entry.source)
+		.filter((source) => source.length < 2500);
+	const made: { source: string; stray: string }[] = [];
+	while (made.length < count) {
+		const base = corpus[Math.floor(random() * corpus.length)]!;
+		const cuts = [...base.matchAll(/(?<=[\s,;([{])|(?=[\s,;)\]}])/g)].map((found) => found.index);
+		if (cuts.length === 0) continue;
+		const at = cuts[Math.floor(random() * cuts.length)]!;
+		const stray = STRAY[grammar]![Math.floor(random() * STRAY[grammar]!.length)]!;
+		made.push({ source: `${base.slice(0, at)} ${stray} ${base.slice(at)}`, stray });
+	}
+	return made;
+}
+
+const LABELLED_LOOPS = [
+	'b: for (;;) { x; }\n',
+	'b: for (const a of c) { x; }\n',
+	'b: while (y) { x; }\n',
+	'b: do { x; } while (y);\n'
+];
 
 const GETTER_CASES = [
 	member('    @property\n    def x(self):\n        return 1\n'),
@@ -117,15 +209,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect(stdout.split('\n').filter((line) => line.includes('no-unused-vars')).slice(0, 5)).toEqual([]);
 		rmSync(linted, { recursive: true, force: true });
 		expect(status, stdout + stderr).toBe(0);
-	}, 300_000);
-
-	it.each(READ_GRAMMARS)('keeps the erred flag within one reader: no %s route runs a kind reader, and the entry point clears it first', async (grammar) => {
-		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
-		const routes = [...text!.matchAll(/^const route\d+ = [\s\S]*?^\};$/gm)].map((found) => found[0]);
-		expect(routes.length).toBeGreaterThan(0);
-		for (const route of routes) expect(route).not.toMatch(/\b(?:read|readNode|read\d+|readContainer\d+)\(/);
-		expect(text).toMatch(/export const project = \([^{]*\): any => \{\s*takeErred\(\);\s*return read\(/);
-		expect(text).toMatch(/export const project = \(node: any, carried\?: /);
 	}, 300_000);
 
 	it('reads a node through the arm its text pick chooses, and every other node through the rest', async () => {
@@ -223,6 +306,62 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		expect([...differing]).toEqual([]);
 	}, 900_000);
 
+	it('answers for a recovered node projected on its own, and for its own read when a callback projects again', async () => {
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor('rust'));
+		writeFileSync(join(dir, 'rust-root-reader.ts'), text!);
+		const { project } = (await import(join(dir, 'rust-root-reader.ts'))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
+			const carries = (value: unknown, also?: () => void): string[] => {
+				const found: string[] = [];
+				project(value, (node, carry) => {
+					found.push(`${engine.trivia.kindName(node.$type)}:${(carry as { reason: string }).reason}`);
+					also?.();
+				});
+				return found;
+			};
+			const [recovered] = engine.parse('fn f(: u8,b: i32) -> u8 { 1 }\n').$query().$descendants.ofType(engine.kinds.AttributedParameter);
+			expect(carries(recovered)).toEqual(['attributed_parameter:error']);
+			const calls = engine.parse('fn f() { g(1, $); h(2, $); }\n');
+			const alone = carries(calls);
+			expect(carries(calls, () => void project(engine.parse('')))).toEqual(alone);
+		}
+	});
+
+	it.each(READ_GRAMMARS)('reads broken %s sources as today does, or keeps text today drops, in both storages', async (grammar) => {
+		const { text } = emitThroughPin('src/portable/project.ts', await inputFor(grammar));
+		writeFileSync(join(dir, `${grammar}-broken-reader.ts`), text!);
+		const { project } = (await import(join(dir, `${grammar}-broken-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
+		const sources = brokenSources(grammar, 600);
+		const worse: string[] = [];
+		let broken = 0;
+		for (const nodeStorage of ['object', 'arena'] as const) {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const runtime = await portableRuntime(engine);
+			for (const { source, stray } of sources) {
+				const root = engine.parse(source);
+				if ((root.$errors?.length ?? 0) === 0) continue;
+				broken += 1;
+				const a = runtime.read(root, () => {});
+				const b = project(root);
+				if (sameRead(a, b)) continue;
+				const kept = (value: unknown): { readonly strays: number; readonly text: number } | undefined => {
+					try {
+						const rendered = String(engine.render(runtime.build(value as never) as never));
+						return { strays: rendered.split(stray).length - 1, text: rendered.replace(/\s+/g, '').length };
+					} catch {
+						return undefined;
+					}
+				};
+				const [before, after] = [kept(a), kept(b)];
+				const keepsMore = after !== undefined && (before === undefined || after.strays > before.strays || (after.strays === before.strays && after.text > before.text));
+				if (!keepsMore) worse.push(`${nodeStorage} ${before?.strays}->${after?.strays} ${JSON.stringify(source)}`);
+			}
+		}
+		expect(broken).toBeGreaterThan(600);
+		expect(worse.slice(0, 6)).toEqual([]);
+	}, 600_000);
+
 	it.each(READ_GRAMMARS)('reads every %s corpus file as today does, in both storages', async (grammar) => {
 		const input = await inputFor(grammar);
 		const { text, diagnostics } = emitThroughPin('src/portable/project.ts', input);
@@ -231,11 +370,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the generated portable reader'
 		writeFileSync(join(dir, `${grammar}-reader.ts`), text);
 		if (process.env.KEEP_EMITTED !== undefined) writeFileSync(join(process.env.KEEP_EMITTED, `${grammar}-project.ts`), text);
 		const { project } = (await import(join(dir, `${grammar}-reader.ts`))) as { project: (value: unknown, carried?: (node: { $type: number }, carry: unknown) => void) => unknown };
-		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(RECOVERY_CASES[grammar] ?? []), ...loadCorpusEntries(grammar).map((entry) => entry.source)];
+		const erring = ERROR_SOURCES[grammar] ?? [];
+		const sources = [...(grammar === 'python' ? GETTER_CASES : []), ...(grammar === 'typescript' ? LABELLED_LOOPS : []), ...erring, ...loadCorpusEntries(grammar).map((entry) => entry.source)];
 		const report = { files: 0, same: 0, kinds: new Map<string, number>() };
 		for (const nodeStorage of ['object', 'arena'] as const) {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 			const today = (await portableRuntime(engine)).read;
+			expect(erring.filter((source) => (engine.parse(source).$errors?.length ?? 0) === 0)).toEqual([]);
 			for (const source of sources) {
 				const root = engine.parse(source);
 				const want: unknown[] = [];

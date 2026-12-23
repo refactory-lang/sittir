@@ -178,22 +178,24 @@ fn placed_records<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: &mut 
 
 /// The byte offsets in `source` of the lines under the node at `index` that
 /// begin inside a token spanning lines (a multi-line string or comment), or
-/// right after a token ending in a line break with the next token starting at
-/// that very offset (a string's content continuing past an interpolation):
-/// shifting such a line changes the token's content, so anything that
+/// right after a token whose text goes on after the line break it ends in
+/// (`Kid::breaks_inside_text`, `table` the grammar's), with the next token
+/// starting at that very offset (a string's content continuing past an
+/// interpolation): shifting such a line changes the text, so anything that
 /// re-indents text leaves it where it is. The tokens are the token walk's
 /// (`trivia_table::walk`) and its entries, each an extra or an `ERROR` taken
 /// whole. In source order, each offset once.
 #[must_use]
-pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8]) -> Vec<u32> {
-    let walk = crate::trivia_table::walk(nodes, index, source);
+pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &crate::render::WhitespaceTable) -> Vec<u32> {
+    let walk = crate::trivia_table::walk(nodes, index, source, table);
     let mut spans: Vec<(u32, u32)> = walk.tokens.iter().map(|token| (token.start, token.end)).collect();
     spans.extend(walk.entries.iter().map(|&entry| walk.span(entry)));
     spans.sort_unstable();
     let mut starts = Vec::new();
-    let mut previous_end: Option<u32> = None;
+    let mut broken = walk.broken.iter().copied().peekable();
     for (start, end) in spans {
-        if previous_end == Some(start) {
+        while broken.next_if(|&at| at < start).is_some() {}
+        if broken.peek() == Some(&start) {
             starts.push(start);
         }
         let mut at = start;
@@ -204,9 +206,6 @@ pub fn line_starts_inside_tokens(nodes: &mut dyn Nodes<'_>, index: NodeIndex, so
             }
             starts.push(line);
             at = line;
-        }
-        if end > start {
-            previous_end = source.get(end as usize - 1).filter(|byte| **byte == b'\n').map(|_| end);
         }
     }
     starts.dedup();
@@ -2311,7 +2310,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
                 self.apart.extend(routed.children.iter().map(|child| (child.index, None)));
                 for (item, kind) in crate::list_slots::list_items(&routed, tree.source().as_bytes()) {
                     let mut at = item;
-                    while let Some(inner) = self.edge_item(at, TriviaSide::Trailing) {
+                    for inner in self.edge_items(item, TriviaSide::Trailing) {
                         self.apart.entry(at).or_insert(None);
                         at = inner;
                     }
@@ -2373,24 +2372,17 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
 
     /// What `SideLookup::leading_start` answers: the first byte of the source
     /// extras and `ERROR`s seated on the leading side of the node at `index`
-    /// and of each edge item it passes that side to (`edge_item`), as its
+    /// and of each edge item it passes that side to (`edge_items`), as its
     /// render frames them (`frame_levels`), the sides' layout left
     /// unmeasured; none on a side a write gave it, whose entries a snapshot
     /// does not measure.
     fn leading_start(&mut self, index: NodeIndex) -> Option<u32> {
-        let (mut at, mut first): (Option<NodeIndex>, Option<u32>) = (Some(index), None);
-        while let Some(node) = at {
-            let own = self.seated(node, TriviaSide::Leading, false).iter().filter_map(|entry| match entry {
-                SideEntry::Source { span, .. } => Some(span.start),
-                SideEntry::Layout(_) | SideEntry::Written(_) => None,
-            }).min();
-            first = match (first, own) {
-                (Some(first), Some(own)) => Some(first.min(own)),
-                (first, own) => first.or(own),
-            };
-            at = self.edge_item(node, TriviaSide::Leading);
-        }
-        first
+        let passed = self.edge_items(index, TriviaSide::Leading);
+        let starts = |entry: SideEntry<G::Trivia>| match entry {
+            SideEntry::Source { span, .. } => Some(span.start),
+            SideEntry::Layout(_) | SideEntry::Written(_) => None,
+        };
+        std::iter::once(index).chain(passed).flat_map(|node| self.seated(node, TriviaSide::Leading, false)).filter_map(starts).min()
     }
 
     /// The first and last child of the node at `index`, extras and `ERROR`s
@@ -2413,7 +2405,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// `entries` gives each node's, outermost first, each frame's leading,
     /// trailing and inner sides: the node's own, then a frame for each item
     /// a list at its start or its end passes the extras and `ERROR`s of that
-    /// edge to (`trivia_table::edge_item`), holding that one side, as the item
+    /// edge to (`edge_items`), holding that one side, as the item
     /// frames itself where the list is read as a node. The coordinate's bytes
     /// hold each item's. A node no entry can be within reads no side
     /// (`Backing::entry_starts`, through the call's cursor): its one frame
@@ -2427,14 +2419,20 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         }
         let mut levels = vec![[entries(self, index, TriviaSide::Leading), entries(self, index, TriviaSide::Trailing), entries(self, index, TriviaSide::Inner)]];
         for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let mut item = self.edge_item(index, side);
-            while let Some(at) = item {
-                let held = entries(self, at, side);
+            for item in self.edge_items(index, side) {
+                let held = entries(self, item, side);
                 levels.push(if side == TriviaSide::Leading { [held, Vec::new(), Vec::new()] } else { [Vec::new(), held, Vec::new()] });
-                item = self.edge_item(at, side);
             }
         }
         levels
+    }
+
+    /// Each item the extras and `ERROR`s at the node at `index`'s edge on
+    /// `side` pass to, outermost first: a list's there (`edge_item`), then,
+    /// where that item is a list or a wrapper, its own.
+    fn edge_items(&mut self, index: NodeIndex, side: TriviaSide) -> Vec<NodeIndex> {
+        let first = self.edge_item(index, side);
+        std::iter::successors(first, |&item| self.edge_item(item, side)).collect()
     }
 
     /// The item of a list at the node at `index`'s edge on `side` that the
@@ -2509,6 +2507,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         let mut holes = Vec::new();
         for (index, unit, side, offset) in replaced {
             if let Some(unit) = unit {
+                if framed.iter().any(|&(item, edge)| edge == side && self.tree.node_names().and_then(|names| names.name(item)) == Some(unit)) {
+                    continue;
+                }
                 if index == holder.index || self.tree.under(&mut self.nodes, holder.index, index) {
                     holes.extend(self.unit_hole(holder, index, unit, side, offset).map(|hole| (index, hole)));
                 }
@@ -2553,15 +2554,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// start passes that edge's entries to, and the trailing side of each at
     /// its end.
     fn framed_items(&mut self, index: NodeIndex) -> Vec<(NodeIndex, TriviaSide)> {
-        let mut framed = Vec::new();
-        for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let mut item = self.edge_item(index, side);
-            while let Some(at) = item {
-                framed.push((at, side));
-                item = self.edge_item(at, side);
-            }
-        }
-        framed
+        [TriviaSide::Leading, TriviaSide::Trailing].into_iter().flat_map(|side| self.edge_items(index, side).into_iter().map(move |item| (item, side))).collect()
     }
 
     /// The node at `index` as an entry that renders it through its template:
@@ -2690,9 +2683,9 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         self.kid(index)?;
         #[cfg(feature = "arena")]
         if let Navigation::Runs(runs) = &mut self.nodes {
-            return runs.line_starts(index, self.tree.source().as_bytes()).ok();
+            return runs.line_starts(index, self.tree.source().as_bytes(), G::WHITESPACE).ok();
         }
-        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes()))
+        Some(line_starts_inside_tokens(&mut self.nodes, index, self.tree.source().as_bytes(), G::WHITESPACE))
     }
 
     /// What `SourceTable::list_delimiter` answers: the delimiter of the node
@@ -3200,7 +3193,7 @@ impl<G: EngineGrammar> Engine<G> {
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
-            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), &mut writer) {
+            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -3208,7 +3201,7 @@ impl<G: EngineGrammar> Engine<G> {
             root
         } else {
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart, &mut self.room) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -3918,7 +3911,7 @@ mod tests {
         let y = source.find("  y").unwrap();
         let close = source.find("*/").unwrap();
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), vec![crate::types::narrow(b), crate::types::narrow(y), crate::types::narrow(close)]);
     }
 
     #[test]
@@ -3926,7 +3919,7 @@ mod tests {
         let source = "fn f() {\n    g();\n    // c\n    h();\n}\n// d\nfn i() {}\n";
         let tree = rust_tree(source);
         let work = crate::layout::LayoutWorkCounter::default();
-        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes()), Vec::<u32>::new());
+        assert_eq!(line_starts_inside_tokens(&mut TreeNodes::new(&tree, source.as_bytes(), &work), NodeIndex::ROOT, source.as_bytes(), &TEST_WHITESPACE), Vec::<u32>::new());
     }
 
     const FNS: &str = "fn a() {}\nmod m { fn b() -> u8 { 0 } fn _c() {} }\nfn _d() { fn e() {} }\n";

@@ -7,15 +7,7 @@ export namespace Expression {
 			// claimed by r
 			readonly $path: K;
 			readonly expression: Slot<G, K, 'expression', V.Expression.Any<G>>;
-			readonly type: Slot<
-				G,
-				K,
-				'type',
-				| V.Clause.Bounds.Removed<G>
-				| V.Expression.Call.Macro<G>
-				| V.Identifier.Any<G>
-				| V.Type.Any<G>
-			>;
+			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
 	}
 }

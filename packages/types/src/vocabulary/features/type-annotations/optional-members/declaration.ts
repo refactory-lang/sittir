@@ -1,14 +1,13 @@
-import type { GrammarMap, Slot } from '../../../map.ts';
-import type { Flag, Under } from '../../../utils.ts';
+import type { GrammarMap } from '../../../map.ts';
+import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
-		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
-			readonly optional?: Flag;
-			// t only
-			readonly optionality?: Slot<G, K, 'optionality', string>;
-			// t only
-		}
 		export namespace Field {
+			export interface Optional<G extends GrammarMap, K extends Under<'declaration.member.field.optional'> = 'declaration.member.field.optional'> extends SubKindOf<V.Declaration.Member.Field<G, K>> {
+				// claimed by t
+				readonly $path: K;
+			}
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
 				readonly optional?: Flag;
 			}
@@ -27,9 +26,6 @@ export namespace Declaration {
 					readonly optional?: Flag;
 				}
 			}
-		}
-		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
-			readonly optionality?: Slot<G, K, 'optionality', string>;
 		}
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {

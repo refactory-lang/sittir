@@ -11,11 +11,11 @@ export type {
 	KindMembership,
 	PresenceRef,
 	QueryFacet,
-	QueryFlags,
-	QuerySlotFlags,
-	SlotFlagRefusal,
-	SlotFlagTest,
-	FlagOf,
+	QueryModifiers,
+	QuerySlotModifiers,
+	SlotModifierRefusal,
+	SlotModifierTest,
+	ModifierNameOf,
 	QueryPlan,
 	QuerySlotEntry,
 	NativeSlotReader,
@@ -41,7 +41,7 @@ export type {
 	PortableCallShape,
 	PortableCondition,
 	PortableFact,
-	PortableFlagStep,
+	PortableModifierStep,
 	PortableGuard,
 	PortableKind,
 	PortableNamespace,
@@ -67,7 +67,7 @@ export type {
 	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
-import type { NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -801,13 +801,7 @@ export type WidenSlots<C, W, E = {}> = {
 	[P in keyof C]: P extends keyof W ? C[P] | W[P] : P extends keyof E ? WidenElements<C[P], E[P]> : C[P];
 };
 
-type WidenElements<A, X> = A extends readonly [infer F, infer G, ...infer R]
-	? readonly [F | X, G | X, ...(R[number] | X)[]]
-	: A extends readonly [infer F, ...infer R]
-	? readonly [F | X, ...(R[number] | X)[]]
-	: A extends readonly (infer I)[]
-		? readonly (I | X)[]
-		: A;
+type WidenElements<A, X> = A extends readonly unknown[] ? { readonly [I in keyof A]: A[I] | X } : A;
 
 type NumericRefusal<M extends string, V> = { readonly [K in M]: V };
 
@@ -1041,19 +1035,23 @@ type AlwaysReadKeys<T> = RequiredKeys<{ [P in NarrowedKeys<T> as undefined exten
 type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
 	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
 	| WithRefusedWords<
-			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
+			WithoutNarrowedOut<WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>, Exclude<Read, undefined>, NarrowedOutKinds<ItemOfRead<Wide>, ItemOfRead<Read>>>,
 			{
 				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
-				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
+				readonly __foldKeywords__?: N extends { readonly __foldKeywords__?: infer W } ? W : {};
+				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOfRead<Wide>, ItemOfRead<Read>, Strings> };
 			},
-			P
+			P,
+			ItemOfRead<Read>
 	  >;
 
 type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
 
-type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
-
 type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
+
+type WithoutNarrowedOut<V, Read, Kinds> = [Kinds] extends [never] ? V : [Read] extends [readonly unknown[]] ? ExceptItemKinds<V, Kinds> : ExceptKinds<V, Kinds>;
+
+type NarrowedOutKinds<Wide, Read> = Exclude<KindsOf<Wide>, KindsOf<Read>>;
 
 type NarrowedOutTexts<Wide, Read, Strings> = Exclude<WidenStringKindId<Exclude<BareKindId<Wide>, Read>, Strings>, WidenStringKindId<BareKindId<Read>, Strings>>;
 
@@ -1186,8 +1184,24 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
-			| BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+			| ([NarrowedKindsOf<T>] extends [never]
+					? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>)
 			| (IsSingleType<T> extends true ? LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited> : never);
+
+/** @internal — the kind ids of the nodes in `T`. */
+type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;
+
+/** @internal — the kind ids of the members of `T` that are narrower than their kind. */
+type NarrowedKindsOf<T> = T extends { readonly $type: infer K } ? ([NarrowedKeys<T>] extends [never] ? never : K) : never;
+
+/** @internal — `V` without the nodes and tagged bags of the kinds `Kinds`. The resolver places a value by its `$type`
+ *  before it tries any bare slot, so a value of a kind the slot holds, but not in this form, never reaches another
+ *  kind's bare slot. An array goes to a list kind, whose own slot says what the items may be. */
+type ExceptKinds<V, Kinds> = Exclude<V, { readonly $type: Kinds }>;
+
+/** @internal — {@link ExceptKinds} for the input of a slot that holds a list: of each item, and of an item given alone. */
+type ExceptItemKinds<V, Kinds> = V extends readonly unknown[] ? { readonly [I in keyof V]: ExceptKinds<V[I], Kinds> } : ExceptKinds<V, Kinds>;
 
 /** @internal — {@link BareArm} for each member of a union. */
 type BareArms<
@@ -1222,17 +1236,21 @@ type WidenKindId<I, NsMap> = I extends keyof NsMap ? (NsMap[I] extends { readonl
 type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? Scalars[I] : never;
 type WidenStringKindId<I, Strings> = I extends keyof Strings ? Strings[I] : never;
 
-/** Widen a child slot type for the loose-config surface (applies WidenValue to arrays and single values). */
+/** Widen a child slot type for the loose-config surface: each member of a union on its own, without the kinds the slot holds
+ *  only in the narrower form of another member. */
 type WidenChildSlot<
 	T,
 	Scalars = {},
 	Strings = {},
 	Depth extends number[] = [],
 	NsMap = {},
-	Visited extends number[] = []
+	Visited extends number[] = [],
+	Narrowed = NarrowedKindsOf<T>
 > = T extends readonly unknown[]
 	? WidenArrayMembers<T, Scalars, Strings, Depth, NsMap, Visited>
-	: WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>;
+	: [Exclude<Narrowed, KindsOf<T>>] extends [never]
+		? WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>
+		: ExceptKinds<WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<Narrowed, KindsOf<T>>>;
 
 // ---------------------------------------------------------------------------
 // NodeNs<T> — single computed base per-kind namespace

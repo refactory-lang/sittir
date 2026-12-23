@@ -8,18 +8,27 @@ interface Agreement {
 	readonly agreed: ReadonlySet<string>;
 	readonly mismatches: readonly string[];
 	readonly refused: readonly string[];
-	readonly uncovered: readonly string[];
 }
 
-const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none/;
+const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none|is an enum member, given by its kind id/;
+
+const loadGrammar = (grammar: string, file: string): Promise<any> => import(/* @vite-ignore */ pathToFileURL(resolvePath(import.meta.dirname, '..', '..', grammar, 'src', file)).href);
+
+const nodeMaps = new Map<string, ReturnType<typeof buildNodeMap>>();
+const nodeMapOf = (grammar: string): ReturnType<typeof buildNodeMap> => {
+	const known = nodeMaps.get(grammar);
+	if (known !== undefined) return known;
+	const made = buildNodeMap(grammar);
+	nodeMaps.set(grammar, made);
+	return made;
+};
 
 async function agreementOf(grammar: string): Promise<Agreement> {
-	const nodeMap = await buildNodeMap(grammar);
+	const nodeMap = await nodeMapOf(grammar);
 	const { slotResolverKinds } = await load('modelFrom');
-	const loadGrammar = (file: string): Promise<any> => import(/* @vite-ignore */ pathToFileURL(resolvePath(import.meta.dirname, '..', '..', grammar, 'src', file)).href);
-	const definition = (await loadGrammar('index.ts')).default;
-	const { KIND_NAMES } = await loadGrammar('types.ts');
-	const coerce = await loadGrammar('factories/coerce.ts');
+	const definition = (await loadGrammar(grammar, 'index.ts')).default;
+	const { KIND_NAMES } = await loadGrammar(grammar, 'types.ts');
+	const coerce = await loadGrammar(grammar, 'factories/coerce.ts');
 	using created = await createEngine(definition);
 	const engine = created as unknown as { build: Record<string, (text: string) => Record<string, () => unknown>> };
 	const nameOf = (value: unknown): string | undefined => {
@@ -29,7 +38,6 @@ async function agreementOf(grammar: string): Promise<Agreement> {
 	const agreed = new Set<string>();
 	const mismatches: string[] = [];
 	const refused: string[] = [];
-	const uncovered: string[] = [];
 	const itemKinds = (via: string): ReadonlySet<string> => {
 		const node = nodeMap.nodes.get(via);
 		const storage = node === undefined ? undefined : storageNodeOf(node);
@@ -61,28 +69,49 @@ async function agreementOf(grammar: string): Promise<Agreement> {
 						return built[slot.propertyName]!.call(built);
 					});
 				} else if (typeof resolve === 'function') settle(where, text, via, () => resolve(text));
-				else uncovered.push(`${where} ${JSON.stringify(text)}`);
 			}
 		}
 	}
-	return { agreed, mismatches, refused, uncovered };
+	return { agreed, mismatches, refused };
 }
 
-const WITNESSES: Readonly<Record<string, readonly string[]>> = {
-	rust: ['closure_parameters.parameters "true"', 'closure_parameters.parameters "false"'],
+const REFUSED: Readonly<Record<string, readonly string[]>> = {
+	rust: [
+		'closure_parameters.parameters "true": ClosureParameter.content: \'true\' is an enum member, given by its kind id: kinds.TrueKeyword',
+		'closure_parameters.parameters "false": ClosureParameter.content: \'false\' is an enum member, given by its kind id: kinds.FalseKeyword'
+	],
 	csharp: [],
 	typescript: [],
 	java: []
 };
 
+interface ClosureParameter {
+	readonly $type: number;
+	content(): number;
+}
+
 describe('a slot\'s stamped bare routes agree with the resolver the generated coercer runs', () => {
-	for (const grammar of Object.keys(WITNESSES)) {
+	for (const grammar of Object.keys(REFUSED)) {
 		it(grammar, async () => {
-			const { agreed, mismatches, uncovered } = await agreementOf(grammar);
+			const { agreed, mismatches, refused } = await agreementOf(grammar);
 			expect(mismatches).toEqual([]);
 			expect(agreed.size).toBeGreaterThan(0);
-			for (const witness of WITNESSES[grammar]!) expect(agreed.has(witness), witness).toBe(true);
-			expect(uncovered.filter((entry) => WITNESSES[grammar]!.includes(entry))).toEqual([]);
+			expect(refused).toEqual(expect.arrayContaining([...REFUSED[grammar]!]));
 		}, 300_000);
 	}
+
+	it('rust: a boolean member\'s kind id at a closure parameter builds that member of the boolean literal', async () => {
+		const members = ((await nodeMapOf('rust')).nodes.get('boolean_literal') as unknown as { resolvedByText: ReadonlyMap<string, { kind: string; id: number }> }).resolvedByText;
+		const { KIND_NAMES } = await loadGrammar('rust', 'types.ts');
+		using engine = await createEngine((await loadGrammar('rust', 'index.ts')).default);
+		const { closureParameters } = (engine as unknown as { build: { closureParameters: (id: number) => { parameters(): readonly ClosureParameter[] } } }).build;
+		expect(members.size).toBe(2);
+		for (const [text, member] of members) {
+			const built = closureParameters(member.id);
+			const [parameter] = built.parameters();
+			expect(KIND_NAMES.get(parameter!.$type)).toBe('closure_parameter');
+			expect(KIND_NAMES.get(parameter!.content())).toBe(member.kind);
+			expect(String(engine.render(built as never))).toBe(`|${text}|`);
+		}
+	}, 300_000);
 });

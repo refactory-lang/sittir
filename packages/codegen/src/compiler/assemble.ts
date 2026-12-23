@@ -2,7 +2,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diag
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
-import { linkFolds } from './alias-envelopes.ts';
+import { linkFolds, refuseDroppedFoldKinds, type DroppedSubtype } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
 import {
@@ -158,6 +158,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const droppedKinds = new Set<string>();
 	const variantParents = new Set(variantChildrenByParent.keys());
 	const nodeByKindId = new Map<number, AssembledNode>();
+	const droppedSubtypes = new Map<string, readonly DroppedSubtype[]>();
 
 	const parseKindCollisionContext = {
 		ruleSignatures: buildParseKindRuleSignatures(normalized.normalizedRules)
@@ -210,7 +211,9 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 					recordDroppedKind(kindShapeMismatch(kind, 'a supertype or choice', renderRule.type), dropCtx);
 					continue;
 				}
-				const subtypes = resolveSupertypeSubtypes(renderRule, ctx, kindEntries);
+				const dropped: DroppedSubtype[] = [];
+				const subtypes = resolveSupertypeSubtypes(renderRule, ctx, kindEntries, dropped);
+				droppedSubtypes.set(kind, dropped);
 				nodes.set(
 					kind,
 					new AssembledSupertype(kind, renderRule, subtypes, facts)
@@ -359,6 +362,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		folds: new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })),
 		idFolds: normalized.generatedIdTables.folds
 	});
+	refuseDroppedFoldKinds(nodes, droppedSubtypes);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}
@@ -475,7 +479,8 @@ function relaxedFactsOf(rule: { readonly relaxedKeywords?: readonly string[] }):
 function resolveSupertypeSubtypes(
 	rule: SupertypeRule | ChoiceRule,
 	ctx: AssembleCtx,
-	kindEntries: readonly GeneratedKindEntry[]
+	kindEntries: readonly GeneratedKindEntry[],
+	dropped: DroppedSubtype[]
 ): SubtypeRef[] {
 	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
@@ -493,6 +498,7 @@ function resolveSupertypeSubtypes(
 		subtypes,
 		ctx,
 		kindEntries,
+		dropped,
 		rule.type === SUPERTYPE ? rule.name : undefined,
 		rule.type === SUPERTYPE ? subtypeParseNamesOf(rule) : undefined
 	);
@@ -577,12 +583,22 @@ function resolveHiddenSubtypes(
 	names: readonly SubtypeRef[],
 	ctx: AssembleCtx,
 	kindEntries: readonly GeneratedKindEntry[],
+	dropped: DroppedSubtype[],
 	ownerName?: string,
 	subtypeParseNames?: Readonly<Record<string, string>>
 ): SubtypeRef[] {
 	const { normalizedRules: rules, topLevelAliasBodies } = ctx;
 	const out: SubtypeRef[] = [];
-	const seen = new Set<string>();
+	const seen = new Map<string, SubtypeRef>();
+	const admits = (ref: SubtypeRef): boolean => {
+		const held = seen.get(ref.name);
+		if (held === undefined) seen.set(ref.name, ref);
+		else if (held.storageKindId !== ref.storageKindId) dropped.push({ held, dropped: ref });
+		return held === undefined;
+	};
+	const add = (ref: SubtypeRef): void => {
+		if (admits(ref)) out.push(ref);
+	};
 	const relaxed = new Map<string, Set<string>>();
 	function noteRelaxed(ref: SubtypeRef): void {
 		if (ref.relaxedKeywords === undefined) return;
@@ -591,8 +607,7 @@ function resolveHiddenSubtypes(
 	const visit = (ref: SubtypeRef): void => {
 		const name = ref.name;
 		noteRelaxed(ref);
-		if (seen.has(name)) return;
-		seen.add(name);
+		if (!admits(ref)) return;
 		if (!isHiddenRule(name, rules)) {
 			out.push(ref);
 			return;
@@ -609,10 +624,7 @@ function resolveHiddenSubtypes(
 			for (const subRef of rule.subtypes) {
 				const display = displayRefOf(subRef, compoundCtx);
 				if (display !== undefined) {
-					if (!seen.has(display.name)) {
-						seen.add(display.name);
-						out.push(display);
-					}
+					add(display);
 					continue;
 				}
 				const sub = subRef.name;
@@ -621,20 +633,14 @@ function resolveHiddenSubtypes(
 				const parseName = nestedParseNames[sub];
 				const subRule = isHiddenRule(sub, rules) ? rules[sub] : undefined;
 				if (parseName !== undefined && subRule?.type === SUPERTYPE) {
-					if (!seen.has(parseName)) {
-						seen.add(parseName);
-						out.push({ name: parseName });
-					}
+					add({ name: parseName });
 					continue;
 				}
 				if (isHiddenRule(sub, rules)) {
 					visit({ name: sub, storageKindId: subStamp });
 					continue;
 				}
-				if (!seen.has(sub)) {
-					seen.add(sub);
-					out.push({ name: sub, storageKindId: subStamp, ...relaxedFactsOf(subRef) });
-				}
+				add({ name: sub, storageKindId: subStamp, ...relaxedFactsOf(subRef) });
 			}
 			return;
 		}
@@ -650,10 +656,7 @@ function resolveHiddenSubtypes(
 				visit(r);
 				continue;
 			}
-			if (!seen.has(r.name)) {
-				seen.add(r.name);
-				out.push(r);
-			}
+			add(r);
 		}
 	};
 	for (const n of names) visit(n);

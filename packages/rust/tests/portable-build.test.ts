@@ -14,7 +14,7 @@ describe('the portable build through the strict table', () => {
 	it("reads a function's and a method's block as their statements and the expression they end with, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const fn = firstOf('fn f() { a; 1 }');
-		expect(fn).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['a'], trailingExpression: { $path: 'literal.number.integer', $value: 1 } });
+		expect(fn).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['a'], trailingExpression: { $path: 'literal.number.integer', $value: 1 }, bounds: [] });
 		expect(render(runtime.build(fn as never))).toBe('fn f() {\n    a;\n    1\n}');
 		const method = (firstOf('impl S { fn m(&self) { a; } }').members as readonly Readonly<Record<string, unknown>>[])[0]!;
 		expect(method).toMatchObject({ $path: 'declaration.member.method', name: 'm', statements: ['a'] });
@@ -46,18 +46,18 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build(fn))).toBe('fn f() {}');
 	});
 
-	it('sets a flag through the intermediate kind that holds its token', () => {
-		expect(render(runtime.build({ ...fn, $flags: ['async'] }))).toBe('async fn f() {}');
+	it('sets a modifier through the intermediate kind that holds its token', () => {
+		expect(render(runtime.build({ ...fn, $modifiers: ['async'] }))).toBe('async fn f() {}');
 	});
 
 	it('writes the literals a refinement pins', () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public' }))).toBe('pub fn f() {}');
 	});
 
-	it("builds a visibility refinement through its holder's mount, a scope's token or path through the scope's", () => {
+	it("builds a visibility refinement through its holder's mount, a path's token or path through the path's", () => {
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.private' }))).toBe('pub(self) fn f() {}');
 		expect(render(runtime.build({ ...fn, $path: 'declaration.function.public.internal' }))).toBe('pub(crate) fn f() {}');
-		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', scope: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
+		expect(render(runtime.build({ $path: 'declaration.type.struct.public.restricted', name: 'S', path: 'a', fields: [] }))).toBe('pub(in a) struct S {}');
 	});
 
 	it('builds a block comment from its content text, through the one form its content seat holds', () => {
@@ -89,25 +89,25 @@ describe('the portable build through the strict table', () => {
 	});
 
 	it("merges a range form's slots into its holder's through the form's mount, and builds a range without a start through the prefix form", () => {
-		expect(render(runtime.build({ $path: 'pattern.range.inclusive', start: 'a', end: 'b' }))).toBe('a..=b');
-		expect(render(runtime.build({ $path: 'pattern.range.exclusive', start: 'a', end: 'b' }))).toBe('a..b');
-		expect(render(runtime.build({ $path: 'pattern.range.exclusive', start: 'a' }))).toBe('a..');
-		expect(render(runtime.build({ $path: 'pattern.range.inclusive', end: 'b' }))).toBe('..=b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.inclusive', start: 'a', end: 'b' }))).toBe('a..=b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.exclusive', start: 'a', end: 'b' }))).toBe('a..b');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.exclusive', start: 'a' }))).toBe('a..');
+		expect(render(runtime.build({ $path: 'pattern.expression.range.inclusive', end: 'b' }))).toBe('..=b');
 	});
 
 	it('builds a bare range with no operator to choose, and refuses one whose operator only a refinement presets', () => {
-		expect(render(runtime.build({ $path: 'pattern.range', start: 'a' }))).toBe('a..');
-		expect(() => runtime.build({ $path: 'pattern.range', start: 'a', end: 'b' })).toThrow(/pattern\.range: range_pattern_lower_bounded has no slot/);
+		expect(render(runtime.build({ $path: 'pattern.expression.range', start: 'a' }))).toBe('a..');
+		expect(() => runtime.build({ $path: 'pattern.expression.range', start: 'a', end: 'b' })).toThrow(/pattern\.expression\.range: range_pattern_lower_bounded has no slot/);
 	});
 
 	it("builds a function type's trait form through the mount that seats the form's input at its holder's key", () => {
-		expect(render(runtime.build({ $path: 'type.function', trait: 'Fn', parameters: [] }))).toBe('Fn()');
+		expect(render(runtime.build({ $path: 'type.expression.function', trait: 'Fn', parameters: [] }))).toBe('Fn()');
 	});
 
 	it("builds a function type with no trait through the fn form, which its sibling arm presets", () => {
-		expect(render(runtime.build({ $path: 'type.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
-		expect(render(runtime.build({ $path: 'type.function', $flags: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
-		expect(() => runtime.build({ $path: 'type.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.function/);
+		expect(render(runtime.build({ $path: 'type.expression.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
+		expect(render(runtime.build({ $path: 'type.expression.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
+		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow(/no rust form of type\.expression\.function/);
 	});
 
 	it("writes a fn form's `fn` tight to its parameters whatever precedes it, and leaves a trait form's spacing as it was", () => {
@@ -117,22 +117,22 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("builds parent visibility as `pub(super)`, and a restricted visibility's scope through the scope's path form, a keyword scope included", () => {
+	it("builds parent visibility as `pub(super)`, and a restricted visibility's path through its path form, a keyword path included", () => {
 		expect(render(runtime.build({ $path: 'modifier.visibility.public.parent' }))).toBe('pub(super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', scope: 'super' }))).toBe('pub(in super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', scope: 'a' }))).toBe('pub(in a)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'super' }))).toBe('pub(in super)');
+		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'a' }))).toBe('pub(in a)');
 	});
 
-	it("takes the route whose slot seats the value: an attribute's delimited token tree as its arguments, and refuses a token tree no route seats", () => {
-		expect(render(runtime.build({ $path: 'attribute', path: 'derive', input: { $path: 'element.macro.token_tree.delimited', tokens: [] } }))).toBe('derive()');
-		expect(render(runtime.build({ $path: 'attribute', path: 'cfg', input: { $path: 'element.macro.token_tree.delimited.bracket', tokens: [] } }))).toBe('cfg[]');
-		expect(() => runtime.build({ $path: 'attribute', path: 'derive', input: { $path: 'element.macro.token_tree', tokens: [] } })).toThrow(
-			/element\.macro\.token_tree sits in attribute_input\.arguments, attribute_input\.value/
+	it("seats an attribute's group as its tokens, and refuses a token tree the slot does not hold", () => {
+		expect(render(runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'macro.group', tokens: [] } }))).toBe('derive()');
+		expect(render(runtime.build({ $path: 'attribute', path: 'cfg', tokens: { $path: 'macro.group.bracket', tokens: [] } }))).toBe('cfg[]');
+		expect(() => runtime.build({ $path: 'attribute', path: 'derive', tokens: { $path: 'macro.token_tree', tokens: [] } })).toThrow(
+			/macro\.token_tree sits in attribute_input\.arguments$/
 		);
 	});
 
 	it('refuses text where no seat builds text, and a list where the slot holds one value', () => {
-		expect(() => runtime.build({ ...fn, whereClause: 'x' })).toThrow(/declaration\.function's whereClause has no route that seats the text "x"/);
+		expect(() => runtime.build({ ...fn, bounds: 'x' })).toThrow(/declaration\.function's bounds has no route that seats the text "x"/);
 		expect(() => runtime.build({ ...fn, name: ['f'] })).toThrow(/declaration\.function's name holds one value, not a list/);
 	});
 
@@ -163,18 +163,18 @@ describe('the portable build through the strict table', () => {
 		expect(() => runtime.build({ $path: 'declaration.type.class', name: 'C' })).toThrow(/declaration\.type\.class.*rust/);
 	});
 
-	it('refuses a flag the picked kind has no step for, naming the flag and the kind', () => {
-		expect(() => runtime.build({ ...fn, $flags: ['static'] })).toThrow(/static.*function_item/);
+	it('refuses a modifier the picked kind has no step for, naming the modifier and the kind', () => {
+		expect(() => runtime.build({ ...fn, $modifiers: ['static'] })).toThrow(/static.*function_item/);
 	});
 
 	it("places a receiver at the key its holder takes flattened, and the parameters after it in the group the holder takes as arguments", () => {
-		const receiver = { $path: 'declaration.parameter.receiver', $flags: ['reference'] };
+		const receiver = { $path: 'declaration.parameter.receiver', $modifiers: ['reference'] };
 		expect(render(runtime.build({ $path: 'declaration.member.method', name: 'f', receiver, parameters: [parameter('u8')], statements: fn.statements }))).toBe('fn f(&self, x: u8) {}');
 	});
 
 	it('puts a built node in place of the slot a refinement presets, and a list in the seat that seats every item', () => {
 		const field = { $path: 'expression.member', object: 'a', property: 'b' };
-		expect(render(runtime.build({ $path: 'expression.call.member', function: field, arguments: [] }))).toBe('a.b()');
+		expect(render(runtime.build({ $path: 'expression.call.member', callee: field, arguments: [] }))).toBe('a.b()');
 		const variant = { $path: 'declaration.member.enum_member.tuple', name: 'B', fields: [{ $path: 'declaration.member.field', type: 'T' }] };
 		expect(render(runtime.build({ $path: 'declaration.type.enum', name: 'O', members: [variant] }))).toBe('enum O {\n    B(T),\n}');
 	});

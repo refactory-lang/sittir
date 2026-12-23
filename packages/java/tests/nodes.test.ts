@@ -583,7 +583,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.methodReference({
 				content: TSKindId.Super as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
+				method: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			expectBuiltNode(node);
@@ -591,7 +591,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.methodReference({
 				content: TSKindId.Super as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
+				method: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -601,9 +601,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('method_reference sub-factories', () => {
 		it('annotated builds the parent', () => {
 			const node = ir.methodReference.annotated({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -613,7 +613,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('class builds the parent', () => {
 			const node = ir.methodReference.class({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: TSKindId.VoidType as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -621,7 +621,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
-			const node = ir.methodReference.this({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.methodReference.this({ method: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			const seated = (node as any).content();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.This);
@@ -629,7 +629,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('qualifiedThis builds the parent', () => {
 			const node = ir.methodReference.qualifiedThis({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -638,7 +638,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('identifier builds the parent', () => {
 			const node = ir.methodReference.identifier({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: ['test']
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -647,7 +647,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('parenthesized builds the parent', () => {
 			const node = ir.methodReference.parenthesized({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: TSKindId.This as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -656,7 +656,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('objectCreation builds the parent', () => {
 			const node = ir.methodReference.objectCreation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: {
 					$type: TSKindId.UnqualifiedObjectCreationExpression,
 					annotations: [],
@@ -670,7 +670,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('fieldAccess builds the parent', () => {
 			const node = ir.methodReference.fieldAccess({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				object: TSKindId.Super as never,
 				property: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
@@ -680,7 +680,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arrayAccess builds the parent', () => {
 			const node = ir.methodReference.arrayAccess({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				array: TSKindId.This as never,
 				index: TSKindId.This as never
 			});
@@ -690,7 +690,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('methodInvocation builds the parent', () => {
 			const node = ir.methodReference.methodInvocation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.This as never]
 			});
@@ -700,8 +700,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('methodReference builds the parent', () => {
 			const node = ir.methodReference.methodReference({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: { content: TSKindId.Super as never, name: { $type: TSKindId.Identifier, text: 'test' } as never }
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
+				content: { content: TSKindId.Super as never, method: { $type: TSKindId.Identifier, text: 'test' } as never }
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			expect((node as any).content()).toBeDefined();
@@ -709,7 +709,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arrayCreation builds the parent', () => {
 			const node = ir.methodReference.arrayCreation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				type: TSKindId.BooleanType as never,
 				content: {
 					$type: TSKindId.ArrayCreationExpressionArm1,
@@ -722,7 +722,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('template builds the parent', () => {
 			const node = ir.methodReference.template({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				templateProcessor: TSKindId.This as never,
 				templateArgument: { $type: TSKindId.StringLiteralLine, elements: [] } as never
 			});
@@ -731,7 +731,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('super builds the parent', () => {
-			const node = ir.methodReference.super({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.methodReference.super({ method: { $type: TSKindId.Identifier, text: 'test' } as never });
 			expect(node.$type).toBe(TSKindId.MethodReference);
 			const seated = (node as any).content();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Super);
@@ -739,7 +739,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('qualifiedSuper builds the parent', () => {
 			const node = ir.methodReference.qualifiedSuper({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -748,7 +748,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('class.voidType builds the parent', () => {
 			const node = ir.methodReference.class.voidType({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: []
 			});
 			expect(node.$type).toBe(TSKindId.MethodReference);
@@ -757,7 +757,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('objectCreation.unqualifiedObjectCreationExpression builds the parent', () => {
 			const node = ir.methodReference.objectCreation.unqualifiedObjectCreationExpression({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: [
 					{ type: TSKindId.BooleanType as never, arguments: { $type: TSKindId.ArgumentList, expressions: [] } as never }
 				]
@@ -768,7 +768,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('objectCreation.arm builds the parent', () => {
 			const node = ir.methodReference.objectCreation.arm({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: [
 					{
 						primaryExpression: TSKindId.This as never,
@@ -783,7 +783,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('methodInvocation.arm builds the parent', () => {
 			const node = ir.methodReference.methodInvocation.arm({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: [
 					{
 						arguments: [TSKindId.This as never],
@@ -798,7 +798,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arrayCreation.arm1 builds the parent', () => {
 			const node = ir.methodReference.arrayCreation.arm1({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: [
 					{
 						type: TSKindId.BooleanType as never,
@@ -812,7 +812,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arrayCreation.arm2 builds the parent', () => {
 			const node = ir.methodReference.arrayCreation.arm2({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				method: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: [
 					{
 						type: TSKindId.BooleanType as never,
@@ -869,7 +869,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('annotated builds the parent', () => {
 			const node = ir.wildcardBounds.annotated({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -886,7 +886,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.annotated builds the parent', () => {
 			const node = ir.wildcardBounds.arm.annotated({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -1874,7 +1874,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('annotation', () => {
 		it('factory produces correct type', () => {
 			const node = ir.annotation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.This as never]
 			});
 			expect(node.$type).toBe(TSKindId.Annotation);
@@ -1882,7 +1882,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.annotation({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				path: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.This as never]
 			});
 			const rendered = node.$render!();
@@ -1905,7 +1905,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('element_value_pair', () => {
 		it('factory produces correct type', () => {
 			const node = ir.elementValuePair({
-				key: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				value: TSKindId.This as never
 			});
 			expect(node.$type).toBe(TSKindId.ElementValuePair);
@@ -1913,7 +1913,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.elementValuePair({
-				key: { $type: TSKindId.Identifier, text: 'test' } as never,
+				parameter: { $type: TSKindId.Identifier, text: 'test' } as never,
 				value: TSKindId.This as never
 			});
 			const rendered = node.$render!();
@@ -2640,7 +2640,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.annotatedType({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});
@@ -2650,7 +2650,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.annotatedType({
 				annotations: [
-					{ $type: TSKindId.MarkerAnnotation, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				],
 				unannotatedType: TSKindId.BooleanType as never
 			});

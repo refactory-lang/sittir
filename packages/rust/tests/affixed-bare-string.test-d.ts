@@ -9,7 +9,7 @@ import { ir } from '../src/ir.ts';
 import rust from '../src/index.ts';
 
 export function aListWhoseItemsNoWordBuildsRefusesABareWord(): void {
-	ir.typeParameters(ir.metavariable('T'), ir.typeParameter({ name: 'U' }));
+	ir.typeParameters(ir.typeParameter({ name: 'T' }), ir.typeParameter({ name: 'U' }));
 	// @ts-expect-error no candidate of a type parameter list's item is built from a bare word
 	ir.typeParameters('T');
 }

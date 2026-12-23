@@ -138,7 +138,7 @@ fn list(items: &[SlotValue<Node>]) -> ListView<'_, &[SlotValue<Node>]> {
         before: SeparatorSpacing { stamped: Some(TIGHT), site: None },
         token: ",",
         after: SeparatorSpacing { stamped: None, site: Some(AFTER) },
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: Trailing::No,
         head: Some(HEAD),
         tail: Some(TAIL),

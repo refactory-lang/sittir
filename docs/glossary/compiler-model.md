@@ -41,7 +41,8 @@ generated enum and the enum's own variants cannot disagree.
 ```text
 /**
  * True when the slot is guaranteed to be present: every value is `single`
- * or `nonEmptyArray`, or the fold that built the slot stamped it `required`
+ * or `nonEmptyArray`, the slot's last position always holds an item
+ * (`endsWithOne`), or the fold that built the slot stamped it `required`
  * (`foldedRequired`).
  *
  * Plain `array` slots are optional at the native node and render surface: a
@@ -69,8 +70,9 @@ generated enum and the enum's own variants cannot disagree.
 ```text
 /**
  * True for a list slot (at least one multi-valued value) that cannot be
- * empty: every multi-valued value is `nonEmptyArray`, or a fold stamped the
- * slot `required`. Otherwise a mixed `array` + `nonEmptyArray` slot returns
+ * empty: every multi-valued value is `nonEmptyArray`, its last position
+ * always holds an item (`endsWithOne`), or a fold stamped the slot
+ * `required`. Otherwise a mixed `array` + `nonEmptyArray` slot returns
  * `false`, since the `array` form allows empty.
  */
 ```
@@ -2598,6 +2600,10 @@ display. A supertype with no row is stamped `supertype`.
 // Supertypes are always hidden — they're dispatch points, not user-constructable nodes.
 ```
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::minimum`
+
+The fewest items the list takes: its elements slot's (`slotMinimum` of `canonicalSeparatedListField`). Read from the slot, not the rule, since a fold's display slot takes the fewest any kind under it does (`alias-envelopes.ts::withHeldSlots`) while its rule is the first kind's.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separatorCandidateKindNames`
 
 The kind name each token arm resolves by: a string arm's text, a symbol
@@ -2693,6 +2699,10 @@ The values of the list's items: those of its one slot (`canonicalSeparatedListFi
 	 * (`singleElementNeedsTrailing`); the factory accepts one element.
 	 */
 ```
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNeedsLeading`
+
+Whether one item always writes the list's leading separator: the elements slot's `AssembledNonterminal.singleElementNeedsLeading` (`canonicalSeparatedListField`). The builder then refuses `Delimiter.None` for one item and drops one an edit down to one item carries, as it does for `singleElementNeedsTrailing`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNeedsTrailing`
 
@@ -4880,9 +4890,9 @@ A closer that is a leaf rather than a literal has no closer text, so only the la
 
 | grammar | guard-excludes-closer | reserved-word | regular-token | unguarded |
 | --- | --- | --- | --- | --- |
-| python | 2 | 0 | 0 | 0 |
+| python | 5 | 0 | 0 | 0 |
 | regex | 16 | 0 | 0 | 0 |
-| rust | 25 | 0 | 1 | 0 |
+| rust | 24 | 0 | 1 | 0 |
 | scm | 7 | 0 | 1 | 0 |
 | typescript | 13 | 0 | 2 | 0 |
 
@@ -4989,6 +4999,10 @@ The context in which a list slot's facts are read: its separator and that separa
 ### `packages/codegen/src/compiler/model/node-map.ts::slotMinimum`
 
 The fewest items a list slot takes: 0 when it may be empty, 1 when it is never empty, 2 when every repeated value of it comes from a rule that needs two items (a head element followed by a `repeat1` run of separator and element). It is read off the values' stamped `minimum` beside `isNonEmpty`, and every low-level type of the list (builder rows, setters, reads, the one-array form) takes the number from here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::withoutMinimum`
+
+A slot's values without their stamped `minimum`, so `slotMinimum` reads the list as needing one item. A fold whose kinds differ in how many items they need takes it: its display slot (`alias-envelopes.ts::withHeldSlots`) and the comparison of a kind's reads with the display's (`emitters/types.ts::foldNarrowingsOf`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::minimum`
 
@@ -5291,6 +5305,10 @@ The `required` stamp for a slot folded from two parts. Positions in sequence are
 
 Whether a slot's values alone guarantee it is present: at least one value, and each is `single` or `nonEmptyArray`.
 
+### `packages/codegen/src/compiler/model/node-map.ts::endsWithOne`
+
+Whether a list's last position always holds an item: a value marked `final` that is present exactly once or more. Such a list is never empty although the items before it may be absent, so `isRequired` and `isNonEmpty` both read it.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::required`
 
 Whether the slot is required: the rule says so (`declaredRequired`) or every value is present.
@@ -5483,9 +5501,17 @@ is found in the node map of the caller's context (`NodesCtx`), and names no node
 resolution `foldedKindOf`, `emitters/types.ts::foldPositionsOf` and `emitters/factories.ts::foldHoldingsOf` read,
 so a fold's type and its run-time placement are found the same way.
 
+### `packages/codegen/src/compiler/model/node-map.ts::isReadAsItsFold`
+
+Whether every parse of a kind is read as the kind it folds into, so nothing the readers return holds the kind itself. A copy's or an external's fold is read that way; a member of a `merge` is not, since the merge's display stands for its members and each is still read as itself (`isMergeDisplay`). Such a kind gets no guard of its own (`emitters/is.ts`): one would never hold.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::isMergeDisplay`
 
 Whether a node is the display of a `merge`: it stands for its folded kinds and is none of them. A copy fold's display is its own source, so it is one of them. Every position holds one of its kinds, never the display alone, so it counts as no holder of a slot (`portableBuildTable`), and its kinds are compared with each other, not with it (`linkFolds`).
+
+### `packages/codegen/src/compiler/model/shared.ts::isHiddenStructuralFactoryKind`
+
+Whether a kind hidden from the public surface still gets a factory the generated code calls: a hidden kind with structure, or a hidden text leaf a builder writes (`isBuilderTextLeaf`). A folded kind never does, since it is built as the kind it folds into.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
@@ -5493,7 +5519,7 @@ The kind under a fold that a slot value holds: the fold's kind whose kind id is 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateLayout`
 
-The structure of the compound's template: its render rule's fixed tokens and slot multiplicities (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it from the record of the grammar compiled without its bindings to choose which kinds to merge, so all three read one derivation.
+The structure of the compound's template: its render rule's fixed tokens, slot multiplicities and list delimiters, a separator with its leading and trailing modes (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it from the record of the grammar compiled without its bindings to choose which kinds to merge, so all three read one derivation.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
@@ -5533,7 +5559,7 @@ The value class a slot's low-level accessor belongs to: `boolean` for a boolean 
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
-The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A single slot and a list under one name are the one sanctioned pair, so `isNodePair` leaves that name out.
+The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassDiagnostics`
 
@@ -5557,7 +5583,11 @@ The value classes the name holds, each with the kinds that hold it.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::listItemsOf`
 
-The item kinds a list kind holds, read through its lead: a kind led to another list reads that list's items, and a cycle stops at the kinds already seen. A list's items come from its multiple slots' parse kinds; any other compound has none, and the result is undefined.
+The item kinds a list kind holds, read through its lead: a kind led to another list reads that list's items, and a cycle stops at the kinds already seen. A list's items come from its multiple slots' parse kinds. A compound whose one slot that holds nodes is a list, or a single node that is itself a list kind, holds that list's items; its slots that hold only a keyword or a setting (`holdsNodes`) don't count. Any other compound has none, and the result is undefined.
+
+### `packages/codegen/src/compiler/model/accessor-classes.ts::holdsNodes`
+
+True when a slot's value class is `single` or `list`: it holds nodes. A `boolean`, `count`, `flags` or `choice` slot holds only a keyword or a setting.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::holdsAContainer`
 
@@ -7348,7 +7378,7 @@ A form wire with no seat: the child is a variant of the parent that no slot arm 
 
 ### `packages/codegen/src/compiler/model/ir-surface.ts::variantAliasWires`
 
-A parent's variant children that no slot arm claims. A parent's `variantChildKinds` can name a kind that `derive`'s per-slot walk (`armValuesOf`) never labels: regex `term_group` and scm `escape_sequence` are the elements `term` and `string_content` repeat, and a multiple slot carries no arms; typescript `ambient_declaration_module` is the content after `declare`. Each resolves to its node (visible key, else `_`-prefixed), takes the name the variant child already carries, and wires as the child's own factory pair. The route builds the child's own node, not the parent, so it has no seat, and no route that seats the parent chains through it (`innerArmsOf` reads the child's own sub-factories only). Arms already claimed by a sub-factory (same child kind or same name) are skipped: when the arms sit in a real choice slot (rust `token_tree`), the seated path owns them.
+A parent's variant children that no slot arm claims. A parent's `variantChildKinds` can name a kind that `derive`'s per-slot walk (`armValuesOf`) never labels: regex `term_group` and scm `escape_sequence` are the elements `term` and `string_content` repeat, and a multiple slot carries no arms. Each resolves to its node (visible key, else `_`-prefixed), takes the name the variant child already carries, and wires as the child's own factory pair. The route builds the child's own node, not the parent, so it has no seat, and no route that seats the parent chains through it (`innerArmsOf` reads the child's own sub-factories only). Arms already claimed by a sub-factory (same child kind or same name) are skipped: when the arms sit in a real choice slot (rust `token_tree`), the seated path owns them.
 
 ### `packages/codegen/src/compiler/model/ir-surface.ts::buildsHost`
 
@@ -8135,7 +8165,7 @@ The forward target of a kind whose strict builder accepts the spread of the chil
 
 ### `packages/codegen/src/compiler/model/polymorphs.ts::collectPolymorphWires`
 
-The wire sets the polymorph overlay emits: per parent, the arm routes the model settled (`armRoutesOf`: the parent's key, its filtered sub-factories and alias wires) plus the seats this walk adds — flatten seats (`flattenSeatsOf`), elements seats (`emittedElementsSeats`), tuple seats and the seats a forwarding owner takes from its list (`forwardedSeatsOf`) — and the traversal order (children, seat groups and alias children before their parent, DFS post-order). Consumed by `emitPolymorphsOverlay` AND by the generated-test emitter (`test.ts::emitSubFactoryTests`), so a test is emitted exactly for the wires that exist; the test emitter passes `silent` so diagnostics print once. The decisions the model recorded print here, as each parent is visited: a shared-key sub-factory, seated rather than merged, as a note on stdout; an ambiguous sub-factory or a context-mismatched arm, which the generated API omits, as a warning on stderr, so a quiet regen still shows it. The emit pass computes the wires once and hands the same map to the types emitter (seated rows) and to `emitPolymorphsOverlay`; a caller that runs outside that pass (`emitTypes`, the node-model and generated-test emitters) computes its own with `silent`.
+The wire sets the polymorph overlay emits: per parent, the arm routes the model settled (`armRoutesOf`: the parent's key, its filtered sub-factories and alias wires) plus the seats this walk adds — flatten seats (`flattenSeatsOf`), elements seats (`emittedElementsSeats`), tuple seats and the seats a forwarding owner takes from the kind it forwards to (`forwardedSeatsOf`: a list, or a compound that spreads its one repeated slot, as rust's `impl A + B` does, so `abstractType({ trait, parameters })` builds `impl Fn()`) — and the traversal order (children, seat groups and alias children before their parent, DFS post-order). Consumed by `emitPolymorphsOverlay` AND by the generated-test emitter (`test.ts::emitSubFactoryTests`), so a test is emitted exactly for the wires that exist; the test emitter passes `silent` so diagnostics print once. The decisions the model recorded print here, as each parent is visited: a shared-key sub-factory, seated rather than merged, as a note on stdout; an ambiguous sub-factory or a context-mismatched arm, which the generated API omits, as a warning on stderr, so a quiet regen still shows it. The emit pass computes the wires once and hands the same map to the types emitter (seated rows) and to `emitPolymorphsOverlay`; a caller that runs outside that pass (`emitTypes`, the node-model and generated-test emitters) computes its own with `silent`.
 
 A parent enters the map when it has subs, alias forms or seats: a parent with a seat and no subs still enters, because the seat rewrites its `strict`.
 
@@ -8335,6 +8365,10 @@ The storage kind name of a node reference whose storage kind differs from its pa
 
 Whether the slot is a registered slot of a node that has a factory: the factory map's own answer, stamped with the slot's other factory facts when the surface is derived. It is a different fact from `registeredOption`, which is the option's form: a delimiter facet slot is registered with no option.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::foldedSlots`
+
+On a slot of a fold's display, the slots of the same name under each kind the fold holds, one group a kind, in the fold's order; absent on any other slot. `linkFolds` stamps it. A group holds the kind's own slot and those of the fold's other kinds it can hold in turn. Rust's type path holds an expression path as its `qualifier`, and that path's `name` holds `super` as a keyword. So a keyword counts as held under the type path too, though the type path's own `name` has no such arm, and `super` stays refused as a name under every kind of the fold.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
@@ -8358,6 +8392,14 @@ What classifying a compound reads (`compoundModelTypeFor`, `branchClassFor`): th
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::clone`
 
 Whether this kind is a clone: a copy of its `splitFrom` that a path's `(kind as name)` segment made rather than `copy()`, as `KindFacts.provenance.clones` lists it. Only a kind with a `splitFrom` is one. The node-model record writes it only when true, and the bindings read a clone as a form of its source (`bindings/routes.ts::formOfItsSource`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::singleElementNeedsLeading`
+
+A list slot that always writes its leading delimiter when it holds one item, and by its node's delimiter option otherwise; its `leadingDelimiter` is `optional`. It comes from the list rule's separator (`RuleSeparator.singleElementNeedsLeading`), which only a fold's display has: typescript's union and intersection forms, where only the leading-`|` form takes one item. The render module compiles it into the list's leading condition, `SlotItems::count(&items) == 1` or the node's option, the counterpart of the trailing condition a list kind's `singleElementNeedsTrailing` compiles to.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::singleElementNeedsLeading`
+
+See `AssembledNonterminal.singleElementNeedsLeading`; `with` carries it to every copy of the slot.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::RunSite`
 
@@ -8468,6 +8510,14 @@ Derives `BareTextTables` once per node map. It reads each kind's bare-accept clo
 ### `packages/codegen/src/compiler/model/bare-text.ts::bareContentSlot`
 
 The slot a bare value fills in a kind: the slot its bare input names, else the content slot of a transparent wrapper, which hands the content to its consuming factory.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::SlotTextKinds`
+
+The kinds a bare text may build at a slot: the leaves it reaches and the transparent wrappers that take their leaves' text, each as the wrapper itself since that is the node the resolver builds (`leaves`), the keyword branches that claim their own text, and the string-capable compound that takes what no leaf does (`arm`).
+
+### `packages/codegen/src/compiler/model/bare-text.ts::slotTextKinds`
+
+Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by the same rule (`textArmOf`), so the types say of a text what the resolver does with it. The routes answer for one given text; this answers for the slot, before any text is known. `textKinds` are the kinds that have a text check. A keyword branch whose text the slot reserves is left out, since the resolver refuses that text there.
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 

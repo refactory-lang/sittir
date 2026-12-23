@@ -18,39 +18,39 @@ const built = ts.build.functionDeclaration({ name: 'bar', parameters: ts.build.f
 export function identifierAccepted(): void {
 	const callee = ts.build.identifier('Foo');
 	const strictCallee = tsStrict.build.identifier('Foo');
-	ts.build.callExpressionCall({ function: callee, arguments: ts.build.arguments() });
-	ts.build.newExpression({ function: callee, arguments: ts.build.arguments() });
-	tsStrict.build.callExpressionCall({ function: strictCallee, arguments: tsStrict.build.arguments() });
-	tsStrict.build.newExpression({ function: strictCallee, arguments: tsStrict.build.arguments() });
+	ts.build.callExpressionCall({ callee: callee, arguments: ts.build.arguments() });
+	ts.build.newExpression({ callee: callee, arguments: ts.build.arguments() });
+	tsStrict.build.callExpressionCall({ callee: strictCallee, arguments: tsStrict.build.arguments() });
+	tsStrict.build.newExpression({ callee: strictCallee, arguments: tsStrict.build.arguments() });
 }
 
 export function queryResultRefused(): void {
 	// @ts-expect-error a function declaration is not a call target
-	ts.build.callExpressionCall({ function: queried, arguments: ts.build.arguments() });
+	ts.build.callExpressionCall({ callee: queried, arguments: ts.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	ts.build.newExpression({ function: queried, arguments: ts.build.arguments() });
+	ts.build.newExpression({ callee: queried, arguments: ts.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.callExpressionCall({ function: queried, arguments: tsStrict.build.arguments() });
+	tsStrict.build.callExpressionCall({ callee: queried, arguments: tsStrict.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.newExpression({ function: queried, arguments: tsStrict.build.arguments() });
+	tsStrict.build.newExpression({ callee: queried, arguments: tsStrict.build.arguments() });
 }
 
 export function builtDeclarationRefused(): void {
 	// @ts-expect-error a function declaration is not a call target
-	ts.build.callExpressionCall({ function: built, arguments: ts.build.arguments() });
+	ts.build.callExpressionCall({ callee: built, arguments: ts.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	ts.build.newExpression({ function: built, arguments: ts.build.arguments() });
+	ts.build.newExpression({ callee: built, arguments: ts.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.callExpressionCall({ function: built, arguments: tsStrict.build.arguments() });
+	tsStrict.build.callExpressionCall({ callee: built, arguments: tsStrict.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.newExpression({ function: built, arguments: tsStrict.build.arguments() });
+	tsStrict.build.newExpression({ callee: built, arguments: tsStrict.build.arguments() });
 }
 
 export function narrowedStatementRefused(): void {
 	const statement = tree.statements()[0]!;
 	if (!tsStrict.is.functionDeclaration(statement)) return;
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.callExpressionCall({ function: statement, arguments: tsStrict.build.arguments() });
+	tsStrict.build.callExpressionCall({ callee: statement, arguments: tsStrict.build.arguments() });
 	// @ts-expect-error a function declaration is not a call target
-	tsStrict.build.newExpression({ function: statement, arguments: tsStrict.build.arguments() });
+	tsStrict.build.newExpression({ callee: statement, arguments: tsStrict.build.arguments() });
 }

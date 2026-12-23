@@ -2,10 +2,10 @@
   "grammar": "go",
   "kinds": {
     "_pointer_type_field_declaration_arm": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -48,10 +48,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list.sized",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list.sized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1045,6 +1045,31 @@
           ]
         },
         {
+          "name": "callee",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "call_expression_arm2",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "call_expression_arm2",
+          "slot": "function",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "call_expression",
+              "slot": "content"
+            },
+            {
+              "owner": "call_expression_arm2",
+              "slot": "function"
+            }
+          ]
+        },
+        {
           "name": "typeArguments",
           "route": "nested",
           "via": [
@@ -1309,17 +1334,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "composite_literal",
-              "slot": "type"
-            }
-          ]
-        },
         {
           "name": "type",
           "route": "slot",
@@ -2237,10 +2251,10 @@
       ]
     },
     "function_type": {
-      "vocab": "type.function",
+      "vocab": "type.expression.function",
       "read": [
         {
-          "vocab": "type.function",
+          "vocab": "type.expression.function",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2273,10 +2287,10 @@
       ]
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2543,10 +2557,10 @@
       "slots": []
     },
     "implicit_length_array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2610,29 +2624,8 @@
       }
     },
     "import_spec": {
-      "vocab": "clause.import",
+      "vocab": "declaration.import.namespace",
       "read": [
-        {
-          "vocab": "clause.import.alias",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  1
-                ],
-                "slots": {
-                  "135": 0
-                }
-              }
-            }
-          ]
-        },
         {
           "vocab": "clause.import.wildcard",
           "toplevel": true,
@@ -2655,7 +2648,7 @@
           ]
         },
         {
-          "vocab": "clause.import",
+          "vocab": "declaration.import.namespace",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -2675,35 +2668,13 @@
           ]
         },
         {
-          "name": "path",
+          "name": "module",
           "route": "slot",
-          "slot": "path",
+          "slot": "module",
           "path": [
             {
               "owner": "import_spec",
-              "slot": "path"
-            }
-          ]
-        },
-        {
-          "name": "name",
-          "route": "slot",
-          "slot": "name",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "name"
-            }
-          ]
-        },
-        {
-          "name": "path",
-          "route": "slot",
-          "slot": "path",
-          "path": [
-            {
-              "owner": "import_spec",
-              "slot": "path"
+              "slot": "module"
             }
           ]
         }
@@ -3334,10 +3305,10 @@
       }
     },
     "parenthesized_type": {
-      "vocab": "type.parenthesized",
+      "vocab": "type.expression.parenthesized",
       "read": [
         {
-          "vocab": "type.parenthesized",
+          "vocab": "type.expression.parenthesized",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3367,10 +3338,10 @@
       }
     },
     "pointer_type": {
-      "vocab": "type.pointer",
+      "vocab": "type.expression.reference",
       "read": [
         {
-          "vocab": "type.pointer",
+          "vocab": "type.expression.reference",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3813,10 +3784,10 @@
       ]
     },
     "slice_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3913,10 +3884,10 @@
       }
     },
     "struct_type": {
-      "vocab": "type.object",
+      "vocab": "type.expression.collection.object",
       "read": [
         {
-          "vocab": "type.object",
+          "vocab": "type.expression.collection.object",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4954,21 +4925,27 @@
       },
       {
         "depth": 2,
-        "paths": 51,
-        "kinds": 53,
-        "refinements": 8
+        "paths": 47,
+        "kinds": 43,
+        "refinements": 9
       },
       {
         "depth": 3,
-        "paths": 44,
-        "kinds": 40,
-        "refinements": 29
+        "paths": 49,
+        "kinds": 45,
+        "refinements": 27
       },
       {
         "depth": 4,
-        "paths": 41,
-        "kinds": 21,
+        "paths": 43,
+        "kinds": 24,
         "refinements": 13
+      },
+      {
+        "depth": 5,
+        "paths": 1,
+        "kinds": 1,
+        "refinements": 1
       }
     ]
   }

@@ -32,12 +32,12 @@ export function aSuperPathFillsNoTypePosition(): void {
 	rsStrict.build.dynamicType(strictTypePath);
 	// @ts-expect-error a path ending in super names no trait
 	rsStrict.build.dynamicType(strictPath);
-	rs.build.implItemBody.positiveClause({ traitClause: typePath, type: 'S', body: ';' });
+	rs.build.implItem.positiveClause({ trait: typePath, type: 'S', body: [] });
 	// @ts-expect-error a path ending in super names no trait
-	rs.build.implItemBody.positiveClause({ traitClause: path, type: 'S', body: ';' });
-	rs.build.implItemBody.negativeClause({ traitClause: typePath, type: 'S', body: ';' });
+	rs.build.implItem.positiveClause({ trait: path, type: 'S', body: [] });
+	rs.build.implItem.negativeClause({ trait: typePath, type: 'S', body: [] });
 	// @ts-expect-error a path ending in super names no trait
-	rs.build.implItemBody.negativeClause({ traitClause: path, type: 'S', body: ';' });
+	rs.build.implItem.negativeClause({ trait: path, type: 'S', body: [] });
 	const positiveArgs: T.ImplItemPositiveClause.BuildArgs = [strictTypePath];
 	// @ts-expect-error a path ending in super names no trait
 	const superPositiveArgs: T.ImplItemPositiveClause.BuildArgs = [strictPath];
@@ -46,25 +46,25 @@ export function aSuperPathFillsNoTypePosition(): void {
 	const superNegativeArgs: T.ImplItemNegativeClause.BuildArgs = [strictPath];
 	void [positiveArgs, superPositiveArgs, negativeArgs, superNegativeArgs];
 	const dynamic = rs.build.dynamicType(typePath);
-	dynamic.$with.trait(typePath);
+	dynamic.$with.elements(typePath);
 	// @ts-expect-error a path ending in super names no trait
-	dynamic.$with.trait(path);
+	dynamic.$with.elements(path);
 	const strictDynamic = rsStrict.build.dynamicType(strictTypePath);
-	strictDynamic.$with.trait(strictTypePath);
+	strictDynamic.$with.elements(strictTypePath);
 	// @ts-expect-error a path ending in super names no trait
-	strictDynamic.$with.trait(strictPath);
+	strictDynamic.$with.elements(strictPath);
 	rs.build.pointerTypeConst(typePath);
 	// @ts-expect-error a path ending in super names no type
 	rs.build.pointerTypeConst(path);
 	rsStrict.build.pointerTypeConst(strictTypePath);
 	// @ts-expect-error a path ending in super names no type
 	rsStrict.build.pointerTypeConst(strictPath);
-	rs.build.abstractType({ trait: typePath });
+	rs.build.abstractType(typePath);
 	// @ts-expect-error a path ending in super names no trait
-	rs.build.abstractType({ trait: path });
-	rs.build.boundedType({ left: typePath, right: 'Y' });
+	rs.build.abstractType(path);
+	rs.build.boundedType(typePath, 'Y');
 	// @ts-expect-error a path ending in super names no type
-	rs.build.boundedType({ left: path, right: 'Y' });
+	rs.build.boundedType(path, 'Y');
 	rs.build.tupleType(typePath);
 	// @ts-expect-error a path ending in super names no type
 	rs.build.tupleType(path);
@@ -147,4 +147,79 @@ export function aReplacedChildOfAParsedPathIsNotParsed(parsed: HeldPath<ReturnTy
 	const moved = parsed.$with.name(other);
 	expectTrue<Equals<ReturnType<typeof moved.name>, T.Identifier.Bound>>();
 	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: moved });
+}
+
+export function aPathGivenAsAConfigFitsWhereItsNodeDoes(): void {
+	const ir = rs.build;
+	const { QualifiedIdentifier: $type, Super } = rs.kinds;
+	const path = ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'y' }, name: 'Z' });
+	ir.fieldDeclaration({ name: 'a', type: path });
+	const steps = ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: 'x', name: 'y' }), name: 'Z' });
+	ir.fieldDeclaration({ name: 'a', type: steps });
+	expectTrue<Equals<ReturnType<ReturnType<typeof path.qualifier>['name']>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<ReturnType<typeof path.qualifier>['qualifier']>, T.Identifier.Bound>>();
+	const deep = ir.qualifiedIdentifier({ qualifier: { $type, qualifier: { $type, qualifier: 'super', name: 'x' }, name: 'y' }, name: 'Z' });
+	ir.fieldDeclaration({ name: 'a', type: deep });
+	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.qualifier>['qualifier']>['qualifier']>, typeof Super>>();
+	const ending = ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'y' }, name: 'super' });
+	// @ts-expect-error a path ending in super names no type
+	ir.fieldDeclaration({ name: 'a', type: ending });
+	const wide: T.QualifiedIdentifier.Bound[] = [path, deep, ending];
+	void wide;
+}
+
+export function aConfigOfThePathsOwnKindReadsAsThePathItBuilds(): void {
+	const ir = rs.build;
+	const { QualifiedIdentifier: $type } = rs.kinds;
+	const own = ir.qualifiedIdentifier({ $type, qualifier: 'x', name: 'Y' });
+	expectTrue<Equals<ReturnType<typeof own.name>, T.Identifier.Bound>>();
+	ir.fieldDeclaration({ name: 'a', type: own });
+	// @ts-expect-error a path ending in super names no type
+	ir.fieldDeclaration({ name: 'a', type: ir.qualifiedIdentifier({ $type, qualifier: 'x', name: 'super' }) });
+	const generic = ir.qualifiedIdentifier({ qualifier: { $type: rs.kinds.BracketedType, type: 'T' }, name: 'Y' });
+	expectTrue<Equals<ReturnType<typeof generic.qualifier>, T.BracketedType.Bound>>();
+}
+
+export function anInputWhoseNodesFitBuildsItsKind(
+	config: { readonly qualifier?: string | T.BracketedType.Bound | T.GenericType.Bound; readonly name: string },
+	strictConfig: T.QualifiedIdentifier.Config,
+	wide: T.QualifiedIdentifier.LooseConfig
+): void {
+	const path = rs.build.qualifiedIdentifier(config);
+	expectTrue<Equals<undefined extends ReturnType<typeof path.qualifier> ? true : false, true>>();
+	const built: T.QualifiedIdentifier.Bound[] = [path, rsStrict.build.qualifiedIdentifier(strictConfig), rs.build.qualifiedIdentifier(wide)];
+	void built;
+}
+
+export function aPathBuiltAStepAtATimeStaysAPath(): void {
+	const { qualifiedIdentifier: path, useDeclaration } = rs.build;
+	const name = 'y';
+	const four = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: 'x', name }), name }), name }), name });
+	const eight = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: four, name }), name }), name }), name });
+	const twelve = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: eight, name }), name }), name }), name });
+	const sixteen = path({ qualifier: path({ qualifier: path({ qualifier: path({ qualifier: twelve, name }), name }), name }), name });
+	useDeclaration({ argument: sixteen });
+	const bound: T.QualifiedIdentifier.Bound = sixteen;
+	void bound;
+}
+
+export function aStrictPathReadsTheNodesItIsGiven(): void {
+	const ir = rsStrict.build;
+	const { QualifiedIdentifier: $type } = rsStrict.kinds;
+	const [x, y] = [ir.identifier('x'), ir.identifier('Y')];
+	const deep = ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ name: x }), name: x }), name: y });
+	ir.fieldDeclaration({ name: ir.identifier('a'), type: deep });
+	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.qualifier>['qualifier']>['qualifier']>, undefined>>();
+	expectTrue<Equals<ReturnType<typeof deep.name>, T.Identifier.Bound>>();
+	// @ts-expect-error the strict surface takes a node, not a config
+	ir.qualifiedIdentifier({ qualifier: { $type, name: x }, name: y });
+	// @ts-expect-error the strict surface takes a config of slots, with no tag
+	ir.qualifiedIdentifier({ $type, name: y });
+}
+
+export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
+	rs.build.useDeclaration({ argument: rs.build.qualifiedIdentifier({ qualifier: unchecked, name: 'Y' }) });
+	rs.build.fieldDeclaration({ name: 'a', type: rs.build.qualifiedIdentifier({ qualifier: 'x', name: unchecked }) });
+	rsStrict.build.useDeclaration({ argument: rsStrict.build.qualifiedIdentifier({ qualifier: unchecked, name: rsStrict.build.identifier('Y') }) });
+	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: unchecked }) });
 }

@@ -110,6 +110,7 @@ export interface SlotShape {
 	readonly required: boolean;
 	readonly multiple: boolean;
 	readonly nonEmpty: boolean;
+	readonly minimum?: 0 | 1 | 2;
 	readonly storageInfo?: StorageKind;
 	readonly registered?: boolean;
 	readonly valueSource?: boolean;
@@ -199,6 +200,7 @@ export interface ListShape extends NodeShape {
 	readonly nonEmpty: boolean;
 	readonly leadingDelimiter: ListDelimiter;
 	readonly trailingDelimiter: ListDelimiter;
+	readonly singleElementNeedsLeading?: boolean;
 	readonly singleElementNeedsTrailing?: boolean;
 	readonly singleElementNoTrailingKinds?: readonly string[];
 	readonly defaultDelimiter: string;
@@ -286,7 +288,7 @@ export const TERMINAL_VALUE_KEYS = keysOf<TerminalValueShape>()({
 
 export const SLOT_KEYS = keysOf<SlotShape>()({
 	required: ['name', 'propertyName', 'required', 'multiple', 'nonEmpty', 'values'],
-	optional: ['storageInfo', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
+	optional: ['minimum', 'storageInfo', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
 });
 
 export const NODE_KEYS = keysOf<NodeShape>()({
@@ -338,7 +340,7 @@ export const SUPERTYPE_KEYS = keysOf<SupertypeShape>()({ required: [...NODE_KEYS
 
 export const LIST_KEYS = keysOf<ListShape>()({
 	required: [...NODE_KEYS.required, 'slots', 'nonEmpty', 'leadingDelimiter', 'trailingDelimiter', 'defaultDelimiter', 'elementKinds'],
-	optional: [...NODE_KEYS.optional, 'singleElementNeedsTrailing', 'singleElementNoTrailingKinds', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
+	optional: [...NODE_KEYS.optional, 'singleElementNeedsLeading', 'singleElementNeedsTrailing', 'singleElementNoTrailingKinds', 'separator', 'separatorCandidateKindNames', 'resolvedSeparatorArm', 'elementSeats', 'templateLayout', 'flagTokens', 'slotDefaults']
 });
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({

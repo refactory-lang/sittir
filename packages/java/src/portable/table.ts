@@ -40,6 +40,7 @@ export const build: PortableBuildTable = {
 		dimensions: 'spread',
 		doStatement: 'config',
 		elementValueArrayInitializer: 'forwarded',
+		elementValuePair: 'config',
 		elementValues: 'elements',
 		enhancedForStatement: 'config',
 		enumConstant: 'config',
@@ -137,6 +138,81 @@ export const build: PortableBuildTable = {
 		yieldStatement: 'direct'
 	},
 	paths: {
+		'argument.named': {
+			root: true,
+			arms: [
+				{
+					kind: 238,
+					builder: 'elementValuePair',
+					slots: [
+						{
+							name: 'parameter',
+							steps: [
+								{
+									key: 'parameter'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [238, 'parameter'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 89,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [238, 'value'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 90,
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['parameter', 'value']
+						}
+					]
+				}
+			]
+		},
 		attribute: {
 			root: true,
 			arms: [
@@ -145,19 +221,21 @@ export const build: PortableBuildTable = {
 					builder: 'markerAnnotation',
 					slots: [
 						{
-							name: 'name',
+							name: 'path',
 							steps: [
 								{
-									key: 'name'
+									key: 'path'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [235, 'name'],
+									at: [235, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 88,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -167,11 +245,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['arguments'],
-							required: ['name']
+							required: ['path']
 						}
 					]
 				},
@@ -180,19 +258,21 @@ export const build: PortableBuildTable = {
 					builder: 'annotation',
 					slots: [
 						{
-							name: 'name',
+							name: 'path',
 							steps: [
 								{
-									key: 'name'
+									key: 'path'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [236, 'name'],
+									at: [236, 'path'],
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 86,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -209,6 +289,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
+							list: true,
 							seats: [
 								{
 									at: [236, 'arguments'],
@@ -219,10 +300,11 @@ export const build: PortableBuildTable = {
 									kinds: [
 										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
 										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 238, 307, 308, 327, 330, 331, 334, 335
+										199, 235, 236, 238, 240, 307, 308, 327, 330, 331, 334, 335
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 87,
 									tokens: {
 										this: 115
 									},
@@ -235,40 +317,6 @@ export const build: PortableBuildTable = {
 											builder: 'annotationArgumentList',
 											key: 'contents',
 											optional: true
-										}
-									],
-									many: true
-								},
-								{
-									at: [312, 'items'],
-									kinds: [
-										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
-										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
-										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
-									],
-									leaf: 'identifier',
-									texts: [1],
-									tokens: {
-										this: 115
-									},
-									pattern: {
-										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'annotationArgumentList',
-											key: 'contents',
-											optional: true
-										},
-										{
-											builder: 'elementValueArrayInitializer',
-											key: 'elementValues',
-											optional: true
-										},
-										{
-											builder: 'elementValues',
-											key: 'items'
 										}
 									],
 									many: true
@@ -280,11 +328,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'name']
+							required: ['arguments', 'path']
 						}
 					]
 				}
@@ -305,13 +353,14 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [262, 'types'],
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 25,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -332,7 +381,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -399,6 +448,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -420,7 +470,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -445,7 +495,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [201, 'switchLabels'],
@@ -498,6 +548,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -521,6 +572,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -542,7 +594,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -592,7 +644,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -601,7 +653,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['group']
+			modifiers: ['group']
 		},
 		'clause.extends': {
 			root: true,
@@ -624,6 +676,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 24,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -643,7 +696,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -669,7 +722,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [281, 'typeList'],
@@ -680,6 +733,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -706,7 +760,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -738,6 +792,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 27,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -747,7 +802,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -765,7 +820,7 @@ export const build: PortableBuildTable = {
 					builder: 'blockComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -803,7 +858,7 @@ export const build: PortableBuildTable = {
 					builder: 'blockComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -841,7 +896,7 @@ export const build: PortableBuildTable = {
 					builder: 'lineComment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -909,6 +964,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -934,7 +990,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -946,7 +1002,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -993,6 +1049,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1018,7 +1075,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1044,7 +1101,7 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1091,6 +1148,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 15,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1116,7 +1174,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1142,7 +1200,7 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1190,6 +1248,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 13,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -1215,7 +1274,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['parameters', 'throws', 'typeParameters'],
@@ -1286,6 +1345,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -1301,7 +1361,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1340,6 +1400,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1381,7 +1442,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1456,6 +1517,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -1471,7 +1533,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1510,6 +1572,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1565,7 +1628,7 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1640,6 +1703,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -1655,7 +1719,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1694,6 +1758,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1749,7 +1814,7 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1824,6 +1889,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 12,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -1839,7 +1905,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -1878,6 +1944,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -1933,7 +2000,7 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1981,6 +2048,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -2013,6 +2081,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									tokens: {
 										this: 115
 									},
@@ -2068,7 +2137,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -2100,6 +2169,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2125,7 +2195,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2137,7 +2207,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2181,7 +2251,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.private': {
 			root: true,
@@ -2205,6 +2275,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2230,7 +2301,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2256,7 +2327,7 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2300,7 +2371,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.protected': {
 			root: true,
@@ -2324,6 +2395,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2349,7 +2421,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2375,7 +2447,7 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2419,7 +2491,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.field.public': {
 			root: true,
@@ -2443,6 +2515,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 14,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2468,7 +2541,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2494,7 +2567,7 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -2538,7 +2611,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['transient', 'abstract', 'static', 'readonly', 'volatile']
+			modifiers: ['transient', 'abstract', 'static', 'readonly', 'volatile']
 		},
 		'declaration.member.method': {
 			root: true,
@@ -2607,6 +2680,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2640,6 +2714,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -2655,7 +2730,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2724,6 +2799,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2766,8 +2842,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -2780,7 +2856,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -2793,7 +2903,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.private': {
 			root: true,
@@ -2862,6 +2972,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -2895,6 +3006,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -2910,7 +3022,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -2979,6 +3091,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3035,8 +3148,8 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3049,7 +3162,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3062,7 +3209,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.protected': {
 			root: true,
@@ -3131,6 +3278,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3164,6 +3312,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -3179,7 +3328,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3248,6 +3397,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3304,8 +3454,8 @@ export const build: PortableBuildTable = {
 							kind: 139
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3318,7 +3468,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3331,7 +3515,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.public': {
 			root: true,
@@ -3400,6 +3584,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3433,6 +3618,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -3448,7 +3634,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3517,6 +3703,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3573,8 +3760,8 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3587,7 +3774,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3600,7 +3821,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['default', 'static', 'strictfp', 'synchronized', 'final', 'readonly']
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.method.signature': {
 			root: true,
@@ -3670,6 +3891,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3703,6 +3925,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -3718,7 +3941,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -3787,6 +4010,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3813,8 +4037,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -3827,7 +4051,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -3840,7 +4098,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
 		},
 		'declaration.member.method.signature.abstract': {
 			root: true,
@@ -3910,6 +4168,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 9,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -3943,6 +4202,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 10,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -3958,7 +4218,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -4027,6 +4287,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 11,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4067,8 +4328,8 @@ export const build: PortableBuildTable = {
 							kind: 141
 						}
 					],
-					flags: {
-						static: {
+					modifiers: {
+						final: {
 							presets: [
 								{
 									steps: [
@@ -4081,7 +4342,41 @@ export const build: PortableBuildTable = {
 											key: 'elements'
 										}
 									],
-									kind: 88
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
 								}
 							]
 						}
@@ -4094,7 +4389,1270 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['static', 'readonly', 'default', 'strictfp', 'synchronized', 'final']
+			modifiers: ['readonly', 'default', 'strictfp', 'synchronized', 'final']
+		},
+		'declaration.member.method.static': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.private': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 140
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.protected': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 139
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
+		},
+		'declaration.member.method.static.public': {
+			root: true,
+			arms: [
+				{
+					kind: 304,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [260, 'typeParameters'],
+									kinds: [261],
+									within: [
+										{
+											builder: 'typeParameters',
+											key: 'typeParameters'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'annotations',
+							steps: [
+								{
+									key: 'annotations',
+									optional: true
+								}
+							],
+							multiple: true,
+							seats: [
+								{
+									at: [304, 'annotations'],
+									kinds: [235, 236],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'returnType'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103,
+										void: 110
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [304, 'parameters'],
+									kinds: [298, 329]
+								},
+								{
+									at: [328, 'receiverParameter'],
+									kinds: [300],
+									within: [
+										{
+											builder: 'formalParametersReceiver',
+											key: 'receiverParameter'
+										}
+									]
+								}
+							]
+						},
+						{
+							name: 'dimensions',
+							steps: [
+								{
+									key: 'dimensions',
+									optional: true
+								}
+							],
+							multiple: false,
+							emptyContainer: true,
+							list: false,
+							seats: [
+								{
+									at: [304, 'dimensions'],
+									kinds: []
+								},
+								{
+									at: [198, 'annotations'],
+									kinds: [235, 236],
+									within: [
+										{
+											builder: 'dimensions',
+											key: 'annotations',
+											optional: true
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'throws',
+							steps: [
+								{
+									key: 'throws',
+									stored: '_throws',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'throws'],
+									kinds: []
+								},
+								{
+									at: [302, 'types'],
+									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 11,
+									tokens: {
+										boolean: 109,
+										byte: 102,
+										char: 106,
+										double: 108,
+										float: 107,
+										int: 104,
+										long: 105,
+										short: 103
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'throws',
+											key: 'types'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [304, 'body'],
+									kinds: [211]
+								}
+							]
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 138
+						},
+						{
+							steps: [
+								{
+									key: 'modifiers',
+									builder: 'modifiers',
+									optional: true
+								},
+								{
+									key: 'elements'
+								}
+							],
+							kind: 88
+						}
+					],
+					modifiers: {
+						final: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 119
+								}
+							]
+						},
+						synchronized: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 77
+								}
+							]
+						},
+						strictfp: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'modifiers',
+											builder: 'modifiers',
+											optional: true
+										},
+										{
+											key: 'elements'
+										}
+									],
+									kind: 142
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters', 'returnType']
+						}
+					]
+				}
+			],
+			modifiers: ['default', 'strictfp', 'synchronized', 'final', 'readonly']
 		},
 		'declaration.member.static_block': {
 			root: true,
@@ -4121,7 +5679,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -4170,6 +5728,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 23,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -4207,7 +5766,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						reflective: {
 							presets: [
 								{
@@ -4231,7 +5790,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['reflective']
+			modifiers: ['reflective']
 		},
 		'declaration.parameter': {
 			root: true,
@@ -4271,6 +5830,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 16,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4303,6 +5863,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 67],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 17,
 									tokens: {
 										_: 67
 									},
@@ -4345,7 +5906,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -4354,7 +5915,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.parameter.receiver': {
 			root: true,
@@ -4394,6 +5955,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 19,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4426,6 +5988,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 20,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -4436,7 +5999,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -4445,7 +6008,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.parameter.variadic': {
 			root: true,
@@ -4484,6 +6047,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 18,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4535,7 +6099,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -4544,7 +6108,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['readonly']
+			modifiers: ['readonly']
 		},
 		'declaration.type.class': {
 			root: true,
@@ -4568,6 +6132,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 2,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -4642,6 +6207,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4690,6 +6256,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4750,7 +6317,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						abstract: {
 							presets: [
 								{
@@ -4811,6 +6378,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 4,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -4892,6 +6460,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -4952,32 +6521,16 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['extends', 'permits'],
 							required: ['body', 'name', 'parameters']
 						}
-					],
-					holders: [
-						[159, 'toplevelStatements'],
-						[201, 'statements'],
-						[211, 'statements'],
-						[213, 'statement'],
-						[215, 'body'],
-						[230, 'consequence'],
-						[230, 'alternative'],
-						[231, 'body'],
-						[232, 'body'],
-						[233, 'body'],
-						[256, 'classBodyDeclarations'],
-						[267, 'classBodyDeclarations'],
-						[271, 'statements'],
-						[282, 'elements']
 					]
 				}
 			],
-			flags: ['nonSealed', 'sealed', 'strictfp', 'abstract', 'final']
+			modifiers: ['nonSealed', 'sealed', 'strictfp', 'abstract', 'final']
 		},
 		'declaration.type.enum': {
 			root: true,
@@ -5017,6 +6570,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5044,6 +6598,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5089,7 +6644,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5098,7 +6653,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.enum.private': {
 			root: true,
@@ -5137,6 +6692,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5164,6 +6720,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5223,7 +6780,7 @@ export const build: PortableBuildTable = {
 							kind: 140
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5232,7 +6789,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.enum.public': {
 			root: true,
@@ -5271,6 +6828,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 6,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5298,6 +6856,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5357,7 +6916,7 @@ export const build: PortableBuildTable = {
 							kind: 138
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5366,7 +6925,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type.interface': {
 			root: true,
@@ -5406,6 +6965,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 5,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5479,6 +7039,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 3,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5539,7 +7100,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5548,7 +7109,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['nonSealed', 'sealed', 'strictfp']
+			modifiers: ['nonSealed', 'sealed', 'strictfp']
 		},
 		'declaration.type_parameter': {
 			root: true,
@@ -5588,6 +7149,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 22,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5615,7 +7177,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5624,7 +7186,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.variable': {
 			root: false,
@@ -5648,6 +7210,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 76,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5680,6 +7243,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5689,7 +7253,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['declarators', 'modifiers'],
@@ -5736,6 +7300,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5761,7 +7326,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -5773,7 +7338,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['name'],
@@ -5819,6 +7384,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 76,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5851,6 +7417,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 77,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -5871,7 +7438,7 @@ export const build: PortableBuildTable = {
 							presence: true
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['declarators', 'modifiers'],
@@ -5917,6 +7484,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 21,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -5942,7 +7510,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -5968,7 +7536,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['name'],
@@ -6014,6 +7582,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6069,6 +7638,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6084,7 +7654,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6116,6 +7686,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6142,6 +7713,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6166,7 +7738,7 @@ export const build: PortableBuildTable = {
 							kind: 21
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6198,6 +7770,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6224,6 +7797,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6248,7 +7822,7 @@ export const build: PortableBuildTable = {
 							kind: 25
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6280,6 +7854,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6306,6 +7881,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6330,7 +7906,7 @@ export const build: PortableBuildTable = {
 							kind: 26
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6362,6 +7938,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6388,6 +7965,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6412,7 +7990,7 @@ export const build: PortableBuildTable = {
 							kind: 27
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6444,6 +8022,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6470,6 +8049,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6494,7 +8074,7 @@ export const build: PortableBuildTable = {
 							kind: 24
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6526,6 +8106,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6552,6 +8133,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6576,7 +8158,7 @@ export const build: PortableBuildTable = {
 							kind: 28
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6608,6 +8190,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6634,6 +8217,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6658,7 +8242,7 @@ export const build: PortableBuildTable = {
 							kind: 23
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6690,6 +8274,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6716,6 +8301,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6740,7 +8326,7 @@ export const build: PortableBuildTable = {
 							kind: 29
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6772,6 +8358,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6798,6 +8385,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6822,7 +8410,7 @@ export const build: PortableBuildTable = {
 							kind: 30
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6854,6 +8442,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6880,6 +8469,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6904,7 +8494,7 @@ export const build: PortableBuildTable = {
 							kind: 31
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6936,6 +8526,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 191],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -6962,6 +8553,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 74,
 									tokens: {
 										this: 115
 									},
@@ -6986,7 +8578,7 @@ export const build: PortableBuildTable = {
 							kind: 22
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7026,6 +8618,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7058,6 +8651,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7082,7 +8676,7 @@ export const build: PortableBuildTable = {
 							kind: 40
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7118,6 +8712,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7150,6 +8745,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7174,7 +8770,7 @@ export const build: PortableBuildTable = {
 							kind: 43
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7210,6 +8806,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7242,6 +8839,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7266,7 +8864,7 @@ export const build: PortableBuildTable = {
 							kind: 46
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7302,6 +8900,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7334,6 +8933,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7358,7 +8958,7 @@ export const build: PortableBuildTable = {
 							kind: 42
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7394,6 +8994,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7426,6 +9027,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7450,7 +9052,7 @@ export const build: PortableBuildTable = {
 							kind: 41
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7486,6 +9088,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7518,6 +9121,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7542,7 +9146,7 @@ export const build: PortableBuildTable = {
 							kind: 18
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7578,6 +9182,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7610,6 +9215,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7634,7 +9240,7 @@ export const build: PortableBuildTable = {
 							kind: 44
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7670,6 +9276,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7702,6 +9309,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7726,7 +9334,7 @@ export const build: PortableBuildTable = {
 							kind: 45
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7762,6 +9370,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7794,6 +9403,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7818,7 +9428,7 @@ export const build: PortableBuildTable = {
 							kind: 36
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7854,6 +9464,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7886,6 +9497,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -7910,7 +9522,7 @@ export const build: PortableBuildTable = {
 							kind: 32
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7946,6 +9558,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -7978,6 +9591,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8002,7 +9616,7 @@ export const build: PortableBuildTable = {
 							kind: 34
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8038,6 +9652,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8070,6 +9685,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8094,7 +9710,7 @@ export const build: PortableBuildTable = {
 							kind: 33
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8130,6 +9746,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8162,6 +9779,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8186,7 +9804,7 @@ export const build: PortableBuildTable = {
 							kind: 35
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8222,6 +9840,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8254,6 +9873,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8278,7 +9898,7 @@ export const build: PortableBuildTable = {
 							kind: 37
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8314,6 +9934,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8346,6 +9967,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8370,7 +9992,7 @@ export const build: PortableBuildTable = {
 							kind: 38
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8406,6 +10028,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8438,6 +10061,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8462,7 +10086,7 @@ export const build: PortableBuildTable = {
 							kind: 39
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8498,6 +10122,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 62,
 									tokens: {
 										this: 115
 									},
@@ -8526,6 +10151,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 205, 206, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 63,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -8545,7 +10171,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8580,6 +10206,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8611,6 +10238,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8635,7 +10263,7 @@ export const build: PortableBuildTable = {
 							kind: 47
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8670,6 +10298,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8701,6 +10330,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8725,7 +10355,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8760,6 +10390,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 68,
 									tokens: {
 										this: 115
 									},
@@ -8791,6 +10422,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 69,
 									tokens: {
 										this: 115
 									},
@@ -8815,7 +10447,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8833,7 +10465,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -8847,6 +10479,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 41,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -8877,6 +10510,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									tokens: {
 										this: 115
 									},
@@ -8900,11 +10534,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -8934,7 +10568,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['annotations', 'arguments', 'classBody', 'type', 'typeArguments'],
@@ -9014,6 +10648,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -9070,6 +10705,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 64,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -9110,6 +10746,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									tokens: {
 										this: 115
 									},
@@ -9165,7 +10802,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['content'],
@@ -9184,7 +10821,7 @@ export const build: PortableBuildTable = {
 					builder: 'methodInvocation',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
 									key: 'content'
@@ -9222,6 +10859,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 8,
 									tokens: {
 										this: 115
 									},
@@ -9273,6 +10911,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -9297,15 +10936,15 @@ export const build: PortableBuildTable = {
 									many: true
 								}
 							],
-							requires: [['function']]
+							requires: [['callee']]
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					]
 				}
@@ -9335,6 +10974,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 67,
 									tokens: {
 										this: 115
 									},
@@ -9365,7 +11005,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9397,6 +11037,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 60,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -9433,6 +11074,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 61,
 									tokens: {
 										this: 115
 									},
@@ -9464,7 +11106,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -9500,6 +11142,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 66,
 									tokens: {
 										this: 115
 									},
@@ -9522,10 +11165,10 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: ['annotations', 'content', 'type'],
+							absent: ['annotations', 'content', 'elements', 'type'],
 							required: []
 						}
 					],
@@ -9533,6 +11176,66 @@ export const build: PortableBuildTable = {
 						[285, 'value'],
 						[310, 'value'],
 						[316, 'items']
+					]
+				},
+				{
+					kind: 240,
+					builder: 'elementValueArrayInitializer',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'elementValues',
+									stored: '_element_values',
+									builder: 'elementValues',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [312, 'items'],
+									kinds: [
+										1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164,
+										165, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194,
+										199, 235, 236, 240, 307, 308, 327, 330, 331, 334, 335
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 91,
+									tokens: {
+										this: 115
+									},
+									pattern: {
+										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: ['annotations', 'content', 'type', 'variableInitializers'],
+							required: []
+						}
+					],
+					holders: [
+						[237, 'contents'],
+						[238, 'value'],
+						[278, 'value'],
+						[312, 'items']
 					]
 				},
 				{
@@ -9571,6 +11274,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 291, 292, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 65,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -9605,10 +11309,10 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: ['variableInitializers'],
+							absent: ['elements', 'variableInitializers'],
 							required: ['content', 'type']
 						}
 					],
@@ -9688,6 +11392,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 57,
 									tokens: {
 										this: 115
 									},
@@ -9720,6 +11425,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 58,
 									tokens: {
 										this: 115
 									},
@@ -9752,6 +11458,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 59,
 									tokens: {
 										this: 115
 									},
@@ -9767,7 +11474,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9803,6 +11510,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 80,
 									tokens: {
 										this: 115
 									},
@@ -9818,7 +11526,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9826,8 +11534,7 @@ export const build: PortableBuildTable = {
 						}
 					]
 				}
-			],
-			flags: ['debug']
+			]
 		},
 		'expression.lambda': {
 			root: true,
@@ -9844,13 +11551,14 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [177, 'parameters'],
 									kinds: [1, 298, 329],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 54,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -9871,6 +11579,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 55,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -9904,6 +11613,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 56,
 									tokens: {
 										this: 115
 									},
@@ -9919,7 +11629,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9951,6 +11661,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 47,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -9960,7 +11671,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							spelled: 'property',
@@ -9996,6 +11707,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 48,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -10005,7 +11717,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							spelled: 'property',
@@ -10086,6 +11798,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 43,
 									tokens: {
 										super: 116,
 										this: 115
@@ -10115,6 +11828,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 44,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -10124,7 +11838,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10159,6 +11873,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 45,
 									tokens: {
 										super: 116,
 										this: 115
@@ -10188,6 +11903,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 46,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -10197,7 +11913,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10234,6 +11950,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 49,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -10277,6 +11994,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -10303,20 +12021,21 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'name',
+							name: 'method',
 							steps: [
 								{
-									key: 'name'
+									key: 'method'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [194, 'name'],
+									at: [194, 'method'],
 									kinds: [1, 57],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 50,
 									tokens: {
 										new: 57
 									},
@@ -10329,11 +12048,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'object']
+							required: ['method', 'object']
 						}
 					]
 				}
@@ -10365,6 +12084,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 53,
 									tokens: {
 										this: 115
 									},
@@ -10380,7 +12100,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10414,6 +12134,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 51,
 									tokens: {
 										this: 115
 									},
@@ -10446,6 +12167,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 52,
 									tokens: {
 										this: 115
 									},
@@ -10461,7 +12183,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10500,6 +12222,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										this: 115
 									},
@@ -10524,7 +12247,7 @@ export const build: PortableBuildTable = {
 							kind: 56
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10559,6 +12282,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										this: 115
 									},
@@ -10583,7 +12307,7 @@ export const build: PortableBuildTable = {
 							kind: 41
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10618,6 +12342,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										this: 115
 									},
@@ -10642,7 +12367,7 @@ export const build: PortableBuildTable = {
 							kind: 55
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10677,6 +12402,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 70,
 									tokens: {
 										this: 115
 									},
@@ -10701,7 +12427,7 @@ export const build: PortableBuildTable = {
 							kind: 40
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10714,7 +12440,7 @@ export const build: PortableBuildTable = {
 		'expression.update': {
 			root: false,
 			arms: [],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		'expression.update.decrement': {
 			root: true,
@@ -10741,6 +12467,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										this: 115
 									},
@@ -10765,10 +12492,10 @@ export const build: PortableBuildTable = {
 							kind: 150
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: true
 						},
 						{
@@ -10799,6 +12526,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										this: 115
 									},
@@ -10823,10 +12551,10 @@ export const build: PortableBuildTable = {
 							kind: 150
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: false
 						},
 						{
@@ -10836,7 +12564,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		'expression.update.increment': {
 			root: true,
@@ -10863,6 +12591,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 71,
 									tokens: {
 										this: 115
 									},
@@ -10887,10 +12616,10 @@ export const build: PortableBuildTable = {
 							kind: 149
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: true
 						},
 						{
@@ -10921,6 +12650,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 72,
 									tokens: {
 										this: 115
 									},
@@ -10945,10 +12675,10 @@ export const build: PortableBuildTable = {
 							kind: 149
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							flag: 'prefix',
+							modifier: 'prefix',
 							set: false
 						},
 						{
@@ -10958,7 +12688,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['prefix']
+			modifiers: ['prefix']
 		},
 		file: {
 			root: true,
@@ -10997,6 +12727,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -11020,6 +12751,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -11041,7 +12773,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11054,7 +12786,7 @@ export const build: PortableBuildTable = {
 					builder: 'identifier',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11085,6 +12817,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 82,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -11107,6 +12840,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 83,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -11116,7 +12850,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['annotations', 'qualifier'],
@@ -11124,8 +12858,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[235, 'name'],
-						[236, 'name'],
+						[235, 'path'],
+						[236, 'path'],
 						[242, 'name'],
 						[245, 'module'],
 						[247, 'package'],
@@ -11162,6 +12896,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 291, 292],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 84,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -11201,6 +12936,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 85,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -11210,7 +12946,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['scope'],
@@ -11261,7 +12997,7 @@ export const build: PortableBuildTable = {
 					kind: 115,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11273,7 +13009,7 @@ export const build: PortableBuildTable = {
 					kind: 116,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11286,7 +13022,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11299,7 +13035,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11334,7 +13070,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11343,7 +13079,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['byte']
+			modifiers: ['byte']
 		},
 		'literal.class': {
 			root: true,
@@ -11367,6 +13103,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 81,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -11387,7 +13124,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11405,7 +13142,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -11419,7 +13156,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -11434,7 +13171,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -11449,7 +13186,7 @@ export const build: PortableBuildTable = {
 					numeric: [],
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11463,7 +13200,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm3Arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['$value'],
@@ -11476,7 +13213,7 @@ export const build: PortableBuildTable = {
 					builder: 'hexFloatingPointLiteralArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['$value'],
@@ -11489,7 +13226,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm4.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11502,7 +13239,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalFloatingPointLiteralArm4.arm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11515,7 +13252,7 @@ export const build: PortableBuildTable = {
 					builder: 'hexFloatingPointLiteral.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11538,7 +13275,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11552,7 +13289,7 @@ export const build: PortableBuildTable = {
 					builder: 'decimalIntegerLiteral.arm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11602,7 +13339,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11629,7 +13366,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11680,7 +13417,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -11728,7 +13465,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'string_literal',
@@ -11777,7 +13514,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: 'string_literal',
@@ -11795,7 +13532,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm1',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -11833,7 +13570,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm2',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -11870,7 +13607,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm3',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -11907,7 +13644,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm4',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -11944,7 +13681,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceArm5',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -12021,7 +13758,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12034,7 +13771,7 @@ export const build: PortableBuildTable = {
 					builder: 'stringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12048,7 +13785,7 @@ export const build: PortableBuildTable = {
 					builder: 'multilineStringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12074,7 +13811,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							seats: [
 								{
 									at: [259, 'elements'],
@@ -12101,7 +13838,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12135,7 +13872,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12144,6 +13881,44 @@ export const build: PortableBuildTable = {
 					]
 				}
 			]
+		},
+		'pattern.element.struct.field': {
+			root: true,
+			arms: [
+				{
+					kind: 208,
+					builder: 'recordPatternComponent',
+					slots: [
+						{
+							name: 'content',
+							steps: [
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [208, 'content'],
+									kinds: [67, 322],
+									tokens: {
+										_: 67
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['content']
+						}
+					]
+				}
+			],
+			modifiers: ['byReference', 'mutable']
 		},
 		'pattern.expression.call.construct': {
 			root: true,
@@ -12166,6 +13941,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 292],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 75,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -12203,7 +13979,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12213,44 +13989,6 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.struct.field': {
-			root: true,
-			arms: [
-				{
-					kind: 208,
-					builder: 'recordPatternComponent',
-					slots: [
-						{
-							name: 'content',
-							steps: [
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [208, 'content'],
-									kinds: [67, 322],
-									tokens: {
-										_: 67
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['content']
-						}
-					]
-				}
-			],
-			flags: ['byReference', 'mutable']
-		},
 		'pattern.wildcard': {
 			root: true,
 			arms: [
@@ -12258,7 +13996,7 @@ export const build: PortableBuildTable = {
 					kind: 67,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12288,6 +14026,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 40,
 									tokens: {
 										this: 115
 									},
@@ -12303,7 +14042,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12351,6 +14090,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -12374,6 +14114,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -12395,7 +14136,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12423,6 +14164,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 35,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -12432,7 +14174,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12460,6 +14202,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 36,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -12469,7 +14212,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -12526,6 +14269,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -12549,6 +14293,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -12598,6 +14343,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -12621,6 +14367,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -12642,7 +14389,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12674,6 +14421,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 253, 273],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 26,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -12683,7 +14431,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						static: {
 							presets: [
 								{
@@ -12707,7 +14455,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['static']
+			modifiers: ['static']
 		},
 		'statement.labeled': {
 			root: true,
@@ -12730,6 +14478,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 37,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -12765,6 +14514,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -12788,6 +14538,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -12809,7 +14560,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12846,6 +14597,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									tokens: {
 										this: 115
 									},
@@ -12878,6 +14630,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										this: 115
 									},
@@ -12920,6 +14673,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -12943,6 +14697,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -12978,7 +14733,7 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['content'],
@@ -13012,6 +14767,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 28,
 									tokens: {
 										this: 115
 									},
@@ -13058,6 +14814,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 29,
 									tokens: {
 										this: 115
 									},
@@ -13090,6 +14847,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 30,
 									tokens: {
 										this: 115
 									},
@@ -13132,6 +14890,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -13155,6 +14914,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -13176,7 +14936,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13221,6 +14981,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -13244,6 +15005,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -13282,7 +15044,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13329,6 +15091,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 31,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -13360,6 +15123,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 67],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 32,
 									tokens: {
 										_: 67
 									},
@@ -13417,6 +15181,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 33,
 									tokens: {
 										this: 115
 									},
@@ -13458,6 +15223,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -13481,6 +15247,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -13502,7 +15269,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13564,6 +15331,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 0,
 									tokens: {
 										this: 115
 									},
@@ -13587,6 +15355,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 1,
 									tokens: {
 										this: 115
 									},
@@ -13608,7 +15377,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13634,7 +15403,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -13661,6 +15430,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 189, 324],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 39,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -13743,7 +15513,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13780,6 +15550,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 34,
 									tokens: {
 										this: 115
 									},
@@ -13795,7 +15566,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13853,7 +15624,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13889,6 +15660,7 @@ export const build: PortableBuildTable = {
 									],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 38,
 									tokens: {
 										this: 115
 									},
@@ -13904,7 +15676,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13922,12 +15694,12 @@ export const build: PortableBuildTable = {
 					builder: 'tryStatementFinally',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
 		},
-		'type.array': {
+		'type.expression.collection.list': {
 			root: true,
 			arms: [
 				{
@@ -13949,6 +15721,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 289, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 78,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -13995,7 +15768,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14005,7 +15778,7 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.instantiation': {
 			root: true,
 			arms: [
 				{
@@ -14013,19 +15786,21 @@ export const build: PortableBuildTable = {
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'content',
+							name: 'type',
 							steps: [
 								{
 									key: 'content'
 								}
 							],
 							multiple: false,
+							list: false,
 							seats: [
 								{
 									at: [292, 'content'],
 									kinds: [1, 291],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 79,
 									pattern: {
 										source: '^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$',
 										flags: 'u'
@@ -14053,6 +15828,7 @@ export const build: PortableBuildTable = {
 									kinds: [1, 102, 103, 104, 105, 106, 107, 108, 109, 196, 288, 289, 290, 291, 292, 293, 294, 295],
 									leaf: 'identifier',
 									texts: [1],
+									wordSite: 42,
 									tokens: {
 										boolean: 109,
 										byte: 102,
@@ -14080,11 +15856,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['content', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					]
 				}
@@ -14097,7 +15873,7 @@ export const build: PortableBuildTable = {
 					kind: 109,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14109,7 +15885,7 @@ export const build: PortableBuildTable = {
 					kind: 106,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14121,7 +15897,7 @@ export const build: PortableBuildTable = {
 					kind: 107,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'float'
@@ -14132,7 +15908,7 @@ export const build: PortableBuildTable = {
 					kind: 108,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'double'
@@ -14148,7 +15924,7 @@ export const build: PortableBuildTable = {
 					kind: 107,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14160,7 +15936,7 @@ export const build: PortableBuildTable = {
 					kind: 108,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14172,7 +15948,7 @@ export const build: PortableBuildTable = {
 					kind: 102,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'byte'
@@ -14183,7 +15959,7 @@ export const build: PortableBuildTable = {
 					kind: 103,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'short'
@@ -14194,7 +15970,7 @@ export const build: PortableBuildTable = {
 					kind: 104,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'int'
@@ -14205,7 +15981,7 @@ export const build: PortableBuildTable = {
 					kind: 105,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'long'
@@ -14216,7 +15992,7 @@ export const build: PortableBuildTable = {
 					kind: 106,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							text: 'char'
@@ -14224,7 +16000,7 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int16': {
 			root: true,
@@ -14233,11 +16009,11 @@ export const build: PortableBuildTable = {
 					kind: 103,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int32': {
 			root: true,
@@ -14246,11 +16022,11 @@ export const build: PortableBuildTable = {
 					kind: 104,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int64': {
 			root: true,
@@ -14259,11 +16035,11 @@ export const build: PortableBuildTable = {
 					kind: 105,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.integral.int8': {
 			root: true,
@@ -14272,11 +16048,11 @@ export const build: PortableBuildTable = {
 					kind: 102,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			],
-			flags: ['unsigned']
+			modifiers: ['unsigned']
 		},
 		'type.primitive.void': {
 			root: true,
@@ -14285,7 +16061,7 @@ export const build: PortableBuildTable = {
 					kind: 110,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -14306,7 +16082,9 @@ export const build: PortableBuildTable = {
 		'AnnotatedConstants',
 		'ArrayCreationExpressions',
 		'Assertions',
+		'AttributeArguments',
 		'AttributedTypes',
+		'Attributes',
 		'BlockComments',
 		'BoundClauses',
 		'BoundedQuantification',
@@ -14369,10 +16147,14 @@ export const build: PortableBuildTable = {
 		'Modules',
 		'MultilineStrings',
 		'MultiwayBranch',
+		'NamedArguments',
 		'OpenModules',
 		'PackageClauses',
 		'ParametricPolymorphism',
 		'PostTestLoops',
+		'PrimitiveCharacterTypes',
+		'PrimitiveSizedNumberTypes',
+		'PrimitiveTypes',
 		'ReadonlyMembers',
 		'Records',
 		'ResourceManagement',
@@ -14397,5 +16179,643 @@ export const build: PortableBuildTable = {
 		'VolatileFields',
 		'WildcardImports',
 		'WildcardPatterns'
+	],
+	wordSites: [
+		{
+			site: 'ExpressionStatement.expression',
+			words: 0
+		},
+		{
+			site: 'YieldStatement.expression',
+			words: 0
+		},
+		{
+			site: 'ClassDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'TypeList.types',
+			words: 0
+		},
+		{
+			site: 'RecordDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'InterfaceDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'EnumDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'EnumConstant.name',
+			words: 0
+		},
+		{
+			site: 'ArgumentList.expressions',
+			words: 0
+		},
+		{
+			site: 'MethodDeclaration.returnType',
+			words: 1
+		},
+		{
+			site: 'MethodDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'Throws.types',
+			words: 0
+		},
+		{
+			site: 'ConstructorDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'CompactConstructorDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'FieldDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'ConstantDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'FormalParameter.type',
+			words: 0
+		},
+		{
+			site: 'FormalParameter.name',
+			words: 2
+		},
+		{
+			site: 'SpreadParameter.unannotatedType',
+			words: 0
+		},
+		{
+			site: 'ReceiverParameter.unannotatedType',
+			words: 0
+		},
+		{
+			site: 'ReceiverParameter.identifiers',
+			words: 0
+		},
+		{
+			site: 'LocalVariableDeclaration.type',
+			words: 0
+		},
+		{
+			site: 'TypeParameter.identifier',
+			words: 0
+		},
+		{
+			site: 'ModuleDeclaration.name',
+			words: 0
+		},
+		{
+			site: 'Superclass.type',
+			words: 0
+		},
+		{
+			site: 'TypeBound.types',
+			words: 0
+		},
+		{
+			site: 'ImportDeclaration.argument',
+			words: 0
+		},
+		{
+			site: 'Asterisk.path',
+			words: 0
+		},
+		{
+			site: 'ForStatementArm.inits',
+			words: 0
+		},
+		{
+			site: 'ForStatement.condition',
+			words: 0
+		},
+		{
+			site: 'ForStatement.updates',
+			words: 0
+		},
+		{
+			site: 'EnhancedForStatement.type',
+			words: 0
+		},
+		{
+			site: 'EnhancedForStatement.name',
+			words: 2
+		},
+		{
+			site: 'EnhancedForStatement.value',
+			words: 0
+		},
+		{
+			site: 'ReturnStatement.expression',
+			words: 0
+		},
+		{
+			site: 'BreakStatement.label',
+			words: 0
+		},
+		{
+			site: 'ContinueStatement.label',
+			words: 0
+		},
+		{
+			site: 'LabeledStatement.identifier',
+			words: 0
+		},
+		{
+			site: 'ThrowStatement.expression',
+			words: 0
+		},
+		{
+			site: 'Resource.content',
+			words: 0
+		},
+		{
+			site: 'AssertStatement.content',
+			words: 0
+		},
+		{
+			site: 'MethodInvocation.content',
+			words: 0
+		},
+		{
+			site: 'TypeArguments.elements',
+			words: 0
+		},
+		{
+			site: 'FieldAccess.object',
+			words: 3
+		},
+		{
+			site: 'FieldAccess.property',
+			words: 0
+		},
+		{
+			site: 'MethodInvocationArm.object',
+			words: 3
+		},
+		{
+			site: 'MethodInvocationArm.property',
+			words: 0
+		},
+		{
+			site: 'QualifiedSuper.object',
+			words: 0
+		},
+		{
+			site: 'QualifiedThis.object',
+			words: 0
+		},
+		{
+			site: 'MethodReference.content',
+			words: 3
+		},
+		{
+			site: 'MethodReference.method',
+			words: 4
+		},
+		{
+			site: 'ArrayAccess.array',
+			words: 0
+		},
+		{
+			site: 'ArrayAccess.index',
+			words: 0
+		},
+		{
+			site: 'ParenthesizedExpression.expression',
+			words: 0
+		},
+		{
+			site: 'LambdaExpression.parameters',
+			words: 0
+		},
+		{
+			site: 'InferredParameters.elements',
+			words: 0
+		},
+		{
+			site: 'LambdaExpression.body',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.condition',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.consequence',
+			words: 0
+		},
+		{
+			site: 'TernaryExpression.alternative',
+			words: 0
+		},
+		{
+			site: 'CastExpression.types',
+			words: 0
+		},
+		{
+			site: 'CastExpression.value',
+			words: 0
+		},
+		{
+			site: 'InstanceofExpression.left',
+			words: 0
+		},
+		{
+			site: 'InstanceofExpression.right',
+			words: 0
+		},
+		{
+			site: 'UnqualifiedObjectCreationExpression.type',
+			words: 0
+		},
+		{
+			site: 'ArrayCreationExpression.type',
+			words: 0
+		},
+		{
+			site: 'VariableInitializers.items',
+			words: 0
+		},
+		{
+			site: 'TemplateExpression.templateProcessor',
+			words: 0
+		},
+		{
+			site: 'BinaryExpression.left',
+			words: 0
+		},
+		{
+			site: 'BinaryExpression.right',
+			words: 0
+		},
+		{
+			site: 'UnaryExpression.operand',
+			words: 0
+		},
+		{
+			site: 'UpdateExpressionPrefix.expression',
+			words: 0
+		},
+		{
+			site: 'UpdateExpressionPostfix.expression',
+			words: 0
+		},
+		{
+			site: 'AssignmentExpression.left',
+			words: 0
+		},
+		{
+			site: 'AssignmentExpression.right',
+			words: 0
+		},
+		{
+			site: 'RecordPattern.content',
+			words: 0
+		},
+		{
+			site: 'TypePattern.type',
+			words: 0
+		},
+		{
+			site: 'TypePattern.name',
+			words: 0
+		},
+		{
+			site: 'ArrayType.element',
+			words: 0
+		},
+		{
+			site: 'GenericType.content',
+			words: 0
+		},
+		{
+			site: 'StringInterpolation.expression',
+			words: 0
+		},
+		{
+			site: 'ClassLiteral.content',
+			words: 1
+		},
+		{
+			site: 'ScopedIdentifier.scope',
+			words: 0
+		},
+		{
+			site: 'ScopedIdentifier.name',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifier.qualifier',
+			words: 0
+		},
+		{
+			site: 'ScopedTypeIdentifier.name',
+			words: 0
+		},
+		{
+			site: 'Annotation.path',
+			words: 0
+		},
+		{
+			site: 'AnnotationArgumentList.contents',
+			words: 0
+		},
+		{
+			site: 'MarkerAnnotation.path',
+			words: 0
+		},
+		{
+			site: 'ElementValuePair.parameter',
+			words: 0
+		},
+		{
+			site: 'ElementValuePair.value',
+			words: 0
+		},
+		{
+			site: 'ElementValues.items',
+			words: 0
+		}
+	],
+	slotWords: [
+		{
+			abstract: 'is a reserved word',
+			assert: 'is a reserved word',
+			boolean: 'is a reserved word',
+			break: 'is a reserved word',
+			byte: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			char: 'is a reserved word',
+			class: 'is a reserved word',
+			continue: 'is a reserved word',
+			default: 'is a reserved word',
+			do: 'is a reserved word',
+			double: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extends: 'is a reserved word',
+			final: 'is a reserved word',
+			finally: 'is a reserved word',
+			float: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			implements: 'is a reserved word',
+			import: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			int: 'is a reserved word',
+			interface: 'is a reserved word',
+			long: 'is a reserved word',
+			native: 'is a reserved word',
+			new: 'is a reserved word',
+			package: 'is a reserved word',
+			private: 'is a reserved word',
+			protected: 'is a reserved word',
+			public: 'is a reserved word',
+			return: 'is a reserved word',
+			short: 'is a reserved word',
+			static: 'is a reserved word',
+			strictfp: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			synchronized: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			throws: 'is a reserved word',
+			transient: 'is a reserved word',
+			try: 'is a reserved word',
+			void: 'is a reserved word',
+			volatile: 'is a reserved word',
+			while: 'is a reserved word',
+			true: 'is a reserved word',
+			false: 'is a reserved word',
+			null: 'is a reserved word'
+		},
+		{
+			abstract: 'is a reserved word',
+			assert: 'is a reserved word',
+			boolean: 'is a reserved word',
+			break: 'is a reserved word',
+			byte: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			char: 'is a reserved word',
+			class: 'is a reserved word',
+			continue: 'is a reserved word',
+			default: 'is a reserved word',
+			do: 'is a reserved word',
+			double: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extends: 'is a reserved word',
+			final: 'is a reserved word',
+			finally: 'is a reserved word',
+			float: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			implements: 'is a reserved word',
+			import: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			int: 'is a reserved word',
+			interface: 'is a reserved word',
+			long: 'is a reserved word',
+			native: 'is a reserved word',
+			new: 'is a reserved word',
+			package: 'is a reserved word',
+			private: 'is a reserved word',
+			protected: 'is a reserved word',
+			public: 'is a reserved word',
+			return: 'is a reserved word',
+			short: 'is a reserved word',
+			static: 'is a reserved word',
+			strictfp: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			synchronized: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			throws: 'is a reserved word',
+			transient: 'is a reserved word',
+			try: 'is a reserved word',
+			void: 110,
+			volatile: 'is a reserved word',
+			while: 'is a reserved word',
+			true: 'is a reserved word',
+			false: 'is a reserved word',
+			null: 'is a reserved word'
+		},
+		{
+			abstract: 'is a reserved word',
+			assert: 'is a reserved word',
+			boolean: 'is a reserved word',
+			break: 'is a reserved word',
+			byte: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			char: 'is a reserved word',
+			class: 'is a reserved word',
+			continue: 'is a reserved word',
+			default: 'is a reserved word',
+			do: 'is a reserved word',
+			double: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extends: 'is a reserved word',
+			final: 'is a reserved word',
+			finally: 'is a reserved word',
+			float: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			implements: 'is a reserved word',
+			import: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			int: 'is a reserved word',
+			interface: 'is a reserved word',
+			long: 'is a reserved word',
+			native: 'is a reserved word',
+			new: 'is a reserved word',
+			package: 'is a reserved word',
+			private: 'is a reserved word',
+			protected: 'is a reserved word',
+			public: 'is a reserved word',
+			return: 'is a reserved word',
+			short: 'is a reserved word',
+			static: 'is a reserved word',
+			strictfp: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			synchronized: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			throws: 'is a reserved word',
+			transient: 'is a reserved word',
+			try: 'is a reserved word',
+			void: 'is a reserved word',
+			volatile: 'is a reserved word',
+			while: 'is a reserved word',
+			true: 'is a reserved word',
+			false: 'is a reserved word',
+			null: 'is a reserved word',
+			_: 67
+		},
+		{
+			abstract: 'is a reserved word',
+			assert: 'is a reserved word',
+			boolean: 'is a reserved word',
+			break: 'is a reserved word',
+			byte: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			char: 'is a reserved word',
+			class: 'is a reserved word',
+			continue: 'is a reserved word',
+			default: 'is a reserved word',
+			do: 'is a reserved word',
+			double: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extends: 'is a reserved word',
+			final: 'is a reserved word',
+			finally: 'is a reserved word',
+			float: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			implements: 'is a reserved word',
+			import: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			int: 'is a reserved word',
+			interface: 'is a reserved word',
+			long: 'is a reserved word',
+			native: 'is a reserved word',
+			new: 'is a reserved word',
+			package: 'is a reserved word',
+			private: 'is a reserved word',
+			protected: 'is a reserved word',
+			public: 'is a reserved word',
+			return: 'is a reserved word',
+			short: 'is a reserved word',
+			static: 'is a reserved word',
+			strictfp: 'is a reserved word',
+			super: 116,
+			switch: 'is a reserved word',
+			synchronized: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			throws: 'is a reserved word',
+			transient: 'is a reserved word',
+			try: 'is a reserved word',
+			void: 'is a reserved word',
+			volatile: 'is a reserved word',
+			while: 'is a reserved word',
+			true: 'is a reserved word',
+			false: 'is a reserved word',
+			null: 'is a reserved word'
+		},
+		{
+			abstract: 'is a reserved word',
+			assert: 'is a reserved word',
+			boolean: 'is a reserved word',
+			break: 'is a reserved word',
+			byte: 'is a reserved word',
+			case: 'is a reserved word',
+			catch: 'is a reserved word',
+			char: 'is a reserved word',
+			class: 'is a reserved word',
+			continue: 'is a reserved word',
+			default: 'is a reserved word',
+			do: 'is a reserved word',
+			double: 'is a reserved word',
+			else: 'is a reserved word',
+			enum: 'is a reserved word',
+			extends: 'is a reserved word',
+			final: 'is a reserved word',
+			finally: 'is a reserved word',
+			float: 'is a reserved word',
+			for: 'is a reserved word',
+			if: 'is a reserved word',
+			implements: 'is a reserved word',
+			import: 'is a reserved word',
+			instanceof: 'is a reserved word',
+			int: 'is a reserved word',
+			interface: 'is a reserved word',
+			long: 'is a reserved word',
+			native: 'is a reserved word',
+			new: 57,
+			package: 'is a reserved word',
+			private: 'is a reserved word',
+			protected: 'is a reserved word',
+			public: 'is a reserved word',
+			return: 'is a reserved word',
+			short: 'is a reserved word',
+			static: 'is a reserved word',
+			strictfp: 'is a reserved word',
+			super: 'is a reserved word',
+			switch: 'is a reserved word',
+			synchronized: 'is a reserved word',
+			this: 'is a reserved word',
+			throw: 'is a reserved word',
+			throws: 'is a reserved word',
+			transient: 'is a reserved word',
+			try: 'is a reserved word',
+			void: 'is a reserved word',
+			volatile: 'is a reserved word',
+			while: 'is a reserved word',
+			true: 'is a reserved word',
+			false: 'is a reserved word',
+			null: 'is a reserved word'
+		}
 	]
 };

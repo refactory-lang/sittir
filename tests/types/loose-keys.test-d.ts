@@ -74,8 +74,8 @@ export const pythonKeys = py.build.ifStatement({ condition: 'x', consequence: py
 
 // The two shapes whose keys stay unchecked, each admitted:
 // an untagged config where the place declares several untagged configs (a kind's own and its bare slot's) is checked
-// against the keys of all of them together, so `left`, a where predicate's key, passes in a where clause's config;
-export const uncheckedSeveralConfigs = rs.build.whereClause({ wherePredicates: [], left: 'T' });
+// against the keys of all of them together, so `bounded`, a where predicate's key, passes in a where clause's config;
+export const uncheckedSeveralConfigs = rs.build.whereClause({ wherePredicates: [], bounded: 'T' });
 // a value typed `any` proves nothing;
 declare const anything: any;
 export const uncheckedAny = rs.build.block({ trailingExpression: anything });

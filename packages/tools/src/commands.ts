@@ -610,6 +610,7 @@ export function writeMergedValidationReport(
  * grammars validated, counted per code at fail, error or warning severity, against
  * the committed per-grammar ceilings in `packages/tools/diagnostic-ceilings.json`
  * (a missing file means every ceiling is 0; see `readCodeCeilings`).
+ * A grammar outside the stable ones is judged on its fatal codes only.
  * A count above its ceiling fails the run; a count below a non-zero ceiling
  * prints a reminder to lower it in the same commit, or to remove its entry
  * once the count reaches 0.

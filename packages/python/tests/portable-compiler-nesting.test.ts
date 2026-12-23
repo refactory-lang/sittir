@@ -53,8 +53,8 @@ describe.each(Object.entries(engines))("python reads nest as python's ast nests 
 		expect(statement).toMatchObject({
 			$path: 'statement.resource',
 			resources: [
-				{ $path: 'element.resource', value: { $path: 'expression.call', function: 'open', arguments: ['f'] }, target: 'fh' },
-				{ $path: 'element.resource', value: { $path: 'expression.call', function: 'g', arguments: [] } }
+				{ $path: 'element.resource', value: { $path: 'expression.call', callee: 'open', arguments: ['f'] }, target: 'fh' },
+				{ $path: 'element.resource', value: { $path: 'expression.call', callee: 'g', arguments: [] } }
 			],
 			statements: ['a']
 		});
@@ -95,7 +95,7 @@ describe.each(Object.entries(engines))("python reads nest as python's ast nests 
 						$path: 'pattern.expression.call.construct',
 						type: { $path: 'identifier.qualified', name: 'Point' },
 						arguments: [integer(1)],
-						fields: [{ $path: 'pattern.struct.field', name: 'x', pattern: integer(2) }]
+						fields: [{ $path: 'pattern.element.struct.field', member: 'x', pattern: integer(2) }]
 					}
 				}
 			]

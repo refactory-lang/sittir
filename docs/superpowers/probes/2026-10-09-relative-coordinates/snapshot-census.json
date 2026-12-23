@@ -113,13 +113,6 @@
 			"snapshot": ""
 		},
 		{
-			"entry": "Static items",
-			"line": 2,
-			"class": "whitespace",
-			"live": "static mut __progname: *mut ::c_char;",
-			"snapshot": "static mut __progname: *mut::c_char;"
-		},
-		{
 			"entry": "Inner attributes",
 			"line": 2,
 			"class": "whitespace",
@@ -181,13 +174,6 @@
 			"class": "whitespace",
 			"live": "unsafe impl Trait for dyn (::std::any::Any) + Send { }",
 			"snapshot": "unsafe impl Trait for dyn (::std::any::Any) + Send {}"
-		},
-		{
-			"entry": "Impls with default functions",
-			"line": 2,
-			"class": "whitespace",
-			"live": "  const default fn bar() -> i32 {",
-			"snapshot": "    const default fn bar() -> i32 {"
 		},
 		{
 			"entry": "Trait declarations",
@@ -429,10 +415,10 @@
 		},
 		{
 			"entry": "Macro definition",
-			"line": 1,
+			"line": 2,
 			"class": "whitespace",
-			"live": "macro_rules! say_hello {",
-			"snapshot": "macro_rules! say_hello {() =>(println!(\"Hello!\");)}"
+			"live": "    () => (",
+			"snapshot": "    () =>(println!(\"Hello!\");)"
 		},
 		{
 			"entry": "Tuple struct patterns",
@@ -503,6 +489,13 @@
 			"class": "whitespace",
 			"live": "  default const fn bar() -> i32 {",
 			"snapshot": "    default const fn bar() -> i32 {"
+		},
+		{
+			"entry": "Trait impls of a bounded type parameter",
+			"line": 2,
+			"class": "whitespace",
+			"live": "impl<K: Debug + Ord> Display for OccupiedError<K> {}",
+			"snapshot": ""
 		}
 	],
 	"typescript": [
@@ -682,13 +675,6 @@
 			"snapshot": "foo ! = bar;"
 		},
 		{
-			"entry": "Type assertions",
-			"line": 1,
-			"class": "whitespace",
-			"live": "<A>b;",
-			"snapshot": "<A> b;"
-		},
-		{
 			"entry": "Ternary expression",
 			"line": 1,
 			"class": "whitespace",
@@ -780,13 +766,6 @@
 			"snapshot": "let x: new <T1, T2>(p1, p2) => R;"
 		},
 		{
-			"entry": "Flow Import Types",
-			"line": 1,
-			"class": "whitespace",
-			"live": "import type {UserID, User} from \"./User.js\";",
-			"snapshot": "import type { UserID, User } from \"./User.js\";"
-		},
-		{
 			"entry": "Flow Export Types",
 			"line": 2,
 			"class": "whitespace",
@@ -813,13 +792,6 @@
 			"class": "whitespace",
 			"live": "class A<",
 			"snapshot": "class A<B, C,> {}"
-		},
-		{
-			"entry": "Literal types",
-			"line": 2,
-			"class": "whitespace",
-			"live": "let x: 2 | -3 | +4",
-			"snapshot": "let x: 2 | -3 | + 4"
 		},
 		{
 			"entry": "Mapped types",
@@ -864,13 +836,6 @@
 			"snapshot": "type t = [A | B, C]"
 		},
 		{
-			"entry": "Conditional types",
-			"line": 7,
-			"class": "whitespace",
-			"live": "type T<X> = T extends { x: infer X } ? X : never;",
-			"snapshot": "type T<X> = T extends {"
-		},
-		{
 			"entry": "Template literal types",
 			"line": 4,
 			"class": "whitespace",
@@ -904,6 +869,20 @@
 			"class": "whitespace",
 			"live": "    function makeGreeting(s: string): string;",
 			"snapshot": "  function makeGreeting(s: string): string;"
+		},
+		{
+			"entry": "Type imports with names that are keywords",
+			"line": 1,
+			"class": "whitespace",
+			"live": "import type {UserID, User} from \"./User.js\";",
+			"snapshot": "import type { UserID, User } from \"./User.js\";"
+		},
+		{
+			"entry": "Conditional types without the Flow prefix",
+			"line": 7,
+			"class": "whitespace",
+			"live": "type T<X> = T extends { x: infer X } ? X : never;",
+			"snapshot": "type T<X> = T extends {"
 		}
 	],
 	"python": [
@@ -913,13 +892,6 @@
 			"class": "whitespace",
 			"live": "assert await a(b) == c",
 			"snapshot": ""
-		},
-		{
-			"entry": "Print used as an identifier",
-			"line": 1,
-			"class": "whitespace",
-			"live": "print()",
-			"snapshot": "print ()"
 		},
 		{
 			"entry": "Print used as a parameter",
@@ -1046,13 +1018,6 @@
 			"class": "whitespace",
 			"live": "[(x,y) for x in [1,2,3] for y in [1,2,3] if True]",
 			"snapshot": "[(x, y) for x in [1, 2, 3] for y in [1, 2, 3] if True]"
-		},
-		{
-			"entry": "Matching specific values",
-			"line": 3,
-			"class": "whitespace",
-			"live": "        print(\"Goodbye!\")",
-			"snapshot": "        print (\"Goodbye!\")"
 		},
 		{
 			"entry": "Adding a wild card",

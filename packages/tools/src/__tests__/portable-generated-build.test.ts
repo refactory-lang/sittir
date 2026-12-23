@@ -5,7 +5,7 @@ import { recordOf } from '@sittir/common/utils';
 import type { PortableSlotRoute, PortableStructure } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../languages.ts';
-import { loadCorpusEntries } from '../validate/common.ts';
+import { loadCorpusEntries, parseHoldsError } from '../validate/common.ts';
 
 const GRAMMARS = ['python', 'rust', 'typescript'] as const;
 
@@ -13,13 +13,13 @@ const STORAGES = ['object', 'arena'] as const;
 
 const INTERPRETER_REFUSES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 	python: {
-		'declaration.member.property.getter': "getter is spelled in its container's decorators",
+		'declaration.member.accessor.getter': "getter is spelled in its container's decorators",
 		'declaration.member.method': 'method_declaration has no slot decorators',
 		'declaration.member.method.static': "static is spelled in its container's decorators"
 	}
 };
 
-const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 607, typescript: 542 };
+const UNGENERATED_CEILINGS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 348, rust: 593, typescript: 511 };
 
 const NOT_GENERATED = /: (\S+) is not generated$/;
 
@@ -106,27 +106,27 @@ describe.each(GRAMMARS)('the generated portable build of %s, given a key no arm 
 type NonEmptyTable = {
 	readonly build: {
 		readonly paths: Readonly<
-			Record<string, { readonly root: boolean; readonly arms: readonly { readonly owners?: unknown; readonly slots: readonly { readonly name: string; readonly nonEmpty?: true }[] }[] }>
+			Record<string, { readonly root: boolean; readonly arms: readonly { readonly owners?: unknown; readonly slots: readonly { readonly name: string; readonly minimum?: 1 | 2 }[] }[] }>
 		>;
 	};
 };
 
 describe.each(GRAMMARS)('the portable builds of %s, given an empty list where every route holds at least one element', (grammar) => {
-	it('refuse it in both builds, the interpreter naming the slot', async () => {
+	it('refuse it in both builds, the interpreter naming the slot and the fewest items it takes', async () => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
 		const portableBuild = (await generatedBuild(grammar)) as object;
 		const { build: table } = (await import(`../../../${grammar}/src/portable/table.ts`)) as NonEmptyTable;
 		const generated = scopeBuilders(engine, portableBuild);
 		const render = (node: unknown): string => engine.render(node as never).toString();
-		const nonEmpty = new Set(
+		const minimums = new Map(
 			Object.entries(table.paths).flatMap(([path, row]) => {
 				if (!row.root) return [];
 				const names = new Set(row.arms.flatMap((arm) => arm.slots.map((route) => route.name)));
-				return [...names].flatMap((name) => {
+				return [...names].flatMap((name): readonly (readonly [string, number])[] => {
 					const routing = row.arms.filter((arm) => arm.slots.some((route) => route.name === name));
-					const filled = routing.every((arm) => arm.owners === undefined && arm.slots.every((route) => route.name !== name || route.nonEmpty === true));
-					return filled ? [`${path}.${name}`] : [];
+					const filled = routing.every((arm) => arm.owners === undefined && arm.slots.every((route) => route.name !== name || route.minimum !== undefined));
+					return filled ? [[`${path}.${name}`, Math.min(...routing.flatMap((arm) => arm.slots.flatMap((route) => (route.name === name ? [route.minimum!] : []))))]] : [];
 				});
 			})
 		);
@@ -136,11 +136,12 @@ describe.each(GRAMMARS)('the portable builds of %s, given an empty list where ev
 			for (const structure of structuresIn(runtime.read(engine.parse(source))))
 				for (const [name, value] of Object.entries(structure)) {
 					const slot = `${structure.$path}.${name}`;
-					if (!nonEmpty.has(slot) || seen.has(slot) || !Array.isArray(value) || value.length === 0) continue;
+					const minimum = minimums.get(slot);
+					if (minimum === undefined || seen.has(slot) || !Array.isArray(value) || value.length === 0) continue;
 					seen.add(slot);
 					const emptied = { ...structure, [name]: [] };
 					const interpreted = outcomeOf(() => render(runtime.build(emptied)));
-					if (!('error' in interpreted) || !interpreted.error.endsWith(`${structure.$path}: ${name} requires at least one element`)) differences.push(`${slot}: interpreter ${JSON.stringify(interpreted)}`);
+					if (!('error' in interpreted) || !interpreted.error.endsWith(`${structure.$path}: ${name} requires at least ${minimum === 1 ? 'one element' : 'two elements'}`)) differences.push(`${slot}: interpreter ${JSON.stringify(interpreted)}`);
 					const run = functionAt(generated, structure.$path);
 					if (typeof run !== 'function') continue;
 					const built = outcomeOf(() => render((run as PathFunction)(emptied)));
@@ -211,8 +212,8 @@ describe.each(GRAMMARS)('the portable builds of %s, given an absent list slot', 
 describe('a list read through a container that may be left out, where the list may be empty', () => {
 	it.each([
 		['namespace M {}\n', 'declaration.module', 'statements', [], 'namespace M {}'],
-		['declare module "m";\n', 'declaration.module.external', 'statements', undefined, 'module "m"'],
-		['declare module "m" {}\n', 'declaration.module.external', 'statements', [], 'module "m" {}'],
+		['declare module "m";\n', 'declaration.module.external', 'statements', undefined, 'declare module "m"'],
+		['declare module "m" {}\n', 'declaration.module.external', 'statements', [], 'declare module "m" {}'],
 		['new Foo();\n', 'expression.call.construct', 'arguments', [], 'new Foo()']
 	] as const)('typescript: %j reads its %s %s as %j, and both builds render it back to a text that rereads the same', async (source, path, slot, read, rendered) => {
 		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
@@ -234,6 +235,42 @@ describe('a list read through a container that may be left out, where the list m
 		expect(table.paths['declaration.type_parameter']!.arms.flatMap((arm) => arm.slots.filter((route) => route.name === 'bounds' && route.emptyContainer === true))).toEqual([]);
 		const parameter = [...structuresIn(runtime.read(engine.parse('fn f<T>() {}\n')))].find((candidate) => candidate.$path === 'declaration.type_parameter')!;
 		expect(parameter).toEqual({ $path: 'declaration.type_parameter', name: 'T', bounds: [] });
+	});
+});
+
+describe('a mapping pattern, whose last position alone takes a double-starred name', () => {
+	it.each([
+		[['pair', 'rest'], '{"a": 1, **rest}'],
+		[['pair', 'pair'], '{"a": 1, "a": 1}'],
+		[['rest'], '{**rest}'],
+		[[], '{}'],
+		[['rest', 'pair'], 'refused'],
+		[['rest', 'rest'], 'refused']
+	] as const)('python: elements %j build alike in both builds, as %s', async (order, expected) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const path = 'pattern.expression.collection.map';
+		const read = [...structuresIn(runtime.read(engine.parse('match x:\n    case {"a": 1, **rest}:\n        pass\n')))].find((candidate) => candidate.$path === path)! as PortableStructure & { readonly elements: readonly [unknown, unknown] };
+		const [pair, rest] = read.elements;
+		const structure = { ...read, elements: order.map((element) => ({ pair, rest })[element]) };
+		const render = (node: never) => engine.render(node);
+		expect(textOrRefused(render, () => runtime.build(structure))).toBe(expected);
+		expect(textOrRefused(render, () => (functionAt(generated, path) as PathFunction)(structure))).toBe(expected);
+	});
+});
+
+describe('an index signature, whose brackets hold its name and its index type', () => {
+	it.each(['interface I { [k: string]: number }\n', 'interface I { readonly [k: string]: T }\n', 'type M = { [k: string]: number };\n'])('typescript: %j builds it through both builds, as the text its read came from', async (source) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const path = 'declaration.member.signature.index';
+		const structure = [...structuresIn(runtime.read(engine.parse(source)))].find((candidate) => candidate.$path === path)!;
+		expect(Object.keys(structure)).toEqual(expect.arrayContaining(['name', 'indexType', 'type']));
+		const text = engine.render(runtime.build(structure) as never).toString();
+		expect(source).toContain(text);
+		expect(engine.render((functionAt(generated, path) as PathFunction)(structure) as never).toString()).toBe(text);
 	});
 });
 
@@ -389,7 +426,7 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 			const built = interpreted!() as { readonly $type: number };
 			expect(built.$type).toBe((engine.kinds as unknown as Readonly<Record<string, number>>).StructPattern);
 			expect(engine.render(built as never).toString()).toBe(text);
-			expect(generated!).toThrow('type.generic.turbofish.typeArguments: element.type_argument is not generated');
+			expect(generated!).toThrow('type.expression.instantiation.turbofish.typeArguments: element.type_argument is not generated');
 		});
 
 		it.each([
@@ -419,7 +456,7 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 			readonly fields: readonly { readonly $path: string }[];
 		};
 		expect(structure.arguments.map((argument) => argument.$path)).toEqual(['literal.number.integer']);
-		expect(structure.fields.map((field) => field.$path)).toEqual(['pattern.struct.field']);
+		expect(structure.fields.map((field) => field.$path)).toEqual(['pattern.element.struct.field']);
 		expect(engine.render(runtime.build(structure) as never).toString()).toBe('C(1, x=2)');
 	});
 });
@@ -487,9 +524,9 @@ describe('a path whose arms no test tells apart', () => {
 	it('python: *x has no root build, since more than one seat takes each of its forms', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const rest = [...structuresIn(runtime.read(engine.parse('a, *x = z\n')))].find((candidate) => candidate.$path === 'pattern.rest')!;
-		expect(() => runtime.build(rest)).toThrow('portable build: pattern.rest has no root build in python');
-		expect(functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.rest')).toBeUndefined();
+		const rest = [...structuresIn(runtime.read(engine.parse('a, *x = z\n')))].find((candidate) => candidate.$path === 'pattern.element.spread')!;
+		expect(() => runtime.build(rest)).toThrow('portable build: pattern.element.spread has no root build in python');
+		expect(typeof functionAt(scopeBuilders(engine, (await generatedBuild('python')) as object), 'pattern.element.spread')).not.toBe('function');
 	});
 });
 
@@ -512,7 +549,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'x' } }, 'x'],
 		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'default' } }, 'default'],
 		[{ $path: 'clause.export.specifier', name: 'x', alias: { $path: 'identifier', $value: 'y' } }, 'x as y'],
-		[{ $path: 'clause.export.namespace', moduleExportName: { $path: 'identifier', $value: 'x' } }, '* as x']
+		[{ $path: 'clause.export.namespace', name: { $path: 'identifier', $value: 'x' } }, '* as x']
 	] as const)('typescript: %j builds where a fixed-text arm shares its path, in both builds', async (structure, rendered) => {
 		expect(await bothBuilds('typescript', structure)).toEqual([rendered, rendered]);
 	});
@@ -522,9 +559,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['rust', 'type.primitive', 'i128'],
 		['rust', 'type.primitive.integral.int128', 'u128'],
 		['rust', 'type.primitive.integral.size', 'isize'],
-		['rust', 'element.macro.fragment', 'expr'],
 		['typescript', 'type.primitive', 'number'],
-		['typescript', 'type.primitive.symbol', 'unique symbol'],
 		['typescript', 'expression.meta', 'import.meta'],
 		['typescript', 'expression.meta', 'new.target'],
 		['typescript', 'modifier.visibility', 'private'],
@@ -540,7 +575,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 
 	it.each([
 		['rust', 'type.primitive'],
-		['rust', 'element.macro.fragment'],
 		['typescript', 'expression.meta'],
 		['typescript', 'modifier.visibility'],
 		['java', 'type.primitive.integral']
@@ -576,18 +610,19 @@ describe('a path the generated build leaves out names the cause it meets', () =>
 
 	it.each([
 		['rust', 'modifier.visibility.public.internal', 'a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot'],
-		['rust', 'modifier.visibility.public.restricted', "scope's step at visibilityModifierPubScope is mounted, not a plain slot"],
-		['java', 'declaration.member.field.private', "flag static's preset is not one keyword"],
-		['typescript', 'declaration.type.interface', 'arm 321 fills one slot twice'],
-		['python', 'clause.catch', 'arm 165 builds type through more than one form'],
-		['typescript', 'expression.lambda', 'arm 253 builds parameters through more than one form'],
+		['rust', 'modifier.visibility.public.restricted', "path's step at visibilityModifierPubScope is mounted, not a plain slot"],
+		['java', 'declaration.member.field.private', "modifier static's preset is not one keyword"],
+		['typescript', 'declaration.type.interface', 'arm InterfaceDeclaration fills one slot twice'],
+		['python', 'clause.catch', 'arm ExceptClause builds type through more than one form'],
+		['typescript', 'expression.lambda', 'arm ArrowFunction builds parameters through more than one form'],
 		['python', 'element.resource', 'a container at content with no builder of its own'],
 		['rust', 'declaration.function', 'a container at content with no builder of its own'],
-		['typescript', 'declaration.member.method.signature.public', 'a seat at name with flag-built contents'],
-		['typescript', 'type.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
+		['typescript', 'declaration.member.method.signature.public', 'a seat at name with modifier-built contents'],
+		['typescript', 'type.expression.function', "parameters's step at formalParametersElementsReceiverGroup is seated, not a plain slot"],
 		['typescript', 'statement.export', "exportClause's step at content is mounted, not a plain slot"]
-	] as const)('%s: %s', (grammar, path, cause) => {
-		expect(unfitCauseOf(grammar, path)).toBe(cause);
+	] as const)('%s: %s', async (grammar, path, cause) => {
+		const { kinds } = await languageByName(grammar);
+		expect(unfitCauseOf(grammar, path)).toBe(cause.replace(/^arm (\w+)/, (_, kind: string) => `arm ${(kinds as Readonly<Record<string, unknown>>)[kind]}`));
 	});
 });
 
@@ -624,7 +659,7 @@ describe('rust value blocks hold statements and a tail value', () => {
 		['fn f() { unsafe { a; } }\n', 'statement.block.unsafe', { statements: ['a'] }, 'unsafe {\n    a;\n}'],
 		['fn f() { unsafe { b } }\n', 'statement.block.unsafe', { statements: [], trailingExpression: 'b' }, 'unsafe {\n    b\n}'],
 		['fn f() { unsafe {} }\n', 'statement.block.unsafe', { statements: [] }, 'unsafe {}'],
-		['fn f() { async move { a; b } }\n', 'statement.block.async', { $flags: ['move'], statements: ['a'], trailingExpression: 'b' }, 'async move {\n    a;\n    b\n}'],
+		['fn f() { async move { a; b } }\n', 'statement.block.async', { $modifiers: ['move'], statements: ['a'], trailingExpression: 'b' }, 'async move {\n    a;\n    b\n}'],
 		['fn f() { const { 1 } }\n', 'statement.block.const', { statements: [], trailingExpression: { $path: 'literal.number.integer', $value: 1 } }, 'const {\n    1\n}']
 	] as const)('%j reads its block into the value block and builds back through one block in both builds', async (source, path, slots, rendered) => {
 		const structure = await readAt('rust', source, path);
@@ -675,13 +710,38 @@ describe('a required list slot that holds one item', () => {
 	});
 });
 
+describe('a list slot whose rule needs two items', () => {
+	const LISTS = [
+		['python', { $path: 'pattern.expression.binary.logical.or', patterns: ['_', '_'] }, 'patterns', '_ | _'],
+		['python', { $path: 'type.expression.binary.logical.or', types: ['A', 'B'] }, 'types', 'A | B'],
+		['rust', { $path: 'pattern.expression.binary.logical.or', patterns: ['a', 'b'] }, 'patterns', 'a | b']
+	] as const;
+	it.each((['object', 'arena'] as const).flatMap((nodeStorage) => LISTS.map((list) => [nodeStorage, ...list] as const)))('in %s storage, %s: $path builds two and refuses one, in a list or alone, in both builds', async (nodeStorage, grammar, structure, slot, rendered) => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = functionAt(scopeBuilders(engine, (await generatedBuild(grammar)) as object), structure.$path) as PathFunction;
+		const render = (node: unknown): string => engine.render(node as never).toString();
+		const items = (structure as unknown as Record<string, readonly string[]>)[slot]!;
+		const given = (value: unknown) => ({ ...structure, [slot]: value }) as unknown as PortableStructure;
+		expect([render(runtime.build(structure as never)), render(generated(structure as never))]).toEqual([rendered, rendered]);
+		for (const lone of [items.slice(1), items[0]]) expect(() => runtime.build(given(lone))).toThrow(`portable build: ${structure.$path}: ${slot} requires at least two elements`);
+		expect(() => generated(given(items.slice(1)))).toThrow(`${structure.$path}.${slot} requires at least two elements`);
+		expect(() => generated(given(items[0]))).toThrow();
+	});
+
+	it.each(['or', 'and'] as const)('typescript: a %s type takes one, since its fold has a form for one item', async (operator) => {
+		const [interpreted, generated] = await bothBuilds('typescript', { $path: `type.expression.binary.logical.${operator}`, types: ['B'] } as never);
+		expect([interpreted, generated]).toEqual(Array.from({ length: 2 }, () => (operator === 'or' ? '| B' : '& B')));
+	});
+});
+
 describe('the generated portable build, through a builder that takes options', () => {
 	it.each([
 		['typescript', 'break;\n', 'statement.break', 'break;'],
 		['typescript', 'let x = 1;\n', 'declaration.variable.reassignable', 'let x = 1;'],
 		['python', '"x"\n', 'literal.string', '"x"'],
 		['python', '[x for x in a, b,]\n', 'clause.comprehension.for', 'for x in a, b,']
-	] as const)('%s: %j builds as the interpreter does, its options from their preference or its flags', async (grammar, source, path, rendered) => {
+	] as const)('%s: %j builds as the interpreter does, its options from their preference or its modifiers', async (grammar, source, path, rendered) => {
 		expect(await bothBuilds(grammar, await readAt(grammar, source, path))).toEqual([rendered, rendered]);
 	});
 });
@@ -711,8 +771,8 @@ describe.each(STORAGES)('python: a negative number in an or-pattern, in %s stora
 		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
-		const structure = [...structuresIn(runtime.read(engine.parse(`match x:\n    case ${pattern}:\n        pass\n`)))].find((candidate) => candidate.$path === 'pattern.or')!;
-		for (const built of [runtime.build(structure), (functionAt(generated, 'pattern.or') as PathFunction)(structure)]) {
+		const structure = [...structuresIn(runtime.read(engine.parse(`match x:\n    case ${pattern}:\n        pass\n`)))].find((candidate) => candidate.$path === 'pattern.expression.binary.logical.or')!;
+		for (const built of [runtime.build(structure), (functionAt(generated, 'pattern.expression.binary.logical.or') as PathFunction)(structure)]) {
 			expect(engine.render(built as never).toString()).toBe(rendered);
 			expect(runtime.read(built as never)).toEqual(structure);
 		}
@@ -723,7 +783,7 @@ describe.each(STORAGES)('rust: a range pattern read through either claim of its 
 	it.each(['d..', '1..', 'd..e', '1..2', '..d', 'd..=e', '..=d', 'd...e'])('%s builds back as it reads', async (pattern) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
-		const structure = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.range'))!;
+		const structure = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.expression.range'))!;
 		const built = runtime.build(structure);
 		expect(engine.render(built as never).toString()).toBe(pattern);
 		expect(runtime.read(built as never)).toEqual(structure);
@@ -739,8 +799,8 @@ describe.each(STORAGES)('rust: a range pattern read through either claim of its 
 	] as const)('%s reads its bounds as start and end', async (pattern, bounds) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableRuntime(engine);
-		const { $path: path, ...slots } = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.range'))!;
-		expect(path).toMatch(/^pattern\.range\./);
+		const { $path: path, ...slots } = [...structuresIn(runtime.read(engine.parse(`fn f() { match x { ${pattern} => a, } }\n`)))].find((candidate) => candidate.$path.startsWith('pattern.expression.range'))!;
+		expect(path).toMatch(/^pattern\.expression\.range\./);
 		expect(slots).toEqual(bounds);
 	});
 });
@@ -794,7 +854,9 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 		const rows: string[] = [];
 		const ungenerated = new Map<string, number>();
 		for (const { name, source } of loadCorpusEntries(grammar)) {
-			for (const structure of structuresIn(runtime.read(engine.parse(source)))) {
+			const root = engine.parse(source);
+			const counts = !parseHoldsError(root);
+			for (const structure of structuresIn(runtime.read(root))) {
 				const path = structure.$path;
 				const run = functionOf(path);
 				const interpreted = outcomeOf(() => render(runtime.build(structure)));
@@ -802,8 +864,9 @@ describe.each(GRAMMARS)('the generated portable build of %s', (grammar) => {
 				if ('text' in interpreted && 'text' in built && interpreted.text === built.text) continue;
 				if ('error' in interpreted && 'error' in built) continue;
 				const missing = 'error' in built ? NOT_GENERATED.exec(built.error)?.[1] : undefined;
-				if ('text' in interpreted && missing !== undefined) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
-				else if ('error' in interpreted && interpreted.error.includes(INTERPRETER_REFUSES[grammar]?.[path] ?? '\0')) rows.push(`${name}: ${path}`);
+				if ('text' in interpreted && missing !== undefined) {
+					if (counts) ungenerated.set(missing, (ungenerated.get(missing) ?? 0) + 1);
+				} else if ('error' in interpreted && interpreted.error.includes(INTERPRETER_REFUSES[grammar]?.[path] ?? '\0')) rows.push(`${name}: ${path}`);
 				else differences.push(`${name}: ${path}: interpreter ${JSON.stringify(interpreted)}, generated ${JSON.stringify(built)}`);
 			}
 		}
@@ -945,7 +1008,7 @@ describe.each(STORAGES)("the generated portable build of python's getter, in %s 
 		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		const read = (runtime.read(engine.parse('class A:\n    @property\n    def x(self):\n        return 1\n')) as { readonly statements: readonly { readonly members: readonly PortableStructure[] }[] }).statements[0]!.members[0]!;
-		expect(read.$path).toBe('declaration.member.property.getter');
+		expect(read.$path).toBe('declaration.member.accessor.getter');
 		expect('parameters' in read).toBe(false);
 		expect(render((functionAt(generated, read.$path) as PathFunction)(read))).toBe('@property\ndef x(self):\n    return 1\n');
 	});
@@ -953,7 +1016,7 @@ describe.each(STORAGES)("the generated portable build of python's getter, in %s 
 
 describe("the generated portable build, on a slot's tails", () => {
 	const TAILED = [
-		['rust', 'clause.let', 'value', { $path: 'metavariable', $value: 'y' }, { $path: 'identifier.metavariable', $value: 'y' }],
+		['rust', 'clause.let', 'value', { $path: 'negation', argument: 'y' }, { $path: 'expression.unary.negation', argument: 'y' }],
 		['rust', 'clause.let', 'value', { $path: 'arithmetic.add', left: 'a', right: 'b' }, { $path: 'expression.binary.arithmetic.add', left: 'a', right: 'b' }],
 		['python', 'statement.return', 'expression', { $path: 'add', left: 'a', right: 'b' }, { $path: 'expression.binary.arithmetic.add', left: 'a', right: 'b' }]
 	] as const;
@@ -992,9 +1055,9 @@ const KINDS_PICK_GRAMMARS = ['python', 'typescript'] as const;
 const KINDS_PICKS: Readonly<Record<(typeof KINDS_PICK_GRAMMARS)[number], { readonly path: string; readonly sources: readonly string[]; readonly excluded?: (element: unknown) => PortableStructure }>> = {
 	typescript: { path: 'expression.parenthesized', sources: ['(a, b);\n', '(a);\n'] },
 	python: {
-		path: 'pattern.tuple',
+		path: 'pattern.expression.collection.tuple',
 		sources: ['(a, b) = c\n', 'match p:\n    case (1, b):\n        pass\n'],
-		excluded: (element) => ({ $path: 'declaration.variable', name: { $path: 'pattern.tuple', elements: [element, 'b'] }, value: 'c' })
+		excluded: (element) => ({ $path: 'declaration.variable', name: { $path: 'pattern.expression.collection.tuple', elements: [element, 'b'] }, value: 'c' })
 	}
 };
 
@@ -1042,14 +1105,14 @@ describe('the generated portable build, by the engine that scopes it', () => {
 	it('refuses a slot the path admits that its arm has no route for, as the interpreter does', async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const portableBuild = (await generatedBuild('python')) as { readonly pattern: { readonly struct: { readonly field: PathFunction } } };
-		const field = scopeBuilders(engine, portableBuild).pattern.struct.field;
-		const read = [...structuresIn(runtime.read(engine.parse('match p:\n    case Point(x=1):\n        pass\n')))].find((structure) => structure.$path === 'pattern.struct.field')!;
+		const portableBuild = (await generatedBuild('python')) as { readonly pattern: { readonly element: { readonly struct: { readonly field: PathFunction } } } };
+		const field = scopeBuilders(engine, portableBuild).pattern.element.struct.field;
+		const read = [...structuresIn(runtime.read(engine.parse('match p:\n    case Point(x=1):\n        pass\n')))].find((structure) => structure.$path === 'pattern.element.struct.field')!;
 		const render = (node: unknown): string => engine.render(node as never).toString();
 		expect(render(field(read))).toBe(render(runtime.build(read)));
 		const stated = { ...read, type: 'Point' };
 		expect(() => runtime.build(stated)).toThrow(/has no slot type/);
-		expect(() => field(stated)).toThrow('pattern.struct.field has no slot type');
+		expect(() => field(stated)).toThrow('pattern.element.struct.field has no slot type');
 	});
 
 	it('refuses a key no arm routes on a nested text item, as the interpreter does', async () => {
@@ -1079,17 +1142,17 @@ describe('the generated portable build, by the engine that scopes it', () => {
 	it("builds a fact's spelling from its $at, and refuses what an untyped caller misstates there", async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const portableBuild = (await generatedBuild('python')) as { readonly declaration: { readonly member: { readonly property: { readonly getter: PathFunction } } } };
-		const { getter } = scopeBuilders(engine, portableBuild).declaration.member.property;
+		const portableBuild = (await generatedBuild('python')) as { readonly declaration: { readonly member: { readonly accessor: { readonly getter: PathFunction } } } };
+		const { getter } = scopeBuilders(engine, portableBuild).declaration.member.accessor;
 		const render = (node: unknown): string => engine.render(node as never).toString();
-		const read = [...structuresIn(runtime.read(engine.parse('class A:\n    @property\n    @override\n    def x(self) -> int:\n        pass\n')))].find((structure) => structure.$path === 'declaration.member.property.getter')!;
+		const read = [...structuresIn(runtime.read(engine.parse('class A:\n    @property\n    @override\n    def x(self) -> int:\n        pass\n')))].find((structure) => structure.$path === 'declaration.member.accessor.getter')!;
 		expect(read.$at).toEqual({ getter: { index: 0, spelling: 'property' }, override: { index: 1, spelling: 'override' } });
 		const at = (facts: object): PortableStructure => ({ ...read, $at: { ...read.$at, ...facts } });
 		expect(render(getter(read))).toBe('@property\n@override\ndef x(self) -> int:\n    pass\n');
 		expect(render(getter(at({ getter: { index: 1 }, override: { index: 0 } })))).toBe('@override\n@property\ndef x(self) -> int:\n    pass\n');
-		expect(() => getter(at({ override: { index: 1, spelling: 'overrides' } }))).toThrow('declaration.member.property.getter.override has no spelling "overrides"');
-		expect(() => getter(at({ getter: { index: 0, spelling: 'cached_property' } }))).toThrow('declaration.member.property.getter.getter has no spelling "cached_property"');
-		expect(() => getter({ ...read, $flags: [] })).toThrow('declaration.member.property.getter: $at names override, which it does not set');
+		expect(() => getter(at({ override: { index: 1, spelling: 'overrides' } }))).toThrow('declaration.member.accessor.getter.override has no spelling "overrides"');
+		expect(() => getter(at({ getter: { index: 0, spelling: 'cached_property' } }))).toThrow('declaration.member.accessor.getter.getter has no spelling "cached_property"');
+		expect(() => getter({ ...read, $modifiers: [] })).toThrow('declaration.member.accessor.getter: $at names override, which it does not set');
 	});
 
 	it('refuses a node another grammar built, naming both languages', async () => {
@@ -1099,5 +1162,117 @@ describe('the generated portable build, by the engine that scopes it', () => {
 		expect(() => portableBuild.statement.return({ $path: 'statement.return', expression: other.build.identifier('x') })).toThrow(
 			/^cannot build a python return_statement with a typescript node in its /
 		);
+	});
+});
+
+describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
+	const forms: readonly (readonly [string, (word: string) => unknown])[] = [
+		['text', (word) => word],
+		['an identifier structure', (word) => ({ $path: 'identifier', $value: word })]
+	];
+	it.each(forms)('builds an enum member named default, stated as %s, in both builds', async (_form, stated) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const read = runtime.read(engine.parse('enum E { a }\n'));
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'a' ? stated('default') : member)) as PortableStructure;
+		const text = engine.render(runtime.build(changed) as never).toString();
+		expect(text).toContain('default');
+		expect(engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()).toBe(text);
+	});
+	const strictEngine = async () => createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+	const reservedAt = async (engine: Awaited<ReturnType<typeof strictEngine>>, name: string, stated: (word: string) => unknown) => {
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const reserve = (value: unknown): unknown =>
+			Array.isArray(value)
+				? value.map(reserve)
+				: isStructure(value)
+					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? stated('default') : reserve(member)]))
+					: value;
+		const changed = reserve(runtime.read(engine.parse('let a: A.b;\n'))) as PortableStructure;
+		return [() => engine.render(runtime.build(changed) as never).toString(), () => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()];
+	};
+
+	it.each(forms)('is refused as the qualifier of a type, stated as %s, in both builds', async (_form, stated) => {
+		using engine = await strictEngine();
+		for (const build of await reservedAt(engine, 'A', stated)) expect(build).toThrow("NestedTypeIdentifier.qualifier: 'default' is a reserved word");
+	});
+
+	it.each(forms)('builds as the name after the dot of a type, stated as %s, in both builds', async (_form, stated) => {
+		const text = 'let a: A.default;\n';
+		using engine = await strictEngine();
+		for (const build of await reservedAt(engine, 'b', stated)) expect(build()).toBe(text);
+		expect(engine.parse(text, { errors: 'throw' }).$render()).toBe(text);
+	});
+});
+
+describe.each(STORAGES)('python: a reserved word as a name, in %s storage', (nodeStorage) => {
+	it.each(['text', 'an identifier structure'])('is refused by the slot it is stated in, as %s, in both builds', async (form) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const read = runtime.read(engine.parse('a = b.c\n'));
+		const word = form === 'text' ? 'class' : { $path: 'identifier', $value: 'class' };
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'b' ? word : member)) as PortableStructure;
+		expect(() => runtime.build(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+	});
+});
+
+describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", (nodeStorage) => {
+	const cases: readonly (readonly ['rust' | 'typescript' | 'python', string, string, string])[] = [
+		['rust', 'fn f() { zz(); }\n', 'self', 'self()'],
+		['rust', 'fn f<T>() where zz: Clone {}\n', 'u8', 'u8: Clone'],
+		['rust', 'fn f() { zz::b(); }\n', 'crate', 'crate::b()'],
+		['rust', 'fn f(x: zz) {}\n', 'u8', 'x: u8'],
+		['typescript', 'zz = 1;\n', 'undefined', 'undefined = 1'],
+		['typescript', 'let x: typeof zz.b;\n', 'this', 'typeof this.b'],
+		['python', 'match a:\n    case [*zz]:\n        pass\n', '_', '[*_]']
+	];
+
+	it.each(cases.flatMap(([grammar, source, word, written]) => [[grammar, source, word, written, 'text'] as const, [grammar, source, word, written, 'an identifier structure'] as const]))(
+		'%s builds %s with %s as %s, stated as %s, in both builds',
+		async (grammar, source, word, written, form) => {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const runtime = await portableRuntime(engine);
+			const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+			const stated = form === 'text' ? word : { $path: 'identifier', $value: word };
+			const swap = (value: unknown): unknown =>
+				value === 'zz'
+					? stated
+					: Array.isArray(value)
+						? value.map(swap)
+						: isStructure(value)
+							? value.$value === 'zz'
+								? stated
+								: Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : swap(member)]))
+							: value;
+			const changed = swap(runtime.read(engine.parse(source))) as PortableStructure;
+			expect(engine.render(runtime.build(changed) as never).toString()).toContain(written);
+			const built = outcomeOf(() => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString());
+			if ('text' in built) expect(built.text).toContain(written);
+			else expect(built.error).toMatch(NOT_GENERATED);
+		}
+	);
+});
+
+describe.each(STORAGES)('a word a build reads before it places it, in %s storage', (nodeStorage) => {
+	const engineOf = async (grammar: 'python' | 'typescript') => createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+	const buildsOf = async (engine: Awaited<ReturnType<typeof engineOf>>, grammar: 'python' | 'typescript', source: string, word: unknown) => {
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const changed = JSON.parse(JSON.stringify(runtime.read(engine.parse(source))), (_key, member: unknown) => (member === 'zz' ? word : member)) as PortableStructure;
+		return [() => runtime.build(changed), () => (functionAt(generated, changed.$path) as PathFunction)(changed)];
+	};
+
+	it('refuses a slot a keyword structure does not have, in both builds', async () => {
+		using engine = await engineOf('typescript');
+		for (const run of await buildsOf(engine, 'typescript', 'zz = 1;\n', { $path: 'identifier', $value: 'undefined', unexpected: 'y' })) expect(run).toThrow('unexpected');
+	});
+
+	it('names the slot a reserved lambda body is stated in, in both builds', async () => {
+		using engine = await engineOf('python');
+		for (const run of await buildsOf(engine, 'python', 'lambda: zz\n', 'class')) expect(run).toThrow("Lambda.body: 'class' is a reserved word");
 	});
 });

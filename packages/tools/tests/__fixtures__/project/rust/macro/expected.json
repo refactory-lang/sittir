@@ -1,0 +1,17 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.rs",
+			"sites": [
+				{ "label": "show, declared", "text": "show", "at": [13, 17], "declares": "show" },
+				{ "label": "$value, declared", "text": "$value", "at": [25, 31], "declares": "$value" },
+				{ "label": "$value, written out", "text": "$value", "at": [51, 57], "uses": "$value" },
+				{ "label": "main, declared", "text": "main", "at": [71, 75], "declares": "main" },
+				{ "label": "w, declared", "text": "w", "at": [88, 89], "declares": "w" },
+				{ "label": "show, called", "text": "show", "at": [99, 103], "uses": "show" },
+				{ "label": "w, given to show", "text": "w", "at": [105, 106], "unresolved": "dynamic" }
+			]
+		}
+	]
+}

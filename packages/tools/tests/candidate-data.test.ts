@@ -47,7 +47,7 @@ describe('a candidate rendered alone is its own span', () => {
 	it('is a built record itself, the outer sides a write gave it emptied, so it renders as its own span', async () => {
 		using arena = await createEngine(python, { nodeStorage: 'arena' });
 		const b = arena.build;
-		const statement = b.expressionStatement(b.call({ function: b.identifier('foo'), arguments: b.argumentList() }));
+		const statement = b.expressionStatement(b.call({ callee: b.identifier('foo'), arguments: b.argumentList() }));
 		statement.$trivia.leading(b.comment(' lead'));
 		expect(arena.render(statement).toString()).toBe('# lead\nfoo()');
 		const candidate = candidateData(statement as unknown as AnyUntypedNode, sidesOf);

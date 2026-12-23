@@ -51,7 +51,7 @@ describe.each(Object.entries(engines))('rust reads nest as syn nests them, and b
 	});
 
 	it.each([
-		['S { a: p, .. } => 0,', { $path: 'pattern.expression.call.construct', type: 'S', fields: [{ $path: 'pattern.struct.field', name: 'a', pattern: 'p' }, '..'] }],
+		['S { a: p, .. } => 0,', { $path: 'pattern.expression.call.construct', type: 'S', fields: [{ $path: 'pattern.element.struct.field', member: 'a', pattern: 'p' }, '..'] }],
 		['T(a, b) => 1,', { $path: 'pattern.expression.call.construct', type: 'T', arguments: ['a', 'b'] }]
 	])('a struct or tuple struct pattern is a construction pattern: %s', async (arm, pattern) => {
 		const source = `match s { ${arm} _ => 2 }`;

@@ -4,12 +4,13 @@
 
 use sittir_core::spacing::SeamStrength;
 use sittir_core::KindId;
+use sittir_core::layout_kinds::LayoutKinds;
 
 use sittir_core::render::{render_to_string, Render, RenderResult, RenderSink, WhitespaceTable};
 use sittir_core::options::{ResolvedOptions, SiteSpec};
 use sittir_core::spacing::{SpacingWriter, WordMatcher};
 use sittir_core::output::{GapFacts, ListPlace, Output};
-use sittir_core::view::{ListView, SeparatorSpacing, View, NO_ITEMS};
+use sittir_core::view::{ListView, SeparatorSpacing, SlotItems, View, NO_ITEMS};
 use sittir_core::SlotValue;
 
 const TIGHT: KindId = KindId(1);
@@ -145,13 +146,24 @@ fn list<'a>(
     leading: bool,
     trailing: bool,
 ) -> ListView<'a, &'a [SlotValue<Word>]> {
+    list_of(items, before, token, after, leading, trailing)
+}
+
+fn list_of<'a, R: Render>(
+    items: &'a [SlotValue<R>],
+    before: KindId,
+    token: &'a str,
+    after: KindId,
+    leading: bool,
+    trailing: bool,
+) -> ListView<'a, &'a [SlotValue<R>]> {
     ListView {
         items,
         template: "{}",
         before: stamped(before),
         token,
         after: stamped(after),
-        leading,
+        leading: if leading { sittir_core::view::Leading::Written } else { sittir_core::view::Leading::No },
         trailing: if trailing { sittir_core::view::Trailing::Always } else { sittir_core::view::Trailing::No },
         head: None,
         tail: None,
@@ -205,6 +217,136 @@ fn both_flanks_are_independent() {
     assert_eq!(rt(&list(&items, TIGHT, ",", SPACE, true, true)), ", a,");
 }
 
+/// An item whose trailing side ends with a blank line, after a line comment
+/// when it has one.
+struct SetApart {
+    text: &'static str,
+    comment: bool,
+}
+
+impl Render for SetApart {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text(self.text)?;
+        if self.comment {
+            w.text(" // c")?;
+            w.hold_line_end(sittir_core::render::LineHold::Terminated);
+        }
+        w.trivia_seam(sittir_core::layout_kinds::LayoutKinds::BLANKLINE);
+        Ok(())
+    }
+}
+
+fn set_apart(text: &'static str, comment: bool) -> SlotValue<SetApart> {
+    SlotValue::Node(SetApart { text, comment })
+}
+
+#[test]
+fn a_blank_line_after_an_item_goes_after_its_separator() {
+    let items = [set_apart("a", false), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a,\n\nb");
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, true)), "a,\n\nb,");
+}
+
+#[test]
+fn a_separator_after_a_line_comment_and_a_blank_line_starts_its_own_line() {
+    let items = [set_apart("a", true), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, false, false)), "a // c\n,\n\nb");
+    assert_eq!(rt(&list_of(&items, SPACE, "|", SPACE, false, false)), "a // c\n|\n\nb");
+}
+
+#[test]
+fn a_blank_line_stays_before_a_separator_that_opens_the_item_after_it() {
+    let items = [set_apart("a", false), set_apart("b", true), set_apart("c", false)];
+    let list = ListView { leading: sittir_core::view::Leading::OpensItems, ..list_of(&items, SPACE, "|", SPACE, false, false) };
+    assert_eq!(rt(&list), "| a\n\n| b // c\n\n| c");
+}
+
+#[test]
+fn a_blank_line_goes_after_a_separator_that_ends_an_item_in_another_slot_too() {
+    let items = [set_apart("a", false), set_apart("b", false)];
+    assert_eq!(rt(&list_of(&items, TIGHT, ",", SPACE, true, false)), ", a,\n\nb");
+}
+
+#[test]
+fn a_leading_separator_is_written_as_its_list_asks_for_it() {
+    use sittir_core::{types::Delimiter, view::Leading};
+    for (delimiter, asked) in [(None, false), (Some(Delimiter::TRAILING), false), (Some(Delimiter::LEADING), true)] {
+        for leading in [Leading::Written, Leading::OpensItems] {
+            assert_eq!(leading.if_asked(delimiter), if asked { leading } else { Leading::No });
+        }
+    }
+}
+
+#[test]
+fn a_last_item_drops_its_blank_line_and_keeps_its_comments_line_end() {
+    let closed = |comment: bool, trailing: bool| {
+        let items = [set_apart("a", comment)];
+        rt(&ListView { template: "[{}]", ..list_of(&items, TIGHT, ",", SPACE, false, trailing) })
+    };
+    assert_eq!(closed(false, false), "[a]");
+    assert_eq!(closed(false, true), "[a,]");
+    assert_eq!(closed(true, false), "[a // c\n]");
+    assert_eq!(closed(true, true), "[a // c\n,]");
+}
+
+/// A list between two quotes on an indented line of its own, the first quote
+/// followed by `opening`, which its template requires.
+struct Quoted<'a, L: SlotItems>(LayoutKinds, ListView<'a, L>);
+impl<L: SlotItems> Render for Quoted<'_, L> {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        w.text("{")?;
+        w.indent();
+        w.seam(LayoutKinds::NEWLINE);
+        w.text("\"")?;
+        w.seam(self.0);
+        self.1.render(w)?;
+        w.text("\"")?;
+        w.dedent(LayoutKinds::NEWLINE);
+        w.text("}")
+    }
+}
+
+#[test]
+fn items_with_no_gap_between_them_keep_their_line_breaks_as_content() {
+    let none = SeparatorSpacing { stamped: None, site: None };
+    let quoted = |opening: LayoutKinds, items: &[SlotValue<Word>], after: SeparatorSpacing| {
+        rt(&Quoted(opening, ListView { before: none, after, ..list(items, TIGHT, "", TIGHT, false, false) }))
+    };
+    let tight = LayoutKinds::TIGHT;
+    assert_eq!(quoted(tight, &[node("a\n"), node("b")], none), "{\n    \"a\nb\"\n}");
+    assert_eq!(quoted(tight, &[node("\n"), node("b\n")], none), "{\n    \"\nb\n\"\n}", "an item that is only a line break, and one before the closing quote");
+    assert_eq!(quoted(LayoutKinds::NEWLINE, &[node("a"), node("b")], none), "{\n    \"\nab\"\n}", "a line break the opening quote requires");
+    assert_eq!(quoted(tight, &[node("a\n"), node("b")], stamped(NEWLINE)), "{\n    \"a\n    b\"\n}", "with a gap of its own, the next item starts an indented line");
+}
+
+/// A list its parent opens with a quote on an indented line and ends without
+/// one: a gap and a word follow it.
+struct Followed<'a>(&'a [SlotValue<Word>], LayoutKinds);
+impl Render for Followed<'_> {
+    fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
+        let none = SeparatorSpacing { stamped: None, site: None };
+        w.text("{")?;
+        w.indent();
+        w.seam(LayoutKinds::NEWLINE);
+        w.text("\"")?;
+        w.seam(LayoutKinds::TIGHT);
+        ListView { before: none, after: none, ..list(self.0, TIGHT, "", TIGHT, false, false) }.render(w)?;
+        w.seam(self.1);
+        w.text("then")?;
+        w.dedent(LayoutKinds::NEWLINE);
+        w.text("}")
+    }
+}
+
+#[test]
+fn a_list_with_no_gap_between_its_items_leaves_the_gap_after_it_to_its_parent() {
+    let followed = |items: &[SlotValue<Word>], gap: LayoutKinds| rt(&Followed(items, gap));
+    assert_eq!(followed(&[node("a"), node("b")], LayoutKinds::SPACE), "{\n    \"ab then\n}");
+    assert_eq!(followed(&[node("a"), node("b")], LayoutKinds::NEWLINE), "{\n    \"ab\n    then\n}");
+    assert_eq!(followed(&[node("a"), node("b\n")], LayoutKinds::NEWLINE), "{\n    \"ab\n    then\n}", "a last item that ends the line itself");
+    assert_eq!(followed(&[node("a"), node("")], LayoutKinds::NEWLINE), "{\n    \"a\n    then\n}", "a last item that writes nothing");
+}
+
 #[test]
 fn a_single_item_writes_no_separator() {
     let items = [node("only")];
@@ -220,7 +362,7 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(SPACE),
-        leading: true,
+        leading: sittir_core::view::Leading::Written,
         trailing: sittir_core::view::Trailing::Always,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
@@ -234,7 +376,7 @@ fn an_empty_list_writes_nothing_even_with_flanks_head_tail_and_template() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -253,7 +395,7 @@ fn template_is_outside_head_and_tail() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: Some(sittir_core::types::SiteId(0)),
         tail: Some(sittir_core::types::SiteId(1)),
@@ -272,7 +414,7 @@ fn optional_elements_still_take_separators() {
         before: stamped(TIGHT),
         token: ",",
         after: stamped(TIGHT),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::No,
         head: None,
         tail: None,
@@ -310,7 +452,7 @@ fn spelled_list<L: sittir_core::view::SlotItems>(items: L) -> ListView<'static, 
         before: stamped(TIGHT),
         token: ",",
         after: stamped(SPACE),
-        leading: false,
+        leading: sittir_core::view::Leading::No,
         trailing: sittir_core::view::Trailing::Always,
         head: None,
         tail: None,

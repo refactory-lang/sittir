@@ -4,7 +4,7 @@ import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { portable } from '../src/portable/index.ts';
 import { portableRuntimeTree } from '../src/portable/runtime.ts';
-import { vocabularyFlags } from '../src/portable/vocabulary-paths.ts';
+import { vocabularyModifiers } from '../src/portable/vocabulary-paths.ts';
 
 type Node = { readonly $type: number };
 type Guard = (value: unknown) => boolean;
@@ -23,35 +23,35 @@ const first = (engine: { parse(source: string): unknown }, source: string, kind:
 const rustFunction = (source: string): Node => first(rs, source, rust.kinds.FunctionItem);
 
 describe('the portable runtime tree', () => {
-	it('tests a flag through the kind its path reads', () => {
+	it('tests a modifier through the kind its path reads', () => {
 		const isAsync = guard(rustTree, 'declaration.function.async');
 		expect(isAsync(rustFunction('async fn f() {}'))).toBe(true);
 		expect(isAsync(rustFunction('fn f() {}'))).toBe(false);
 	});
 
-	it('tests a flag under a refinement, with the refinement', () => {
+	it('tests a modifier under a refinement, with the refinement', () => {
 		const publicAsync = guard(rustTree, 'declaration.function.public.async');
 		expect(publicAsync(rustFunction('pub async fn f() {}'))).toBe(true);
 		expect(publicAsync(rustFunction('async fn f() {}'))).toBe(false);
 		expect(publicAsync(rustFunction('pub fn f() {}'))).toBe(false);
 	});
 
-	it('answers false, without throwing, where the kind has no plan for the flag', () => {
+	it('answers false, without throwing, where the kind has no plan for the modifier', () => {
 		const pythonFunction = first(py, 'def f():\n\tpass\n', python.kinds.FunctionDefinition);
 		expect(guard(pythonTree, 'declaration.function.const')(pythonFunction)).toBe(false);
 		expect(guard(rustTree, 'declaration.function.async')(pythonFunction)).toBe(false);
 	});
 
-	it('has a guard for every flag the vocabulary declares on a path, and keeps the public tree flag-free', () => {
-		for (const [path, segment] of vocabularyFlags) expect(typeof at(rustTree, `${path}.${segment}`), `${path}.${segment}`).toBe('function');
+	it('has a guard for every modifier the vocabulary declares on a path, and keeps the public tree modifier-free', () => {
+		for (const [path, segment] of vocabularyModifiers) expect(typeof at(rustTree, `${path}.${segment}`), `${path}.${segment}`).toBe('function');
 		expect(Object.keys(portable.is.declaration.function)).not.toContain('async');
 	});
 });
 
-describe('a flag a presence keyword sets', () => {
+describe('a modifier a presence keyword sets', () => {
 	const firstOf = (source: string, kind: number): Node => first(rs, source, kind);
 	it.each([
-		['type.reference.exclusive', 'fn f(r: &mut u8) {}', 'fn f(r: &u8) {}', rust.kinds.ReferenceType],
+		['type.expression.reference.exclusive', 'fn f(r: &mut u8) {}', 'fn f(r: &u8) {}', rust.kinds.ReferenceType],
 		['declaration.parameter.mutable', 'fn f(mut x: u8) {}', 'fn f(x: u8) {}', rust.kinds.Parameter],
 		['declaration.parameter.receiver.mutable', 'impl S { fn f(&mut self) {} }', 'impl S { fn f(&self) {} }', rust.kinds.SelfParameter]
 	])('%s tells the keyword from its absence', (path, set, unset, kind) => {

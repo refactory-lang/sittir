@@ -16,11 +16,6 @@ typescript.buildAmbientDeclarationGlobal(undefined);
 // @ts-expect-error an ambient declaration global takes no options
 typescript.buildAmbientDeclarationGlobal(undefined, {});
 
-typescript.buildTypeQueryCallExpression();
-typescript.buildTypeQueryCallExpression(undefined);
-// @ts-expect-error a type query call expression takes no options
-typescript.buildTypeQueryCallExpression(undefined, {});
-
 python.buildSuiteBlock();
 python.buildSuiteBlock(undefined);
 // @ts-expect-error a suite block takes no options

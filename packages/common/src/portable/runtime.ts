@@ -1,13 +1,13 @@
 import type { Engine, LanguageAPI, PortableStructure, TriviaFacts } from '@sittir/types';
 import { inLanguage } from '../language.ts';
 import { portableBuilder } from './build.ts';
-import { builtReadsAs, classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, readsAs, slotsOf } from './classify.ts';
+import { builtReadsAs, classifierOf, factsOf, modifierHolders, modifierHolds, otherTested, portableTextOf, readSlots, readsAs, slotsOf } from './classify.ts';
 import { languageGuardOf, type PortableLanguage } from './language-guard.ts';
 import { portableReader, type PortableCarried } from './read.ts';
 import { portableTrees, type LanguageGuard, type PortableGuardTree } from './tree.ts';
-import { vocabularyAliasPaths, vocabularyFlags, vocabularyNamespaces, vocabularyPaths } from './vocabulary-paths.ts';
+import { vocabularyAliasPaths, vocabularyModifiers, vocabularyNamespaces, vocabularyPaths } from './vocabulary-paths.ts';
 
-const flagOf = new Map<string, readonly [path: string, flag: string]>(vocabularyFlags.map(([path, segment, flag]) => [`${path}.${segment}`, [path, flag]]));
+const flagOf = new Map<string, readonly [path: string, flag: string]>(vocabularyModifiers.map(([path, segment, flag]) => [`${path}.${segment}`, [path, flag]]));
 
 const runtimeTrees = new WeakMap<PortableLanguage, PortableGuardTree<string, LanguageGuard>>();
 
@@ -19,7 +19,7 @@ export function portableRuntimeTree(language: PortableLanguage): PortableGuardTr
 			const flagged = flagOf.get(leaf);
 			if (flagged === undefined) return languageGuardOf(language, ofLanguage, (rows, value) => readsAs(rows, leaf, value));
 			const [path, flag] = flagged;
-			return languageGuardOf(language, ofLanguage, (rows, value) => readsAs(rows, path, value) && flagHolds(rows, value, flag));
+			return languageGuardOf(language, ofLanguage, (rows, value) => readsAs(rows, path, value) && modifierHolds(rows, value, flag));
 		};
 		runtimeTrees.set(language, (tree = portableTrees<string, LanguageGuard, string>([...vocabularyPaths, ...flagOf.keys()], vocabularyNamespaces, vocabularyAliasPaths, guardOf).is));
 	}
@@ -52,13 +52,13 @@ export async function portableRuntime<API extends LanguageAPI>(engine: Engine<AP
 		kindName: (kind) => trivia.kindName(kind),
 		classify: classifierOf(rows),
 		factsOf: (node, container) => factsOf(rows, node, container),
-		flagHolds: (value, flag) => flagHolds(rows, value, flag),
-		flagsOf: (kind) => Object.keys(rows.flags[kind] ?? {}),
+		modifierHolds: (value, flag) => modifierHolds(rows, value, flag),
+		modifiersOf: (kind) => Object.keys(rows.modifiers[kind] ?? {}),
 		textOf: (value) => portableTextOf(rows, value),
 		slotsOf: (node) => slotsOf(rows, node),
 		readSlots: (node, path, flags) => readSlots(rows, node, path, flags),
 		otherTested: (node, path) => otherTested(rows, node, path),
-		flagHolders: (node, flags) => flagHolders(rows, node, flags)
+		modifierHolders: (node, flags) => modifierHolders(rows, node, flags)
 	});
 	return Object.freeze({ engine, is: portableRuntimeTree(language), build, read });
 }

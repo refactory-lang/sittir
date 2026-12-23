@@ -50,8 +50,8 @@ describe.each(['arena', 'object'] as const)('the rust hoist builds through its w
 		if (tuple === undefined || !e.is.constItem(tuple)) throw new Error('expected a const item');
 		const type = tuple.type();
 		if (!e.is.tupleType(type)) throw new Error('expected a tuple type');
-		const list = type.$query().$descendants.ofType(e.kinds.Types).at(0);
+		const list = type.$query().$descendants.ofType(e.kinds.TupleTypeElements).at(0);
 		if (list === undefined) throw new Error('expected the type list');
-		expect(type.$with.types(list.$with.delimiter(Delimiter.Trailing)).$render()).toBe('(u8, u16,)');
+		expect(type.$with.elements(list.$with.delimiter(Delimiter.Trailing)).$render()).toBe('(u8, u16,)');
 	});
 });

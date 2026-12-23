@@ -4,16 +4,16 @@ import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { builtFlags, containerSetFlags, textBuilt } from '@sittir/common/engine';
+import { builtModifiers, containerSetModifiers, textBuilt } from '@sittir/common/engine';
 import type { PortableBuildArm, PortableBuildTable, PortablePickTest } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
-import { surfaceNodeOf } from '../../../compiler/model/node-map.ts';
+import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
 import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { exactReadsOf, literalValueRead, type ExactReads, type ExactSet, type ExactSlots } from './exact.ts';
 import type { PortableTypedInput } from './typed.ts';
-import { foldNarrowingsOf } from '../../types.ts';
+import { foldMemberTypeText, foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
 export const VOCABULARY_MODULE = '@sittir/types/vocabulary';
 
@@ -70,13 +70,13 @@ export interface MapFoldNarrowings {
 export function mapFoldNarrowingsOf(typedInput: PortableTypedInput): MapFoldNarrowings {
 	const { nodeMap } = typedInput;
 	const narrowing = foldNarrowingsOf(nodeMap, typedInput.kindEntries);
-	const members = new Map([...narrowing.keys()].map((member) => [member.typeName, member] as const));
+	const members = new Map([...narrowing.keys()].map((member) => [foldNarrowingNameOf(member), member] as const));
 	const typeOf = (names: readonly string[]): string => {
 		if (names.length === 1) return names[0]!;
 		const held = names.map((name) => members.get(name)!);
 		const fold = held[0]!.foldedInto!.typeName;
 		const accessors = [...new Set(held.flatMap((member) => narrowing.get(member)!.map(([accessor]) => accessor)))].sort();
-		const readOf = (member: AssembledNode, accessor: string): string => `ReturnType<${narrowing.get(member)!.some(([narrowed]) => narrowed === accessor) ? member.typeName : `T.${fold}`}['${accessor}']>`;
+		const readOf = (member: AssembledNode, accessor: string): string => `ReturnType<${narrowing.get(member)!.some(([narrowed]) => narrowed === accessor) ? foldNarrowingNameOf(member) : `T.${fold}`}['${accessor}']>`;
 		return `{ readonly $type: ${names[0]}['$type']; ${accessors.map((accessor) => `readonly ${accessor}: () => ${held.slice(1).reduce((read, member) => `Extract<${read}, ${readOf(member, accessor)}>`, readOf(held[0]!, accessor))}`).join('; ')} }`;
 	};
 	const rawOf = (kind: string, set: ExactSet): readonly (readonly string[])[] | undefined => {
@@ -91,7 +91,8 @@ export function mapFoldNarrowingsOf(typedInput: PortableTypedInput): MapFoldNarr
 					.map((names) => [names.join(' & '), names] as const)
 			).values()
 		];
-		return held.length === 0 ? [[member.typeName]] : held.filter((names) => names.includes(member.typeName));
+		const own = foldNarrowingNameOf(member);
+		return held.length === 0 ? [[own]] : held.filter((names) => names.includes(own));
 	};
 	return { typeOf, rawOf };
 }
@@ -200,25 +201,29 @@ export function mapFormsOf(
 		if ([...absent].some((slot) => held.has(slot))) return null;
 		const stated = new Set(terms.flatMap((term) => term.required ?? []));
 		const slots = new Map(terms.flatMap((term) => (term.slot === undefined || absent.has(term.slot[0]) ? [] : [term.slot])));
-		const nonEmpty = new Set(
-			arm.owners !== undefined
-				? []
-				: arm.slots
-						.filter((route) => !absent.has(route.name) && listed(path, route.name) && arm.slots.every((other) => other.name !== route.name || other.nonEmpty === true))
-						.map((route) => route.name)
-		);
-		const required = new Set([...stated].filter((slot) => !slots.has(slot) && !nonEmpty.has(slot)));
+		const needing = (minimum: 1 | 2): ReadonlySet<string> =>
+			new Set(
+				arm.owners !== undefined
+					? []
+					: arm.slots
+							.filter((route) => !absent.has(route.name) && listed(path, route.name) && Math.min(...arm.slots.flatMap((other) => (other.name === route.name ? [other.minimum ?? 0] : []))) === minimum)
+							.map((route) => route.name)
+			);
+		const nonEmpty = needing(1);
+		const twoOrMore = needing(2);
+		const filled = new Set([...nonEmpty, ...twoOrMore]);
+		const required = new Set([...stated].filter((slot) => !slots.has(slot) && !filled.has(slot)));
 		const typed = [...slots]
 			.sort(([a], [b]) => byCodepoint(a, b))
-			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || nonEmpty.has(slot) ? '' : '?'}: ${type}`);
-		const args = [keys(required), keys(absent), typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`, keys(nonEmpty)];
+			.map(([slot, type]) => `readonly ${slot}${stated.has(slot) || held.has(slot) || filled.has(slot) ? '' : '?'}: ${type}`);
+		const args = [keys(required), keys(absent), typed.length === 0 ? '{}' : `{ ${typed.join('; ')} }`, keys(nonEmpty), keys(twoOrMore)];
 		while (args.length > 0 && (args.at(-1) === 'never' || (args.length === 3 && args.at(-1) === '{}'))) args.pop();
 		return args.length === 0 ? undefined : `V.Form<${args.join(', ')}>`;
 	};
 	const formsOf = (path: string): readonly string[] | undefined => {
 		const arms = (table.paths[path]?.arms ?? []).filter((arm) => !arm.when.some((test) => 'text' in test));
 		if (arms.length === 0 || textKind(vocabulary, path)) return undefined;
-		const held = new Set([...vocabulary.slots(path)].flatMap(([slot, facts]) => (facts.optional || facts.flag ? [] : [slot])));
+		const held = new Set([...vocabulary.slots(path)].flatMap(([slot, facts]) => (facts.optional || facts.modifier ? [] : [slot])));
 		const forms = arms.map((arm) => formOf(path, arm, held));
 		if (forms.some((form) => form === undefined)) return undefined;
 		return [...new Set(forms.filter((form): form is string => typeof form === 'string'))];
@@ -240,11 +245,11 @@ export const textBuiltPaths = ({ table }: PortableTypedInput): readonly string[]
 		.map(([path]) => path)
 		.sort(byCodepoint);
 
-export const mapFlagsOf = ({ table }: PortableTypedInput): readonly (readonly [path: string, flags: readonly string[]])[] => {
-	const set = containerSetFlags(table);
+export const mapModifiersOf = ({ table }: PortableTypedInput): readonly (readonly [path: string, flags: readonly string[]])[] => {
+	const set = containerSetModifiers(table);
 	return Object.keys(table.paths)
 		.sort(byCodepoint)
-		.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtFlags(arm), ...(set.get(arm.kind) ?? [])]))].sort(byCodepoint)]);
+		.map((path) => [path, [...new Set(table.paths[path]!.arms.flatMap((arm) => [...builtModifiers(arm), ...(set.get(arm.kind) ?? [])]))].sort(byCodepoint)]);
 };
 
 export type MapFacts = readonly (readonly [path: string, facts: readonly (readonly [fact: string, texts: readonly (readonly string[])[]])[]])[];
@@ -302,7 +307,7 @@ export function mapInputsOf(typedInput: PortableTypedInput): readonly (readonly 
 export function mapNodesOf({ nodeMap, kindEntries }: PortableTypedInput, reads: ExactReads): readonly (readonly [path: string, ids: readonly string[]])[] {
 	const ids = new Map<string, string[]>();
 	for (const [kind, list] of reads.entries) {
-		const id = kindDiscriminantExpr(kind, nodeMap, kindEntries);
+		const id = kindDiscriminantExpr(surfaceNodeOf(nodeMap.nodes.get(kind))?.kind ?? kind, nodeMap, kindEntries);
 		for (const path of reads.readPathsOf(list)) {
 			const at = ids.get(path) ?? ids.set(path, []).get(path)!;
 			if (!at.includes(id)) at.push(id);
@@ -376,10 +381,11 @@ export interface GrammarMapOutput {
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
-	readonly flags: readonly (readonly [path: string, flags: readonly string[]])[];
+	readonly modifiers: readonly (readonly [path: string, flags: readonly string[]])[];
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
+	readonly copies: readonly string[];
 }
 
 export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots): GrammarMapOutput {
@@ -389,7 +395,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 	const { armsOf } = mapArmsOf(typedInput, reads, map);
 	const slots = mapSlots(typedInput, exact);
 	const { forms, unformed } = mapFormsOf(typedInput, reads, slots, armsOf);
-	const flags = mapFlagsOf(typedInput);
+	const flags = mapModifiersOf(typedInput);
 	const facts = mapFactsOf(typedInput);
 	const lines = [
 		GENERATED_HEADER,
@@ -440,7 +446,7 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		'\treadonly nodes: V.NodesOf<{',
 		...mapNodesOf(typedInput, reads).map(([path, ids]) => `\t\treadonly ${q(path)}: ${ids.join(' | ')};`),
 		'\t}, T.BoundByKindId, T.ParsedByKindId>;',
-		'\treadonly flags: {',
+		'\treadonly modifiers: {',
 		...flags.map(([path, named]) => `\t\treadonly ${q(path)}: ${unionOf(named.map(q))};`),
 		'\t};',
 		'\treadonly facts: {',
@@ -474,13 +480,23 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		`export type ${map}Fits = V.Assert<V.Fits<${map}>>;`,
 		''
 	];
+	const narrowing = foldNarrowingsOf(nodeMap, typedInput.kindEntries);
+	const built = new Set(Object.values(typedInput.table.paths).flatMap(({ arms }) => arms.map((arm) => arm.kind)));
+	const copies = [...narrowing.keys()].filter((member) => isFoldedCopy(member) && (narrowed.includes(foldNarrowingNameOf(member)) || (member.kindId !== undefined && built.has(member.kindId))));
+	const copyNames = copies.map(foldNarrowingNameOf).sort();
+	const imported = narrowed.filter((name) => !copyNames.includes(name));
 	if (narrowed.length > 0)
 		lines.splice(
 			lines.indexOf(''),
 			0,
 			"import type { SupertypeSurface } from '@sittir/types';",
-			`import type { ${narrowed.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`
+			...(imported.length === 0 ? [] : [`import type { ${imported.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`])
 		);
+	lines.splice(
+		lines.findIndex((line) => line.startsWith(`export interface ${map} `)),
+		0,
+		...copies.flatMap((copy) => [`export type ${foldNarrowingNameOf(copy)} = ${foldMemberTypeText(copy, nodeMap, typedInput.kindEntries, narrowing, 'T.')};`, ''])
+	);
 	const textInputs = textBuiltPaths(typedInput);
 	return {
 		source: lines.join('\n'),
@@ -489,9 +505,10 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		slots,
 		textInputs,
 		textValues: textInputs.filter((path) => textValued(typedInput.input.vocabulary, path)),
-		flags,
+		modifiers: flags,
 		facts: facts.map(([path, named]) => [path, named.map(([fact]) => fact)] as const),
 		decided,
-		tails
+		tails,
+		copies: copyNames
 	};
 }

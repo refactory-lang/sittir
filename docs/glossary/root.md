@@ -31,7 +31,7 @@ One wasm binding per web-tree-sitter instance, shared by every loader. `Parser.i
 
 ### `packages/codegen/src/engine-loader.ts::errorNodesOf`
 
-The ERROR and MISSING nodes of a parse, found by descending only into nodes that hold an error (`hasError`). It is the one derivation of upstream's errors for a rejected-syntax witness: the judge asks whether there are any (`compiler/diagnostics/rule-causes.ts::upstreamRejects`), and the witness test asks whether one overlaps a node of the claimed kind in the grammar's own parse.
+The ERROR and MISSING nodes of a parse, found by descending only into nodes that hold an error (`hasError`). A missing token the tree does not show (python's `_newline`) is no node's child, so a node that holds an error none of its children holds is itself the one named. It is the one derivation of upstream's errors for a rejected-syntax witness: the judge asks whether there are any (`compiler/diagnostics/rule-causes.ts::upstreamRejects`), and the witness test asks whether one overlaps a node of the claimed kind in the grammar's own parse.
 
 ### `packages/codegen/src/polymorph-variant.ts::assertNever`
 
@@ -1264,10 +1264,14 @@ The diagnostics emit raised for the grammar: an accessor name that holds more th
 
 The typed portable module for the grammar, or undefined when the grammar has no routes input.
 
-### `packages/codegen/src/generate.ts::Emitted`
+### `packages/codegen/src/emit-generated.ts::Emitted`
 
 A module's emitted text and the diagnostics gen reports with it.
 
-### `packages/codegen/src/generate.ts::emitGenerated`
+### `packages/codegen/src/emit-generated.ts::emitMessage`
+
+An emit diagnostic as one line: the path and slot it names, or its module, then its message.
+
+### `packages/codegen/src/emit-generated.ts::emitGenerated`
 
 One module's text from its pinned emitter (`emitModule`). A pinned gap throws `GrammarDiagnosticError`, so a grammar is never left half written: `generate` returns nothing for its caller to write. An emit with no text and no gap is a bug of the emitter and throws an error naming the module.

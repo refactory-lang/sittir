@@ -43,15 +43,7 @@ export namespace Declaration {
 				readonly indexType?: Slot<G, K, 'indexType', V.Identifier.Any<G> | V.Type.Any<G>>;
 				readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | string>;
 				readonly readonly?: Flag;
-				readonly sign?: Slot<G, K, 'sign', string>;
 				readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-			}
-			export namespace Index {
-				export interface Mapped<G extends GrammarMap, K extends Under<'declaration.member.signature.index.mapped'> = 'declaration.member.signature.index.mapped'> extends SubKindOf<V.Declaration.Member.Signature.Index<G, K>> {
-					// claimed by t
-					readonly $path: K;
-					readonly mappedTypeClause: Slot<G, K, 'mappedTypeClause', V.Clause.MappedType<G>>;
-				}
 			}
 		}
 	}

@@ -19,10 +19,10 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { emitModule } from './bindings/read.ts';
-import type { EmitDiagnostic, EmitInputs, EmitModule, EmitRequest } from './emitters/inputs/index.ts';
+import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
 import type { TypesEmitInput } from './emitters/inputs/types.ts';
 import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
+import { emitGenerated, emitMessage } from './emit-generated.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -96,24 +96,6 @@ export interface GenerateConfig {
 	compilation?: Compilation;
 	allowDiagnostics?: ReadonlySet<string>;
 	rederiveJoinSeams?: boolean;
-}
-
-export interface Emitted {
-	readonly text: string;
-	readonly diagnostics: readonly EmitDiagnostic[];
-}
-
-const emitMessage = ({ module, path, slot, message }: EmitDiagnostic): string => `${path === undefined ? module : `${path}${slot === undefined ? '' : `.${slot}`}`}: ${message}`;
-
-export async function emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted> {
-	const { text, diagnostics } = await emitModule(grammar, request);
-	const gaps = diagnostics.filter(({ code }) => code === 'emit-pinned-gap');
-	if (gaps.length > 0) {
-		const blocked = gaps.map((gap): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: gap.code, severity: 'error', canProceed: false, message: emitMessage(gap) }));
-		throw new GrammarDiagnosticError(blocked, blocked);
-	}
-	if (text === undefined) throw new Error(`the emitter of ${request.module} returned no text and reported no pinned gap`);
-	return { text, diagnostics };
 }
 
 export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
@@ -253,7 +235,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: code === 'portable-narrowing-intersected'
 									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
-									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
+									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a modifier builds a presence slot, so claim it as a modifier`
 								: code === 'portable-wrapper-seats-differ'
 									? `${path}.${slot}: a built ${kinds[0]} has no one place, since its seats leave two chains once it is dropped, or an arm admits it though it can hold a kind the arm refuses`
 								: code === 'portable-preset-stepless'

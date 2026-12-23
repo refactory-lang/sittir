@@ -1,0 +1,17 @@
+{
+	"roots": [
+		{
+			"label": "main",
+			"file": "main.py",
+			"sites": [
+				{ "label": "log, declared", "text": "log", "at": [4, 7], "declares": "log" },
+				{ "label": "value, declared", "text": "value", "at": [8, 13], "declares": "value" },
+				{ "label": "total, assigned first", "text": "total", "at": [27, 32], "declares": "total", "uses": "total", "reads": false, "writes": true },
+				{ "label": "total, assigned again", "text": "total", "at": [37, 42], "declares": "total", "uses": "total", "reads": false, "writes": true },
+				{ "label": "total, added to", "text": "total", "at": [47, 52], "declares": "total", "uses": "total", "writes": true },
+				{ "label": "log, called", "text": "log", "at": [58, 61], "uses": "log" },
+				{ "label": "total, passed", "text": "total", "at": [62, 67], "uses": "total" }
+			]
+		}
+	]
+}

@@ -1505,6 +1505,7 @@ const {
 	bareAccepts: _BARE_ACCEPTS,
 	enumsOfMember: _ENUMS_OF_MEMBER,
 	kindNames: KIND_NAMES,
+	kindIdNames: TSKindId,
 	wrapKindIds: _wrapKindIds,
 	wrapElementKinds: _wrapElementKinds,
 	wrapDirectKinds: _wrapDirectKinds,

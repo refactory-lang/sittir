@@ -2,15 +2,20 @@
 import type {
 	TokenBindingPattern,
 	TokenRepetitionPattern,
+	TokenRepetition,
 	NonSpecialToken,
+	HigherRankedTraitBound,
+	RemovedTraitBound,
 	ScopedUseList,
 	UseList,
 	UseAsClause,
 	UseWildcard,
 	BracketedType,
+	Lifetime,
 	GenericFunction,
 	GenericType,
 	GenericTypeWithTurbofish,
+	UseBounds,
 	MacroInvocation,
 	UnaryExpression,
 	TryExpression,
@@ -42,21 +47,43 @@ import type {
 	GenBlock,
 	TryBlock,
 	Block,
+	GenericPattern,
+	TuplePattern,
+	SlicePattern,
+	TupleStructPattern,
+	StructPattern,
+	MutPattern,
+	RefPattern,
+	CapturedPattern,
+	ReferencePattern,
 	Metavariable,
+	FunctionTypeTraitForm,
+	ParenthesizedTraitBound,
+	ParenthesizedPattern,
+	QualifiedIdentifier,
+	ConstPattern,
+	MacroPattern,
 	UnitExpression,
 	Identifier,
 	Self,
 	Super,
 	Crate,
+	WildcardPattern,
 	SelfModule,
 	TokenTreePattern,
+	TokenTree,
 	Expression,
 	DelimTokenTree,
 	ReferenceExpression,
 	ArrayExpression,
 	ClosureExpression,
+	RangePattern,
+	OrPattern,
 	Literal,
+	LiteralPattern,
 	Dollar,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -69,7 +96,6 @@ export type TokenPattern =
 
 export type UseClause =
 	| SelfModule
-	| Metavariable
 	| Super
 	| Crate
 	| Identifier
@@ -104,7 +130,6 @@ export type ExpressionExceptRange =
 	| BreakExpression
 	| ContinueExpression
 	| IndexExpression
-	| Metavariable
 	| ClosureExpression
 	| ParenthesizedExpression
 	| StructExpression
@@ -125,6 +150,37 @@ export type DelimTokens = NonSpecialToken | Dollar | DelimTokenTree;
 export type NonDelimToken = NonSpecialToken | Dollar;
 
 export type Condition = Expression | LetCondition | LetChain;
+
+export type TraitObjectBound =
+	| Lifetime
+	| UseBounds
+	| HigherRankedTraitBound
+	| RemovedTraitBound
+	| Identifier
+	| ScopedTypeIdentifier
+	| GenericType
+	| FunctionTypeTraitForm
+	| ParenthesizedTraitBound;
+
+export type PatternWithoutRest =
+	| LiteralPattern
+	| Identifier
+	| QualifiedIdentifier
+	| GenericPattern
+	| TuplePattern
+	| TupleStructPattern
+	| StructPattern
+	| RefPattern
+	| SlicePattern
+	| CapturedPattern
+	| ReferencePattern
+	| MutPattern
+	| RangePattern
+	| OrPattern
+	| ConstPattern
+	| MacroPattern
+	| WildcardPattern
+	| ParenthesizedPattern;
 
 export namespace TokenPattern {
 	export type Kind = '_token_pattern';
@@ -150,11 +206,18 @@ export namespace Condition {
 	export type Kind = '_condition';
 }
 
+export namespace TraitObjectBound {
+	export type Kind = '_trait_object_bound';
+}
+
+export namespace PatternWithoutRest {
+	export type Kind = '_pattern_without_rest';
+}
+
 export type ScopedIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
@@ -168,12 +231,12 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
 		| ScopedIdentifier
 		| GenericTypeWithTurbofish
+		| BracketedType
 		| undefined;
 	readonly name: () => Identifier;
 };
@@ -182,7 +245,6 @@ export type ScopedTypeIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
@@ -194,10 +256,99 @@ export type ScopedTypeIdentifier = {
 	readonly name: () => Identifier;
 };
 
+export type TokenTreePatternParen = {
+	readonly $type: TSKindId.ParenTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreePatternBracket = {
+	readonly $type: TSKindId.BracketTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreePatternBrace = {
+	readonly $type: TSKindId.BraceTokenTreeMacro;
+	readonly tokens: () => readonly (
+		| TokenTreePattern
+		| TokenRepetitionPattern
+		| TokenBindingPattern
+		| Metavariable
+		| NonSpecialToken
+	)[];
+};
+
+export type TokenTreeParen = {
+	readonly $type: TSKindId.ParenTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
+export type TokenTreeBracket = {
+	readonly $type: TSKindId.BracketTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
+export type TokenTreeBrace = {
+	readonly $type: TSKindId.BraceTokenTreeMacro;
+	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
+};
+
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.ParenTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.BracketTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.BraceTokenTreeMacro]: {
+			readonly tokens: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.QualifiedIdentifier]: {
+			readonly qualifier: {
+				readonly texts: {
+					readonly self: TSKindId.SelfModule;
+					readonly super: TSKindId.Super;
+					readonly crate: TSKindId.Crate;
+				};
+				readonly leaf: Identifier;
+			};
+			readonly name: {
+				readonly texts: {
+					readonly super: TSKindId.Super;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+	};
+}
+
 export interface SubBuilderRowKind {
 	arrayExpression: TSKindId.ArrayExpressionList;
 	'arrayExpression.list': TSKindId.ArrayExpressionList;
-	'arrayExpression.semi': TSKindId.ArrayExpressionSemi;
+	'arrayExpression.repeat': TSKindId.ArrayExpressionRepeat;
 	charLiteral: TSKindId.CharLiteralPlain;
 	'charLiteral.empty': TSKindId.CharLiteralEmpty;
 	'charLiteral.escaped': TSKindId.CharLiteralEscapedSimple;
@@ -227,8 +378,7 @@ export interface SubBuilderRowKind {
 	'declarationStatement.foreignMod.semi': TSKindId.ForeignModItemSemi;
 	'declarationStatement.function': TSKindId.FunctionItem;
 	'declarationStatement.functionSignature': TSKindId.FunctionSignatureItem;
-	'declarationStatement.impl.body': TSKindId.ImplItemBody;
-	'declarationStatement.impl.semi': TSKindId.ImplItemSemi;
+	'declarationStatement.impl': TSKindId.ImplItem;
 	'declarationStatement.innerAttribute': TSKindId.InnerAttributeItem;
 	'declarationStatement.let': TSKindId.LetDeclaration;
 	'declarationStatement.macro': TSKindId.MacroDefinitionParen;
@@ -261,8 +411,6 @@ export interface SubBuilderRowKind {
 	'foreignModItem.semi': TSKindId.ForeignModItemSemi;
 	'functionType.fnForm': TSKindId.FunctionTypeFnForm;
 	'functionType.traitForm': TSKindId.FunctionTypeTraitForm;
-	'implItem.body': TSKindId.ImplItemBody;
-	'implItem.semi': TSKindId.ImplItemSemi;
 	integerLiteral: TSKindId.IntegerLiteralDecimal;
 	'integerLiteral.binary': TSKindId.IntegerLiteralBinary;
 	'integerLiteral.decimal': TSKindId.IntegerLiteralDecimal;
@@ -276,7 +424,7 @@ export interface SubBuilderRowKind {
 	'matchArm.withComma': TSKindId.MatchArmWithComma;
 	'modItem.external': TSKindId.ModItemExternal;
 	'modItem.inline': TSKindId.ModItemInline;
-	'orPattern.binary': TSKindId.OrPatternBinary;
+	'orPattern.list': TSKindId.OrPatternList;
 	'orPattern.prefix': TSKindId.OrPatternPrefix;
 	'pointerType.const': TSKindId.PointerTypeConst;
 	'pointerType.mut': TSKindId.PointerTypeMut;
@@ -294,12 +442,15 @@ export interface SubBuilderRowKind {
 	'structItem.brace': TSKindId.StructItemBrace;
 	'structItem.tuple': TSKindId.StructItemTuple;
 	'structItem.unit': TSKindId.StructItemUnit;
-	tokenTree: TSKindId.TokenTreeParen;
-	'tokenTree.brace': TSKindId.TokenTreeBrace;
-	'tokenTree.bracket': TSKindId.TokenTreeBracket;
-	'tokenTree.paren': TSKindId.TokenTreeParen;
-	tokenTreePattern: TSKindId.TokenTreePatternParen;
-	'tokenTreePattern.brace': TSKindId.TokenTreePatternBrace;
-	'tokenTreePattern.bracket': TSKindId.TokenTreePatternBracket;
-	'tokenTreePattern.paren': TSKindId.TokenTreePatternParen;
+	tokenTree: TSKindId.ParenTokenTreeMacro;
+	'tokenTree.brace': TSKindId.BraceTokenTreeMacro;
+	'tokenTree.bracket': TSKindId.BracketTokenTreeMacro;
+	'tokenTree.paren': TSKindId.ParenTokenTreeMacro;
+	tokenTreePattern: TSKindId.ParenTokenTreeMacro;
+	'tokenTreePattern.brace': TSKindId.BraceTokenTreeMacro;
+	'tokenTreePattern.bracket': TSKindId.BracketTokenTreeMacro;
+	'tokenTreePattern.paren': TSKindId.ParenTokenTreeMacro;
+	wherePredicate: TSKindId.WherePredicateTypeBound;
+	'wherePredicate.lifetime': TSKindId.WherePredicateLifetime;
+	'wherePredicate.typeBound': TSKindId.WherePredicateTypeBound;
 }

@@ -1,3 +1,5 @@
+export type * from './pattern.ts';
+
 import type { MatchExpressions } from '../match-expressions/index.ts';
 import type { TuplePatterns } from '../destructuring/tuple-patterns/index.ts';
 

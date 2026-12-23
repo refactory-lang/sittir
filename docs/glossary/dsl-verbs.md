@@ -826,6 +826,10 @@ Narrows a supertype a site references, and puts the narrowed body at the site in
 - **What it changes.** The site no longer reduces through the supertype, so the parser can meet in one state choices upstream met in separate states: a new conflict when no precedence ranks them, or a silent decision when the site sits inside its owner's precedence. The grammar proves these with its consumer's probe against upstream. Queries naming the supertype find nothing at the site, and the site's field is typed by the admitted kinds.
 - **Refusals.** A rule already being placed on this walk is refused (`'<rule>' holds itself`). So is a kind admitted with a restriction, since that would copy it. So is a narrowed body holding anything a placed body may not hold (`unplaceable`), named as its builder (`'_super' holds field('inner'), and a placed body holds only choices, strings, symbols and aliases of them`): a precedence would be compared in the site's production with precedences upstream never compares with it, a field would override the site's, a pattern or token would change its place in token order, and an inline rule's body would be copied into the site's production. Any refusal raised inside the supertype gains `through the supertype '<name>'`, which names the outermost supertype.
 
+### `packages/codegen/src/dsl/verbs/narrow.ts::onlyArm`
+
+The arm a narrowing leaves alone at a site: a group enrich lifted out is replaced by its own body, since a choice of one arm needs no kind to name it, and the lifted name joins the reach so nothing keeps it alive. Any other arm stays as it is.
+
 ### `packages/codegen/src/dsl/verbs/narrow.ts::flatChoice`
 
 A choice with each member that is itself a choice replaced by its members, one level deep. Placed supertypes nest as choices; flattening them gives the site one choice. A member wrapped in a precedence stays as it is. Anything other than a choice is returned unchanged.

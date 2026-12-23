@@ -862,6 +862,11 @@ export function withOptions<N>(node: N, options: object): N {
 	return out as N;
 }
 
+/** Refuses a list delimiter of `None` on one item, which always spells its separator. */
+export function refuseLoneDelimiter(kind: string, side: 'leading' | 'trailing'): never {
+	throw new Error(`${kind}: one element always spells its ${side} separator, so its delimiter is never None`);
+}
+
 export function orDefault<V>(value: V | undefined, make: () => NoInfer<V>): V {
 	return value ?? make();
 }
@@ -888,6 +893,10 @@ export function isWrapperConfig(
 		(!('$type' in input) || input.$type === own) &&
 		(key in input || Object.keys(input).every((name) => name === '$type' || options?.includes(name) === true))
 	);
+}
+
+export function isItemConfig(input: unknown, ...holders: readonly unknown[]): boolean {
+	return input !== null && typeof input === 'object' && !Array.isArray(input) && !isNodeValue(input) && '$type' in input && !holders.includes(input.$type);
 }
 
 export function configFieldOr(

@@ -11,17 +11,17 @@ export const byText: Element = { $path: 'literal.number', $value: '1' };
 
 declare const callRead: V.Read<TypeScriptMap, 'expression.call'>;
 // @ts-expect-error an import type's source reads only as a string literal
-export const callImportSource: V.BuildInput<TypeScriptMap, 'type.import'>['source'] = callRead;
+export const callImportSource: V.BuildInput<TypeScriptMap, 'type.expression.call.import'>['source'] = callRead;
 
-type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.property.getter'>;
+type Getter = V.BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>;
 type Expect<X extends true> = X;
 export type GetterTakesNoParameters = Expect<'parameters' extends keyof Getter ? false : true>;
 
-export const classDecorators: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['decorators'] = ['x'];
-// @ts-expect-error a decorator reads as its expression, so no path names the decorator
+export const classAttributes: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['attributes'] = [{ $path: 'attribute', path: 'x' }];
+// @ts-expect-error a decorator reads as an attribute, so no path names the decorator
 export const decoratorPath: V.Read<TypeScriptMap, 'attribute.decorator'> = { $path: 'attribute.decorator' };
 // @ts-expect-error an import clause holds its specifiers as its names, never as content
-export const clauseContent: V.BuildInput<TypeScriptMap, 'clause.import.names'>['content'] = [];
+export const clauseContent: V.BuildInput<TypeScriptMap, 'declaration.import.clause'>['content'] = [];
 // @ts-expect-error an ambient declaration holds its declaration as its body, never as content
 export const ambientContent: V.BuildInput<TypeScriptMap, 'declaration.ambient'>['content'] = 'x';
 export const comment: V.BuildInput<TypeScriptMap, 'comment.line'> = { $path: 'comment.line', $value: ' x' };
@@ -75,3 +75,13 @@ export const visibilityText: V.PathInput<TypeScriptMap, 'modifier.visibility'> =
 export const primitiveText: V.PathInput<TypeScriptMap, 'type.primitive'> = 'unique symbol';
 // @ts-expect-error a path read as text takes only its own texts at the root
 export const metaOtherText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'super';
+
+type ImportSpecifier = V.BuildInput<TypeScriptMap, 'declaration.import.specifier'>;
+
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: 'a', name: 'b' };
+// @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: 'a', name: 'b' };
+// @ts-expect-error the import statement holds the module, not its namespace binding
+export const namespaceModule: V.BuildInput<TypeScriptMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: 'm', name: 'ns' };
+// @ts-expect-error a template's interpolation has no format specifier
+export const interpolationFormat: V.BuildInput<TypeScriptMap, 'expression.interpolation'>['formatSpec'] = { $path: 'expression.interpolation.format' };

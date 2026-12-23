@@ -103,6 +103,10 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 The public engine a validator reads and renders through, typed for any grammar: `Engine<LanguageAPI>`. One engine per grammar per process, because a coordinate names the tree by the tag its engine minted.
 
+### `packages/tools/src/validate/common.ts::parseHoldsError`
+
+Whether an engine's parse of a source holds an error, a missing token included. A corpus entry that does is upstream syntax the grammar refuses on purpose, and `local.txt` holds its corrected twin. So the counts and censuses that tests keep over the corpus leave its structures to the twin, as the validators skip it.
+
 ### `packages/tools/src/validate/common.ts::kindViewOf`
 
 The kind view a validator crosses data through (`KindView`), built from the engine it loaded: the engine's `rebuildWrappers` for `isWrapper`. It is the view the engine's own render uses, so the detached input `selfContainedRenderInput` builds carries the edges the validated render printed.
@@ -1173,7 +1177,12 @@ The reparse hosts a grammar's corpus supports beyond its declared ones, derived 
 Corpus occurrences and their parents are also indexed under the canonical
 model names of their grammar and display ids. Two physical parser symbols can
 share a display alias while needing different hosts (Python's ordinary and
-for-in-clause lambdas). Their storage-name buckets preserve that distinction;
+for-in-clause lambdas). Their storage-name buckets preserve that distinction. A
+storage name the parser hides counts only where its display is shown by more
+than one symbol, as TypeScript's import alias has its own copy of the dotted
+name (`import x = a.b`) beside the value's and the type's: without a bucket the
+copy would take another symbol's host and never be found in the reparse.
+In every case
 the existing exact grammar-id lookup and structural comparison still verify
 every candidate host.
 
@@ -2088,6 +2097,14 @@ One grammar's raw-node arms, by group. `kind` and `value` count the claimed kind
 ### `packages/tools/src/portable/admission.ts::VOCABULARY_DIR`
 
 The vocabulary's source directory. A probe written outside the workspace packages imports the vocabulary from it by path, since a package specifier resolves only from inside one.
+
+### `packages/tools/src/portable/feature-guard.ts::guardRows`
+
+The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does. Nor does a slot on a path the grammar doesn't compose: accessor annotations give a `type` to a getter and to an auto-accessor, and python has only the getter.
+
+### `packages/tools/src/portable/feature-guard.ts::heldBy`
+
+What a grammar's bindings hold: the paths they claim, and the slots they capture, route, imply by a modifier or read as a hole. A split count, the number of a list's items that sit in its first place, is held where the generated build table stamps one, since it is counted from the list's two routes and no capture names it.
 
 ### `packages/tools/src/portable/feature-guard.ts::UNHELD_SLOTS`
 

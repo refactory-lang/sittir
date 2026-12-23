@@ -22,7 +22,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 	table: {
 		builders: { passStatement: 'nullary' },
-		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } }
+		paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
 	},
 	slots: {},
 	viewed: [],
@@ -30,7 +30,7 @@ const PASS_STATEMENT: EmitInputs['src/portable/build.ts'] = {
 	textInputs: [],
 	textValues: [],
 	textKinds: [],
-	flags: {},
+	modifiers: {},
 	facts: {},
 	holes: [],
 	decided: {},
@@ -103,7 +103,7 @@ describe('a gap in an emitted module', () => {
 describe('an emit with no text and no gap', () => {
 	it('fails as a bug of the emitter, naming the module', async () => {
 		emitted.output = { diagnostics: [] };
-		const { emitGenerated } = await import('../../../generate.ts');
+		const { emitGenerated } = await import('../../../emit-generated.ts');
 		const request = { module: 'src/portable/build.ts' as const, input: PASS_STATEMENT };
 		await expect(emitGenerated('python', request)).rejects.toThrow('the emitter of src/portable/build.ts returned no text and reported no pinned gap');
 	}, 60_000);

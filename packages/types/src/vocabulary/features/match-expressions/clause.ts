@@ -7,16 +7,7 @@ export namespace Clause {
 			// claimed by pr
 			readonly $path: K;
 			readonly guard?: Slot<G, K, 'guard', V.Expression.AnyWithLet<G>>;
-			readonly pattern: Slot<
-				G,
-				K,
-				'pattern',
-				| V.Pattern.Any<G>
-				| V.Statement.Block.Const<G>
-				| V.Expression.Any<G>
-				| V.Identifier.Any<G>
-				| V.Literal.Any<G>
-			>;
+			readonly pattern: Slot<G, K, 'pattern', V.Pattern.Any<G>>;
 		}
 	}
 }

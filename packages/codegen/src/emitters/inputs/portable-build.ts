@@ -26,7 +26,7 @@ export interface PortableEmitInput<Table> {
 	readonly textInputs: readonly string[];
 	readonly textValues: readonly string[];
 	readonly textKinds: readonly string[];
-	readonly flags: Readonly<Record<string, readonly string[]>>;
+	readonly modifiers: Readonly<Record<string, readonly string[]>>;
 	readonly facts: Readonly<Record<string, readonly string[]>>;
 	readonly holes: readonly (readonly [holder: number, key: string])[];
 	readonly readsEmptyWhenAbsent?: Readonly<Record<string, readonly string[]>>;
@@ -34,11 +34,12 @@ export interface PortableEmitInput<Table> {
 	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
 	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	readonly narrowings: Readonly<Record<number, string>>;
+	readonly copies?: readonly string[];
 	readonly folds?: Readonly<Record<number, string>>;
 	readonly tails?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, string>>>>>>;
 }
 
-export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path' | 'portable-emit-ungenerated-read' | 'portable-emit-no-root-arm' | 'portable-emit-held-route';
+export type PortableEmitCode = 'portable-emit-unplaced-path' | 'portable-emit-unplaced-arm' | 'portable-emit-unfit-slot' | 'emit-pinned-gap' | 'portable-emit-type' | 'portable-emit-tail-is-path' | 'portable-emit-ungenerated-read' | 'portable-emit-no-root-arm';
 
 export interface PortableEmitDiagnostic {
 	readonly code: PortableEmitCode;

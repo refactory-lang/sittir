@@ -25,7 +25,7 @@ const RULES = {
 	identifier: { type: PATTERN, value: '[A-Z]+' }
 } as never;
 
-const CLAIMS = ['(construct name: (_) @type) @pattern.expression.call.construct', '(item content: (_) @element)', '(keyword) @pattern.struct.field', '(keyword name: (_) @name value: (_) @pattern)'];
+const CLAIMS = ['(construct name: (_) @type) @pattern.expression.call.construct', '(item content: (_) @element)', '(keyword) @pattern.element.struct.field', '(keyword name: (_) @name value: (_) @pattern)'];
 const SIBLINGS = '(construct arguments: (items item: (_) @arguments item: (item (keyword)) @fields))';
 const LINES = ['(construct arguments: (items item: (_) @arguments))', '(construct arguments: (items item: (item (keyword)) @fields))'];
 

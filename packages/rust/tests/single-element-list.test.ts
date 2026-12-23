@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import { Delimiter } from '@sittir/common/utils';
 import { is } from '../src/is.ts';
 import rust from '../src/index.ts';
@@ -63,27 +64,78 @@ describe('a tuple expression with more than one element', () => {
 	});
 });
 
-describe('a tuple type or pattern with one element', () => {
+describe('a tuple type with one element', () => {
 	const parsedType = (text: string) => {
 		const item = engine.parse(`const A: ${text} = x;\n`).statements()[0];
 		const type = item !== undefined && is.constItem(item) ? item.type() : undefined;
-		if (type === undefined || !is.tupleType(type)) throw new Error(`expected a tuple type: ${text}`);
+		if (type === undefined) throw new Error(`expected a const item with a type: ${text}`);
+		return type;
+	};
+	const parsedTuple = (text: string) => {
+		const type = parsedType(text);
+		if (!is.tupleType(type)) throw new Error(`expected a tuple type: ${text}`);
 		return type;
 	};
 
-	it('renders the separator when the delimiter asks for it, for a type', () => {
-		const text = build.tupleType({ types: build.types({ delimiter: Delimiter.Trailing }, parsedType('(u8, u16)').types()[0]!) }).$render();
+	it('renders the separator that makes it a tuple, when built', () => {
+		const text = build.tupleType({ elements: build.tupleTypeElements(parsedTuple('(u8, u16)').elements()[0]!) }).$render();
 		expect(text).toBe('(u8,)');
 		expect(is.tupleType(parsedType(text))).toBe(true);
 	});
 
-	it('renders the separator when the delimiter asks for it, for a pattern', () => {
-		const text = build.tuplePattern({ elements: build.tuplePatternElements({ delimiter: Delimiter.Trailing }, build.identifier('a')) }).$render();
-		expect(text).toBe('(a,)');
+	it('refuses a delimiter that drops the separator one element always spells', () => {
+		expect(() => build.tupleTypeElements({ delimiter: Delimiter.None }, parsedTuple('(u8, u16)').elements()[0]!)).toThrow(
+			'tuple_type_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
 	});
 
-	it('renders the parenthesised spelling without the delimiter', () => {
-		const parsed = parsedType('(u8, u16)');
-		expect(parsed.$with.types(parsed.types()[0]!).$render()).toBe('(u8)');
+	it('renders it when a parsed tuple of two is cut down to one', () => {
+		const parsed = parsedTuple('(u8, u16)');
+		const text = parsed.$with.elements(parsed.elements()[0]!).$render();
+		expect(text).toBe('(u8,)');
+		expect(is.tupleType(parsedType(text))).toBe(true);
+	});
+
+	it('reads the parenthesised spelling as a parenthesized type, not a tuple', () => {
+		const type = parsedType('(u8)');
+		if (!is.parenthesizedType(type)) throw new Error('expected a parenthesized type: (u8)');
+		expect(type.$render()).toBe('(u8)');
+	});
+});
+
+describe('a tuple pattern with one element', () => {
+	it('renders the separator that makes it a tuple, when built', () => {
+		expect(build.tuplePattern({ elements: build.tuplePatternElements(build.identifier('a')) }).$render()).toBe('(a,)');
+	});
+
+	it('refuses a delimiter that drops the separator one element always spells', () => {
+		expect(() => build.tuplePatternElements({ delimiter: Delimiter.None }, build.identifier('a'))).toThrow(
+			'tuple_pattern_elements: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	});
+});
+
+interface ReadList {
+	readonly delimiter?: Delimiter;
+	$render(): string;
+	readonly $with: { delimiter(delimiter: Delimiter): ReadList; items(...items: readonly unknown[]): ReadList };
+}
+
+describe.each(['object', 'arena'] as const)("a tuple expression's elements read from source in %s storage", async (nodeStorage) => {
+	const stored = await sharedEngine(() => createEngine(rust, { nodeStorage }));
+	const readList = (tuple: string): ReadList => {
+		const [list] = stored.parse(`const A: T = ${tuple};\n`).$query().$descendants.ofType(stored.kinds.TupleExpressionElements) as unknown as Iterable<ReadList>;
+		return list!;
+	};
+
+	it('refuse a delimiter that drops the separator one element always spells', () => {
+		expect(() => readList('(x,)').$with.delimiter(Delimiter.None)).toThrow('tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None');
+		expect(readList('(x,)').$with.delimiter(Delimiter.Trailing).$render()).toBe('x,');
+	});
+
+	it('drop the delimiter they were given when an edit leaves one element', () => {
+		const edited = readList('(x, y)').$with.delimiter(Delimiter.None).$with.items(stored.build.identifier('z'));
+		expect(edited.delimiter).toBeUndefined();
+		expect(edited.$render()).toBe('z,');
 	});
 });

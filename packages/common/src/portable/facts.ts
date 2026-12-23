@@ -1,4 +1,4 @@
-import type { PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat } from '@sittir/types';
+import type { NonEmptyArray, PortableBuildArm, PortableBuildTable, PortableCondition, PortablePickTest, PortableSlotRoute, PortableSlotStep, PortableReadEntry, PortableSeat, TwoOrMoreArray } from '@sittir/types';
 import { setsOn } from '@sittir/model/portable-seats';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import { conditionHolds, type PlanItems } from '../query-holds.ts';
@@ -13,6 +13,14 @@ export const partIs = (value: unknown, part: string): value is { readonly $path:
 	typeof value === 'object' && value !== null && (value as { readonly $path?: unknown }).$path === part && typeof (value as { readonly $value?: unknown }).$value === 'string';
 
 export const spelledValueOf = ({ value, list }: Extract<PortablePickTest, { readonly spelled: string }>): string | readonly [string] => (list === true ? [value] : value);
+
+export const tooFewError = (owner: string, minimum: number): Error => new Error(`${owner} requires at least ${minimum === 1 ? 'one element' : 'two elements'}`);
+
+export function atLeast<N extends 1 | 2, T>(owner: string, minimum: N, items: readonly T[]): N extends 2 ? TwoOrMoreArray<T> : NonEmptyArray<T>;
+export function atLeast<T>(owner: string, minimum: number, items: readonly T[]): readonly T[] {
+	if (items.length < minimum) throw tooFewError(owner, minimum);
+	return items;
+}
 
 export const spelledValueIs = (stated: unknown, value: string, list: boolean): boolean => (list ? Array.isArray(stated) && stated.length === 1 && stated[0] === value : stated === value);
 
@@ -83,16 +91,16 @@ export const takesTextValue = (table: PortableBuildTable, arm: PortableBuildArm)
 export const nullaryBuilt = (table: PortableBuildTable, arm: PortableBuildArm): boolean =>
 	arm.slots.length === 0 && arm.builder !== undefined && table.builders[arm.builder] === 'nullary';
 
-export const builtFlags = (arm: PortableBuildArm): readonly string[] => [
-	...Object.keys(arm.flags),
-	...arm.when.flatMap((test) => ('flag' in test ? [test.flag] : [])),
-	...(arm.facts ?? []).flatMap((fact) => fact.flag ?? [])
+export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
+	...Object.keys(arm.modifiers),
+	...arm.when.flatMap((test) => ('modifier' in test ? [test.modifier] : [])),
+	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
 ];
 
-export const respelledFlags = (table: PortableBuildTable): ReadonlySet<string> =>
-	new Set(Object.values(table.paths).flatMap(({ arms }) => arms.flatMap((arm) => Object.entries(arm.flags).flatMap(([flag, step]) => (step.template === undefined ? [] : [`${arm.kind} ${flag}`])))));
+export const respelledModifiers = (table: PortableBuildTable): ReadonlySet<string> =>
+	new Set(Object.values(table.paths).flatMap(({ arms }) => arms.flatMap((arm) => Object.entries(arm.modifiers).flatMap(([flag, step]) => (step.template === undefined ? [] : [`${arm.kind} ${flag}`])))));
 
-export const readableFlags = (arm: PortableBuildArm): readonly string[] => builtFlags(arm).filter((flag) => arm.flags[flag]?.carriesNode !== true);
+export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);
 
 export const seatSets = (seat: PortableSeat, kind: number): readonly string[] => (seat.within ?? []).flatMap((container) => setsOn(container, kind));
 
@@ -108,7 +116,7 @@ export const tableSlots = (table: PortableBuildTable): readonly PortableSlotRout
 
 export const tableSeats = (table: PortableBuildTable): readonly PortableSeat[] => tableSlots(table).flatMap((slot) => slot.seats);
 
-export const containerSetFlags = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
+export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
 	const out = new Map<number, Set<string>>();
 	for (const seat of tableSeats(table)) for (const kind of seat.kinds) for (const flag of seatSets(seat, kind)) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(flag);
 	return out;
@@ -152,6 +160,20 @@ export const spells = (seat: PortableSeat, text: string): boolean => {
 	const regex = patterns.get(seat.pattern) ?? patterns.set(seat.pattern, new RegExp(seat.pattern.source, seat.pattern.flags)).get(seat.pattern)!;
 	return regex.test(text);
 };
+
+export function admittedWord(text: string, words: Readonly<Record<string, string | number>>, site: string): string {
+	const reason = Object.hasOwn(words, text) ? words[text] : undefined;
+	if (typeof reason === 'string') throw new Error(`${site}: '${text}' ${reason}`);
+	return text;
+}
+
+export function admittedStructure<S extends { readonly $value?: unknown }>(structure: S, words: Readonly<Record<string, string | number>>, site: string): S {
+	if (typeof structure.$value === 'string') admittedWord(structure.$value, words, site);
+	return structure;
+}
+
+export const statesOnly = (structure: object, text: string): boolean =>
+	Object.entries(structure).every(([key, member]) => (key === '$value' ? member === text : key.startsWith('$') || member === undefined));
 
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);

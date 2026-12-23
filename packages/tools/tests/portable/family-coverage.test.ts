@@ -37,15 +37,15 @@ const FAMILIES: Readonly<Record<Grammar, readonly (readonly [kind: string, path:
 		['boolean_operator', 'expression.binary.logical', 2, 2],
 		['comparison_operator', 'expression.binary', 132, 12],
 		['comparison_operator_comparator', 'element.comparator', 11, 11],
-		['complex_pattern', 'pattern.complex', 2, 2],
+		['complex_pattern', 'pattern.expression.binary.arithmetic', 2, 2],
 		['unary_operator', 'expression.unary', 3, 3]
 	],
 	rust: [
 		['binary_expression', 'expression.binary', 18, 18],
 		['compound_assignment_expr', 'expression.assignment.compound', 10, 10],
 		['range_expression_bounded', 'expression.range', 3, 3],
-		['range_pattern_bounded', 'pattern.range', 3, 3],
-		['range_pattern_upper_bounded', 'pattern.range', 2, 2],
+		['range_pattern_bounded', 'pattern.expression.range', 3, 3],
+		['range_pattern_upper_bounded', 'pattern.expression.range', 2, 2],
 		['unary_expression', 'expression.unary', 3, 3]
 	],
 	typescript: [

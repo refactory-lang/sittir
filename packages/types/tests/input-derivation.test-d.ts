@@ -87,6 +87,25 @@ interface Misnarrowed extends V.GrammarMap {
 // @ts-expect-error a form narrowing a slot beyond the slot's override does not fit
 export type MisnarrowedFits = V.Assert<V.Fits<Misnarrowed>>;
 
+interface Needing<F> extends V.GrammarMap {
+	readonly features: V.PythonFeatures;
+	readonly overrides: { readonly 'statement.block': { readonly statements: V.Read<Needing<F>, 'statement.return'>; readonly $forms: F } };
+	readonly inputs: {};
+}
+
+type BlockNeeding<F> = V.InputOf<V.Statement.Block<Needing<F>>, Needing<F>>;
+type One = V.Form<never, never, {}, 'statements'>;
+type Two = V.Form<never, never, {}, never, 'statements'>;
+
+export const oneWhereOneIsNeeded: BlockNeeding<One> = { $path: 'statement.block', statements: [{ $path: 'statement.return' }] };
+// @ts-expect-error a list that needs one item refuses none
+export const noneWhereOneIsNeeded: BlockNeeding<One> = { $path: 'statement.block', statements: [] };
+export const twoWhereTwoAreNeeded: BlockNeeding<Two> = { $path: 'statement.block', statements: [{ $path: 'statement.return' }, { $path: 'statement.return' }] };
+// @ts-expect-error a list that needs two items refuses one
+export const oneWhereTwoAreNeeded: BlockNeeding<Two> = { $path: 'statement.block', statements: [{ $path: 'statement.return' }] };
+// @ts-expect-error a list that needs two items is stated
+export const unstatedWhereTwoAreNeeded: BlockNeeding<Two> = { $path: 'statement.block' };
+
 interface Decides extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {

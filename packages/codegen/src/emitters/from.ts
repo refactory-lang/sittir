@@ -15,7 +15,7 @@ import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf, isFoldedCopy, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts } from './interior.ts';
 import { bareInteriorText, kindNumberShape, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
@@ -32,12 +32,12 @@ type BranchLikeForFrom = AuthoredCompound | AssembledAlias<AuthoredCompound>;
 type FormChildForFrom = AuthoredCompound;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { finalSeatOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { finalSeatOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, holdsOwnKind, fieldResolverName, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, scalarLeafKinds, isWrapChildrenKind, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, fixedTextEntryOf, type LeadingOptions, coercerShadow, shadowedWordsAt, shadowedTextIdPairs, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, looseFoldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
+import { admitStatement, fieldElementType, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, kindEnumMemberDiscriminants, keywordArmTextMapExpr, separatedListSurface, spellingTypeOf, listOptionKeys, leadingOptionsSplit, spellingKeysOf, slotStorageCoercion, splicedEnvelopeKindExprs, storageCallExpr, hoistedListKind, wordMakerOf, wordSiteOf } from './factories.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { bareTextTables, defaultArmKindOf, keywordAliasContent, rankedTextChecks } from '../compiler/model/bare-text.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -49,7 +49,6 @@ import {
 	AssembledEnum,
 	AssembledKeyword,
 	AssembledPunctuation,
-	isKindIdStored,
 	isNodeRef,
 	storageKindOfRef,
 	storageNodeOf
@@ -90,6 +89,7 @@ interface InternedKindTables {
 	readonly named: Map<string, readonly string[]>;
 	readonly sites: (readonly (readonly [string, string])[])[];
 	readonly siteKeys: string[];
+	readonly members: string[];
 }
 
 function buildKindInterner(supertypeByKey: Map<string, string>, tables: InternedKindTables): KindInterner {
@@ -99,6 +99,11 @@ function buildKindInterner(supertypeByKey: Map<string, string>, tables: Interned
 		if (idx !== -1) return `_S${idx}`;
 		tables.sites.push([...refused]);
 		return `_S${tables.siteKeys.push(key) - 1}`;
+	};
+	const members = (pairs: readonly (readonly [string, number])[]): string => {
+		const key = asciiJson(pairs);
+		const idx = tables.members.indexOf(key);
+		return `_members${idx === -1 ? tables.members.push(key) - 1 : idx}`;
 	};
 	const kindsOf = (kinds: readonly string[]): string => {
 		const superKey = [...kinds].sort().join('\n');
@@ -116,7 +121,7 @@ function buildKindInterner(supertypeByKey: Map<string, string>, tables: Interned
 		}
 		return `_K${idx}`;
 	};
-	return Object.assign(kindsOf, { site });
+	return Object.assign(kindsOf, { site, members });
 }
 
 function ownOptionReads(owner: string, keys: readonly string[], config: string, options: string, indent = '  ', guard = `_isConfigBag(${config})`): string[] {
@@ -155,7 +160,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldHoistedRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 const RAW_BINDING = 'const F = RawBuilders as PlainBuilders<typeof RawBuilders>;';
 
@@ -184,6 +189,7 @@ const RESOLVER_TABLES: readonly (readonly [table: keyof LooseResolverTables<obje
 	['bareAccepts', '_BARE_ACCEPTS'],
 	['enumsOfMember', '_ENUMS_OF_MEMBER'],
 	['kindNames', 'KIND_NAMES'],
+	['kindIdNames', 'TSKindId'],
 	['wrapKindIds', '_wrapKindIds'],
 	['wrapElementKinds', '_wrapElementKinds'],
 	['wrapDirectKinds', '_wrapDirectKinds'],
@@ -218,6 +224,7 @@ const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 		'configFieldOr',
 		'currentHandle',
 		'describeValue',
+		'isItemConfig',
 		'isNodeOfKind',
 		'isNodeValue',
 		'isWrapperConfig',
@@ -362,9 +369,9 @@ const constantTable = (name: string, type: TypeExpression, value: ValueExpressio
 });
 
 class TableMarks {
-	readonly #groups: (readonly DeclaredItem[])[] = [];
+	readonly #groups: (readonly (DeclaredItem | TextBlockItem)[])[] = [];
 
-	mark(group: readonly DeclaredItem[]): string {
+	mark(group: readonly (DeclaredItem | TextBlockItem)[]): string {
 		return `\u0000${this.#groups.push(group) - 1}`;
 	}
 
@@ -388,14 +395,19 @@ class TableMarks {
 	}
 }
 
-function internedKindTables(tables: InternedKindTables): ConstantItem[] {
+function internedKindTables(tables: InternedKindTables): (ConstantItem | TextBlockItem)[] {
 	const all = [
 		...[...tables.named].map(([name, kinds]) => constantTable(name, KIND_LIST_TYPE, stringList(kinds))),
 		...tables.kinds.map((kinds, i) => constantTable(`_K${i}`, KIND_LIST_TYPE, stringList(kinds))),
 		...tables.sites.map((pairs, i) => constantTable(`_S${i}`, SITE_MAP_TYPE, newValue(nameValue('Map'), arrayValue(pairs.map((pair) => stringList(pair))))))
 	];
+	const heading = 'Interned resolver kind lists (dedup)';
 	const [first, ...rest] = all;
-	return first === undefined ? [] : [{ ...first, comment: ['Interned resolver kind lists (dedup)'] }, ...rest];
+	const constants = first === undefined ? [] : [{ ...first, comment: [heading] }, ...rest];
+	const members = tables.members.map((literal, i) => `function _members${i}(): readonly (readonly [string, number])[] {\n  return ${literal};\n}`);
+	if (members.length === 0) return constants;
+	const text = [...(first === undefined ? [`// ${heading}`] : []), ...members].join('\n');
+	return [...constants, { kind: 'text', site: 'coercer text', text }];
 }
 
 type CoercerBlock = string | FunctionItem;
@@ -684,7 +696,7 @@ function emitBranchFrom(
 				: inputParams(spelledInput, [options]),
 		returnType
 	});
-	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', param: 'I' }, nodeMap, kindEntries) : undefined;
 	const omittedType = spelledTypeWith(predefinedType('undefined'));
 	const possiblyOmittedType = spelledTypeWith(unionType([supplied, predefinedType('undefined')]));
 	const publicOverloads: readonly Signature[] =
@@ -715,8 +727,12 @@ function emitBranchFrom(
 		}
 		const spreadNode = nodeMap.nodes.get(spreadTarget)!;
 		const row = refusingParam('input', heldArgumentsType(nodeStorage.soleSlot!, spreadNode, 'LooseArgs', nodeMap, kindEntries), { rest: true, loose, ...(spreadShadow === undefined ? {} : { words: spreadShadow }) });
+		const oneItem =
+			fromBareInput(spreadNode, nodeMap) === null
+				? ` || isItemConfig(args[0], ${[node.kind, spreadTarget].map((kind) => kindDiscriminantCheck(kind, kindEntries, nodeMap)).join(', ')})`
+				: '';
 		const prelude = [
-			`  if (args.length > 1) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
+			`  if (args.length > 1${oneItem}) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)});`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
 		const spreadParams: readonly Parameter[] = [{ label: 'args', rest: true, type: arrayType(predefinedType('unknown')) }];
@@ -916,7 +932,7 @@ function emitRestParamFromResolver(
 	const foldBuilt =
 		node === undefined || canonical === undefined
 			? undefined
-			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
+			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: unwrapConfigKey !== undefined }, nodeMap, kindEntries);
 	const seat = (body: readonly string[]): CoercerBlock =>
 		foldBuilt === undefined
 			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
@@ -1176,14 +1192,7 @@ function emitKeywordFrom(node: LeafFromNode): FunctionItem {
 interface KindInterner {
 	(kinds: readonly string[]): string;
 	readonly site: (refused: ReadonlyMap<string, string>) => string;
-}
-
-function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
-	const leaves = slotResolverKinds(slot, nodeMap).leafKinds.flatMap((kind) => {
-		const leaf = nodeMap.nodes.get(kind);
-		return leaf === undefined || isKindIdStored(leaf) ? [] : [`T.${leaf.typeName}`];
-	});
-	return leaves.length === 0 ? undefined : leaves.join(' | ');
+	readonly members: (pairs: readonly (readonly [string, number])[]) => string;
 }
 
 function buildSingleKindFastPath(
@@ -1312,8 +1321,13 @@ function storedFieldCall(
 	owner: string
 ): string {
 	const { leafKinds, branchKinds, tokenKinds } = slotResolverKinds(field, nodeMap);
-	const refused = 'name' in field ? wordSiteOf(field as AssembledNonterminal, nodeMap, kindEntries) : undefined;
-	const site = refused === undefined ? undefined : `${intern.site(refused)}, ${asciiJson(`${owner}.${(field as AssembledNonterminal).propertyName}`)}`;
+	const slot = 'name' in field ? (field as AssembledNonterminal) : undefined;
+	const refused = slot === undefined ? undefined : wordSiteOf(slot, nodeMap, kindEntries);
+	const pairs = slot === undefined ? [] : shadowedTextIdPairs(slot, nodeMap, kindEntries);
+	const site =
+		refused === undefined && pairs.length === 0
+			? undefined
+			: [refused === undefined ? 'undefined' : intern.site(refused), asciiJson(`${owner}.${slot!.propertyName}`), ...(pairs.length === 0 ? [] : [intern.members(pairs)])].join(', ');
 
 	const elementType =
 		elementTypeOverride ?? ('name' in field ? fieldElementType(field as AssembledNonterminal, nodeMap, kindEntries) : undefined);
@@ -1609,6 +1623,7 @@ function emitResolverHelpers(
 	lines.push(marks.mark([constantTable('_TEXT_KINDS_BY_RANK', KIND_LIST_TYPE, stringList(textChecks.map((check) => check.kind)))]));
 	lines.push('');
 	const envelopeTextLeaves = [...nodeMap.nodes]
+		.filter(([, node]) => !isFoldedCopy(node))
 		.map(([kind, node]) => [kind, node.textLeavesThrough] as const)
 		.filter(([, leaves]) => leaves.length > 0);
 	lines.push(
@@ -1665,7 +1680,7 @@ function emitResolverHelpers(
 				objectValue(buildByKind.map(([kind, call]) => ({ key: kind, value: arrowValue([], call) })), false)
 			),
 			constantTable('_KEYWORD_BRANCH_BY_KIND_ID', recordType('number', predefinedType('string')), objectValue(byKeywordKindId.map(([id, kind]) => ({ computed: id, value: stringValue(kind) })), false)),
-			constantTable('_STRING_CAPABLE_BRANCHES', KIND_SET_TYPE, stringSet(tables.stringCapable))
+			constantTable('_STRING_CAPABLE_BRANCHES', KIND_SET_TYPE, stringSet(tables.stringCapable.filter((kind) => !isFoldedCopy(nodeMap.nodes.get(kind)))))
 		])
 	);
 	lines.push(marks.mark(bareRoutingTables(nodeMap, kindEntries)));
@@ -1687,7 +1702,7 @@ export class FromEmitter implements CodegenEmitter<TypesEmitInput> {
 		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 
 		const supertypeByKey = buildSupertypeByKey(nodeMap);
-		const kindTables: InternedKindTables = { index: new Map(), kinds: [], named: new Map(), sites: [], siteKeys: [] };
+		const kindTables: InternedKindTables = { index: new Map(), kinds: [], named: new Map(), sites: [], siteKeys: [], members: [] };
 		const internKinds = buildKindInterner(supertypeByKey, kindTables);
 
 		const lines: string[] = [RAW_BINDING, ''];

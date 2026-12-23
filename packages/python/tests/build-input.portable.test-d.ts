@@ -5,10 +5,10 @@ import type { PythonMap } from '../src/portable/map.ts';
 import { TSKindId as PyKindId } from '../src/kinds.ts';
 
 type Expect<X extends true> = X;
-type Getter = V.BuildInput<PythonMap, 'declaration.member.property.getter'>;
+type Getter = V.BuildInput<PythonMap, 'declaration.member.accessor.getter'>;
 
-export type GetterFlagsAdmitAsync = Expect<'async' extends NonNullable<Getter['$flags']>[number] ? true : false>;
-export type GetterFlagsAdmitOverride = Expect<'override' extends NonNullable<Getter['$flags']>[number] ? true : false>;
+export type GetterFlagsAdmitAsync = Expect<'async' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;
+export type GetterFlagsAdmitOverride = Expect<'override' extends NonNullable<Getter['$modifiers']>[number] ? true : false>;
 export type GetterTakesNoParameters = Expect<'parameters' extends keyof Getter ? false : true>;
 
 declare const statement: T.ImportStatement.Bound;
@@ -58,7 +58,11 @@ export const functionName: Function['name'] = 'f';
 // @ts-expect-error a function's name reads only as an identifier, never a dotted name
 export const dottedFunctionName: Function['name'] = dottedRead;
 
-declare const aliasRead: V.Read<PythonMap, 'clause.import.alias'>;
+declare const aliasRead: V.Read<PythonMap, 'declaration.import.specifier'>;
+declare const namespaceRead: V.Read<PythonMap, 'declaration.import.namespace'>;
+export const importNames: V.BuildInput<PythonMap, 'statement.import'>['names'] = [namespaceRead, dottedRead];
+// @ts-expect-error an imported module is read as a dotted name, which is not built from text
+export const importNameText: V.BuildInput<PythonMap, 'statement.import'>['names'] = ['a'];
 export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['names'] = [aliasRead, '*'];
 // @ts-expect-error a from-import holds what it imports as its names, never as content
 export const fromImportContent: V.BuildInput<PythonMap, 'statement.import.from'>['content'] = [aliasRead];
@@ -109,8 +113,15 @@ export const familyReturned: Returned = { $path: 'expression.binary', left: 'a',
 
 export const addTail: Returned = { $path: 'add', left: 'a', right: 'b' };
 
-type ImportedNames = V.Read<PythonMap, 'statement.import.from'>['argument'];
+type ImportedName = NonNullable<V.Read<PythonMap, 'statement.import.from'>['names']>[number];
 
 // @ts-expect-error a fixed word reads as its text, never as a bare kind id
-export const wildcardKindId: ImportedNames = PyKindId.WildcardImport;
-export const wildcardText: ImportedNames = '*';
+export const wildcardKindId: ImportedName = PyKindId.WildcardImport;
+export const wildcardText: ImportedName = '*';
+
+type ImportSpecifier = V.BuildInput<PythonMap, 'declaration.import.specifier'>;
+
+export const importedExport: ImportSpecifier = { $path: 'declaration.import.specifier', export: dottedRead, name: 'y' };
+// @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
+export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: dottedRead, name: 'y' };
+export const importedModule: V.BuildInput<PythonMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: dottedRead, name: 'n' };

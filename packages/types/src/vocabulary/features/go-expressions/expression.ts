@@ -4,7 +4,7 @@ import type * as gate from '../../utils.ts';
 import type * as features from '../index.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
-	export type AnyWithType<G extends GrammarMap> = V.Expression.Any<G> | gate.In<G, features.GoExpressions, V.Type.Any<G>>;
+	export type AnyWithType<G extends GrammarMap> = V.Expression.Any<G> | gate.In<G, features.GoExpressions | features.MemberReferences, V.Type.Any<G>>;
 	export interface Assignment<G extends GrammarMap, K extends Under<'expression.assignment'> = 'expression.assignment'> {
 		readonly targets?: Slot<G, K, 'targets', V.Expression.Any<G>>[];
 		readonly values?: Slot<G, K, 'values', V.Expression.Any<G>>[];

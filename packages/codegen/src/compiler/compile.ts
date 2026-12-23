@@ -45,11 +45,15 @@ export interface CompileGrammarConfig {
 	readonly evaluation?: PackageEvaluationOptions;
 }
 
+export async function upstreamParserFor(pkg: GrammarPackage, evaluated: Pick<RawGrammar, 'ruleCauses'>): Promise<TreeParser | undefined> {
+	return declaresRejectedSyntax(evaluated) ? treeParser(await upstreamLanguageOf(pkg)) : undefined;
+}
+
 export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compilation> {
 	const grammar = cfg.package.name;
 	const bound = readsGrammarBindings(cfg.package, cfg.evaluation);
 	const evaluated = await evaluatePackage(cfg.package, cfg.evaluation);
-	using upstreamParser = declaresRejectedSyntax(evaluated) ? treeParser(await upstreamLanguageOf(cfg.package)) : undefined;
+	using upstreamParser = await upstreamParserFor(cfg.package, evaluated);
 	const diagnosis = diagnoseGrammar({
 		grammar,
 		evaluated,

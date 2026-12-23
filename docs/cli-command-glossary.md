@@ -171,6 +171,53 @@ Compare the tree-sitter parse trees of two files with the validator's AST compar
 pnpm exec tsx packages/cli/src/cli.ts tool ast-diff <a> <b> [options]
 ```
 
+### `tool compare-parsers`
+
+Parse the same files with a grammar's parser in two trees and report where the trees disagree
+
+**Arguments**
+
+- `directories…` (required) — Directories of source files
+
+**Options**
+
+- `-g, --grammar <name>` — Grammar to operate on — choices: `csharp` | `go` | `java` | `python` | `regex` | `rust` | `scm` | `typescript`
+- `--base <tree>` — Base tree: a git ref, or the path of a checkout (default: `origin/master`)
+- `--head <tree>` — Head tree: a git ref, or the path of a checkout; this checkout when omitted
+- `--ext <extensions>` — Comma-separated file extensions; the grammar's own when omitted
+- `--timeout <seconds>` — Stop parsing after this long and count the files left (default: `120`)
+- `--max-bytes <bytes>` — Skip files larger than this (default: `250000`)
+- `--every <n>` — Parse every nth file (default: `1`)
+- `--limit <rows>` — Rows shown per section (default: `40`)
+- `--json <path>` — Also write the whole comparison as JSON
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool compare-parsers <directories> [options]
+```
+
+### `tool compare-public-names`
+
+List the public names that differ between two checkouts: kinds, builders with their forms, guards and accessors per kind
+
+**Arguments**
+
+- `grammars…` (optional) — Grammars to compare; the stable grammars when omitted
+
+**Options**
+
+- `--base <checkout>` — Path of the base checkout
+- `--head <checkout>` — Path of the head checkout; this one when omitted
+- `--limit <names>` — Names shown per row (default: `14`)
+- `--json <path>` — Also write the whole comparison as JSON
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool compare-public-names [grammars] [options]
+```
+
 ### `tool bootstrap-grammar`
 
 Scaffold a new grammar package from an upstream tree-sitter grammar (its native crate is scaffolded by the first gen --all)
@@ -365,10 +412,10 @@ Compile the bindings, derive the vocabulary they imply, and check it against the
 
 **Options**
 
-- `--check` — Compile every bindings.scm against its parser, report totality diagnostics, report where the bindings and the vocabulary disagree, check the vocabulary flags module against its Flag declarations, and check that each grammar.bindings.ts is enrich's fixpoint over grammar.sittir.ts
+- `--check` — Compile every bindings.scm against its parser, report totality diagnostics, report where the bindings and the vocabulary disagree, check the vocabulary modifiers module against its Flag declarations, and check that each grammar.bindings.ts is enrich's fixpoint over grammar.sittir.ts
 - `--grammar <grammar...>` — The grammars to compile (default: every stable grammar with bindings)
 - `--slots` — Print slot names and kinds per shared kind
-- `--write` — Write the vocabulary flags module from its Flag declarations, then each grammar.bindings.ts: the generated layer above grammar.sittir.ts, with the hash of the sources it was derived from, failing when the written layer is not enrich's fixpoint
+- `--write` — Write the vocabulary modifiers module from its Flag declarations, then each grammar.bindings.ts: the generated layer above grammar.sittir.ts, with the hash of the sources it was derived from, failing when the written layer is not enrich's fixpoint
 
 **Example**
 

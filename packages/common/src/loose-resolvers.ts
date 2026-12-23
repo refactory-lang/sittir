@@ -5,6 +5,8 @@ type LooseInput = unknown;
 
 type Built<F> = F extends (...args: never[]) => infer R ? R : never;
 
+type EnumMembers = () => readonly (readonly [string, number])[];
+
 export interface LooseResolverTables<M> {
 	readonly leafRegistry: {
 		readonly [kind: string]: {
@@ -34,6 +36,7 @@ export interface LooseResolverTables<M> {
 	readonly wrapDirectKinds: ReadonlySet<string>;
 	readonly wrapOptionalSoleKinds: ReadonlySet<string>;
 	readonly wrapWithChildren: (kind: string, children: readonly unknown[]) => unknown;
+	readonly kindIdNames: Readonly<Record<number, string>>;
 	readonly resolveScalar?: (value: boolean | number | bigint) => AnyUntypedNode | number | undefined;
 }
 
@@ -60,17 +63,28 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		wrapDirectKinds,
 		wrapOptionalSoleKinds,
 		wrapWithChildren,
+		kindIdNames,
 		resolveScalar,
 	} = tables;
+
+	function refuseMember(v: unknown, members: EnumMembers | undefined, where: string | undefined): void {
+		const member = members?.().find(([text]) => text === v);
+		if (member !== undefined)
+			throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id: kinds.${kindIdNames[member[1]]}`);
+	}
 
 	function wordAt(
 		v: string,
 		word: (text: string) => AnyUntypedNode | number,
 		refused: ReadonlyMap<string, string>,
-		where: string | undefined
+		where: string | undefined,
+		members?: EnumMembers
 	): AnyUntypedNode | number {
 		const reason = refused.get(v);
-		if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
+		if (reason !== undefined) {
+			refuseMember(v, members, where);
+			throw new Error(`${where}: '${v}' ${reason}`);
+		}
 		return word(v);
 	}
 
@@ -78,20 +92,23 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		v: string,
 		kind: string,
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): AnyUntypedNode | number {
 		const entry = leafRegistry[kind]!;
 		if (entry.values !== undefined && !entry.values.includes(v)) {
+			refuseMember(v, members, where);
 			throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 		}
-		return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where);
+		return refused === undefined || entry.word === undefined ? entry.factory(v) : wordAt(v, entry.word, refused, where, members);
 	}
 
 	function resolveBareText(
 		v: string,
 		kinds: readonly string[],
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): AnyUntypedNode | number | undefined {
 		for (const kind of textKindsByRank) {
 			const direct = kinds.includes(kind);
@@ -104,7 +121,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 			if (envelope !== undefined && isFromKind(envelope)) return resolveByKind(envelope, v) as AnyUntypedNode | number;
 			return refused === undefined || entry.word === undefined
 				? entry.factory(v)
-				: wordAt(v, entry.word, refused, where);
+				: wordAt(v, entry.word, refused, where, members);
 		}
 		return undefined;
 	}
@@ -223,7 +240,8 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		branchKinds: readonly string[],
 		defaultArm?: string,
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): Admit<T> {
 		if (v === undefined || v === null) return v as Admit<T>;
 		const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && kindIdStored.has(v) ? v : undefined;
@@ -251,10 +269,11 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 			if (scalar !== undefined) return scalar as Admit<T>;
 		}
 		if (typeof v === 'string') {
-			const leaf = resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
+			const leaf = resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
 			if (leaf !== undefined) return leaf as Admit<T>;
-			if (branchKinds.length === 0 && leafKinds.length === 1) return resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+			if (branchKinds.length === 0 && leafKinds.length === 1) return resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 			if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => affixedKinds.has(k))) {
+				refuseMember(v, members, where);
 				throw new Error(
 					`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 				);
@@ -296,6 +315,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 			}
 			if (target !== undefined && isFromKind(target)) return resolveByKind(target, v) as Admit<T>;
 			if (typeof v === 'string' && candidates.length > 0) {
+				refuseMember(v, members, where);
 				throw new Error(
 					`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 				);
@@ -312,6 +332,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		}
 		if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 			const texts = textKindsByRank.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+			refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 			);
@@ -325,11 +346,12 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		branchKinds: readonly string[],
 		defaultArm?: string,
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): readonly Admit<T>[] {
 		if (v === undefined || v === null) return [];
 		const arr: readonly LooseInput[] = Array.isArray(v) ? v : [v];
-		return arr.map((e) => resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+		return arr.map((e) => resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 	}
 
 	function listElements(
@@ -365,7 +387,8 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		v: LooseInput,
 		kind: string,
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): Admit<T> {
 		if (v === undefined || v === null) return v as Admit<T>;
 		if (isNodeValue(v)) return v as Admit<T>;
@@ -374,7 +397,7 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 			if (scalar !== undefined) return scalar as Admit<T>;
 		}
 		if (typeof v === 'string' && leafRegistry[kind] !== undefined)
-			return buildGuardedText(v, kind, refused, where) as Admit<T>;
+			return buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 		const tagged = splitTag(v);
 		if (tagged !== undefined)
 			return resolveByName(fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -438,11 +461,12 @@ export function looseResolvers<M extends object>(tables: LooseResolverTables<M>)
 		v: LooseInput,
 		kind: string,
 		refused?: ReadonlyMap<string, string>,
-		where?: string
+		where?: string,
+		members?: EnumMembers
 	): readonly Admit<T>[] {
 		if (v === undefined || v === null) return [];
 		const arr: readonly LooseInput[] = Array.isArray(v) ? v : [v];
-		return arr.map((e) => resolveOneLeaf<T>(e, kind, refused, where));
+		return arr.map((e) => resolveOneLeaf<T>(e, kind, refused, where, members));
 	}
 
 	function resolveManyBranch<T>(

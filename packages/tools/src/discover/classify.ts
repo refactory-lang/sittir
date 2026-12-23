@@ -30,7 +30,7 @@ import type { AssembledNode, Compilation } from '../codegen-surface.ts';
 // ---------------------------------------------------------------------------
 
 const DEFAULT_TARGETS: Record<string, string[]> = {
-	rust: ['mod_item', 'mod_item_external', 'mod_item_inline', 'never_type', 'struct_item_unit', 'impl_item_semi'],
+	rust: ['mod_item', 'mod_item_external', 'mod_item_inline', 'never_type', 'struct_item_unit'],
 	typescript: ['empty_statement', 'existential_type'],
 	python: ['_match_block', 'match_statement']
 };

@@ -18,7 +18,7 @@ const WRITTEN: readonly (readonly [grammar: keyof typeof generated, path: string
 	['rust', 'literal.string.escape', 'u0041', '\\u0041'],
 	['rust', 'comment.block', 'x', '/*x*/'],
 	['rust', 'comment.block', '', '/**/'],
-	['rust', 'identifier.metavariable', 'x', '$x'],
+	['rust', 'macro.identifier.metavariable', 'x', '$x'],
 	['python', 'literal.string.escape', 'n', '\\n'],
 	['python', 'literal.string.escape', 'x41', '\\x41'],
 	['python', 'literal.string.escape', '101', '\\101'],

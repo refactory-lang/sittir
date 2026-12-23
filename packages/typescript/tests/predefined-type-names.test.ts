@@ -33,9 +33,9 @@ describe.each(['arena', 'object'] as const)('a predefined type at a type slot, %
 		expect(kindOf(built.type())).toBe(e.kinds.Identifier);
 	});
 
-	it('refuses the reserved word void as text', async () => {
+	it('refuses the reserved word void as text, naming the member kind id', async () => {
 		using e = await createEngine(typescript, { nodeStorage });
-		expect(() => e.build.typeAnnotation('void' as never)).toThrow(/'void' is a reserved word/);
+		expect(() => e.build.typeAnnotation('void' as never)).toThrow(`TypeAnnotation.type: 'void' is an enum member, given by its kind id: kinds.VoidKeyword`);
 	});
 
 	it('builds a name that only looks like a predefined type as an identifier type', async () => {
@@ -49,17 +49,17 @@ describe.each(['arena', 'object'] as const)('a type annotation takes a type node
 		using e = await createEngine(typescript, { nodeStorage });
 		const b = e.build as never as {
 			typeAnnotation(type: unknown): never;
-			unionType(config: unknown): never;
+			orTypeExpression(...types: unknown[]): never;
 			functionType(config: unknown): never;
 			genericType(config: unknown): never;
 			formalParameters(): never;
 			typeArguments(...types: unknown[]): never;
 		};
 		const rendered = (type: unknown): string => String(e.render(b.typeAnnotation(type))).trim();
-		expect(rendered(b.unionType({ left: 'a', right: 'b' }))).toBe(': a | b');
+		expect(rendered(b.orTypeExpression('a', 'b'))).toBe(': a | b');
 		expect(rendered(b.functionType({ parameters: b.formalParameters(), returnType: 'a' }))).toBe(': () => a');
 		expect(rendered(b.functionType({ parameters: b.formalParameters(), returnType: e.kinds.VoidKeyword }))).toBe(': () => void');
-		expect(rendered(b.genericType({ name: 'A', typeArguments: b.typeArguments('b') }))).toBe(': A<b>');
+		expect(rendered(b.genericType({ type: 'A', typeArguments: b.typeArguments('b') }))).toBe(': A<b>');
 		expect(rendered(e.kinds.StringKeyword)).toBe(': string');
 		expect(() => b.typeAnnotation('a | b')).toThrow(/a bare string picks no arm/);
 		expect(() => b.typeAnnotation('() => void')).toThrow(/a bare string picks no arm/);

@@ -226,8 +226,6 @@ export default grammar(enrich(base), wire({
 			'cast_expression_arm',
 			'catch_formal_parameter',
 			'constructor_body',
-			'element_value_array_initializer',
-			'element_value_pair',
 			'enum_body',
 			'exports_module_directive',
 			'formal_parameters_list',

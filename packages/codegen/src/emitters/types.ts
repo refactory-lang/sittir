@@ -5,7 +5,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '@sittir/model/symbol-table';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isWordOrBuilderTextLeaf, nodeOfRef, surfaceNodeOf, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isWordOrBuilderTextLeaf, nodeOfRef, slotMinimum, surfaceNodeOf, withoutMinimum, type NodeOrTerminal, type NodesCtx } from '../compiler/model/node-map.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { assertNever } from '../polymorph-variant.ts';
@@ -54,12 +54,12 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression } from './shared.ts';
+import { LIST_ROW_TYPES, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, isWrapChildrenKind, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
-import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
+import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
 import { coOptionalBranchOfNode, constructorHolderOf } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -208,6 +208,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const emittedSupertypes = emitSupertypeUnionDeclarations(lines, internalLines, supertypes, nodeMap, generatedTypes, kindEntries);
 	emitSupertypeNamespaces(lines, internalLines, emittedSupertypes);
 	const narrowingNames = emitFoldNarrowings(internalLines, nodeMap, generatedTypes, kindEntries);
+	emitFoldFacts(internalLines, nodeMap, kindEntries);
 
 	collectAndEmitTokenTypeAliases(lines, nodeMap, generatedTypes, kindEntries);
 
@@ -374,7 +375,7 @@ function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonl
 	const imports = usedImports(
 		[
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
-			{ kind: 'import', source: './types.js', typeOnly: true, specifiers: [...publicTypeNames, 'TSKindId'].map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] },
+			{ kind: 'import', source: './types.js', typeOnly: true, specifiers: [...publicTypeNames, 'BoundByKindId', 'LeafScalarMap', 'TSKindId'].map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] },
 			{ kind: 'exportStar', source: './types.js' }
 		],
 		used
@@ -512,7 +513,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 				structNodes.push(node as StructuralNode);
 				break;
 			case 'supertype':
-				if (!isSupertypeCopy(node)) supertypes.push({ kind, subtypes: subtypesThroughCopies(storage.subtypeNames, nodeMap) });
+				if (node.splitFrom === undefined) supertypes.push({ kind, subtypes: subtypesThroughCopies(storage.subtypeNames, nodeMap) });
 				break;
 			case 'pattern':
 				leafKinds.push(kind);
@@ -1012,6 +1013,10 @@ export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
 const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]>>();
 const settlingFoldNarrowings = new WeakSet<NodeMap>();
 
+export function foldNarrowingNameOf(member: AssembledNode): string {
+	return isFoldedCopy(member) ? `${member.foldedInto!.typeName}$${member.kindId}` : member.typeName;
+}
+
 export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: TypeExpression])[]> {
 	const cached = foldNarrowings.get(nodeMap);
 	if (cached !== undefined) return cached;
@@ -1040,7 +1045,8 @@ function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 	const memberStorage = storageNodeOf(member);
 	if (!isSlotBearingCompound(foldStorage) || !isSlotBearingCompound(memberStorage)) return [];
 	return foldStorage.slots.flatMap((slot) => {
-		const own = memberStorage.slots.find((held) => held.name === slot.name);
+		const held = memberStorage.slots.find((each) => each.name === slot.name);
+		const own = held === undefined || slotMinimum(slot) === 2 ? held : held.with({ values: withoutMinimum(held.values) });
 		const read = own === undefined ? 'undefined' : readTypeOf(foldStorage, own, nodeMap, kindEntries, narrowing);
 		if (read === readTypeOf(foldStorage, slot, nodeMap, kindEntries, narrowing)) return [];
 		return [[slot.propertyName, own === undefined ? predefinedType('undefined') : readType(foldStorage, own, nodeMap, kindEntries, narrowing, prefix)] as const];
@@ -1056,6 +1062,46 @@ function emitFoldNarrowings(internalLines: TypesLines, nodeMap: NodeMap, generat
 		names.push(member.typeName);
 	}
 	return names;
+}
+
+function emitFoldFacts(internalLines: TypesLines, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
+	const textKinds = new Set(rankedTextChecks(nodeMap, kindEntries).map(({ kind }) => kind));
+	const folds = [...new Set(nodeMap.nodes.values())].flatMap((node) => {
+		const slots = foldSlotsOf(node, nodeMap);
+		return slots.length === 0 ? [] : [{ name: computedPropertyName(kindDiscriminantType(node.kind, nodeMap, kindEntries)), readonly: true, type: objectType(slots.map((slot) => ({ name: propertyName(slot.propertyName), readonly: true, type: foldSlotType(node, slot, textKinds, nodeMap, kindEntries) }))) }];
+	});
+	if (folds.length === 0) return;
+	internalLines.item({
+		kind: 'interface',
+		name: 'FoldFacts',
+		exported: true,
+		members: [
+			{ name: 'nodes', readonly: true, type: typeIdentifier('BoundByKindId') },
+			{ name: 'scalars', readonly: true, type: typeIdentifier('LeafScalarMap') },
+			{ name: 'slots', readonly: true, type: objectType(folds) }
+		]
+	});
+}
+
+function textIdsType(entries: readonly Pick<KindEnumTextEntry, 'text' | 'discriminant'>[], kindEntries: readonly KindEnumEntry[], others: readonly (readonly [text: string, type: TypeExpression])[] = []): TypeExpression {
+	const idTypes = new Map(kindEntries.map((entry) => [kindIdRef(entry), kindIdType(entry)] as const));
+	const types = new Map(others);
+	for (const { text, discriminant } of entries) {
+		const id = idTypes.get(discriminant);
+		if (id !== undefined) types.set(text, id);
+	}
+	return objectType([...types].map(([text, type]) => ({ name: propertyName(text), readonly: true, type })));
+}
+
+function foldSlotType(fold: AssembledNode, slot: AssembledNonterminal, textKinds: ReadonlySet<string>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
+	const read = wrapperChainFor(nodeMap, fold.kind, slot.name)?.slots.at(-1) ?? slot;
+	const { leaves, keywords, arm } = slotTextKinds(read, textKinds, nodeMap);
+	const nodes = leaves.flatMap((kind) => nodeMap.nodes.get(kind) ?? []);
+	const texts = [...nodes.filter(isKindIdStored).flatMap((leaf) => storedLeafTextEntries(leaf, nodeMap, kindEntries)), ...kindEnumTextEntries(read, nodeMap, kindEntries)];
+	return objectType([
+		{ name: 'texts', readonly: true, type: textIdsType(texts, kindEntries, keywords.map(({ kind, text }) => [text, typeIdentifier(nodeMap.nodes.get(kind)!.typeName)])) },
+		{ name: 'leaf', readonly: true, type: arm === undefined ? unionType(nodes.filter((leaf) => !isKindIdStored(leaf)).map((leaf) => typeIdentifier(leaf.typeName))) : predefinedType('never') }
+	]);
 }
 
 export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, ctx: NodesCtx): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
@@ -1469,11 +1515,15 @@ function fieldInputHintMembers(
 		const words = wordSiteOf(field, nodeMap, kindEntries);
 		return words === undefined ? [] : [entry(field.propertyName, typeIdentifier(wordUnionOf(words)), false)];
 	});
+	const foldKeywords = slots.flatMap((field) => {
+		const entries = foldKeywordEntries(field, nodeMap, kindEntries);
+		return entries.length === 0 ? [] : [entry(field.propertyName, textIdsType(entries, kindEntries), false)];
+	});
 	const shadowedTexts = slots.flatMap((field) => {
 		const texts = shadowedSlotTexts(kind, field, nodeMap, kindEntries);
 		return texts.length === 0 ? [] : [entry(field.propertyName, typeIdentifier(wordUnionOf(new Map(texts.map((text) => [text, text])))), false)];
 	});
-	return [...block('__inputHints__', inputHints), ...block('__wrapperHints__', wrapperHints), ...block('__looseHints__', looseHints), ...block('__refusedWords__', refusedWords), ...block('__shadowedTexts__', shadowedTexts)];
+	return [...block('__inputHints__', inputHints), ...block('__wrapperHints__', wrapperHints), ...block('__looseHints__', looseHints), ...block('__refusedWords__', refusedWords), ...block('__foldKeywords__', foldKeywords), ...block('__shadowedTexts__', shadowedTexts)];
 }
 
 function namespaceSugarOf(
