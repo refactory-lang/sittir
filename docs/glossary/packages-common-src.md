@@ -1803,6 +1803,10 @@ The flags that only respell a slot's text, one entry per kind and flag, as pytho
 
 The text a portable build may give a leaf builder at a slot that refuses some words, or an error naming the slot, the word and the reason, worded as the loose builder words it. The portable builds turn text into a leaf themselves, through the bare builder, which does not know the slot, so they ask here first. The words and reasons are the ones the loose builder's resolver is given, carried on the build table as `refusedWords`. A leaf already built is not asked, as the loose builder does not ask it.
 
+### `packages/common/src/portable/facts.ts::admittedStructure`
+
+`admittedWord` for a word stated as a structure: the structure's text is asked against the slot's refused words and the structure is returned, so the generated build asks inside the branch that places it. A branch asks only for the seat it places into, because one slot can have a seat that refuses a word beside one that takes it.
+
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.

@@ -4,7 +4,7 @@ import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/t
 import type { GoMap } from './map.js';
 import type { NarrowingMember } from '@sittir/types';
 import type { PointerType as Built$PointerType } from '../types.js';
-import { admittedWord, literalValueIs, partIs } from '@sittir/common/portable/utils';
+import { admittedStructure, admittedWord, literalValueIs, partIs } from '@sittir/common/portable/utils';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is GoNode => isAnyNode(value);
@@ -160,10 +160,8 @@ const declaration_parameter$149_names = (value: declaration_parameter$149_names$
 		return unseated('declaration.parameter.names', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ParameterDeclaration.names');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.names'));
 		default:
 			return unbuilt('declaration.parameter.names', value);
 	}
@@ -599,10 +597,8 @@ const declaration_parameter$149_type = (value: declaration_parameter$149_type$It
 		return unseated('declaration.parameter.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ParameterDeclaration.type');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'ParameterDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.type', value);
@@ -647,11 +643,8 @@ const declaration_parameter_variadic$150_name = (value: declaration_parameter_va
 		return unseated('declaration.parameter.variadic.name', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string')
-				admittedWord(value.$value, refusedWords0, 'VariadicParameterDeclaration.name');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.name'));
 		default:
 			return unbuilt('declaration.parameter.variadic.name', value);
 	}
@@ -1087,11 +1080,8 @@ const declaration_parameter_variadic$150_type = (value: declaration_parameter_va
 		return unseated('declaration.parameter.variadic.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string')
-				admittedWord(value.$value, refusedWords0, 'VariadicParameterDeclaration.type');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'VariadicParameterDeclaration.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('declaration.parameter.variadic.type', value);
@@ -1158,10 +1148,8 @@ const declaration_type_parameter$147_names = (value: declaration_type_parameter$
 		return unseated('declaration.type_parameter.names', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypeParameterDeclaration.names');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'TypeParameterDeclaration.names'));
 		default:
 			return unbuilt('declaration.type_parameter.names', value);
 	}
@@ -1426,10 +1414,8 @@ const statement_break$188_label = (value: statement_break$188_label$Item) => {
 		return unseated('statement.break.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'BreakStatement.label');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'BreakStatement.label'));
 		default:
 			return unbuilt('statement.break.label', value);
 	}
@@ -1452,10 +1438,8 @@ const statement_continue$189_label = (value: statement_continue$189_label$Item) 
 		return unseated('statement.continue.label', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ContinueStatement.label');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'ContinueStatement.label'));
 		default:
 			return unbuilt('statement.continue.label', value);
 	}
@@ -1891,10 +1875,8 @@ const type_array$162_element = (value: type_array$162_element$Item) => {
 		return unseated('type.array.element', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'SliceType.element');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'SliceType.element'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.array.element', value);
@@ -1942,10 +1924,8 @@ const type_generic$157_type = (value: type_generic$157_type$Item) => {
 		return unseated('type.generic.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'GenericType.type');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'GenericType.type'));
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -2528,10 +2508,8 @@ const type_generic$157_typeArguments$item = (value: type_generic$157_typeArgumen
 		return unseated('type.generic.typeArguments', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'TypeElem.types');
-			return b.typeElem(identifier$1(value));
-		}
+		case 'identifier':
+			return b.typeElem(identifier$1(admittedStructure(value, refusedWords0, 'TypeElem.types')));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.generic.typeArguments', value);
@@ -2989,10 +2967,8 @@ const type_parenthesized$155_type = (value: type_parenthesized$155_type$Item) =>
 		return unseated('type.parenthesized.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'ParenthesizedType.type');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'ParenthesizedType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.parenthesized.type', value);
@@ -3450,10 +3426,8 @@ const type_pointer$159_type = (value: type_pointer$159_type$Item) => {
 		return unseated('type.pointer.type', value);
 	}
 	switch (value.$path) {
-		case 'identifier': {
-			if (typeof value.$value === 'string') admittedWord(value.$value, refusedWords0, 'PointerType.type');
-			return identifier$1(value);
-		}
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'PointerType.type'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return unbuilt('type.pointer.type', value);

@@ -1107,6 +1107,16 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 		['text', (word) => word],
 		['an identifier structure', (word) => ({ $path: 'identifier', $value: word })]
 	];
+	it.each(forms)('builds an enum member named default, stated as %s, in both builds', async (_form, stated) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const read = runtime.read(engine.parse('enum E { a }\n'));
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'a' ? stated('default') : member)) as PortableStructure;
+		const text = engine.render(runtime.build(changed) as never).toString();
+		expect(text).toContain('default');
+		expect(engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()).toBe(text);
+	});
 	const slots: readonly (readonly [string, string, string])[] = [
 		['let a: A.b;\n', 'A', "NestedTypeIdentifier.qualifier: 'default' is a reserved word"],
 		['let a: A.b;\n', 'b', "NestedTypeIdentifier.name: 'default' is a reserved word"]

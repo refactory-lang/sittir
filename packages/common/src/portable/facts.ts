@@ -158,6 +158,11 @@ export function admittedWord(text: string, refused: Readonly<Record<string, stri
 	return text;
 }
 
+export function admittedStructure<S extends { readonly $value?: unknown }>(structure: S, refused: Readonly<Record<string, string>>, site: string): S {
+	if (typeof structure.$value === 'string') admittedWord(structure.$value, refused, site);
+	return structure;
+}
+
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);
 
