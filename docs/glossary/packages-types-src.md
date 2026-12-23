@@ -1050,6 +1050,26 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 
 `Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
 
+### `packages/types/src/node-surface.ts::Narrowed`
+
+The surface of a kind where something narrower than the kind is known. A slot that holds a copy shown as its source reads as this, built or parsed, and so does what a fold's builder returns, since both go through `Resolve`. The `$with` of its own comes first in the intersection: its overloads then win, and the node stays assignable to the whole kind, whose `$with` is still a member. It is exported because declaration output has to name it, and with it the unique symbol `NarrowingMember`, wherever a program exports such a node.
+
+A node typed as its whole kind is not one of these. Setting a slot on it gives the whole kind back, whatever the value.
+
+### `packages/types/src/node-surface.ts::NarrowedSetters`
+
+The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
+
+### `packages/types/src/node-surface.ts::SetNarrowed`
+
+What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given (`GivenRead`) and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.
+
+The slot that was set starts from what the kind's own setter declares it to read as, never from the slot's read before the edit. A child put into a parsed node was not parsed, so it reads as a built one, while the children left alone still read as parsed.
+
+### `packages/types/src/node-surface.ts::GivenRead`
+
+What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). It is the same list whether its items are given apart or in one array, and whether or not options lead them (`RowItems`). A list node given alone is not one item, and its type doesn't say how many it holds, so the slot reads as declared. Anything else does too.
+
 ### `packages/types/src/node-surface.ts::NarrowingMember`
 
 `Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.

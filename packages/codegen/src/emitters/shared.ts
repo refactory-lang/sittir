@@ -8,6 +8,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import {
 	AssembledSupertypeEnvelope,
 	storageNodeOf,
+	surfaceNodeOf,
 	foldedKindOf,
 	isFoldedCopy,
 	concreteKindsOf,
@@ -398,6 +399,8 @@ export function finalSeatOf(slot: AssembledNonterminal): { readonly rest: Assemb
 	return { rest: slot.with({ values: slot.values.filter((v) => v.final !== true) }), last: slot.with({ values: last }) };
 }
 
+export const LIST_ROW_TYPES = ['ListItems', 'ListOptions', 'NonEmptyArgs', 'TwoOrMoreArgs'] as const;
+
 export function itemsTypeOf(minimum: 0 | 1 | 2, element: string): string {
 	if (minimum === 2) return `TwoOrMoreArgs<${element}>`;
 	return minimum === 1 ? `NonEmptyArgs<${element}>` : `${parenthesizeUnion(element)}[]`;
@@ -663,13 +666,15 @@ export interface LeadingOptions {
 	readonly keys: readonly string[];
 }
 
+export const optionsTypeOf = (node: AssembledNode): string => `T.${surfaceNodeOf(node).typeName}.Options`;
+
 export function leadingOptionsOf(node: AssembledNode, nodeMap: NodeMap): LeadingOptions | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound) || classifyFactoryShape(node, nodeMap) !== 'spread') return undefined;
 	const registered = registeredSlots(nodeStorage);
 	return registered.length === 0
 		? undefined
-		: { type: `T.${node.typeName}.Options`, keys: registered.map((slot) => slot.propertyName) };
+		: { type: optionsTypeOf(node), keys: registered.map((slot) => slot.propertyName) };
 }
 
 export function reportSkippedParserSymbol(

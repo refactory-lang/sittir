@@ -100,6 +100,8 @@ export default defineConfig({
 		'tests/format-roundtrip/fixtures/**',
 		// Render fixtures for emit-factory-source: deliberately not real code.
 		'packages/tools/tests/emit/__fixtures__/**',
+		// Sources whose byte positions the project cases record.
+		'packages/tools/tests/__fixtures__/project/**',
 		'archive/**'
 	]
 });

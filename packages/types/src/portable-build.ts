@@ -1,4 +1,4 @@
-/** Which of the nodes a step's slot holds it reaches: the first, the last, or the one node when the slot holds exactly one. */
+/** Which of the nodes a step's slot holds it reaches: the first, the last, the one node when the slot holds exactly one, or all those after the first. */
 export type StepAnchor = 'first' | 'last' | 'only' | 'rest';
 
 /** Where a read found a fact its container spells: the index of its item among the container's items, and the item's spelling as read. */

@@ -288,7 +288,7 @@ function routeOfText(text: string, leafKinds: readonly string[], branchKinds: re
 	return target !== undefined && takesFrom(target, ctx.nodeMap) ? target : undefined;
 }
 
-export function stampBareRoutes(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
+export function stampBareRoutes(slots: Iterable<AssembledNonterminal>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
 	let held: RouteCtx | undefined;
 	const context = (): RouteCtx => {
 		if (held === undefined) {
@@ -304,7 +304,7 @@ export function stampBareRoutes(nodeMap: NodeMap, kindEntries: readonly KindEnum
 		}
 		return held;
 	};
-	for (const slot of new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots))) {
+	for (const slot of slots) {
 		slot.stampBareRoutes(() => {
 			const ctx = context();
 			const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
