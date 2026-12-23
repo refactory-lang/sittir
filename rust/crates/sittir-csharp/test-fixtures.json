@@ -124907,7 +124907,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  static abstract T operator ++(T other);\n}\n"
   },
   {
-    "expectedOutput": "\n#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif\n",
+    "expectedOutput": "\n#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -125037,16 +125037,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (preproc_if_in_top_level condition: (identifier) (preproc_if_text2) elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))) alternative: (preproc_elif_in_top_level condition: (identifier) (preproc_if_text2) elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))) alternative: (preproc_else_in_top_level elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content)))))))))",
-    "expectedSourceOut": "\n#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif\n",
+    "expectedSourceOut": "\n#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\n#if WIN32\n  string os = \"Win32\";\n#elif MACOS\n  string os = \"MacOS\";\n#else\n  string os = \"Unknown\";\n#endif\n",
     "wrappedOffset": 0,
-    "wrappedText": "\n#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif\n"
+    "wrappedText": "\n#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n"
   },
   {
-    "expectedOutput": "#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif",
+    "expectedOutput": "#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif",
     "grammar": "csharp",
     "input": {
       "$type": 490,
@@ -125170,13 +125170,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(preproc_if_in_top_level condition: (identifier) (preproc_if_text2) elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))) alternative: (preproc_elif_in_top_level condition: (identifier) (preproc_if_text2) elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))) alternative: (preproc_else_in_top_level elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))))))",
-    "expectedSourceOut": "#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif",
+    "expectedSourceOut": "#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "preproc_if_in_top_level",
     "sourceIn": "#if WIN32\n  string os = \"Win32\";\n#elif MACOS\n  string os = \"MacOS\";\n#else\n  string os = \"Unknown\";\n#endif",
     "wrappedOffset": 0,
-    "wrappedText": "#if WIN32\nstring os = \"Win32\"; #elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\"; #endif\n"
+    "wrappedText": "#if WIN32\nstring os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n"
   },
   {
     "expectedOutput": "string os = \"Win32\";",
@@ -125620,7 +125620,7 @@
     "wrappedText": "if (a.B == \"Unknown\") { }\n"
   },
   {
-    "expectedOutput": "#elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\";",
+    "expectedOutput": "#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";",
     "grammar": "csharp",
     "input": {
       "$type": 492,
@@ -125703,16 +125703,16 @@
   {
     "edits": [],
     "expectedReparseTree": "(preproc_elif_in_top_level condition: (identifier) (preproc_if_text2) elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))) alternative: (preproc_else_in_top_level elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content)))))))",
-    "expectedSourceOut": "#elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\";",
+    "expectedSourceOut": "#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "preproc_elif_in_top_level",
     "sourceIn": "#elif MACOS\n  string os = \"MacOS\";\n#else\n  string os = \"Unknown\";",
     "wrappedOffset": 33,
-    "wrappedText": "#if WIN32\n  string os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\"; #else string os = \"Unknown\";\n#endif\n"
+    "wrappedText": "#if WIN32\n  string os = \"Win32\";\n#elif MACOS\nstring os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n"
   },
   {
-    "expectedOutput": "#else string os = \"Unknown\";",
+    "expectedOutput": "#else\nstring os = \"Unknown\";",
     "grammar": "csharp",
     "input": {
       "$type": 491,
@@ -125754,13 +125754,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(preproc_else_in_top_level elements: (local_declaration_statement variable_declaration: (variable_declaration type: (predefined_type) variable_declarator: (variable_declarator name: (identifier) expression: (string_literal elements: (string_literal_content))))))",
-    "expectedSourceOut": "#else string os = \"Unknown\";",
+    "expectedSourceOut": "#else\nstring os = \"Unknown\";",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "preproc_else_in_top_level",
     "sourceIn": "#else\n  string os = \"Unknown\";",
     "wrappedOffset": 68,
-    "wrappedText": "#if WIN32\n  string os = \"Win32\";\n#elif MACOS\n  string os = \"MacOS\";\n#else string os = \"Unknown\";\n#endif\n"
+    "wrappedText": "#if WIN32\n  string os = \"Win32\";\n#elif MACOS\n  string os = \"MacOS\";\n#else\nstring os = \"Unknown\";\n#endif\n"
   },
   {
     "expectedOutput": "\n#if ! MACOS\n#endif\n\n#if WIN32 == true\n#endif\n\n#if ! MACOS != false\n#endif\n\n#if A && B || C\n#endif\n\n#if(A)\n#endif\n\n#if(A || B)\n#endif\n\n#if(A && B) || C\n#endif\n",
@@ -126716,7 +126716,7 @@
     "wrappedText": "void m()\n{\n  #line 2001 \"A Space\" // Comment\n  #line hidden\n  #line default\n  #line (1, 1) - (1, 3) 1 \"a.cs\"\n  #line (2, 1) - (2, 3) \"a.cs\"\n  # line 2001 \"A Space\"\n  #  line hidden\n  #    line default\n}\n"
   },
   {
-    "expectedOutput": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n    \";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n",
+    "expectedOutput": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n",
     "grammar": "csharp",
     "input": {
       "$errors": [],
@@ -126805,13 +126805,222 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (class_declaration name: (identifier) declaration_list_body: (declaration_list_body_with_body body: (declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (verbatim_string_literal)))) (comment_arm2)))) (optional_semi))))",
-    "expectedSourceOut": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n    \";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n",
+    "expectedSourceOut": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nclass Of1879 {\n  void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n    \";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n"
+    "wrappedText": "\nclass Of1879\n{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n};\n"
+  },
+  {
+    "expectedOutput": "{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 293,
+      "_declarations": [
+        {
+          "$type": 299,
+          "_attribute_lists": [],
+          "_body": {
+            "$type": 315,
+            "_statements": [
+              {
+                "$_layout": {
+                  "trivia": {
+                    "trailing": [
+                      247,
+                      {
+                        "$type": 208,
+                        "_content": " Only a comment\n    #if NOPE\n    *"
+                      }
+                    ]
+                  }
+                },
+                "$type": 377,
+                "_await": false,
+                "_modifier": [],
+                "_using": false,
+                "_variable_declaration": {
+                  "$type": 318,
+                  "_type": 330,
+                  "_variable_declarator": [
+                    {
+                      "$type": 320,
+                      "_content": {
+                        "$text": "s",
+                        "$type": 1
+                      },
+                      "_expression": {
+                        "$type": 169,
+                        "_content": "Only a string\n    #if NOPE\n",
+                        "_content3": ""
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "_modifier": [],
+          "_name": {
+            "$text": "AMethod",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 308,
+            "_element": []
+          },
+          "_returns": 93,
+          "_type_parameter_constraints_clause": []
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "declaration_list",
+    "source": "\nclass Of1879 {\n  void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(declaration_list declarations: (method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (verbatim_string_literal)))) (comment_arm2))))",
+    "expectedSourceOut": "{\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "declaration_list",
+    "sourceIn": "{\n  void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}",
+    "wrappedOffset": 205,
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n"
+  },
+  {
+    "expectedOutput": "void AMethod()\n{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 299,
+      "_attribute_lists": [],
+      "_body": {
+        "$type": 315,
+        "_statements": [
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  247,
+                  {
+                    "$type": 208,
+                    "_content": " Only a comment\n    #if NOPE\n    *"
+                  }
+                ]
+              }
+            },
+            "$type": 377,
+            "_await": false,
+            "_modifier": [],
+            "_using": false,
+            "_variable_declaration": {
+              "$type": 318,
+              "_type": 330,
+              "_variable_declarator": [
+                {
+                  "$type": 320,
+                  "_content": {
+                    "$text": "s",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 169,
+                    "_content": "Only a string\n    #if NOPE\n",
+                    "_content3": ""
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_modifier": [],
+      "_name": {
+        "$text": "AMethod",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 308,
+        "_element": []
+      },
+      "_returns": 93,
+      "_type_parameter_constraints_clause": []
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass Of1879 {\n  void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration returns: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (verbatim_string_literal)))) (comment_arm2)))",
+    "expectedSourceOut": "void AMethod()\n{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }",
+    "wrappedOffset": 209,
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  void AMethod()\n  {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n"
+  },
+  {
+    "expectedOutput": "{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 315,
+      "_statements": [
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                247,
+                {
+                  "$type": 208,
+                  "_content": " Only a comment\n    #if NOPE\n    *"
+                }
+              ]
+            }
+          },
+          "$type": 377,
+          "_await": false,
+          "_modifier": [],
+          "_using": false,
+          "_variable_declaration": {
+            "$type": 318,
+            "_type": 330,
+            "_variable_declarator": [
+              {
+                "$type": 320,
+                "_content": {
+                  "$text": "s",
+                  "$type": 1
+                },
+                "_expression": {
+                  "$type": 169,
+                  "_content": "Only a string\n    #if NOPE\n",
+                  "_content3": ""
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nclass Of1879 {\n  void AMethod() {\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (verbatim_string_literal)))) (comment_arm2))",
+    "expectedSourceOut": "{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{\n    var s = @\"Only a string\n    #if NOPE\n\";\n    /* Only a comment\n    #if NOPE\n    */\n  }",
+    "wrappedOffset": 9,
+    "wrappedText": "void m()\n{\n  var s = @\"Only a string\n    #if NOPE\n\";\n  /* Only a comment\n    #if NOPE\n    */\n}\n"
   },
   {
     "expectedOutput": "var s = @\"Only a string\n    #if NOPE\n\";",
