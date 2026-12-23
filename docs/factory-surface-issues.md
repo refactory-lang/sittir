@@ -208,12 +208,14 @@ An engine built with `verifyStructure: 'runtime'` refuses it, naming the slot.
 A spelling that no leaf of the slot matches is refused in either mode, and the
 error names the slot and the member's kind id. A text that is a member of an
 enum and also a keyword the slot holds in its own right (rust's `bool`,
-typescript's `any`) is that keyword, so its spelling stays accepted. A kind id a
-slot does not hold is refused by name where the slot's members explain it: an enum's
-own kind id, which names no member, and the other kind id of a member's text
-(python's `Underscore` beside `WildcardPattern`). Any other number is a number
-to run time, which looks no kind id up; only the types can refuse
-`TSKindId.Plus` where a slot takes a number. Numbering below is kept
+typescript's `any`) is that keyword, so its spelling stays accepted. Run time
+looks no kind id up: a number that is not a kind id the slot holds is a number.
+Where the slot takes one it builds the literal, so typescript's `arguments(75)`
+is `(75)`, although 75 is also a kind id of the text `super`. There only the types
+can refuse a kind id: an enum's own, the other id of a member's text (python's
+`Underscore` beside `WildcardPattern`), or an unrelated one (`TSKindId.Plus`).
+Where the slot takes no number, the node fails when it renders, or at the
+builder call under `verifyStructure: 'runtime'`. Numbering below is kept
 stable for the open rows that cite rules 3/4/5/7 by number.
 
 The loose surface never chooses a kind by looking at a value's shape. The
