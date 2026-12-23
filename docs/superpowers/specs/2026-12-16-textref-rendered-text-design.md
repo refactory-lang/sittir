@@ -17,7 +17,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 - The native render, query, layout and error entries take the read their nodes came from. Public engine methods keep their signatures.
 - Two views of one node reached by different routes are unequal to a deep comparison such as `toEqual`. `$equals` compares the node and is unchanged.
 - A held `engine.render(data)` whose data names nodes of a released read is refused.
-- Accepted cost in arena storage: a deep read about 4 to 5% slower, a query 4 to 14% slower, and 5.5 to 9.5% more memory on a whole deep read. Measure first-hit queries again when object storage carries routes; if arena is still slower than object on a grammar, the user decides.
+- Accepted cost in arena storage: a deep read about 4 to 5% slower, a query 4 to 14% slower, and 5.5 to 9.5% more memory on a whole deep read. With both storages carrying routes, arena finds a first hit faster than object storage on all eight grammars (0.73 to 0.90 of its time).
 - The paired run times no query (the user, 2026-12-22, "Don't add"). A step that touches queries measures them locally from built packages.
 
 **Rows for `$update`** (the user, 2026-12-22, "Yes to all five").
@@ -25,7 +25,7 @@ Read the [implementation plan](../plans/2026-12-18-textref-rendered-text.md) for
 - **An item of a list that is itself the root can't be updated through the item,** in either storage. The error says to update the list: `list.$update((draft) => …)`. The same item inside a tree updates normally. Such a list holds its items as plain properties, so an item has no way back to it. Giving each item its list would keep the whole list alive: one kept item of a 300-item list would hold 275 KB to 1.6 MB, against 2 to 6 KB.
 - `@sittir/common/utils` gains `takeRoute`, which generated modules import, and `ownerRead` takes two more arguments. Both carry the route a child was reached by.
 - **In a draft, a slot that can hold a node reads as objects throughout.** A value stored there as a kind id, such as `true`, rust's `()` or java's `int`, reads as a view with `$type` and `$trivia`, so its comments can be edited. A slot that holds only keywords, operators or terminators reads as the accessor gives it. No slot mixes objects and numbers, and the accessor's type alone says which to expect. Java's `public` is an object, because its list can also hold annotations: code compares `item.$type` with `java.kinds.PublicKeyword`. Ordinary accessors still return the kind id, and assignments still take one. (The user, the same day: "Yes, make them read as objects inside a draft", then "yes" to deciding by slot and not by kind.) See [the rule](#reads-and-writes).
-- Object storage's cost isn't approved yet. Its query and memory measurements are still to come, and the user decides on the whole of it.
+- **Accepted cost in object storage** (the user, 2026-12-22, "Yes"). Averaged over eight grammars, a query's first hit is 19% slower (11 to 29%, about 2 µs), all of a common kind 21% (13 to 25%, under 2 µs a node), every node 12% (10 to 14%, about 1 µs a node) and a rare kind 5% (1 to 11%). On rust and typescript, walking with accessors is 3 to 5% slower, the first read after a setter 5 to 8% and a setter on a parsed node 2 to 6%. A whole deep read holds 8% more memory, and hits a caller keeps hold 9 to 11% more. The user approved it knowing that against object storage's speed before routes, arena's first hit would be 6 to 11% behind on java, go and scm.
 
 ## Model slot API review
 

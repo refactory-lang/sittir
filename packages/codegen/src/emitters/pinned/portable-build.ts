@@ -12,7 +12,7 @@ import type {
 } from '@sittir/types/portable-build';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import { flagFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, flagContainersOf, readsWhole, setsOn } from '@sittir/model/portable-seats';
+import { buildsOnlyItem, flagContainersOf, kindsWithWrappers, readsWhole, seatsOfBuilt, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 import type { EmitBuilt } from './index.ts';
 
@@ -487,7 +487,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const route = arm.slots.find((candidate) => candidate.name === test.slot);
 		if (route === undefined) return binary(given, '===', id('undefined'));
 		const kind = kindFunction(path, arm, route);
-		const fits = (item: Primary) => call(dot(t.array(...test.kinds.map(num)), 'includes'), binary(call(id(kind), item), '??', t.unaryExpression({ operator: '-', argument: num(1) })));
+		const fits = (item: Primary) => call(dot(t.array(...kindsWithWrappers(route.seats, test.kinds).map(num)), 'includes'), binary(call(id(kind), item), '??', t.unaryExpression({ operator: '-', argument: num(1) })));
 		const all = (items: Primary) => call(dot(items, 'every'), lambda(fits(id('item')), 'item'));
 		if (isListed(route)) return all(listOf(given));
 		const single = paren(binary(binary(given, '===', id('undefined')), '||', fits(given)));
@@ -796,7 +796,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const placedByKind = (owner: string, slot: PortableSlotRoute, skip: number, value: Expression, refused = (): Statement => ret(call(id(uses('unseated')), str(`${owner}.${slot.name}`), value))): Statement[] => {
 		const groups = new Map<string, { readonly within: readonly PortableContainer[]; readonly kinds: Set<number> }>();
 		const seated = new Set<number>();
-		for (const seat of slot.seats) {
+		for (const seat of seatsOfBuilt(slot.seats)) {
 			if (!fillsWithout(seat, skip)) continue;
 			const within = (seat.within ?? []).slice(skip);
 			const key = JSON.stringify(within);
