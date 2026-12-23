@@ -10,6 +10,7 @@ import python from '../src/index.ts';
 import { buildBareTuplePattern } from '../src/factories/raw.ts';
 import type * as T from '../src/types.ts';
 import { createEngine } from '@sittir/common';
+import { Delimiter } from '@sittir/common/utils';
 
 const py = await createEngine(python);
 
@@ -338,6 +339,17 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier
 	target(ir.bareTuplePattern(['a']));
 	target(ir.bareTuplePattern('a', ...ids));
 	target(ir.bareTuplePattern(...ids, 'a'));
+	target(ir.bareTuplePattern(...ids, ir.listPattern('a')));
+	target(ir.bareTuplePattern([...ids, 'a']));
+	target(ir.bareTuplePattern({ delimiter: Delimiter.None }, ...ids, 'a'));
+	// @ts-expect-error with no names the empty array is the only argument, and so the items
+	target(ir.bareTuplePattern(...ids, []));
+	// @ts-expect-error the same, given first
+	target(ir.bareTuplePattern([], ...ids));
+	// @ts-expect-error the same, after the options
+	target(ir.bareTuplePattern({ delimiter: Delimiter.None }, ...ids, []));
+	// @ts-expect-error with no names the object is the only argument, and so the options
+	target(ir.bareTuplePattern(...ids, {}));
 	void [none, unknown];
 }
 

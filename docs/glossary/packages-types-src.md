@@ -1094,6 +1094,14 @@ What a builder over one slot or one list hands back unchanged when it is given a
 
 The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. `Keyed` is a parameter because a builder that takes options takes no config under its key.
 
+### `packages/types/src/node-surface.ts::FoldSpread`
+
+The arguments of a list builder as its items, where their number isn't known. A call written `(...names, [])` has one argument when `names` is empty, and a list builder takes a lone array as its items and a lone object without a `$type` as its options. So the arguments are certainly items only when every one of them would be an item on its own (`ItemArgument`). Otherwise they read as an array of any length, which may be empty (`FoldArray`).
+
+### `packages/types/src/node-surface.ts::ItemArgument`
+
+An argument a list builder takes as an item even when it is the only one: a text, a number or boolean, and anything with a `$type`. An array is the items and any other object the options or the list's config.
+
 ### `packages/types/src/node-surface.ts::FoldBuilt`
 
 The return of every fold builder, strict or loose, and the only type a generated builder names for it. The input is first put as a config of the fold's slots (`FoldItems`, `FoldGiven`, or the config the builder takes), so one derivation reads them all. A builder hands back a node of its own kind unchanged, so such an input keeps its own type (`FoldOwn`); the marker tells it from a config with the same `$type`, which is built. An input typed `never` (a cast) says nothing about what was given, so it returns the fold's bound node, where a conditional over it would collapse to `never`.
