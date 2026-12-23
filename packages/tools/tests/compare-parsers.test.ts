@@ -1,0 +1,66 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { compareParsers, createSpanComparison, formatParserComparison, type NamedSpan } from '../src/compare/parsers.ts';
+import { repoTreeNamed } from '../src/compare/repo-tree.ts';
+
+const span = (kind: string, start: number, end: number, ...children: NamedSpan[]): NamedSpan => ({ kind, start, end, children });
+
+describe('comparing two named-span trees of one source', () => {
+	const source = 'dyn A + B';
+
+	it('reports spans that partly overlap, under the head parent', () => {
+		const spans = createSpanComparison();
+		spans.add('a.rs', source, span('file', 0, 9, span('bounds', 0, 9, span('dyn', 0, 5))), span('file', 0, 9, span('dyn', 0, 9, span('elements', 4, 9))));
+		expect(spans.overlaps()).toMatchObject([{ baseKind: 'dyn', headKind: 'elements', within: 'dyn', count: 1, files: 1 }]);
+		expect([...spans.restructuredFiles()]).toEqual(['a.rs']);
+	});
+
+	it('reports a base kind whose spans the head reads in two ways, and not one the head only renames', () => {
+		const spans = createSpanComparison();
+		const base = (): NamedSpan => span('file', 0, 9, span('type', 0, 3));
+		spans.add('a.rs', source, base(), span('root', 0, 9, span('type_a', 0, 3)));
+		spans.add('b.rs', source, base(), span('root', 0, 9, span('type_a', 0, 3)));
+		expect(spans.splitKinds()).toEqual([]);
+		spans.add('c.rs', source, base(), span('root', 0, 9, span('type_b', 0, 3)));
+		expect(spans.splitKinds()).toMatchObject([{ baseKinds: 'type', spans: 3, readings: [{ headKinds: 'type_a', count: 2 }, { headKinds: 'type_b', count: 1 }] }]);
+		expect([...spans.rereadFiles()]).toEqual(['c.rs']);
+		expect([...spans.restructuredFiles()]).toEqual([]);
+	});
+});
+
+describe('naming a tree', () => {
+	it('reads a file of a git ref and of a checkout path alike', () => {
+		const committed = repoTreeNamed('HEAD');
+		const checkout = repoTreeNamed(join(import.meta.dirname, '..', '..', '..'));
+		expect(committed.label).toMatch(/^HEAD \([0-9a-f]{9}\)$/);
+		expect(Buffer.from(committed.read('LICENSE')).equals(Buffer.from(checkout.read('LICENSE')))).toBe(true);
+	});
+
+	it('refuses a name that is neither', () => {
+		expect(() => repoTreeNamed('no-such-ref')).toThrow();
+	});
+});
+
+describe('comparing a parser with itself over real files', () => {
+	const directory = mkdtempSync(join(tmpdir(), 'compare-parsers-'));
+	writeFileSync(join(directory, 'clean.rs'), 'fn f() { let a = 1; }\n');
+	writeFileSync(join(directory, 'broken.rs'), 'fn f( {\n');
+	writeFileSync(join(directory, 'large.rs'), `// ${'x'.repeat(200)}\n`);
+	writeFileSync(join(directory, 'notes.txt'), 'not rust\n');
+	const options = { grammar: 'rust', base: 'HEAD', head: 'HEAD', directories: [directory], timeoutSeconds: 60, maxBytes: 100, every: 1 };
+
+	it('finds no disagreement and accounts for every file', async () => {
+		const comparison = await compareParsers(options);
+		expect(comparison.files).toEqual({ found: 3, notSampled: 0, tooLarge: 1, outOfTime: 0, cleanOnBoth: 1, errorOnBoth: 1, errorOnlyOnBase: 0, errorOnlyOnHead: 0 });
+		expect(comparison.restructuredFiles).toEqual([]);
+		expect(comparison.rereadFiles).toEqual([]);
+		expect(formatParserComparison(comparison, 5).split('\n')[0]).toBe('of 2 files, 0 differ in structure; 0 more give a kind a less common reading; none newly fails to parse');
+	});
+
+	it('counts the files left at the time limit, and the ones the sample leaves out', async () => {
+		expect((await compareParsers({ ...options, timeoutSeconds: 0 })).files).toMatchObject({ found: 3, outOfTime: 3 });
+		expect((await compareParsers({ ...options, every: 2 })).files).toMatchObject({ found: 3, notSampled: 1 });
+	});
+});
