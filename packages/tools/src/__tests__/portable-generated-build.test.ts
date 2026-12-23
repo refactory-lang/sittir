@@ -1137,3 +1137,16 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow(message);
 	});
 });
+
+describe.each(STORAGES)('python: a reserved word as a name, in %s storage', (nodeStorage) => {
+	it.each(['text', 'an identifier structure'])('is refused by the slot it is stated in, as %s, in both builds', async (form) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const read = runtime.read(engine.parse('a = b.c\n'));
+		const word = form === 'text' ? 'class' : { $path: 'identifier', $value: 'class' };
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'b' ? word : member)) as PortableStructure;
+		expect(() => runtime.build(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+	});
+});
