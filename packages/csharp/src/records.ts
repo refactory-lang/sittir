@@ -84,7 +84,7 @@ export const records = {
 	PrimaryConstructorBaseTypeNode: { words: 4, type_: { word: 2 }, argument_list: { word: 3 } },
 	TypeParameterListNode: { words: 3, type_parameter: { word: 2, run: true } },
 	TypeParameterNode: { words: 5, attribute_lists: { word: 2, run: true }, operator: { word: 3 }, name: { word: 4 } },
-	BaseListNode: { words: 4, type_: { word: 2, run: true }, argument_list: { word: 3, run: true } },
+	BaseListNode: { words: 3, type_: { word: 2, run: true } },
 	TypeParameterConstraintsClauseNode: {
 		words: 4,
 		identifier: { word: 2 },

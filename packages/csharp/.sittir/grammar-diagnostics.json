@@ -664,42 +664,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between base_list on '(' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "base_list"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "base_list"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'class'",
-          "_identifier",
-          "':'",
-          "type"
-        ],
-        "lookahead": "'('",
-        "interpretations": [
-          "base_list",
-          "base_list",
-          "base_list"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between constant_pattern, _expression_statement_expression on '[' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1439,6 +1403,45 @@
         "interpretations": [
           "parameter",
           "tuple_element"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between primary_constructor_base_type, type on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_constructor_base_type",
+          "type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_constructor_base_type"
+        ],
+        [
+          "type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'class'",
+          "_identifier",
+          "':'",
+          "_name"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "primary_constructor_base_type",
+          "type"
         ]
       }
     }
@@ -2207,6 +2210,19 @@
       "symbols": [
         "_reserved_identifier",
         "parameter"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "upstream declares the conflict base_list, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "base_list"
       ]
     }
   },

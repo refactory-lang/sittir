@@ -2148,7 +2148,12 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -2211,7 +2216,12 @@ function buildInterfaceDeclaration$patch(
 				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TypeParameterList
 	);
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.InterfaceDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -2342,7 +2352,12 @@ function buildInterfaceDeclaration$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.InterfaceDeclaration as const,
@@ -2438,8 +2453,34 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 				TSKindId.TypeParameterList
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildInterfaceDeclaration$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.BaseList as const, optional: true, make: buildBaseList },
+								(value?: Admit<NonNullable<T.InterfaceDeclaration.Config>['baseList']>) =>
+									buildInterfaceDeclaration$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -3501,91 +3542,49 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 	throw new Error(`type_parameter has no $with.${setter}`);
 }
 
-export function buildBaseList(): T.EmptyBaseList;
-export function buildBaseList<
-	TypesSlot extends T.BaseList.Config['types'],
-	ArgumentListSlot extends T.BaseList.Config['argumentList']
->(
-	config?: RefusingConfig<Partial<T.BaseList.Config>, { types: TypesSlot; argumentList: ArgumentListSlot }, T.BaseList>
+export function buildBaseList<A extends NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.BaseList, 'types'>>
 ): T.BaseList.Bound;
-export function buildBaseList(config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
+export function buildBaseList<V extends ListItems<NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.BaseList, 'types'>>
+): T.BaseList.Bound;
+export function buildBaseList(...args: unknown[]): T.BaseList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
+	currentHandle()?.admit?.(TSKindId.BaseList, children);
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type, argumentList: _argument_list });
+	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BaseList as const, { _type, _argument_list });
+	handle?.verifyStored?.(TSKindId.BaseList as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BaseList as const);
 		storeList(arena, record, 2, _type);
-		storeList(arena, record, 3, _argument_list);
 		const node = arena.view(record);
 		return node as unknown as T.BaseList.Bound;
 	});
 }
 
-function buildBaseList$patch(source: object, config: Partial<T.BaseList.Config> = {}): T.BaseList.Bound {
-	currentHandle()?.admit?.(TSKindId.BaseList, [config]);
-	const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-	const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
+function buildBaseList$patch(source: object, ...args: unknown[]): T.BaseList.Bound {
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>;
+	currentHandle()?.admit?.(TSKindId.BaseList, children);
+	const _type = rejectBareText(children, 'BaseList.types', 'a built Type / PrimaryConstructorBaseType');
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type, argumentList: _argument_list });
+	if (handle !== undefined) admitChildren(handle, 'base_list', { types: _type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.BaseList as const, { _type, _argument_list });
+	handle?.verifyStored?.(TSKindId.BaseList as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BaseList as const);
 		patchList(arena, record, 2, _type);
-		patchList(arena, record, 3, _argument_list);
 		const node = arena.view(record);
 		return node as unknown as T.BaseList.Bound;
 	});
-}
-function buildBaseList$set(
-	source: object,
-	...[slot, input]: ['types', Partial<T.BaseList.Config>] | ['argumentList', Partial<T.BaseList.Config>]
-): T.BaseList.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'types':
-			case 'argumentList':
-				return buildBaseList$patch(source, { ...(inputs.config as T.BaseList.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'types': {
-			const config = input;
-			const _type = listStorage<NonNullable<T.BaseList['_type']>>(config.types ?? [], kindIdStorage);
-			return setSlot(source, TSKindId.BaseList as const, 'base_list', 0, 'types', _type) as unknown as T.BaseList.Bound;
-		}
-		case 'argumentList': {
-			const config = input;
-			const _argument_list = listStorage<NonNullable<T.BaseList['_argument_list']>>(config.argumentList ?? []);
-			return setSlot(
-				source,
-				TSKindId.BaseList as const,
-				'base_list',
-				1,
-				'argumentList',
-				_argument_list
-			) as unknown as T.BaseList.Bound;
-		}
-	}
 }
 function withBaseList(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(
-				args,
-				(
-					...values: Admit<Extract<NonNullable<NonNullable<T.BaseList.Config>['types']>, readonly unknown[]>[number][]>
-				) => rebuilt(node, handle, () => buildBaseList$set(node, 'types', { types: restItems(values) }))
-			);
-		case 'argumentList':
-			return applySetter(args, (...values: Admit<T.ArgumentList[]>) =>
-				rebuilt(node, handle, () => buildBaseList$set(node, 'argumentList', { argumentList: restItems(values) }))
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type | T.PrimaryConstructorBaseType>>) =>
+				rebuilt(node, handle, () => buildBaseList$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`base_list has no $with.${setter}`);
@@ -30822,7 +30821,12 @@ export function buildEnumDeclarationWithBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -30880,7 +30884,12 @@ function buildEnumDeclarationWithBody$patch(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -30991,7 +31000,12 @@ function buildEnumDeclarationWithBody$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithBody as const,
@@ -31060,8 +31074,34 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'name', { name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.BaseList as const, optional: true, make: buildBaseList },
+								(value?: Admit<NonNullable<T.EnumDeclarationWithBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithBody$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -31130,7 +31170,12 @@ export function buildEnumDeclarationWithoutBody(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
@@ -31170,7 +31215,12 @@ function buildEnumDeclarationWithoutBody$patch(
 		kindIdStorage
 	);
 	const _name = config.name;
-	const _base_list = config.baseList;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_without_body', {
@@ -31261,7 +31311,12 @@ function buildEnumDeclarationWithoutBody$set(
 		}
 		case 'baseList': {
 			const config = input;
-			const _base_list = config.baseList;
+			const _base_list = wrapHoisted(
+				config.baseList,
+				(v: readonly never[]) =>
+					v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+				TSKindId.BaseList
+			);
 			return setSlot(
 				source,
 				TSKindId.EnumDeclarationWithoutBody as const,
@@ -31302,8 +31357,34 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'name', { name: value }))
 			);
 		case 'baseList':
-			return applySetter(args, (value?: Admit<T.BaseList>) =>
-				rebuilt(node, handle, () => buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value }))
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.BaseList as const, optional: true, make: buildBaseList },
+								(value?: Admit<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList']>) =>
+									buildEnumDeclarationWithoutBody$set(node, 'baseList', { baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
@@ -33279,7 +33360,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		283: 4,
 		285: 3,
 		286: 5,
-		287: 4,
+		287: 3,
 		288: 4,
 		291: 10,
 		292: 9,
@@ -33874,10 +33955,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_operator'],
 			[4, false, '_name']
 		],
-		287: [
-			[2, true, '_type'],
-			[3, true, '_argument_list']
-		],
+		287: [[2, true, '_type']],
 		288: [
 			[2, false, '_identifier'],
 			[3, true, '_type_parameter_constraint']
