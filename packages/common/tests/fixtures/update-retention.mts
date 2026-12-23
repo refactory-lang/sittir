@@ -59,7 +59,6 @@ function replacedRead(root: any, keep: boolean): { readonly kept: unknown; reado
 	updateDraft(root, (draft: any, build: any) => void (draft.statements = [build.functionItem({ name: 'n' })]));
 	if (String(root) !== 'fn n() {}\n') throw new Error(`the updated tree rendered ${String(root)}`);
 	const held = (): boolean => {
-		arena.settle();
 		try {
 			arena.refuseReleasedRead(at, arena.words(at, 1));
 			return true;

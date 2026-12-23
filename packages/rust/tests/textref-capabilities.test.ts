@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
-import { carryPlace, LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
+import { LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
 import { NO_READ_ROUTES, type NoReadRoute, type RouteRoot } from '../../common/src/handle.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
@@ -479,9 +479,6 @@ describe("the check of a view's route, in arena storage", () => {
 		const block = functionIn(engine.parse(source)).body();
 		expect(() => check(moved(block, { $link: null }))).toThrow(/reached by no route/);
 		expect(() => check(moved(block, { $cellWord: -1, $item: -1 }))).toThrow(/names no step/);
-		const copy = { $type: rust.kinds.LetDeclaration };
-		carryPlace(letIn(engine.parse(source)), copy);
-		expect(() => check(sideOf(copy, 'trailing')[0])).toThrow(/names no step/);
 	});
 
 	it("refuses every view of a parse once it is released, and of a holder whose allocation is another's", () => {
@@ -603,7 +600,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(taking('reads?')).toEqual(Object.keys(READS_ARGUMENT));
 	});
 
-	it('is missing for the three routes that name no read, and for no other', () => {
+	it('is missing for the two routes that name no read, and for no other', () => {
 		// @ts-expect-error a root with no read names its route
 		const unnamed: RouteRoot = { read: undefined };
 		expect(unnamed.read).toBeUndefined();
@@ -612,12 +609,9 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const holder = letIn(engine.parse(source));
 		const [foreign] = letIn(engine.parse(source)).$trivia.trailing();
 		holder.$trivia.leading(foreign!);
-		const copy = { $type: holder.$type };
-		carryPlace(letIn(engine.parse(source)), copy);
 		const views: Readonly<Record<NoReadRoute, unknown>> = {
 			'a built owner': functionIn(source).item.$with.name(engine.build.identifier('g')).body(),
-			"a side's record its holder's read did not leave": holder.$trivia.leading()[0],
-			'a side entry reached with no holder': sideOf(copy, 'trailing')[0]
+			"a side's record its holder's read did not leave": holder.$trivia.leading()[0]
 		};
 		expect(Object.keys(views)).toEqual([...NO_READ_ROUTES]);
 		for (const [route, view] of Object.entries(views)) {

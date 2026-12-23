@@ -12,7 +12,7 @@ import { admitEngines, engineOf, hydrateStored, inEngine, Part, type PartEdit, t
 import { INPUT, READ_TREE, refuseExpired, refuseExpiredLink, resolveRoot, ROOT, standAlone, type Held, type ObjectLink, type RecordHandle, type RouteStep } from './handle.ts';
 import { dataOfRoot, linkOf, replaceHeld, takeMembers, takeNode } from './object-route.ts';
 import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
-import { isStorageKey, markEdited, nodeText, realignedUnits, unitSideEntries, unitSidesOf, type KnownItems } from './node-data.ts';
+import { isStorageKey, joinedUnits, markEdited, nodeText, realignedUnits, unitSideEntries, unitSidesOf, type KnownItems } from './node-data.ts';
 import type { TriviaSideName } from './read.ts';
 import { listSettingsOf } from './record-view.ts';
 import { Source } from './source.ts';
@@ -928,12 +928,8 @@ export class DraftEdit implements PartEdit {
 			}
 		}
 		if (known.size === 0) return;
-		const units = new Map<string, UnitSidesWire>();
-		for (const unit of [...(from === undefined ? [] : realignedUnits(stored, from, made as object, known)), ...placed, ...written]) {
-			const at = `${unit.slot} ${unit.item}`;
-			units.set(at, { ...units.get(at), ...unit });
-		}
-		if (stored.length > 0 || units.size > 0) writeUnitSides(made as object, [...units.values()]);
+		const units = joinedUnits([...(from === undefined ? [] : realignedUnits(stored, from, made as object, known)), ...placed, ...written]);
+		if (stored.length > 0 || units.length > 0) writeUnitSides(made as object, units);
 	}
 
 	#unitAt({ holder, slot, item }: UnitSite, into: DraftItem, stored: readonly UnitSidesWire[]): UnitSidesWire | undefined {
@@ -1013,7 +1009,7 @@ export class DraftEdit implements PartEdit {
 			const settings: Record<string, unknown> = {};
 			const changes: SlotChange[] = [];
 			for (const [accessor, value] of stored) {
-				if (this.#settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], accessor, value });
+				if (this.#settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], value });
 				else settings[accessor] = value;
 			}
 			changes.sort((one, other) => one.at - other.at);
@@ -1088,7 +1084,6 @@ function treeInArena(arena: Arena, node: AnyUntypedNode): HeldTree {
 		steps: route.steps,
 		check: () => arena.refuseStaleRoute(node),
 		replace: (made) => {
-			arena.settle();
 			arena.refuseStaleRoute(node);
 			arena.replaceRoot(route, made as RecordHandle);
 			if (!whole) return;

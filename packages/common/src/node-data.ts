@@ -6,7 +6,7 @@ import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } f
 import { arenaRefOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { HANDLE_FIELDS, isLeafHandle, isParsedPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
-import { hydrateOn, hydrateStored } from './engine-scope.ts';
+import { hydrateStored } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
 
@@ -392,8 +392,7 @@ function sourceTree(source: SourceIdentity): TreeHandle | undefined {
 
 /**
  * The sides of a node's unit children, by slot and item (`NodeLayout.units`): a built record's
- * store's, else the ones it holds, else its tree's for a parsed node, else those of the node it
- * was rebuilt from (`placeOf`); `undefined` when none answers.
+ * store's, else the ones it holds, else its tree's for a parsed node; `undefined` when none answers.
  */
 export function unitSidesOf(node: object, built?: ArenaRef): readonly UnitSidesWire[] | undefined {
 	return unitSidesIn(node, built).units;
@@ -413,10 +412,7 @@ function unitSidesIn(node: object, built: ArenaRef | undefined = arenaRefOf(node
 	if (held !== undefined) return { units: held, tree: undefined };
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.unitSides !== undefined && index !== undefined) return { units: tree.unitSides(index, node), tree };
-	const source = placeOf(node);
-	const from = source === undefined ? undefined : sourceTree(source);
-	return { units: source === undefined || from === undefined ? undefined : carriedUnitSides(node, source.index, from), tree: from };
+	return { units: index === undefined ? undefined : tree?.unitSides?.(index, node), tree };
 }
 
 export function unitSideEntries(node: object, slot: string, item: number, side: TriviaSideName): SideEntries {
@@ -426,19 +422,30 @@ export function unitSideEntries(node: object, slot: string, item: number, side: 
 }
 
 /**
- * The stored layout of a node's list slots (`NodeLayout.slots`): the ones it holds, else its
- * tree's for a parsed node, else those of the node it was rebuilt from (`placeOf`), which apply to
- * every gap of the slot, kept or inserted; `undefined` when none answers.
+ * The stored layout of a node's list slots (`NodeLayout.slots`), which applies to every gap of the
+ * slot, kept or inserted: the ones it holds, else its tree's for a parsed node; `undefined` when
+ * none answers.
  */
 export function slotsOf(node: object): readonly unknown[] | undefined {
 	const held = (node as { readonly $_layout?: NodeDataLayout }).$_layout?.slots;
 	if (held !== undefined) return held;
 	const tree = treeOf(node);
 	const index = indexOf(node);
-	if (tree?.slotLayouts !== undefined && index !== undefined) return tree.slotLayouts(index, tree.arena?.readOfView(node));
-	const source = placeOf(node);
-	const from = source === undefined ? undefined : sourceTree(source);
-	return source === undefined ? undefined : from?.slotLayouts?.(source.index, undefined);
+	return index === undefined ? undefined : tree?.slotLayouts?.(index, tree.arena?.readOfView(node));
+}
+
+export function layoutOf(node: object): Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'> {
+	const [slots, trivia, units] = [slotsOf(node), sidesOf(node), unitSidesOf(node)];
+	return {
+		...(slots !== undefined && slots.length > 0 && { slots }),
+		...(trivia !== undefined && { trivia }),
+		...(units !== undefined && units.length > 0 && { units })
+	};
+}
+
+export function setSlotLayouts(node: object, slots: readonly unknown[]): void {
+	const record = node as { $_layout?: NodeDataLayout };
+	record.$_layout = { ...record.$_layout, slots };
 }
 
 /**
@@ -464,11 +471,13 @@ export function setUnitSides(node: object, units: readonly UnitSidesWire[]): voi
 	record.$_layout = { ...record.$_layout, units };
 }
 
-function carriedUnitSides(node: object, index: number, tree: TreeHandle): readonly UnitSidesWire[] | undefined {
-	const units = tree.unitSides?.(index);
-	if (units === undefined || units.length === 0) return units;
-	const read = tree.read?.(index, 1);
-	return isRecord(read) ? realignedUnits(units, hydrateOn(tree, read) as object, node) : undefined;
+export function joinedUnits(units: Iterable<UnitSidesWire>): UnitSidesWire[] {
+	const joined = new Map<string, UnitSidesWire>();
+	for (const unit of units) {
+		const at = `${unit.slot} ${unit.item}`;
+		joined.set(at, { ...joined.get(at), ...unit });
+	}
+	return [...joined.values()];
 }
 
 export interface KnownItems {
@@ -484,7 +493,7 @@ export function realignedUnits(units: readonly UnitSidesWire[], before: object, 
 		let aligned = moved.get(unit.slot);
 		if (aligned === undefined) {
 			const settled = known?.get(unit.slot);
-			aligned = alignedItems(unsettledItems(itemsBefore(unit.slot), settled?.before), unsettledItems(itemsAfter(unit.slot), settled?.after));
+			aligned = alignedItems(identitiesOf(itemsBefore(unit.slot), settled?.before), identitiesOf(itemsAfter(unit.slot), settled?.after));
 			moved.set(unit.slot, aligned);
 		}
 		const item = aligned.get(unit.item);
@@ -493,8 +502,8 @@ export function realignedUnits(units: readonly UnitSidesWire[], before: object, 
 	return carried;
 }
 
-function unsettledItems(items: readonly unknown[], settled: ReadonlySet<number> | undefined): readonly unknown[] {
-	return settled === undefined ? items : items.map((item, at) => (settled.has(at) && isUnitItem(item) ? undefined : item));
+function identitiesOf(items: readonly unknown[], settled: ReadonlySet<number> | undefined): readonly unknown[] {
+	return items.map((item, at) => (settled?.has(at) === true && isUnitItem(item) ? undefined : itemIdentity(item)));
 }
 
 function slotItemsOf(holder: object): (slot: string) => readonly unknown[] {
@@ -509,89 +518,81 @@ function itemsOf(value: unknown): readonly unknown[] {
 	return list ? [...(value as Iterable<unknown>)] : [value];
 }
 
-function isUnitItem(item: unknown): boolean {
+export function isUnitItem(item: unknown): boolean {
 	return typeof item === 'number' || item === true;
 }
 
 function itemIdentity(item: unknown): unknown {
-	if (typeof item === 'number') return `kind:${item}`;
-	if (item === true) return 'flag';
+	if (isUnitItem(item)) return item;
 	if (!isRecord(item)) return undefined;
 	const handle = sourceHandleOf(item);
 	return handle === undefined ? item : `node:${handle}`;
 }
 
-/**
- * The new position of each unit of `before` that `after` keeps. The read nodes both keep anchor
- * the alignment, each by the handle it names: a unit is the unit of its kind at the same count in
- * the run of units that follows its anchor, the last kept node before it, at that node's new
- * place (the slot's start for a unit before every kept node). A unit no run places pairs, in order,
- * with a unit of its kind that nothing placed, so two units that crossed keep their place. Linear
- * in both slots. A node needs no alignment: its sides are its own.
- */
-function alignedItems(before: readonly unknown[], after: readonly unknown[]): ReadonlyMap<number, number> {
-	const nodeAt = new Map<unknown, number>();
+function isUnitIdentity(identity: unknown): boolean {
+	return identity === true || (typeof identity === 'number' && identity >= 0);
+}
+
+function addAt<K>(positions: Map<K, number[]>, key: K, at: number): void {
+	const known = positions.get(key);
+	if (known === undefined) positions.set(key, [at]);
+	else known.push(at);
+}
+
+export function alignedItems(before: readonly unknown[], after: readonly unknown[]): ReadonlyMap<number, number> {
+	const nodesAt = new Map<unknown, number[]>();
 	const runs = new Map<number, Map<unknown, number[]>>();
 	let run = -1;
-	after.forEach((item, j) => {
-		const identity = itemIdentity(item);
-		if (!isUnitItem(item)) {
-			if (identity !== undefined) nodeAt.set(identity, j);
+	after.forEach((identity, j) => {
+		if (!isUnitIdentity(identity)) {
+			if (identity !== undefined) addAt(nodesAt, identity, j);
 			run = j;
 			return;
 		}
-		if (identity === undefined) return;
 		const kinds = runs.get(run) ?? new Map<unknown, number[]>();
 		runs.set(run, kinds);
-		const units = kinds.get(identity);
-		if (units === undefined) kinds.set(identity, [j]);
-		else units.push(j);
+		addAt(kinds, identity, j);
 	});
 	const aligned = new Map<number, number>();
 	const placed = new Set<number>();
+	const met = new Map<unknown, number>();
+	const next = (counts: Map<unknown, number>, identity: unknown): number => {
+		const count = counts.get(identity) ?? 0;
+		counts.set(identity, count + 1);
+		return count;
+	};
 	let anchor = -1;
 	let counts = new Map<unknown, number>();
-	before.forEach((item, i) => {
-		const identity = itemIdentity(item);
-		if (!isUnitItem(item)) {
-			const kept = identity === undefined ? undefined : nodeAt.get(identity);
+	before.forEach((identity, i) => {
+		if (!isUnitIdentity(identity)) {
+			const kept = identity === undefined ? undefined : nodesAt.get(identity)?.[next(met, identity)];
 			if (kept !== undefined) {
 				anchor = kept;
 				counts = new Map();
 			}
 			return;
 		}
-		if (identity === undefined) return;
-		const count = counts.get(identity) ?? 0;
-		counts.set(identity, count + 1);
-		const j = runs.get(anchor)?.get(identity)?.[count];
+		const j = runs.get(anchor)?.get(identity)?.[next(counts, identity)];
 		if (j === undefined || placed.has(j)) return;
 		aligned.set(i, j);
 		placed.add(j);
 	});
-	const free = new Map<unknown, { readonly items: number[]; next: number }>();
-	after.forEach((item, j) => {
-		const identity = itemIdentity(item);
-		if (identity === undefined || !isUnitItem(item) || placed.has(j)) return;
-		const open = free.get(identity);
-		if (open === undefined) free.set(identity, { items: [j], next: 0 });
-		else open.items.push(j);
+	const free = new Map<unknown, number[]>();
+	after.forEach((identity, j) => {
+		if (isUnitIdentity(identity) && !placed.has(j)) addAt(free, identity, j);
 	});
-	before.forEach((item, i) => {
-		const identity = itemIdentity(item);
-		const open = identity === undefined || !isUnitItem(item) || aligned.has(i) ? undefined : free.get(identity);
-		const j = open?.items[open.next];
-		if (open === undefined || j === undefined) return;
-		aligned.set(i, j);
-		open.next += 1;
+	const taken = new Map<unknown, number>();
+	before.forEach((identity, i) => {
+		if (!isUnitIdentity(identity) || aligned.has(i)) return;
+		const j = free.get(identity)?.[next(taken, identity)];
+		if (j !== undefined) aligned.set(i, j);
 	});
 	return aligned;
 }
 
 /**
  * The entries of `side` of `node`: a parsed node's from its tree's trivia table, the written ones
- * or else the ones the table assigns it; a built node's stored side, else the side of the node it
- * was rebuilt from (`placeOf`).
+ * or else the ones the table assigns it; a built node's stored side.
  */
 export function sideOf(node: object, side: TriviaSideName, built?: ArenaRef): readonly TriviaEntry[] {
 	return sideEntries(node, side, built).entries;
@@ -606,17 +607,26 @@ export interface SideEntries {
 const NO_SIDE: SideEntries = { entries: [], tree: undefined };
 
 export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef): SideEntries {
+	return presentSide(node, side, built) ?? NO_SIDE;
+}
+
+function presentSide(node: object, side: TriviaSideName, built: ArenaRef | undefined): SideEntries | undefined {
 	const site = sitedLeaf(node);
-	if (site !== undefined) return { entries: (siteSide(site, side) ?? []) as TriviaEntry[], tree: undefined };
-	const at = tableAt(node, built ?? arenaRefOf(node));
-	const written = at?.tree.triviaSide(at.index, side, node);
-	if (written !== undefined) return { entries: written as TriviaEntry[], tree: treeOf(node) };
+	const at = site === undefined ? tableAt(node, built ?? arenaRefOf(node)) : undefined;
+	const written = site === undefined ? at?.tree.triviaSide(at.index, side, node) : siteSide(site, side);
+	if (written !== undefined) return { entries: written as TriviaEntry[], tree: site === undefined ? treeOf(node) : undefined };
 	const stored = triviaOf(node)?.[side];
-	if (stored !== undefined) return { entries: stored, tree: undefined };
-	const source = placeOf(node);
-	const tree = source === undefined ? undefined : sourceTree(source);
-	const table = source === undefined ? undefined : tableOf(tree, source.index);
-	return table === undefined ? NO_SIDE : { entries: (table.tree.triviaSide(table.index, side) ?? []) as TriviaEntry[], tree };
+	return stored === undefined ? undefined : { entries: stored, tree: undefined };
+}
+
+export function presentSides(node: object, sides: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
+	const at = tableAt(node);
+	return at === undefined && sitedLeaf(node) === undefined ? triviaOf(node) : sidesWhere((side) => presentSide(node, side, undefined)?.entries, sides);
+}
+
+export function hasWidth(node: object): boolean {
+	const span = coordinateOf(node)?.$span;
+	return span === undefined || span.end > span.start;
 }
 
 export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) | undefined {
@@ -631,9 +641,9 @@ function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$
 	return arena.leafSide(holder!, word!, item!, side, leaf.$link ?? null);
 }
 
-function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {
+function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined, asked: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
 	const sides: { -readonly [S in TriviaSideName]?: readonly TriviaEntry[] } = {};
-	for (const side of TRIVIA_SIDES) {
+	for (const side of asked) {
 		const entries = read(side);
 		if (entries !== undefined) sides[side] = entries as TriviaEntry[];
 	}
@@ -786,8 +796,7 @@ function withChanged(out: Record<string, unknown>, changed: ChangedEdges): Recor
 
 const RENDERED_NODE = 'a node an engine renders';
 
-function builtCrossing(arena: Arena, at: number, kind: unknown, changed: ChangedEdges): Record<string, unknown> {
-	arena.settle();
+function builtCrossing(at: number, kind: unknown, changed: ChangedEdges): Record<string, unknown> {
 	return withChanged({ $node: at, $type: kind }, changed);
 }
 
@@ -870,7 +879,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 	const built = arenaRefOf(value);
 	if (fold && built?.at !== undefined && !isParsed(value)) {
 		nameIn(walk, value);
-		return builtCrossing(built.arena, built.at, value.$type, edges);
+		return builtCrossing(built.at, value.$type, edges);
 	}
 	const at = coordinateOf(value);
 	if (at !== undefined && (isCoordinate(value) || (fold && treeOf(value) !== undefined))) {
@@ -914,14 +923,12 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	for (const [key, held] of Object.entries(given ?? {})) {
 		if (!DECIDED_LAYOUT_KEYS.has(key)) ((out.$_layout ??= {}) as Record<string, unknown>)[key] = held;
 	}
-	const slots = fold ? given?.slots : slotsOf(value);
+	const { slots, trivia, units }: NodeDataLayout = fold ? { slots: given?.slots, trivia: triviaOf(value), units: unitSidesOf(value) } : layoutOf(value);
 	if (slots !== undefined && slots.length > 0) setLayout(out, 'slots', slots);
-	const trivia = fold ? triviaOf(value) : sidesOf(value);
 	if (trivia != null) {
 		if (fold) forEachTriviaList(trivia as TriviaSides<unknown>, assertTriviaHoldsTree);
 		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryOf));
 	}
-	const units = unitSidesOf(value);
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
 	const source = fold ? placeOf(value) : undefined;
 	if (source !== undefined && sourceTree(source) !== undefined) {

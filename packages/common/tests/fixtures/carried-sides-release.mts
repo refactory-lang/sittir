@@ -28,7 +28,7 @@ function attempt(render: () => string): string {
 	try {
 		return render();
 	} catch (error) {
-		return `throws: ${(error as Error).message.replace(/tree \d+/, 'tree N')}`;
+		return `throws: ${(error as Error).message.replace(/\d+/g, 'N')}`;
 	}
 }
 

@@ -1,3 +1,5 @@
+import type { TriviaFacts } from '@sittir/types';
+
 export const TRIVIA_SIDES = ['leading', 'trailing', 'inner'] as const;
 
 /** The trivia a node owns, by position: before it, after it, and, with no child, inside it. */
@@ -34,4 +36,8 @@ export function mapTriviaEntries<In, Out>(
 		...(trailing && { trailing: map(trailing, 'trailing') }),
 		...(inner && { inner: map(inner, 'inner') })
 	};
+}
+
+export function standsForReplaced(facts: TriviaFacts, kind: number): boolean {
+	return facts.rebuildWrappers.has(kind) || facts.listKinds.has(kind);
 }

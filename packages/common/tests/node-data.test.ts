@@ -216,14 +216,14 @@ describe('sideOf', () => {
 		expect(sideOf(read, 'leading')).toEqual([{ side: '2:leading' }]);
 	});
 
-	it("reads a built node's stored side, else the side of the node it was rebuilt from", () => {
+	it("reads a built node's stored side, and none where it stores none, whatever node it was edited from", () => {
 		const { token } = tableTree(12);
 		const read = { $type: 5, $_layout: { at: at(5, 4, 5) } };
 		holdTree(read, token);
 		const draft = markEdited({ ...read, $_layout: { ...read.$_layout, trivia: { trailing: [8] } } });
 		carryPlace(read, draft);
 		expect(sideOf(draft, 'trailing')).toEqual([8]);
-		expect(sideOf(draft, 'leading')).toEqual([{ side: '4:leading' }]);
+		expect(sideOf(draft, 'leading')).toEqual([]);
 		expect(sideOf({ $type: 5 }, 'leading')).toEqual([]);
 	});
 });

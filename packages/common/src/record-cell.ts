@@ -610,6 +610,49 @@ export function decodeSideSides(words: ArrayLike<number>, at: number, format: Ce
 	return { holder, site: words[from + 1]!, span: { start: words[from + 3]!, end: words[from + 4]! } };
 }
 
+export interface BuiltSide {
+	readonly sides: readonly number[] | undefined;
+	readonly delimiter: number | undefined;
+	readonly separator: number | undefined;
+	readonly slots: readonly number[] | undefined;
+}
+
+function wordsFrom(words: ArrayLike<number>, at: number, length: number): number[] {
+	return Array.from({ length }, (_, n) => words[at + n]!);
+}
+
+export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: CellFormat): BuiltSide {
+	const { fixed, slots } = format.sideRun;
+	const mask = words[at];
+	if (mask === undefined) throw new Error(`no side record at word ${at}`);
+	let sides: readonly number[] | undefined;
+	let delimiter: number | undefined;
+	let separator: number | undefined;
+	let next = at + 1;
+	for (const field of fixed) {
+		if ((mask & field.bit) === 0) continue;
+		const length = sideFieldWords(field, words, next, format);
+		if (field.bit === format.sideSides.bit) sides = wordsFrom(words, next, length);
+		else if (field.bit === format.sideDelimiter) delimiter = words[next];
+		else if (field.bit === format.sideSeparatorKind) separator = words[next];
+		next += length;
+	}
+	return { sides, delimiter, separator, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+}
+
+export function builtSideWords({ sides, delimiter, separator, slots }: BuiltSide, format: CellFormat): number[] {
+	const words = [0];
+	const put = (bit: number, field: readonly number[]): void => {
+		words[0] = (words[0]! | bit) >>> 0;
+		words.push(...field);
+	};
+	if (sides !== undefined) put(format.sideSides.bit, sides);
+	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);
+	if (separator !== undefined) put(format.sideSeparatorKind, [separator]);
+	if (slots !== undefined) put(format.sideRun.slots.bit, slots);
+	return words;
+}
+
 /** The slot word, the item and the side a site's key holds (`siteKey`). */
 export function siteOfKey(key: number, format: CellFormat): { readonly word: number; readonly item: number; readonly side: 'leading' | 'trailing' } {
 	const site = key >>> format.sideRows.siteSideBits;

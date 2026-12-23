@@ -1,20 +1,36 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Engine } from '@sittir/types';
+import csharp from '../../csharp/src/index.ts';
+import java from '../../java/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import { withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+type Side = 'leading' | 'trailing';
+
 describe.each(['object', 'arena'] as const)('the comments of an edited node in %s storage', (nodeStorage) => {
 	let engine: Engine<RustAPI>;
 	beforeAll(async () => void (engine = await rust.createEngine({ nodeStorage })));
 	afterAll(() => engine.dispose());
 
-	const block = (): any => (engine.parse('fn f() {\n    vprintf(fmt)\n    // CHECK\n}\n') as any).statements()[0].body();
-	const trailing = (node: any): string[] => node.$trivia.trailing().filter((entry: unknown) => typeof entry === 'object').map((entry: unknown) => String(entry).trim());
+	const statement = (source: string): any => (engine.parse(source) as any).statements()[0];
+	const block = (): any => statement('fn f() {\n    vprintf(fmt)\n    // CHECK\n}\n').body();
+	const letOf = (value: string): any => statement(`fn f() { let a = ${value}; }`).body().statements()[0];
+	const array = (): any => letOf('/* 1 */ [1, 2, /* end */] /* 7 */').value();
+	const comments = (node: any, side: Side): string[] => node.$trivia[side]().filter((entry: unknown) => typeof entry === 'object').map((entry: unknown) => String(entry).trim());
 	const g = (): any => engine.build.identifier('g');
+	const nine = (): any => engine.build.integerLiteral(9);
+	const comment = (body: string): any => engine.build.blockComment(body);
+	const list = (...items: unknown[]): any => (engine.build as any).arrayExpressionListElements(...items);
+	const cleared = (node: any, side: Side): any => withDraft(node, (draft: any) => draft.$trivia.with({ [side]: [] }));
+	const byBoth = (edit: (node: any) => unknown, draftEdit: (draft: any) => void): readonly (readonly [string, (node: any) => any])[] => [
+		['a setter', edit],
+		['a draft', (node) => withDraft(node, draftEdit)]
+	];
+	const editsOfArray = byBoth((node) => node.$with.elements(nine()), (draft) => void draft.elements.splice(0, 2, nine()));
 
 	it('are those it was read with, while it stands alone', () => {
-		expect(trailing(block().trailingExpression().$with.function(g()))).toEqual(['// CHECK']);
+		expect(comments(block().trailingExpression().$with.function(g()), 'trailing')).toEqual(['// CHECK']);
 	});
 
 	const inHolder: readonly (readonly [string, () => any])[] = [
@@ -26,8 +42,175 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 		expect(String(place())).toBe('{\n    g(fmt)\n    // CHECK\n}');
 	});
 
-	const expected = nodeStorage === 'arena' ? it.fails : it;
-	expected.each(inHolder)('are read where %s placed it in another node', (_, place) => {
-		expect(trailing(place().trailingExpression())).toEqual(['// CHECK']);
+	it.each(inHolder)('are read where %s placed it in another node', (_, place) => {
+		expect(comments(place().trailingExpression(), 'trailing')).toEqual(['// CHECK']);
+	});
+
+	it.each(editsOfArray)('stay on each side of it and of the list in it through %s', (_, edit) => {
+		const made = edit(array());
+		expect([comments(made, 'leading'), comments(made, 'trailing'), String(made)]).toEqual([['/* 1 */'], ['/* 7 */'], '/* 1 */ [9, /* end */] /* 7 */']);
+	});
+
+	it.each([
+		['leading', [[], ['/* 7 */'], '[9, /* end */] /* 7 */']],
+		['trailing', [['/* 1 */'], [], '/* 1 */ [9, /* end */]']]
+	] as const)('stay on the other side of it when its %s side was cleared before the edit', (side, expected) => {
+		for (const [, edit] of editsOfArray) {
+			const made = edit(cleared(array(), side));
+			expect([comments(made, 'leading'), comments(made, 'trailing'), String(made)]).toEqual(expected);
+		}
+	});
+
+	it.each(['leading', 'trailing'] as const)('are its own: a comment then set on the %s side of the node it was edited from is not on it, nor one set on it on that node', (side) => {
+		for (const source of ['/* 1 */ [1, 2] /* 7 */', '[1, 2]']) {
+			const input = letOf(source).value();
+			const made = input.$with.elements(nine());
+			const before = [comments(made, side), String(made)];
+			input.$trivia[side](comment(' input '));
+			expect([comments(made, side), String(made)]).toEqual(before);
+			made.$trivia[side](comment(' made '));
+			expect([comments(input, side), comments(made, side)]).toEqual([['/* input */'], ['/* made */']]);
+		}
+	});
+
+	it('stay with the keyword they are beside, and go with it when it is turned off', () => {
+		const item = statement('async /* b */ unsafe /* c */ fn f() {}');
+		expect([
+			String(item.$with.name(g())),
+			String(item.$with.async(false)),
+			String(item.$with.async(false).$with.async(true))
+		]).toEqual(['async /* b */ unsafe /* c */ fn g() {}', 'unsafe /* c */ fn f() {}', 'async unsafe /* c */ fn f() {}']);
+	});
+
+	it('stay with the second of two equal tokens when the first goes', () => {
+		const made: any = withDraft(statement('fn f() {\n    /* a */ ;\n    /* b */ ;\n    x();\n}\n').body(), (draft: any) => void draft.statements.shift());
+		const again = made.$with.trailingExpression(g());
+		expect([String(made), String(again)]).toEqual(['{\n    /* b */ ;\n    x();\n}', '{\n    /* b */ ;\n    x();\n    g\n}']);
+	});
+
+	it.each([
+		['read from source', () => letOf('[a /* x */, /* y */ b, c]').value().$with.elements(nine(), nine()).$with.elements(...letOf('[a /* x */, /* y */ b, c]').value().elements())],
+		['built', () => {
+			const made = engine.build.arrayExpression.list(...['a', 'b', 'c'].map((name) => engine.build.identifier(name) as never)) as any;
+			const [a, b] = [...made.elements()];
+			a.$trivia.trailing(comment(' x '));
+			b.$trivia.leading(comment(' y '));
+			return made;
+		}]
+	])('go with the leaves of a list %s when it is put in another order, by a setter or a draft', (_, listed) => {
+		const reversed = (made: any): string => String(made).replace(/\s+/g, ' ');
+		const node = listed();
+		expect([reversed(node.$with.elements(...[...node.elements()].reverse())), reversed(withDraft(node, (draft: any) => void draft.elements.reverse()))]).toEqual(Array(2).fill('[c, /* y */ b, a /* x */]'));
+	});
+
+	it('go with a leaf placed in another node, once for each place', () => {
+		const { build } = engine as any;
+		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
+		const leaf = call.function();
+		leaf.$trivia.leading(comment(' c '));
+		expect(String(build.callExpression({ function: g(), arguments: build.arguments(leaf, leaf) }))).toBe('g(/* c */ x, /* c */ x)');
+	});
+
+	it('are on a leaf that stands alone', () => {
+		const leaf: any = engine.parse('fn f() { g(/* p */ x /* q */); }').$query().$descendants.ofType(rust.kinds.Identifier).at(2);
+		expect([comments(leaf, 'leading'), comments(leaf, 'trailing'), String(leaf)]).toEqual([['/* p */'], ['/* q */'], '/* p */ x /* q */']);
+	});
+
+	const filled = byBoth(
+		(node) => node.$with.statements((engine.build as any).expressionStatement.withSemi(g())),
+		(draft) => void draft.statements.push((engine.build as any).expressionStatement.withSemi(g()))
+	);
+
+	it.each(filled)('refuse %s that would leave one inside it beside a child', (_, fill) => {
+		const body = statement('fn f() { /* only */ }').body();
+		expect(() => fill(body)).toThrow('trivia: block holds inner comments; move them to leading/trailing on the new child');
+		expect(String(body)).toBe('{ /* only */ }');
+	});
+
+	describe('a new list in the place of the one it held', () => {
+		it('has the comments and the last separator of the one it replaces', () => {
+			expect(String(array().$with.elements(list(nine())))).toBe('/* 1 */ [9, /* end */] /* 7 */');
+			expect(String(letOf('[1, 2,]').value().$with.elements(list(nine())))).toBe('[9,]');
+		});
+
+		it('keeps its own comments, and none where it was given none', () => {
+			const own = list(nine());
+			own.$trivia.trailing(comment(' own '));
+			expect(String(array().$with.elements(own))).toBe('/* 1 */ [9, /* own */] /* 7 */');
+			expect(String(array().$with.elements(cleared(list(nine()), 'trailing')))).toBe('/* 1 */ [9,] /* 7 */');
+		});
+
+		it.each(['leading', 'trailing'] as const)('has its own comments apart from the one it replaces, on its %s side', (side) => {
+			const statementOf = letOf('/* 1 */ [1, 2] /* 7 */');
+			const replaced = statementOf.value();
+			const made = statementOf.$with.value(engine.build.arrayExpression.list(nine()));
+			const before = String(made);
+			replaced.$trivia[side](comment(' late '));
+			expect(String(made)).toBe(before);
+			expect(comments(made.value(), side)).toEqual([side === 'leading' ? '/* 1 */' : '/* 7 */']);
+		});
+
+		it('has the comments beside its keywords of the one it replaces', () => {
+			const closure = letOf('async /* k */ move || x');
+			const fresh = (engine.build as any).closureExpression.expr({ async: true, move: true, parameters: engine.build.closureParameters(), body: g() });
+			expect(String(closure.$with.value(fresh))).toBe('let a = async /* k */ move | | g;');
+		});
+
+		const unchanged = nodeStorage === 'object' ? it.fails : it;
+		unchanged('is not changed itself', () => {
+			const given = list(nine());
+			const whole = engine.build.arrayExpression.list(nine());
+			array().$with.elements(given);
+			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(whole);
+			expect([String(given), String(whole)]).toEqual(['9', '[9]']);
+		});
+	});
+});
+
+describe.each(['object', 'arena'] as const)('the comments of a text between delimiters in %s storage', (nodeStorage) => {
+	it.each([
+		['a setter', (node: any) => node.$with.elements(...node.elements(), ...node.elements())],
+		['a draft', (node: any) => withDraft(node, (draft: any) => void draft.elements.push(...node.elements()))]
+	] as const)('stay beside it through %s, which its content is checked without', async (_, edit) => {
+		using engine: any = await java.createEngine({ nodeStorage });
+		const source = 'class A { String s = f(/* 1 */ """\na "b" c\n""" /* 2 */, x); }';
+		const node = engine.parse(source).$query().$descendants.ofType(java.kinds.StringLiteralTextBlock).at(0);
+		expect(String(edit(node))).toBe('/* 1 */ """\na "b" c\na "b" c\n""" /* 2 */');
+	});
+});
+
+describe('the records an edit writes in arena storage', () => {
+	const leftBy = (engine: any, edit: () => object): number => {
+		const live = (): number => engine.diagnostics.arenaMemory().live;
+		engine.release(edit());
+		const before = live();
+		engine.release(edit());
+		return live() - before;
+	};
+
+	it('go when the edited node is released', async () => {
+		using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
+		const { build } = engine;
+		const nine = (): any => build.integerLiteral(9);
+		const statement = engine.parse('fn f() { let a = /* 1 */ [1, 2, /* end */] /* 7 */; }').statements()[0].body().statements()[0];
+		const given = (donor: any, edit: (donor: any) => any): any => {
+			const made = edit(donor);
+			engine.release(donor);
+			return made;
+		};
+		expect({
+			items: leftBy(engine, () => statement.value().$with.elements(nine())),
+			list: leftBy(engine, () => given(build.arrayExpressionListElements(nine()), (list) => statement.value().$with.elements(list))),
+			value: leftBy(engine, () => given(build.arrayExpression.list(nine()), (array) => statement.$with.value(array))),
+			draft: leftBy(engine, () => withDraft(statement.value(), (draft: any) => (draft.elements[0] = nine())))
+		}).toEqual({ items: 0, list: 0, value: 0, draft: 0 });
+	});
+
+	it('go when the setter made the list that took the place of the one it held', async () => {
+		using engine: any = await csharp.createEngine({ nodeStorage: 'arena' });
+		const source = 'unsafe class A { delegate* unmanaged[Cdecl, Stdcall] /* 1 */ <int> f; }';
+		const node = engine.parse(source).$query().$descendants.ofType(csharp.kinds.CallingConvention).at(0);
+		const edit = (): any => node.$with.callingConventionArm(...node.callingConventionArm().elements());
+		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged [ Cdecl , Stdcall ] /* 1 */', 0]);
 	});
 });

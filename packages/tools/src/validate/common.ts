@@ -38,6 +38,8 @@ import {
 	sourceOf,
 	holdTree,
 	holdTreeOn,
+	layoutOf,
+	placeOf,
 	sideOf,
 	sidesOf,
 	nodeText,
@@ -947,6 +949,10 @@ function materializeValue(
 	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
 		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
 	}
+	if (placeOf(value) !== undefined) {
+		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
+		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
+	}
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
@@ -1589,8 +1595,7 @@ export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, bui
 	const entries = (side: TriviaSideName): readonly TriviaEntry[] =>
 		sideOf(source as object, side).flatMap((entry): TriviaEntry[] => {
 			if (!isCoordinate(entry) && !(isNode(entry) && coordinateOf(entry) !== undefined)) return isNode(entry) || typeof entry === 'number' ? [entry] : [];
-			const comment = isCoordinate(entry) ? hydrateTriviaEntry(entry) : entry;
-			const built = build(materializeHoldingTree(comment, accessorOf));
+			const built = build(commentOf(entry, accessorOf));
 			if (!isNode(built)) throw new Error(`ir lane: a comment built to ${JSON.stringify(built)}, not a node`);
 			return [built];
 		});
@@ -1603,7 +1608,12 @@ function groupSides(source: ReadNodeLike, opts: NodeToConfigOpts): NodeTrivia | 
 	const tree = treeOf(source as object);
 	if (tree !== undefined) return tableSides(source, opts.accessorOf, (read) => resolveChild(read, { ...childOpts(opts), tree }));
 	const carried = writtenSides(source as object);
-	return carried &&(mapTriviaEntries(carried, (entries) => entries.map((entry) => resolveChild(entry, childOpts(opts)))) as NodeTrivia);
+	const built = (entry: TriviaEntry): unknown => resolveChild(isCoordinate(entry) ? commentOf(entry, opts.accessorOf) : entry, childOpts(opts));
+	return carried && (mapTriviaEntries(carried, (entries) => entries.map(built)) as NodeTrivia);
+}
+
+function commentOf(entry: unknown, accessorOf: SlotAccessorOf): AnyUntypedNode {
+	return materializeHoldingTree(isCoordinate(entry) ? hydrateTriviaEntry(entry) : entry, accessorOf);
 }
 
 function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {

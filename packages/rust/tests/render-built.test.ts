@@ -280,10 +280,10 @@ describe('a built arena rendered natively', () => {
 				} catch {
 					return false;
 				}
-				return (tree.unitSides!(holder) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), read, 'leading', []), false);
+				return (tree.unitSides!(holder, block) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), read, 'leading', []), false);
 			});
 			expect(unit).not.toBe(-1);
-			const [entry, ...rest] = (tree.unitSides!(holder) as readonly { leading: readonly { $equals(other: unknown): boolean }[] }[])[0]!.leading;
+			const [entry, ...rest] = (tree.unitSides!(holder, block) as readonly { leading: readonly { $equals(other: unknown): boolean }[] }[])[0]!.leading;
 			expect([rest.length, entry?.$equals(comments[unit])]).toEqual([0, true]);
 			expect(JSON.stringify(snapshotOf(block))).toContain('" c "');
 		});

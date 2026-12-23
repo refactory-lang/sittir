@@ -730,15 +730,11 @@ export function createNativeEngine<
 					throw new Error(ARENA_FEATURE_REFUSED);
 				const at = built.at;
 				if (at !== undefined) {
-					const settled = (): number => {
-						const now = built.arena.liveAt(node as object);
-						built.arena.settle();
-						return now;
-					};
-					const text = (): string => arenaRender.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
+					const live = (): number => built.arena.liveAt(node as object);
+					const text = (): string => arenaRender.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
 					return createRenderHandle(
 						text,
-						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, settled(), changed.leading, changed.trailing, path, create, perCall, built.arena.readOfView(node as object)),
+						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, path, create, perCall, built.arena.readOfView(node as object)),
 						writeText
 					);
 				}

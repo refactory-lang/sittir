@@ -1,16 +1,16 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
-import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, hasWidth, isStorageKey, isUnitItem, joinedUnits, PLAIN_KINDS, presentSides, realignedUnits, refuseReleasedCoordinate, setSlotLayouts, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, slotsOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateWith, objectSlot, objectSlots, storedSlotRead, viewAt, type WrapNode } from './stored-slot.ts';
+import { hydrateWith, isTypedNode, objectSlot, objectSlots, storedSlotRead, viewAt, type WrapNode } from './stored-slot.ts';
 import { linkOf } from './object-route.ts';
-import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
+import { treeOf, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
@@ -18,9 +18,9 @@ import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
-import { HANDLE, INPUT, isParsedPosition, isRecordPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, patchListOptions, refuseArenaEntries, sideEntryOf, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
+import { HANDLE, INPUT, isRecordPosition, LEAF_TEXT, optionSetter, READ_TREE, receiverOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
+import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { fillsSlot, refuseLostArm } from './arm-check.ts';
@@ -145,40 +145,62 @@ export function objectText(this: Held & { readonly [LEAF_LITERAL]?: LeafLiteral 
 }
 
 export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
+	const arena = handle?.arena;
+	return arena === undefined ? rebuiltNode(source, handle, build) : arena.scope(() => rebuiltNode(source, handle, build));
+}
+
+function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
 	const node = source as AnyUntypedNode;
-	const built = handle === undefined ? build() : inEngine(handle, build);
-	if (!isNode(built)) return built;
-	let result = built;
-	try {
-		const from = arenaRefOf(node);
-		const place = placeOf(node);
-		result = sourcedRecord(node, built, true, place);
-		carryParsed(node, result);
-		if (place !== undefined) carryPlace(node, result, place);
-		carryUnitSides(node, result, from);
-		if (from === undefined) carryLeafSides(node as unknown as Record<string, unknown>, result);
-		const facts = handle?.current.trivia;
-		if (facts !== undefined) carryRebuiltSlots(node as unknown as Record<string, unknown>, result as unknown as Record<string, unknown>, standsIn(facts));
-		const held = sideOf(node, 'inner', from);
-		const inner = held.length === 0 || isEmptyNode(result) ? [] : held;
+	const result = handle === undefined ? build() : inEngine(handle, build);
+	if (!isNode(result)) return result;
+	const from = arenaRefOf(node);
+	const facts = handle?.current.trivia;
+	carryParsed(node, result);
+	carryPlace(node, result);
+	if (from === undefined) carryStoredSides(node, result, facts);
+	const inner = sideOf(result, 'inner');
+	if (inner.length > 0 && !isEmptyNode(result)) {
 		if (inner.some((entry) => typeof entry !== 'number')) {
 			const kind = facts?.kindName(node.$type) ?? String(node.$type);
 			throw new Error(`trivia: ${kind} holds inner comments; move them to leading/trailing on the new child`);
 		}
-		const trivia = isReadRecord(from) ? undefined : writtenSides(node, from);
-		if (inner.length > 0) writeTrivia(result, { ...trivia, inner: [] });
-		else if (trivia !== undefined) writeTrivia(result, trivia);
-		return handle === undefined ? result : handle.settle(result);
-	} catch (error) {
-		releaseBuilt(result);
-		throw error;
-	} finally {
-		if (result !== built) releaseBuilt(built);
+		writeTrivia(result, { inner: [] });
 	}
+	return handle === undefined ? result : handle.settle(result);
 }
 
-function releaseBuilt(node: object): void {
-	handleArenaOf(node)?.releaseHandle(node);
+type StoredSlots = Record<string, unknown>;
+
+const EDGE_SIDES = ['leading', 'trailing'] as const;
+
+function carryStoredSides(node: AnyUntypedNode, result: object, facts: TriviaFacts | undefined): void {
+	const [from, to] = [node as unknown as StoredSlots, result as StoredSlots];
+	let filled = false;
+	let units = false;
+	let lists = false;
+	for (const key of Object.keys(from)) {
+		if (!isStorageKey(key)) continue;
+		const held = from[key];
+		if (isUnitItem(held)) units = true;
+		if (typeof held !== 'object' || held === null) continue;
+		if (Array.isArray(held)) {
+			if (held.length > 0) units = lists = true;
+			filled ||= held.some((item) => typeof item === 'object' && item !== null && hasWidth(item));
+		} else filled ||= hasWidth(held);
+		carryLeafSides(from, to, key);
+		if (facts !== undefined) carryRebuiltSlot(held, to[key], facts);
+	}
+	const trivia = presentSides(node, filled && triviaOf(node)?.inner === undefined ? EDGE_SIDES : TRIVIA_SIDES);
+	if (trivia !== undefined) writeTrivia(result, trivia);
+	carryUnitSides(node, result, units);
+	const slots = lists ? slotsOf(node) : undefined;
+	if (slots !== undefined && slots.length > 0) setSlotLayouts(result, slots);
+}
+
+function carryUnitSides(node: object, result: object, holdsUnits: boolean): void {
+	const units = holdsUnits ? unitSidesOf(node) : undefined;
+	if (units !== undefined && units.length > 0) setUnitSides(result, realignedUnits(units, node, result));
+	else if (heldUnitSides(result) !== undefined) setUnitSides(result, []);
 }
 
 export function isEmptyNode(node: AnyUntypedNode): boolean {
@@ -264,21 +286,6 @@ export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): v
 	holdSideEntries(at.tree, `${at.index}:units`, units.flatMap((unit) => TRIVIA_SIDES.flatMap((side) => unit[side] ?? [])));
 }
 
-function isReadRecord(built: ArenaRef | undefined): boolean {
-	return built?.at !== undefined && built.arena.parsed(built.at);
-}
-
-function carryUnitSides(from: object, to: object, source: ArenaRef | undefined = arenaRefOf(from)): void {
-	const built = arenaRefOf(to);
-	if (built?.at !== undefined && (source === undefined || isReadRecord(source))) built.arena.defer(built.at, () => carryUnitSidesNow(from, to, arenaRefOf(from), arenaRefOf(to)));
-	else carryUnitSidesNow(from, to, source, built);
-}
-
-function carryUnitSidesNow(from: object, to: object, source: ArenaRef | undefined, built: ArenaRef | undefined): void {
-	const units = built === undefined ? heldUnitSides(from) : unitSidesOf(from, source);
-	if (units !== undefined && units.length > 0) writeUnitSides(to, realignedUnits(units, from, to));
-}
-
 function entryWire(node: object): (entry: TriviaEntry) => WireNode {
 	const tree = treeOf(node);
 	const built = arenaRefOf(node)?.arena;
@@ -333,46 +340,28 @@ export function sideRead(node: object, handle: EngineHandle, side: TriviaSideNam
 }
 
 function hydratedEntries(entries: readonly TriviaEntry[], tree: TreeHandle | undefined): readonly TriviaEntry[] {
-	if (tree !== undefined || entries.some(isCoordinate)) return entries.map((entry) => hydrateTriviaEntry(entry, tree));
-	return entries;
+	const hydrated = entries.map((entry) => hydrateTriviaEntry(entry, tree));
+	return hydrated.every((entry, at) => entry === entries[at]) ? entries : hydrated;
 }
 
 export function hydrateTriviaEntry(entry: unknown, tree?: TreeHandle): TriviaEntry {
 	if (isCoordinate(entry)) return hydrateStored(entry) as TriviaEntry;
-	return (tree === undefined ? entry : hydrateOn(tree, entry)) as TriviaEntry;
+	const from = tree ?? (typeof entry === 'object' && entry !== null && !isTypedNode(entry) ? treeOf(entry) : undefined);
+	return (from === undefined ? entry : hydrateOn(from, entry)) as TriviaEntry;
 }
 
-function sourcedRecord<R extends object>(source: object, built: R, own: boolean, from: SourceIdentity | undefined): R {
-	if (from === undefined) return built;
-	const ref = arenaRefOf(built);
-	const tree = treeOfToken(from.token);
-	if (ref?.at === undefined) return built;
-	if (tree?.arena === ref.arena) return ref.arena.rebuiltFromParsed(built, from.index, from.span, own) as R;
-	if (tree?.id === undefined) return built;
-	throw new Error(`a built record is rebuilt only from a node its own engine parsed, not from a node of tree ${tree.id}`);
-}
-
-/**
- * Hand an edited node's rebuilt wrapper slots what they keep of the wrappers they replace: that the
- * read produced them, and where they sit in the source.
- */
-function carryLeafSides(source: Record<string, unknown>, result: object): void {
-	const fresh = result as Record<string, unknown>;
-	for (const key of Object.keys(source)) {
-		if (!isStorageKey(key)) continue;
-		const held = source[key];
-		const taken = fresh[key];
-		if (!Array.isArray(held)) {
-			const sides = heldLeafSides(held, source, taken);
-			if (sides !== undefined) writeTrivia(objectSlot(result, key) as object, sides);
-			continue;
-		}
-		if (!Array.isArray(taken)) continue;
-		let items: readonly unknown[] | undefined;
-		for (let index = 0; index < held.length; index++) {
-			const sides = heldLeafSides(held[index], source, taken[index]);
-			if (sides !== undefined) writeTrivia((items ??= objectSlots(result, key))[index] as object, sides);
-		}
+function carryLeafSides(source: StoredSlots, result: StoredSlots, key: string): void {
+	const [held, taken] = [source[key], result[key]];
+	if (!Array.isArray(held)) {
+		const sides = heldLeafSides(held, source, taken);
+		if (sides !== undefined) writeTrivia(objectSlot(result, key) as object, sides);
+		return;
+	}
+	if (!Array.isArray(taken)) return;
+	let items: readonly unknown[] | undefined;
+	for (let index = 0; index < held.length; index++) {
+		const sides = heldLeafSides(held[index], source, taken[index]);
+		if (sides !== undefined) writeTrivia((items ??= objectSlots(result, key))[index] as object, sides);
 	}
 }
 
@@ -381,38 +370,26 @@ function heldLeafSides(held: unknown, holder: object, taken: unknown): NodeTrivi
 	return literal !== undefined && literal === taken ? triviaOf(held as object) : undefined;
 }
 
-function carryRebuiltSlots(read: Record<string, unknown>, result: Record<string, unknown>, stands: (kindId: number) => boolean): void {
-	for (const key of Object.keys(result)) {
-		if (!isStorageKey(key)) continue;
-		const fresh = result[key];
-		const held = read[key];
-		if (!replacesSameKind(held, fresh) || !takesOver(fresh, stands)) continue;
-		const place = placeOf(held as object);
-		if (place === undefined) {
-			carrySides(held as object, fresh);
-			continue;
-		}
-		carryParsed(held as object, fresh);
-		carryPlace(held as object, fresh, place);
-	}
+function carryRebuiltSlot(held: object, fresh: unknown, facts: TriviaFacts): void {
+	if (!replacesSameKind(held, fresh) || !takesOver(fresh, facts)) return;
+	giveSides(held, fresh);
+	carryParsed(held, fresh);
+	carryPlace(held, fresh);
 }
 
 export function patchesByCopy(source: object): boolean {
 	const handle = currentHandle();
-	if (handle === undefined || handle.verifyStored !== undefined || handle.arena === undefined) return false;
-	if (builtRecordOf(source, handle.arena) !== undefined) return true;
-	return isParsedPosition(source) && source.$tree.arena !== undefined;
+	return handle?.arena !== undefined && handle.verifyStored === undefined && arenaRefOf(source)?.at !== undefined;
 }
 
 export interface SlotChange {
 	readonly at: number;
-	readonly accessor: string;
 	readonly value: unknown;
 }
 
 export function setSlot(source: object, kind: number, kindName: string, at: number, accessor: string, value: unknown): object {
 	admitEngines(currentHandle(), kindName, accessor, value);
-	return setSlots(source, kind, [{ at, accessor, value }]);
+	return setSlots(source, kind, [{ at, value }]);
 }
 
 export function setListOptions(source: object, kind: number, delimiter: number | undefined, separator: number | undefined): object {
@@ -426,52 +403,19 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 	return arena.scope(() => {
 		const record = arena.copy(source, kind);
 		const places = arena.placesOf(kind);
-		if (record.copyOf !== undefined) for (const change of changes) setPlace(arena, source, record, places[change.at]!, change);
-		else {
-			let next = 0;
-			for (let at = 0; at < places.length; at++) {
-				const place = places[at]!;
-				if (changes[next]?.at === at) setPlace(arena, source, record, place, changes[next++]!);
-				else if (listOptions === undefined || place[0] !== 'side') arena.carry(source, record, place);
-			}
-		}
-		if (listOptions !== undefined) patchListOptions(arena, record, ...listOptions);
+		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
+		if (listOptions !== undefined) storeListOptions(arena, record, ...listOptions);
 		return arena.view(record);
 	});
 }
 
-function setPlace(arena: Arena, source: object, record: BuiltDraft, place: BuiltPlaceRow, { accessor, value }: SlotChange): void {
+function setPlace(arena: Arena, record: BuiltDraft, place: BuiltPlaceRow, value: unknown): void {
 	if (place.length === 1) patchCount(record, place[0], value);
 	else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
 	else if (place[0] !== 'side') {
-		if (!place[1]) patchCell(arena, record, place[0], carriedSlot(source, accessor, value));
+		if (!place[1]) patchCell(arena, record, place[0], value);
 		else patchList(arena, record, place[0], value as readonly unknown[]);
 	}
-}
-
-export function carriedSlot(source: object, accessor: string, value: unknown): unknown {
-	if (value === null || typeof value !== 'object') {
-		slotRead(source, accessor);
-		return value;
-	}
-	const facts = currentHandle()?.current.trivia;
-	if (facts === undefined || !takesOver(value, standsIn(facts)) || arenaRefOf(value)?.at === undefined) return value;
-	const held = slotRead(source, accessor);
-	if (!replacesSameKind(held, value)) return value;
-	const place = placeOf(held as object);
-	if (place !== undefined) return sourcedRecord(held as object, value, false, place);
-	carrySides(held as object, value);
-	return value;
-}
-
-function standsIn(facts: TriviaFacts): (kindId: number) => boolean {
-	return (kindId) => facts.rebuildWrappers.has(kindId) || facts.listKinds.has(kindId);
-}
-
-function slotRead(source: object, accessor: string): unknown {
-	const read = (source as Record<string, unknown>)[accessor];
-	if (typeof read !== 'function') throw new Error(`a $with of kind ${(source as AnyUntypedNode).$type} reads no slot ${accessor}`);
-	return (read as () => unknown).call(source);
 }
 
 function nodeKind(value: unknown): number | undefined {
@@ -479,19 +423,22 @@ function nodeKind(value: unknown): number | undefined {
 	return typeof kind === 'number' ? kind : undefined;
 }
 
-function takesOver(fresh: unknown, stands: (kindId: number) => boolean): fresh is AnyUntypedNode {
+function takesOver(fresh: unknown, facts: TriviaFacts): fresh is AnyUntypedNode {
 	const kind = nodeKind(fresh);
-	return kind !== undefined && stands(kind) && placeOf(fresh as object) === undefined;
+	return kind !== undefined && standsForReplaced(facts, kind) && placeOf(fresh as object) === undefined;
 }
 
 function replacesSameKind(held: unknown, fresh: unknown): boolean {
 	return fresh !== held && nodeKind(fresh) !== undefined && nodeKind(fresh) === nodeKind(held);
 }
 
-function carrySides(held: object, fresh: object): void {
-	const trivia = triviaOf(held);
-	if (trivia !== undefined && triviaOf(fresh) === undefined) setTriviaOf(fresh as AnyUntypedNode, trivia);
-	carryUnitSides(held, fresh);
+function giveSides(held: object, fresh: object): void {
+	const trivia = presentSides(held);
+	if (trivia !== undefined) setTriviaOf(fresh, { ...trivia, ...triviaOf(fresh) });
+	const units = unitSidesOf(held);
+	if (units !== undefined && units.length > 0) setUnitSides(fresh, joinedUnits([...realignedUnits(units, hydrateStored(held) as object, fresh), ...(heldUnitSides(fresh) ?? [])]));
+	const slots = slotsOf(held);
+	if (slots !== undefined && slots.length > 0 && slotsOf(fresh) === undefined) setSlotLayouts(fresh, slots);
 }
 
 /** How a query names a read node: the handle its coordinate names it by. */
@@ -1038,7 +985,7 @@ export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inE
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
-export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
+export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, layoutOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
 export { stageLeaf, stageNode } from './draft.ts';
@@ -1089,4 +1036,4 @@ export {
 } from './record-view.ts';
 export { callSetter, HANDLE, handleDispose, SELF, INPUT, isLeafHandle, isRecordPosition, LINK, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Link, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
-export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith, patchCount, storeCount } from './built-arena.ts';
+export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith, patchCount, storeCount } from './built-arena.ts';

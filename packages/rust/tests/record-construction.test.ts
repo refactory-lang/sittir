@@ -2,13 +2,13 @@ import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf, storeList } from '@sittir/common/utils';
-import type { TriviaSetter } from '@sittir/types';
+import type { AnyUntypedNode, TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
-import type { Link } from '../../common/src/handle.ts';
+import type { Link, RecordHandle } from '../../common/src/handle.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
-import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
-import { decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
+import { coordinateOf } from '../../common/src/node-data.ts';
+import { type BuiltSide, decodeBuiltSide, decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
 import { textRefWords } from '../../common/src/text-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
@@ -278,13 +278,13 @@ describe('record construction', () => {
 		}
 	});
 
-	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
+	it("asks whether a read made a setter's node 4 times: to copy its syntax, to copy its comments, and to mark what the setter makes with the node it came from", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(12);
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(4);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();
@@ -498,23 +498,41 @@ describe('record construction', () => {
 		expect(String(rs.render(item.$with.parameters(rs.build.parameters())))).toBe('// own\nfn f() {}');
 	});
 
-	it.each([
-		['in place', true],
-		['as a copy', false]
-	])("gives a built record holding a read record's own leaf the record's sides once when it is rebuilt from that record %s", async (_, own) => {
+	it("gives a list in the place of a read one, holding the leaf that is that list's own node, the list's comments once", async () => {
 		using rs = await rust.createEngine();
-		const item = functionItemOf(rs, '// own\nfn f() {}');
+		type ReadArray = RecordHandle & { elements(): Iterable<{ readonly $type: number }>; readonly $with: { elements(list: object): object } };
+		const array = (rs.parse('const A: [u8; 1] = [a, /* own */];\n').statements()[0] as unknown as { value(): ReadArray }).value();
 		const { arena } = arenaRefOf(rs.build.block())!;
-		const { $node: holder, $span: span } = coordinateOf(item as never) as unknown as { readonly $node: number; readonly $span: { readonly start: number; readonly end: number } };
-		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		const listOf = (item: unknown): never => rs.build.arrayExpressionListElements(item as never) as never;
+		const { $node: holder, $site: site } = coordinateOf([...array.elements()][0] as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
+		expect(String(array.$with.elements(listOf(rs.build.integerLiteral(9))))).toBe('[9, /* own */]');
 		nameOwnNode(arena, holder, site);
-		const built = rs.build.functionItem({ name: item.name(), parameters: rs.build.parameters(), body: rs.build.block() });
-		expect(String(rs.render(built))).toBe('fn // own\nf() {}');
-		const rebuilt = arena.rebuiltFromParsed(built, coordinateIndex({ $node: holder } as never, arena.format.nodeId), span, own);
-		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn f() {}');
+		const [own] = (arena.node(array.$at, array.$link, array.$cellWord, array.$item) as ReadArray).elements();
+		expect(coordinateOf(own as never)).not.toHaveProperty('$site');
+		expect(String(array.$with.elements(listOf(own))).match(/own/g)).toHaveLength(1);
 	});
 
-	it('reads the child a node setter replaces only when the new one is of a kind that takes over what the old one holds', async () => {
+	it("copies what a read's record says of its list by value, beside the name of the record", async () => {
+		using rs = await rust.createEngine();
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const array = (rs.parse('const A: [u8; 2] = [1, 2,];\n').statements()[0] as unknown as { value(): AnyUntypedNode & { readonly $with: { elements(item: object): AnyUntypedNode } } }).value();
+		const listIn = (node: AnyUntypedNode): number => {
+			const at = arenaRefOf(node)!.at!;
+			const word = arena.placesOf(node.$type as number).find((place) => place[1] === false)![0] as number;
+			const cell = decodeCell(arena, arena.words(at, word + 1)[wordOf(at, arena.format) + word]!);
+			if (cell.form !== 'child' || cell.kind !== TSKindId.ArrayExpressionListElements) throw new Error('an array holds its elements as a list');
+			return cell.at;
+		};
+		const settingsOf = (at: number): BuiltSide => {
+			const under = sideUnderRows(arena, arena.words(at, 2)[wordOf(at, arena.format) + 1]!);
+			return decodeBuiltSide(arena.words(under, 1), wordOf(under, arena.format), arena.format);
+		};
+		const read = settingsOf(listIn(array));
+		expect(read.delimiter).toBeDefined();
+		expect(settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))))).toEqual({ ...read, sides: [listIn(array), 0, 0, expect.any(Number), expect.any(Number)] });
+	});
+
+	it('makes no view of the child a node setter replaces, not even where the new one takes the comments of the old', async () => {
 		using rs = await rust.createEngine();
 		const b = rs.build;
 		const arena = arenaRefOf(b.block())!.arena;
@@ -530,10 +548,10 @@ describe('record construction', () => {
 		const root = rs.parse('fn f(a: u8) { g(); }\n');
 		const replaced = recordOf(functionItemOf(rs, root).body());
 		const unread = root.$query().$descendants.ofType(rust.kinds.FunctionItem).at(0)!;
-		const carried = viewsMade(() => unread.$with.body(b.block()));
-		expect([carried.length > 0, carried.includes(replaced)]).toEqual([true, false]);
+		expect(viewsMade(() => unread.$with.body(b.block()))).not.toContain(replaced);
 		const called = b.callExpression({ function: b.identifier('f'), arguments: b.arguments(b.identifier('a')) });
-		expect(viewsMade(() => called.$with.arguments(b.identifier('b'))).length).toBeGreaterThan(0);
+		const given = b.arguments(b.identifier('b'));
+		expect(viewsMade(() => called.$with.arguments(given))).toEqual([]);
 	});
 
 	it('keeps the $type of a type name it places, as object storage does', () => {

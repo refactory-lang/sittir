@@ -9,7 +9,7 @@ export type RouteStep = { readonly key: string; readonly item: number; readonly 
 
 export const LINK: unique symbol = Symbol('sittir.link');
 
-export const NO_READ_ROUTES = ['a built owner', "a side's record its holder's read did not leave", 'a side entry reached with no holder'] as const;
+export const NO_READ_ROUTES = ['a built owner', "a side's record its holder's read did not leave"] as const;
 export type NoReadRoute = (typeof NO_READ_ROUTES)[number];
 export const OTHER_READ: NoReadRoute = NO_READ_ROUTES[1];
 

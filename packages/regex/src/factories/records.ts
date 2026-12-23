@@ -38,7 +38,6 @@ import {
 	storeFlag,
 	storeList,
 	patchCell,
-	carriedSlot,
 	patchFlag,
 	patchList,
 	handleOf,
@@ -77,7 +76,7 @@ function buildPattern$patch(source: object, value: Admit<T.Alternation | T.Term>
 	handle?.verifyStored?.(TSKindId.Pattern as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Pattern as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.Pattern.Bound;
 	});
@@ -235,7 +234,7 @@ function buildLookaroundAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookaroundAssertion as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaroundAssertion as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.LookaroundAssertion.Bound;
 	});
@@ -282,8 +281,8 @@ function buildLookaheadAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookaheadAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookaheadAssertion as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _operator);
+		patchCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.LookaheadAssertion.Bound;
 	});
@@ -389,8 +388,8 @@ function buildLookbehindAssertion$patch(
 	handle?.verifyStored?.(TSKindId.LookbehindAssertion as const, { _operator, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookbehindAssertion as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _operator);
+		patchCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.LookbehindAssertion.Bound;
 	});
@@ -688,7 +687,7 @@ function buildPosixCharacterClass$patch(source: object, value: Admit<T.PosixClas
 	handle?.verifyStored?.(TSKindId.PosixCharacterClass as const, { _posix_class_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PosixCharacterClass as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'posixClassName', _posix_class_name));
+		patchCell(arena, record, 2, _posix_class_name);
 		const node = arena.view(record);
 		return node as unknown as T.PosixCharacterClass.Bound;
 	});
@@ -773,8 +772,8 @@ function buildClassRange$patch(source: object, config: T.ClassRange.Config): T.C
 	handle?.verifyStored?.(TSKindId.ClassRange as const, { _start, _end });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassRange as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 2, _start);
+		patchCell(arena, record, 3, _end);
 		const node = arena.view(record);
 		return node as unknown as T.ClassRange.Bound;
 	});
@@ -929,7 +928,7 @@ function _buildAnonymousCapturingGroup$patch(source: object, value: Admit<T.Patt
 	handle?.verifyStored?.(TSKindId.AnonymousCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AnonymousCapturingGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.AnonymousCapturingGroup.Bound;
 	});
@@ -996,9 +995,9 @@ function buildNamedCapturingGroup$patch(
 	handle?.verifyStored?.(TSKindId.NamedCapturingGroup as const, { _operator, _group_name, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedCapturingGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, carriedSlot(source, 'groupName', _group_name));
-		patchCell(arena, record, 4, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _operator);
+		patchCell(arena, record, 3, _group_name);
+		patchCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.NamedCapturingGroup.Bound;
 	});
@@ -1145,7 +1144,7 @@ function _buildNonCapturingGroup$patch(source: object, value: Admit<T.Pattern>):
 	handle?.verifyStored?.(TSKindId.NonCapturingGroup as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NonCapturingGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.NonCapturingGroup.Bound;
 	});
@@ -1429,7 +1428,7 @@ function buildCountQuantifier$patch(source: object, config: T.CountQuantifier.Co
 	handle?.verifyStored?.(TSKindId.CountQuantifier as const, { _content, _lazy });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifier as const);
-		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, _content);
 		patchFlag(record, 2, 1, _lazy);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifier.Bound;
@@ -1514,7 +1513,7 @@ function buildBackreferenceEscape$patch(source: object, value: Admit<T.GroupName
 	handle?.verifyStored?.(TSKindId.BackreferenceEscape as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BackreferenceEscape as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'groupName', _group_name));
+		patchCell(arena, record, 2, _group_name);
 		const node = arena.view(record);
 		return node as unknown as T.BackreferenceEscape.Bound;
 	});
@@ -1558,7 +1557,7 @@ function buildNamedGroupBackreference$patch(
 	handle?.verifyStored?.(TSKindId.NamedGroupBackreference as const, { _group_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedGroupBackreference as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'groupName', _group_name));
+		patchCell(arena, record, 2, _group_name);
 		const node = arena.view(record);
 		return node as unknown as T.NamedGroupBackreference.Bound;
 	});
@@ -1644,7 +1643,7 @@ function buildCharacterClassEscape$patch(
 	handle?.verifyStored?.(TSKindId.CharacterClassEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClassEscape as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClassEscape.Bound;
 	});
@@ -1841,13 +1840,8 @@ function buildUnicodePropertyValueExpression$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnicodePropertyValueExpression as const);
-		patchCell(
-			arena,
-			record,
-			2,
-			carriedSlot(source, 'unicodePropertyValueExpressionGroup', _unicode_property_value_expression_group)
-		);
-		patchCell(arena, record, 3, carriedSlot(source, 'unicodePropertyValue', _unicode_property_value));
+		patchCell(arena, record, 2, _unicode_property_value_expression_group);
+		patchCell(arena, record, 3, _unicode_property_value);
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpression.Bound;
 	});
@@ -2061,7 +2055,7 @@ function buildIdentityEscape$patch(source: object, input: string, affix: boolean
 	handle?.verifyStored?.(TSKindId.IdentityEscape as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IdentityEscape as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.IdentityEscape.Bound;
 	});
@@ -2191,8 +2185,8 @@ function buildTermGroup$patch(source: object, config: T.TermGroup.Config): T.Ter
 	handle?.verifyStored?.(TSKindId.TermGroup as const, { _content, _quantifier });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TermGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, carriedSlot(source, 'quantifier', _quantifier));
+		patchCell(arena, record, 2, _content);
+		patchCell(arena, record, 3, _quantifier);
 		const node = arena.view(record);
 		return node as unknown as T.TermGroup.Bound;
 	});
@@ -2276,7 +2270,7 @@ function buildCountQuantifierGroup$patch(source: object, value?: Admit<T.Decimal
 	handle?.verifyStored?.(TSKindId.CountQuantifierGroup as const, { _decimal_digits });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
+		patchCell(arena, record, 2, _decimal_digits);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierGroup.Bound;
 	});
@@ -2337,8 +2331,8 @@ function buildCountQuantifierArm$patch(
 	handle?.verifyStored?.(TSKindId.CountQuantifierArm as const, { _decimal_digits, _count_quantifier_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CountQuantifierArm as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'decimalDigits', _decimal_digits));
-		patchCell(arena, record, 3, carriedSlot(source, 'countQuantifierGroup', _count_quantifier_group));
+		patchCell(arena, record, 2, _decimal_digits);
+		patchCell(arena, record, 3, _count_quantifier_group);
 		const node = arena.view(record);
 		return node as unknown as T.CountQuantifierArm.Bound;
 	});
@@ -2459,13 +2453,8 @@ function buildCharacterClassEscapeArm$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CharacterClassEscapeArm as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'characterClassEscapeText2', _character_class_escape_text2));
-		patchCell(
-			arena,
-			record,
-			3,
-			carriedSlot(source, 'unicodePropertyValueExpression', _unicode_property_value_expression)
-		);
+		patchCell(arena, record, 2, _character_class_escape_text2);
+		patchCell(arena, record, 3, _unicode_property_value_expression);
 		const node = arena.view(record);
 		return node as unknown as T.CharacterClassEscapeArm.Bound;
 	});
@@ -2567,7 +2556,7 @@ function buildUnicodePropertyValueExpressionGroup$patch(
 	handle?.verifyStored?.(TSKindId.UnicodePropertyValueExpressionGroup as const, { _unicode_property_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnicodePropertyValueExpressionGroup as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'unicodePropertyName', _unicode_property_name));
+		patchCell(arena, record, 2, _unicode_property_name);
 		const node = arena.view(record);
 		return node as unknown as T.UnicodePropertyValueExpressionGroup.Bound;
 	});
@@ -2621,8 +2610,8 @@ function buildInlineFlagsGroupEnable$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupEnable as const, { _enabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupEnable as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _enabled);
+		patchCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupEnable.Bound;
 	});
@@ -2741,9 +2730,9 @@ function buildInlineFlagsGroupToggle$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupToggle as const, { _enabled, _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupToggle as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'enabled', _enabled));
-		patchCell(arena, record, 3, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 4, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _enabled);
+		patchCell(arena, record, 3, _disabled);
+		patchCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupToggle.Bound;
 	});
@@ -2877,8 +2866,8 @@ function buildInlineFlagsGroupDisable$patch(
 	handle?.verifyStored?.(TSKindId.InlineFlagsGroupDisable as const, { _disabled, _pattern });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InlineFlagsGroupDisable as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'disabled', _disabled));
-		patchCell(arena, record, 3, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 2, _disabled);
+		patchCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.InlineFlagsGroupDisable.Bound;
 	});
@@ -3181,37 +3170,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		84: 4,
 		85: 5,
 		86: 4
-	}),
-	cells: Object.freeze({
-		43: 2,
-		51: 2,
-		52: 2,
-		53: 2,
-		55: 2,
-		56: 2,
-		57: 2,
-		58: 3,
-		59: 2,
-		61: 2,
-		62: 2,
-		63: 2,
-		64: 2,
-		67: 3,
-		68: 3,
-		69: 3,
-		70: 3,
-		71: 2,
-		72: 2,
-		73: 2,
-		75: 2,
-		78: 2,
-		79: 2,
-		80: 2,
-		81: 2,
-		82: 2,
-		84: 2,
-		85: 2,
-		86: 2
 	}),
 	places: Object.freeze({
 		43: [[2, false, '_content']],

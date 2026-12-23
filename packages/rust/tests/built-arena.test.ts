@@ -10,11 +10,11 @@ import {
 	storeList,
 	storeListOptions
 } from '@sittir/common/utils';
-import { grantBuilderBytes, patchCell, sideEntryOf, type ArenaChunk } from '../../common/src/built-arena.ts';
+import { grantBuilderBytes, patchCell, type ArenaChunk } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { packSite, siteOf } from '../../common/src/built-ref.ts';
 import { PLAIN_KINDS } from '../../common/src/node-data.ts';
-import { sideUnderRows } from '../../common/src/record-cell.ts';
+import { decodeBuiltSide, sideUnderRows } from '../../common/src/record-cell.ts';
 import { decodeTextRef } from '../../common/src/text-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
@@ -38,7 +38,7 @@ const NO_READS: Pick<
 	isEmpty: noRead
 };
 type Views = ConstructorParameters<typeof Arena>[3];
-const NO_VIEWS: Views = { withs: {}, words: {}, cells: {}, places: {}, leaves: {} };
+const NO_VIEWS: Views = { withs: {}, words: {}, places: {}, leaves: {} };
 
 const metaBytes = (words: number): number => {
 	const blocks = Math.ceil(words / 64);
@@ -118,27 +118,6 @@ const arenaOf = (
 		views
 	);
 
-function readRecordIn(chunk: number): {
-	readonly at: number;
-	readonly counts: Uint8Array;
-	readonly read: Records['read'];
-} {
-	const data = new Uint32Array(2 ** format!.chunkShift);
-	const meta = new Uint8Array(metaBytes(data.length));
-	const blocks = Math.ceil(data.length / 64);
-	const head = new Uint32Array(meta.buffer, 0, 2);
-	head[0] = 1;
-	head[1] = 1;
-	new Uint32Array(meta.buffer, 8, blocks * 2)[0] = 1;
-	const counts = new Uint8Array(meta.buffer, 8 + blocks * 8 + Math.ceil(blocks / 2) * 4);
-	counts[0] = 1;
-	return {
-		at: chunk * 2 ** format!.chunkShift,
-		counts,
-		read: (asked) => (asked === chunk ? { data, meta, allocation: 1 } : undefined)
-	};
-}
-
 const placed = (arena: Arena, node: object, words: number): number[] => {
 	const at = builtRecordOf(node, arena)!;
 	return Array.from(arena.words(at, words).subarray(wordOf(at, format!), wordOf(at, format!) + words));
@@ -185,16 +164,6 @@ describe('a built arena', () => {
 		first.data[first.base + 3] = 5;
 		expect(placed(arena, arena.view(first), 4)).toEqual([7, 0, 0, 5]);
 		expect(placed(arena, arena.view(wide), 5000).slice(0, 4)).toEqual([6, 0, 0, 0]);
-	});
-
-	it('runs the work waiting in its arena before it names one of its records as a side entry', () => {
-		const arena = arenaOf();
-		const node = arena.view(arena.draft(7, 2));
-		const at = builtRecordOf(node, arena)!;
-		const ran: number[] = [];
-		arena.defer(at, () => ran.push(at));
-		expect(sideEntryOf(node, arena, undefined)).toEqual({ $type: 7, $record: at });
-		expect(ran).toEqual([at]);
 	});
 
 	it("reads a read's records in a chunk number a freed builder chunk had", () => {
@@ -492,40 +461,24 @@ describe('a built arena', () => {
 		expect(() => arena.record(8)).toThrow(/no width/);
 	});
 
-	it('copies a record rebuilt from a node a read left, naming it by its holder, which it holds, and packed site beside its list settings', () => {
-		const holder = readRecordIn(50);
-		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 13 } }, chunksOf(), holder.read);
+	it('copies a built record with its cells, its list settings and the comments at its leaves, which a later write to it leaves alone', () => {
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 13 }, places: { 9: [[11, true, '_items'], ['side', true, true]] } });
 		const record = arena.record(9);
 		storeList(arena, record, 11, [leafLiteral(4, 'a')]);
 		storeListOptions(arena, record, 3, 6);
 		const node = arena.view(record);
 		const at = builtRecordOf(node, arena)!;
 		arena.writeLeafSide(at, 11, 0, 'leading', [3]);
-		const { itemBits, wordBits } = format!.nodeId;
-		const copy = arena.rebuiltFromParsed(
-			node,
-			-(holder.at * 2 ** (itemBits + wordBits) + 3 * 2 ** wordBits + 21),
-			{ start: 40, end: 52 },
-			false
-		);
+		const copy = arena.view(arena.copy(node, 9));
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
 		const [kind, side, ...cells] = placed(arena, copy, 13);
 		expect([kind, ...cells]).toEqual([9, ...placed(arena, node, 13).slice(2)]);
 		const under = sideUnderRows(arena, side!);
 		expect(under).not.toBe(side);
-		expect(Array.from(arena.words(under, 8).subarray(wordOf(under, format!), wordOf(under, format!) + 8))).toEqual([
-			format!.sideSides.bit | format!.sideDelimiter | format!.sideSeparatorKind,
-			holder.at,
-			3 * 2 ** wordBits + 21,
-			0,
-			40,
-			52,
-			3,
-			6
-		]);
-		expect(holder.counts[0]).toBe(2);
-		expect([arena.leafSide(at, 11, 0, 'leading'), arena.leafSide(copiedAt, 11, 0, 'leading')]).toEqual([[3], [3]]);
+		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ sides: undefined, delimiter: 3, separator: 6, slots: undefined });
+		arena.writeLeafSide(at, 11, 0, 'leading', [5]);
+		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 11, 0, 'leading', null))).toEqual([[5], [3]]);
 	});
 
 	it('answers the handle of a record by its address', () => {
@@ -544,7 +497,7 @@ describe('a built arena', () => {
 	});
 
 	it('keeps the cell a copy of a built node sets to the text the node reads, when nothing read the node before the copy', () => {
-		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } });
+		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 }, places: { 9: [[2, false, '_name']] } });
 		const record = arena.draft(9, 3);
 		storeCell(arena, record, 2, 'x');
 		const source = arena.view(record) as RecordHandle;
@@ -553,21 +506,5 @@ describe('a built arena', () => {
 		patchCell(arena, copy, 2, 'x');
 		expect(copy.patched).toBeUndefined();
 		expect(placed(arena, arena.view(copy), 3)).toEqual(placed(arena, source, 3));
-	});
-
-	it('compares a copy of a parsed node against the read cache the node fills, when nothing read the node before the copy', () => {
-		const read = readRecordIn(50);
-		const arena = arenaOf({ ...NO_VIEWS, words: { 9: 3 } }, chunksOf(), read.read);
-		const source: RecordHandle = {
-			$type: 9,
-			$tree: arena.tree,
-			$at: read.at,
-			$_layout: undefined,
-			$words: arena.words(read.at, 2),
-			$cache: undefined
-		};
-		const copy = arena.copy(source, 9);
-		expect(source.$cache).toBeDefined();
-		expect(copy.kept).toBe(source.$cache);
 	});
 });

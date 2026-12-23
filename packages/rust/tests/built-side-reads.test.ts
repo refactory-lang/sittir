@@ -100,11 +100,12 @@ describe("a built record's sides are written into its record in the arena, with 
 		const [, word, item] = siteOf(left.$site);
 		const [, rightWord] = siteOf(right.$site);
 		const [from, to] = [arenaRefOf(assignment)!.at!, arenaRefOf(copy)!.at!];
-		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* l */']);
-		expect(arena.leafSide(to, rightWord!, 0, 'leading')).toBeUndefined();
+		const link = copy.left().$link;
+		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* l */']);
+		expect(arena.leafSide(to, rightWord!, 0, 'leading', link)).toBeUndefined();
 		arena.writeLeafSide(to, word!, item!, 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }]);
-		expect(shape(arena.leafSide(from, word!, item!, 'leading')!)).toEqual(['/* l */']);
-		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* n */']);
+		expect(shape(arena.leafSide(from, word!, item!, 'leading', left.$link)!)).toEqual(['/* l */']);
+		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* n */']);
 		assignment[Symbol.dispose]();
 		expect(String(copy.$render())).toBe('/* n */ a = c');
 	});
@@ -143,12 +144,12 @@ describe("a built record's unit and leaf sites are read from its record in the a
 		const [holder, word, item] = siteOf(leaf.$site);
 		leaf.$trivia.leading('/* c */');
 		const arena = arenaRefOf(assignment)!.arena;
-		const read = crossings(() => [arena.leafSide(holder!, word!, item!, 'leading'), arena.leafSide(holder!, word!, item!, 'trailing')]);
+		const read = crossings(() => [arena.leafSide(holder!, word!, item!, 'leading', leaf.$link), arena.leafSide(holder!, word!, item!, 'trailing', leaf.$link)]);
 		expect([shape(read.value[0]!), read.value[1]]).toEqual([['/* c */'], undefined]);
 		expect(read.calls).toBe(0);
 	});
 
-	it("reads a copy's unit sides, once the work waiting on its source has run", async () => {
+	it("reads the unit sides of an edited record's copy", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn a() {}\n/* c */ ;\nfn b() {}\n');
 		const rebuilt = root.$with.statements(...root.statements());
@@ -164,7 +165,7 @@ describe("a built record's unit and leaf sites are read from its record in the a
 		leaf.$trivia.leading('/* c */');
 		const copy = assignment.$with.right(rs.build.identifier('c'));
 		const { arena, at } = arenaRefOf(copy)!;
-		expect(shape(arena.leafSide(at!, word!, item!, 'leading')!)).toEqual(['/* c */']);
+		expect(shape(arena.leafSide(at!, word!, item!, 'leading', copy.left().$link)!)).toEqual(['/* c */']);
 		expect(String(copy.$render())).toBe('/* c */ a = c');
 	});
 });

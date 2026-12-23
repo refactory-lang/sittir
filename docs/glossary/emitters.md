@@ -13243,10 +13243,6 @@ in the cell that holds it. A field added later lands by the same split.
 
 Formats a place as the derive reads it on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
 
-### `packages/codegen/src/emitters/record-layout.ts::firstCell`
-
-The word of a record's first cell, past its presence and count words; the record's words for a record with no cell. The record views table keeps it per kind (`BuiltViews.cells`).
-
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
 The read side of `node-model.json5`: what a reader derives where the record leaves a fact out because another field already carries it. `bindings/input.ts` and the tools' `parseNodeModel` both read through it, so every reader fills the same omissions the same way.
@@ -13437,23 +13433,19 @@ A text leaf's record tail: the builder returns the leaf's literal (`leafLiteral`
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word: the record builder the list it was given or made, the copying builder what `carriedSlot` answered (`ownedListPatch`). A kind without record places gets the refusal instead.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word: the record builder the list it was given or made, the copying builder the one `patchCell` placed (`ownedListPatch`). A kind without record places gets the refusal instead.
 
 ### `packages/codegen/src/emitters/record-construction.ts::ownedListSlot`
 
 The slot a list owner's record keeps its list in, among the slots its builders place, found by the storage key the owner's seat plan names (`RecordConstruction.ownerStorage`); `undefined` for a kind that owns no list. A list owner keeps its list as one record named by one cell, so a key naming no placed slot, or a slot placed as a count, a flag or a run, is refused as the builders are emitted.
 
-### `packages/codegen/src/emitters/record-construction.ts::carriedValue`
-
-What a copying builder (`$patch`) stores in a cell slot: `carriedSlot` over the source's slot and the value given. It can answer an object other than the value given, a built record re-homed under the identity of the parsed node it replaces, so whatever must name the stored object takes this answer, not the value.
-
 ### `packages/codegen/src/emitters/record-construction.ts::slotPatch`
 
-The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`) holding `carriedValue`. Each patch keeps the source's cell where the value is the one the source already holds. A list owner's list slot is stored by `ownedListPatch` instead.
+The lines a copying builder stores one slot with, by its place: a count's word, a flag's bit, a list's run (`patchList`), or one cell (`patchCell`). Each patch keeps the source's cell where the value is the one the source already holds. A list owner's list slot is stored by `ownedListPatch` instead.
 
 ### `packages/codegen/src/emitters/record-construction.ts::ownedListPatch`
 
-The lines a copying builder stores a list owner's list slot with: it binds what `carriedSlot` answers (`carriedValue`) to `carried` and patches the cell with it, so the builder hands that same object to `arena.view` as the slot the owner's view reads when it is created (`Arena::view`). The owner's view then holds that list's items as its own and makes no second view of the list.
+The lines a copying builder stores a list owner's list slot with: it patches the cell and binds the list `patchCell` placed there to `carried`, which is a copy of the one given where that list took over what stood beside the old one, so the builder hands that same object to `arena.view` as the slot the owner's view reads when it is created (`Arena::view`). The owner's view then holds that list's items as its own and makes no second view of the list.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 

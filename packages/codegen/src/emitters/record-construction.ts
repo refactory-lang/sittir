@@ -4,7 +4,7 @@ import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompo
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 
-import { firstCell, type RecordLayout, type RecordPlace } from './record-layout.ts';
+import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
 import { rustFieldIdent } from '../util/rust-identifier.ts';
 
@@ -20,11 +20,9 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'storeList',
 	'storeListOptions',
 	'patchCell',
-	'carriedSlot',
 	'patchCount',
 	'patchFlag',
 	'patchList',
-	'patchListOptions',
 	'setListOptions',
 	'handleOf',
 	'leafText',
@@ -102,20 +100,15 @@ function ownedListSlot(node: { readonly kind: string }, placed: readonly PlacedS
 	return slot;
 }
 
-function carriedValue({ local, accessor }: PlacedSlot): string {
-	return `carriedSlot(source, ${asciiJson(accessor)}, ${local})`;
-}
-
-function slotPatch(slot: PlacedSlot): string[] {
-	const { place, local } = slot;
+function slotPatch({ place, local }: PlacedSlot): string[] {
 	if ('count' in place) return [`  patchCount(record, ${place.word}, ${local});`];
 	if ('bit' in place) return [`  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`];
 	if (place.run) return [`  patchList(arena, record, ${place.word}, ${local});`];
-	return [`  patchCell(arena, record, ${place.word}, ${carriedValue(slot)});`];
+	return [`  patchCell(arena, record, ${place.word}, ${local});`];
 }
 
-function ownedListPatch(slot: PlacedSlot): string[] {
-	return [`  const carried = ${carriedValue(slot)};`, `  patchCell(arena, record, ${slot.place.word}, carried);`];
+function ownedListPatch({ place, local }: PlacedSlot): string[] {
+	return [`  const carried = patchCell(arena, record, ${place.word}, ${local});`];
 }
 
 export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: BuiltViewTable): RecordParts {
@@ -132,21 +125,21 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 	});
 	const options = spec.listOptions;
 	const listOptions = options === undefined ? undefined : `${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
-	const tailOf = (record: string, store: (slot: PlacedSlot) => readonly string[], storeOptions: string, viewArgs: string): string[] => [
+	const tailOf = (record: string, store: (slot: PlacedSlot) => readonly string[], viewArgs: string): string[] => [
 		'  const arena = engineArenaOf(handle);',
 		`  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`,
 		'  return arena.scope(() => {',
 		`    const record = ${record};`,
 		...placed.flatMap((slot) => store(slot).map((line) => `  ${line}`)),
-		...(listOptions === undefined ? [] : [`    ${storeOptions}(arena, record, ${listOptions});`]),
+		...(listOptions === undefined ? [] : [`    storeListOptions(arena, record, ${listOptions});`]),
 		`    const node = arena.view(record${viewArgs});`,
 		...(spec.check === undefined ? [] : [`    ${spec.check};`]),
 		`    return node as unknown as ${spec.result};`,
 		'  });'
 	];
 	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
-	const tail = tailOf(`arena.record(${spec.kind})`, slotStore, 'storeListOptions', owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
-	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), 'patchListOptions', owned === undefined ? '' : `, ${owned.place.word}, carried`);
+	const tail = tailOf(`arena.record(${spec.kind})`, slotStore, owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`);
+	const patchTail = tailOf(`arena.copy(source, ${spec.kind})`, (slot) => (slot === owned ? ownedListPatch(slot) : slotPatch(slot)), owned === undefined ? '' : `, ${owned.place.word}, carried`);
 	const slotTail = (storageKey: string): string[] => {
 		if (spec.check !== undefined) throw new Error(`recordParts: ${spec.node.kind} checks its slots together, so no one slot is written alone`);
 		const at = placed.findIndex((candidate) => candidate.local === storageKey);
@@ -228,7 +221,6 @@ export class BuiltViewTable {
 	readonly #leaves = new Map<number, { readonly name: string; readonly body: string }>();
 	readonly #required = new Map<number, string>();
 	readonly #widths = new Map<number, number>();
-	readonly #cells = new Map<number, number>();
 	readonly #places = new Map<number, string>();
 
 	with(node: ViewKind, inputs: readonly HeldRead[], readers: readonly string[], setters: readonly SetterEntry[], places: readonly string[]): string[] {
@@ -245,7 +237,6 @@ export class BuiltViewTable {
 		const known = this.#widths.get(kindId);
 		if (known !== undefined && known !== layout.words) throw new Error(`record views: ${node.kind} has record builders of ${known} and ${layout.words} words`);
 		this.#widths.set(kindId, layout.words);
-		this.#cells.set(kindId, firstCell(layout));
 	}
 
 	requireWith(node: ViewKind): void {
@@ -275,7 +266,6 @@ export class BuiltViewTable {
 			'export const builtViews: BuiltViews = Object.freeze({',
 			`  withs: Object.freeze({${entries(this.#withs)} }),`,
 			`  words: Object.freeze({${entries(this.#widths)} }),`,
-			`  cells: Object.freeze({${entries(this.#cells)} }),`,
 			`  places: Object.freeze({${entries(this.#places)} } as const),`,
 			`  leaves: Object.freeze({${entries(new Map([...this.#leaves].map(([kindId, { name }]) => [kindId, name])))} })`,
 			'});'

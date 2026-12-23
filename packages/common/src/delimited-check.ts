@@ -1,9 +1,10 @@
 import type { AnyUntypedNode } from '@sittir/types';
 import { isLive, type EngineHandle, type LiveEngine } from './engine-scope.ts';
 import { applyHost } from './reparse.ts';
-import { enterPath, Leave } from './node-data.ts';
+import { enterPath, Leave, type NodeDataLayout, sidesOf } from './node-data.ts';
 import { storedSlotValues } from './record-view.ts';
-import { isNode, nodeText, spanOf } from './utils.ts';
+import { handleArenaOf } from './built-ref.ts';
+import { isNode, nodeText, spanOf, writeTrivia } from './utils.ts';
 
 export interface DelimitedSpec {
 	readonly kind: string;
@@ -90,6 +91,19 @@ function parseBack(
 	return actual.join() === expectedKinds.join() ? undefined : 'its children change';
 }
 
+function textWithoutComments(engine: LiveEngine, node: AnyUntypedNode): string {
+	if (sidesOf(node) === undefined) return engine.render(node).toString();
+	const arena = handleArenaOf(node);
+	if (arena === undefined) return engine.render({ ...node, $_layout: { ...(node as { readonly $_layout?: NodeDataLayout }).$_layout, trivia: undefined } } as AnyUntypedNode).toString();
+	const bare = arena.view(arena.copy(node, node.$type as number)) as AnyUntypedNode;
+	try {
+		writeTrivia(bare, { leading: [], trailing: [] });
+		return engine.render(bare).toString();
+	} finally {
+		arena.releaseHandle(bare);
+	}
+}
+
 function refusal(spec: DelimitedSpec, content: string, open: string, close: string, why: string): Error {
 	return new Error(
 		`${spec.kind}: content ${JSON.stringify(content)} cannot sit between ${JSON.stringify(open)} and ${JSON.stringify(close)}: ${why}`
@@ -135,6 +149,6 @@ export function checkDelimited(
 	if (engine === undefined) throw refusal(spec, body, openText, closeText, 'this content needs an engine to be checked');
 	const keep = new Set(spec.nodeKinds);
 	const nodes = kindsOf(content, keep);
-	const why = parseBack(engine, spec, engine.render(node as AnyUntypedNode).toString(), nodes);
+	const why = parseBack(engine, spec, textWithoutComments(engine, node as AnyUntypedNode), nodes);
 	if (why !== undefined) throw refusal(spec, body, openText, closeText, why);
 }

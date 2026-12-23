@@ -23,11 +23,11 @@ export interface TreeHandle {
 	query?: TreeQuery;
 	/** A snapshot's layout of the node at descendant `index` and of each node under it a read gives a layout, as `[row, layout]` pairs, measured from the byte `holderByte`, or from where it or its leading side begins (`snapshotOf`). `read` is the read the node's route starts at, `undefined` for a route from a built owner. */
 	snapshotLayouts?(index: number, read: ReadIdentity | undefined, holderByte?: number): readonly (readonly [number, object])[];
-	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it, each reached from `holder`, the view whose side it is. */
+	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it, each reached from `holder`, the view whose side it is, which an arena's tree needs. */
 	triviaSide?(index: number, side: TriviaSideName, holder?: object): WireNode[] | undefined;
 	/** Replaces `side` of the node at descendant `index`, reached through `read`, with `entries`. */
 	writeTriviaSide?(index: number, read: ReadIdentity | undefined, side: TriviaSideName, entries: readonly WireNode[]): void;
-	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`), each entry reached from `holder`, the node's view. */
+	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`), each entry reached from `holder`, the node's view, which an arena's tree needs. */
 	unitSides?(index: number, holder?: object): UnitSidesWire[];
 	/** Replaces every side of the unit children of the node at descendant `index`, reached through `read`, with `units`, by slot and item (`NodeLayout.units`). */
 	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[]): void;

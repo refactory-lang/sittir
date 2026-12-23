@@ -117,7 +117,7 @@ describe("a rebuild's carried unit sides once its parsed source is gone", () => 
 		const report = JSON.parse(out.trim().split('\n').at(-1) ?? '') as Record<'object' | 'record', unknown>;
 		const rendered = '{\n    /* c */ ;\n    y();\n}';
 		expect(report).toEqual({
-			object: { rendered, held: 1, released: 'throws: tree N is not live (never parsed on this thread, or already released)' },
+			object: { rendered, held: 1, released: "throws: render_node failed: handle N names tree N, which is not live in this language's table (never parsed on this thread, or already released)" },
 			record: { rendered, held: 0, released: rendered }
 		});
 	}, 60_000);

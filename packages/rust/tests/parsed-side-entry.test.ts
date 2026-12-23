@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { rebuilt, snapshotOf } from '@sittir/common/utils';
+import { snapshotOf } from '@sittir/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import { asNode, constructions } from './constructions.mts';
 
@@ -28,9 +28,9 @@ describe.each(constructions)('a parsed comment in a side is read by reference (%
 		expect(asNode(target.$trivia.trailing()[0]).$equals(comment)).toBe(true);
 	});
 
-	it("carries a parsed unit's comment into a block built from its block, by reference", () => {
+	it("carries a parsed unit's comment into an edit of its block, by reference", () => {
 		const parsed = (rs.parse('fn f() {\n    /* c */ ;\n    x();\n}\n').statements()[0] as unknown as Item).body();
-		const result = rebuilt(parsed, undefined, () => b.block({ statements: [...parsed.statements()] as never }));
+		const result = (parsed as unknown as { readonly $with: { statements(...items: unknown[]): object } }).$with.statements(...parsed.statements());
 		expect(rendered(result)).toBe('{\n    /* c */ ;\n    x();\n}');
 		const commentText = (comment: object) => rendered(comment);
 		expect(structureOf(snapshotOf(result), commentText)).toEqual(structureOf(snapshotOf(parsed), commentText));
