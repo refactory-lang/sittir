@@ -486,7 +486,7 @@ export default grammar(enrich(base), wire({
 		string: {
 			1: field('content')
 		},
-		format_specifier: [{ '1/0/0': token.immediate(prec(1, /[^{}\n]+/)) }, { '1/0': field('elements') }],
+		format_specifier: [{ '1/0/0': token.immediate(prec(1, /[^{}]+/)) }, { '1/0': field('elements') }],
 
 		try_statement: {
 			3: field('except_clauses')

@@ -498,12 +498,17 @@ one splat and is now a parenthesized expression.
 
 ### `format_specifier` (`packages/python/grammar.sittir.ts`, `edits`)
 
-`format_specifier: [{ '1/0/0': token.immediate(prec(1, /[^{}\n]+/)) }, { '1/0': field('elements') }]`.
+`format_specifier: [{ '1/0/0': token.immediate(prec(1, /[^{}]+/)) }, { '1/0': field('elements') }]`.
 The base rule is `seq(':', repeat(choice(token(prec(1, /[^{}\n]+/)), alias(interpolation, format_expression))))`.
 The first set makes the text arm immediate, so the render glues it to the `:`
-and to neighbouring interpolations. The second fields the repeated choice as
-`elements`; it comes second so the first set's path still reaches the text arm
-beneath it.
+and to neighbouring interpolations, and lets it take line breaks: in a
+triple-quoted f-string CPython passes every character of the specifier to
+`__format__`. As whitespace between two tokens, a break would be layout, which
+a move re-indents and a rebuild drops, and an immediate text could not start
+after it. In a single-quoted f-string CPython refuses such a break; the parser
+accepts it there, as it does upstream. The second set fields the repeated
+choice as `elements`; it comes second so the first set's path still reaches the
+text arm beneath it.
 
 ### `comprehension_clauses` (`packages/python/grammar.sittir.ts`, `edits`)
 

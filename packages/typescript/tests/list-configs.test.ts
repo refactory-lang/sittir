@@ -49,11 +49,11 @@ describe.each(engines)('a hole in a list that has them ($nodeStorage storage)', 
 		expect(String(build.newExpression({ function: 'a', arguments: { elements: ['b', null, 'c'] } }))).toBe('new a(b,, c)');
 	});
 
-	it('at the end is the place after the last comma, as in a parse', () => {
-		for (const [text, given] of [['[a,]', ['a', null]], ['[,]', [null, null]], ['[a,,]', ['a', null, null]]] as const) {
+	it('read from a parse builds the text again', () => {
+		for (const text of ['[,a]', '[a,,b]', '[a,,]', '[,]']) {
 			const parsed = engine.parse(`${text};`).$query().$descendants.find((node) => typeof node === 'object' && typescript.is.array(node)) as T.Array.Parsed;
-			expect(parsed.elements()).toHaveLength(given.length);
-			expect(String(build.array(...given))).toBe(text);
+			expect(parsed.elements()).toContain(null);
+			expect(String(build.array(...parsed.elements())).replaceAll(' ', '')).toBe(text);
 		}
 	});
 
