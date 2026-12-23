@@ -4,7 +4,7 @@ import type { ConstantItem, FunctionItem, ModuleImport, SignatureInput, TextBloc
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { ObjectValueMember, ValueExpression } from './inputs/value-expression.ts';
 import { arrayValue, arrowValue, callValue, dottedValue, nullValue, subscriptValue, valueOfKindType, verbatimValue, nameValue, newValue, numberValue, objectValue, stringValue } from './value-expression.ts';
-import { arrayType, functionType, genericType, parenthesizedType, predefinedType, indexedObjectType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, functionType, genericType, parenthesizedType, predefinedType, printTypeExpression, indexedObjectType, propertyName, qualifiedIdentifier, readonlyType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
 import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
@@ -378,7 +378,7 @@ function signatureInput({ typeParams, params, returnType }: Signature): Signatur
 			...(parameter.rest ? { rest: true } : {}),
 			type: verbatimType(parameterTypeText(parameter))
 		})),
-		returnType: verbatimType(returnType)
+		returnType: typeof returnType === 'string' ? verbatimType(returnType) : returnType
 	};
 }
 
@@ -438,8 +438,10 @@ function buildBranchSignatureParts(
 	return { inputType, inputOptional };
 }
 
+const factoryReturnType = (factory: string): TypeExpression => genericType('ReturnType', typeofType(factory));
+
 function factoryReturnTypeExpr(factory: string): string {
-	return `ReturnType<typeof ${factory}>`;
+	return printTypeExpression(factoryReturnType(factory));
 }
 
 function emitBranchUntypedNodePassthrough(
@@ -662,7 +664,7 @@ function emitBranchFrom(
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
 			? [...emptyOverloads(ctx, node.kind).map((empty) => signatureText(head, empty)), ...publicOverloads, signature, ...body, '}'].join('\n')
-			: functionItem('branch', seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: inputType }], returnType, body }));
+			: functionItem('branch', seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: inputType }], returnType: factoryReturnType(factory), body }));
 	if (spreadTarget !== null) {
 		if (spelledType !== undefined || refusal !== undefined) {
 			throw emitShapeFailure({
@@ -690,7 +692,7 @@ function emitBranchFrom(
 				: (body) =>
 						functionItem('branch', seatFunction(ctx, node.kind, fn, [row, config], {
 							params: [{ label: 'args', rest: true, type: 'unknown[]' }],
-							returnType,
+							returnType: factoryReturnType(factory),
 							body: [...prelude, ...body]
 						}));
 	}
@@ -882,7 +884,7 @@ function emitRestParamFromResolver(
 			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
 	const seat = (body: readonly string[]): CoercerBlock =>
 		foldBuilt === undefined
-			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: inputType }], returnType, body }))
+			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: inputType }], returnType: factoryReturnType(factory), body }))
 			: [
 					...emptyOverloads(ctx, kind).map((empty) => signatureText(`export function ${fn}`, empty)),
 					`export function ${fn}<const A extends ${inputType}>(...input: A & ${refuseUndeclared('A', inputType, looseRefusal(nodeMap))}): ${foldBuilt};`,
@@ -952,12 +954,12 @@ function emitSingularChildrenFrom(
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
 	if (!hasNumericDiscriminant) {
-		return optionalConfigCoercer(ctx, kind, fn, `${elementType} | ${tName}`, factoryReturnTypeExpr(factory), [
+		return optionalConfigCoercer(ctx, kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		], { slot, kindEntries });
 	}
 	const inputType = `${resolvesLooseInput(slot, nodeMap) ? looseElementType(elementType, slot, nodeMap) : elementType}${inputWiden !== undefined ? ` | ${inputWiden}` : ''} | ${tName}`;
-	return optionalConfigCoercer(ctx, kind, fn, inputType, factoryReturnTypeExpr(factory), [
+	return optionalConfigCoercer(ctx, kind, fn, inputType, factoryReturnType(factory), [
 		...(holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)
 			? []
 			: [
@@ -971,7 +973,7 @@ function emitSingularChildrenFrom(
 	], { slot, kindEntries });
 }
 
-function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, input: string, returnType: string, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): CoercerBlock {
+function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, input: string, returnType: TypeExpression, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): CoercerBlock {
 	const { nodeMap } = ctx;
 	const node = nodeMap.nodes.get(kind);
 	const words = node === undefined ? undefined : shadowedWordsAt(node, slot?.slot, nodeMap, slot?.kindEntries ?? [], false);
@@ -1006,7 +1008,7 @@ function emitChildrenFrom(
 		}
 	}
 	if (facts === null) {
-		return optionalConfigCoercer(ctx, node.kind, fn, `${elementType} | ${tName}`, factoryReturnTypeExpr(factory), [
+		return optionalConfigCoercer(ctx, node.kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]);
 	}
@@ -1114,7 +1116,7 @@ function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, 
 	const input = `T.${node.typeName}.Loose`;
 	return functionItem('leaf text', seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
 		params: [{ label: 'input', type: input }],
-		returnType,
+		returnType: factoryReturnType(factory),
 		body: [
 			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest(shape, 'input')}`}) return input as unknown as ${returnType};`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`

@@ -224,7 +224,7 @@ function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 2003, keyword: 0, 'leaf text': 105, 'rest param': 328 };
+const COERCER_VERBATIM_LEAVES = { branch: 1183, keyword: 0, 'leaf text': 63, 'rest param': 183 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(
@@ -250,5 +250,7 @@ describe('the coercer module input', async () => {
 		const leaves: Record<string, number> = {};
 		for (const [writer, count] of inputs.flatMap(coercerLeaves)) leaves[writer] = (leaves[writer] ?? 0) + count;
 		expect(leaves).toEqual(COERCER_VERBATIM_LEAVES);
+		const returns = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'function' ? [...item.overloads, item.implementation].flatMap((signature) => verbatimTypeTexts(signature.returnType)) : [])));
+		expect(returns).toEqual([]);
 	});
 }, FULL_PIPELINE_TIMEOUT);

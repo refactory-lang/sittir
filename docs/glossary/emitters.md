@@ -14423,6 +14423,14 @@ The arguments a seat's alias and its `RefusingInput` share after the declared in
 
 A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
 
+### `packages/codegen/src/emitters/shared.ts::TypeText`
+
+A type as a producer holds it: a type expression, or text a helper still writes.
+
+### `packages/codegen/src/emitters/shared.ts::typeText`
+
+The printed text of a `TypeText`.
+
 ### `packages/codegen/src/emitters/shared.ts::Signature`
 
 One signature of an emitted function: type parameters (`TypeParameter`), parameters (`Parameter`) and return type (text), without the name.
