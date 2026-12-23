@@ -607,21 +607,16 @@ export interface SideEntries {
 const NO_SIDE: SideEntries = { entries: [], tree: undefined };
 
 export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef): SideEntries {
-	return presentSide(node, side, built) ?? NO_SIDE;
-}
-
-function presentSide(node: object, side: TriviaSideName, built: ArenaRef | undefined): SideEntries | undefined {
 	const site = sitedLeaf(node);
 	const at = site === undefined ? tableAt(node, built ?? arenaRefOf(node)) : undefined;
 	const written = site === undefined ? at?.tree.triviaSide(at.index, side, node) : siteSide(site, side);
 	if (written !== undefined) return { entries: written as TriviaEntry[], tree: site === undefined ? treeOf(node) : undefined };
 	const stored = triviaOf(node)?.[side];
-	return stored === undefined ? undefined : { entries: stored, tree: undefined };
+	return stored === undefined ? NO_SIDE : { entries: stored, tree: undefined };
 }
 
 export function presentSides(node: object, sides: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
-	const at = tableAt(node);
-	return at === undefined && sitedLeaf(node) === undefined ? triviaOf(node) : sidesWhere((side) => presentSide(node, side, undefined)?.entries, sides);
+	return tableAt(node) === undefined && sitedLeaf(node) === undefined ? triviaOf(node) : sidesOf(node, sides);
 }
 
 export function hasWidth(node: object): boolean {
@@ -650,13 +645,11 @@ function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefin
 	return Object.keys(sides).length === 0 ? undefined : sides;
 }
 
-export function sidesOf(node: object): NodeTrivia | undefined {
-	const sides: { -readonly [S in TriviaSideName]?: readonly TriviaEntry[] } = {};
-	for (const side of TRIVIA_SIDES) {
+export function sidesOf(node: object, sides: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
+	return sidesWhere((side) => {
 		const entries = sideOf(node, side);
-		if (entries.length > 0) sides[side] = entries;
-	}
-	return Object.keys(sides).length === 0 ? undefined : sides;
+		return entries.length > 0 ? entries : undefined;
+	}, sides);
 }
 
 export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | undefined {

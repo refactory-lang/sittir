@@ -504,15 +504,36 @@ export function decodeSideSpan(words: ArrayLike<number>, at: number, format: Cel
 	return { entry, span: { start: offset, end: offset + length } };
 }
 
-/** The gap kind ids the record header `header` keeps at the head of `side`, by its layout codes up to the first empty one: none for an inner side. */
+function sideCodesIn({ kindBits, flagBits, layout: { codeBits, leadingCodes, trailingCodes } }: CellFormat, side: 'leading' | 'trailing' | 'inner'): readonly [bit: number, count: number] {
+	const bit = kindBits + flagBits;
+	return side === 'leading' ? [bit, leadingCodes] : [bit + leadingCodes * codeBits, side === 'trailing' ? trailingCodes : 0];
+}
+
+export function headerSideBits(format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number {
+	const [bit, count] = sideCodesIn(format, side);
+	return ((2 ** (count * format.layout.codeBits) - 1) * 2 ** bit) >>> 0;
+}
+
+export function headerGapCodes(kinds: readonly (number | undefined)[], format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number | undefined {
+	const [bit, count] = sideCodesIn(format, side);
+	if (kinds.length === 0 || kinds.length > count) return undefined;
+	const { codeBits, gapKinds } = format.layout;
+	let codes = 0;
+	for (let n = 0; n < kinds.length; n++) {
+		const code = kinds[n] === undefined ? 0 : gapKinds.indexOf(kinds[n]!);
+		if (code <= 0) return undefined;
+		codes |= code << (bit + n * codeBits);
+	}
+	return codes >>> 0;
+}
+
+/** The gap kind ids the record header `header` keeps as the whole of `side`, by its layout codes up to the first empty one: none for an inner side. */
 export function headerGapKinds(header: number, format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number[] {
-	if (side === 'inner') return [];
-	const { codeBits, leadingCodes, trailingCodes, gapKinds, none } = format.layout;
-	const [first, count] = side === 'leading' ? [0, leadingCodes] : [leadingCodes, trailingCodes];
-	const codes = header >>> (format.kindBits + format.flagBits);
+	const { codeBits, gapKinds, none } = format.layout;
+	const [bit, count] = sideCodesIn(format, side);
 	const kinds: number[] = [];
-	for (let n = first; n < first + count; n++) {
-		const code = (codes >>> (n * codeBits)) & ((1 << codeBits) - 1);
+	for (let n = 0; n < count; n++) {
+		const code = (header >>> (bit + n * codeBits)) & ((1 << codeBits) - 1);
 		if (code === 0) break;
 		const kind = gapKinds[code];
 		if (kind === undefined || kind === none) throw new Error(`a record header's layout code ${code} names no gap kind of the grammar`);

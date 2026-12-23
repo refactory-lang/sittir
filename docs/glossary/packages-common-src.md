@@ -721,9 +721,9 @@ What a parsed node's `$query` runs: the query facet its engine makes for it. It 
 
 What every `$with` setter and every draft runs its edit through. It runs the edit inside the node's own engine (or plainly, when the node has none), and gives the node the edit made what it keeps of the node it came from: that a read produced it (`carryParsed`), its source identity (`carryPlace`), and the comments and layout beside it, beside the tokens and leaves in its slots, and beside a new list or wrapper that took the place of one it held. In arena storage the copy of the record brings the comments and layout (`Arena::copy`, `Arena::view`). In object storage `carryStoredSides` writes them on the new node.
 
-They are copied as the edit is made, and a side with nothing on it is copied as an empty side. So a comment written later on the node it came from does not appear on the new one, and a side the caller cleared stays clear through the next edit.
+They are copied as the edit is made, and a render of the new node looks up nothing on the node it came from. So a comment written later on that node does not appear on the new one, and a side the caller cleared stays clear through the next edit.
 
-Inner comments can only stay on a node that is still empty: once the edit gives the node a child, a comment would sit beside it, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. The edited node returns through the handle's `settle`, so a `'runtime'` engine checks its structure, whether it was read or built.
+An edit that gives an empty node its first child is refused while a comment or an `ERROR` is inside it: nothing says on which side of the child it belongs, so the call throws and names the kind. Inner layout alone (whitespace and depth members, which cross as bare kinds) spelled the inside of the empty node, so a node that gains a child takes an empty inner side in its place: `{\n}` takes its first statement as `{}` does. A node that has content already keeps its inner side, where a parse puts an `ERROR` it met between two words of the node. The edited node returns through the handle's `settle`, so a `'runtime'` engine checks its structure, whether it was read or built.
 
 In arena storage the whole call is one `Arena.scope`, so an edit that is refused leaves no record behind.
 
@@ -731,7 +731,7 @@ In arena storage the whole call is one `Arena.scope`, so an edit that is refused
 
 Object storage's half of `rebuilt`: writes on the edited node, as its own data, every side the node it came from has (`presentSides`), its units' sides at the items they moved to (`realignedUnits`), its list slots' layout (`slotsOf`), the comments of each leaf it kept (`carryLeafSides`) and what each new list or wrapper takes from the one it replaced (`carryRebuiltSlot`).
 
-A parsed node keeps these facts in its tree, and each is one native call, so it reads the node's slots once and asks only for what they can have. Units and flags have sides only where a slot holds one, a list slot has a layout only where it holds items, and a node has an inner side only while no child of it has width.
+A parsed node keeps these facts in its tree, and each is one native call, so it reads the node's slots once and asks only for what they can have. Units and flags have sides only where a slot holds one, a list slot has a layout only where it holds items, and a node with a child that has width has an inner side only in a tree with parse errors (`TreeHandle.errors`).
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -1039,7 +1039,7 @@ The entries of one side of a node, the one source of a node's sides for the `$tr
 
 ### `packages/common/src/node-data.ts::sidesOf`
 
-Every non-empty side of a node (`sideOf`), as a `NodeTrivia`; `undefined` when it has none. A detached crossing carries these as data, and the tools read a node's sides through it.
+Every non-empty side of a node (`sideOf`), as a `NodeTrivia`; `undefined` when it has none. With `sides`, only those are asked for. A detached crossing carries these as data, and the tools read a node's sides through it.
 
 ### `packages/common/src/node-data.ts::tableAt`
 
@@ -1087,15 +1087,15 @@ The sides a node holds itself: a placed arena leaf's from its site's rows, refus
 
 ### `packages/common/src/node-data.ts::presentSides`
 
-The sides of a node that something answers for, an empty one among them, so a copy can keep a cleared side clear: a parsed node's from its tree, any other's as `writtenSides` gives them. With `sides`, only those are asked for. A node with no tree hands back the object it holds.
+The sides a node made from this one is given: a parsed node's or a built record's non-empty ones (`sidesOf`), of `sides` when given, and any other node's as the object it holds, an empty side among them.
 
 ### `packages/common/src/node-data.ts::hasWidth`
 
-Whether a node covers any byte of its source, judged by its coordinate; a node with none counts as covering some. A parsed node with such a child has no inner side.
+Whether a node covers any byte of its source, judged by its coordinate; a node with none counts as covering some. A parsed node with such a child has no inner side but for an `ERROR`.
 
 ### `packages/common/src/node-data.ts::sideEntries`
 
-One side of a node and the tree whose trivia table holds it, decided per side, the one source `sideOf` and the `$trivia` reader share. A placed arena leaf's is its site's row (`Arena::leafSide`), refused first once its holder is released or its chunk freed (`refuseReleasedLeaf`). Any other node's is its live table at its own index (a parsed node's, or a built record's), else the side the node holds as its own data (no tree). A side neither answers for is empty. Presence is decided before that (`presentSide`), so a copy can tell an empty side from one nothing was said about.
+One side of a node and the tree whose trivia table holds it, decided per side, the one source `sideOf` and the `$trivia` reader share. A placed arena leaf's is its site's row (`Arena::leafSide`), refused first once its holder is released or its chunk freed (`refuseReleasedLeaf`). Any other node's is its live table at its own index (a parsed node's, or a built record's), else the side the node holds as its own data (no tree). A side neither answers for is empty.
 
 ### `packages/common/src/node-data.ts::setUnitSides`
 
@@ -1230,7 +1230,15 @@ The layout codes a record header holds above its flags, as the addon's `LAYOUT_*
 
 ### `packages/common/src/record-cell.ts::headerGapKinds`
 
-The gap kind ids a record header keeps at the head of a side, read from its layout codes (`HeaderLayoutFormat`) up to the first empty one. The leading side holds up to three codes and the trailing side one; an inner side holds none. A code that names no gap of the grammar is refused, as native's `HeaderLayout::of` refuses it. A side's entries are these gap kinds, then its row's entries, as native's `TriviaStore::kept_side` reads them.
+The gap kind ids a record header keeps as the whole of a side, read from its layout codes (`HeaderLayoutFormat`) up to the first empty one. The leading side holds up to three codes and the trailing side one; an inner side holds none. A code that names no gap of the grammar is refused, as native's `HeaderLayout::of` refuses it. A side with a row is that row alone, so these are asked for only where the side has none, as native's `TriviaStore::kept_side` does.
+
+### `packages/common/src/record-cell.ts::headerGapCodes`
+
+The header bits that keep a side whole, given each entry's gap kind, `undefined` for an entry that is no gap: the inverse of `headerGapKinds`. `undefined` for a side the header cannot keep whole: an empty one, one with an entry that is no gap the grammar has a code for, or one with more entries than the side has codes. An inner side has no codes. Such a side is a row, and native's `TriviaStore` makes the same choice (`uncoded_row`).
+
+### `packages/common/src/record-cell.ts::headerSideBits`
+
+The bits of a record header that hold a side's layout codes, none for an inner side. The arena clears them where it writes the side anew, and copies them where a record takes the side of another.
 
 ### `packages/common/src/record-cell.ts::SideRows`
 
@@ -1353,7 +1361,7 @@ Closes the commits opened above a build's mark, then the mark itself, keeping ev
 
 The node of the compound record its builder just wrote: a view of the record, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
 
-It first gives the record the comments and layout it holds, in one side record of rows. A copy takes those of the record it came from: the layout codes in the header, the rows of its own sides, and the rows beside the units and leaves in its slots. A row at a slot the copy left alone stays where it is. At a list slot it changed, each unit's row moves with its unit (`alignedItems`, on the cells of the two lists), and a row beside a unit that is gone is left out. A leaf brings its own (below), so its row is not moved. The copy of a read's record says so for each of its own sides that is empty: the render would otherwise look for that side in the read, where a later write could have put a comment.
+It first gives the record the comments and layout it holds, in one side record of rows. A copy takes those of the record it came from: the layout codes in the header, the rows of its own sides, and the rows beside the units and leaves in its slots. A row at a slot the copy left alone stays where it is. At a list slot it changed, each unit's row moves with its unit (`alignedItems`, on the cells of the two lists), and a row beside a unit that is gone is left out. A leaf brings its own (below), so its row is not moved.
 
 Then each side of a leaf the record was given (`placedSides`, from `leafTextRef` and `placeLeafSides`) is written at that leaf's site. Each row and each cell taken is held once more, since the record or leaf it came from keeps its own. A refused hold gives back the holds taken before it. Writing them here, after every slot and the list settings are stored, keeps a settings write from replacing the side word the rows hang from.
 
@@ -1617,7 +1625,7 @@ The address of the own side record of the read that left a record, read from the
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 
-One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left (`readOf`) for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
+One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left (`readOf`) for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the row its side record of rows holds for the side, else, for a side of its own, the gap kinds its header keeps. A site has no inner side.
 
 ### `packages/common/src/built-arena.ts::Arena::readUnitSides`
 
@@ -1639,7 +1647,7 @@ A parsed node's side is a range of its source that the side's entries replace. T
 
 An entry is kept as a cell, the same way a cell slot keeps a value: a layout member as its unit, a record (built or a read's) as itself, and a kind with text as a leaf entry. A record takes the count its handle holds, else one more (`adopt`). A text entry holds its string chunk once more. A node a read left, named by its own record, is kept as that record with no count. Any other entry, or a node named by a site, is refused before anything is written.
 
-The gap members at the head of a leading or trailing side, up to the number of codes the header keeps for it, go into the header's layout codes. The rest is the side's row, and there is no row when the codes hold the whole side. An inner side keeps no codes. The row is written over the old one when one count holds the old run and the new one is no longer; otherwise it is placed anew and the old one released. The record's side record of rows is written in place when only this record holds it and its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back.
+A leading or trailing side of gap members alone, no more than the header keeps codes for, goes into the header's layout codes and has no row. Any other side, an inner or an empty one among them, is a row that holds the whole side, and the header keeps no codes for it. The row is written over the old one when one count holds the old run and the new one is no longer; otherwise it is placed anew and the old one released. The record's side record of rows is written in place when only this record holds it and its fields stay the same. Otherwise it is written anew over the side record it names, and the old one is given back.
 
 The native kept core applies the same rules to the records it writes itself and to the sides a parse places. The shared fixture `rust/crates/sittir-core/src/arena/side-writes.json` pins both implementations to the same words.
 
@@ -1781,7 +1789,7 @@ Runs `place`, and while it runs, `leafTextRef` keeps what it read of the last ho
 
 Names a read's node placed in a built record by a `TextRef`, the one its holder's cell names: the leaf at the node's site, or, for a record named with no site at a kind not its own, the record's own node at the site its side record gives it (`#ownSite`). Placed at a kind other than that `TextRef`'s, the node gets a `TextRef` of the placed kind over the same slice: the cell's words with the head's kind replaced (`#retypedTextRef`), written beside the builders' `TextRef`s. That `TextRef` chunk takes one count of the read's source string chunk the first time it names an entry there (`#countEntry`), as native's `write_text_ref` does and native's chunk free gives back (`named_strings`), so the source outlives the read. It takes one count of the `TextRef` chunk for the built cell, as any built cell naming a `TextRef` does, and nothing keeps the read's holder record. It refuses an item a node's name cannot give (`leafItemPastNames`; `storeList` refuses one before it writes the list), a record named with no site whose side record names no own node, and a site whose cell names no text.
 
-The node's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did, the record's own sides for its own node, is kept on the draft for the site in the built record as the cells the read holds it in, and `view` holds each once more and writes them there. Those cells are the gap kinds the record's header keeps for its own node's side, as units, then the row's cells as they are. For a side the read's list of replaced ranges holds, its row is used in place of the record's. The read and its list are looked up once per leaf. Inside `placingLeaves` they are looked up once per run of a holder's leaves, until a write or a release drops them. A read's comment is its own record, so the site holds that record once more, as native's copy does; nothing is decoded or written anew. A write on the placed leaf goes to that site from then on, and a write on the read's node stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address (a built leaf has no `$query`) and coordinate span are a built leaf's. A record's own node placed into a copy of that same record brings no sides to its site: the copy has them as the record's own. Where a new list holds the own node of the list it replaces, the comments stay at the leaf, and the list takes none (`inPlaceOf`). Native's record writer does the same (`arena::write::coordinate_cell`, `read_text_ref`, `TriviaStore::kept_sides`, `TriviaStore::write_kept_sides_in`).
+The node's sides are occurrence facts of its site, as a unit's are, so they move as a unit's do: each side of it that holds an entry, whether the read gave it or a write did, the record's own sides for its own node, is kept on the draft for the site in the built record as the cells the read holds it in, and `view` holds each once more and writes them there. Those cells are the row's as they are, or, for a side of the record's own node that its header keeps, the gap kinds as units. For a side the read's list of replaced ranges holds, its row is used in place of the record's. The read and its list are looked up once per leaf. Inside `placingLeaves` they are looked up once per run of a holder's leaves, until a write or a release drops them. A read's comment is its own record, so the site holds that record once more, as native's copy does; nothing is decoded or written anew. A write on the placed leaf goes to that site from then on, and a write on the read's node stays the read's; object storage, which holds the read's node itself, shares it both ways. The placed leaf is a built leaf: it has no read coordinate, so its NodeId, `$equals` against the read's node, query address (a built leaf has no `$query`) and coordinate span are a built leaf's. A record's own node placed into a copy of that same record brings no sides to its site: the copy has them as the record's own. Where a new list holds the own node of the list it replaces, the comments stay at the leaf, and the list takes none (`inPlaceOf`). Native's record writer does the same (`arena::write::coordinate_cell`, `read_text_ref`, `TriviaStore::kept_sides`, `TriviaStore::write_kept_sides_in`).
 
 ### `packages/common/src/built-arena.ts::placedCoordinateOf`
 

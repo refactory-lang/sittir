@@ -25,11 +25,11 @@ pub const RELEASED: u32 = 1 << 31;
 
 /// The layout a record's header word holds above its flags, each value a
 /// `LayoutKinds::code`: up to three for its leading side, then one for its
-/// trailing side. A built record's are the gap members at the head of each
-/// side a write gave it, read before what the store's row holds for the
-/// side (`TriviaStore`); a read's record's is the blank-line kind its parse
-/// set the item after it apart with, as its trailing side's whole
-/// (`Hydration::set_apart`).
+/// trailing side. A side's codes are the whole of it, a side of gap members
+/// alone that fits, and stand only where the store holds no row for the
+/// side (`TriviaStore`). A read's record's trailing code is the blank-line
+/// kind its parse set the item after it apart with
+/// (`Hydration::set_apart`), until the side takes a comment and is a row.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct HeaderLayout {
     pub leading: [LayoutKinds; LEADING_CODES],

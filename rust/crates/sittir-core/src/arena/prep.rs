@@ -11,7 +11,7 @@ use std::marker::PhantomData;
 
 use super::view::ParsedRow;
 use super::{checked_record, place_of, Address, PrepPlace, ArenaRead, ArenaError, Cell, HydrateNode, Prepared, RecordCtx, RecordView};
-use crate::layout::{merge_source_sides, slots_or_source, SlotLayout, UnitSides};
+use crate::layout::{SlotLayout, UnitSides};
 use crate::options::{ArmSite, Edges, Side};
 use crate::delimiters::{DelimiterSlot, DelimiterToken, SetFacet, TokenFacts};
 use super::HasRecord;
@@ -360,30 +360,27 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
 
     /// The layouts its list slots store (`NodeLayout::slots`): a parsed
     /// node's row's, a built node's side record's, `keys` naming each slot by
-    /// its word; else, when it stores none, the node it was rebuilt from's.
+    /// its word.
     fn stored_slots(&self, prep: &RecordPrep<'_, T>) -> Result<Vec<SlotLayout>, ArenaError> {
         if self.enveloped() {
             return Ok(Vec::new());
         }
-        let own = if let Some(at) = self.at(prep)? {
-            prep.sources.slot_layouts(at)
-        } else {
-            let side = self.key.side(prep)?;
-            side.slots
-                .iter()
-                .filter(|slot| slot.before.is_some() || slot.after.is_some() || slot.separator.is_some())
-                .map(|slot| {
-                    let (key, _) = (self.keys)(slot.word, 0).ok_or(malformed("slot word", slot.word))?;
-                    Ok(SlotLayout { slot: key.to_owned(), before: slot.before, after: slot.after, separator: slot.separator })
-                })
-                .collect::<Result<_, ArenaError>>()?
-        };
-        Ok(slots_or_source(own, self.rebuilt_from(prep)?.as_ref().map(NodeIdOrOwnedCoordinate::at), prep.sources))
+        if let Some(at) = self.at(prep)? {
+            return Ok(prep.sources.slot_layouts(at));
+        }
+        let side = self.key.side(prep)?;
+        side.slots
+            .iter()
+            .filter(|slot| slot.before.is_some() || slot.after.is_some() || slot.separator.is_some())
+            .map(|slot| {
+                let (key, _) = (self.keys)(slot.word, 0).ok_or(malformed("slot word", slot.word))?;
+                Ok(SlotLayout { slot: key.to_owned(), before: slot.before, after: slot.after, separator: slot.separator })
+            })
+            .collect()
     }
 
     /// Its own sides and its units' sides as a read or a write left them:
-    /// a parsed node's from its tree, a built node's from the store. Each
-    /// side it holds none of is the one of the node it was rebuilt from.
+    /// a parsed node's from its tree, a built node's from the store.
     fn own_sides(&self, prep: &RecordPrep<'_, T>) -> Result<OwnSides<T>, ArenaError> {
         if self.enveloped() {
             return Ok((None, Vec::new()));
@@ -400,15 +397,13 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
                 })
                 .collect()
         };
-        let (mut trivia, units) = match (self.at(prep)?, self.key.place) {
+        Ok(match (self.at(prep)?, self.key.place) {
             (Some(at), PrepPlace::Stored(Place::Node(id))) if id.site().is_none() => (source_sides(prep, at), units(id)?),
             (Some(at), _) => (source_sides(prep, at), Vec::new()),
             (None, PrepPlace::Stored(place @ Place::Node(id))) if id.site().is_none() => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, units(id)?),
             (None, PrepPlace::Stored(place @ (Place::Node(_) | Place::RootLeaf))) => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, Vec::new()),
             _ => return Err(malformed("record place", 0)),
-        };
-        merge_source_sides(&mut trivia, side.sides.map(super::Sides::at).as_ref().map(NodeIdOrOwnedCoordinate::at), prep.sources);
-        Ok((trivia, units))
+        })
     }
 
     /// The span a snapshot node lies at (`NodeLayout::span`).

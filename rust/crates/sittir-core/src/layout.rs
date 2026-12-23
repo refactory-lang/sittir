@@ -37,10 +37,10 @@ pub struct NodeLayout<T> {
     /// resolves them to its edges while its end items are still the
     /// snapshot's. Every other node stamps none.
     pub flanks: crate::layout_kinds::Flanks,
-    /// The node a built node was rebuilt from (`$_layout.sides`): each side
-    /// the built node does not hold is that node's, as its tree's trivia table
-    /// gives it, filled in at prepare. It names the built node's frame as
-    /// `at` names a read node's.
+    /// The node a built node was rebuilt from (`$_layout.sides`). It names the
+    /// built node's frame as `at` names a read node's, and a list takes its
+    /// trailing delimiter from it (`prepare::source_trailing_delimiter`). The
+    /// built node's sides and slot layouts are the ones it holds itself.
     pub sides: Option<NodeCoordinate>,
     /// The edges whose neighbour a built holder changed (`$_layout.changed`):
     /// at prepare the node's sides there drop their layout runs and balance
@@ -55,8 +55,8 @@ pub struct NodeLayout<T> {
     pub units: Vec<UnitSides<T>>,
     /// The layout of each of the node's list slots whose separator gaps the
     /// source spells apart from the options (`$_layout.slots`,
-    /// `SlotLayout`). A read writes it; a rebuilt node takes the slots of the
-    /// node it was rebuilt from (`sides`) at prepare.
+    /// `SlotLayout`). A read writes it; a rebuilt node's are the ones
+    /// JavaScript carries from the node it was rebuilt from.
     pub slots: Vec<SlotLayout>,
     /// The byte span in its tree's source of each of a token interior's
     /// captures, one per capture field at the index the derive stamps it
@@ -597,32 +597,8 @@ pub fn render_framed<F: Framing + ?Sized>(
     Ok(())
 }
 
-/// Gives `own` each side it holds none of from the sides `from`'s tree gives
-/// it, `from` being the node a built node was rebuilt from
-/// (`NodeLayout::sides`).
-pub fn merge_source_sides<T: 'static>(own: &mut Option<NodeTrivia<T>>, from: Option<crate::slot::NodeIdOrCoordinate<'_>>, sources: &dyn crate::render::SourceTable) {
-    let Some(source) = from.and_then(|coord| sources.sides(coord)) else { return };
-    let Ok(source) = source.into_any().downcast::<NodeTrivia<T>>() else { return };
-    let own = own.get_or_insert_with(Default::default);
-    own.leading = own.leading.take().or(source.leading);
-    own.trailing = own.trailing.take().or(source.trailing);
-    own.inner = own.inner.take().or(source.inner);
-}
-
-/// A node's list slot layouts: the ones it stores, else, when it stores
-/// none, those of the node `from` it was rebuilt from.
-#[must_use]
-pub fn slots_or_source(own: Vec<SlotLayout>, from: Option<crate::slot::NodeIdOrCoordinate<'_>>, sources: &dyn crate::render::SourceTable) -> Vec<SlotLayout> {
-    match from {
-        Some(coord) if own.is_empty() => sources.slot_layouts(coord),
-        _ => own,
-    }
-}
-
 impl<T: Prepare + TriviaSeam + 'static> Prepare for NodeLayout<T> {
     fn prepare(&mut self, ctx: &RenderContext<'_>) -> Result<(), RenderError> {
-        merge_source_sides(&mut self.trivia, self.sides.as_ref().map(Into::into), ctx.sources);
-        self.slots = slots_or_source(std::mem::take(&mut self.slots), self.sides.as_ref().map(Into::into), ctx.sources);
         let changed = std::mem::take(&mut self.changed);
         if let Some(trivia) = self.trivia.as_mut() {
             trivia.trim_changed(changed);

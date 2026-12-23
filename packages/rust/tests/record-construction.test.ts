@@ -278,13 +278,13 @@ describe('record construction', () => {
 		}
 	});
 
-	it("asks whether a read made a setter's node 4 times: to copy its syntax, to copy its comments, and to mark what the setter makes with the node it came from", () => {
+	it("asks whether a read made a setter's node 3 times: to copy its syntax, and to mark what the setter makes with the node it came from", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(4);
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(3);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();

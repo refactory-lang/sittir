@@ -382,9 +382,8 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
 
 /// A built node rebuilt from a parsed one renders from its record as it does
 /// natively: the sides written on it and on its unit child from the store,
-/// each side it holds none of from the node it was rebuilt from, and its list
-/// slot's layout from its side record or, when it stores none, from the
-/// options.
+/// and its list slot's layout from its side record or, when it stores none,
+/// from the options.
 #[test]
 fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_natively() {
     use sittir_rust::render::AnyNode;
@@ -392,7 +391,7 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
     let written = |layout: &mut NodeLayout<_>| layout.trivia = Some(sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// node")), ..Default::default() });
     let cases: [(&str, Edit, &str); 3] = [
         ("binary_expression:0", |layout, _| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
-        ("closure_parameters:0", |layout, _| assert!(layout.slots.is_empty(), "a read stores no slot layout: prepare takes its tree's"), "|p: A, q: B|"),
+        ("closure_parameters:0", |layout, _| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "|p: A, q: B|"),
         (
             "closure_parameters:0",
             |layout, tree| {

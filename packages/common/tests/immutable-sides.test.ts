@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Engine } from '@sittir/types';
 import csharp from '../../csharp/src/index.ts';
+import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import { withDraft } from '../src/with-draft.ts';
@@ -164,6 +165,33 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 			letOf('/* 1 */ [1, 2] /* 7 */').$with.value(whole);
 			expect([String(given), String(whole)]).toEqual(['9', '[9]']);
 		});
+	});
+});
+
+describe.each(['object', 'arena'] as const)('what a parse could not read between two words of a node in %s storage', (nodeStorage) => {
+	const nodeOf = (engine: any, source: string, kind: number): any => engine.parse(source).$query().$descendants.ofType(kind).at(0);
+	const unread = (node: any): string[] => node.$trivia.inner().filter((entry: unknown) => typeof entry === 'object').map(String);
+
+	it.each([
+		['a setter', (node: any, value: any) => node.$with.expression(value)],
+		['a draft', (node: any, value: any) => withDraft(node, (draft: any) => (draft.expression = value))]
+	] as const)('stays in the node through %s, and through a second one', async (_, edit) => {
+		using engine: any = await csharp.createEngine({ nodeStorage });
+		const once = edit(nodeOf(engine, 'class A { IEnumerable<int> M() { yield $$$ return x; } }', csharp.kinds.YieldStatement), engine.build.identifier('y'));
+		const twice = edit(once, engine.build.identifier('z'));
+		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['yield $$$ return y ;', ['$$$']], ['yield $$$ return z ;', ['$$$']]]);
+	});
+
+	it('goes inside the brackets of a list set with items', async () => {
+		using engine: any = await go.createEngine({ nodeStorage });
+		const node = nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement);
+		expect(String(node.$with.elements(...node.elements()))).toBe('select { $$$ case <-c: }');
+	});
+
+	it('is not left beside the first child of a node that had none', async () => {
+		using engine: any = await rust.createEngine({ nodeStorage });
+		const node = nodeOf(engine, 'fn f() { $$$ }', rust.kinds.Block);
+		expect(() => node.$with.trailingExpression(engine.build.identifier('g'))).toThrow('trivia: block holds inner comments; move them to leading/trailing on the new child');
 	});
 });
 

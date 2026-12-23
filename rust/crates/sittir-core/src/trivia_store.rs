@@ -345,8 +345,8 @@ pub struct TriviaStore<T> {
     #[cfg(feature = "arena")]
     shape: crate::arena::ShapeOf,
     /// The grammar's whitespace table, by which a built record's header
-    /// keeps the gap members at the head of its sides as layout codes
-    /// (`HeaderLayout`); none for a store that keeps every side in its rows.
+    /// keeps a side of gap members alone as layout codes (`HeaderLayout`);
+    /// none for a store that keeps every side in its rows.
     #[cfg(feature = "arena")]
     whitespace: Option<&'static crate::render::WhitespaceTable>,
     /// The buffers JavaScript reads the built arena's chunks through, which
@@ -666,9 +666,8 @@ impl<T: Clone> TriviaStore<T> {
             Some([word, item]) => crate::arena::RowFields::of_record_at_site(arena, holder, word, item)?,
             None => crate::arena::RowFields::of_record(arena, holder)?,
         };
-        let mut header = self.header_of(place, header)?;
-        let overlaid = Self::read_overlay(holder, &mut header, rows.as_ref(), list, arena)?;
-        Ok((header, overlaid.or(rows)))
+        let overlaid = Self::read_overlay(holder, rows.as_ref(), list, arena)?;
+        Ok((self.header_of(place, header)?, overlaid.or(rows)))
     }
 
     /// The entries of `list`, a read's list of replaced ranges, that name a
@@ -686,11 +685,11 @@ impl<T: Clone> TriviaStore<T> {
     /// The rows of the record at `holder` as its sides read, `list` its
     /// read's list of replaced ranges (`list_of`), when the list holds an
     /// entry for one of its sides (`replaced_of`): `rows` with each such
-    /// entry's row in place of the row its parse placed, and `header` left
-    /// with no layout codes for those sides of its own node; `None`, with
-    /// `header` untouched, when it holds none, so `rows` read as they are.
+    /// entry's row in place of the row its parse placed, read before the
+    /// codes its header holds for the side (`kept_side`); `None` when it
+    /// holds none, so `rows` read as they are.
     #[cfg(feature = "arena")]
-    fn read_overlay(holder: Address, header: &mut Option<Header>, rows: Option<&crate::arena::RowFields>, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<Option<crate::arena::RowFields>, ArenaError> {
+    fn read_overlay(holder: Address, rows: Option<&crate::arena::RowFields>, list: crate::arena::CellWord, arena: &dyn ArenaRead) -> Result<Option<crate::arena::RowFields>, ArenaError> {
         let entries = Self::replaced_of(holder, list, arena)?;
         if entries.is_empty() {
             return Ok(None);
@@ -698,9 +697,6 @@ impl<T: Clone> TriviaStore<T> {
         let mut rows = rows.cloned().unwrap_or_default();
         for entry in entries {
             Self::set_row_of(&mut rows, entry.node, entry.side, Some(entry.row));
-            if let (None, Some((layout, _))) = (entry.node.site(), header.as_mut()) {
-                layout.side_mut(entry.side).fill(crate::layout_kinds::LayoutKinds::NONE);
-            }
         }
         Ok(Some(rows))
     }
@@ -791,9 +787,9 @@ impl<T: Clone> TriviaStore<T> {
     where
         T: crate::trivia::FromTriviaText,
     {
-        let mut header = self.header_of(place, header)?;
+        let header = self.header_of(place, header)?;
         let Place::Node(name) = place else { return self.sides_with(place, header, Some(rows), arena) };
-        let overlaid = Self::read_overlay(Address(name.address()), &mut header, Some(rows), list, arena)?;
+        let overlaid = Self::read_overlay(Address(name.address()), Some(rows), list, arena)?;
         self.sides_with(place, header, Some(overlaid.as_ref().unwrap_or(rows)), arena)
     }
 
@@ -872,7 +868,7 @@ impl<T: Clone> TriviaStore<T> {
         T: crate::trivia::FromTriviaText,
     {
         let mut units: Vec<(u32, crate::types::ItemIndex, crate::trivia::NodeTrivia<T>)> = Vec::new();
-        let overlaid = Self::read_overlay(holder, &mut None, Some(rows), list, arena)?;
+        let overlaid = Self::read_overlay(holder, Some(rows), list, arena)?;
         let rows = overlaid.as_ref().unwrap_or(rows);
         for (key, cell) in self.unit_sites(rows, holder, arena)? {
             let (word, item, side) = crate::arena::RowFields::site_of(key);
@@ -913,7 +909,7 @@ impl<T: Clone> TriviaStore<T> {
     /// before any write. Then, holder by holder, each side's run is placed
     /// and one side record of rows is written over the holder's own side
     /// record (`RowFields::write_over`). A side is kept as a write keeps
-    /// one (`header_split`) but not marked as one (`written`), holding a
+    /// one (`uncoded_row`) but not marked as one (`written`), holding a
     /// count of each record it names beside its holder's run's.
     ///
     /// # Errors
@@ -938,7 +934,7 @@ impl<T: Clone> TriviaStore<T> {
             let mut rows = Vec::with_capacity(group.len());
             for &(name, side, ref kept) in group {
                 Self::hold_kept_in(writer.chunks_mut(), kept)?;
-                rows.push((name, side, self.header_split(writer.chunks_mut(), Place::Node(name), side, kept)?));
+                rows.push((name, side, self.uncoded_row(writer.chunks_mut(), Place::Node(name), side, kept)?));
             }
             Self::set_rows(writer, Address(group[0].0.address()), rows)?;
         }
@@ -965,9 +961,9 @@ impl<T: Clone> TriviaStore<T> {
     /// The sides `sides` of the built record at `holder`, its own and those
     /// of the units and leaves at its sites, hold their entries, each
     /// already kept as this store keeps them: for the record, whose words
-    /// `chunks` hold, the gap members at a side's head that its header
-    /// keeps for the side as its codes (`header_split`), and the rest as
-    /// its rows, written once (`set_rows`). A side of a read's node is
+    /// `chunks` hold, a side of gap members alone as its header's codes
+    /// where they fit, and any other side whole as its row (`uncoded_row`),
+    /// the rows written once (`set_rows`). A side of a read's node is
     /// marked as one a write gave (`written`). What a side's row held is
     /// released.
     ///
@@ -995,7 +991,7 @@ impl<T: Clone> TriviaStore<T> {
                 Place::Node(name) if name.address() == holder.0 => name,
                 _ => return Err(ArenaError::Unwritable("a side of a node neither the record written nor at one of its sites")),
             };
-            rows.push((name, side, self.header_split(chunks, place, side, kept)?));
+            rows.push((name, side, self.uncoded_row(chunks, place, side, kept)?));
         }
         Self::set_rows(&mut crate::arena::ParsedWriter::new(chunks), holder, rows)
     }
@@ -1074,34 +1070,31 @@ impl<T: Clone> TriviaStore<T> {
         crate::arena::RowFields::row_cells(arena, cell)?.map(|cell| CompactEntry::of_cell(cell, arena)).collect()
     }
 
-    /// `kept`, the entries `side` of the node at `place` is written with,
-    /// split for a record, built or a read's, whose words `chunks` hold: the
-    /// gap members at the side's head, as many as its header keeps for the
-    /// side (`HeaderLayout::side`), set as the header's codes for the side,
-    /// and the rest, the side's row, which is none when the codes hold the
-    /// whole side. A store with no whitespace table and an address that
-    /// holds no words keep the whole side as its row.
+    /// `kept`, the entries `side` of the node at `place` is written with, as
+    /// the row it is kept in, or none where the header of a record, built or
+    /// a read's, whose words `chunks` hold, keeps the whole side as its
+    /// codes for it (`HeaderLayout::side`): a side of gap members alone, no
+    /// more than there are codes. Any other side is a row, whole, and has no
+    /// codes; a side with no entry is an empty row. A store with no
+    /// whitespace table and an address that holds no words keep every side
+    /// as its row.
     #[cfg(feature = "arena")]
-    fn header_split<'k>(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: &'k [CompactEntry]) -> Result<Option<&'k [CompactEntry]>, ArenaError> {
+    fn uncoded_row<'k>(&self, chunks: &mut crate::arena::ArenaChunks, place: Place, side: TriviaSide, kept: &'k [CompactEntry]) -> Result<Option<&'k [CompactEntry]>, ArenaError> {
         let (Some(at), Some(table)) = (place.as_record(), self.whitespace) else { return Ok(Some(kept)) };
         let Ok(header) = chunks.words_mut(at, 1) else { return Ok(Some(kept)) };
-        let gaps = crate::arena::rewrite_layout(header, |layout| {
+        let gap = |entry: &CompactEntry| match *entry {
+            CompactEntry::Layout { kind } => table.gap_of(kind),
+            _ => None,
+        };
+        let coded = crate::arena::rewrite_layout(header, |layout| {
             let codes = layout.side_mut(side);
-            let gaps: Vec<crate::layout_kinds::LayoutKinds> = kept
-                .iter()
-                .map_while(|entry| match *entry {
-                    CompactEntry::Layout { kind } => table.gap_of(kind),
-                    _ => None,
-                })
-                .take(codes.len())
-                .collect();
+            let coded = !kept.is_empty() && kept.len() <= codes.len() && kept.iter().all(|entry| gap(entry).is_some());
             for (n, code) in codes.iter_mut().enumerate() {
-                *code = gaps.get(n).copied().unwrap_or(crate::layout_kinds::LayoutKinds::NONE);
+                *code = kept.get(n).filter(|_| coded).and_then(gap).unwrap_or(crate::layout_kinds::LayoutKinds::NONE);
             }
-            gaps
+            coded
         })?;
-        let row = &kept[gaps.len()..];
-        Ok((gaps.is_empty() || !row.is_empty()).then_some(row))
+        Ok((!coded).then_some(kept))
     }
 
     /// The header `word` of the record `place` names, with the word it was
@@ -1116,22 +1109,21 @@ impl<T: Clone> TriviaStore<T> {
 
     /// The entries `side` of the node at `place` holds as this store keeps
     /// them, `header` its record's (`header_of`) and `rows` the rows it is
-    /// kept in (`header_and_rows`), read under `arena`: for a record, built or a read's,
-    /// the gap members its header keeps for the side (`header_split`), then
-    /// its row; `None` when it holds neither.
+    /// kept in (`header_and_rows`), read under `arena`: its row, or, for a
+    /// record with no row for the side, built or a read's, the gap members
+    /// its header's codes name (`uncoded_row`); `None` when it holds
+    /// neither.
     #[cfg(feature = "arena")]
     fn kept_side(&self, place: Place, side: TriviaSide, header: Option<&Header>, rows: Option<&crate::arena::RowFields>, arena: &dyn ArenaRead) -> Result<Option<Vec<CompactEntry>>, ArenaError> {
         let row = self.row(place, side, rows, arena)?;
-        let (Some((layout, word)), Some(table)) = (header, self.whitespace) else { return Ok(row) };
-        let codes = layout.side(side);
-        if codes.first().is_none_or(|gap| gap.is_empty()) {
-            return Ok(row);
-        }
-        let gaps = codes
+        let (None, Some((layout, word)), Some(table)) = (&row, header, self.whitespace) else { return Ok(row) };
+        let gaps: Vec<CompactEntry> = layout
+            .side(side)
             .iter()
             .take_while(|gap| !gap.is_empty())
-            .map(|&gap| table.gap_kind(gap).map(|kind| CompactEntry::Layout { kind }).ok_or(ArenaError::Malformed { what: "header layout code naming no gap kind of the grammar", word: *word }));
-        Ok(Some(gaps.chain(row.unwrap_or_default().into_iter().map(Ok)).collect::<Result<_, _>>()?))
+            .map(|&gap| table.gap_kind(gap).map(|kind| CompactEntry::Layout { kind }).ok_or(ArenaError::Malformed { what: "header layout code naming no gap kind of the grammar", word: *word }))
+            .collect::<Result<_, _>>()?;
+        Ok((!gaps.is_empty()).then_some(gaps))
     }
 
     /// Adopts each built record `entries` name (`ArenaChunks::adopt`): the
@@ -1608,22 +1600,26 @@ mod tests {
 
     #[cfg(feature = "arena")]
     #[test]
-    fn a_built_record_s_header_keeps_the_gap_members_at_the_head_of_its_sides() {
+    fn a_built_record_s_header_keeps_a_side_of_gap_members_whole_and_its_row_any_other() {
         let store = TriviaStore::<Probe>::new().with_whitespace(&PROBE_WHITESPACE);
         let (built, read) = records(&store);
         let place = Place::record(built);
         let row = |side| kept_row(&store, place, side);
-        let leading = [member(), member(), member(), member(), text("// x")];
+        let leading = [member(), text("// x")];
         write_held(&store, place, TriviaSide::Leading, &leading).expect("kept");
         write(&store, place, TriviaSide::Trailing, &[member()]).expect("kept");
-        assert!(matches!(row(TriviaSide::Leading).as_deref(), Some([CompactEntry::Layout { kind: NEWLINE }, CompactEntry::Text { .. }])), "three members in the header, the rest in the row: {:?}", row(TriviaSide::Leading));
+        assert!(matches!(row(TriviaSide::Leading).as_deref(), Some([CompactEntry::Layout { kind: NEWLINE }, CompactEntry::Text { .. }])), "a side with a comment is a row, its members with it: {:?}", row(TriviaSide::Leading));
         assert_eq!(row(TriviaSide::Trailing), None, "a side the header holds whole keeps no row");
         assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(leading.to_vec()));
         assert_eq!(read_side(&store, place, TriviaSide::Trailing), Some(vec![member()]));
         write_held(&store, place, TriviaSide::Trailing, &[]).expect("kept");
         assert_eq!(read_side(&store, place, TriviaSide::Trailing), Some(Vec::new()), "a side replaced with nothing is written, and its codes cleared");
         write_held(&store, place, TriviaSide::Leading, &[text("// y")]).expect("kept");
-        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![text("// y")]), "a write replaces the side's codes with its row");
+        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![text("// y")]), "a write replaces the side whole");
+        write_held(&store, place, TriviaSide::Leading, &[member(), member(), member()]).expect("kept");
+        assert_eq!((row(TriviaSide::Leading), read_side(&store, place, TriviaSide::Leading)), (None, Some(vec![member(), member(), member()])), "as many members as there are codes are codes, and the row before them is gone");
+        write_held(&store, place, TriviaSide::Leading, &[member(), member(), member(), member()]).expect("kept");
+        assert_eq!((row(TriviaSide::Leading).map(|row| row.len()), read_side(&store, place, TriviaSide::Leading)), (Some(4), Some(vec![member(), member(), member(), member()])), "one more is a row, whole, and the codes before it are gone");
         let header = |at| crate::arena::ArenaRead::word(&*store.built(), at).expect("a header");
         let stamp = header(read);
         assert_eq!(write_held(&store, Place::record(read), TriviaSide::Trailing, &[member()]), Err(ArenaError::Unwritable(READ_SIDE)), "its read's list holds a written side of a read's record");

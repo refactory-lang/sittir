@@ -159,7 +159,7 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 	carryPlace(node, result);
 	if (from === undefined) carryStoredSides(node, result, facts);
 	const inner = sideOf(result, 'inner');
-	if (inner.length > 0 && !isEmptyNode(result)) {
+	if (inner.length > 0 && !isEmptyNode(result) && isEmptyNode(node)) {
 		if (inner.some((entry) => typeof entry !== 'number')) {
 			const kind = facts?.kindName(node.$type) ?? String(node.$type);
 			throw new Error(`trivia: ${kind} holds inner comments; move them to leading/trailing on the new child`);
@@ -190,7 +190,8 @@ function carryStoredSides(node: AnyUntypedNode, result: object, facts: TriviaFac
 		carryLeafSides(from, to, key);
 		if (facts !== undefined) carryRebuiltSlot(held, to[key], facts);
 	}
-	const trivia = presentSides(node, filled && triviaOf(node)?.inner === undefined ? EDGE_SIDES : TRIVIA_SIDES);
+	const edges = filled && triviaOf(node)?.inner === undefined && !treeOf(node)?.errors?.length;
+	const trivia = presentSides(node, edges ? EDGE_SIDES : TRIVIA_SIDES);
 	if (trivia !== undefined) writeTrivia(result, trivia);
 	carryUnitSides(node, result, units);
 	const slots = lists ? slotsOf(node) : undefined;
