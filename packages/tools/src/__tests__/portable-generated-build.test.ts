@@ -1101,3 +1101,14 @@ describe('the generated portable build, by the engine that scopes it', () => {
 		);
 	});
 });
+
+describe.each(GRAMMARS)('the portable builds of %s, given a $value its path takes none of', (grammar) => {
+	it('refuse it in both builds', async () => {
+		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const structure = { $path: 'literal.string', $value: 'a' };
+		expect(() => runtime.build(structure)).toThrow('has no slot $value');
+		expect(() => (functionAt(generated, 'literal.string') as PathFunction)(structure)).toThrow('has no slot $value');
+	});
+});
