@@ -63,6 +63,8 @@ const STRINGS: Record<string, StringCase> = {
 	'a python string': { ...PYTHON, kind: 'String', slot: 'contents', literals: ['"""\na\n"""', '"a \\\nb"', '"""a\\\n\\x41"""', 'f"""a\n{x}\nb"""', 'f"""{x}\n{y}"""', 'f"""\n{x}\n"""', 'f"""a\n{{b}}\n"""'] },
 	'a python string, its content set again too': { ...PYTHON, kind: 'String', slot: 'contents', inside: ['elements'], literals: ['"a \\\nb"', '"""a\\\n\\x41"""', '"""\na\n"""', 'f"""a\n{{b}}\n"""'] },
 	'a python string, its escapes set again too': { ...PYTHON, kind: 'String', slot: 'contents', inside: ['elements', 'content'], literals: ['"a \\\nb"', '"a\\\n"', '"\\\n\\\n"'] },
+	'a python string with a format specifier': { ...PYTHON, kind: 'String', slot: 'contents', literals: ['f"""{x:\n}"""', 'f"""{x:a\nb}"""', 'f"""{x:a\n    b}"""', 'f"""{x:a\n{w}\n}"""'] },
+	'a python string, its format specifiers set again too': { ...PYTHON, kind: 'String', slot: 'contents', inside: ['formatSpecifier', 'elements'], literals: ['f"""{x:\n}"""', 'f"""{x:a\nb}"""', 'f"""{x:a\n{w}\n}"""'] },
 	'a typescript string in double quotes': { ...TYPESCRIPT, kind: 'StringDouble', slot: 'elements', literals: ['"a \\\nb"', '"a\\\n\\n"', '"a\\\n"'] },
 	'a typescript string, its escapes set again too': { ...TYPESCRIPT, kind: 'StringDouble', slot: 'elements', inside: ['content'], literals: ['"a \\\nb"', '"a\\\n"', '"\\\n\\\n"'] },
 	'a typescript string in single quotes': { ...TYPESCRIPT, kind: 'StringSingle', slot: 'elements', literals: ["'a \\\n\\\nb'"] },

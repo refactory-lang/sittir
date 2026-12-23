@@ -153,6 +153,20 @@ export const spells = (seat: PortableSeat, text: string): boolean => {
 	return regex.test(text);
 };
 
+export function admittedWord(text: string, words: Readonly<Record<string, string | number>>, site: string): string {
+	const reason = Object.hasOwn(words, text) ? words[text] : undefined;
+	if (typeof reason === 'string') throw new Error(`${site}: '${text}' ${reason}`);
+	return text;
+}
+
+export function admittedStructure<S extends { readonly $value?: unknown }>(structure: S, words: Readonly<Record<string, string | number>>, site: string): S {
+	if (typeof structure.$value === 'string') admittedWord(structure.$value, words, site);
+	return structure;
+}
+
+export const statesOnly = (structure: object, text: string): boolean =>
+	Object.entries(structure).every(([key, member]) => (key === '$value' ? member === text : key.startsWith('$') || member === undefined));
+
 export const leafSeatOf = (text: string, seats: readonly PortableSeat[]): PortableSeat | undefined =>
 	seats.find((seat) => seat.leaf !== undefined && spells(seat, text)) ?? seats.find((seat) => seat.leaf !== undefined);
 

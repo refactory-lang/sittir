@@ -1815,6 +1815,18 @@ The arms of one kind on one path that a node is read through, when some are pick
 
 The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
 
+### `packages/common/src/portable/facts.ts::admittedWord`
+
+The text a portable build may give a leaf builder at a slot that refuses some words, or an error naming the slot, the word and the reason, worded as the loose builder words it. The portable builds turn text into a leaf themselves, through the bare builder, which does not know the slot, so they ask here first. The words and reasons are the ones the loose builder's resolver is given, carried on the build table as `slotWords`, one list per slot through `wordSites`. A keyword the slot takes as its own kind is listed there with that kind id, and each build places the id instead of building a leaf, as the loose builder does with the text. A leaf already built is not asked, as the loose builder does not ask it.
+
+### `packages/common/src/portable/facts.ts::admittedStructure`
+
+`admittedWord` for a word stated as a structure: the structure's text is asked against the slot's refused words and the structure is returned, so the generated build asks inside the branch that places it. A branch asks only for the seat it places into, because one slot can have a seat that refuses a word beside one that takes it.
+
+### `packages/common/src/portable/facts.ts::statesOnly`
+
+Whether a structure states `text` as its `$value` and nothing else a build would route. A build takes a keyword's kind in place of a structure only then; a structure that holds more goes to its arm, which refuses what it cannot route.
+
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
