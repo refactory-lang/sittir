@@ -46,7 +46,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		expect(compoundStructureRow(node('for_in_clause') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'for_in_clause',
 			required: [['_target', 'target']],
-			single: [['_target', 'ForInClause.target']],
+			single: [
+				['_async', 'ForInClause.async'],
+				['_target', 'ForInClause.target'],
+				['_trailing_comma', 'ForInClause.trailingComma']
+			],
 			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
 				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
@@ -71,7 +75,10 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'integer_hex_plain',
 			config: ['radixPrefix', 'content'],
 			required: [['_content', 'content']],
-			single: [['_content', 'IntegerHexPlain.content']],
+			single: [
+				['_radix_prefix', 'IntegerHexPlain.radixPrefix'],
+				['_content', 'IntegerHexPlain.content']
+			],
 			texts: [['_radix_prefix', 'IntegerHexPlain.radixPrefix', ['0x', '0X']]],
 			options: ['radixPrefix']
 		});
