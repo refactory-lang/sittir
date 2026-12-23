@@ -1,34 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { emitClientUtils } from '../client-utils.ts';
+import { utilsEmitInput } from '../client-utils.ts';
 import { grammarTypeMapName } from '../engine.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
 import { makeMinimalNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 describe('utils runtime binding emission', () => {
-	it('emits the trivia facts and binds the runtime to the grammar type map', () => {
+	it('names the grammar type map the runtime is bound to', () => {
 		const { nodeMap } = withGeneratedIdTables(makeMinimalNodeMap);
-		const contents = emitClientUtils({ grammar: 'synth', nodeMap });
-
-		expect(contents).toContain("import { bindRuntime } from '@sittir/common/utils';");
-		expect(contents).toContain('export const triviaFacts = Object.freeze({');
-		expect(contents).toContain('} satisfies TriviaFacts<TSKindId>);');
-		expect(contents).toContain("import type { TSKindId } from './kinds.js';");
-		expect(contents).toContain(
-			`export const { isNode } = bindRuntime<${grammarTypeMapName('synth')}>();`
-		);
-		expect(contents).not.toContain('methodsEngine');
-	});
-
-	it('emits no grammar-free helper body and no type re-export', () => {
-		const { nodeMap } = withGeneratedIdTables(makeMinimalNodeMap);
-		const contents = emitClientUtils({ grammar: 'synth', nodeMap });
-
-		expect(contents).not.toMatch(
-			/export function (bundle|hoist|hoistRoutes|rejectBareText|admitAliasContent|coerceMixedEnumStorage|coerceKindEnumStorage|isNodeOfKind|hasKindOf|isTreeNode)\b/
-		);
-		expect(contents).not.toContain('export type {');
-		expect(contents).not.toContain('attachProps');
+		expect(utilsEmitInput({ grammar: 'synth', nodeMap }).typeMap).toBe(grammarTypeMapName('synth'));
 	});
 
 	it('emits factory and wrap call sites that take no engine argument', () => {

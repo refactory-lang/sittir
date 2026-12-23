@@ -1,9 +1,28 @@
 import type { KindRefInput } from './guards.ts';
 import type { PropertySignature, TypeExpression } from './type-expression.ts';
 
-export interface VerbatimItem {
-	readonly kind: 'verbatim';
-	readonly text: string;
+export interface ImportSpecifierInput {
+	readonly name: string;
+	readonly local?: string;
+}
+
+export interface ImportItem {
+	readonly kind: 'import';
+	readonly source: string;
+	readonly typeOnly: boolean;
+	readonly specifiers: readonly [ImportSpecifierInput, ...ImportSpecifierInput[]];
+	readonly reexport?: boolean;
+}
+
+export interface NamespaceImportItem {
+	readonly kind: 'namespaceImport';
+	readonly source: string;
+	readonly name: string;
+}
+
+export interface ExportStarItem {
+	readonly kind: 'exportStar';
+	readonly source: string;
 }
 
 export interface TypeParameter {
@@ -76,7 +95,9 @@ export interface KindNameReaderItem {
 	readonly comment?: readonly string[];
 }
 
-export type TypesItem = VerbatimItem | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
+export type ModuleImport = ImportItem | NamespaceImportItem | ExportStarItem;
+
+export type TypesItem = ModuleImport | TypeAliasItem | InterfaceItem | EnumItem | NamespaceItem | LookupTableItem | KindNameReaderItem;
 
 export interface TypesEmitInput {
 	readonly items: readonly TypesItem[];
