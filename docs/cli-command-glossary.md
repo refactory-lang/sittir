@@ -197,6 +197,27 @@ Parse the same files with a grammar's parser in two trees and report where the t
 pnpm exec tsx packages/cli/src/cli.ts tool compare-parsers <directories> [options]
 ```
 
+### `tool compare-public-names`
+
+List the public names that differ between two checkouts: kinds, builders with their forms, guards and accessors per kind
+
+**Arguments**
+
+- `grammars…` (optional) — Grammars to compare; the stable grammars when omitted
+
+**Options**
+
+- `--base <checkout>` — Path of the base checkout
+- `--head <checkout>` — Path of the head checkout; this one when omitted
+- `--limit <names>` — Names shown per row (default: `14`)
+- `--json <path>` — Also write the whole comparison as JSON
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts tool compare-public-names [grammars] [options]
+```
+
 ### `tool bootstrap-grammar`
 
 Scaffold a new grammar package from an upstream tree-sitter grammar (its native crate is scaffolded by the first gen --all)

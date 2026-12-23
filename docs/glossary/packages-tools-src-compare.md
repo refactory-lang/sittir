@@ -12,6 +12,10 @@ One tree to compare: the label a report prints for it, and a read of a file by i
 
 The bytes of one file of the tree, given by its path from the repository root.
 
+### `packages/tools/src/compare/repo-tree.ts::RepoTree::directory`
+
+Where the tree's files are on disk, when it is a checkout. A git ref has none, so a comparison that has to load a tree's packages takes checkouts only.
+
 ### `packages/tools/src/compare/repo-tree.ts::repoTreeNamed`
 
 Names a tree. No name is the checkout the command runs from. A path holding a `.git` is that checkout, as its files are on disk. Anything else is a git ref, resolved to its commit once so every read is of the same commit; a name that is neither fails. A ref reads only committed files, which is why a comparison of built outputs that are not committed needs checkouts.
@@ -45,3 +49,55 @@ The text report. Its first line says how many files differ in structure, how man
 ### `packages/tools/src/compare/parsers.ts::runCompareParsers`
 
 The command: compares, prints the report, writes the JSON when asked, and exits 0 whatever it found.
+
+### `packages/tools/src/compare/public-names.ts::runComparePublicNames`
+
+Lists, per grammar, the public names that one of two checkouts has and the other does not: its kinds, every builder and form on the default and the strict surface, its guards, and each node interface's accessors. It takes checkouts, not git refs, because a tree's modules have to resolve their dependencies to load. It reports and exits 0.
+
+### `packages/tools/src/compare/public-names.ts::publicNamesOf`
+
+One grammar's public names in one checkout, read from its generated modules: `ir` of `ir.ts` and `ir-strict.ts`, which an engine serves as `build`; `is`; `TSKindId`; and the accessors in `types.ts`. No engine is created, so a checkout needs no native build. The portable namespaces are not included.
+
+### `packages/tools/src/compare/public-names.ts::compareNames`
+
+What went and what came in each group of names, the node interfaces only one side has, and for kinds both have, the accessors that went or came, with kinds that changed alike in one row, and the accessors that may be `undefined` on one side only.
+
+### `packages/tools/src/compare/public-names.ts::formatNamesComparison`
+
+One grammar's report, or one line saying its public names are the same.
+
+### `packages/tools/src/compare/public-names.ts::namesDiffer`
+
+Whether a comparison found anything.
+
+### `packages/tools/src/compare/public-names.ts::accessorsOf`
+
+The accessors of each exported interface of a generated `types.ts`: its members whose type is a function of no arguments, with the text of what they return.
+
+### `packages/tools/src/compare/public-names.ts::PublicNames`
+
+One grammar's public names in one tree.
+
+### `packages/tools/src/compare/public-names.ts::PublicNames::accessors`
+
+Each node interface's accessors, by interface name.
+
+### `packages/tools/src/compare/public-names.ts::NameGroup`
+
+One group of public names that is a flat list.
+
+### `packages/tools/src/compare/public-names.ts::NAME_GROUPS`
+
+The groups that are flat lists of names, in report order.
+
+### `packages/tools/src/compare/public-names.ts::Accessor`
+
+An accessor's name and the text of its return type.
+
+### `packages/tools/src/compare/public-names.ts::NamesComparison`
+
+One grammar's whole comparison, as `--json` writes it.
+
+### `packages/tools/src/compare/public-names.ts::ComparePublicNamesOptions`
+
+The grammars, the two checkouts, how many names a row shows and where to write the JSON.
