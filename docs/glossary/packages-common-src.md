@@ -216,7 +216,7 @@ How many times as many nodes each call of a walk asks for as the call before it,
 
 ### `packages/common/src/query.ts::LARGEST_BATCH`
 
-The most nodes one call of a walk asks for. A batch crosses as one string and is held whole until its last node is handed out, so its size needs a bound. Under a list of a million items the calls it leaves still cost less than the items do.
+The most nodes one call of a walk asks for. A batch crosses as one string and is held whole until its last node is handed out, about 6 MB at this size, so its size needs a bound. Under a list of a million items the calls it leaves still cost less than the items do.
 
 ### `packages/common/src/query.ts::splitPlan`
 
