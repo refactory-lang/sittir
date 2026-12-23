@@ -48,7 +48,8 @@ pnpm exec tsx packages/cli/src/cli.ts bootstrap  # build the pinned reader and w
 Node is what CI and releases run on. The runtime, the CLI, the generator and the
 test suites also run on Bun 1.5 or later, from the same install and the same
 native bindings; pnpm stays the package manager. `engines.bun` in `package.json`
-declares that version, and the CLI refuses an older one.
+declares that version, and the CLI refuses an older one. This has been tested
+only with Bun 1.5.0 on Linux x64 (glibc), and CI has no Bun job.
 
 ```bash
 bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
@@ -60,8 +61,9 @@ start only by that name; set `TREE_SITTER_JS_RUNTIME=node` to have it use Node.
 Either writes the same `grammar.json`, and either host generates the same files.
 Scripts that start `tsx` through pnpm, `regen:all` among them, still run their
 children on Node. Tests of V8's hidden classes are skipped, and
-`tool paired-refs` needs Node: Bun reports neither garbage collections nor
-processor times. In this repository Bun also follows the `paths` of
+`tool paired-refs` needs Node: Bun reports no garbage collections, and it fills
+in the times of `os.cpus()` only when they are first read, so the tool's check
+for an idle machine fails. In this repository Bun also follows the `paths` of
 `tsconfig.json` from built files, so a script in `dist` gets the other packages'
 sources there.
 

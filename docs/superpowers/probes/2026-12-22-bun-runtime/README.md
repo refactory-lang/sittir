@@ -1,6 +1,6 @@
 # Sittir on Bun
 
-**Compile short-lived codemods with `sittir compile`, which writes a stable Bun executable with bytecode. Use `--aot` only when a launch must be faster still or the file smaller: Bun marks that compiler as experimental.** One edit of a small Rust file, from launch to exit, took 53 ms with bytecode, 24 ms with AOT and 199 ms on Node. The stable executable already gives most of that gain, and the remaining 29 ms matters only to a tool that is launched many times.
+**Compile short-lived codemods with `sittir compile`, which writes a stable Bun executable with bytecode. Use `--aot` only when a launch must be faster still or the file smaller: Bun marks that compiler as experimental.** One edit of a small Rust file, from launch to exit, took 53 ms with bytecode, 24 ms with AOT and 198 ms on Node. The stable executable already gives most of that gain, and the remaining 29 ms matters only to a tool that is launched many times.
 
 The napi-rs interface and the native libraries are the same on every host. Sittir's command line, generator, validators and tests also run on Bun. Node stays the default, and pnpm stays the package manager.
 
@@ -16,9 +16,9 @@ pnpm exec tsx packages/cli/src/cli.ts compile "$out/test/probe/expose.mjs" --out
 printf 'fn greet() {}\n' | "$out/expose" greet
 ```
 
-This prints `pub fn greet() {}`. Add `--aot` to compile with Bun's experimental ahead-of-time compiler. The optional second argument selects `arena` (default) or `object`. The tool reads UTF-8 on stdin and writes only to stdout. It requires exactly one top-level function with the supplied name. Existing `pub` is a no-op. Diagnostics, restricted visibility and ambiguous source matches cause a nonzero exit with empty stdout.
+This prints `pub fn greet() {}`. Add `--aot` to compile with Bun's experimental ahead-of-time compiler. The optional second argument selects `arena` (default) or `object`. The tool reads UTF-8 on stdin, writes the result to stdout and reports errors on stderr. It requires exactly one top-level function with the supplied name. Existing `pub` is a no-op. Diagnostics, restricted visibility and ambiguous source matches cause a nonzero exit with empty stdout.
 
-An unedited root prints exactly as its source. Setting its statement list, even to the same items, lays out every gap in the list again: each pair of items gets the larger of the printer's own gap (one blank line) and the source's, up to two blank lines. So items with no blank line between them gain one and three blank lines become two, next to the edited function or not. A list already separated by single blank lines comes back unchanged. The codemod renders the edited function, checks that only `pub ` was inserted, replaces a unique verbatim match and reparses to check the target. It declines to guess if the printer normalized bytes inside the original function.
+An unedited root prints as its source, with LF line endings. Setting its statement list, even to the same items, lays out every gap in the list again, next to the edited function or not. Each pair of items gets the larger of the printer's own gap and the source's, up to two blank lines. The printer's own gap is one blank line after a function, a struct with braces, an enum, a trait, an `impl` or an inline module, and none after other items such as `use` or `const`. So adjacent functions gain a blank line, adjacent `use` lines stay adjacent, and three blank lines become two. Editing the first or last item also drops the blank lines before or after the list. The codemod renders the edited function, checks that only `pub ` was inserted, replaces a unique verbatim match and reparses to check the target. It declines to guess if the printer normalized bytes inside the original function.
 
 ## Run the comparison
 
@@ -31,7 +31,7 @@ bash "$probe/run.sh" "$PWD" "$out/run"
 cat "$out/run/results.json"
 ```
 
-The runner stages copies of the distributions, native libraries, loaders and manifests. It applies each package's publish export map to the staged copy so workspace TypeScript is never loaded. The comparison uses local builds from the staged packages. `sittir compile` prints the compiler's warnings about the codemod itself and leaves out those about Sittir's own packages. Each executable must run from an empty working directory with an isolated home and no Node or Bun on PATH. Bun keeps its default transpiler cache in that home, so its startup is measured with the cache filled.
+The runner stages copies of the distributions, native libraries, loaders and manifests. It applies each package's publish export map to the staged copy so workspace TypeScript is never loaded. The comparison uses local builds from the staged packages. `sittir compile` prints the compiler's warnings about the codemod itself and leaves out those about Sittir's own packages. Every program runs in the same new temporary directory, which is also its home, with no Node or Bun on PATH. Bun keeps its default transpiler cache there, so its startup is measured with the cache filled.
 
 - [Compatibility](compat.mjs) compares ordered descendants and exact round trips for one Rust, TypeScript, Python, regex and SCM fixture per storage mode. Rust adds a query predicate, building, renaming, reparsing, malformed input, scope invalidation and two worker lifecycles. All four hosts passed, including the five-grammar executables.
 - [CLI checks](compare.mjs) verify stdout, stderr and exit status for ten inputs in each storage mode on Node, Bun and both executables. All 80 cases passed.
@@ -50,7 +50,7 @@ Bytecode is part of Bun's stable `bun build --compile`. AOT is a separate compil
 | Executable, bytecode | 52.8 | 50.8–68.2 | 81.9 | 188.8 |
 | Executable, AOT (experimental) | **23.9** | 22.1–32.3 | **37.3** | **108.3** |
 
-Each time covers a fresh process, from launch to exit, for one verified arena edit. The median and range are of 15 launches, with the four hosts taking turns to go first. By then the libraries were unpacked, and Node and Bun had their files in the filesystem cache. The first-run column is the median of 11 launches that each started with an empty temporary directory, so it includes unpacking 22 MiB. An executable with five grammars unpacks 73 MiB.
+Each time covers a fresh process, from launch to exit, for one verified arena edit. The median and range are of 15 launches, with the four hosts taking turns to go first. By then the libraries were unpacked, and Node and Bun had their files in the filesystem cache. The first-run column is the median of 11 launches that each started with an empty temporary directory but with the executable already in the filesystem cache. So it includes unpacking 22 MiB but not reading the executable from disk. An executable with five grammars unpacks 72 MiB.
 
 | Warm arena operation, µs or MiB | Node | Bun | Bytecode | AOT |
 | --- | ---: | ---: | ---: | ---: |

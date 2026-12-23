@@ -1,6 +1,7 @@
 #define NAPI_VERSION 10
 #include <node_api.h>
 #include <atomic>
+#include <cerrno>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -17,8 +18,8 @@ struct Slot {
 };
 
 void event(const char* what, unsigned id) {
-  std::fprintf(stderr, "buffer-probe %s %u\n", what, id);
-  std::fflush(stderr);
+  // Node makes a piped stderr non-blocking, so a full pipe would lose the event.
+  while (std::fprintf(stderr, "buffer-probe %s %u\n", what, id) < 0 && errno == EAGAIN) std::clearerr(stderr);
 }
 
 napi_value fail(napi_env env, const char* message) {
