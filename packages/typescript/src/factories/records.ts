@@ -7361,68 +7361,6 @@ function withMemberExpression(node: object, setter: string, args: readonly unkno
 	throw new Error(`member_expression has no $with.${setter}`);
 }
 
-export function buildMemberExpressionDot<
-	ObjectSlot extends T.MemberExpression.Dot.Config['object'],
-	PropertySlot extends T.MemberExpression.Dot.Config['property']
->(
-	config: RefusingConfig<
-		T.MemberExpression.Dot.Config,
-		{ object: ObjectSlot; property: PropertySlot },
-		T.MemberExpression
-	>
-): T.MemberExpression.Dot.Bound;
-export function buildMemberExpressionDot(config: T.MemberExpression.Dot.Config): T.MemberExpression.Dot.Bound {
-	currentHandle()?.admit?.(TSKindId.MemberExpression, [config], ['object', 'property']);
-	const _object = kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object);
-	const _operator = TSKindId.Dot as const;
-	const _property = config.property;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'member_expression', { object: _object, operator: _operator, property: _property });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MemberExpression as const, { _object, _operator, _property });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.MemberExpression as const);
-		storeCell(arena, record, 2, _object);
-		storeCell(arena, record, 3, _operator);
-		storeCell(arena, record, 4, _property);
-		const node = arena.view(record);
-		return node as unknown as T.MemberExpression.Dot.Bound;
-	});
-}
-
-export function buildMemberExpressionOptional<
-	ObjectSlot extends T.MemberExpression.Optional.Config['object'],
-	PropertySlot extends T.MemberExpression.Optional.Config['property']
->(
-	config: RefusingConfig<
-		T.MemberExpression.Optional.Config,
-		{ object: ObjectSlot; property: PropertySlot },
-		T.MemberExpression
-	>
-): T.MemberExpression.Optional.Bound;
-export function buildMemberExpressionOptional(
-	config: T.MemberExpression.Optional.Config
-): T.MemberExpression.Optional.Bound {
-	currentHandle()?.admit?.(TSKindId.MemberExpression, [config], ['object', 'property']);
-	const _object = kindIdStorage<NonNullable<T.MemberExpression['_object']>>(config.object);
-	const _operator = TSKindId.OptionalChain as const;
-	const _property = config.property;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'member_expression', { object: _object, operator: _operator, property: _property });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MemberExpression as const, { _object, _operator, _property });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.MemberExpression as const);
-		storeCell(arena, record, 2, _object);
-		storeCell(arena, record, 3, _operator);
-		storeCell(arena, record, 4, _property);
-		const node = arena.view(record);
-		return node as unknown as T.MemberExpression.Optional.Bound;
-	});
-}
-
 export function buildSubscriptExpression<
 	ObjectSlot extends T.SubscriptExpression.Config['object'],
 	IndexSlot extends T.SubscriptExpression.Config['index']
@@ -16541,66 +16479,6 @@ function withObjectType(node: object, setter: string, args: readonly unknown[]):
 			);
 	}
 	throw new Error(`object_type has no $with.${setter}`);
-}
-
-export function buildObjectTypeCurly<MembersSlot extends T.ObjectType.Curly.Config['members']>(
-	config?: RefusingConfig<T.ObjectType.Curly.Config, { members: MembersSlot }>
-): T.ObjectType.Curly.Bound;
-export function buildObjectTypeCurly(config?: T.ObjectType.Curly.Config): T.ObjectType.Curly.Bound {
-	currentHandle()?.admit?.(TSKindId.ObjectType, [config], ['members']);
-	const _opening = TSKindId.Lbrace as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.Rbrace as const;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'object_type', { opening: _opening, members: _members, closing: _closing });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ObjectType as const, { _opening, _members, _closing });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ObjectType as const);
-		storeCell(arena, record, 2, _opening);
-		storeCell(arena, record, 3, _members);
-		storeCell(arena, record, 4, _closing);
-		const node = arena.view(record);
-		return node as unknown as T.ObjectType.Curly.Bound;
-	});
-}
-
-export function buildObjectTypeFlow<MembersSlot extends T.ObjectType.Flow.Config['members']>(
-	config?: RefusingConfig<T.ObjectType.Flow.Config, { members: MembersSlot }>
-): T.ObjectType.Flow.Bound;
-export function buildObjectTypeFlow(config?: T.ObjectType.Flow.Config): T.ObjectType.Flow.Bound {
-	currentHandle()?.admit?.(TSKindId.ObjectType, [config], ['members']);
-	const _opening = TSKindId.LbracePipe as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.PipeRbrace as const;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'object_type', { opening: _opening, members: _members, closing: _closing });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ObjectType as const, { _opening, _members, _closing });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ObjectType as const);
-		storeCell(arena, record, 2, _opening);
-		storeCell(arena, record, 3, _members);
-		storeCell(arena, record, 4, _closing);
-		const node = arena.view(record);
-		return node as unknown as T.ObjectType.Flow.Bound;
-	});
 }
 
 export function buildCallSignature<
@@ -32251,66 +32129,6 @@ function withInterfaceBody(node: object, setter: string, args: readonly unknown[
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
-}
-
-export function buildInterfaceBodyCurly<MembersSlot extends T.InterfaceBody.Curly.Config['members']>(
-	config?: RefusingConfig<T.InterfaceBody.Curly.Config, { members: MembersSlot }>
-): T.InterfaceBody.Curly.Bound;
-export function buildInterfaceBodyCurly(config?: T.InterfaceBody.Curly.Config): T.InterfaceBody.Curly.Bound {
-	currentHandle()?.admit?.(TSKindId.InterfaceBody, [config], ['members']);
-	const _opening = TSKindId.Lbrace as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.Rbrace as const;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'interface_body', { opening: _opening, members: _members, closing: _closing });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.InterfaceBody as const, { _opening, _members, _closing });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.InterfaceBody as const);
-		storeCell(arena, record, 2, _opening);
-		storeCell(arena, record, 3, _members);
-		storeCell(arena, record, 4, _closing);
-		const node = arena.view(record);
-		return node as unknown as T.InterfaceBody.Curly.Bound;
-	});
-}
-
-export function buildInterfaceBodyFlow<MembersSlot extends T.InterfaceBody.Flow.Config['members']>(
-	config?: RefusingConfig<T.InterfaceBody.Flow.Config, { members: MembersSlot }>
-): T.InterfaceBody.Flow.Bound;
-export function buildInterfaceBodyFlow(config?: T.InterfaceBody.Flow.Config): T.InterfaceBody.Flow.Bound {
-	currentHandle()?.admit?.(TSKindId.InterfaceBody, [config], ['members']);
-	const _opening = TSKindId.LbracePipe as const;
-	const _members = wrapHoisted(
-		config?.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing = TSKindId.PipeRbrace as const;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'interface_body', { opening: _opening, members: _members, closing: _closing });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.InterfaceBody as const, { _opening, _members, _closing });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.InterfaceBody as const);
-		storeCell(arena, record, 2, _opening);
-		storeCell(arena, record, 3, _members);
-		storeCell(arena, record, 4, _closing);
-		const node = arena.view(record);
-		return node as unknown as T.InterfaceBody.Flow.Bound;
-	});
 }
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;

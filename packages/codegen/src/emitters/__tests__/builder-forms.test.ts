@@ -1,0 +1,100 @@
+import { describe, expect, it, vi } from 'vitest';
+import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
+import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+
+const TWO = "seq(field('operator', choice('+', '-')), field('left', $.word), field('right', $.word))";
+const ONE = "seq(field('operator', choice('+', '-')), field('operand', $.word))";
+const TOKENS = "seq(choice('+', '-'), field('left', $.word), field('right', $.word))";
+const PLUS = "plus_form: { 'operator:': '+' }";
+
+const emit = (owner: string, forms: string, options = '') =>
+	emitWith(owner, forms === '' ? '' : `edits: { owner: { '.': refine({ ${forms} }${options === '' ? '' : `, ${options}`}) } }`);
+
+async function emitWith(owner: string, config: string) {
+	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: `source: ($) => repeat($.owner), owner: ($) => ${owner}` }, config);
+	const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+	const { wiring, combinators } = emitBuilderNamespace(assemblePredicted(raw).nodeMap);
+	const warnings = warn.mock.calls.map((call) => String(call[0]));
+	warn.mockRestore();
+	return {
+		wiring,
+		combinators,
+		warnings,
+		typeOf: (name: string): string | undefined => new RegExp(`readonly owner\\$${name}: (.*);`).exec(wiring)?.[1]
+	};
+}
+
+describe("a form is the kind's builder with some slots set", () => {
+	it('presets the pinned slots on the builder the engine passes in', async () => {
+		const { wiring, combinators, warnings } = await emit(TWO, PLUS);
+		expect(wiring).toContain("= K.owner$plusForm($at('buildOwner'), TSKindId.Owner, { operator: TSKindId.Plus });");
+		expect(combinators).toContain('_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);');
+		expect(warnings).toEqual([]);
+	});
+
+	it('takes the value of the one slot it leaves, and the config beside it', async () => {
+		const { combinators, typeOf } = await emit(ONE, PLUS);
+		expect(typeOf('plusForm')).toContain(`FormValue<OmitEach<ArgsOf<Builders['buildOwner']>[0], "operator">, "operand">`);
+		expect(typeOf('plusForm')).toContain('(value: V & ');
+		expect(combinators).toContain(
+			'isFormConfig(value, "operand", kind, pins) ? { ...formConfig(value, kind, pins), operator: pins.operator } : { operand: value, operator: pins.operator }'
+		);
+	});
+
+	it('leaves out an optional slot', async () => {
+		const { typeOf } = await emit("seq(field('operator', choice('+', '-')), optional(field('operand', $.word)))", PLUS);
+		expect(typeOf('plusForm')).toContain('[value?: V, options?: ');
+	});
+
+	it('takes the items of a list slot', async () => {
+		const { combinators, typeOf } = await emit("seq(field('operator', choice('+', '-')), repeat(field('operands', $.word)))", PLUS);
+		expect(typeOf('plusForm')).toContain(`FormItems<OmitEach<ArgsOf<Builders['buildOwner']>[0], "operator">, "operands">`);
+		expect(combinators).toContain('const items = formItems(args, "operands", kind, pins);');
+	});
+
+	it('sets the slot an unfielded choice became, by text and by index', async () => {
+		const { wiring } = await emit("seq(choice('+', '-'), field('operand', $.word))", "plus_form: { 0: '+' }, dash_form: { 0: 1 }");
+		expect(wiring).toMatch(/K\.owner\$plusForm\(\$at\('buildOwner'\), TSKindId\.Owner, \{ \w+: TSKindId\.Plus \}\);/);
+		expect(wiring).toMatch(/K\.owner\$dashForm\(\$at\('buildOwner'\), TSKindId\.Owner, \{ \w+: TSKindId\.Dash \}\);/);
+	});
+});
+
+describe('one name per form', () => {
+	it('a token a form sets has no second form of its own, and the others keep theirs', async () => {
+		const plain = await emit(TOKENS, '');
+		expect(plain.typeOf('plus')).toBeDefined();
+		const formed = await emit(TOKENS, "plus_form: { 0: '+' }");
+		expect(formed.typeOf('plus')).toBeUndefined();
+		expect(formed.typeOf('plusForm')).toBeDefined();
+		expect(formed.typeOf('dash')).toBe(plain.typeOf('dash'));
+	});
+
+	it('a form named like the token it sets keeps the name', async () => {
+		const { wiring } = await emit(TOKENS, "plus: { 0: '+' }");
+		expect(wiring).toMatch(/= K\.owner\$plus\(\$at\('buildOwner'\), TSKindId\.Owner, \{ \w+: TSKindId\.Plus \}\);/);
+	});
+
+	it("a form named like another token's form is refused, naming both", async () => {
+		await expect(emit(TOKENS, "dash: { 0: '+' }")).rejects.toThrow("refine(owner): the form 'dash' and the route to '-' take the same name");
+	});
+
+	it('a form named like a route to a kind is refused, naming both', async () => {
+		const owner = "seq(field('operator', choice('+', '-')), field('body', choice(seq('(', $.word, ')'), seq('[', $.word, ']'))))";
+		const config = (form: string) => `edits: { owner: [{ '1/0': variant('a'), '1/1': variant('b') }, { '.': refine({ ${form}: { 'operator:': '+' } }) }] }`;
+		expect((await emitWith(owner, config('c'))).typeOf('a')).toBeDefined();
+		await expect(emitWith(owner, config('a'))).rejects.toThrow(/refine\(owner\): the form 'a' and the route to \w+ take the same name/);
+	});
+});
+
+describe('a bare builder whose default leaves one slot', () => {
+	it("is a seat that takes the slot's value or the config", async () => {
+		const { wiring } = await emit(ONE, PLUS, "{ default: 'plus_form' }");
+		expect(wiring).toContain('owner$seated');
+	});
+
+	it('stays the config builder when the default leaves more', async () => {
+		const { wiring } = await emit(TWO, PLUS, "{ default: 'plus_form' }");
+		expect(wiring).not.toContain('owner$seated');
+	});
+});

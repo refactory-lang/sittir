@@ -899,6 +899,33 @@ export function configFieldOr(
 	return isWrapperConfig(input, key, own, options) ? input[key] : orElse();
 }
 
+export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): input is Record<string, unknown> {
+	return isWrapperConfig(input, sole, own, beside) && !('$type' in input && Object.keys(pins).some((key) => key in input));
+}
+
+export function formConfig(config: unknown, own: number, pins: Readonly<Record<string, unknown>>): Record<string, unknown> {
+	currentHandle()?.admit?.(own, [config], Object.keys(config ?? {}).filter((key) => !Object.hasOwn(pins, key)), true);
+	return config as Record<string, unknown>;
+}
+
+export function formArgument(
+	args: readonly unknown[],
+	sole: string,
+	own: number,
+	held: number,
+	build: (...args: readonly unknown[]) => unknown,
+	pins: Readonly<Record<string, unknown>>,
+	beside?: readonly string[]
+): unknown {
+	const [head] = args;
+	const given = args.length <= 1 && (head === undefined || isNodeOfKind(head, held) || isFormConfig(head, sole, own, pins, beside));
+	return given ? head : build(...args);
+}
+
+export function formItems(items: readonly unknown[], sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): unknown {
+	return items.length === 1 && isFormConfig(items[0], sole, own, pins, beside) ? items[0] : restItems(items);
+}
+
 /** Whether a read produced `v`, or rebuilt it from a node a read produced. */
 export function isParsedNode(v: unknown): v is AnyUntypedNode {
 	return isNode(v) && isParsed(v);

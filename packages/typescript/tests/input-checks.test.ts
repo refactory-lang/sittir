@@ -48,7 +48,9 @@ describe("verifyStructure: 'runtime' refuses what a builder was not given a plac
 
 	it('refuses an undeclared key through a refine form', () => {
 		const curly = verifyingStrict.build.objectType.curly as unknown as Loose;
-		expect(() => curly({ stray: 1 })).toThrow("object_type: undeclared config key 'stray'");
+		expect(() => curly({ members: undefined, stray: 1 })).toThrow("object_type: undeclared config key 'stray'");
+		const optional = verifying.build.memberExpression.optional as unknown as Loose;
+		expect(() => optional({ object: 'a', property: 'b', stray: 1 })).toThrow("member_expression: undeclared config key 'stray'");
 	});
 
 	it('accepts the declared key and a list of built items', () => {

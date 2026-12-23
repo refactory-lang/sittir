@@ -275,11 +275,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const interfaceType: Overlay.Routes<Builders>['interfaceType'] = $at('interfaceType$seated');
 	const statementListGroup$semi: Overlay.Routes<Builders>['statementListGroup$semi'] = K.statementListGroup$semi(
 		$at('buildStatementListGroup'),
-		TSKindId.Semi
+		TSKindId.StatementListGroup,
+		{ sourceFileText: TSKindId.Semi }
 	);
 	const statementListGroup$null: Overlay.Routes<Builders>['statementListGroup$null'] = K.statementListGroup$null(
 		$at('buildStatementListGroup'),
-		TSKindId.Null
+		TSKindId.StatementListGroup,
+		{ sourceFileText: TSKindId.Null }
 	);
 	const statementListGroup: Overlay.Routes<Builders>['statementListGroup'] = Object.freeze({
 		semi: statementListGroup$semi,
@@ -372,10 +374,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const receiveStatementGroup$eq: Overlay.Routes<Builders>['receiveStatementGroup$eq'] = K.receiveStatementGroup$eq(
 		$at('buildReceiveStatementGroup'),
-		TSKindId.Eq
+		$at('buildExpressionList'),
+		TSKindId.ExpressionList,
+		TSKindId.ReceiveStatementGroup,
+		{ operator: TSKindId.Eq }
 	);
 	const receiveStatementGroup$colonEq: Overlay.Routes<Builders>['receiveStatementGroup$colonEq'] =
-		K.receiveStatementGroup$colonEq($at('buildReceiveStatementGroup'), TSKindId.ColonEq);
+		K.receiveStatementGroup$colonEq(
+			$at('buildReceiveStatementGroup'),
+			$at('buildExpressionList'),
+			TSKindId.ExpressionList,
+			TSKindId.ReceiveStatementGroup,
+			{ operator: TSKindId.ColonEq }
+		);
 	const receiveStatementGroup: Overlay.Routes<Builders>['receiveStatementGroup'] = Object.freeze({
 		eq: receiveStatementGroup$eq,
 		colonEq: receiveStatementGroup$colonEq

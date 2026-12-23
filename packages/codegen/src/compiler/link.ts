@@ -2742,15 +2742,17 @@ export function narrowedFieldLiteralsForForm(
 	const out: NarrowedField[] = [];
 	for (const [pathStr, selection] of Object.entries(form.selections)) {
 		const resolution = resolveRefinePath('<emit>', form.name, pathStr, rule, rules);
-		if (!resolution.fieldName) continue;
-		const literal = resolveSelectionLiteral(resolution.choice, selection);
-		const nodeArms = resolution.choice.members.flatMap((member) => nodeArmOf(member) ?? []);
+		const { fieldName, choice } = resolution;
+		if (fieldName === undefined && choice.id === undefined) throw new Error(`refine form '${form.name}': the choice at '${pathStr}' has no rule id`);
+		const at = fieldName === undefined ? { choiceId: choice.id! } : { fieldName };
+		const literal = resolveSelectionLiteral(choice, selection);
+		const nodeArms = choice.members.flatMap((member) => nodeArmOf(member) ?? []);
 		if (typeof selection === 'string' && nodeArms.length > 0) {
-			const stringTexts = resolution.choice.members.map(unwrapToStringValue).filter((v): v is string => v !== undefined);
+			const stringTexts = choice.members.map(unwrapToStringValue).filter((v): v is string => v !== undefined);
 			if (!stringTexts.includes(selection)) {
 				out.push({
+					...at,
 					via: 'text',
-					fieldName: resolution.fieldName,
 					path: pathStr,
 					text: selection,
 					stringTexts,
@@ -2760,11 +2762,11 @@ export function narrowedFieldLiteralsForForm(
 			}
 		}
 		if (literal !== undefined) {
-			out.push({ via: 'literal', fieldName: resolution.fieldName, literal });
+			out.push({ ...at, via: 'literal', literal });
 			continue;
 		}
-		const arm = typeof selection === 'number' ? nodeArmOf(resolution.choice.members[selection]!) : undefined;
-		if (arm !== undefined) out.push({ via: 'arm', fieldName: resolution.fieldName, arm: arm.name });
+		const arm = typeof selection === 'number' ? nodeArmOf(choice.members[selection]!) : undefined;
+		if (arm !== undefined) out.push({ ...at, via: 'arm', arm: arm.name });
 	}
 	return out;
 }

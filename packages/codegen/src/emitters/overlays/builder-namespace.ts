@@ -18,19 +18,16 @@ import {
 	BUILDERS_TYPE,
 	usedImports,
 	propertyKey,
-	withMembers,
 	type BuilderSurface,
 	type Ref
 } from './module.ts';
-import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import { emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 
 interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;
 	readonly wires: PolymorphWires;
 	readonly chunks: readonly WiringChunk[];
-	readonly refined: ReadonlyMap<string, RefinedEntry>;
 }
 
 export interface BuilderNamespaceFiles {
@@ -40,9 +37,8 @@ export interface BuilderNamespaceFiles {
 
 export function builderNamespaceFiles(config: InnerSideCtx & { readonly wires: PolymorphWires }): BuilderNamespaceFiles {
 	const { nodeMap, wires } = config;
-	const refined = refinedEntries(nodeMap);
-	const { chunks, entryRows } = emitPolymorphsOverlay({ ...config, refined });
-	return { files: writeBuilderNamespaceFiles({ nodeMap, wires, chunks, refined }), entryRows };
+	const { chunks, entryRows } = emitPolymorphsOverlay(config);
+	return { files: writeBuilderNamespaceFiles({ nodeMap, wires, chunks }), entryRows };
 }
 
 function tokens(lines: readonly string[]): Set<string> {
@@ -66,18 +62,16 @@ function reached(
 	return kept;
 }
 
+const COMBINATOR_UTILS = ['formArgument', 'formConfig', 'formItems', 'isFormConfig', 'isGroupConfig'];
+
+function combinatorUtilsImport(body: readonly string[]): string[] {
+	const text = body.join('\n');
+	const names = COMBINATOR_UTILS.filter((name) => text.includes(`${name}(`));
+	return names.length === 0 ? [] : [`import { ${names.join(', ')} } from '@sittir/common/utils';`];
+}
+
 function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<string, string> {
-	const { nodeMap, wires, refined } = config;
-	const emitted = new Set(config.chunks.map((chunk) => chunk.name));
-	const refinedOnly: WiringChunk[] = [...refined]
-		.filter(([key]) => !emitted.has(key))
-		.map(([key, { node, members }]) => ({
-			name: key,
-			decls: [declOf(key, withMembers(keyedRefOf(node), false, members))],
-			combinators: [],
-			seated: { loose: [], strict: [] }
-		}));
-	const chunks = [...refinedOnly, ...config.chunks];
+	const { nodeMap, wires, chunks } = config;
 	const locals = new Set(chunks.map((chunk) => chunk.name));
 	const flattenedKinds = new Set(flattenedVariantParents(nodeMap).map((parent) => parent.node.kind));
 	const refOf = (member: IrMember): Ref => {
@@ -108,7 +102,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 		[
 			"import type * as F from '../raw.js';",
 			...sittirTypesImport(routesBody),
-			"import { isGroupConfig } from '@sittir/common/utils';",
+			...combinatorUtilsImport(routesBody),
 			"import { TSKindId } from '../../types.js';",
 			"import type * as T from '../../types.js';",
 			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`
@@ -177,6 +171,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<stri
 					"import * as K from './overlays/routes.js';",
 					"import { withEmptyForm } from '@sittir/common/utils';",
 					...sittirTypesImport(seated),
+					"import { TSKindId } from '../types.js';",
 					"import type * as T from '../types.js';"
 				],
 				seated

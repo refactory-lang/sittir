@@ -9,7 +9,7 @@ import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
 import { deriveSurface } from '../../compiler/model/surface.ts';
 import { emitTypes } from '../types.ts';
-import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
+import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 
 function chainRaw(forms: RefineForm[], armRule: Rule<'evaluate'> = { type: STRING, value: '?.' }, fieldWrapped = false): RawGrammar {
 	return {
@@ -49,7 +49,7 @@ function emit(raw: RawGrammar) {
 	deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
 	return {
 		typesSrc: emitTypes({ grammar: 'synth', nodeMap, generatedIdTables: normalized.generatedIdTables }),
-		factoriesSrc: emitFactories({ grammar: 'synth', nodeMap, generatedIdTables: normalized.generatedIdTables })
+		wiring: emitBuilderNamespace(nodeMap).wiring
 	};
 }
 
@@ -65,10 +65,10 @@ describe('a refine() form selects a fixed-text node arm', () => {
 		expect(diagnostics.all().filter((d) => d.code === 'refine-config-invalid').map((d) => d.message)).toEqual([]);
 	});
 
-	it('pins the arm kind in the form builder and drops the field from its config', () => {
-		const { factoriesSrc, typesSrc } = emit(chainRaw(DOT_OPTIONAL));
-		expect(factoriesSrc).toMatch(/buildChainOptional[\s\S]*_operator = TSKindId\.OptionalChain as const;/);
-		expect(factoriesSrc).toMatch(/buildChainDot[\s\S]*_operator = TSKindId\.Dot as const;/);
+	it('pins the arm kind in the form and drops the field from its config', () => {
+		const { wiring, typesSrc } = emit(chainRaw(DOT_OPTIONAL));
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
+		expect(wiring).toContain("K.chain$dot($at('buildChain'), TSKindId.Chain, { operator: TSKindId.Dot });");
 		expect(typesSrc).toMatch(/Optional \{\s+export type Config = Omit<ConfigFor<TSKindId\.Chain>, "operator">/);
 	});
 
@@ -76,13 +76,13 @@ describe('a refine() form selects a fixed-text node arm', () => {
 		const diagnostics = new DiagnosticSink();
 		linkPredicted(chainRaw(DOT_OPTIONAL, undefined, true), { diagnostics });
 		expect(diagnostics.all().filter((d) => d.code === 'refine-config-invalid').map((d) => d.message)).toEqual([]);
-		const { factoriesSrc } = emit(chainRaw(DOT_OPTIONAL, undefined, true));
-		expect(factoriesSrc).toMatch(/buildChainOptional[\s\S]*_operator = TSKindId\.OptionalChain as const;/);
+		const { wiring } = emit(chainRaw(DOT_OPTIONAL, undefined, true));
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
 	});
 
 	it('pins the same arm when it is selected by index', () => {
-		const { factoriesSrc } = emit(chainRaw([{ name: 'optional', selections: { 'operator:': 1 } }]));
-		expect(factoriesSrc).toMatch(/buildChainOptional[\s\S]*_operator = TSKindId\.OptionalChain as const;/);
+		const { wiring } = emit(chainRaw([{ name: 'optional', selections: { 'operator:': 1 } }]));
+		expect(wiring).toContain("K.chain$optional($at('buildChain'), TSKindId.Chain, { operator: TSKindId.OptionalChain });");
 	});
 
 	it('refuses an index that selects a node arm with no fixed text, naming the arm', () => {

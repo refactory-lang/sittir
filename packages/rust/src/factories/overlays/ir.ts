@@ -171,7 +171,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly orPatternPrefix: Builders['buildOrPatternPrefix'];
 	readonly pointerTypeConst: Builders['buildPointerTypeConst'];
 	readonly pointerTypeMut: Builders['buildPointerTypeMut'];
-	readonly rangeExpressionBounded: Builders['buildRangeExpressionBounded'];
+	readonly rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 	readonly rangeExpressionLowerBounded: Builders['buildRangeExpressionLowerBounded'];
 	readonly rangeExpressionUpperBounded: Builders['buildRangeExpressionUpperBounded'];
 	readonly rangeExpressionUnbounded: Builders['buildRangeExpressionUnbounded'];
@@ -609,6 +609,25 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negativeClause: implItemSemi$negativeClause
 		} as const)
 	);
+	const rangeExpressionBounded$exclusive: Overlay.Routes<Builders>['rangeExpressionBounded$exclusive'] =
+		K.rangeExpressionBounded$exclusive($at('buildRangeExpressionBounded'), TSKindId.RangeExpressionBounded, {
+			operator: TSKindId.DotDot
+		});
+	const rangeExpressionBounded$inclusive: Overlay.Routes<Builders>['rangeExpressionBounded$inclusive'] =
+		K.rangeExpressionBounded$inclusive($at('buildRangeExpressionBounded'), TSKindId.RangeExpressionBounded, {
+			operator: TSKindId.DotDotEq
+		});
+	const rangeExpressionBounded$legacy: Overlay.Routes<Builders>['rangeExpressionBounded$legacy'] =
+		K.rangeExpressionBounded$legacy($at('buildRangeExpressionBounded'), TSKindId.RangeExpressionBounded, {
+			operator: TSKindId.DotDotDot
+		});
+	const rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'] = Object.freeze(
+		Object.assign(delegate($at('buildRangeExpressionBounded')), {
+			exclusive: rangeExpressionBounded$exclusive,
+			inclusive: rangeExpressionBounded$inclusive,
+			legacy: rangeExpressionBounded$legacy
+		} as const)
+	);
 	const matchArmWithComma: Overlay.Routes<Builders>['matchArmWithComma'] = $at('matchArmWithComma$seated');
 	const matchArmBlockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'] = $at('matchArmBlockEnding$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
@@ -616,27 +635,37 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		'macroDefinitionBracket$seated'
 	);
 	const macroDefinitionBrace: Overlay.Routes<Builders>['macroDefinitionBrace'] = $at('macroDefinitionBrace$seated');
-	const rangePatternUpperBounded$dotDotEq: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDotEq'] =
-		K.rangePatternUpperBounded$dotDotEq($at('buildRangePatternUpperBounded'), TSKindId.DotDotEq);
-	const rangePatternUpperBounded$dotDot: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDot'] =
-		K.rangePatternUpperBounded$dotDot($at('buildRangePatternUpperBounded'), TSKindId.DotDot);
+	const rangePatternUpperBounded$exclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$exclusive'] =
+		K.rangePatternUpperBounded$exclusive($at('buildRangePatternUpperBounded'), TSKindId.RangePatternUpperBounded, {
+			operator: TSKindId.DotDot
+		});
+	const rangePatternUpperBounded$inclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$inclusive'] =
+		K.rangePatternUpperBounded$inclusive($at('buildRangePatternUpperBounded'), TSKindId.RangePatternUpperBounded, {
+			operator: TSKindId.DotDotEq
+		});
 	const rangePatternUpperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'] = Object.freeze(
-		Object.assign(delegate($at('buildRangePatternUpperBounded')), {
-			dotDotEq: rangePatternUpperBounded$dotDotEq,
-			dotDot: rangePatternUpperBounded$dotDot
+		Object.assign(delegate($at('rangePatternUpperBounded$seated')), {
+			exclusive: rangePatternUpperBounded$exclusive,
+			inclusive: rangePatternUpperBounded$inclusive
 		} as const)
 	);
-	const rangePatternBounded$dotDotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDotDot'] =
-		K.rangePatternBounded$dotDotDot($at('buildRangePatternBounded'), TSKindId.DotDotDot);
-	const rangePatternBounded$dotDotEq: Overlay.Routes<Builders>['rangePatternBounded$dotDotEq'] =
-		K.rangePatternBounded$dotDotEq($at('buildRangePatternBounded'), TSKindId.DotDotEq);
-	const rangePatternBounded$dotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDot'] =
-		K.rangePatternBounded$dotDot($at('buildRangePatternBounded'), TSKindId.DotDot);
+	const rangePatternBounded$exclusive: Overlay.Routes<Builders>['rangePatternBounded$exclusive'] =
+		K.rangePatternBounded$exclusive($at('buildRangePatternBounded'), TSKindId.RangePatternBounded, {
+			operator: TSKindId.DotDot
+		});
+	const rangePatternBounded$inclusive: Overlay.Routes<Builders>['rangePatternBounded$inclusive'] =
+		K.rangePatternBounded$inclusive($at('buildRangePatternBounded'), TSKindId.RangePatternBounded, {
+			operator: TSKindId.DotDotEq
+		});
+	const rangePatternBounded$legacy: Overlay.Routes<Builders>['rangePatternBounded$legacy'] =
+		K.rangePatternBounded$legacy($at('buildRangePatternBounded'), TSKindId.RangePatternBounded, {
+			operator: TSKindId.DotDotDot
+		});
 	const rangePatternBounded: Overlay.Routes<Builders>['rangePatternBounded'] = Object.freeze(
 		Object.assign(delegate($at('buildRangePatternBounded')), {
-			dotDotDot: rangePatternBounded$dotDotDot,
-			dotDotEq: rangePatternBounded$dotDotEq,
-			dotDot: rangePatternBounded$dotDot
+			exclusive: rangePatternBounded$exclusive,
+			inclusive: rangePatternBounded$inclusive,
+			legacy: rangePatternBounded$legacy
 		} as const)
 	);
 	const parametersElementsReceiver: Overlay.Routes<Builders>['parametersElementsReceiver'] = $at(
@@ -696,7 +725,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const rangeExpression: Overlay.Routes<Builders>['rangeExpression'] = Object.freeze({
-		bounded: $at('buildRangeExpressionBounded'),
+		bounded: rangeExpressionBounded,
 		lowerBounded: $at('buildRangeExpressionLowerBounded'),
 		upperBounded: $at('buildRangeExpressionUpperBounded'),
 		unbounded: $at('buildRangeExpressionUnbounded')
@@ -1035,7 +1064,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		orPatternPrefix: $at('buildOrPatternPrefix'),
 		pointerTypeConst: $at('buildPointerTypeConst'),
 		pointerTypeMut: $at('buildPointerTypeMut'),
-		rangeExpressionBounded: $at('buildRangeExpressionBounded'),
+		rangeExpressionBounded: rangeExpressionBounded,
 		rangeExpressionLowerBounded: $at('buildRangeExpressionLowerBounded'),
 		rangeExpressionUpperBounded: $at('buildRangeExpressionUpperBounded'),
 		rangeExpressionUnbounded: $at('buildRangeExpressionUnbounded'),
