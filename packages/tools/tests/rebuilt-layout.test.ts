@@ -146,3 +146,37 @@ describe('a statement list set to the statements it holds', () => {
 		expect(text).toMatch(/a\(\);\n[ \t]*\/\* c1 \*\/\n[ \t]*b\(\);/);
 	});
 });
+
+describe('a string that spans lines, rebuilt inside an indented block', () => {
+	it.each([
+		['java', 'class A {\n    String f() {\n        return """\n            one\n              two\n            """;\n    }\n}\n', '"""\n            one\n              two\n            """'],
+		['csharp', 'class A\n{\n    string F()\n    {\n        return @"one\n#if two\n";\n    }\n}\n', '@"one\n#if two\n"']
+	])('keeps its text (%s)', async (grammar, source, literal) => {
+		expect(await rebuiltThroughBuilders(grammar, source)).toContain(literal);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a parsed text block placed into a built, indented block (%s storage)', (nodeStorage) => {
+	it('keeps its text', async () => {
+		const literal = '"""\n   a\n   """';
+		using engine = (await createEngine(java as never, { nodeStorage })) as any;
+		const root = engine.parse(`class A { String f() { return ${literal}; } }`);
+		const block = [...root.$query().$descendants.ofType(engine.kinds.Block)][0] as any;
+		const returned = block.statements()[0].expression();
+		const built: string = engine.build.block(engine.build.returnStatement(returned)).$render();
+		expect(built).toContain(literal);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a C# directive inside an edited declaration (%s storage)', (nodeStorage) => {
+	it.each(['#pragma warning disable CS0618', '#if X'])('stays first on its line (%s)', async (directive) => {
+		using engine = (await createEngine(csharp as never, { nodeStorage })) as any;
+		const closing = directive.startsWith('#if') ? '\n#endif' : '';
+		const root = engine.parse(`class A {\n    [Old]\n${directive}\n    public int Z;${closing}\n}\n`);
+		const field = [...root.$query().$descendants.ofType(engine.kinds.FieldDeclaration)][0] as any;
+		if (field === undefined) return expect.fail('the source reads no field declaration');
+		const text = String(field.$with.modifiers(...field.modifiers()));
+		expect(text).toMatch(/(^|\n)[ \t]*#/);
+		expect(text).not.toMatch(/[^ \t\n][ \t]*#/);
+	});
+});
