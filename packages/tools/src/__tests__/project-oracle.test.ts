@@ -1,7 +1,10 @@
 import { fileURLToPath } from 'node:url';
 
+import { createEngine } from '@sittir/common';
+import { spanOf } from '@sittir/common/utils';
 import { describe, expect, it } from 'vitest';
 
+import { languageByName } from '../languages.ts';
 import {
 	compareResolver,
 	compareServer,
@@ -14,7 +17,8 @@ import {
 	type ProjectCase,
 	type ResolvedSite,
 	type ServedSite,
-	type Site
+	type Site,
+	type UsageSite
 } from '../scripts/project-oracle.ts';
 
 const CASES = projectCases(fileURLToPath(new URL('../../tests/__fixtures__/project', import.meta.url)));
@@ -31,30 +35,57 @@ const siteLabeled = ({ sites }: ProjectCase, label: string): LabeledSite => {
 	return found;
 };
 
-const madeUp = (source: string, sites: readonly object[]): ProjectCase => {
-	const roots = JSON.stringify([{ label: 'main', file: 'main.ts', sites }]);
-	return projectCase('made/up', JSON.parse(roots), () => source);
+const madeUp = (source: string, sites: readonly object[], supplied: readonly string[] = []): ProjectCase => {
+	const written = JSON.stringify({ supplied, roots: [{ label: 'main', file: 'main.ts', sites }] });
+	return projectCase('made/up', JSON.parse(written), () => source);
 };
 
 const placeOf = ({ root, span }: Site): Site => ({ root, span });
 const placesOf = (project: ProjectCase, ...labels: string[]): Site[] =>
 	labels.map((label) => placeOf(siteLabeled(project, label)));
-const declared = (project: ProjectCase, binding: string): Site[] =>
-	project.sites.filter((site) => 'declares' in site && site.declares === binding).map(placeOf);
-const used = (project: ProjectCase, binding: string): Site[] =>
-	project.sites.filter((site) => 'uses' in site && site.uses === binding).map(placeOf);
 
-const resolved = (project: ProjectCase): ResolvedSite[] =>
-	project.sites.map((site) => {
-		if ('unresolved' in site) return { ...placeOf(site), unresolved: site.unresolved };
-		const binding = 'declares' in site ? site.declares : site.uses;
-		return { ...placeOf(site), declarations: declared(project, binding), uses: used(project, binding) };
-	});
+const SIDES = ['value', 'type'];
+const declared = (project: ProjectCase, target: string, sides: readonly string[] = SIDES): Site[] =>
+	project.sites.flatMap((site) =>
+		'target' in site &&
+		site.target === target &&
+		site.declares &&
+		(site.namespaces ?? SIDES).some((side) => sides.includes(side))
+			? [placeOf(site)]
+			: []
+	);
+const used = (project: ProjectCase, target: string, sides: readonly string[] = SIDES): UsageSite[] =>
+	project.sites.flatMap((site) =>
+		'target' in site &&
+		site.target === target &&
+		site.usage !== undefined &&
+		(site.namespaces ?? SIDES).some((side) => sides.includes(side))
+			? [{ ...placeOf(site), ...site.usage }]
+			: []
+	);
+
+const resolved = (project: ProjectCase): ResolvedSite[] => {
+	const addresses = new Map<string, object>();
+	const addressOf = (target: string): object => {
+		if (!addresses.has(target)) addresses.set(target, {});
+		return addresses.get(target)!;
+	};
+	return project.sites.map((site) =>
+		'unresolved' in site
+			? { ...placeOf(site), unresolved: site.unresolved }
+			: {
+					...placeOf(site),
+					reference: addressOf(site.target),
+					declarations: declared(project, site.target, site.namespaces),
+					usages: used(project, site.target, site.namespaces)
+				}
+	);
+};
 
 const served = (project: ProjectCase): ServedSite[] =>
 	project.sites.map((site) => ({
 		...placeOf(site),
-		definitions: 'unresolved' in site ? [] : declared(project, 'declares' in site ? site.declares : site.uses)
+		definitions: 'unresolved' in site ? [] : declared(project, site.target, site.namespaces)
 	}));
 
 const changing = <A extends Site>(answers: readonly A[], at: Site, change: (answer: A) => A): A[] =>
@@ -63,23 +94,83 @@ const changing = <A extends Site>(answers: readonly A[], at: Site, change: (answ
 const rust = caseNamed('rust/shadowing');
 const python = caseNamed('python/closure');
 const typescript = caseNamed('typescript/overload');
+const shared = caseNamed('typescript/shared-symbol');
+const written = caseNamed('python/writes');
+const supplied = caseNamed('python/supplied');
 
 describe('project cases', () => {
-	it('are the three lexical ones, each with every site bound or refused', () => {
+	const starts = (sites: readonly Site[]): number[] => sites.map(({ span }) => span.start);
+
+	it('are these, each with every name it labels resolved or refused', () => {
 		expect(CASES.map(({ name, sites }) => [name, sites.length])).toEqual([
+			['python/broken', 1],
 			['python/closure', 10],
+			['python/imports', 3],
+			['python/members', 8],
+			['python/star-import', 1],
+			['python/supplied', 3],
+			['python/writes', 7],
+			['rust/macro', 7],
+			['rust/private', 5],
 			['rust/shadowing', 12],
-			['typescript/overload', 9]
+			['typescript/clash', 6],
+			['typescript/class', 5],
+			['typescript/members', 6],
+			['typescript/merged-interface', 2],
+			['typescript/nesting', 4],
+			['typescript/overload', 9],
+			['typescript/shared-symbol', 7],
+			['typescript/two-modules', 2],
+			['typescript/two-scripts', 3],
+			['typescript/with', 4],
+			['typescript/writes', 7]
 		]);
 	});
 
-	it('give an overload one binding with its three declarations and both calls', () => {
-		const starts = (sites: readonly Site[]): number[] => sites.map(({ span }) => span.start);
+	it('leave a name unresolved for every reason but an edit and a gap in the bindings', () => {
+		const given = new Set(
+			CASES.flatMap(({ sites }) => sites.flatMap((site) => ('unresolved' in site ? [site.unresolved] : [])))
+		);
+		expect(UNRESOLVED_REASONS.filter((reason) => !given.has(reason))).toEqual(['retired-target', 'unclassified']);
+	});
+
+	it('give an overload one target with its three declarations and both calls', () => {
 		expect([starts(declared(typescript, 'format')), starts(used(typescript, 'format'))]).toEqual([
 			[9, 49, 89],
 			[155, 168]
 		]);
 	});
+
+	it('give each side of a shared symbol its own declaration, and the export both', () => {
+		const at = (label: string): number[][] => {
+			const answer = resolved(shared).find(({ span }) => span.start === siteLabeled(shared, label).span.start)!;
+			return [starts(answer.declarations ?? []), starts(answer.usages ?? [])];
+		};
+		expect(['Shape, the constant', 'Shape, the type', 'Shape, exported'].map(at)).toEqual([
+			[[6], [76, 92]],
+			[[22], [51, 92]],
+			[
+				[6, 22],
+				[51, 76, 92]
+			]
+		]);
+	});
+
+	it.each(CASES.map((project) => [project.name, project] as const))(
+		'%s has a node at every place it labels',
+		async (name, { sources, sites }) => {
+			using engine = await createEngine(await languageByName(name.split('/')[0]!), { nodeStorage: 'object' });
+			const places = [...sources].flatMap(([root, source]) => {
+				const parsed = engine.parse(source);
+				expect(parsed.$errors.length === 0).toBe(name !== 'python/broken');
+				return [...engine.query(parsed).$descendants].flatMap((node) => {
+					const span = spanOf(node);
+					return span === undefined ? [] : [`${root} ${span.start}..${span.end}`];
+				});
+			});
+			expect(sites.filter(({ root, span }) => !places.includes(`${root} ${span.start}..${span.end}`))).toEqual([]);
+		}
+	);
 });
 
 describe('a case that contradicts itself is refused', () => {
@@ -108,19 +199,38 @@ describe('a case that contradicts itself is refused', () => {
 			'made/up: "a, declared" and "a, again" label one place'
 		],
 		[
-			'a use nothing declares',
+			'a usage nothing declares',
 			[{ label: 'a, read', text: 'a', at: [8, 9], uses: 'a' }],
 			'made/up "a, read": nothing declares a'
 		],
 		[
-			'a site with no expectation',
-			[{ label: 'a, read', text: 'a', at: [8, 9] }],
-			'made/up "a, read": give one of declares, uses and unresolved'
+			'a usage of a side nothing declares',
+			[
+				{ ...site, namespaces: ['value'] },
+				{ label: 'a, read', text: 'a', at: [8, 9], uses: 'a', namespaces: ['type'] }
+			],
+			'made/up "a, read": nothing declares a (type)'
 		],
 		[
-			'a site with two expectations',
+			'a site with no expectation',
+			[{ label: 'a, read', text: 'a', at: [8, 9] }],
+			'made/up "a, read": give the target it declares or uses, or the reason it has none'
+		],
+		[
+			'a site with a target and a reason',
 			[{ ...site, unresolved: 'undeclared' }],
-			'made/up "a, declared": give one of declares, uses and unresolved'
+			'made/up "a, declared": give the target it declares or uses, or the reason it has none'
+		],
+		[
+			'a site with two targets',
+			[{ ...site, uses: 'b' }],
+			'made/up "a, declared": give the target it declares or uses, or the reason it has none'
+		],
+		['a declaration that reads', [{ ...site, reads: true }], 'made/up "a, declared": only a usage reads or writes'],
+		[
+			'a usage that does neither',
+			[site, { label: 'a, read', text: 'a', at: [8, 9], uses: 'a', reads: false }],
+			'made/up "a, read": a usage reads, writes or does both'
 		],
 		[
 			'a reason that is not one',
@@ -133,7 +243,7 @@ describe('a case that contradicts itself is refused', () => {
 
 	it('two roots with one label', () => {
 		const root = { label: 'main', file: 'main.ts', sites: [] };
-		expect(() => projectCase('made/up', [root, root], () => '')).toThrow(
+		expect(() => projectCase('made/up', { roots: [root, root] }, () => '')).toThrow(
 			new Error('made/up: two roots are labeled "main"')
 		);
 	});
@@ -173,8 +283,9 @@ describe('a resolver', () => {
 	it('that picks another declaration with the same spelling disagrees', () => {
 		const wrong = answering(rust, 'x, read by the second let', (answer) => ({
 			...placeOf(answer),
+			reference: {},
 			declarations: placesOf(rust, 'x, declared by the second let'),
-			uses: used(rust, 'x, second')
+			usages: used(rust, 'x, second')
 		}));
 		expect(wrong).toEqual([
 			'rust/shadowing "x, read by the second let": expected the declaration "x, declared by the first let", got "x, declared by the second let"'
@@ -195,8 +306,9 @@ describe('a resolver', () => {
 	])('that %s of the declarations disagrees', (_, labels) => {
 		const wrong = answering(typescript, 'format, called with a string', (answer) => ({
 			...placeOf(answer),
+			reference: {},
 			declarations: placesOf(typescript, ...labels),
-			uses: used(typescript, 'format')
+			usages: used(typescript, 'format')
 		}));
 		expect(wrong).toHaveLength(1);
 		expect(wrong[0]).toContain(
@@ -212,15 +324,85 @@ describe('a resolver', () => {
 			'"x, read by the let in the block", "x, passed in the block" and "x, passed after the block"'
 		],
 		['gives none', [], 'none']
-	])('that %s of the uses disagrees', (_, labels, got) => {
+	])('that %s of the usages disagrees', (_, labels, got) => {
 		const wrong = answering(rust, 'x, declared by the second let', (answer) => ({
 			...placeOf(answer),
+			reference: {},
 			declarations: declared(rust, 'x, second'),
-			uses: placesOf(rust, ...labels)
+			usages: placesOf(rust, ...labels).map((place) => ({ ...place, reads: true, writes: false }))
 		}));
 		expect(wrong).toEqual([
-			`rust/shadowing "x, declared by the second let": expected the uses "x, read by the let in the block" and "x, passed after the block", got ${got}`
+			`rust/shadowing "x, declared by the second let": expected the usages "x, read by the let in the block" and "x, passed after the block", got ${got}`
 		]);
+	});
+
+	it('that takes a write for a read, or drops one side of an update, disagrees', () => {
+		const usages =
+			'the usages "total, assigned first" (writes), "total, assigned again" (writes), "total, added to" (reads and writes) and "total, passed"';
+		const changed = (at: string, access: { readonly reads: boolean; readonly writes: boolean }) =>
+			answering(written, 'total, passed', (answer) => ({
+				...placeOf(answer),
+				reference: {},
+				declarations: declared(written, 'total'),
+				usages: changing(used(written, 'total'), siteLabeled(written, at), (usage) => ({ ...usage, ...access }))
+			}));
+		expect(changed('total, assigned again', { reads: true, writes: false })).toEqual([
+			`python/writes "total, passed": expected ${usages}, got "total, assigned first" (writes), "total, assigned again", "total, added to" (reads and writes) and "total, passed"`
+		]);
+		expect(changed('total, added to', { reads: false, writes: true })).toEqual([
+			`python/writes "total, passed": expected ${usages}, got "total, assigned first" (writes), "total, assigned again" (writes), "total, added to" (writes) and "total, passed"`
+		]);
+	});
+
+	it('that answers one side of a shared symbol with both disagrees', () => {
+		expect(
+			answering(shared, 'Shape, in the annotation', (answer) => ({
+				...placeOf(answer),
+				reference: {},
+				declarations: declared(shared, 'Shape'),
+				usages: used(shared, 'Shape')
+			}))
+		).toEqual([
+			'typescript/shared-symbol "Shape, in the annotation": expected the declaration "Shape, the type", got "Shape, the constant" and "Shape, the type"'
+		]);
+	});
+
+	it('that gives one target two addresses, or two targets one, disagrees', () => {
+		const addressed = (label: string, from: string): readonly string[] => {
+			const answers = resolved(rust);
+			const place = siteLabeled(rust, from).span.start;
+			const { reference } = answers.find(({ span }) => span.start === place)!;
+			return compareResolver(
+				rust,
+				changing(answers, siteLabeled(rust, label), (answer) =>
+					answer.unresolved === undefined ? { ...answer, reference: reference! } : answer
+				)
+			);
+		};
+		expect(addressed('x, passed after the block', 'x, declared by the first let')).toEqual([
+			'rust/shadowing "x, passed after the block": expected the address of "x, declared by the second let", got the one of "x, declared by the first let"'
+		]);
+		expect(addressed('x, declared in the block', 'x, declared by the second let')).toEqual([
+			'rust/shadowing "x, declared in the block": expected an address of its own, got the one of "x, declared by the second let"'
+		]);
+		expect(
+			answering(rust, 'x, passed after the block', (answer) =>
+				answer.unresolved === undefined ? { ...answer, reference: {} } : answer
+			)
+		).toEqual([
+			'rust/shadowing "x, passed after the block": expected the address of "x, declared by the second let", got one no other site has'
+		]);
+	});
+
+	it('that finds a declaration for a name the language supplies disagrees', () => {
+		expect(
+			answering(supplied, 'print, called again', (answer) => ({
+				...placeOf(answer),
+				reference: {},
+				declarations: placesOf(supplied, 'len, called'),
+				usages: used(supplied, 'print')
+			}))
+		).toEqual(['python/supplied "print, called again": expected no declarations, got "len, called"']);
 	});
 
 	it.each(UNRESOLVED_REASONS)('that binds a name the case leaves %s disagrees', (reason) => {
@@ -230,15 +412,16 @@ describe('a resolver', () => {
 		]);
 		const wrong = answering(project, 'b', (answer) => ({
 			...placeOf(answer),
+			reference: {},
 			declarations: placesOf(project, 'a'),
-			uses: placesOf(project, 'b')
+			usages: []
 		}));
-		expect(wrong).toEqual([`made/up "b": expected no binding (${reason}), got "a"`]);
+		expect(wrong).toEqual([`made/up "b": expected no target (${reason}), got "a"`]);
 	});
 
 	it('that gives another reason disagrees', () => {
 		expect(answering(python, 'report, called', (answer) => ({ ...placeOf(answer), unresolved: 'member' }))).toEqual([
-			'python/closure "report, called": expected no binding (undeclared), got no binding (member)'
+			'python/closure "report, called": expected no target (undeclared), got no target (member)'
 		]);
 	});
 
@@ -249,7 +432,7 @@ describe('a resolver', () => {
 				unresolved: 'undeclared'
 			}))
 		).toEqual([
-			'python/closure "total, read before its assignment": expected the declaration "total, assigned after the closure", got no binding (undeclared)'
+			'python/closure "total, read before its assignment": expected the declaration "total, assigned after the closure", got no target (undeclared)'
 		]);
 	});
 
@@ -268,21 +451,23 @@ describe('a resolver', () => {
 		]);
 	});
 
-	it('that gives a reason beside a binding disagrees, wherever it is', () => {
+	it('that gives a reason beside a target disagrees, wherever it is', () => {
 		const [report, value] = [siteLabeled(python, 'report, called'), siteLabeled(python, 'value, read')];
 		// @ts-expect-error
 		const refusedAndBound: ResolvedSite = {
 			...placeOf(report),
 			unresolved: 'undeclared',
+			reference: {},
 			declarations: declared(python, 'outer'),
-			uses: []
+			usages: []
 		};
 		// @ts-expect-error
 		const boundAndRefused: ResolvedSite = {
 			...placeOf(value),
 			unresolved: 'dynamic',
+			reference: {},
 			declarations: declared(python, 'value'),
-			uses: used(python, 'value')
+			usages: used(python, 'value')
 		};
 		expect(
 			compareResolver(
@@ -294,15 +479,17 @@ describe('a resolver', () => {
 				)
 			)
 		).toEqual([
-			'python/closure "value, read": expected the declaration "value, declared", got "value, declared" beside no binding (dynamic)',
-			'python/closure "report, called": expected no binding (undeclared), got "outer, declared" beside no binding (undeclared)'
+			'python/closure "value, read": expected the declaration "value, declared", got "value, declared" beside no target (dynamic)',
+			'python/closure "report, called": expected no target (undeclared), got "outer, declared" beside no target (undeclared)'
 		]);
 	});
 
-	it('cannot leave out its uses', () => {
+	it('cannot leave out its usages or its address', () => {
 		// @ts-expect-error
-		const half: ResolvedSite = { ...placeOf(python.sites[0]!), declarations: [] };
-		expect(half.uses).toBeUndefined();
+		const noUsages: ResolvedSite = { ...placeOf(python.sites[0]!), reference: {}, declarations: [] };
+		// @ts-expect-error
+		const noAddress: ResolvedSite = { ...placeOf(python.sites[0]!), declarations: [], usages: [] };
+		expect([noUsages.usages, noAddress.reference]).toEqual([undefined, undefined]);
 	});
 });
 
@@ -353,15 +540,16 @@ describe('a language server', () => {
 
 	it('disagrees when it binds a name nothing declares', () => {
 		expect(answering(python, 'report, called', placesOf(python, 'within, declared')).disagreements).toEqual([
-			'python/closure "report, called": expected no binding (undeclared), got "within, declared"'
+			'python/closure "report, called": expected no target (undeclared), got "within, declared"'
 		]);
 	});
 
 	it('is not judged at a site it was not asked about, which is counted', () => {
-		const onUses = served(rust).map((answer, index) =>
-			'uses' in rust.sites[index]! ? answer : { ...answer, definitions: undefined }
-		);
-		expect(compareServer(rust, onUses)).toEqual({ ...NOTHING, agreements: 6, excluded: 6 });
+		const onUsages = served(rust).map((answer, index) => {
+			const site = rust.sites[index]!;
+			return 'usage' in site && site.usage !== undefined ? answer : { ...answer, definitions: undefined };
+		});
+		expect(compareServer(rust, onUsages)).toEqual({ ...NOTHING, agreements: 6, excluded: 6 });
 	});
 
 	it('disagrees at a site with no answer at all', () => {
@@ -387,12 +575,12 @@ describe('a language server', () => {
 
 	describe('that places a name outside the project', () => {
 		const project = madeUp('log(a);', [
-			{ label: 'log', text: 'log', at: [0, 3], unresolved: 'external' },
+			{ label: 'log', text: 'log', at: [0, 3], unresolved: 'missing-context' },
 			{ label: 'a', text: 'a', at: [4, 5], unresolved: 'undeclared' }
 		]);
 		const library = { root: 'file:///lib.d.ts', span: { start: 9, end: 12 } };
 
-		it('agrees on an external name', () => {
+		it('agrees on a name whose module or environment the project lacks', () => {
 			expect(answering(project, 'log', [library])).toEqual({
 				...NOTHING,
 				agreements: 1,
@@ -400,15 +588,28 @@ describe('a language server', () => {
 			});
 		});
 
-		it('disagrees on an external name when a definition is inside it', () => {
+		it('disagrees on one when a definition is inside the project', () => {
 			expect(answering(project, 'log', [library, ...placesOf(project, 'a')]).disagreements).toEqual([
-				'made/up "log": expected no binding (external), got file:///lib.d.ts 9..12 and "a"'
+				'made/up "log": expected no target (missing-context), got file:///lib.d.ts 9..12 and "a"'
+			]);
+		});
+
+		it('agrees on a name the language supplies, and is unanswered when it finds nothing for one', () => {
+			const builtin = { root: 'file:///builtins.pyi', span: { start: 40, end: 45 } };
+			const others = {
+				...NOTHING,
+				agreements: 1,
+				unanswered: ['python/supplied "len, called"', 'python/supplied "print, called again"']
+			};
+			expect(answering(supplied, 'print, called first', [builtin])).toEqual(others);
+			expect(answering(supplied, 'print, called first', placesOf(supplied, 'len, called')).disagreements).toEqual([
+				'python/supplied "print, called first": expected no declarations, got "len, called"'
 			]);
 		});
 
 		it('disagrees on any other name', () => {
 			expect(answering(project, 'a', [library]).disagreements).toEqual([
-				'made/up "a": expected no binding (undeclared), got file:///lib.d.ts 9..12'
+				'made/up "a": expected no target (undeclared), got file:///lib.d.ts 9..12'
 			]);
 			expect(answering(rust, 'x, passed in the block', [library]).disagreements).toEqual([
 				'rust/shadowing "x, passed in the block": expected the declaration "x, declared in the block", got file:///lib.d.ts 9..12'

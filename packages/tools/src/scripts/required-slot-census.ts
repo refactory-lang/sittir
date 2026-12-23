@@ -17,7 +17,7 @@ export const admittingSlots = async (
 ): Promise<{ strict: string[]; loose: string[] }> => {
 	const { AbstractAssembledCompound, AssembledLexedPattern, isRequired, slotFilledWhenOmitted, storageNodeOf } = await load('modelNodeMap');
 	const { lexedContentSlot } = await load('modelShared');
-	const { refineDefaultOf } = await load('emittersRefine');
+	const { defaultFormOf, pinnedPropertiesOf } = await load('modelRefineForms');
 	const nodeMap = await compileNodeMap(grammar);
 	const configPath = resolve(root, `packages/${grammar}/tsconfig.json`);
 	const parsed = ts.parseJsonConfigFileContent(
@@ -50,7 +50,8 @@ export const admittingSlots = async (
 		if (builder === undefined || param === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) continue;
 		const paramType = checker.getTypeAtLocation(param);
 		const callerSlots = nodeStorage.configSlots;
-		const defaulted = new Set(refineDefaultOf(nodeMap, node.kind)?.pinnedProperties);
+		const defaultForm = defaultFormOf(node, nodeMap);
+		const defaulted = new Set(defaultForm === undefined ? [] : pinnedPropertiesOf(defaultForm));
 		for (const slot of callerSlots) {
 			if (!isRequired(slot) || slotFilledWhenOmitted(slot, nodeMap) || defaulted.has(slot.propertyName)) continue;
 			const property = checker.getPropertyOfType(checker.getNonNullableType(paramType), slot.propertyName);

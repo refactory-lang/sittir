@@ -56,7 +56,7 @@ const MODULES = {
 	modelNodeMap: '../../codegen/src/compiler/model/node-map.ts',
 	emittersShared: '../../codegen/src/emitters/shared.ts',
 	modelShared: '../../codegen/src/compiler/model/shared.ts',
-	emittersRefine: '../../codegen/src/emitters/refine-emit.ts',
+	modelRefineForms: '../../codegen/src/compiler/model/refine-forms.ts',
 	generatedManifest: '../../codegen/src/scripts/generated-manifest.ts',
 	moduleClosure: '../../codegen/src/scripts/module-closure.ts',
 	workspaceCheck: '../../codegen/src/scripts/workspace-check.ts',
@@ -122,7 +122,7 @@ export interface CodegenSurface {
 	modelNodeMap: typeof import('../../codegen/src/compiler/model/node-map.ts');
 	emittersShared: typeof import('../../codegen/src/emitters/shared.ts');
 	modelShared: typeof import('../../codegen/src/compiler/model/shared.ts');
-	emittersRefine: typeof import('../../codegen/src/emitters/refine-emit.ts');
+	modelRefineForms: typeof import('../../codegen/src/compiler/model/refine-forms.ts');
 	generatedManifest: typeof import('../../codegen/src/scripts/generated-manifest.ts');
 	moduleClosure: typeof import('../../codegen/src/scripts/module-closure.ts');
 	workspaceCheck: typeof import('../../codegen/src/scripts/workspace-check.ts');

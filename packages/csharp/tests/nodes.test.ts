@@ -257,13 +257,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('checked.checked builds the parent', () => {
-			const node = ir.globalStatement.checked.checked({ block: [TSKindId.BreakStatement as never] });
+			const node = ir.globalStatement.checked.checked([TSKindId.BreakStatement as never]);
 			expect(node.$type).toBe(TSKindId.GlobalStatement);
 			expect((node as any).statement()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('checked.unchecked builds the parent', () => {
-			const node = ir.globalStatement.checked.unchecked({ block: [TSKindId.BreakStatement as never] });
+			const node = ir.globalStatement.checked.unchecked([TSKindId.BreakStatement as never]);
 			expect(node.$type).toBe(TSKindId.GlobalStatement);
 			expect((node as any).statement()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -295,13 +295,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('goto.case builds the parent', () => {
-			const node = ir.globalStatement.goto.case({});
+			const node = ir.globalStatement.goto.case();
 			expect(node.$type).toBe(TSKindId.GlobalStatement);
 			expect((node as any).statement()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('goto.default builds the parent', () => {
-			const node = ir.globalStatement.goto.default({});
+			const node = ir.globalStatement.goto.default();
 			expect(node.$type).toBe(TSKindId.GlobalStatement);
 			expect((node as any).statement()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -372,22 +372,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('global_attribute sub-factories', () => {
 		it('assembly builds the parent', () => {
-			const node = ir.globalAttribute.assembly({
-				attributes: [
-					{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
-			});
+			const node = ir.globalAttribute.assembly([
+				{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+			]);
 			expect(node.$type).toBe(TSKindId.GlobalAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.AssemblyKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('module builds the parent', () => {
-			const node = ir.globalAttribute.module({
-				attributes: [
-					{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
-			});
+			const node = ir.globalAttribute.module([
+				{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+			]);
 			expect(node.$type).toBe(TSKindId.GlobalAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ModuleKeyword);
@@ -447,7 +443,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.colon builds the parent', () => {
 			const node = ir.attributeArgument.arm.colon({
 				expression: TSKindId.BaseKeyword as never,
-				attributeArgumentArm: [{ name: { $type: TSKindId.Identifier, text: 'test' } as never }]
+				attributeArgumentArm: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.AttributeArgument);
 			expect((node as any).attributeArgumentArm()?.$type).toBe(TSKindId.AttributeArgumentArm);
@@ -456,7 +452,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm.eq builds the parent', () => {
 			const node = ir.attributeArgument.arm.eq({
 				expression: TSKindId.BaseKeyword as never,
-				attributeArgumentArm: [{ name: { $type: TSKindId.Identifier, text: 'test' } as never }]
+				attributeArgumentArm: [{ $type: TSKindId.Identifier, text: 'test' } as never]
 			});
 			expect(node.$type).toBe(TSKindId.AttributeArgument);
 			expect((node as any).attributeArgumentArm()?.$type).toBe(TSKindId.AttributeArgumentArm);
@@ -1369,18 +1365,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('constructor_initializer sub-factories', () => {
 		it('base builds the parent', () => {
-			const node = ir.constructorInitializer.base({
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.constructorInitializer.base([
+				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
+			]);
 			expect(node.$type).toBe(TSKindId.ConstructorInitializer);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
-			const node = ir.constructorInitializer.this({
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.constructorInitializer.this([
+				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
+			]);
 			expect(node.$type).toBe(TSKindId.ConstructorInitializer);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
@@ -1757,21 +1753,21 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('function_pointer_parameter sub-factories', () => {
 		it('ref builds the parent', () => {
-			const node = ir.functionPointerParameter.ref({ type: TSKindId.ImplicitType as never });
+			const node = ir.functionPointerParameter.ref(TSKindId.ImplicitType as never);
 			expect(node.$type).toBe(TSKindId.FunctionPointerParameter);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.RefKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('out builds the parent', () => {
-			const node = ir.functionPointerParameter.out({ type: TSKindId.ImplicitType as never });
+			const node = ir.functionPointerParameter.out(TSKindId.ImplicitType as never);
 			expect(node.$type).toBe(TSKindId.FunctionPointerParameter);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.OutKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('in builds the parent', () => {
-			const node = ir.functionPointerParameter.in({ type: TSKindId.ImplicitType as never });
+			const node = ir.functionPointerParameter.in(TSKindId.ImplicitType as never);
 			expect(node.$type).toBe(TSKindId.FunctionPointerParameter);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.InKeyword);
@@ -1863,14 +1859,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('checked_statement sub-factories', () => {
 		it('checked builds the parent', () => {
-			const node = ir.checkedStatement.checked({ block: [TSKindId.BreakStatement as never] });
+			const node = ir.checkedStatement.checked([TSKindId.BreakStatement as never]);
 			expect(node.$type).toBe(TSKindId.CheckedStatement);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.CheckedKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('unchecked builds the parent', () => {
-			const node = ir.checkedStatement.unchecked({ block: [TSKindId.BreakStatement as never] });
+			const node = ir.checkedStatement.unchecked([TSKindId.BreakStatement as never]);
 			expect(node.$type).toBe(TSKindId.CheckedStatement);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.UncheckedKeyword);
@@ -2058,7 +2054,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('default builds the parent', () => {
-			const node = ir.switchSection.default({});
+			const node = ir.switchSection.default();
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			const seated = (node as any).switchSectionArm2();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
@@ -2089,7 +2085,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('arm2.switchSectionArm1.discard builds the parent', () => {
-			const node = ir.switchSection.arm2.switchSectionArm1.discard({ switchSectionArm2: [{}] });
+			const node = ir.switchSection.arm2.switchSectionArm1.discard({ switchSectionArm2: [] });
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -2373,7 +2369,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.postfixUnaryExpression.plusPlus builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.postfixUnaryExpression.plusPlus({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2381,7 +2377,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.postfixUnaryExpression.dashDash builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.postfixUnaryExpression.dashDash({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2389,7 +2385,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.postfixUnaryExpression.bang builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.postfixUnaryExpression.bang({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2397,7 +2393,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.plusPlus builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.plusPlus({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2405,7 +2401,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.dashDash builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.dashDash({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2413,7 +2409,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.plus builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.plus({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2421,7 +2417,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.dash builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.dash({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2429,7 +2425,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.bang builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.bang({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2437,7 +2433,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.tilde builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.tilde({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2445,7 +2441,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.amp builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.amp({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2453,7 +2449,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.constant.prefixUnaryExpression.caret builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.constant.prefixUnaryExpression.caret({
-				switchSectionArm2: [{ pattern: [{ expression: TSKindId.BaseKeyword as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.BaseKeyword as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2535,7 +2531,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.declaration.discard builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.declaration.discard({
-				switchSectionArm2: [{ pattern: [{ type: TSKindId.ImplicitType as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.ImplicitType as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2602,7 +2598,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('arm2.switchSectionArm1.parenthesizedWithDesignation.discard builds the parent', () => {
 			const node = ir.switchSection.arm2.switchSectionArm1.parenthesizedWithDesignation.discard({
-				switchSectionArm2: [{ pattern: [{ pattern: TSKindId.Discard as never }] }]
+				switchSectionArm2: [{ pattern: [TSKindId.Discard as never] }]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchSection);
 			expect((node as any).switchSectionArm2()).toBeDefined();
@@ -2798,14 +2794,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('goto_statement sub-factories', () => {
 		it('case builds the parent', () => {
-			const node = ir.gotoStatement.case({});
+			const node = ir.gotoStatement.case();
 			expect(node.$type).toBe(TSKindId.GotoStatement);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.CaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('default builds the parent', () => {
-			const node = ir.gotoStatement.default({});
+			const node = ir.gotoStatement.default();
 			expect(node.$type).toBe(TSKindId.GotoStatement);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
@@ -2959,7 +2955,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('parenthesized_pattern_with_designation sub-factories', () => {
 		it('discard builds the parent', () => {
-			const node = ir.parenthesizedPatternWithDesignation.discard({ pattern: TSKindId.Discard as never });
+			const node = ir.parenthesizedPatternWithDesignation.discard(TSKindId.Discard as never);
 			expect(node.$type).toBe(TSKindId.ParenthesizedPatternWithDesignation);
 			const seated = (node as any).variableDesignation();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Discard);
@@ -3138,67 +3134,67 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('postfixUnaryExpression.plusPlus builds the parent', () => {
-			const node = ir.constantPattern.postfixUnaryExpression.plusPlus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.postfixUnaryExpression.plusPlus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('postfixUnaryExpression.dashDash builds the parent', () => {
-			const node = ir.constantPattern.postfixUnaryExpression.dashDash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.postfixUnaryExpression.dashDash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('postfixUnaryExpression.bang builds the parent', () => {
-			const node = ir.constantPattern.postfixUnaryExpression.bang({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.postfixUnaryExpression.bang(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.plusPlus builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.plusPlus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.plusPlus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.dashDash builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.dashDash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.dashDash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.plus builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.plus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.plus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.dash builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.dash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.dash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.bang builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.bang({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.bang(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.tilde builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.tilde({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.tilde(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.amp builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.amp({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.amp(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('prefixUnaryExpression.caret builds the parent', () => {
-			const node = ir.constantPattern.prefixUnaryExpression.caret({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.constantPattern.prefixUnaryExpression.caret(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.ConstantPattern);
 			expect((node as any).content()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
@@ -3541,7 +3537,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('declaration_pattern sub-factories', () => {
 		it('discard builds the parent', () => {
-			const node = ir.declarationPattern.discard({ type: TSKindId.ImplicitType as never });
+			const node = ir.declarationPattern.discard(TSKindId.ImplicitType as never);
 			expect(node.$type).toBe(TSKindId.DeclarationPattern);
 			const seated = (node as any).variableDesignation();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Discard);
@@ -3627,21 +3623,21 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('postfix_unary_expression sub-factories', () => {
 		it('plusPlus builds the parent', () => {
-			const node = ir.postfixUnaryExpression.plusPlus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.postfixUnaryExpression.plusPlus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.PlusPlus);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('dashDash builds the parent', () => {
-			const node = ir.postfixUnaryExpression.dashDash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.postfixUnaryExpression.dashDash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DashDash);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('bang builds the parent', () => {
-			const node = ir.postfixUnaryExpression.bang({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.postfixUnaryExpression.bang(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
@@ -3664,56 +3660,56 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('prefix_unary_expression sub-factories', () => {
 		it('plusPlus builds the parent', () => {
-			const node = ir.prefixUnaryExpression.plusPlus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.plusPlus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.PlusPlus);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('dashDash builds the parent', () => {
-			const node = ir.prefixUnaryExpression.dashDash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.dashDash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DashDash);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('plus builds the parent', () => {
-			const node = ir.prefixUnaryExpression.plus({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.plus(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Plus);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('dash builds the parent', () => {
-			const node = ir.prefixUnaryExpression.dash({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.dash(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Dash);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('bang builds the parent', () => {
-			const node = ir.prefixUnaryExpression.bang({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.bang(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('tilde builds the parent', () => {
-			const node = ir.prefixUnaryExpression.tilde({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.tilde(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Tilde);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('amp builds the parent', () => {
-			const node = ir.prefixUnaryExpression.amp({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.amp(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Amp);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('caret builds the parent', () => {
-			const node = ir.prefixUnaryExpression.caret({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.prefixUnaryExpression.caret(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Caret);
@@ -4054,14 +4050,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('checked_expression sub-factories', () => {
 		it('checked builds the parent', () => {
-			const node = ir.checkedExpression.checked({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.checkedExpression.checked(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.CheckedExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.CheckedKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('unchecked builds the parent', () => {
-			const node = ir.checkedExpression.unchecked({ expression: TSKindId.BaseKeyword as never });
+			const node = ir.checkedExpression.unchecked(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.CheckedExpression);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.UncheckedKeyword);
@@ -5275,14 +5271,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('preproc_line sub-factories', () => {
 		it('default builds the parent', () => {
-			const node = ir.preprocLine.default({ preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never });
+			const node = ir.preprocLine.default({ $type: TSKindId.PreprocIfText2, text: '\n' } as never);
 			expect(node.$type).toBe(TSKindId.PreprocLine);
 			const seated = (node as any).content();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('hidden builds the parent', () => {
-			const node = ir.preprocLine.hidden({ preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never });
+			const node = ir.preprocLine.hidden({ $type: TSKindId.PreprocIfText2, text: '\n' } as never);
 			expect(node.$type).toBe(TSKindId.PreprocLine);
 			const seated = (node as any).content();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.HiddenKeyword);
@@ -5382,7 +5378,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm1.disable builds the parent', () => {
 			const node = ir.preprocPragma.arm1.disable({
 				preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never,
-				content: [{}]
+				content: []
 			});
 			expect(node.$type).toBe(TSKindId.PreprocPragma);
 			expect((node as any).content()?.$type).toBe(TSKindId.PreprocPragmaArm1);
@@ -5391,7 +5387,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('arm1.restore builds the parent', () => {
 			const node = ir.preprocPragma.arm1.restore({
 				preprocIfText2: { $type: TSKindId.PreprocIfText2, text: '\n' } as never,
-				content: [{}]
+				content: []
 			});
 			expect(node.$type).toBe(TSKindId.PreprocPragma);
 			expect((node as any).content()?.$type).toBe(TSKindId.PreprocPragmaArm1);
@@ -5806,6 +5802,23 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.ordering({ expression: TSKindId.BaseKeyword as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('ordering sub-factories', () => {
+		it('ascending builds the parent', () => {
+			const node = ir.ordering.ascending(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.Ordering);
+			const direction = (node as any).direction();
+			expect(direction?.$text?.() ?? direction).toBe(TSKindId.AscendingKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('descending builds the parent', () => {
+			const node = ir.ordering.descending(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.Ordering);
+			const direction = (node as any).direction();
+			expect(direction?.$text?.() ?? direction).toBe(TSKindId.DescendingKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

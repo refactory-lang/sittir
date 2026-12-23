@@ -1,0 +1,19 @@
+{
+	"roots": [
+		{
+			"label": "model",
+			"file": "model.ts",
+			"sites": [
+				{ "label": "Model, declared", "text": "Model", "at": [6, 11], "declares": "Model" }
+			]
+		},
+		{
+			"label": "service",
+			"file": "service.ts",
+			"sites": [
+				{ "label": "Service, declared", "text": "Service", "at": [6, 13], "declares": "Service" },
+				{ "label": "Model, extended", "text": "Model", "at": [22, 27], "uses": "Model" }
+			]
+		}
+	]
+}

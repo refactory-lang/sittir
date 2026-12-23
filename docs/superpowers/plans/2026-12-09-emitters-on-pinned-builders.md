@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -402,7 +402,7 @@ The portable build emitter moves in as its first module. `portable/build.ts` sta
   - `emitModule<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with the memo slot of the grammar and the module.
 - Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
   - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
-- Produces, in `packages/codegen/src/generate.ts`:
+- Produces, in `packages/codegen/src/emit-generated.ts`:
   - `emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted>`, with `interface Emitted { readonly text: string; readonly diagnostics: readonly EmitDiagnostic[] }`.
   - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
   - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
@@ -556,6 +556,8 @@ The recipe, for `src/render/node.rs`, then `src/render/hash.rs`, `packages/<g>/s
 
 The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`grammar-shapes/emit-grammar-shape.ts`). Module key: `grammar-shape.ts`. The gate is the shapes regenerated with the same tokens and comments, in place of the grammar regeneration. Their layout may change (Task 4, Layout): eight object literals the string emitter breaks are written on one line where they fit.
 
+Done. The eight shapes hold the same tokens as before; the render writes a short object on one line. `emitGenerated` and `Emitted` moved from `generate.ts` to `emit-generated.ts`, so the shape script and generation share them without a cycle; that module and `emit-grammar-shape.ts` are outside the compiler type-check project.
+
 ### Task 22: The vocabulary generator
 
 **Out** (the user, 2026-12-10, "Leave it out"). The vocabulary generator's emitters seeded the vocabulary; the tool keeps writing and checking its 209 files as it does today (spec, Non-goals).
@@ -575,7 +577,7 @@ The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-sour
 
 **Files:**
 - Modify: `packages/codegen/src/run-codegen.ts` (`writeModule`, `writeData`)
-- Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
+- Modify: `packages/codegen/src/emit-generated.ts` (`Emitted.text` is `EmittedText`)
 - Modify: the tools generators' writes, all but the vocabulary generator's, which stays as it is (Task 22)
 - Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
 - Modify: `packages/tools/src/probe/stages.ts`, which reads a kind's interface out of `emitTypes`'s text with a regex; it reads the declaration from the types module's emit input and `emitTypes` and the text printer of the type items are then deleted.

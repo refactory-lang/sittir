@@ -1,75 +1,29 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const javaGrammarShape = {
 	name: 'java',
 	rules: {
-		program: {
-			type: 'REPEAT',
-			content: {
-				type: 'SYMBOL',
-				name: '_toplevel_statement'
-			}
-		},
+		program: { type: 'REPEAT', content: { type: 'SYMBOL', name: '_toplevel_statement' } },
 		_toplevel_statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'method_declaration'
-				}
+				{ type: 'SYMBOL', name: 'statement' },
+				{ type: 'SYMBOL', name: 'method_declaration' }
 			]
 		},
 		_literal: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'decimal_integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'hex_integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'octal_integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'binary_integer_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'decimal_floating_point_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'hex_floating_point_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'true'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'false'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'character_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'null_literal'
-				}
+				{ type: 'SYMBOL', name: 'decimal_integer_literal' },
+				{ type: 'SYMBOL', name: 'hex_integer_literal' },
+				{ type: 'SYMBOL', name: 'octal_integer_literal' },
+				{ type: 'SYMBOL', name: 'binary_integer_literal' },
+				{ type: 'SYMBOL', name: 'decimal_floating_point_literal' },
+				{ type: 'SYMBOL', name: 'hex_floating_point_literal' },
+				{ type: 'SYMBOL', name: 'true' },
+				{ type: 'SYMBOL', name: 'false' },
+				{ type: 'SYMBOL', name: 'character_literal' },
+				{ type: 'SYMBOL', name: 'string_literal' },
+				{ type: 'SYMBOL', name: 'null_literal' }
 			]
 		},
 		decimal_integer_literal: {
@@ -82,55 +36,29 @@ export const javaGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '0'
-								},
+								{ type: 'STRING', value: '0' },
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'PATTERN',
-											value: '[1-9]'
-										},
+										{ type: 'PATTERN', value: '[1-9]' },
 										{
 											type: 'CHOICE',
 											members: [
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'STRING',
-																	value: '_'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														},
+														{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 														{
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'PATTERN',
-																	value: '[0-9]+'
-																},
+																{ type: 'PATTERN', value: '[0-9]+' },
 																{
 																	type: 'REPEAT',
 																	content: {
 																		type: 'SEQ',
 																		members: [
-																			{
-																				type: 'PATTERN',
-																				value: '_+'
-																			},
-																			{
-																				type: 'PATTERN',
-																				value: '[0-9]+'
-																			}
+																			{ type: 'PATTERN', value: '_+' },
+																			{ type: 'PATTERN', value: '[0-9]+' }
 																		]
 																	}
 																}
@@ -138,9 +66,7 @@ export const javaGrammarShape = {
 														}
 													]
 												},
-												{
-													type: 'BLANK'
-												}
+												{ type: 'BLANK' }
 											]
 										}
 									]
@@ -154,19 +80,11 @@ export const javaGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
+									{ type: 'STRING', value: 'l' },
+									{ type: 'STRING', value: 'L' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -180,14 +98,8 @@ export const javaGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '0x'
-							},
-							{
-								type: 'STRING',
-								value: '0X'
-							}
+							{ type: 'STRING', value: '0x' },
+							{ type: 'STRING', value: '0X' }
 						]
 					},
 					{
@@ -195,23 +107,14 @@ export const javaGrammarShape = {
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'PATTERN',
-									value: '[A-Fa-f0-9]+'
-								},
+								{ type: 'PATTERN', value: '[A-Fa-f0-9]+' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: '_'
-											},
-											{
-												type: 'PATTERN',
-												value: '[A-Fa-f0-9]+'
-											}
+											{ type: 'STRING', value: '_' },
+											{ type: 'PATTERN', value: '[A-Fa-f0-9]+' }
 										]
 									}
 								}
@@ -224,19 +127,11 @@ export const javaGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
+									{ type: 'STRING', value: 'l' },
+									{ type: 'STRING', value: 'L' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -250,40 +145,22 @@ export const javaGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '0o'
-							},
-							{
-								type: 'STRING',
-								value: '0O'
-							},
-							{
-								type: 'STRING',
-								value: '0'
-							}
+							{ type: 'STRING', value: '0o' },
+							{ type: 'STRING', value: '0O' },
+							{ type: 'STRING', value: '0' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[0-7]+'
-							},
+							{ type: 'PATTERN', value: '[0-7]+' },
 							{
 								type: 'REPEAT',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: '_'
-										},
-										{
-											type: 'PATTERN',
-											value: '[0-7]+'
-										}
+										{ type: 'STRING', value: '_' },
+										{ type: 'PATTERN', value: '[0-7]+' }
 									]
 								}
 							}
@@ -295,19 +172,11 @@ export const javaGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
+									{ type: 'STRING', value: 'l' },
+									{ type: 'STRING', value: 'L' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -321,36 +190,21 @@ export const javaGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '0b'
-							},
-							{
-								type: 'STRING',
-								value: '0B'
-							}
+							{ type: 'STRING', value: '0b' },
+							{ type: 'STRING', value: '0B' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[01]+'
-							},
+							{ type: 'PATTERN', value: '[01]+' },
 							{
 								type: 'REPEAT',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: '_'
-										},
-										{
-											type: 'PATTERN',
-											value: '[01]+'
-										}
+										{ type: 'STRING', value: '_' },
+										{ type: 'PATTERN', value: '[01]+' }
 									]
 								}
 							}
@@ -362,19 +216,11 @@ export const javaGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'STRING',
-										value: 'l'
-									},
-									{
-										type: 'STRING',
-										value: 'L'
-									}
+									{ type: 'STRING', value: 'l' },
+									{ type: 'STRING', value: 'L' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -393,33 +239,21 @@ export const javaGrammarShape = {
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
+										{ type: 'PATTERN', value: '[0-9]+' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
+													{ type: 'STRING', value: '_' },
+													{ type: 'PATTERN', value: '[0-9]+' }
 												]
 											}
 										}
 									]
 								}
 							},
-							{
-								type: 'STRING',
-								value: '.'
-							},
+							{ type: 'STRING', value: '.' },
 							{
 								type: 'CHOICE',
 								members: [
@@ -428,32 +262,21 @@ export const javaGrammarShape = {
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '[0-9]+'
-												},
+												{ type: 'PATTERN', value: '[0-9]+' },
 												{
 													type: 'REPEAT',
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[0-9]+'
-															}
+															{ type: 'STRING', value: '_' },
+															{ type: 'PATTERN', value: '[0-9]+' }
 														]
 													}
 												}
 											]
 										}
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
 							{
@@ -462,29 +285,18 @@ export const javaGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[eE]'
-											},
+											{ type: 'PATTERN', value: '[eE]' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: '-'
-															},
-															{
-																type: 'STRING',
-																value: '+'
-															}
+															{ type: 'STRING', value: '-' },
+															{ type: 'STRING', value: '+' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											},
 											{
@@ -492,23 +304,14 @@ export const javaGrammarShape = {
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
+														{ type: 'PATTERN', value: '[0-9]+' },
 														{
 															type: 'REPEAT',
 															content: {
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
+																	{ type: 'STRING', value: '_' },
+																	{ type: 'PATTERN', value: '[0-9]+' }
 																]
 															}
 														}
@@ -517,54 +320,29 @@ export const javaGrammarShape = {
 											}
 										]
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[fFdD]'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[fFdD]' }, { type: 'BLANK' }] }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '.'
-							},
+							{ type: 'STRING', value: '.' },
 							{
 								type: 'TOKEN',
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
+										{ type: 'PATTERN', value: '[0-9]+' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
+													{ type: 'STRING', value: '_' },
+													{ type: 'PATTERN', value: '[0-9]+' }
 												]
 											}
 										}
@@ -577,29 +355,18 @@ export const javaGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[eE]'
-											},
+											{ type: 'PATTERN', value: '[eE]' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: '-'
-															},
-															{
-																type: 'STRING',
-																value: '+'
-															}
+															{ type: 'STRING', value: '-' },
+															{ type: 'STRING', value: '+' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											},
 											{
@@ -607,23 +374,14 @@ export const javaGrammarShape = {
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
+														{ type: 'PATTERN', value: '[0-9]+' },
 														{
 															type: 'REPEAT',
 															content: {
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
+																	{ type: 'STRING', value: '_' },
+																	{ type: 'PATTERN', value: '[0-9]+' }
 																]
 															}
 														}
@@ -632,23 +390,10 @@ export const javaGrammarShape = {
 											}
 										]
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[fFdD]'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[fFdD]' }, { type: 'BLANK' }] }
 						]
 					},
 					{
@@ -659,55 +404,29 @@ export const javaGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '0'
-										},
+										{ type: 'STRING', value: '0' },
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '[1-9]'
-												},
+												{ type: 'PATTERN', value: '[1-9]' },
 												{
 													type: 'CHOICE',
 													members: [
 														{
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 																{
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]+'
-																		},
+																		{ type: 'PATTERN', value: '[0-9]+' },
 																		{
 																			type: 'REPEAT',
 																			content: {
 																				type: 'SEQ',
 																				members: [
-																					{
-																						type: 'PATTERN',
-																						value: '_+'
-																					},
-																					{
-																						type: 'PATTERN',
-																						value: '[0-9]+'
-																					}
+																					{ type: 'PATTERN', value: '_+' },
+																					{ type: 'PATTERN', value: '[0-9]+' }
 																				]
 																			}
 																		}
@@ -715,9 +434,7 @@ export const javaGrammarShape = {
 																}
 															]
 														},
-														{
-															type: 'BLANK'
-														}
+														{ type: 'BLANK' }
 													]
 												}
 											]
@@ -725,29 +442,18 @@ export const javaGrammarShape = {
 									]
 								}
 							},
-							{
-								type: 'PATTERN',
-								value: '[eE]'
-							},
+							{ type: 'PATTERN', value: '[eE]' },
 							{
 								type: 'CHOICE',
 								members: [
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'STRING',
-												value: '-'
-											},
-											{
-												type: 'STRING',
-												value: '+'
-											}
+											{ type: 'STRING', value: '-' },
+											{ type: 'STRING', value: '+' }
 										]
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
 							{
@@ -755,41 +461,21 @@ export const javaGrammarShape = {
 								content: {
 									type: 'SEQ',
 									members: [
-										{
-											type: 'PATTERN',
-											value: '[0-9]+'
-										},
+										{ type: 'PATTERN', value: '[0-9]+' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: '_'
-													},
-													{
-														type: 'PATTERN',
-														value: '[0-9]+'
-													}
+													{ type: 'STRING', value: '_' },
+													{ type: 'PATTERN', value: '[0-9]+' }
 												]
 											}
 										}
 									]
 								}
 							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'PATTERN',
-										value: '[fFdD]'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[fFdD]' }, { type: 'BLANK' }] }
 						]
 					},
 					{
@@ -800,55 +486,29 @@ export const javaGrammarShape = {
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'STRING',
-											value: '0'
-										},
+										{ type: 'STRING', value: '0' },
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '[1-9]'
-												},
+												{ type: 'PATTERN', value: '[1-9]' },
 												{
 													type: 'CHOICE',
 													members: [
 														{
 															type: 'SEQ',
 															members: [
-																{
-																	type: 'CHOICE',
-																	members: [
-																		{
-																			type: 'STRING',
-																			value: '_'
-																		},
-																		{
-																			type: 'BLANK'
-																		}
-																	]
-																},
+																{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 																{
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'PATTERN',
-																			value: '[0-9]+'
-																		},
+																		{ type: 'PATTERN', value: '[0-9]+' },
 																		{
 																			type: 'REPEAT',
 																			content: {
 																				type: 'SEQ',
 																				members: [
-																					{
-																						type: 'PATTERN',
-																						value: '_+'
-																					},
-																					{
-																						type: 'PATTERN',
-																						value: '[0-9]+'
-																					}
+																					{ type: 'PATTERN', value: '_+' },
+																					{ type: 'PATTERN', value: '[0-9]+' }
 																				]
 																			}
 																		}
@@ -856,9 +516,7 @@ export const javaGrammarShape = {
 																}
 															]
 														},
-														{
-															type: 'BLANK'
-														}
+														{ type: 'BLANK' }
 													]
 												}
 											]
@@ -872,29 +530,18 @@ export const javaGrammarShape = {
 									{
 										type: 'SEQ',
 										members: [
-											{
-												type: 'PATTERN',
-												value: '[eE]'
-											},
+											{ type: 'PATTERN', value: '[eE]' },
 											{
 												type: 'CHOICE',
 												members: [
 													{
 														type: 'CHOICE',
 														members: [
-															{
-																type: 'STRING',
-																value: '-'
-															},
-															{
-																type: 'STRING',
-																value: '+'
-															}
+															{ type: 'STRING', value: '-' },
+															{ type: 'STRING', value: '+' }
 														]
 													},
-													{
-														type: 'BLANK'
-													}
+													{ type: 'BLANK' }
 												]
 											},
 											{
@@ -902,23 +549,14 @@ export const javaGrammarShape = {
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'PATTERN',
-															value: '[0-9]+'
-														},
+														{ type: 'PATTERN', value: '[0-9]+' },
 														{
 															type: 'REPEAT',
 															content: {
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[0-9]+'
-																	}
+																	{ type: 'STRING', value: '_' },
+																	{ type: 'PATTERN', value: '[0-9]+' }
 																]
 															}
 														}
@@ -927,15 +565,10 @@ export const javaGrammarShape = {
 											}
 										]
 									},
-									{
-										type: 'BLANK'
-									}
+									{ type: 'BLANK' }
 								]
 							},
-							{
-								type: 'PATTERN',
-								value: '[fFdD]'
-							}
+							{ type: 'PATTERN', value: '[fFdD]' }
 						]
 					}
 				]
@@ -949,14 +582,8 @@ export const javaGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'STRING',
-								value: '0x'
-							},
-							{
-								type: 'STRING',
-								value: '0X'
-							}
+							{ type: 'STRING', value: '0x' },
+							{ type: 'STRING', value: '0X' }
 						]
 					},
 					{
@@ -970,41 +597,21 @@ export const javaGrammarShape = {
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '[A-Fa-f0-9]+'
-												},
+												{ type: 'PATTERN', value: '[A-Fa-f0-9]+' },
 												{
 													type: 'REPEAT',
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[A-Fa-f0-9]+'
-															}
+															{ type: 'STRING', value: '_' },
+															{ type: 'PATTERN', value: '[A-Fa-f0-9]+' }
 														]
 													}
 												}
 											]
 										}
 									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'STRING',
-												value: '.'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									{ type: 'CHOICE', members: [{ type: 'STRING', value: '.' }, { type: 'BLANK' }] }
 								]
 							},
 							{
@@ -1018,60 +625,37 @@ export const javaGrammarShape = {
 												content: {
 													type: 'SEQ',
 													members: [
-														{
-															type: 'PATTERN',
-															value: '[A-Fa-f0-9]+'
-														},
+														{ type: 'PATTERN', value: '[A-Fa-f0-9]+' },
 														{
 															type: 'REPEAT',
 															content: {
 																type: 'SEQ',
 																members: [
-																	{
-																		type: 'STRING',
-																		value: '_'
-																	},
-																	{
-																		type: 'PATTERN',
-																		value: '[A-Fa-f0-9]+'
-																	}
+																	{ type: 'STRING', value: '_' },
+																	{ type: 'PATTERN', value: '[A-Fa-f0-9]+' }
 																]
 															}
 														}
 													]
 												}
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
-									{
-										type: 'STRING',
-										value: '.'
-									},
+									{ type: 'STRING', value: '.' },
 									{
 										type: 'TOKEN',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'PATTERN',
-													value: '[A-Fa-f0-9]+'
-												},
+												{ type: 'PATTERN', value: '[A-Fa-f0-9]+' },
 												{
 													type: 'REPEAT',
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: '_'
-															},
-															{
-																type: 'PATTERN',
-																value: '[A-Fa-f0-9]+'
-															}
+															{ type: 'STRING', value: '_' },
+															{ type: 'PATTERN', value: '[A-Fa-f0-9]+' }
 														]
 													}
 												}
@@ -1088,29 +672,18 @@ export const javaGrammarShape = {
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'PATTERN',
-										value: '[pP]'
-									},
+									{ type: 'PATTERN', value: '[pP]' },
 									{
 										type: 'CHOICE',
 										members: [
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'STRING',
-														value: '-'
-													},
-													{
-														type: 'STRING',
-														value: '+'
-													}
+													{ type: 'STRING', value: '-' },
+													{ type: 'STRING', value: '+' }
 												]
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									},
 									{
@@ -1118,55 +691,29 @@ export const javaGrammarShape = {
 										content: {
 											type: 'CHOICE',
 											members: [
-												{
-													type: 'STRING',
-													value: '0'
-												},
+												{ type: 'STRING', value: '0' },
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'PATTERN',
-															value: '[1-9]'
-														},
+														{ type: 'PATTERN', value: '[1-9]' },
 														{
 															type: 'CHOICE',
 															members: [
 																{
 																	type: 'SEQ',
 																	members: [
-																		{
-																			type: 'CHOICE',
-																			members: [
-																				{
-																					type: 'STRING',
-																					value: '_'
-																				},
-																				{
-																					type: 'BLANK'
-																				}
-																			]
-																		},
+																		{ type: 'CHOICE', members: [{ type: 'STRING', value: '_' }, { type: 'BLANK' }] },
 																		{
 																			type: 'SEQ',
 																			members: [
-																				{
-																					type: 'PATTERN',
-																					value: '[0-9]+'
-																				},
+																				{ type: 'PATTERN', value: '[0-9]+' },
 																				{
 																					type: 'REPEAT',
 																					content: {
 																						type: 'SEQ',
 																						members: [
-																							{
-																								type: 'PATTERN',
-																								value: '_+'
-																							},
-																							{
-																								type: 'PATTERN',
-																								value: '[0-9]+'
-																							}
+																							{ type: 'PATTERN', value: '_+' },
+																							{ type: 'PATTERN', value: '[0-9]+' }
 																						]
 																					}
 																				}
@@ -1174,9 +721,7 @@ export const javaGrammarShape = {
 																		}
 																	]
 																},
-																{
-																	type: 'BLANK'
-																}
+																{ type: 'BLANK' }
 															]
 														}
 													]
@@ -1184,125 +729,67 @@ export const javaGrammarShape = {
 											]
 										}
 									},
-									{
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'PATTERN',
-												value: '[fFdD]'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									{ type: 'CHOICE', members: [{ type: 'PATTERN', value: '[fFdD]' }, { type: 'BLANK' }] }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
 			}
 		},
-		true: {
-			type: 'STRING',
-			value: 'true'
-		},
-		false: {
-			type: 'STRING',
-			value: 'false'
-		},
+		true: { type: 'STRING', value: 'true' },
+		false: { type: 'STRING', value: 'false' },
 		character_literal: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: "'"
-					},
+					{ type: 'STRING', value: "'" },
 					{
 						type: 'REPEAT1',
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'PATTERN',
-									value: "[^\\\\'\\n]"
-								},
-								{
-									type: 'PATTERN',
-									value: '\\\\.'
-								},
-								{
-									type: 'PATTERN',
-									value: '\\\\\\n'
-								}
+								{ type: 'PATTERN', value: "[^\\\\'\\n]" },
+								{ type: 'PATTERN', value: '\\\\.' },
+								{ type: 'PATTERN', value: '\\\\\\n' }
 							]
 						}
 					},
-					{
-						type: 'STRING',
-						value: "'"
-					}
+					{ type: 'STRING', value: "'" }
 				]
 			}
 		},
 		string_literal: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_string_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_multiline_string_literal'
-				}
+				{ type: 'SYMBOL', name: '_string_literal' },
+				{ type: 'SYMBOL', name: '_multiline_string_literal' }
 			]
 		},
 		_string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '"'
-				},
+				{ type: 'STRING', value: '"' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'string_fragment'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'escape_sequence'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'string_interpolation'
-							}
+							{ type: 'SYMBOL', name: 'string_fragment' },
+							{ type: 'SYMBOL', name: 'escape_sequence' },
+							{ type: 'SYMBOL', name: 'string_interpolation' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '"'
-				}
+				{ type: 'STRING', value: '"' }
 			]
 		},
 		_multiline_string_literal: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '"""'
-				},
+				{ type: 'STRING', value: '"""' },
 				{
 					type: 'REPEAT',
 					content: {
@@ -1310,69 +797,35 @@ export const javaGrammarShape = {
 						members: [
 							{
 								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: '_multiline_string_fragment'
-								},
+								content: { type: 'SYMBOL', name: '_multiline_string_fragment' },
 								named: true,
 								value: 'multiline_string_fragment'
 							},
-							{
-								type: 'SYMBOL',
-								name: '_escape_sequence'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'string_interpolation'
-							}
+							{ type: 'SYMBOL', name: '_escape_sequence' },
+							{ type: 'SYMBOL', name: 'string_interpolation' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '"""'
-				}
+				{ type: 'STRING', value: '"""' }
 			]
 		},
 		string_fragment: {
 			type: 'IMMEDIATE_TOKEN',
-			content: {
-				type: 'PREC',
-				value: 1,
-				content: {
-					type: 'PATTERN',
-					value: '[^"\\\\]+'
-				}
-			}
+			content: { type: 'PREC', value: 1, content: { type: 'PATTERN', value: '[^"\\\\]+' } }
 		},
 		_multiline_string_fragment: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'PATTERN',
-					value: '[^"\\\\]+'
-				},
-				{
-					type: 'PATTERN',
-					value: '"([^"\\\\]|\\\\")*'
-				}
+				{ type: 'PATTERN', value: '[^"\\\\]+' },
+				{ type: 'PATTERN', value: '"([^"\\\\]|\\\\")*' }
 			]
 		},
 		string_interpolation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '\\{'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '\\{' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_escape_sequence: {
@@ -1386,26 +839,13 @@ export const javaGrammarShape = {
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '\\'
-								},
-								{
-									type: 'PATTERN',
-									value: '[^bfnrts\'\\"\\\\]'
-								}
+								{ type: 'STRING', value: '\\' },
+								{ type: 'PATTERN', value: '[^bfnrts\'\\"\\\\]' }
 							]
 						}
 					}
 				},
-				{
-					type: 'PREC',
-					value: 1,
-					content: {
-						type: 'SYMBOL',
-						name: 'escape_sequence'
-					}
-				}
+				{ type: 'PREC', value: 1, content: { type: 'SYMBOL', name: 'escape_sequence' } }
 			]
 		},
 		escape_sequence: {
@@ -1413,85 +853,34 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
+					{ type: 'STRING', value: '\\' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'PATTERN',
-								value: '[^xu0-7]'
-							},
-							{
-								type: 'PATTERN',
-								value: '[0-7]{1,3}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'x[0-9a-fA-F]{2}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u[0-9a-fA-F]{4}'
-							},
-							{
-								type: 'PATTERN',
-								value: 'u\\{[0-9a-fA-F]+\\}'
-							}
+							{ type: 'PATTERN', value: '[^xu0-7]' },
+							{ type: 'PATTERN', value: '[0-7]{1,3}' },
+							{ type: 'PATTERN', value: 'x[0-9a-fA-F]{2}' },
+							{ type: 'PATTERN', value: 'u[0-9a-fA-F]{4}' },
+							{ type: 'PATTERN', value: 'u\\{[0-9a-fA-F]+\\}' }
 						]
 					}
 				]
 			}
 		},
-		null_literal: {
-			type: 'STRING',
-			value: 'null'
-		},
+		null_literal: { type: 'STRING', value: 'null' },
 		expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'assignment_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'binary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'instanceof_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'lambda_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'ternary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'update_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'primary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'unary_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'cast_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'switch_expression'
-				}
+				{ type: 'SYMBOL', name: 'assignment_expression' },
+				{ type: 'SYMBOL', name: 'binary_expression' },
+				{ type: 'SYMBOL', name: 'instanceof_expression' },
+				{ type: 'SYMBOL', name: 'lambda_expression' },
+				{ type: 'SYMBOL', name: 'ternary_expression' },
+				{ type: 'SYMBOL', name: 'update_expression' },
+				{ type: 'SYMBOL', name: 'primary_expression' },
+				{ type: 'SYMBOL', name: 'unary_expression' },
+				{ type: 'SYMBOL', name: 'cast_expression' },
+				{ type: 'SYMBOL', name: 'switch_expression' }
 			]
 		},
 		cast_expression: {
@@ -1503,90 +892,41 @@ export const javaGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '('
-							},
-							{
-								type: 'FIELD',
-								name: 'type',
-								content: {
-									type: 'SYMBOL',
-									name: '_type'
-								}
-							},
-							{
-								type: 'STRING',
-								value: ')'
-							},
-							{
-								type: 'FIELD',
-								name: 'value',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'STRING', value: '(' },
+							{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
+							{ type: 'STRING', value: ')' },
+							{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '('
-							},
+							{ type: 'STRING', value: '(' },
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'FIELD',
-										name: 'type',
-										content: {
-											type: 'SYMBOL',
-											name: '_type'
-										}
-									},
+									{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } },
 									{
 										type: 'REPEAT',
 										content: {
 											type: 'SEQ',
 											members: [
-												{
-													type: 'STRING',
-													value: '&'
-												},
-												{
-													type: 'FIELD',
-													name: 'type',
-													content: {
-														type: 'SYMBOL',
-														name: '_type'
-													}
-												}
+												{ type: 'STRING', value: '&' },
+												{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_type' } }
 											]
 										}
 									}
 								]
 							},
-							{
-								type: 'STRING',
-								value: ')'
-							},
+							{ type: 'STRING', value: ')' },
 							{
 								type: 'FIELD',
 								name: 'value',
 								content: {
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'primary_expression'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'lambda_expression'
-										}
+										{ type: 'SYMBOL', name: 'primary_expression' },
+										{ type: 'SYMBOL', name: 'lambda_expression' }
 									]
 								}
 							}
@@ -1607,22 +947,10 @@ export const javaGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_reserved_identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'field_access'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'array_access'
-								}
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: '_reserved_identifier' },
+								{ type: 'SYMBOL', name: 'field_access' },
+								{ type: 'SYMBOL', name: 'array_access' }
 							]
 						}
 					},
@@ -1632,65 +960,22 @@ export const javaGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'STRING',
-									value: '+='
-								},
-								{
-									type: 'STRING',
-									value: '-='
-								},
-								{
-									type: 'STRING',
-									value: '*='
-								},
-								{
-									type: 'STRING',
-									value: '/='
-								},
-								{
-									type: 'STRING',
-									value: '&='
-								},
-								{
-									type: 'STRING',
-									value: '|='
-								},
-								{
-									type: 'STRING',
-									value: '^='
-								},
-								{
-									type: 'STRING',
-									value: '%='
-								},
-								{
-									type: 'STRING',
-									value: '<<='
-								},
-								{
-									type: 'STRING',
-									value: '>>='
-								},
-								{
-									type: 'STRING',
-									value: '>>>='
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'STRING', value: '+=' },
+								{ type: 'STRING', value: '-=' },
+								{ type: 'STRING', value: '*=' },
+								{ type: 'STRING', value: '/=' },
+								{ type: 'STRING', value: '&=' },
+								{ type: 'STRING', value: '|=' },
+								{ type: 'STRING', value: '^=' },
+								{ type: 'STRING', value: '%=' },
+								{ type: 'STRING', value: '<<=' },
+								{ type: 'STRING', value: '>>=' },
+								{ type: 'STRING', value: '>>>=' }
 							]
 						}
 					},
-					{
-						type: 'FIELD',
-						name: 'right',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
@@ -1703,30 +988,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1736,30 +1000,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1769,30 +1012,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1802,30 +1024,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1835,30 +1036,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '=='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '==' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1868,30 +1048,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '!='
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '!=' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1901,30 +1060,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1934,30 +1072,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '||'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '||' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -1967,30 +1084,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '+'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '+' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2000,30 +1096,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '-'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '-' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2033,30 +1108,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '*'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '*' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2066,30 +1120,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '/'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '/' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2099,30 +1132,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '&'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '&' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2132,30 +1144,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '|'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '|' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2165,30 +1156,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '^'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '^' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2198,30 +1168,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '%'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '%' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2231,30 +1180,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '<<'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '<<' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2264,30 +1192,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2297,30 +1204,9 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'left',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '>>>'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'right',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '>>>' } },
+							{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				}
@@ -2332,44 +1218,16 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'left',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: 'instanceof'
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'STRING',
-								value: 'final'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					},
+					{ type: 'FIELD', name: 'left', content: { type: 'SYMBOL', name: 'expression' } },
+					{ type: 'STRING', value: 'instanceof' },
+					{ type: 'CHOICE', members: [{ type: 'STRING', value: 'final' }, { type: 'BLANK' }] },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'FIELD',
-										name: 'right',
-										content: {
-											type: 'SYMBOL',
-											name: '_type'
-										}
-									},
+									{ type: 'FIELD', name: 'right', content: { type: 'SYMBOL', name: '_type' } },
 									{
 										type: 'CHOICE',
 										members: [
@@ -2379,32 +1237,17 @@ export const javaGrammarShape = {
 												content: {
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'identifier'
-														},
-														{
-															type: 'SYMBOL',
-															name: '_reserved_identifier'
-														}
+														{ type: 'SYMBOL', name: 'identifier' },
+														{ type: 'SYMBOL', name: '_reserved_identifier' }
 													]
 												}
 											},
-											{
-												type: 'BLANK'
-											}
+											{ type: 'BLANK' }
 										]
 									}
 								]
 							},
-							{
-								type: 'FIELD',
-								name: 'pattern',
-								content: {
-									type: 'SYMBOL',
-									name: 'record_pattern'
-								}
-							}
+							{ type: 'FIELD', name: 'pattern', content: { type: 'SYMBOL', name: 'record_pattern' } }
 						]
 					}
 				]
@@ -2419,43 +1262,22 @@ export const javaGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'formal_parameters'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'inferred_parameters'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: 'formal_parameters' },
+							{ type: 'SYMBOL', name: 'inferred_parameters' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '->'
-				},
+				{ type: 'STRING', value: '->' },
 				{
 					type: 'FIELD',
 					name: 'body',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'block'
-							}
+							{ type: 'SYMBOL', name: 'expression' },
+							{ type: 'SYMBOL', name: 'block' }
 						]
 					}
 				}
@@ -2464,24 +1286,15 @@ export const javaGrammarShape = {
 		inferred_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'SEQ',
 					members: [
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_reserved_identifier'
-								}
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: '_reserved_identifier' }
 							]
 						},
 						{
@@ -2489,21 +1302,12 @@ export const javaGrammarShape = {
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
+									{ type: 'STRING', value: ',' },
 									{
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_reserved_identifier'
-											}
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_reserved_identifier' }
 										]
 									}
 								]
@@ -2511,10 +1315,7 @@ export const javaGrammarShape = {
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		ternary_expression: {
@@ -2523,38 +1324,11 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: '?'
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					},
-					{
-						type: 'STRING',
-						value: ':'
-					},
-					{
-						type: 'FIELD',
-						name: 'alternative',
-						content: {
-							type: 'SYMBOL',
-							name: 'expression'
-						}
-					}
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'expression' } },
+					{ type: 'STRING', value: '?' },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'expression' } },
+					{ type: 'STRING', value: ':' },
+					{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'expression' } }
 				]
 			}
 		},
@@ -2567,22 +1341,8 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '+'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operand',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '+' } },
+							{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2592,22 +1352,8 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '-'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operand',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '-' } },
+							{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2617,22 +1363,8 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '!'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operand',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '!' } },
+							{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				},
@@ -2642,22 +1374,8 @@ export const javaGrammarShape = {
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'FIELD',
-								name: 'operator',
-								content: {
-									type: 'STRING',
-									value: '~'
-								}
-							},
-							{
-								type: 'FIELD',
-								name: 'operand',
-								content: {
-									type: 'SYMBOL',
-									name: 'expression'
-								}
-							}
+							{ type: 'FIELD', name: 'operator', content: { type: 'STRING', value: '~' } },
+							{ type: 'FIELD', name: 'operand', content: { type: 'SYMBOL', name: 'expression' } }
 						]
 					}
 				}
@@ -2672,53 +1390,29 @@ export const javaGrammarShape = {
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							},
-							{
-								type: 'STRING',
-								value: '++'
-							}
+							{ type: 'SYMBOL', name: 'expression' },
+							{ type: 'STRING', value: '++' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							},
-							{
-								type: 'STRING',
-								value: '--'
-							}
+							{ type: 'SYMBOL', name: 'expression' },
+							{ type: 'STRING', value: '--' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '++'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							}
+							{ type: 'STRING', value: '++' },
+							{ type: 'SYMBOL', name: 'expression' }
 						]
 					},
 					{
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '--'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							}
+							{ type: 'STRING', value: '--' },
+							{ type: 'SYMBOL', name: 'expression' }
 						]
 					}
 				]
@@ -2727,58 +1421,19 @@ export const javaGrammarShape = {
 		primary_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'class_literal'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'this'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_reserved_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'object_creation_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'field_access'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_access'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'method_invocation'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'method_reference'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_creation_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'template_expression'
-				}
+				{ type: 'SYMBOL', name: '_literal' },
+				{ type: 'SYMBOL', name: 'class_literal' },
+				{ type: 'SYMBOL', name: 'this' },
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: '_reserved_identifier' },
+				{ type: 'SYMBOL', name: 'parenthesized_expression' },
+				{ type: 'SYMBOL', name: 'object_creation_expression' },
+				{ type: 'SYMBOL', name: 'field_access' },
+				{ type: 'SYMBOL', name: 'array_access' },
+				{ type: 'SYMBOL', name: 'method_invocation' },
+				{ type: 'SYMBOL', name: 'method_reference' },
+				{ type: 'SYMBOL', name: 'array_creation_expression' },
+				{ type: 'SYMBOL', name: 'template_expression' }
 			]
 		},
 		array_creation_expression: {
@@ -2787,25 +1442,9 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'new'
-					},
-					{
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: '_annotation'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_simple_type'
-						}
-					},
+					{ type: 'STRING', value: 'new' },
+					{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_simple_type' } },
 					{
 						type: 'CHOICE',
 						members: [
@@ -2815,51 +1454,20 @@ export const javaGrammarShape = {
 									{
 										type: 'FIELD',
 										name: 'dimensions',
-										content: {
-											type: 'REPEAT1',
-											content: {
-												type: 'SYMBOL',
-												name: 'dimensions_expr'
-											}
-										}
+										content: { type: 'REPEAT1', content: { type: 'SYMBOL', name: 'dimensions_expr' } }
 									},
 									{
 										type: 'FIELD',
 										name: 'dimensions',
-										content: {
-											type: 'CHOICE',
-											members: [
-												{
-													type: 'SYMBOL',
-													name: 'dimensions'
-												},
-												{
-													type: 'BLANK'
-												}
-											]
-										}
+										content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'dimensions' }, { type: 'BLANK' }] }
 									}
 								]
 							},
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'FIELD',
-										name: 'dimensions',
-										content: {
-											type: 'SYMBOL',
-											name: 'dimensions'
-										}
-									},
-									{
-										type: 'FIELD',
-										name: 'value',
-										content: {
-											type: 'SYMBOL',
-											name: 'array_initializer'
-										}
-									}
+									{ type: 'FIELD', name: 'dimensions', content: { type: 'SYMBOL', name: 'dimensions' } },
+									{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'array_initializer' } }
 								]
 							}
 						]
@@ -2870,42 +1478,18 @@ export const javaGrammarShape = {
 		dimensions_expr: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'STRING', value: '[' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		parenthesized_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		class_literal: {
@@ -2914,43 +1498,22 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					},
-					{
-						type: 'STRING',
-						value: '.'
-					},
-					{
-						type: 'STRING',
-						value: 'class'
-					}
+					{ type: 'SYMBOL', name: '_unannotated_type' },
+					{ type: 'STRING', value: '.' },
+					{ type: 'STRING', value: 'class' }
 				]
 			}
 		},
 		object_creation_expression: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_unqualified_object_creation_expression'
-				},
+				{ type: 'SYMBOL', name: '_unqualified_object_creation_expression' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'primary_expression'
-						},
-						{
-							type: 'STRING',
-							value: '.'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_unqualified_object_creation_expression'
-						}
+						{ type: 'SYMBOL', name: 'primary_expression' },
+						{ type: 'STRING', value: '.' },
+						{ type: 'SYMBOL', name: '_unqualified_object_creation_expression' }
 					]
 				}
 			]
@@ -2961,77 +1524,24 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'new'
-					},
+					{ type: 'STRING', value: 'new' },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SYMBOL',
-											name: '_annotation'
-										}
-									},
-									{
-										type: 'FIELD',
-										name: 'type_arguments',
-										content: {
-											type: 'SYMBOL',
-											name: 'type_arguments'
-										}
-									},
-									{
-										type: 'REPEAT',
-										content: {
-											type: 'SYMBOL',
-											name: '_annotation'
-										}
-									}
+									{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+									{ type: 'FIELD', name: 'type_arguments', content: { type: 'SYMBOL', name: 'type_arguments' } },
+									{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } }
 								]
 							},
-							{
-								type: 'REPEAT',
-								content: {
-									type: 'SYMBOL',
-									name: '_annotation'
-								}
-							}
+							{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } }
 						]
 					},
-					{
-						type: 'FIELD',
-						name: 'type',
-						content: {
-							type: 'SYMBOL',
-							name: '_simple_type'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'arguments',
-						content: {
-							type: 'SYMBOL',
-							name: 'argument_list'
-						}
-					},
-					{
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_body'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_simple_type' } },
+					{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'argument_list' } },
+					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'class_body' }, { type: 'BLANK' }] }
 				]
 			}
 		},
@@ -3044,14 +1554,8 @@ export const javaGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'primary_expression'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'super'
-							}
+							{ type: 'SYMBOL', name: 'primary_expression' },
+							{ type: 'SYMBOL', name: 'super' }
 						]
 					}
 				},
@@ -3061,43 +1565,23 @@ export const javaGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '.'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'super'
-								}
+								{ type: 'STRING', value: '.' },
+								{ type: 'SYMBOL', name: 'super' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
+				{ type: 'STRING', value: '.' },
 				{
 					type: 'FIELD',
 					name: 'field',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'this'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' },
+							{ type: 'SYMBOL', name: 'this' }
 						]
 					}
 				}
@@ -3106,55 +1590,18 @@ export const javaGrammarShape = {
 		template_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'template_processor',
-					content: {
-						type: 'SYMBOL',
-						name: 'primary_expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'FIELD',
-					name: 'template_argument',
-					content: {
-						type: 'SYMBOL',
-						name: 'string_literal'
-					}
-				}
+				{ type: 'FIELD', name: 'template_processor', content: { type: 'SYMBOL', name: 'primary_expression' } },
+				{ type: 'STRING', value: '.' },
+				{ type: 'FIELD', name: 'template_argument', content: { type: 'SYMBOL', name: 'string_literal' } }
 			]
 		},
 		array_access: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'array',
-					content: {
-						type: 'SYMBOL',
-						name: 'primary_expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '['
-				},
-				{
-					type: 'FIELD',
-					name: 'index',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'FIELD', name: 'array', content: { type: 'SYMBOL', name: 'primary_expression' } },
+				{ type: 'STRING', value: '[' },
+				{ type: 'FIELD', name: 'index', content: { type: 'SYMBOL', name: 'expression' } },
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		method_invocation: {
@@ -3169,14 +1616,8 @@ export const javaGrammarShape = {
 							content: {
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'identifier'
-									},
-									{
-										type: 'SYMBOL',
-										name: '_reserved_identifier'
-									}
+									{ type: 'SYMBOL', name: 'identifier' },
+									{ type: 'SYMBOL', name: '_reserved_identifier' }
 								]
 							}
 						},
@@ -3189,57 +1630,29 @@ export const javaGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'primary_expression'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'super'
-											}
+											{ type: 'SYMBOL', name: 'primary_expression' },
+											{ type: 'SYMBOL', name: 'super' }
 										]
 									}
 								},
-								{
-									type: 'STRING',
-									value: '.'
-								},
+								{ type: 'STRING', value: '.' },
 								{
 									type: 'CHOICE',
 									members: [
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'super'
-												},
-												{
-													type: 'STRING',
-													value: '.'
-												}
+												{ type: 'SYMBOL', name: 'super' },
+												{ type: 'STRING', value: '.' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
 									type: 'FIELD',
 									name: 'type_arguments',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'type_arguments'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 								},
 								{
 									type: 'FIELD',
@@ -3247,14 +1660,8 @@ export const javaGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'identifier'
-											},
-											{
-												type: 'SYMBOL',
-												name: '_reserved_identifier'
-											}
+											{ type: 'SYMBOL', name: 'identifier' },
+											{ type: 'SYMBOL', name: '_reserved_identifier' }
 										]
 									}
 								}
@@ -3262,60 +1669,36 @@ export const javaGrammarShape = {
 						}
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'argument_list'
-					}
-				}
+				{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'argument_list' } }
 			]
 		},
 		argument_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'expression'
-								},
+								{ type: 'SYMBOL', name: 'expression' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: 'expression'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: 'expression' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		method_reference: {
@@ -3324,47 +1707,18 @@ export const javaGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'primary_expression'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'super'
-						}
+						{ type: 'SYMBOL', name: '_type' },
+						{ type: 'SYMBOL', name: 'primary_expression' },
+						{ type: 'SYMBOL', name: 'super' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '::'
-				},
+				{ type: 'STRING', value: '::' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_arguments'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'new'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						}
+						{ type: 'STRING', value: 'new' },
+						{ type: 'SYMBOL', name: 'identifier' }
 					]
 				}
 			]
@@ -3372,10 +1726,7 @@ export const javaGrammarShape = {
 		type_arguments: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -3385,14 +1736,8 @@ export const javaGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: '_type'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'wildcard'
-										}
+										{ type: 'SYMBOL', name: '_type' },
+										{ type: 'SYMBOL', name: 'wildcard' }
 									]
 								},
 								{
@@ -3400,21 +1745,12 @@ export const javaGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: '_type'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'wildcard'
-													}
+													{ type: 'SYMBOL', name: '_type' },
+													{ type: 'SYMBOL', name: 'wildcard' }
 												]
 											}
 										]
@@ -3422,43 +1758,18 @@ export const javaGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		wildcard: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '?'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_wildcard_bounds'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'STRING', value: '?' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_wildcard_bounds' }, { type: 'BLANK' }] }
 			]
 		},
 		_wildcard_bounds: {
@@ -3467,27 +1778,15 @@ export const javaGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'extends'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						}
+						{ type: 'STRING', value: 'extends' },
+						{ type: 'SYMBOL', name: '_type' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'super'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						}
+						{ type: 'SYMBOL', name: 'super' },
+						{ type: 'SYMBOL', name: '_type' }
 					]
 				}
 			]
@@ -3500,21 +1799,9 @@ export const javaGrammarShape = {
 				content: {
 					type: 'SEQ',
 					members: [
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: '_annotation'
-							}
-						},
-						{
-							type: 'STRING',
-							value: '['
-						},
-						{
-							type: 'STRING',
-							value: ']'
-						}
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+						{ type: 'STRING', value: '[' },
+						{ type: 'STRING', value: ']' }
 					]
 				}
 			}
@@ -3522,58 +1809,23 @@ export const javaGrammarShape = {
 		switch_expression: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'switch'
-				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'switch_block'
-					}
-				}
+				{ type: 'STRING', value: 'switch' },
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'switch_block' } }
 			]
 		},
 		switch_block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: 'switch_block_statement_group'
-							}
-						},
-						{
-							type: 'REPEAT',
-							content: {
-								type: 'SYMBOL',
-								name: 'switch_rule'
-							}
-						}
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'switch_block_statement_group' } },
+						{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'switch_rule' } }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		switch_block_statement_group: {
@@ -3587,53 +1839,26 @@ export const javaGrammarShape = {
 						content: {
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'switch_label'
-								},
-								{
-									type: 'STRING',
-									value: ':'
-								}
+								{ type: 'SYMBOL', name: 'switch_label' },
+								{ type: 'STRING', value: ':' }
 							]
 						}
 					},
-					{
-						type: 'REPEAT',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					}
+					{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } }
 				]
 			}
 		},
 		switch_rule: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'switch_label'
-				},
-				{
-					type: 'STRING',
-					value: '->'
-				},
+				{ type: 'SYMBOL', name: 'switch_label' },
+				{ type: 'STRING', value: '->' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'expression_statement'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'throw_statement'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'block'
-						}
+						{ type: 'SYMBOL', name: 'expression_statement' },
+						{ type: 'SYMBOL', name: 'throw_statement' },
+						{ type: 'SYMBOL', name: 'block' }
 					]
 				}
 			]
@@ -3644,37 +1869,22 @@ export const javaGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'case'
-						},
+						{ type: 'STRING', value: 'case' },
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'pattern'
-								},
+								{ type: 'SYMBOL', name: 'pattern' },
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'expression'
-										},
+										{ type: 'SYMBOL', name: 'expression' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: ','
-													},
-													{
-														type: 'SYMBOL',
-														name: 'expression'
-													}
+													{ type: 'STRING', value: ',' },
+													{ type: 'SYMBOL', name: 'expression' }
 												]
 											}
 										}
@@ -3682,57 +1892,28 @@ export const javaGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'guard'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						}
+						{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'guard' }, { type: 'BLANK' }] }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'default'
-				}
+				{ type: 'STRING', value: 'default' }
 			]
 		},
 		pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'type_pattern'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'record_pattern'
-				}
+				{ type: 'SYMBOL', name: 'type_pattern' },
+				{ type: 'SYMBOL', name: 'record_pattern' }
 			]
 		},
 		type_pattern: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				},
+				{ type: 'SYMBOL', name: '_unannotated_type' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_reserved_identifier'
-						}
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: '_reserved_identifier' }
 					]
 				}
 			]
@@ -3743,33 +1924,18 @@ export const javaGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: '_reserved_identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'generic_type'
-						}
+						{ type: 'SYMBOL', name: 'identifier' },
+						{ type: 'SYMBOL', name: '_reserved_identifier' },
+						{ type: 'SYMBOL', name: 'generic_type' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'record_pattern_body'
-				}
+				{ type: 'SYMBOL', name: 'record_pattern_body' }
 			]
 		},
 		record_pattern_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
@@ -3779,14 +1945,8 @@ export const javaGrammarShape = {
 								{
 									type: 'CHOICE',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'record_pattern_component'
-										},
-										{
-											type: 'SYMBOL',
-											name: 'record_pattern'
-										}
+										{ type: 'SYMBOL', name: 'record_pattern_component' },
+										{ type: 'SYMBOL', name: 'record_pattern' }
 									]
 								},
 								{
@@ -3794,21 +1954,12 @@ export const javaGrammarShape = {
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
+											{ type: 'STRING', value: ',' },
 											{
 												type: 'CHOICE',
 												members: [
-													{
-														type: 'SYMBOL',
-														name: 'record_pattern_component'
-													},
-													{
-														type: 'SYMBOL',
-														name: 'record_pattern'
-													}
+													{ type: 'SYMBOL', name: 'record_pattern_component' },
+													{ type: 'SYMBOL', name: 'record_pattern' }
 												]
 											}
 										]
@@ -3816,202 +1967,86 @@ export const javaGrammarShape = {
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		record_pattern_component: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'underscore_pattern'
-				},
+				{ type: 'SYMBOL', name: 'underscore_pattern' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_unannotated_type'
-						},
+						{ type: 'SYMBOL', name: '_unannotated_type' },
 						{
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								{
-									type: 'SYMBOL',
-									name: '_reserved_identifier'
-								}
+								{ type: 'SYMBOL', name: 'identifier' },
+								{ type: 'SYMBOL', name: '_reserved_identifier' }
 							]
 						}
 					]
 				}
 			]
 		},
-		underscore_pattern: {
-			type: 'STRING',
-			value: '_'
-		},
+		underscore_pattern: { type: 'STRING', value: '_' },
 		guard: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'when'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				}
+				{ type: 'STRING', value: 'when' },
+				{ type: 'SYMBOL', name: 'expression' }
 			]
 		},
 		statement: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'labeled_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'if_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'while_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'for_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'enhanced_for_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'assert_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'do_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'break_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'continue_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'return_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'yield_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'switch_expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'synchronized_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'local_variable_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'throw_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'try_statement'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'try_with_resources_statement'
-				}
+				{ type: 'SYMBOL', name: 'declaration' },
+				{ type: 'SYMBOL', name: 'expression_statement' },
+				{ type: 'SYMBOL', name: 'labeled_statement' },
+				{ type: 'SYMBOL', name: 'if_statement' },
+				{ type: 'SYMBOL', name: 'while_statement' },
+				{ type: 'SYMBOL', name: 'for_statement' },
+				{ type: 'SYMBOL', name: 'enhanced_for_statement' },
+				{ type: 'SYMBOL', name: 'block' },
+				{ type: 'STRING', value: ';' },
+				{ type: 'SYMBOL', name: 'assert_statement' },
+				{ type: 'SYMBOL', name: 'do_statement' },
+				{ type: 'SYMBOL', name: 'break_statement' },
+				{ type: 'SYMBOL', name: 'continue_statement' },
+				{ type: 'SYMBOL', name: 'return_statement' },
+				{ type: 'SYMBOL', name: 'yield_statement' },
+				{ type: 'SYMBOL', name: 'switch_expression' },
+				{ type: 'SYMBOL', name: 'synchronized_statement' },
+				{ type: 'SYMBOL', name: 'local_variable_declaration' },
+				{ type: 'SYMBOL', name: 'throw_statement' },
+				{ type: 'SYMBOL', name: 'try_statement' },
+				{ type: 'SYMBOL', name: 'try_with_resources_statement' }
 			]
 		},
 		block: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		expression_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		labeled_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'statement'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'STRING', value: ':' },
+				{ type: 'SYMBOL', name: 'statement' }
 			]
 		},
 		assert_statement: {
@@ -4020,43 +2055,19 @@ export const javaGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'assert'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'expression'
-						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'STRING', value: 'assert' },
+						{ type: 'SYMBOL', name: 'expression' },
+						{ type: 'STRING', value: ';' }
 					]
 				},
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: 'assert'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'expression'
-						},
-						{
-							type: 'STRING',
-							value: ':'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'expression'
-						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'STRING', value: 'assert' },
+						{ type: 'SYMBOL', name: 'expression' },
+						{ type: 'STRING', value: ':' },
+						{ type: 'SYMBOL', name: 'expression' },
+						{ type: 'STRING', value: ';' }
 					]
 				}
 			]
@@ -4064,205 +2075,75 @@ export const javaGrammarShape = {
 		do_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'do'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'while'
-				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'do' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } },
+				{ type: 'STRING', value: 'while' },
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		break_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'break'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'break' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'identifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		continue_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'continue'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'identifier'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'continue' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'identifier' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		return_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'return'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'expression'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'return' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'expression' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		yield_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'yield'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'yield' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		synchronized_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'synchronized'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'parenthesized_expression'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'synchronized' },
+				{ type: 'SYMBOL', name: 'parenthesized_expression' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		throw_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'throw'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'throw' },
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		try_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				},
+				{ type: 'STRING', value: 'try' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'REPEAT1',
-							content: {
-								type: 'SYMBOL',
-								name: 'catch_clause'
-							}
-						},
+						{ type: 'REPEAT1', content: { type: 'SYMBOL', name: 'catch_clause' } },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SYMBOL',
-										name: 'catch_clause'
-									}
-								},
-								{
-									type: 'SYMBOL',
-									name: 'finally_clause'
-								}
+								{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'catch_clause' } },
+								{ type: 'SYMBOL', name: 'finally_clause' }
 							]
 						}
 					]
@@ -4272,77 +2153,32 @@ export const javaGrammarShape = {
 		catch_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'catch'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: 'catch_formal_parameter'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'STRING', value: 'catch' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: 'catch_formal_parameter' },
+				{ type: 'STRING', value: ')' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		catch_formal_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: 'catch_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_id'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: 'catch_type' },
+				{ type: 'SYMBOL', name: '_variable_declarator_id' }
 			]
 		},
 		catch_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				},
+				{ type: 'SYMBOL', name: '_unannotated_type' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '|'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_unannotated_type'
-							}
+							{ type: 'STRING', value: '|' },
+							{ type: 'SYMBOL', name: '_unannotated_type' }
 						]
 					}
 				}
@@ -4351,108 +2187,42 @@ export const javaGrammarShape = {
 		finally_clause: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'finally'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'finally' },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		try_with_resources_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'try'
-				},
-				{
-					type: 'FIELD',
-					name: 'resources',
-					content: {
-						type: 'SYMBOL',
-						name: 'resource_specification'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'catch_clause'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'finally_clause'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'STRING', value: 'try' },
+				{ type: 'FIELD', name: 'resources', content: { type: 'SYMBOL', name: 'resource_specification' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'catch_clause' } },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'finally_clause' }, { type: 'BLANK' }] }
 			]
 		},
 		resource_specification: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'resource'
-						},
+						{ type: 'SYMBOL', name: 'resource' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ';'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'resource'
-									}
+									{ type: 'STRING', value: ';' },
+									{ type: 'SYMBOL', name: 'resource' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ';'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ';' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		resource: {
@@ -4461,52 +2231,15 @@ export const javaGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'CHOICE',
-							members: [
-								{
-									type: 'SYMBOL',
-									name: 'modifiers'
-								},
-								{
-									type: 'BLANK'
-								}
-							]
-						},
-						{
-							type: 'FIELD',
-							name: 'type',
-							content: {
-								type: 'SYMBOL',
-								name: '_unannotated_type'
-							}
-						},
-						{
-							type: 'SYMBOL',
-							name: '_variable_declarator_id'
-						},
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'FIELD',
-							name: 'value',
-							content: {
-								type: 'SYMBOL',
-								name: 'expression'
-							}
-						}
+						{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+						{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+						{ type: 'SYMBOL', name: '_variable_declarator_id' },
+						{ type: 'STRING', value: '=' },
+						{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'field_access'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: 'field_access' }
 			]
 		},
 		if_statement: {
@@ -4515,49 +2248,20 @@ export const javaGrammarShape = {
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: 'if'
-					},
-					{
-						type: 'FIELD',
-						name: 'condition',
-						content: {
-							type: 'SYMBOL',
-							name: 'parenthesized_expression'
-						}
-					},
-					{
-						type: 'FIELD',
-						name: 'consequence',
-						content: {
-							type: 'SYMBOL',
-							name: 'statement'
-						}
-					},
+					{ type: 'STRING', value: 'if' },
+					{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+					{ type: 'FIELD', name: 'consequence', content: { type: 'SYMBOL', name: 'statement' } },
 					{
 						type: 'CHOICE',
 						members: [
 							{
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: 'else'
-									},
-									{
-										type: 'FIELD',
-										name: 'alternative',
-										content: {
-											type: 'SYMBOL',
-											name: 'statement'
-										}
-									}
+									{ type: 'STRING', value: 'else' },
+									{ type: 'FIELD', name: 'alternative', content: { type: 'SYMBOL', name: 'statement' } }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
@@ -4566,50 +2270,20 @@ export const javaGrammarShape = {
 		while_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'while'
-				},
-				{
-					type: 'FIELD',
-					name: 'condition',
-					content: {
-						type: 'SYMBOL',
-						name: 'parenthesized_expression'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: 'while' },
+				{ type: 'FIELD', name: 'condition', content: { type: 'SYMBOL', name: 'parenthesized_expression' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		for_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: 'for' },
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'init',
-							content: {
-								type: 'SYMBOL',
-								name: 'local_variable_declaration'
-							}
-						},
+						{ type: 'FIELD', name: 'init', content: { type: 'SYMBOL', name: 'local_variable_declaration' } },
 						{
 							type: 'SEQ',
 							members: [
@@ -4619,45 +2293,23 @@ export const javaGrammarShape = {
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'FIELD',
-													name: 'init',
-													content: {
-														type: 'SYMBOL',
-														name: 'expression'
-													}
-												},
+												{ type: 'FIELD', name: 'init', content: { type: 'SYMBOL', name: 'expression' } },
 												{
 													type: 'REPEAT',
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
-															{
-																type: 'FIELD',
-																name: 'init',
-																content: {
-																	type: 'SYMBOL',
-																	name: 'expression'
-																}
-															}
+															{ type: 'STRING', value: ',' },
+															{ type: 'FIELD', name: 'init', content: { type: 'SYMBOL', name: 'expression' } }
 														]
 													}
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
-								{
-									type: 'STRING',
-									value: ';'
-								}
+								{ type: 'STRING', value: ';' }
 							]
 						}
 					]
@@ -4665,247 +2317,104 @@ export const javaGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'condition',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'expression'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'expression' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				},
+				{ type: 'STRING', value: ';' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'update',
-									content: {
-										type: 'SYMBOL',
-										name: 'expression'
-									}
-								},
+								{ type: 'FIELD', name: 'update', content: { type: 'SYMBOL', name: 'expression' } },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'FIELD',
-												name: 'update',
-												content: {
-													type: 'SYMBOL',
-													name: 'expression'
-												}
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'FIELD', name: 'update', content: { type: 'SYMBOL', name: 'expression' } }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: ')' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		enhanced_for_statement: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'for'
-				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_id'
-				},
-				{
-					type: 'STRING',
-					value: ':'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: 'expression'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				}
+				{ type: 'STRING', value: 'for' },
+				{ type: 'STRING', value: '(' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_variable_declarator_id' },
+				{ type: 'STRING', value: ':' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: 'expression' } },
+				{ type: 'STRING', value: ')' },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'statement' } }
 			]
 		},
 		_annotation: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'marker_annotation'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'annotation'
-				}
+				{ type: 'SYMBOL', name: 'marker_annotation' },
+				{ type: 'SYMBOL', name: 'annotation' }
 			]
 		},
 		marker_annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '@'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				}
+				{ type: 'STRING', value: '@' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_name' } }
 			]
 		},
 		annotation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '@'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'annotation_argument_list'
-					}
-				}
+				{ type: 'STRING', value: '@' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'annotation_argument_list' } }
 			]
 		},
 		annotation_argument_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_element_value'
-						},
+						{ type: 'SYMBOL', name: '_element_value' },
 						{
 							type: 'CHOICE',
 							members: [
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'element_value_pair'
-										},
+										{ type: 'SYMBOL', name: 'element_value_pair' },
 										{
 											type: 'REPEAT',
 											content: {
 												type: 'SEQ',
 												members: [
-													{
-														type: 'STRING',
-														value: ','
-													},
-													{
-														type: 'SYMBOL',
-														name: 'element_value_pair'
-													}
+													{ type: 'STRING', value: ',' },
+													{ type: 'SYMBOL', name: 'element_value_pair' }
 												]
 											}
 										}
 									]
 								},
-								{
-									type: 'BLANK'
-								}
+								{ type: 'BLANK' }
 							]
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		element_value_pair: {
@@ -4917,29 +2426,13 @@ export const javaGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '='
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_element_value'
-					}
-				}
+				{ type: 'STRING', value: '=' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_element_value' } }
 			]
 		},
 		_element_value: {
@@ -4948,77 +2441,40 @@ export const javaGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'expression'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'element_value_array_initializer'
-					},
-					{
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
+					{ type: 'SYMBOL', name: 'expression' },
+					{ type: 'SYMBOL', name: 'element_value_array_initializer' },
+					{ type: 'SYMBOL', name: '_annotation' }
 				]
 			}
 		},
 		element_value_array_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_element_value'
-								},
+								{ type: 'SYMBOL', name: '_element_value' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_element_value'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_element_value' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		declaration: {
@@ -5027,750 +2483,287 @@ export const javaGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: 'module_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'package_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'import_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'class_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'record_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'interface_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'annotation_type_declaration'
-					},
-					{
-						type: 'SYMBOL',
-						name: 'enum_declaration'
-					}
+					{ type: 'SYMBOL', name: 'module_declaration' },
+					{ type: 'SYMBOL', name: 'package_declaration' },
+					{ type: 'SYMBOL', name: 'import_declaration' },
+					{ type: 'SYMBOL', name: 'class_declaration' },
+					{ type: 'SYMBOL', name: 'record_declaration' },
+					{ type: 'SYMBOL', name: 'interface_declaration' },
+					{ type: 'SYMBOL', name: 'annotation_type_declaration' },
+					{ type: 'SYMBOL', name: 'enum_declaration' }
 				]
 			}
 		},
 		module_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'open'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'module'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'module_body'
-					}
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'open' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'module' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'module_body' } }
 			]
 		},
 		module_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'module_directive'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'module_directive' } },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		module_directive: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'requires_module_directive'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'exports_module_directive'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'opens_module_directive'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'uses_module_directive'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'provides_module_directive'
-				}
+				{ type: 'SYMBOL', name: 'requires_module_directive' },
+				{ type: 'SYMBOL', name: 'exports_module_directive' },
+				{ type: 'SYMBOL', name: 'opens_module_directive' },
+				{ type: 'SYMBOL', name: 'uses_module_directive' },
+				{ type: 'SYMBOL', name: 'provides_module_directive' }
 			]
 		},
 		requires_module_directive: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'requires'
-				},
+				{ type: 'STRING', value: 'requires' },
 				{
 					type: 'REPEAT',
-					content: {
-						type: 'FIELD',
-						name: 'modifiers',
-						content: {
-							type: 'SYMBOL',
-							name: 'requires_modifier'
-						}
-					}
+					content: { type: 'FIELD', name: 'modifiers', content: { type: 'SYMBOL', name: 'requires_modifier' } }
 				},
-				{
-					type: 'FIELD',
-					name: 'module',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'FIELD', name: 'module', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		requires_modifier: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'transitive'
-				},
-				{
-					type: 'STRING',
-					value: 'static'
-				}
+				{ type: 'STRING', value: 'transitive' },
+				{ type: 'STRING', value: 'static' }
 			]
 		},
 		exports_module_directive: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'exports'
-				},
-				{
-					type: 'FIELD',
-					name: 'package',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
+				{ type: 'STRING', value: 'exports' },
+				{ type: 'FIELD', name: 'package', content: { type: 'SYMBOL', name: '_name' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'to'
-								},
-								{
-									type: 'FIELD',
-									name: 'modules',
-									content: {
-										type: 'SYMBOL',
-										name: '_name'
-									}
-								},
+								{ type: 'STRING', value: 'to' },
+								{ type: 'FIELD', name: 'modules', content: { type: 'SYMBOL', name: '_name' } },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'FIELD',
-												name: 'modules',
-												content: {
-													type: 'SYMBOL',
-													name: '_name'
-												}
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'FIELD', name: 'modules', content: { type: 'SYMBOL', name: '_name' } }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		opens_module_directive: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'opens'
-				},
-				{
-					type: 'FIELD',
-					name: 'package',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
+				{ type: 'STRING', value: 'opens' },
+				{ type: 'FIELD', name: 'package', content: { type: 'SYMBOL', name: '_name' } },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: 'to'
-								},
-								{
-									type: 'FIELD',
-									name: 'modules',
-									content: {
-										type: 'SYMBOL',
-										name: '_name'
-									}
-								},
+								{ type: 'STRING', value: 'to' },
+								{ type: 'FIELD', name: 'modules', content: { type: 'SYMBOL', name: '_name' } },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'FIELD',
-												name: 'modules',
-												content: {
-													type: 'SYMBOL',
-													name: '_name'
-												}
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'FIELD', name: 'modules', content: { type: 'SYMBOL', name: '_name' } }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		uses_module_directive: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'uses'
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: 'uses' },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		provides_module_directive: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'provides'
-				},
-				{
-					type: 'FIELD',
-					name: 'provided',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'with'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_name'
-				},
+				{ type: 'STRING', value: 'provides' },
+				{ type: 'FIELD', name: 'provided', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'STRING', value: 'with' },
+				{ type: 'SYMBOL', name: '_name' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'provider',
-								content: {
-									type: 'SYMBOL',
-									name: '_name'
-								}
-							}
+							{ type: 'STRING', value: ',' },
+							{ type: 'FIELD', name: 'provider', content: { type: 'SYMBOL', name: '_name' } }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		package_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'STRING',
-					value: 'package'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_name'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'STRING', value: 'package' },
+				{ type: 'SYMBOL', name: '_name' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		import_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'import'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: 'static'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_name'
-				},
+				{ type: 'STRING', value: 'import' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: 'static' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_name' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '.'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'asterisk'
-								}
+								{ type: 'STRING', value: '.' },
+								{ type: 'SYMBOL', name: 'asterisk' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'STRING', value: ';' }
 			]
 		},
-		asterisk: {
-			type: 'STRING',
-			value: '*'
-		},
+		asterisk: { type: 'STRING', value: '*' },
 		enum_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'enum'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'enum' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'FIELD',
 					name: 'interfaces',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'super_interfaces'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'super_interfaces' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'enum_body'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'enum_body' } }
 			]
 		},
 		enum_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'enum_constant'
-								},
+								{ type: 'SYMBOL', name: 'enum_constant' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: 'enum_constant'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: 'enum_constant' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'enum_body_declarations'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'enum_body_declarations' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		enum_body_declarations: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: ';'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_class_body_declaration'
-					}
-				}
+				{ type: 'STRING', value: ';' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_class_body_declaration' } }
 			]
 		},
 		enum_constant: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'FIELD',
 					name: 'arguments',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'argument_list'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'argument_list' }, { type: 'BLANK' }] }
 				},
 				{
 					type: 'FIELD',
 					name: 'body',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_body'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'class_body' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		class_declaration: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'class' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'class'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'type_parameters',
-							content: {
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'type_parameters', content: { type: 'SYMBOL', name: 'type_parameters' } },
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'superclass',
-							content: {
-								type: 'SYMBOL',
-								name: 'superclass'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'superclass', content: { type: 'SYMBOL', name: 'superclass' } },
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'interfaces',
-							content: {
-								type: 'SYMBOL',
-								name: 'super_interfaces'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'interfaces', content: { type: 'SYMBOL', name: 'super_interfaces' } },
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'permits',
-							content: {
-								type: 'SYMBOL',
-								name: 'permits'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
+					members: [{ type: 'FIELD', name: 'permits', content: { type: 'SYMBOL', name: 'permits' } }, { type: 'BLANK' }]
 				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'class_body'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'class_body' } }
 			]
 		},
 		modifiers: {
@@ -5778,164 +2771,67 @@ export const javaGrammarShape = {
 			content: {
 				type: 'CHOICE',
 				members: [
-					{
-						type: 'SYMBOL',
-						name: '_annotation'
-					},
-					{
-						type: 'STRING',
-						value: 'public'
-					},
-					{
-						type: 'STRING',
-						value: 'protected'
-					},
-					{
-						type: 'STRING',
-						value: 'private'
-					},
-					{
-						type: 'STRING',
-						value: 'abstract'
-					},
-					{
-						type: 'STRING',
-						value: 'static'
-					},
-					{
-						type: 'STRING',
-						value: 'final'
-					},
-					{
-						type: 'STRING',
-						value: 'strictfp'
-					},
-					{
-						type: 'STRING',
-						value: 'default'
-					},
-					{
-						type: 'STRING',
-						value: 'synchronized'
-					},
-					{
-						type: 'STRING',
-						value: 'native'
-					},
-					{
-						type: 'STRING',
-						value: 'transient'
-					},
-					{
-						type: 'STRING',
-						value: 'volatile'
-					},
-					{
-						type: 'STRING',
-						value: 'sealed'
-					},
-					{
-						type: 'STRING',
-						value: 'non-sealed'
-					}
+					{ type: 'SYMBOL', name: '_annotation' },
+					{ type: 'STRING', value: 'public' },
+					{ type: 'STRING', value: 'protected' },
+					{ type: 'STRING', value: 'private' },
+					{ type: 'STRING', value: 'abstract' },
+					{ type: 'STRING', value: 'static' },
+					{ type: 'STRING', value: 'final' },
+					{ type: 'STRING', value: 'strictfp' },
+					{ type: 'STRING', value: 'default' },
+					{ type: 'STRING', value: 'synchronized' },
+					{ type: 'STRING', value: 'native' },
+					{ type: 'STRING', value: 'transient' },
+					{ type: 'STRING', value: 'volatile' },
+					{ type: 'STRING', value: 'sealed' },
+					{ type: 'STRING', value: 'non-sealed' }
 				]
 			}
 		},
 		type_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '<'
-				},
+				{ type: 'STRING', value: '<' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_parameter'
-						},
+						{ type: 'SYMBOL', name: 'type_parameter' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: 'type_parameter'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: 'type_parameter' }
 								]
 							}
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		type_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					named: true,
-					value: 'type_identifier'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'type_bound'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'type_identifier' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_bound' }, { type: 'BLANK' }] }
 			]
 		},
 		type_bound: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extends'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				},
+				{ type: 'STRING', value: 'extends' },
+				{ type: 'SYMBOL', name: '_type' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '&'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							}
+							{ type: 'STRING', value: '&' },
+							{ type: 'SYMBOL', name: '_type' }
 						]
 					}
 				}
@@ -5944,49 +2840,28 @@ export const javaGrammarShape = {
 		superclass: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extends'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				}
+				{ type: 'STRING', value: 'extends' },
+				{ type: 'SYMBOL', name: '_type' }
 			]
 		},
 		super_interfaces: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'implements'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_list'
-				}
+				{ type: 'STRING', value: 'implements' },
+				{ type: 'SYMBOL', name: 'type_list' }
 			]
 		},
 		type_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_type'
-				},
+				{ type: 'SYMBOL', name: '_type' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'SYMBOL',
-								name: '_type'
-							}
+							{ type: 'STRING', value: ',' },
+							{ type: 'SYMBOL', name: '_type' }
 						]
 					}
 				}
@@ -5995,141 +2870,49 @@ export const javaGrammarShape = {
 		permits: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'permits'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_list'
-				}
+				{ type: 'STRING', value: 'permits' },
+				{ type: 'SYMBOL', name: 'type_list' }
 			]
 		},
 		class_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_class_body_declaration'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_class_body_declaration' } },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_class_body_declaration: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'field_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'record_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'method_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'compact_constructor_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'class_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'interface_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'annotation_type_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'enum_declaration'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'static_initializer'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'constructor_declaration'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'SYMBOL', name: 'field_declaration' },
+				{ type: 'SYMBOL', name: 'record_declaration' },
+				{ type: 'SYMBOL', name: 'method_declaration' },
+				{ type: 'SYMBOL', name: 'compact_constructor_declaration' },
+				{ type: 'SYMBOL', name: 'class_declaration' },
+				{ type: 'SYMBOL', name: 'interface_declaration' },
+				{ type: 'SYMBOL', name: 'annotation_type_declaration' },
+				{ type: 'SYMBOL', name: 'enum_declaration' },
+				{ type: 'SYMBOL', name: 'block' },
+				{ type: 'SYMBOL', name: 'static_initializer' },
+				{ type: 'SYMBOL', name: 'constructor_declaration' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		static_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'static'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'block'
-				}
+				{ type: 'STRING', value: 'static' },
+				{ type: 'SYMBOL', name: 'block' }
 			]
 		},
 		constructor_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_constructor_declarator'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'throws'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'constructor_body'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_constructor_declarator' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'throws' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'constructor_body' } }
 			]
 		},
 		_constructor_declarator: {
@@ -6138,67 +2921,19 @@ export const javaGrammarShape = {
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'formal_parameters'
-					}
-				}
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } }
 			]
 		},
 		constructor_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'explicit_constructor_invocation'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: 'statement'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '{' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'explicit_constructor_invocation' }, { type: 'BLANK' }] },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: 'statement' } },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		explicit_constructor_invocation: {
@@ -6213,18 +2948,7 @@ export const javaGrammarShape = {
 								{
 									type: 'FIELD',
 									name: 'type_arguments',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'type_arguments'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 								},
 								{
 									type: 'FIELD',
@@ -6232,14 +2956,8 @@ export const javaGrammarShape = {
 									content: {
 										type: 'CHOICE',
 										members: [
-											{
-												type: 'SYMBOL',
-												name: 'this'
-											},
-											{
-												type: 'SYMBOL',
-												name: 'super'
-											}
+											{ type: 'SYMBOL', name: 'this' },
+											{ type: 'SYMBOL', name: 'super' }
 										]
 									}
 								}
@@ -6251,607 +2969,206 @@ export const javaGrammarShape = {
 								{
 									type: 'FIELD',
 									name: 'object',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'primary_expression'
-											}
-										]
-									}
+									content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'primary_expression' }] }
 								},
-								{
-									type: 'STRING',
-									value: '.'
-								},
+								{ type: 'STRING', value: '.' },
 								{
 									type: 'FIELD',
 									name: 'type_arguments',
-									content: {
-										type: 'CHOICE',
-										members: [
-											{
-												type: 'SYMBOL',
-												name: 'type_arguments'
-											},
-											{
-												type: 'BLANK'
-											}
-										]
-									}
+									content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_arguments' }, { type: 'BLANK' }] }
 								},
-								{
-									type: 'FIELD',
-									name: 'constructor',
-									content: {
-										type: 'SYMBOL',
-										name: 'super'
-									}
-								}
+								{ type: 'FIELD', name: 'constructor', content: { type: 'SYMBOL', name: 'super' } }
 							]
 						}
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'arguments',
-					content: {
-						type: 'SYMBOL',
-						name: 'argument_list'
-					}
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'FIELD', name: 'arguments', content: { type: 'SYMBOL', name: 'argument_list' } },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		_name: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_reserved_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_identifier'
-				}
+				{ type: 'SYMBOL', name: 'identifier' },
+				{ type: 'SYMBOL', name: '_reserved_identifier' },
+				{ type: 'SYMBOL', name: 'scoped_identifier' }
 			]
 		},
 		scoped_identifier: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'scope',
-					content: {
-						type: 'SYMBOL',
-						name: '_name'
-					}
-				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				}
+				{ type: 'FIELD', name: 'scope', content: { type: 'SYMBOL', name: '_name' } },
+				{ type: 'STRING', value: '.' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } }
 			]
 		},
 		field_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_list'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_variable_declarator_list' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		record_declaration: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'record' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'type_parameters', content: { type: 'SYMBOL', name: 'type_parameters' } },
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: 'record'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'FIELD',
-							name: 'type_parameters',
-							content: {
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'FIELD', name: 'interfaces', content: { type: 'SYMBOL', name: 'super_interfaces' } },
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'formal_parameters'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'interfaces',
-							content: {
-								type: 'SYMBOL',
-								name: 'super_interfaces'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'class_body'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'class_body' } }
 			]
 		},
 		annotation_type_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '@interface'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'annotation_type_body'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '@interface' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'annotation_type_body' } }
 			]
 		},
 		annotation_type_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'annotation_type_element_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'constant_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'class_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'interface_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'enum_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'annotation_type_declaration'
-							},
-							{
-								type: 'STRING',
-								value: ';'
-							}
+							{ type: 'SYMBOL', name: 'annotation_type_element_declaration' },
+							{ type: 'SYMBOL', name: 'constant_declaration' },
+							{ type: 'SYMBOL', name: 'class_declaration' },
+							{ type: 'SYMBOL', name: 'interface_declaration' },
+							{ type: 'SYMBOL', name: 'enum_declaration' },
+							{ type: 'SYMBOL', name: 'annotation_type_declaration' },
+							{ type: 'STRING', value: ';' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		annotation_type_element_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
 				{
 					type: 'FIELD',
 					name: 'name',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				},
+				{ type: 'STRING', value: '(' },
+				{ type: 'STRING', value: ')' },
 				{
 					type: 'FIELD',
 					name: 'dimensions',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'dimensions'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'dimensions' }, { type: 'BLANK' }] }
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: '_default_value'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_default_value' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		_default_value: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'default'
-				},
-				{
-					type: 'FIELD',
-					name: 'value',
-					content: {
-						type: 'SYMBOL',
-						name: '_element_value'
-					}
-				}
+				{ type: 'STRING', value: 'default' },
+				{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_element_value' } }
 			]
 		},
 		interface_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: 'interface'
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: 'interface' },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
 				{
 					type: 'FIELD',
 					name: 'type_parameters',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'type_parameters'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'type_parameters' }, { type: 'BLANK' }] }
 				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'extends_interfaces' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'extends_interfaces'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
+					members: [{ type: 'FIELD', name: 'permits', content: { type: 'SYMBOL', name: 'permits' } }, { type: 'BLANK' }]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'permits',
-							content: {
-								type: 'SYMBOL',
-								name: 'permits'
-							}
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'interface_body'
-					}
-				}
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'interface_body' } }
 			]
 		},
 		extends_interfaces: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'extends'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'type_list'
-				}
+				{ type: 'STRING', value: 'extends' },
+				{ type: 'SYMBOL', name: 'type_list' }
 			]
 		},
 		interface_body: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'constant_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'enum_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'method_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'class_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'interface_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'record_declaration'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'annotation_type_declaration'
-							},
-							{
-								type: 'STRING',
-								value: ';'
-							}
+							{ type: 'SYMBOL', name: 'constant_declaration' },
+							{ type: 'SYMBOL', name: 'enum_declaration' },
+							{ type: 'SYMBOL', name: 'method_declaration' },
+							{ type: 'SYMBOL', name: 'class_declaration' },
+							{ type: 'SYMBOL', name: 'interface_declaration' },
+							{ type: 'SYMBOL', name: 'record_declaration' },
+							{ type: 'SYMBOL', name: 'annotation_type_declaration' },
+							{ type: 'STRING', value: ';' }
 						]
 					}
 				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		constant_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_list'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_variable_declarator_list' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		_variable_declarator_list: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'declarator',
-					content: {
-						type: 'SYMBOL',
-						name: 'variable_declarator'
-					}
-				},
+				{ type: 'FIELD', name: 'declarator', content: { type: 'SYMBOL', name: 'variable_declarator' } },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: ','
-							},
-							{
-								type: 'FIELD',
-								name: 'declarator',
-								content: {
-									type: 'SYMBOL',
-									name: 'variable_declarator'
-								}
-							}
+							{ type: 'STRING', value: ',' },
+							{ type: 'FIELD', name: 'declarator', content: { type: 'SYMBOL', name: 'variable_declarator' } }
 						]
 					}
 				}
@@ -6860,33 +3177,18 @@ export const javaGrammarShape = {
 		variable_declarator: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_id'
-				},
+				{ type: 'SYMBOL', name: '_variable_declarator_id' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '='
-								},
-								{
-									type: 'FIELD',
-									name: 'value',
-									content: {
-										type: 'SYMBOL',
-										name: '_variable_initializer'
-									}
-								}
+								{ type: 'STRING', value: '=' },
+								{ type: 'FIELD', name: 'value', content: { type: 'SYMBOL', name: '_variable_initializer' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -6900,188 +3202,87 @@ export const javaGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'underscore_pattern'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' },
+							{ type: 'SYMBOL', name: 'underscore_pattern' }
 						]
 					}
 				},
 				{
 					type: 'FIELD',
 					name: 'dimensions',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'dimensions'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'dimensions' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		_variable_initializer: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'expression'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_initializer'
-				}
+				{ type: 'SYMBOL', name: 'expression' },
+				{ type: 'SYMBOL', name: 'array_initializer' }
 			]
 		},
 		array_initializer: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '{'
-				},
+				{ type: 'STRING', value: '{' },
 				{
 					type: 'CHOICE',
 					members: [
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: '_variable_initializer'
-								},
+								{ type: 'SYMBOL', name: '_variable_initializer' },
 								{
 									type: 'REPEAT',
 									content: {
 										type: 'SEQ',
 										members: [
-											{
-												type: 'STRING',
-												value: ','
-											},
-											{
-												type: 'SYMBOL',
-												name: '_variable_initializer'
-											}
+											{ type: 'STRING', value: ',' },
+											{ type: 'SYMBOL', name: '_variable_initializer' }
 										]
 									}
 								}
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'STRING',
-							value: ','
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: '}'
-				}
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: ',' }, { type: 'BLANK' }] },
+				{ type: 'STRING', value: '}' }
 			]
 		},
 		_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'annotated_type'
-				}
+				{ type: 'SYMBOL', name: '_unannotated_type' },
+				{ type: 'SYMBOL', name: 'annotated_type' }
 			]
 		},
 		_unannotated_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_simple_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'array_type'
-				}
+				{ type: 'SYMBOL', name: '_simple_type' },
+				{ type: 'SYMBOL', name: 'array_type' }
 			]
 		},
 		_simple_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'void_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'integral_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'floating_point_type'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'boolean_type'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					named: true,
-					value: 'type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'scoped_type_identifier'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'generic_type'
-				}
+				{ type: 'SYMBOL', name: 'void_type' },
+				{ type: 'SYMBOL', name: 'integral_type' },
+				{ type: 'SYMBOL', name: 'floating_point_type' },
+				{ type: 'SYMBOL', name: 'boolean_type' },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'type_identifier' },
+				{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+				{ type: 'SYMBOL', name: 'generic_type' }
 			]
 		},
 		annotated_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT1',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				}
+				{ type: 'REPEAT1', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'SYMBOL', name: '_unannotated_type' }
 			]
 		},
 		scoped_type_identifier: {
@@ -7090,45 +3291,14 @@ export const javaGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							named: true,
-							value: 'type_identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'scoped_type_identifier'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'generic_type'
-						}
+						{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'type_identifier' },
+						{ type: 'SYMBOL', name: 'scoped_type_identifier' },
+						{ type: 'SYMBOL', name: 'generic_type' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: '.'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					},
-					named: true,
-					value: 'type_identifier'
-				}
+				{ type: 'STRING', value: '.' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'type_identifier' }
 			]
 		},
 		generic_type: {
@@ -7140,95 +3310,40 @@ export const javaGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'SYMBOL',
-									name: 'identifier'
-								},
-								named: true,
-								value: 'type_identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'scoped_type_identifier'
-							}
+							{ type: 'ALIAS', content: { type: 'SYMBOL', name: 'identifier' }, named: true, value: 'type_identifier' },
+							{ type: 'SYMBOL', name: 'scoped_type_identifier' }
 						]
 					},
-					{
-						type: 'SYMBOL',
-						name: 'type_arguments'
-					}
+					{ type: 'SYMBOL', name: 'type_arguments' }
 				]
 			}
 		},
 		array_type: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'FIELD',
-					name: 'element',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'dimensions',
-					content: {
-						type: 'SYMBOL',
-						name: 'dimensions'
-					}
-				}
+				{ type: 'FIELD', name: 'element', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'FIELD', name: 'dimensions', content: { type: 'SYMBOL', name: 'dimensions' } }
 			]
 		},
 		integral_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'byte'
-				},
-				{
-					type: 'STRING',
-					value: 'short'
-				},
-				{
-					type: 'STRING',
-					value: 'int'
-				},
-				{
-					type: 'STRING',
-					value: 'long'
-				},
-				{
-					type: 'STRING',
-					value: 'char'
-				}
+				{ type: 'STRING', value: 'byte' },
+				{ type: 'STRING', value: 'short' },
+				{ type: 'STRING', value: 'int' },
+				{ type: 'STRING', value: 'long' },
+				{ type: 'STRING', value: 'char' }
 			]
 		},
 		floating_point_type: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'STRING',
-					value: 'float'
-				},
-				{
-					type: 'STRING',
-					value: 'double'
-				}
+				{ type: 'STRING', value: 'float' },
+				{ type: 'STRING', value: 'double' }
 			]
 		},
-		boolean_type: {
-			type: 'STRING',
-			value: 'boolean'
-		},
-		void_type: {
-			type: 'STRING',
-			value: 'void'
-		},
+		boolean_type: { type: 'STRING', value: 'boolean' },
+		void_type: { type: 'STRING', value: 'void' },
 		_method_header: {
 			type: 'SEQ',
 			members: [
@@ -7238,52 +3353,16 @@ export const javaGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'FIELD',
-									name: 'type_parameters',
-									content: {
-										type: 'SYMBOL',
-										name: 'type_parameters'
-									}
-								},
-								{
-									type: 'REPEAT',
-									content: {
-										type: 'SYMBOL',
-										name: '_annotation'
-									}
-								}
+								{ type: 'FIELD', name: 'type_parameters', content: { type: 'SYMBOL', name: 'type_parameters' } },
+								{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_method_declarator'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'throws'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				}
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_method_declarator' },
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'throws' }, { type: 'BLANK' }] }
 			]
 		},
 		_method_declarator: {
@@ -7295,57 +3374,27 @@ export const javaGrammarShape = {
 					content: {
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_reserved_identifier'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'SYMBOL', name: '_reserved_identifier' }
 						]
 					}
 				},
-				{
-					type: 'FIELD',
-					name: 'parameters',
-					content: {
-						type: 'SYMBOL',
-						name: 'formal_parameters'
-					}
-				},
+				{ type: 'FIELD', name: 'parameters', content: { type: 'SYMBOL', name: 'formal_parameters' } },
 				{
 					type: 'FIELD',
 					name: 'dimensions',
-					content: {
-						type: 'CHOICE',
-						members: [
-							{
-								type: 'SYMBOL',
-								name: 'dimensions'
-							},
-							{
-								type: 'BLANK'
-							}
-						]
-					}
+					content: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'dimensions' }, { type: 'BLANK' }] }
 				}
 			]
 		},
 		formal_parameters: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
+				{ type: 'STRING', value: '(' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'receiver_parameter'
-						},
+						{ type: 'SYMBOL', name: 'receiver_parameter' },
 						{
 							type: 'SEQ',
 							members: [
@@ -7355,19 +3404,11 @@ export const javaGrammarShape = {
 										{
 											type: 'SEQ',
 											members: [
-												{
-													type: 'SYMBOL',
-													name: 'receiver_parameter'
-												},
-												{
-													type: 'STRING',
-													value: ','
-												}
+												{ type: 'SYMBOL', name: 'receiver_parameter' },
+												{ type: 'STRING', value: ',' }
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								},
 								{
@@ -7379,14 +3420,8 @@ export const javaGrammarShape = {
 												{
 													type: 'CHOICE',
 													members: [
-														{
-															type: 'SYMBOL',
-															name: 'formal_parameter'
-														},
-														{
-															type: 'SYMBOL',
-															name: 'spread_parameter'
-														}
+														{ type: 'SYMBOL', name: 'formal_parameter' },
+														{ type: 'SYMBOL', name: 'spread_parameter' }
 													]
 												},
 												{
@@ -7394,21 +3429,12 @@ export const javaGrammarShape = {
 													content: {
 														type: 'SEQ',
 														members: [
-															{
-																type: 'STRING',
-																value: ','
-															},
+															{ type: 'STRING', value: ',' },
 															{
 																type: 'CHOICE',
 																members: [
-																	{
-																		type: 'SYMBOL',
-																		name: 'formal_parameter'
-																	},
-																	{
-																		type: 'SYMBOL',
-																		name: 'spread_parameter'
-																	}
+																	{ type: 'SYMBOL', name: 'formal_parameter' },
+																	{ type: 'SYMBOL', name: 'spread_parameter' }
 																]
 															}
 														]
@@ -7416,149 +3442,67 @@ export const javaGrammarShape = {
 												}
 											]
 										},
-										{
-											type: 'BLANK'
-										}
+										{ type: 'BLANK' }
 									]
 								}
 							]
 						}
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		formal_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_id'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_variable_declarator_id' }
 			]
 		},
 		receiver_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				},
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'SYMBOL', name: '_unannotated_type' },
 				{
 					type: 'REPEAT',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'identifier'
-							},
-							{
-								type: 'STRING',
-								value: '.'
-							}
+							{ type: 'SYMBOL', name: 'identifier' },
+							{ type: 'STRING', value: '.' }
 						]
 					}
 				},
-				{
-					type: 'SYMBOL',
-					name: 'this'
-				}
+				{ type: 'SYMBOL', name: 'this' }
 			]
 		},
 		spread_parameter: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_unannotated_type'
-				},
-				{
-					type: 'STRING',
-					value: '...'
-				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_annotation'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: 'variable_declarator'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_unannotated_type' },
+				{ type: 'STRING', value: '...' },
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_annotation' } },
+				{ type: 'SYMBOL', name: 'variable_declarator' }
 			]
 		},
 		throws: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: 'throws'
-				},
+				{ type: 'STRING', value: 'throws' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: '_type'
-						},
+						{ type: 'SYMBOL', name: '_type' },
 						{
 							type: 'REPEAT',
 							content: {
 								type: 'SEQ',
 								members: [
-									{
-										type: 'STRING',
-										value: ','
-									},
-									{
-										type: 'SYMBOL',
-										name: '_type'
-									}
+									{ type: 'STRING', value: ',' },
+									{ type: 'SYMBOL', name: '_type' }
 								]
 							}
 						}
@@ -7569,70 +3513,22 @@ export const javaGrammarShape = {
 		local_variable_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'type',
-					content: {
-						type: 'SYMBOL',
-						name: '_unannotated_type'
-					}
-				},
-				{
-					type: 'SYMBOL',
-					name: '_variable_declarator_list'
-				},
-				{
-					type: 'STRING',
-					value: ';'
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'type', content: { type: 'SYMBOL', name: '_unannotated_type' } },
+				{ type: 'SYMBOL', name: '_variable_declarator_list' },
+				{ type: 'STRING', value: ';' }
 			]
 		},
 		method_declaration: {
 			type: 'SEQ',
 			members: [
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'SYMBOL', name: '_method_header' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'SYMBOL',
-					name: '_method_header'
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'FIELD',
-							name: 'body',
-							content: {
-								type: 'SYMBOL',
-								name: 'block'
-							}
-						},
-						{
-							type: 'STRING',
-							value: ';'
-						}
+						{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } },
+						{ type: 'STRING', value: ';' }
 					]
 				}
 			]
@@ -7640,34 +3536,9 @@ export const javaGrammarShape = {
 		compact_constructor_declaration: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'modifiers'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'FIELD',
-					name: 'name',
-					content: {
-						type: 'SYMBOL',
-						name: 'identifier'
-					}
-				},
-				{
-					type: 'FIELD',
-					name: 'body',
-					content: {
-						type: 'SYMBOL',
-						name: 'block'
-					}
-				}
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'modifiers' }, { type: 'BLANK' }] },
+				{ type: 'FIELD', name: 'name', content: { type: 'SYMBOL', name: 'identifier' } },
+				{ type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: 'block' } }
 			]
 		},
 		_reserved_identifier: {
@@ -7681,55 +3552,23 @@ export const javaGrammarShape = {
 						content: {
 							type: 'CHOICE',
 							members: [
-								{
-									type: 'STRING',
-									value: 'open'
-								},
-								{
-									type: 'STRING',
-									value: 'module'
-								},
-								{
-									type: 'STRING',
-									value: 'record'
-								},
-								{
-									type: 'STRING',
-									value: 'with'
-								},
-								{
-									type: 'STRING',
-									value: 'sealed'
-								}
+								{ type: 'STRING', value: 'open' },
+								{ type: 'STRING', value: 'module' },
+								{ type: 'STRING', value: 'record' },
+								{ type: 'STRING', value: 'with' },
+								{ type: 'STRING', value: 'sealed' }
 							]
 						},
 						named: true,
 						value: 'identifier'
 					}
 				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'STRING',
-						value: 'yield'
-					},
-					named: true,
-					value: 'identifier'
-				}
+				{ type: 'ALIAS', content: { type: 'STRING', value: 'yield' }, named: true, value: 'identifier' }
 			]
 		},
-		this: {
-			type: 'STRING',
-			value: 'this'
-		},
-		super: {
-			type: 'STRING',
-			value: 'super'
-		},
-		identifier: {
-			type: 'PATTERN',
-			value: '[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*'
-		},
+		this: { type: 'STRING', value: 'this' },
+		super: { type: 'STRING', value: 'super' },
+		identifier: { type: 'PATTERN', value: '[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*' },
 		line_comment: {
 			type: 'TOKEN',
 			content: {
@@ -7738,14 +3577,8 @@ export const javaGrammarShape = {
 				content: {
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '//'
-						},
-						{
-							type: 'PATTERN',
-							value: '[^\\n]*'
-						}
+						{ type: 'STRING', value: '//' },
+						{ type: 'PATTERN', value: '[^\\n]*' }
 					]
 				}
 			}
@@ -7758,18 +3591,9 @@ export const javaGrammarShape = {
 				content: {
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '/*'
-						},
-						{
-							type: 'PATTERN',
-							value: '[^*]*\\*+([^/*][^*]*\\*+)*'
-						},
-						{
-							type: 'STRING',
-							value: '/'
-						}
+						{ type: 'STRING', value: '/*' },
+						{ type: 'PATTERN', value: '[^*]*\\*+([^/*][^*]*\\*+)*' },
+						{ type: 'STRING', value: '/' }
 					]
 				}
 			}
