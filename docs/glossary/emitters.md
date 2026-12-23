@@ -7504,7 +7504,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`slotHintMembe
 
 ### `packages/codegen/src/emitters/types.ts::slotHintMembers`
 
-Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Returns the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface (an optional slot whose read is a never-empty list takes that read in place of its input's arrays, `NonEmptyArray<E> | undefined`, so what it reads passes back and an empty array is refused), whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`) and, for the items of a list read through their wrapper, of what an item reads as (`hoistedItemRead`), so a setter takes a read item back, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantType`
 
@@ -9378,7 +9378,7 @@ The options type a list's factory takes as its leading argument, or `undefined` 
 
 ### `packages/codegen/src/emitters/factories.ts::listViewHint`
 
-Whether a kind reads as a list, as the facts its node surface needs: the item type the list's factory accepts, the options that factory takes (`{}` when it takes none), the list's raw factory, and the accessor and option names the view shares the node with. A kind reads as a list when it is a separated list itself, or when it is a list owner, whose sole content is a separated list (`forwardedTargetKind` names an `AssembledList`, the fact that gives the owner's strict factory its `(options?, ...items)` overloads). Both read as a `ReadonlyArray` of the same items, a transparent wrapper carrying only its content reading as that content, so both forms are in the item type and a read item can be passed straight back to the builder.
+Whether a kind reads as a list, as the facts its node surface needs: the item type its reads give, the options its list factory takes (`{}` when it takes none), the list's raw factory, and the accessor and option names the view shares the node with. A kind reads as a list when it is a separated list itself, or when it is a list owner, whose sole content is a separated list (`forwardedTargetKind` names an `AssembledList`, the fact that gives the owner's strict factory its `(options?, ...items)` overloads). Both read as a `ReadonlyArray` of the same items. A list whose items hold nothing but their content reads every item through its wrapper, and its item type is what the list's accessor gives (`hoistedItemRead`). A wrapper that can also carry decorations reads as its content when it carries none, so there the item type is what the list's factory accepts, which holds both forms.
 
 Throws when one of the node's accessors or options has the name of a `ReadonlyArray` member (`LIST_VIEW_MEMBERS`): the two would be one property, and neither reading is safe to drop. The fix is to rename the slot in the grammar.
 
@@ -12604,6 +12604,10 @@ The slots of a node that hold a list: each single-valued slot whose one kind bui
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
 The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`, adding `| []` when the empty call is allowed), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
+
+### `packages/codegen/src/emitters/factories.ts::hoistedItemRead`
+
+For a list kind whose items are read through a wrapper that holds nothing but its content (`wrapperChainFor` finds a chain from its items slot): the slot's accessor name and the type of one item it gives, spelled as an element of the accessor's own return type. `undefined` for every other kind. The list view's item type, the `hoisted` fact of a view plan and the items setter's input all come from here, so what a list reads is what its setter takes back. The list's strict factory takes the wrapper only.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 

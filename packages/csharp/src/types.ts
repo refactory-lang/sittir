@@ -11848,7 +11848,7 @@ export interface CollectionExpression {
 		readonly _collection_elements: 'collectionElements';
 	};
 	readonly __inputHints__?: {
-		readonly collection_elements?: readonly (ExpressionElement | SpreadElement)[];
+		readonly collection_elements?: readonly (ExpressionElement | SpreadElement)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly collection_elements: CollectionElements;
@@ -11859,13 +11859,13 @@ export interface CollectionExpression {
 	readonly __slotHints__?: {
 		readonly collectionElements: SlotHint<NonNullable<T.CollectionElements>, true>;
 		readonly $listView: ListViewHint<
-			T.CollectionElement,
+			ReturnType<T.CollectionElements['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
 		>;
 	};
-	readonly collectionElements: () => readonly (ExpressionElement | SpreadElement)[];
+	readonly collectionElements: () => readonly (ExpressionElement | SpreadElement)[] | undefined;
 }
 
 export interface CollectionElement {
@@ -14138,10 +14138,15 @@ export interface CollectionElements {
 		readonly item: CollectionElement;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.CollectionElement>, false, true>;
+		readonly items: SlotHint<
+			NonEmptyArray<T.CollectionElement>,
+			false,
+			true,
+			ReturnType<T.CollectionElements['items']>[number]
+		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.CollectionElement,
+			ReturnType<T.CollectionElements['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}

@@ -61,7 +61,7 @@ import { fromBareInput, bareValueSlot } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, refineFormBuiltTypeSurfaceOf, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf } from './factories.ts';
 import { coOptionalBranchOfNode, constructorHolderOf } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -980,7 +980,10 @@ function hoistedReadType(
 	}
 	const element = spelledReadTypeExpression(last) ?? storageElementType(last);
 	if (isListStorage(slot, nodeMap)) return slotListType(slot, () => element, 'readonly');
-	if (chain.slots.some((link) => isListStorage(link, nodeMap))) return readonlyType(arrayType(element));
+	if (chain.slots.some((link) => isListStorage(link, nodeMap))) {
+		const items = readonlyType(arrayType(element));
+		return isRequired(slot) ? items : unionType([items, predefinedType('undefined')]);
+	}
 	const isListKind = (kind: string): boolean => {
 		const node = nodeMap.nodes.get(kind);
 		return node !== undefined && storageNodeOf(node) instanceof AssembledList;
@@ -1146,6 +1149,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 	if (setters.length === 0 && view === undefined) return [];
 	const entries: PropertySignature[] = [];
 	const elementConfigs = elementConfigsOf(node, nodeMap);
+	const hoistedItems = hoistedItemRead(node, nodeMap);
 	const storage = storageNodeOf(node);
 	for (const setter of setters) {
 		const slot = storage.slots.find((candidate) => candidate.propertyName === setter.name);
@@ -1156,7 +1160,7 @@ function slotHintMembers(node: StructuralNode, nodeMap: NodeMap, kindEntries: re
 					genericType('ReturnType', lookupType(qualifiedIdentifier('T', node.typeName), literalType(setter.name)))
 				])
 			: verbatimType(setter.input);
-		const configs = elementConfigs.filter((fact) => fact.slot === setter.name).map((fact) => fact.config);
+		const configs = [...elementConfigs.filter((fact) => fact.slot === setter.name).map((fact) => fact.config), ...(hoistedItems?.slot === setter.name ? [verbatimType(hoistedItems.type)] : [])];
 		const config = configs.length === 0 ? undefined : unionType(configs);
 		const flags =
 			config !== undefined

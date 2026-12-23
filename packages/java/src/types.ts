@@ -3881,7 +3881,7 @@ export interface ResourceSpecification {
 	readonly __slotHints__?: {
 		readonly resources: SlotHint<NonNullable<T.Resources>>;
 		readonly $listView: ListViewHint<
-			T.Resource,
+			ReturnType<T.Resources['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -6894,10 +6894,10 @@ export interface Resources {
 		readonly item: Resource;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.Resource>, false, true>;
+		readonly items: SlotHint<NonEmptyArray<T.Resource>, false, true, ReturnType<T.Resources['items']>[number]>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.Resource,
+			ReturnType<T.Resources['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}

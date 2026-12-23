@@ -3101,7 +3101,7 @@ export interface TypeParameter {
 	readonly __slotHints__?: {
 		readonly types: SlotHint<NonNullable<T.Types>>;
 		readonly $listView: ListViewHint<
-			T.Type,
+			ReturnType<T.Types['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -3703,7 +3703,7 @@ export interface ClassPattern {
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly arguments?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+		readonly arguments?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly arguments: ListPatternCasePatterns;
@@ -3716,7 +3716,7 @@ export interface ClassPattern {
 		readonly arguments: SlotHint<NonNullable<T.ClassPattern.Config>['arguments'], true>;
 	};
 	readonly type: () => DottedName;
-	readonly arguments: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+	readonly arguments: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 }
 
 export interface ComplexPattern {
@@ -5214,10 +5214,15 @@ export interface WithClauseWithItems {
 		readonly item: WithItem;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.WithItem>, false, true>;
+		readonly items: SlotHint<
+			NonEmptyArray<T.WithItem>,
+			false,
+			true,
+			ReturnType<T.WithClauseWithItems['items']>[number]
+		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.WithItem,
+			ReturnType<T.WithClauseWithItems['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -5240,10 +5245,10 @@ export interface Types {
 		readonly item: Type;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true>;
+		readonly items: SlotHint<NonEmptyArray<T.Type>, false, true, ReturnType<T.Types['items']>[number]>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.Type,
+			ReturnType<T.Types['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -5295,10 +5300,15 @@ export interface ListPatternCasePatterns {
 		readonly item: CasePattern;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.CasePattern>, false, true>;
+		readonly items: SlotHint<
+			NonEmptyArray<T.CasePattern>,
+			false,
+			true,
+			ReturnType<T.ListPatternCasePatterns['items']>[number]
+		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.CasePattern,
+			ReturnType<T.ListPatternCasePatterns['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -5497,7 +5507,7 @@ export interface CaseTuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __inputHints__?: {
-		readonly elements?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+		readonly elements?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly elements: ListPatternCasePatterns;
@@ -5508,13 +5518,13 @@ export interface CaseTuplePattern {
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.ListPatternCasePatterns>, true>;
 		readonly $listView: ListViewHint<
-			T.CasePattern,
+			ReturnType<T.ListPatternCasePatterns['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
 		>;
 	};
-	readonly elements: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+	readonly elements: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 }
 
 export interface CaseListPattern {
@@ -5524,7 +5534,7 @@ export interface CaseListPattern {
 		readonly _elements: 'elements';
 	};
 	readonly __inputHints__?: {
-		readonly elements?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+		readonly elements?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly elements: ListPatternCasePatterns;
@@ -5535,13 +5545,13 @@ export interface CaseListPattern {
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.ListPatternCasePatterns>, true>;
 		readonly $listView: ListViewHint<
-			T.CasePattern,
+			ReturnType<T.ListPatternCasePatterns['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
 		>;
 	};
-	readonly elements: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
+	readonly elements: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
 }
 
 export interface PrintArguments {
@@ -6233,10 +6243,10 @@ export interface WithClauseBare {
 		readonly item: WithItem;
 	};
 	readonly __slotHints__?: {
-		readonly items: SlotHint<NonEmptyArray<T.WithItem>, false, true>;
+		readonly items: SlotHint<NonEmptyArray<T.WithItem>, false, true, ReturnType<T.WithClauseBare['items']>[number]>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
 		readonly $listView: ListViewHint<
-			T.WithItem,
+			ReturnType<T.WithClauseBare['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}
@@ -6263,7 +6273,7 @@ export interface WithClauseParen {
 	readonly __slotHints__?: {
 		readonly withItems: SlotHint<NonNullable<T.WithClauseWithItems>>;
 		readonly $listView: ListViewHint<
-			T.WithItem,
+			ReturnType<T.WithClauseWithItems['items']>[number],
 			{
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			}

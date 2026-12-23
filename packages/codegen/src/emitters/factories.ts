@@ -3443,11 +3443,19 @@ export function listViewHint(
 		});
 	}
 	return {
-		element: surface.elemType,
+		element: hoistedItemRead(target.list, nodeMap)?.type ?? surface.elemType,
 		options: surface.optionsShape ?? objectType([]),
 		factory: target.list.rawFactoryName!,
 		accessors
 	};
+}
+
+export function hoistedItemRead(node: AssembledNode, nodeMap: NodeMap): { readonly slot: string; readonly type: string } | undefined {
+	const storage = storageNodeOf(node);
+	if (!(storage instanceof AssembledList)) return undefined;
+	const items = canonicalSeparatedListField(storage);
+	if (wrapperChainFor(nodeMap, node.kind, items.name) === undefined) return undefined;
+	return { slot: items.propertyName, type: `ReturnType<T.${node.typeName}[${asciiJson(items.propertyName)}]>[number]` };
 }
 
 export function listViewOwners(nodeMap: NodeMap): readonly AssembledNode[] {
@@ -3499,7 +3507,7 @@ function viewPlanOfTarget(
 		...(target.owner === undefined ? {} : { owner: { accessor: target.owner.propertyName, storage: target.owner.storageKey } }),
 		elements: elements.propertyName,
 		count: elements.storageKey,
-		hoisted: wrapperChainFor(nodeMap, target.list.kind, elements.name) !== undefined,
+		hoisted: hoistedItemRead(target.list, nodeMap) !== undefined,
 		options: listOptionDefaults(storageNodeOf(target.list), nodeMap, kindEntries),
 		...(wrapper === undefined
 			? {}

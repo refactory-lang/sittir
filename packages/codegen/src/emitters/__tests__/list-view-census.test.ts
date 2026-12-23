@@ -65,8 +65,11 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			expect(stamped.sort()).toEqual(views.map((node) => node.typeName).sort());
 			for (const node of views) {
 				const hint = listViewHint(node, nodeMap, kindEntriesOf[grammar]!)!;
-				const element = factoryElement(raw, hint.factory);
-				expect(element, `${node.kind} list factory`).toBeDefined();
+				const plan = listViewPlanOf(node, nodeMap, kindEntriesOf[grammar]!)!;
+				const accepted = factoryElement(raw, hint.factory);
+				expect(accepted, `${node.kind} list factory`).toBeDefined();
+				const list = [...nodeMap.nodes.values()].find((candidate) => candidate.rawFactoryName === hint.factory)!;
+				const element = plan.hoisted ? `ReturnType<T.${list.typeName}['${plan.elements}']>[number]` : accepted;
 				expect(compact(interfaceBlock(types, node.typeName)), `${node.kind} view element`).toContain(`$listView:ListViewHint<${element}`);
 			}
 			expect(installsIn(functionsOf(raw, /^/)), 'factories/objects.ts').toBe(views.length);
