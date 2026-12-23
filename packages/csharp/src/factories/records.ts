@@ -44,9 +44,11 @@ import {
 	describeValue,
 	restItems,
 	withOptions,
+	blankArmStored,
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
+	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -1093,9 +1095,13 @@ export function buildNamespaceDeclaration<
 	NameSlot extends T.NamespaceDeclaration.Config['name'],
 	BodySlot extends T.NamespaceDeclaration.Config['body']
 >(
-	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }, T.NamespaceDeclaration>
+	config: RefusingConfig<T.NamespaceDeclaration.Config, { name: NameSlot; body: BodySlot }, T.NamespaceDeclaration>,
+	options?: T.NamespaceDeclaration.Options
 ): T.NamespaceDeclaration.Bound;
-export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config): T.NamespaceDeclaration.Bound {
+export function buildNamespaceDeclaration(
+	config: T.NamespaceDeclaration.Config,
+	options?: T.NamespaceDeclaration.Options
+): T.NamespaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceDeclaration, [config]);
 	const _name = config.name;
 	const _body = orDefault(
@@ -1109,14 +1115,20 @@ export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config)
 		),
 		() => buildDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'namespace_declaration', { name: _name, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'namespace_declaration', { name: _name, body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NamespaceDeclaration as const);
 		storeCell(arena, record, 2, _name);
 		storeCell(arena, record, 3, _body);
+		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceDeclaration.Bound;
 	});
@@ -1124,7 +1136,8 @@ export function buildNamespaceDeclaration(config: T.NamespaceDeclaration.Config)
 
 function buildNamespaceDeclaration$patch(
 	source: object,
-	config: T.NamespaceDeclaration.Config
+	config: T.NamespaceDeclaration.Config,
+	options?: T.NamespaceDeclaration.Options
 ): T.NamespaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.NamespaceDeclaration, [config]);
 	const _name = config.name;
@@ -1139,29 +1152,44 @@ function buildNamespaceDeclaration$patch(
 		),
 		() => buildDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'namespace_declaration', { name: _name, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'namespace_declaration', { name: _name, body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body });
+	handle?.verifyStored?.(TSKindId.NamespaceDeclaration as const, { _name, _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamespaceDeclaration as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceDeclaration.Bound;
 	});
 }
 function buildNamespaceDeclaration$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.NamespaceDeclaration.Config>] | ['body', Partial<T.NamespaceDeclaration.Config>]
+	...[slot, input]:
+		| ['name', Partial<T.NamespaceDeclaration.Config>]
+		| ['body', Partial<T.NamespaceDeclaration.Config>]
+		| ['terminator', T.NamespaceDeclaration.Options]
 ): T.NamespaceDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'name':
 			case 'body':
-				return buildNamespaceDeclaration$patch(source, {
-					...(inputs.config as T.NamespaceDeclaration.Config),
+				return buildNamespaceDeclaration$patch(
+					source,
+					{ ...(inputs.config as T.NamespaceDeclaration.Config), ...input },
+					inputs.options as T.NamespaceDeclaration.Options
+				);
+			case 'terminator':
+				return buildNamespaceDeclaration$patch(source, inputs.config as T.NamespaceDeclaration.Config, {
+					...(inputs.options as T.NamespaceDeclaration.Options),
 					...input
 				});
 		}
@@ -1199,6 +1227,21 @@ function buildNamespaceDeclaration$set(
 				1,
 				'body',
 				_body
+			) as unknown as T.NamespaceDeclaration.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.NamespaceDeclaration as const,
+				'namespace_declaration',
+				2,
+				'terminator',
+				_terminator
 			) as unknown as T.NamespaceDeclaration.Bound;
 		}
 	}
@@ -1239,6 +1282,10 @@ function withNamespaceDeclaration(node: object, setter: string, args: readonly u
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildNamespaceDeclaration$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`namespace_declaration has no $with.${setter}`);
@@ -30807,10 +30854,12 @@ export function buildEnumDeclarationWithBody<
 		T.EnumDeclarationWithBody.Config,
 		{ attributeLists: AttributeListsSlot; name: NameSlot; baseList: BaseListSlot; body: BodySlot },
 		T.EnumDeclarationWithBody
-	>
+	>,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound;
 export function buildEnumDeclarationWithBody(
-	config: T.EnumDeclarationWithBody.Config
+	config: T.EnumDeclarationWithBody.Config,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithBody['_attribute_lists']>>(
@@ -30842,6 +30891,10 @@ export function buildEnumDeclarationWithBody(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_with_body', {
@@ -30849,7 +30902,8 @@ export function buildEnumDeclarationWithBody(
 			modifiers: _modifier,
 			name: _name,
 			baseList: _base_list,
-			body: _body
+			body: _body,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.EnumDeclarationWithBody as const, {
@@ -30857,7 +30911,8 @@ export function buildEnumDeclarationWithBody(
 		_modifier,
 		_name,
 		_base_list,
-		_body
+		_body,
+		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumDeclarationWithBody as const);
@@ -30866,6 +30921,7 @@ export function buildEnumDeclarationWithBody(
 		storeCell(arena, record, 4, _name);
 		storeCell(arena, record, 5, _base_list);
 		storeCell(arena, record, 6, _body);
+		storeCell(arena, record, 7, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithBody.Bound;
 	});
@@ -30873,7 +30929,8 @@ export function buildEnumDeclarationWithBody(
 
 function buildEnumDeclarationWithBody$patch(
 	source: object,
-	config: T.EnumDeclarationWithBody.Config
+	config: T.EnumDeclarationWithBody.Config,
+	options?: T.EnumDeclarationWithBody.Options
 ): T.EnumDeclarationWithBody.Bound {
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [config]);
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithBody['_attribute_lists']>>(
@@ -30905,6 +30962,10 @@ function buildEnumDeclarationWithBody$patch(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'enum_declaration_with_body', {
@@ -30912,7 +30973,8 @@ function buildEnumDeclarationWithBody$patch(
 			modifiers: _modifier,
 			name: _name,
 			baseList: _base_list,
-			body: _body
+			body: _body,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.EnumDeclarationWithBody as const, {
@@ -30920,7 +30982,8 @@ function buildEnumDeclarationWithBody$patch(
 		_modifier,
 		_name,
 		_base_list,
-		_body
+		_body,
+		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumDeclarationWithBody as const);
@@ -30929,6 +30992,7 @@ function buildEnumDeclarationWithBody$patch(
 		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 5, carriedSlot(source, 'baseList', _base_list));
 		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 7, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.EnumDeclarationWithBody.Bound;
 	});
@@ -30941,6 +31005,7 @@ function buildEnumDeclarationWithBody$set(
 		| ['name', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['baseList', Partial<T.EnumDeclarationWithBody.Config>]
 		| ['body', Partial<T.EnumDeclarationWithBody.Config>]
+		| ['terminator', T.EnumDeclarationWithBody.Options]
 ): T.EnumDeclarationWithBody.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -30950,8 +31015,14 @@ function buildEnumDeclarationWithBody$set(
 			case 'name':
 			case 'baseList':
 			case 'body':
-				return buildEnumDeclarationWithBody$patch(source, {
-					...(inputs.config as T.EnumDeclarationWithBody.Config),
+				return buildEnumDeclarationWithBody$patch(
+					source,
+					{ ...(inputs.config as T.EnumDeclarationWithBody.Config), ...input },
+					inputs.options as T.EnumDeclarationWithBody.Options
+				);
+			case 'terminator':
+				return buildEnumDeclarationWithBody$patch(source, inputs.config as T.EnumDeclarationWithBody.Config, {
+					...(inputs.options as T.EnumDeclarationWithBody.Options),
 					...input
 				});
 		}
@@ -31041,6 +31112,21 @@ function buildEnumDeclarationWithBody$set(
 				4,
 				'body',
 				_body
+			) as unknown as T.EnumDeclarationWithBody.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.EnumDeclarationWithBody as const,
+				'enum_declaration_with_body',
+				5,
+				'terminator',
+				_terminator
 			) as unknown as T.EnumDeclarationWithBody.Bound;
 		}
 	}
@@ -31142,6 +31228,10 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
 				TSKindId.EnumMemberDeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => buildEnumDeclarationWithBody$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`enum_declaration_with_body has no $with.${setter}`);
@@ -31391,60 +31481,65 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 }
 
 export function buildDeclarationListBodyWithBody<V extends Admit<T.DeclarationList>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildDeclarationListBodyWithBody>;
-export function buildDeclarationListBodyWithBody<A extends Admit<T.Declaration[]>>(
-	...children: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDeclarationListBodyWithBody>;
-export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration[]>>>(
-	children: V & RefuseUndeclared<V>
+	...value: [value?: V, options?: T.DeclarationListBodyWithBody.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;
 export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
-			(buildDeclarationList as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildDeclarationListBodyWithBody
-			>[0]
+			buildDeclarationList() as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
 		);
 	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0]);
+	if (args[0] === undefined) {
+		return _buildDeclarationListBodyWithBody(
+			args[0] as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			args[1] as never
+		);
 	}
-	const built =
+	const prebuilt =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
 		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationList as const);
-	const builtSelf =
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
+		(args[0] as { $type?: unknown }).$type === (TSKindId.DeclarationListBodyWithBody as const)
 	) {
 		throw new TypeError(
 			'DeclarationListBodyWithBody: a built node carries its own options; pass them when the node is built'
 		);
 	}
-	return built && args[1] === undefined
-		? _buildDeclarationListBodyWithBody(args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0])
+	return prebuilt
+		? _buildDeclarationListBodyWithBody(
+				args[0] as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+				args[1] as never
+			)
 		: _buildDeclarationListBodyWithBody(
-				(buildDeclarationList as (...a: unknown[]) => unknown)(...args) as Parameters<
+				(buildDeclarationList as (...a: unknown[]) => unknown)(args[0]) as Parameters<
 					typeof _buildDeclarationListBodyWithBody
-				>[0]
+				>[0],
+				args[1] as never
 			);
 }
-function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.DeclarationListBodyWithBody.Bound {
+function _buildDeclarationListBodyWithBody(
+	value?: Admit<T.DeclarationList>,
+	options?: T.DeclarationListBodyWithBody.Options
+): T.DeclarationListBodyWithBody.Bound {
 	const _body = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'declaration_list_body_with_body', { body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'declaration_list_body_with_body', { body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body });
+	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DeclarationListBodyWithBody as const);
 		storeCell(arena, record, 2, _body);
+		storeCell(arena, record, 3, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationListBodyWithBody.Bound;
 	});
@@ -31452,19 +31547,79 @@ function _buildDeclarationListBodyWithBody(value?: Admit<T.DeclarationList>): T.
 
 function _buildDeclarationListBodyWithBody$patch(
 	source: object,
-	value?: Admit<T.DeclarationList>
+	value?: Admit<T.DeclarationList>,
+	options?: T.DeclarationListBodyWithBody.Options
 ): T.DeclarationListBodyWithBody.Bound {
 	const _body = value;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+		blankArmStored(options?.terminator),
+		[[';', TSKindId.Semi] as const]
+	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'declaration_list_body_with_body', { body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'declaration_list_body_with_body', { body: _body, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body });
+	handle?.verifyStored?.(TSKindId.DeclarationListBodyWithBody as const, { _body, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DeclarationListBodyWithBody as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationListBodyWithBody.Bound;
 	});
+}
+function _buildDeclarationListBodyWithBody$set(
+	source: object,
+	...[slot, input]:
+		| ['body', Admit<NonNullable<T.DeclarationList>>]
+		| ['terminator', T.DeclarationListBodyWithBody.Options]
+): T.DeclarationListBodyWithBody.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'body':
+				return _buildDeclarationListBodyWithBody$patch(
+					source,
+					input,
+					inputs.options as T.DeclarationListBodyWithBody.Options
+				);
+			case 'terminator':
+				return _buildDeclarationListBodyWithBody$patch(
+					source,
+					inputs.config['body'] as Admit<NonNullable<T.DeclarationList>>,
+					{ ...(inputs.options as T.DeclarationListBodyWithBody.Options), ...input }
+				);
+		}
+	}
+	switch (slot) {
+		case 'body': {
+			const value = input;
+			const _body = value;
+			return setSlot(
+				source,
+				TSKindId.DeclarationListBodyWithBody as const,
+				'declaration_list_body_with_body',
+				0,
+				'body',
+				_body
+			) as unknown as T.DeclarationListBodyWithBody.Bound;
+		}
+		case 'terminator': {
+			const options = input;
+			const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+				blankArmStored(options?.terminator),
+				[[';', TSKindId.Semi] as const]
+			);
+			return setSlot(
+				source,
+				TSKindId.DeclarationListBodyWithBody as const,
+				'declaration_list_body_with_body',
+				1,
+				'terminator',
+				_terminator
+			) as unknown as T.DeclarationListBodyWithBody.Bound;
+		}
+	}
 }
 function withDeclarationListBodyWithBody(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
@@ -31485,7 +31640,8 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 							listSlotWith(
 								args,
 								{ kind: TSKindId.DeclarationList as const, optional: false, make: buildDeclarationList },
-								(value: Admit<NonNullable<T.DeclarationList>>) => _buildDeclarationListBodyWithBody$patch(node, value)
+								(value: Admit<NonNullable<T.DeclarationList>>) =>
+									_buildDeclarationListBodyWithBody$set(node, 'body', value)
 							)
 						)
 					),
@@ -31497,6 +31653,10 @@ function withDeclarationListBodyWithBody(node: object, setter: string, args: rea
 							: (buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.Semi | null) =>
+				rebuilt(node, handle, () => _buildDeclarationListBodyWithBody$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`declaration_list_body_with_body has no $with.${setter}`);
@@ -31903,8 +32063,6 @@ function withUsingDirectiveAlias(node: object, setter: string, args: readonly un
 	}
 	throw new Error(`using_directive_alias has no $with.${setter}`);
 }
-
-export const buildOptionalSemi: TSKindId.OptionalSemi = TSKindId.OptionalSemi;
 
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	if (typeof text !== 'string')
@@ -32759,7 +32917,6 @@ export type FluentKindMap = {
 	record_base_names: T.RecordBaseNames.Bound;
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
 	using_directive_alias: T.UsingDirectiveAlias.Bound;
-	optional_semi: T.OptionalSemi;
 	interpolation_regular_start: T.InterpolationRegularStart;
 	interpolation_verbatim_start: T.InterpolationVerbatimStart;
 	interpolation_raw_start: T.InterpolationRawStart;
@@ -33057,7 +33214,6 @@ export const _factoryMap = {
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
-	optional_semi: buildOptionalSemi,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,
@@ -33348,7 +33504,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		259: 3,
 		260: 4,
 		261: 4,
-		264: 4,
+		264: 5,
 		265: 3,
 		267: 8,
 		269: 9,
@@ -33568,9 +33724,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		543: 4,
 		544: 4,
 		549: 3,
-		550: 7,
+		550: 8,
 		551: 6,
-		552: 3,
+		552: 4,
 		554: 3,
 		555: 3,
 		556: 3,
@@ -33891,7 +34047,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		264: [
 			[2, false, '_name'],
-			[3, false, '_body']
+			[3, false, '_body'],
+			[4, false, '_terminator']
 		],
 		265: [[2, false, '_name']],
 		267: [
@@ -34699,7 +34856,8 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, true, '_modifier'],
 			[4, false, '_name'],
 			[5, false, '_base_list'],
-			[6, false, '_body']
+			[6, false, '_body'],
+			[7, false, '_terminator']
 		],
 		551: [
 			[2, true, '_attribute_lists'],
@@ -34707,7 +34865,10 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_name'],
 			[5, false, '_base_list']
 		],
-		552: [[2, false, '_body']],
+		552: [
+			[2, false, '_body'],
+			[3, false, '_terminator']
+		],
 		554: [[2]],
 		555: [[2, true, '_type']],
 		556: [[2, true, '_name']],

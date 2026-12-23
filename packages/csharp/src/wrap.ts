@@ -76,7 +76,9 @@ import {
 	handleDispose,
 	handleQuery,
 	handleSnapshot,
-	hoistRead
+	hoistRead,
+	blankArmRead,
+	blankArmStored
 } from '@sittir/common/utils';
 import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
@@ -725,6 +727,7 @@ export function wrapNamespaceDeclaration(
 		$with: undefined as unknown as object,
 		name: O.objectNamespaceDeclaration$name,
 		body: O.objectNamespaceDeclaration$body,
+		terminator: O.objectNamespaceDeclaration$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -744,6 +747,7 @@ export function wrapNamespaceDeclaration(
 	node.$with = {
 		name: O.objectNamespaceDeclaration$with$name,
 		body: O.objectNamespaceDeclaration$with$body,
+		terminator: O.objectNamespaceDeclaration$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -795,6 +799,18 @@ function wrapNamespaceDeclaration$with(node: Held, setter: string, args: readonl
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.NamespaceDeclaration['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapNamespaceDeclaration(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.NamespaceDeclaration, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`namespace_declaration has no $with.${setter}`);
@@ -18391,6 +18407,7 @@ export function wrapEnumDeclarationWithBody(
 		name: O.objectEnumDeclarationWithBody$name,
 		baseList: O.objectEnumDeclarationWithBody$baseList,
 		body: O.objectEnumDeclarationWithBody$body,
+		terminator: O.objectEnumDeclarationWithBody$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -18413,6 +18430,7 @@ export function wrapEnumDeclarationWithBody(
 		name: O.objectEnumDeclarationWithBody$with$name,
 		baseList: O.objectEnumDeclarationWithBody$with$baseList,
 		body: O.objectEnumDeclarationWithBody$with$body,
+		terminator: O.objectEnumDeclarationWithBody$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -18534,6 +18552,18 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
 				],
 				TSKindId.EnumMemberDeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithBody['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapEnumDeclarationWithBody(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.EnumDeclarationWithBody, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`enum_declaration_with_body has no $with.${setter}`);
@@ -18681,6 +18711,7 @@ export function wrapDeclarationListBodyWithBody(
 		$type: TSKindId.DeclarationListBodyWithBody as const,
 		$with: undefined as unknown as object,
 		body: O.objectDeclarationListBodyWithBody$body,
+		terminator: O.objectDeclarationListBodyWithBody$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -18697,7 +18728,11 @@ export function wrapDeclarationListBodyWithBody(
 		[WITH]: wrapDeclarationListBodyWithBody$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { body: O.objectDeclarationListBodyWithBody$with$body, [RECEIVER]: node };
+	node.$with = {
+		body: O.objectDeclarationListBodyWithBody$with$body,
+		terminator: O.objectDeclarationListBodyWithBody$with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.DeclarationListBodyWithBody.Parsed;
 }
@@ -18738,6 +18773,18 @@ function wrapDeclarationListBodyWithBody$with(node: Held, setter: string, args: 
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.DeclarationList
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.DeclarationListBodyWithBody['_terminator']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapDeclarationListBodyWithBody(
+						{
+							...$edited(data),
+							_terminator: admitSlot(handle, TSKindId.DeclarationListBodyWithBody, 'terminator', blankArmStored(v))
+						},
+						tree
+					)
+				)
 			);
 	}
 	throw new Error(`declaration_list_body_with_body has no $with.${setter}`);
@@ -19436,6 +19483,9 @@ function viewNamespaceDeclaration$body(this: RecordHandle) {
 		true
 	);
 }
+function viewNamespaceDeclaration$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 4));
+}
 function viewNamespaceDeclaration$body$native(this: RecordHandle) {
 	return viewSlot<T.DeclarationList>(this, 3);
 }
@@ -19449,6 +19499,7 @@ function viewNamespaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Nam
 		$_layout: data.$_layout,
 		name: viewNamespaceDeclaration$name,
 		body: viewNamespaceDeclaration$body,
+		terminator: viewNamespaceDeclaration$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -19460,7 +19511,7 @@ function viewNamespaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Nam
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, body: $with$body, [RECEIVER]: node };
+	node.$with = { name: $with$name, body: $with$body, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.NamespaceDeclaration.Parsed;
 }
@@ -28952,6 +29003,9 @@ function viewEnumDeclarationWithBody$baseList(this: RecordHandle) {
 function viewEnumDeclarationWithBody$body(this: RecordHandle) {
 	return hoistRead(viewSlot<T.EnumMemberDeclarationList>(this, 6), [listElementsHop('elements', 'items')], true);
 }
+function viewEnumDeclarationWithBody$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 7));
+}
 function viewEnumDeclarationWithBody$baseList$native(this: RecordHandle) {
 	return viewSlot<T.BaseList | undefined>(this, 5);
 }
@@ -28971,6 +29025,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		name: viewEnumDeclarationWithBody$name,
 		baseList: viewEnumDeclarationWithBody$baseList,
 		body: viewEnumDeclarationWithBody$body,
+		terminator: viewEnumDeclarationWithBody$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28988,6 +29043,7 @@ function viewEnumDeclarationWithBody(data: RecordPosition, tree: TreeHandle): T.
 		name: $with$name,
 		baseList: $with$baseList,
 		body: $with$body,
+		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -29062,6 +29118,9 @@ function viewDeclarationListBodyWithBody$body(this: RecordHandle) {
 		true
 	);
 }
+function viewDeclarationListBodyWithBody$terminator(this: RecordHandle) {
+	return blankArmRead(childSlot(this, 3));
+}
 function viewDeclarationListBodyWithBody$body$native(this: RecordHandle) {
 	return viewSlot<T.DeclarationList>(this, 2);
 }
@@ -29074,6 +29133,7 @@ function viewDeclarationListBodyWithBody(data: RecordPosition, tree: TreeHandle)
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		body: viewDeclarationListBodyWithBody$body,
+		terminator: viewDeclarationListBodyWithBody$terminator,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -29085,7 +29145,7 @@ function viewDeclarationListBodyWithBody(data: RecordPosition, tree: TreeHandle)
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: $with$body, [RECEIVER]: node };
+	node.$with = { body: $with$body, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.DeclarationListBodyWithBody.Parsed;
 }
@@ -29677,6 +29737,9 @@ function $with$switchSections(this: Received<RecordPosition>, ...args: unknown[]
 }
 function $with$target(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.target'), _wrap, 'target', args);
+}
+function $with$terminator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.terminator'), _wrap, 'terminator', args);
 }
 function $with$this(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.this'), _wrap, 'this', args);

@@ -279,7 +279,6 @@ export {
 	buildRecordBaseNames,
 	buildRecordBasePrimaryConstructor,
 	buildUsingDirectiveAlias,
-	buildOptionalSemi,
 	buildInterpolationRegularStart,
 	buildInterpolationVerbatimStart,
 	buildInterpolationRawStart,

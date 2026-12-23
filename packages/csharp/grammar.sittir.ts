@@ -6,7 +6,7 @@ import { replaceSymbols } from '../codegen/src/dsl/rule-patterns.ts';
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/model/grammar-json';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
-import { alias, enrich, field, preference, reauthored, refine, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, enrich, field, prec, preference, reauthored, refine, role, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -29,6 +29,23 @@ const RESERVED_KEYWORD_WITNESSES = [
 	{ text: 'class C { void F() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
 ] as const;
 
+const OPTIONAL_SEMICOLON = "C# record_body: '{' class_member_declaration* '}' ';'?, and the same optional `;` after the body of a class, struct, interface, enum and namespace; white space may stand before it as before any token";
+
+const TYPE_SEMICOLON_WITNESSES = [
+	{ text: 'namespace N { class C { } ; }\n', form: [{ symbol: '_class_declaration_initializer' }, { symbol: 'declaration_list' }, ';'], kind: 'class_declaration', production: OPTIONAL_SEMICOLON },
+	{ text: 'namespace N { interface I { }\n; }\n', form: [{ symbol: '_interface_declaration_initializer' }, { symbol: 'declaration_list' }, ';'], kind: 'interface_declaration', production: OPTIONAL_SEMICOLON }
+] as const;
+
+const ENUM_SEMICOLON_WITNESSES = [
+	{ text: 'namespace N { enum E { A } ; }\n', form: [{ symbol: '_enum_declaration_initializer' }, { symbol: 'enum_member_declaration_list' }, ';'], kind: 'enum_declaration', production: OPTIONAL_SEMICOLON }
+] as const;
+
+const NAMESPACE_SEMICOLON_WITNESSES = [
+	{ text: 'namespace N { namespace M { } ; }\n', form: ['namespace', { symbol: '_name' }, { symbol: 'declaration_list' }, ';'], kind: 'namespace_declaration', production: OPTIONAL_SEMICOLON }
+] as const;
+
+const withOptionalSemicolon = (declaration: GrammarRule) => prec.right(seq(declaration, optional(field('terminator', ';'))));
+
 const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbols(member, (name) => (name === 'identifier' ? '_identifier' : name)) as RuntimeRule;
 
 const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', /[0-9][0-9_]*/));
@@ -36,15 +53,23 @@ const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponen
 export default grammar(enrich(base), wire({
 	resolutions,
 	word: ($) => $.identifier,
+	externals: ($, previous) => {
+		role($._optional_semi, 'sentinel');
+		return previous;
+	},
 	reserved: { global: reauthored('accepts-invalid-syntax', RESERVED_KEYWORD_WITNESSES, () => RESERVED_KEYWORDS) },
-	options: { indent: preference('    ') },
+	options: {
+		indent: preference('    '),
+		declaration_list_body_with_body: { 'terminator:': preference('blank') },
+		enum_declaration_with_body: { 'terminator:': preference('blank') },
+		namespace_declaration: { 'terminator:': preference('blank') }
+	},
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['identifier'],
 		'unclassifiable-shape': ['interpolated_string_expression', 'lambda_expression', 'parameter', 'recursive_pattern'],
 		'union-slot-routed-repeated': ['for_statement_conditions_initializer']
 	},
 	renderAs: (_$) => ({
-		_optional_semi: string(';'),
 		interpolation_regular_start: /\$+/,
 		interpolation_verbatim_start: /@\$+|\$+@/,
 		interpolation_raw_start: /\$+/,
@@ -178,6 +203,13 @@ export default grammar(enrich(base), wire({
 	rules: {
 		_identifier: vocabulary(($) => choice($.identifier, ...CONTEXTUAL_KEYWORDS.map((keyword) => alias(keyword, $.identifier)))),
 		identifier: reauthored('alias-shape', () => identifierToken),
+		_declaration_list_body: reauthored('rejects-valid-syntax', TYPE_SEMICOLON_WITNESSES, ($) => choice(withOptionalSemicolon(field('body', $.declaration_list)), ';')),
+		enum_declaration: reauthored('rejects-valid-syntax', ENUM_SEMICOLON_WITNESSES, ($) =>
+			seq($._enum_declaration_initializer, choice(withOptionalSemicolon(field('body', $.enum_member_declaration_list)), ';'))
+		),
+		namespace_declaration: reauthored('rejects-valid-syntax', NAMESPACE_SEMICOLON_WITNESSES, ($) =>
+			withOptionalSemicolon(seq('namespace', field('name', $._name), field('body', $.declaration_list)))
+		),
 		ref_readonly: vocabulary(() => seq('ref', 'readonly')),
 		ordering: vocabulary(($) =>
 			refine(seq(field('expression', $.expression), optional(field('direction', choice('ascending', 'descending')))), {

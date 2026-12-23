@@ -15,6 +15,7 @@ import type {
 	KindEnum,
 	NodeOfNamespaces,
 	OmitEach,
+	OmitRegistered,
 	ArmRows,
 	CoOptionalRows,
 	BranchHint,
@@ -74,7 +75,6 @@ export type LeafStringMap = {
 	[TSKindId.TypeParameterConstraintNotnull]: 'notnull';
 	[TSKindId.TypeParameterConstraintUnmanaged]: 'unmanaged';
 	[TSKindId.DeclarationListBodyWithoutBody]: ';';
-	[TSKindId.OptionalSemi]: ';';
 	[TSKindId.ExternKeyword]: 'extern';
 	[TSKindId.AliasKeyword]: 'alias';
 	[TSKindId.Semi]: ';';
@@ -555,7 +555,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[229, 'ascending_keyword'],
 	[230, 'descending_keyword'],
 	[231, 'notnull_keyword'],
-	[232, 'optional_semi'],
+	[232, '_optional_semi'],
 	[233, 'interpolation_regular_start'],
 	[234, 'interpolation_verbatim_start'],
 	[235, 'interpolation_raw_start'],
@@ -1174,7 +1174,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[229, 'ascending'],
 	[230, 'descending'],
 	[231, 'notnull'],
-	[232, 'optional_semi'],
+	[232, '_optional_semi'],
 	[233, 'interpolation_start'],
 	[234, 'interpolation_start'],
 	[235, 'interpolation_start'],
@@ -2027,8 +2027,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.DescendingKeyword;
 		case 'notnull_keyword':
 			return TSKindId.NotnullKeyword;
-		case 'optional_semi':
-			return TSKindId.OptionalSemi;
+		case '_optional_semi':
+			return TSKindId._OptionalSemi;
 		case 'interpolation_regular_start':
 			return TSKindId.InterpolationRegularStart;
 		case 'interpolation_verbatim_start':
@@ -3849,12 +3849,15 @@ export interface NamespaceDeclaration {
 	readonly $type: TSKindId.NamespaceDeclaration;
 	readonly _name: AliasQualifiedName | QualifiedName | Identifier | GenericName;
 	readonly _body: DeclarationList;
+	readonly _terminator?: TSKindId.Semi | 0;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _body: 'body';
+		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
 		readonly body: readonly Declaration[];
+		readonly terminator?: KindEnum<';', TSKindId.Semi>;
 	};
 	readonly __wrapperHints__?: {
 		readonly body: DeclarationList;
@@ -3868,12 +3871,14 @@ export interface NamespaceDeclaration {
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>;
 		readonly body: SlotHint<NonNullable<T.NamespaceDeclaration.Config>['body']>;
+		readonly terminator: SlotHint<NonNullable<T.NamespaceDeclaration.Options>['terminator'], true>;
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.DeclarationList.BuildArgs>;
 		};
 	};
 	readonly name: () => AliasQualifiedName | QualifiedName | Identifier | GenericName;
 	readonly body: () => readonly Declaration[];
+	readonly terminator: () => NonNullable<T.NamespaceDeclaration.Options>['terminator'] | undefined;
 }
 
 export interface FileScopedNamespaceDeclaration {
@@ -14775,12 +14780,14 @@ export interface EnumDeclarationWithBody {
 	readonly _name: Identifier;
 	readonly _base_list?: BaseList;
 	readonly _body: EnumMemberDeclarationList;
+	readonly _terminator?: TSKindId.Semi | 0;
 	readonly __slotNames__?: {
 		readonly _attribute_lists: 'attributeLists';
 		readonly _modifier: 'modifiers';
 		readonly _name: 'name';
 		readonly _base_list: 'baseList';
 		readonly _body: 'body';
+		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
 		readonly modifier?: readonly KindEnum<
@@ -14808,6 +14815,7 @@ export interface EnumDeclarationWithBody {
 		>[];
 		readonly base_list?: readonly (Type | PrimaryConstructorBaseType)[] | undefined;
 		readonly body: readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
+		readonly terminator?: KindEnum<';', TSKindId.Semi>;
 	};
 	readonly __wrapperHints__?: {
 		readonly base_list: BaseList;
@@ -14839,6 +14847,7 @@ export interface EnumDeclarationWithBody {
 			true
 		>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['body']>;
+		readonly terminator: SlotHint<NonNullable<T.EnumDeclarationWithBody.Options>['terminator'], true>;
 		readonly $listSlots: {
 			readonly baseList: ListSlotHint<T.BaseList.BuildArgs>;
 			readonly body: ListSlotHint<T.EnumMemberDeclarationList.BuildArgs>;
@@ -14870,6 +14879,7 @@ export interface EnumDeclarationWithBody {
 	readonly name: () => Identifier;
 	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
 	readonly body: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
+	readonly terminator: () => NonNullable<T.EnumDeclarationWithBody.Options>['terminator'] | undefined;
 }
 
 export interface EnumDeclarationWithoutBody {
@@ -14990,11 +15000,14 @@ export interface EnumDeclarationWithoutBody {
 export interface DeclarationListBodyWithBody {
 	readonly $type: TSKindId.DeclarationListBodyWithBody;
 	readonly _body: DeclarationList;
+	readonly _terminator?: TSKindId.Semi | 0;
 	readonly __slotNames__?: {
 		readonly _body: 'body';
+		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
 		readonly body: readonly Declaration[];
+		readonly terminator?: KindEnum<';', TSKindId.Semi>;
 	};
 	readonly __wrapperHints__?: {
 		readonly body: DeclarationList;
@@ -15004,11 +15017,13 @@ export interface DeclarationListBodyWithBody {
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<NonNullable<T.DeclarationList>>;
+		readonly terminator: SlotHint<NonNullable<T.DeclarationListBodyWithBody.Options>['terminator'], true>;
 		readonly $listSlots: {
 			readonly body: ListSlotHint<T.DeclarationList.BuildArgs>;
 		};
 	};
 	readonly body: () => readonly Declaration[];
+	readonly terminator: () => NonNullable<T.DeclarationListBodyWithBody.Options>['terminator'] | undefined;
 }
 
 export interface TypeArgumentListUnbound {
@@ -15827,8 +15842,6 @@ export type TypeParameterConstraintUnmanaged = TSKindId.TypeParameterConstraintU
 
 export type DeclarationListBodyWithoutBody = TSKindId.DeclarationListBodyWithoutBody;
 
-export type OptionalSemi = TSKindId.OptionalSemi;
-
 export type InterpolationRegularStart = Terminal<TSKindId.InterpolationRegularStart, string>;
 
 export type InterpolationVerbatimStart = Terminal<TSKindId.InterpolationVerbatimStart, string>;
@@ -16609,6 +16622,7 @@ export namespace NamespaceDeclaration {
 			readonly semi?: {
 				readonly before?: LayoutKindId;
 			};
+			readonly terminator?: TSKindId.Semi | null;
 		};
 	}
 }
@@ -17146,6 +17160,7 @@ export namespace ConversionOperatorDeclaration {
 export namespace DeclarationList {
 	export interface Hints {
 		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly declarations?: {
 				readonly classDeclaration?: {
@@ -22087,6 +22102,7 @@ export namespace EnumDeclarationWithBody {
 			readonly semi?: {
 				readonly before?: LayoutKindId;
 			};
+			readonly terminator?: TSKindId.Semi | null;
 		};
 	}
 }
@@ -22124,6 +22140,10 @@ export namespace DeclarationListBodyWithBody {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
+			readonly semi?: {
+				readonly before?: LayoutKindId;
+			};
+			readonly terminator?: TSKindId.Semi | null;
 		};
 	}
 }
@@ -26079,8 +26099,6 @@ export interface DeclarationListBodyWithoutBodyNs extends KeywordNs<
 	TSKindId.DeclarationListBodyWithoutBody
 > {}
 
-export interface OptionalSemiNs extends KeywordNs<TSKindId.OptionalSemi, ';', TSKindId.OptionalSemi> {}
-
 export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
 
 export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
@@ -26536,7 +26554,6 @@ export interface NamespaceMap {
 	[TSKindId.TypeParameterConstraintNotnull]: TypeParameterConstraintNotnullNs;
 	[TSKindId.TypeParameterConstraintUnmanaged]: TypeParameterConstraintUnmanagedNs;
 	[TSKindId.DeclarationListBodyWithoutBody]: DeclarationListBodyWithoutBodyNs;
-	[TSKindId.OptionalSemi]: OptionalSemiNs;
 	[TSKindId.Tight]: TightNs;
 	[TSKindId.Space]: SpaceNs;
 	[TSKindId.Tab]: TabNs;
@@ -27146,7 +27163,6 @@ export type FixedTextKindId =
 	| TSKindId.TypeParameterConstraintNotnull
 	| TSKindId.TypeParameterConstraintUnmanaged
 	| TSKindId.DeclarationListBodyWithoutBody
-	| TSKindId.OptionalSemi
 	| TSKindId.Space
 	| TSKindId.Tab
 	| TSKindId.Newline
@@ -27617,7 +27633,6 @@ export interface TypeKeyOf {
 	[TSKindId.TypeParameterConstraintNotnull]: 'typeParameterConstraintNotnull';
 	[TSKindId.TypeParameterConstraintUnmanaged]: 'typeParameterConstraintUnmanaged';
 	[TSKindId.DeclarationListBodyWithoutBody]: 'declarationListBodyWithoutBody';
-	[TSKindId.OptionalSemi]: 'optionalSemi';
 	[TSKindId.Tight]: 'tight';
 	[TSKindId.Space]: 'space';
 	[TSKindId.Tab]: 'tab';
@@ -27926,7 +27941,10 @@ export namespace AttributeList {
 }
 
 export namespace NamespaceDeclaration {
-	export type Config = ConfigFor<TSKindId.NamespaceDeclaration>;
+	export type Config = OmitEach<ConfigFor<TSKindId.NamespaceDeclaration>, 'terminator'>;
+	export type Options = {
+		readonly terminator?: TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.NamespaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.NamespaceDeclaration['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -27944,10 +27962,13 @@ export namespace NamespaceDeclaration {
 		>;
 		readonly $snapshot: () => Snapshot<T.NamespaceDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.NamespaceDeclaration>;
-	export type LooseConfig = LooseConfigFor<TSKindId.NamespaceDeclaration>;
-	export type BuildArgs = [config: ConfigOf<T.NamespaceDeclaration>];
-	export type LooseArgs = [config: T.NamespaceDeclaration.Loose];
+	export type Loose = OmitEach<LooseFor<TSKindId.NamespaceDeclaration>, 'terminator'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.NamespaceDeclaration>, 'terminator'> & Options;
+	export type BuildArgs = [
+		config: OmitRegistered<ConfigOf<T.NamespaceDeclaration>, 'terminator'>,
+		options?: T.NamespaceDeclaration.Options
+	];
+	export type LooseArgs = [config: T.NamespaceDeclaration.Loose, options?: T.NamespaceDeclaration.Options];
 	export type Kind = TSKindId.NamespaceDeclaration;
 }
 
@@ -35224,7 +35245,10 @@ export namespace TypeParameterConstraintDefault {
 }
 
 export namespace EnumDeclarationWithBody {
-	export type Config = ConfigFor<TSKindId.EnumDeclarationWithBody>;
+	export type Config = OmitEach<ConfigFor<TSKindId.EnumDeclarationWithBody>, 'terminator'>;
+	export type Options = {
+		readonly terminator?: TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.EnumDeclarationWithBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.EnumDeclarationWithBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -35242,10 +35266,13 @@ export namespace EnumDeclarationWithBody {
 		>;
 		readonly $snapshot: () => Snapshot<T.EnumDeclarationWithBody['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.EnumDeclarationWithBody>;
-	export type LooseConfig = LooseConfigFor<TSKindId.EnumDeclarationWithBody>;
-	export type BuildArgs = [config: ConfigOf<T.EnumDeclarationWithBody>];
-	export type LooseArgs = [config: T.EnumDeclarationWithBody.Loose];
+	export type Loose = OmitEach<LooseFor<TSKindId.EnumDeclarationWithBody>, 'terminator'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.EnumDeclarationWithBody>, 'terminator'> & Options;
+	export type BuildArgs = [
+		config: OmitRegistered<ConfigOf<T.EnumDeclarationWithBody>, 'terminator'>,
+		options?: T.EnumDeclarationWithBody.Options
+	];
+	export type LooseArgs = [config: T.EnumDeclarationWithBody.Loose, options?: T.EnumDeclarationWithBody.Options];
 	export type Kind = TSKindId.EnumDeclarationWithBody;
 }
 
@@ -35276,7 +35303,10 @@ export namespace EnumDeclarationWithoutBody {
 }
 
 export namespace DeclarationListBodyWithBody {
-	export type Config = ConfigFor<TSKindId.DeclarationListBodyWithBody>;
+	export type Config = OmitEach<ConfigFor<TSKindId.DeclarationListBodyWithBody>, 'terminator'>;
+	export type Options = {
+		readonly terminator?: TSKindId.Semi | null;
+	};
 	export interface Bound extends BoundOf<T.DeclarationListBodyWithBody, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.DeclarationListBodyWithBody['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -35294,10 +35324,13 @@ export namespace DeclarationListBodyWithBody {
 		>;
 		readonly $snapshot: () => Snapshot<T.DeclarationListBodyWithBody['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.DeclarationListBodyWithBody>;
-	export type LooseConfig = LooseConfigFor<TSKindId.DeclarationListBodyWithBody>;
-	export type BuildArgs = [value?: Admit<T.DeclarationList>] | T.DeclarationList.BuildArgs;
-	export type LooseArgs = [value?: T.DeclarationListBodyWithBody.Loose] | T.DeclarationList.LooseArgs;
+	export type Loose = OmitEach<LooseFor<TSKindId.DeclarationListBodyWithBody>, 'terminator'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.DeclarationListBodyWithBody>, 'terminator'> & Options;
+	export type BuildArgs = [value?: Admit<T.DeclarationList>, options?: T.DeclarationListBodyWithBody.Options];
+	export type LooseArgs = [
+		value?: T.DeclarationListBodyWithBody.Loose,
+		options?: T.DeclarationListBodyWithBody.Options
+	];
 	export type Kind = TSKindId.DeclarationListBodyWithBody;
 }
 
@@ -35625,17 +35658,6 @@ export namespace DeclarationListBodyWithoutBody {
 	export type BuildArgs = DeclarationListBodyWithoutBodyNs['BuildArgs'];
 	export type LooseArgs = DeclarationListBodyWithoutBodyNs['LooseArgs'];
 	export type Kind = TSKindId.DeclarationListBodyWithoutBody;
-}
-
-export namespace OptionalSemi {
-	export type Config = OptionalSemiNs['Config'];
-	export type Bound = OptionalSemiNs['Bound'];
-	export type Parsed = OptionalSemiNs['Bound'];
-	export type Loose = OptionalSemiNs['Loose'];
-	export type LooseConfig = OptionalSemiNs['LooseConfig'];
-	export type BuildArgs = OptionalSemiNs['BuildArgs'];
-	export type LooseArgs = OptionalSemiNs['LooseArgs'];
-	export type Kind = TSKindId.OptionalSemi;
 }
 
 export namespace Tight {

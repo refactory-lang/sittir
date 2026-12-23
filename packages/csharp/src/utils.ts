@@ -61,7 +61,7 @@ export const triviaFacts = Object.freeze({
 		[464, ['_expressions']],
 		[554, ['_comma']]
 	]),
-	namedUnits: new Set<number>([113, 162, 232, 290, 330, 348, 350, 352, 541, 546, 547, 548, 553]),
+	namedUnits: new Set<number>([113, 162, 290, 330, 348, 350, 352, 541, 546, 547, 548, 553]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\u00A0\uFEFF\u3000]+)$/u,
 		kindIdByText: Object.freeze({ '': 244, ' ': 245, '\t': 246, '\n': 247, '\n\n': 248, '\n\n\n': 249 })
@@ -133,7 +133,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	264: [
 		['name', 0, undefined, '_name'],
-		['body', 1, undefined, '_body']
+		['body', 1, undefined, '_body'],
+		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
 	265: [['name', 0, undefined, '_name']],
 	267: [
@@ -914,7 +915,8 @@ export const querySlots: QuerySlots = Object.freeze({
 		['modifiers', 1, undefined, '_modifier'],
 		['name', 2, undefined, '_name'],
 		['baseList', 3, undefined, '_base_list'],
-		['body', 4, undefined, '_body']
+		['body', 4, undefined, '_body'],
+		['terminator', 5, undefined, '_terminator', undefined, true]
 	],
 	551: [
 		['attributeLists', 0, undefined, '_attribute_lists'],
@@ -922,7 +924,10 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 2, undefined, '_name'],
 		['baseList', 3, undefined, '_base_list']
 	],
-	552: [['body', 0, undefined, '_body']],
+	552: [
+		['body', 0, undefined, '_body'],
+		['terminator', 1, undefined, '_terminator', undefined, true]
+	],
 	554: [['commas', 0, ',', '_comma', 50]],
 	555: [['types', 0, undefined, '_type']],
 	556: [['names', 0, undefined, '_name']],
@@ -1162,14 +1167,17 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [
 			['_name', 'NamespaceDeclaration.name'],
-			['_body', 'NamespaceDeclaration.body']
+			['_body', 'NamespaceDeclaration.body'],
+			['_terminator', 'NamespaceDeclaration.terminator']
 		],
 		nodeOnly: [
 			['_name', 'NamespaceDeclaration.name', 'buildIdentifier(\u2026)', [1, 324, 326, 327]],
 			['_body', 'NamespaceDeclaration.body', 'a built DeclarationList', [293]]
 		],
+		kindIds: [['_terminator', 'NamespaceDeclaration.terminator', [0, 4]]],
 		hoisted: [['body', 'NamespaceDeclaration.body', 'a built DeclarationList', [293, 294]]],
-		config: ['name', 'body']
+		config: ['name', 'body', 'terminator'],
+		options: ['terminator']
 	},
 	265: {
 		kind: 'file_scoped_namespace_declaration',
@@ -5018,7 +5026,8 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_name', 'EnumDeclarationWithBody.name'],
 			['_base_list', 'EnumDeclarationWithBody.baseList'],
-			['_body', 'EnumDeclarationWithBody.body']
+			['_body', 'EnumDeclarationWithBody.body'],
+			['_terminator', 'EnumDeclarationWithBody.terminator']
 		],
 		nodeOnly: [
 			[
@@ -5036,17 +5045,19 @@ export const structure: StructureTable = Object.freeze({
 				'_modifier',
 				'EnumDeclarationWithBody.modifiers',
 				[2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
-			]
+			],
+			['_terminator', 'EnumDeclarationWithBody.terminator', [0, 4]]
 		],
 		hoisted: [
 			['baseList', 'EnumDeclarationWithBody.baseList', 'a built BaseList', [283, 287, 329]],
 			['body', 'EnumDeclarationWithBody.body', 'a built EnumMemberDeclarationList', [1, 273, 274, 496, 516]]
 		],
-		config: ['attributeLists', 'modifiers', 'name', 'baseList', 'body'],
+		config: ['attributeLists', 'modifiers', 'name', 'baseList', 'body', 'terminator'],
 		lists: [
 			['attributeLists', false, 'key'],
 			['modifiers', false, 'key']
-		]
+		],
+		options: ['terminator']
 	},
 	551: {
 		kind: 'enum_declaration_without_body',
@@ -5082,10 +5093,15 @@ export const structure: StructureTable = Object.freeze({
 	552: {
 		kind: 'declaration_list_body_with_body',
 		required: [['_body', 'body']],
-		single: [['_body', 'DeclarationListBodyWithBody.body']],
+		single: [
+			['_body', 'DeclarationListBodyWithBody.body'],
+			['_terminator', 'DeclarationListBodyWithBody.terminator']
+		],
 		nodeOnly: [['_body', 'DeclarationListBodyWithBody.body', 'a built DeclarationList', [293]]],
+		kindIds: [['_terminator', 'DeclarationListBodyWithBody.terminator', [0, 4]]],
 		hoisted: [['body', 'DeclarationListBodyWithBody.body', 'a built DeclarationList', [293, 294]]],
-		config: ['body']
+		config: ['body', 'terminator'],
+		options: ['terminator']
 	},
 	554: { kind: 'type_argument_list_unbound', config: ['commas'], lists: [['commas', false, 'key']] },
 	555: {
