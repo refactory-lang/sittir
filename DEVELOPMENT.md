@@ -61,7 +61,9 @@ Either writes the same `grammar.json`, and either host generates the same files.
 Scripts that start `tsx` through pnpm, `regen:all` among them, still run their
 children on Node. Tests of V8's hidden classes are skipped, and
 `tool paired-refs` needs Node: Bun reports neither garbage collections nor
-processor times.
+processor times. In this repository Bun also follows the `paths` of
+`tsconfig.json` from built files, so a script in `dist` gets the other packages'
+sources there.
 
 ### Compiling a codemod
 
