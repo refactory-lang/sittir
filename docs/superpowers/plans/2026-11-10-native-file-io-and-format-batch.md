@@ -248,17 +248,19 @@ it('only the root kind has $save')        // child.$save === undefined
 
 ### Task 5: `engine.read(path)` (after the arena tree drop)
 
+Task 5 lands before the TextRef switch. It uses the existing parse metadata, so it can ship independently of Task 2.
+
 **Files:**
-- Modify: `napi_engine.rs` (`SittirEngine::parse_file(path) -> NativeParseResult`, answering as `parse` does; and `read_source(path) -> String`)
-- Modify: `engine.ts` (`NativeEngineLike.parseFile`, `readSource`, and `parseFileTree`, which is `treeFromParse(engine.parseFile(path))`)
-- Modify: `create-engine.ts` (`read`; `unimplementedVerb` goes)
-- Test: `packages/common/tests/file-read.test.ts`
+- `file_io.rs` and `napi_engine.rs` validate one file, expose `readSource` and `sourceText` on the engine, and let both parsers take either a string or a snapshot handle.
+- `engine.ts`, `create-engine.ts`, `built-arena.ts` and `engine-api.ts` share parsing, error cleanup and interceptor behavior between the two inputs.
+- `boundary.rs` and `output_string.rs` hand eligible output to the runtime.
+- Tests live in `file-read.test.ts`, `interceptors.test.ts`, `grammar-internals.test.ts`, `render-output.test.ts` and `native-layout.test.ts`.
 
 **Interfaces:**
-- Consumes: `file_io::read_source` (Task 1) and `treeFromParse` (Task 2).
+- Consumes `file_io::read_source` (Task 1) and the existing object and arena parse paths.
 - Produces: `engine.read(path, options?) -> Promise<root>`, the same root and `$errors` as `parse` of the file's text; and `Interceptor.parse?(call: { source(): string }, next)`, for `parse` and `read` alike (the maintainer, 2026-12-22).
 
-- [ ] **Step 1: Write the failing tests,** in both storages:
+- [x] **Step 1: Write the failing tests,** in both storages:
 
 ```ts
 it('reads a file to the root parse gives')        // (await engine.read(p)).toString() === engine.parse(text).toString(); $errors equal
@@ -270,15 +272,18 @@ it("a read that throws holds nothing")            // errors: 'throw' on a source
 it('rejects a path that is not a regular file without blocking') // a directory, and on unix a FIFO with no writer: rejects /not a regular file/ and names p, within a timeout, on both routes
 ```
 
-`file_io::read_source` reads with `fs::read` as Task 1 shipped it, so a FIFO blocks it. Before this task exposes it, it refuses a path whose metadata isn't a regular file before opening it, as `write_file` does, with its own Rust test beside `a_path_that_is_not_a_regular_file_is_refused`.
+Check for a regular file before opening it in `file_io::read_source`. Cover a FIFO without a writer and a symlink to it on Unix.
 
-- [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3: Implement.**
-  - With no parse interceptor, `read` calls `parseFile`, so the source stays native.
+- [x] **Step 2:** Run them. Expected: FAIL.
+- [x] **Step 3: Implement.**
+  - With no parse interceptor, `read` passes the snapshot to the parser, which consumes the handle.
   - With one, the file is still read once and parsed natively. `call.source()` loads the text of that same read on its first call and keeps it. Both routes validate through `read_source`, so there's one refusal.
   - The read is synchronous on the JavaScript thread. Its result comes back as a settled promise, and a refusal rejects it.
-- [ ] **Step 4:** Regenerate, add `readSource` to `ADDON_FUNCTIONS`, and run the tests. Expected: PASS.
-- [ ] **Step 5:** Run the three-way verification, then commit (pathspec). Message: `feat(common): read parses a file natively`.
+  - Check `errors: 'throw'` once when decoding the parse result. Release a failed tree or arena root before returning control to the caller, for either input.
+  - Reuse any source the interceptor requested. Otherwise read exact leaf spans and share a bounded UTF-8 window on repeated lookups. Compare a walk over all identifiers with `parse(readFileSync(path, 'utf8'))` in both storages.
+  - Offer independent ASCII output buffers of at least 4 KiB to Node-API. Retain the addon before handover and shrink excessive capacity first. Test copy, refusal, disposal, and a fresh process in which only a worker loads the addon and exits holding strings.
+- [x] **Step 4:** Regenerate the eight native declarations and run the focused tests. `readSource` and `sourceText` are engine methods, so the list of module functions stays unchanged.
+- [ ] **Step 5:** Run the three-way verification and the release-profile CI gate.
 
 ### Task 6 · Query transport moved to the native query plan
 

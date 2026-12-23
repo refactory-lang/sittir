@@ -19,6 +19,7 @@ import { decodeIndex, decodeTree, readObject, type TreeHandle, type TriviaSideNa
 import { coordinateOf, holdParsedTree, indexOf, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
+import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
@@ -121,7 +122,11 @@ export interface NativeEngineLike<TNode = unknown> {
 	 *
 	 * @returns JSON `{ treeId, errors }`: the id {@link read} and `disposeTree` take, and the parse's error regions.
 	 */
-	parse(source: string, options?: ParseOptions): string;
+	parse(source: string | object, options?: ParseOptions): string;
+	/** A validated native UTF-8 snapshot, consumed by one parse unless an interceptor needs to retain it. */
+	readSource?(path: string, retain: boolean): object;
+	/** The full snapshot, only when a parse interceptor requests its source. */
+	sourceText?(source: object): string;
 	/**
 	 * Read the node at descendant `index` of tree `treeId` into its native node, `depth` levels down
 	 * (one when absent, `Infinity` for every level); index 0 is the root.
@@ -213,11 +218,11 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** Names the function each crossing of releases hands the chunks it freed to. Present when the addon carries the record codec. */
 	onFreed?(freed: (chunks: readonly number[]) => void): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
-	parseRecords?(source: string, options?: ParseOptions): string;
+	parseRecords?(source: string | object, options?: ParseOptions): string;
 	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `refs` for a TextRef chunk, and the meta alone for a chunk of its sources, whose text crosses through `readEntryText`; null for a chunk no read wrote. Present when the addon carries the record codec. */
 	readWords?(chunk: number): ParsedChunk | null;
-	/** The text of the entry at `entry` of the built arena, a read's or a builder's, decoded by V8, each sequence that is not UTF-8 read as U+FFFD. Present when the addon carries the record codec. */
-	readEntryText?(entry: number): string;
+	/** All of an entry or the UTF-8 byte span [start, end), optionally extended to a character boundary at or before `limit`. */
+	readEntryText?(entry: number, start?: number, end?: number, limit?: number): string;
 	/** `renderAt` for the node a read left in the built arena that the key `node` names, from the arena alone. Present when the addon carries the record codec. */
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
@@ -320,7 +325,9 @@ export type EngineHandle = object;
 /** A native `SittirEngine`: its lifecycle and parse, and the handle its module's engine functions take. */
 export interface NativeEngineInstance {
 	readonly handle: EngineHandle;
-	parse(source: string, options?: ParseOptions): string;
+	parse: NativeEngineLike['parse'];
+	readSource?: NativeEngineLike['readSource'];
+	sourceText?: NativeEngineLike['sourceText'];
 	dispose(): void;
 	readonly buildProfile?: EngineDiagnostics['buildProfile'];
 }
@@ -450,7 +457,9 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	const engine: Record<string, unknown> = {
 		handle,
 		buildProfile: instance.buildProfile,
-		parse: (source: string, options?: ParseOptions) => {
+		readSource: instance.readSource?.bind(instance),
+		sourceText: instance.sourceText?.bind(instance),
+		parse: (source: string | object, options?: ParseOptions) => {
 			settled();
 			return instance.parse(source, options);
 		},
@@ -579,6 +588,7 @@ export interface SittirEngine<
 > extends RenderEngine<O, IndentChar> {
 	readonly diagnostics: NativeEngineDiagnostics<TRoot>;
 	readonly builtRecords?: ArenaRecords;
+	readonly readSource?: NativeLanguageEngine<LanguageAPI>['readSource'];
 	writeText(path: string, text: string, create: boolean): boolean;
 }
 
@@ -621,6 +631,19 @@ export type CreateNativeEngineResult<
 	| { readonly engine: SittirEngine<TRoot, O, IndentChar>; readonly reason?: undefined }
 	| { readonly engine: null; readonly reason: string };
 
+function parseResult<T extends NativeParseResult | ParsedRecords>(
+	json: string,
+	options: ParseOptions | undefined,
+	discard: (parsed: T) => void
+): T {
+	const parsed = JSON.parse(json) as T;
+	if (options?.errors === 'throw' && parsed.errors.length > 0) {
+		discard(parsed);
+		throw new ParseErrors(Object.freeze(parsed.errors));
+	}
+	return parsed;
+}
+
 export function createNativeEngine<
 	TRoot extends AnyUntypedNode = AnyUntypedNode,
 	O extends object = RenderOptionValues,
@@ -652,8 +675,9 @@ export function createNativeEngine<
 			isWrapper: (kindId) => config.rebuildWrappers.has(kindId)
 		};
 
-		const parseTree = (source: string, parseOptions?: ParseOptions): TreeHandle => {
-			const parsed = JSON.parse(engine.parse(source, parseOptions)) as NativeParseResult;
+		const discardTree = (parsed: NativeParseResult) => status.native.disposeTree(parsed.treeId);
+		const parseTree = (source: string | object, parseOptions?: ParseOptions): TreeHandle => {
+			const parsed = parseResult(engine.parse(source, parseOptions), parseOptions, discardTree);
 			const liveToken = mintTreeToken(parsed.treeId);
 			treeDisposalRegistry.register(liveToken, {
 				release: status.native.disposeTree,
@@ -694,6 +718,10 @@ export function createNativeEngine<
 			return tree;
 		};
 
+		const parseAndRead = (source: string | object, parseOptions?: ParseOptions) => {
+			const tree = parseTree(source, parseOptions);
+			return { tree, root: tree.read!(0, depthOf(parseOptions)) as TRoot & ParsedRoot };
+		};
 		const writeText: TextWriter = (path, text, create) => engine.writeText(path, text, create);
 
 		function readRendered(node: object, options: object | undefined, templates: boolean): string {
@@ -772,6 +800,16 @@ export function createNativeEngine<
 				},
 
 				writeText,
+				readSource(path, retain) {
+					const { readSource, sourceText } = engine;
+					if (!readSource || !sourceText) throw new Error('engine.read needs an addon built with native file input');
+					const handle = readSource(path, retain);
+					return {
+						handle,
+						text: () => sourceText(handle),
+						parseAndRead: (options) => parseAndRead(handle, options)
+					};
+				},
 
 				release(node) {
 					const read = treeOf(node)?.arena;
@@ -790,10 +828,7 @@ export function createNativeEngine<
 					arenaMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
 					renderTemplates,
 					parseTree,
-					parseAndRead(source: string, parseOptions?: ParseOptions) {
-						const tree = parseTree(source, parseOptions);
-						return { tree, root: tree.read!(0, depthOf(parseOptions)) as TRoot & ParsedRoot };
-					}
+					parseAndRead
 				}
 			}
 		};
@@ -850,6 +885,11 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaIsEmpty === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
+	const discardRead = ({ root }: ParsedRecords) => {
+		if (root === null) return;
+		arenaRelease.call(engine, root, format.held.record);
+		crossReleases.call(engine);
+	};
 	return grantBuilderBytes(
 		{
 			format,
@@ -862,8 +902,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			cross: () => crossReleases.call(engine),
 			onFreed: (freed) => onFreed.call(engine, freed),
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
-			entryText: (entry) => readEntryText.call(engine, entry),
-			parse: (source, options) => JSON.parse(parseRecords.call(engine, source, options)) as ParsedRecords,
+			entryText: readEntryText.bind(engine),
+			parse: (source, options) => parseResult(parseRecords.call(engine, source, options), options, discardRead),
 			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
 			unitSpan: (node) => readUnitSpan.call(engine, node),
 			snapshotLayouts: (node, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte),
@@ -888,6 +928,7 @@ export function nativeLanguageEngine<API extends LanguageAPI, IndentChar extends
 		parseAndRead(source, options) {
 			return engine.diagnostics.parseAndRead(source, options);
 		},
+		readSource: engine.readSource,
 		buildProfile: engine.diagnostics.buildProfile,
 		arenaMemory: engine.diagnostics.arenaMemory,
 		renderTemplates(node) {
