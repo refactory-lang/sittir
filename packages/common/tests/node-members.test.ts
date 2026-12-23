@@ -108,12 +108,13 @@ describe('list members', () => {
 		expect(list.with(0, 'z')).toEqual(['z', 'b', 'c']);
 	});
 
-	it('listItems freezes the elements and reads a content-only wrapper as its content', () => {
+	it('listItems gives the elements as they are, and reads a content-only wrapper as its content', () => {
 		const content = { $type: 5 };
 		const wrapped = { $type: 8, attr: () => undefined, expression: () => content };
-		const items = listItems([wrapped, 'x'], { kind: 8, content: 'expression', decorations: ['attr'] });
+		const elements = [wrapped, 'x'];
+		expect(listItems(elements, undefined)).toBe(elements);
+		const items = listItems(elements, { kind: 8, content: 'expression', decorations: ['attr'] });
 		expect(items).toEqual([content, 'x']);
-		expect(Object.isFrozen(items)).toBe(true);
 		const decorated = { ...wrapped, attr: () => 'a' };
 		expect(listItems([decorated], { kind: 8, content: 'expression', decorations: ['attr'] })[0]).toBe(decorated);
 	});

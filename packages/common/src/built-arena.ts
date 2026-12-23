@@ -2026,7 +2026,8 @@ export class Arena {
 		}
 		for (const [key, cell] of this.#carriedSites(held, at, kind, given.rows.sites, () => true)) if (rowAt(rows, key) === undefined) setRowAt(rows, key, cell);
 		return this.scope(() => {
-			const target = this.#mintedHere(at) ? at : this.#copyOf(at, kind).at;
+			const fresh = this.#mintedHere(at);
+			const target = fresh ? at : this.#copyOf(at, kind).at;
 			const side = this.#sideOf({ ...own, sides: from.sides, slots: own.slots ?? from.slots });
 			this.#holdRows(rows);
 			const words = this.#chunk(target, 2);
@@ -2036,7 +2037,7 @@ export class Arena {
 			words[start + 1] = side;
 			this.#writeOver(target, side, undefined, rows);
 			if (before !== 0) this.drop(before, this.format.held.side);
-			return this.#view(target, kind, words, undefined, BUILT_OWNER_START, -1, -1);
+			return fresh ? undefined : this.#view(target, kind, words, undefined, BUILT_OWNER_START, -1, -1);
 		});
 	}
 

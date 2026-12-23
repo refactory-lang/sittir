@@ -252,15 +252,19 @@ function itemData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 
 /** The items of the slot whose cell is at `word` of the record `holder` is at, a list's when `run` says its cell names a run of item cells, each as read data. */
 export function recordSlots(holder: RecordPosition, word: number, run: boolean, hydrate?: (value: unknown) => unknown, route?: Link | null): readonly unknown[] {
-	const mapped = (value: unknown): unknown => hydrate === undefined ? value : hydrate(value);
 	if (!run) {
 		const value = recordSlot(holder, word, route);
-		return value === undefined ? [] : [mapped(value)];
+		return value === undefined ? [] : [hydrate === undefined ? value : hydrate(value)];
 	}
-	const list = listOf(holder, word);
-	if (list.len === 0) return [];
-	const items = wordsAt(list.records, list.run, list.len);
-	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeCell(list.records, items.words[items.start + n]!), word, n, route)));
+	const { records, run: at, len } = listOf(holder, word);
+	const items: unknown[] = [];
+	if (len === 0) return items;
+	const { words, start } = wordsAt(records, at, len);
+	for (let n = 0; n < len; n++) {
+		const value = itemData(holder, decodeCell(records, words[start + n]!), word, n, route);
+		items.push(hydrate === undefined ? value : hydrate(value));
+	}
+	return items;
 }
 
 /** Item `item` of the list whose cell is at `word` of the record `holder` is at, as read data. */

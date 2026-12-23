@@ -564,7 +564,7 @@ const collapseWrapper = (item: unknown, wrapper: ListViewWrapper | undefined): u
 
 /** The items of a list view: its elements, each wrapper that carries only its content read as that content. */
 export function listItems(elements: readonly unknown[], wrapper: ListViewWrapper | undefined): readonly unknown[] {
-	return Object.freeze(elements.map((element) => collapseWrapper(element, wrapper)));
+	return wrapper === undefined ? elements : elements.map((element) => collapseWrapper(element, wrapper));
 }
 
 /** The `ReadonlyArray` methods of a list node but `toString`: `Array.prototype`'s own, which read the node's own elements. */

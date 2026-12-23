@@ -788,7 +788,7 @@ The address a query names a node by: its coordinate's (`coordinateAddress`), ref
 
 ### `packages/common/src/utils.ts::listItems`
 
-The items of a list view: the list's elements, each wrapper that carries only its content read as that content, frozen. A wrapper with a decoration (an attribute on an argument) stays a node.
+The items of a list view: the list's elements as they are, or, for a list with a wrapper, each wrapper that carries only its content read as that content. A wrapper with a decoration (an attribute on an argument) stays a node. The array goes to `holdReadItems`, which puts each item on the node, so no caller of a node ever holds the array itself.
 
 ### `packages/common/src/utils.ts::LIST_METHODS`
 
