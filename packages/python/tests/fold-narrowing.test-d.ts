@@ -323,7 +323,12 @@ export function anInputWhoseNodesFitBuildsItsKind(
 	void [built, lambdas];
 }
 
-export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier.Bound[], words: string[], wide: T.BareTuplePattern.LooseArgs): void {
+export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(
+	ids: T.Identifier.Bound[],
+	words: string[],
+	wide: T.BareTuplePattern.LooseArgs,
+	attribute: T.Attribute.LooseConfig
+): void {
 	const ir = py.build;
 	const target = (value: T.ForInClause.LooseConfig['target']): void => void value;
 	// @ts-expect-error a tuple holds an item
@@ -350,7 +355,13 @@ export function aTupleThatMayHoldNoItemIsNotSaidToBuildItsKind(ids: T.Identifier
 	target(ir.bareTuplePattern({ delimiter: Delimiter.None }, ...ids, []));
 	// @ts-expect-error with no names the object is the only argument, and so the options
 	target(ir.bareTuplePattern(...ids, {}));
-	void [none, unknown];
+	const empty = ir.bareTuplePattern([]);
+	// @ts-expect-error with no names the tuple is the only argument, and comes back as it is
+	target(ir.bareTuplePattern(...ids, empty));
+	// @ts-expect-error the same, given first
+	target(ir.bareTuplePattern(empty, ...ids));
+	const surrounded: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', ...ids, attribute);
+	void [none, unknown, surrounded];
 }
 
 export function anIdentifierNamedUnderscoreNamesARestParameter(param: HeldAs<ReturnType<T.TypedParameter.Bound['name']>, T.RestPattern>): void {

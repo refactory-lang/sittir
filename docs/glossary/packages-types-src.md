@@ -1096,7 +1096,7 @@ The type-level side of how a generated list builder finds its items: after a lea
 
 ### `packages/types/src/node-surface.ts::FoldSpread`
 
-The arguments of a list builder as its items, where their number isn't known. A call written `(...names, [])` has one argument when `names` is empty, and a list builder takes a lone array as its items and a lone object without a `$type` as its options. So the arguments are certainly items only when every one of them would be an item on its own (`ItemArgument`). Otherwise they read as an array of any length, which may be empty (`FoldArray`).
+The arguments of a list builder as its items, where their number isn't known. A call written `(...names, last)` has one argument when `names` is empty, and an argument alone may be no item: a lone array is the items, a lone object without a `$type` is the options, and a lone node of the list's own kind (`Self`) comes back as it is, with what it holds. So the arguments are certainly items when two of them are always there with the first in place, or when each would be an item on its own (`ItemArgument`). Otherwise they read as an array of any length, which may be empty (`FoldArray`). Two arguments at the end only, after a spread, don't count as two: the first of them may be the options.
 
 ### `packages/types/src/node-surface.ts::ItemArgument`
 

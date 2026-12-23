@@ -100,3 +100,33 @@ describe.each(engines)('a tuple holds no bare wildcard rest, in the types and wh
 		expect(make).toThrow(/bare_tuple_pattern.elements: holds list_splat_pattern, which this rest_pattern is not: its pattern holds underscore/);
 	});
 });
+
+const calls = ({ build: ir, kinds }: Engine, names: T.Identifier.Bound[]) => ({
+	'names, a word': () => ir.bareTuplePattern(...names, 'a'),
+	'names, a list pattern': () => ir.bareTuplePattern(...names, ir.listPattern('a')),
+	'an array of names and a word': () => ir.bareTuplePattern([...names, 'a']),
+	'a word, names, a config': () => ir.bareTuplePattern('a', ...names, { $type: kinds.Attribute, object: 'x', property: 'y' }),
+	'an array of names': () => ir.bareTuplePattern(names),
+	'names, an empty array': () => ir.bareTuplePattern(...names, []),
+	'an empty array, names': () => ir.bareTuplePattern([], ...names),
+	'names, no options': () => ir.bareTuplePattern(...names, {})
+});
+type Calls = ReturnType<typeof calls>;
+
+const HAS_AN_ITEM: { readonly [C in keyof Calls]: [ReturnType<Calls[C]>] extends [T.BareTuplePattern.Bound] ? true : false } = {
+	'names, a word': true,
+	'names, a list pattern': true,
+	'an array of names and a word': true,
+	'a word, names, a config': true,
+	'an array of names': false,
+	'names, an empty array': false,
+	'an empty array, names': false,
+	'names, no options': false
+};
+
+describe.each(engines)('a tuple built with no names has an item exactly where the types say so ($nodeStorage storage)', ({ engine }) => {
+	it.each(Object.entries(calls(engine, [])))('%s', (name, make) => {
+		if (HAS_AN_ITEM[name as keyof Calls]) expect(make().elements().length).toBeGreaterThan(0);
+		else expect(make).toThrow(/requires at least one element/);
+	});
+});

@@ -327,8 +327,16 @@ type FoldArguments<A, Id, Slot extends PropertyKey, Keyed extends boolean, SelfH
 					? Only
 					: { readonly [P in Slot]: A }
 				: { readonly [P in Slot]: A }
-	: { readonly [P in Slot]: FoldSpread<A> };
-type FoldSpread<A> = A extends readonly unknown[] ? (number extends A['length'] ? ([A[number]] extends [ItemArgument] ? A : readonly A[number][]) : A) : A;
+	: { readonly [P in Slot]: FoldSpread<A, FoldSelf<Id, SelfHeld>> };
+type FoldSpread<A, Self> = A extends readonly unknown[]
+	? number extends A['length']
+		? A extends readonly [unknown, unknown, ...unknown[]] | readonly [unknown, ...unknown[], unknown]
+			? A
+			: [Exclude<A[number], ItemArgument> | Extract<A[number], Self>] extends [never]
+				? A
+				: readonly A[number][]
+		: A
+	: A;
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
 export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options>, Id, Slot, Keyed, SelfHeld>;
