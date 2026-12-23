@@ -52,6 +52,27 @@ pnpm exec tsx packages/cli/src/cli.ts bootstrap [options]
 
 ---
 
+## `compile`
+
+Compile a codemod and the grammars it imports into one executable for this platform, with the `bun` on PATH
+
+**Arguments**
+
+- `entry` (required) — The module to run
+
+**Options**
+
+- `-o, --outfile <file>` — The executable to write
+- `--aot` — Compile to machine code with Bun's experimental ahead-of-time compiler instead of bytecode
+
+**Example**
+
+```sh
+pnpm exec tsx packages/cli/src/cli.ts compile <entry> [options]
+```
+
+---
+
 ## `validate`
 
 Validation utilities for sittir grammar packages

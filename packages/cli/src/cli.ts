@@ -6,6 +6,7 @@ import { registerValidate } from './commands/validate/index.ts';
 import { registerTools } from './commands/tool/index.ts';
 import { gen } from './commands/gen.ts';
 import { bootstrapCommand } from './commands/bootstrap.ts';
+import { compile } from './commands/compile.ts';
 
 /** Build the fully-registered sittir program WITHOUT parsing argv. */
 export function buildProgram(): Command {
@@ -15,6 +16,7 @@ export function buildProgram(): Command {
 	}
 	gen.register(program);
 	bootstrapCommand.register(program);
+	compile.register(program);
 	registerValidate(program);
 	registerTools(program);
 	return program;

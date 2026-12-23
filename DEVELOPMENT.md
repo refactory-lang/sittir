@@ -63,6 +63,19 @@ Tests of V8's own behaviour (hidden classes, live object counts) are skipped, an
 `tool paired-refs` needs Node: Bun reports neither garbage collections nor
 processor times.
 
+### Compiling a codemod
+
+```bash
+pnpm exec tsx packages/cli/src/cli.ts compile codemod.ts --outfile codemod   # needs `bun` on PATH
+```
+
+writes one executable holding Bun, the codemod and every grammar it imports. It
+runs on this platform with neither Node nor Bun installed. The first run writes
+the native libraries to `sittir-<uid>-<digest>` in the temporary directory, and
+later runs reuse them; set `TMPDIR` where that directory forbids loading
+libraries. `--aot` uses Bun's ahead-of-time compiler instead of bytecode. It
+starts faster and is smaller, but Bun marks it experimental.
+
 ## Documentation gates
 
 Two acceptance tests keep the documentation honest, and both run under `pnpm test`:
