@@ -298,18 +298,21 @@ describe('the route a view carries, in arena storage', () => {
 		expect(String(item.$render())).toBe('fn f() { g(); }');
 	});
 
-	it("a side entry holds its side's step and index, and one another read placed there names no read of the holder's", () => {
+	it("a side entry holds its side's step and index, one its parse left there its holder's read, and one placed there none", () => {
 		const source = 'fn f() {\n    let a = b; // x\n}\n';
 		const letOf = (root: ReturnType<typeof engine.parse>) => root.$query().$descendants.ofType(rust.kinds.LetDeclaration).at(0)!;
 		const one = engine.parse(source);
 		const other = engine.parse(source);
 		const [own] = letOf(one).$trivia.trailing();
 		const [foreign] = letOf(other).$trivia.trailing();
-		letOf(one).$trivia.leading(own!, foreign!);
-		const [placed, kept] = letOf(one).$trivia.leading();
+		letOf(one).$trivia.trailing(own!, foreign!);
+		letOf(one).$trivia.leading(own!);
+		const [left, placed] = letOf(one).$trivia.trailing();
+		const [copied] = letOf(one).$trivia.leading();
 		const root = routeOf(one).$link!.root;
-		expect([routeOf(placed).$link?.root === root, routeOf(kept).$link?.root.read, routeOf(kept).$link?.root === root]).toEqual([true, undefined, false]);
-		expect([routeOf(placed).$cellWord! < -1, routeOf(placed).$cellWord === routeOf(kept).$cellWord, routeOf(placed).$item, routeOf(kept).$item]).toEqual([true, true, 0, 1]);
+		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.root === root)).toEqual([true, false, false]);
+		expect([placed, copied].map((entry) => routeOf(entry).$link!.root.read)).toEqual([undefined, undefined]);
+		expect([routeOf(left).$cellWord! < -1, routeOf(left).$cellWord === routeOf(placed).$cellWord, routeOf(left).$item, routeOf(placed).$item]).toEqual([true, true, 0, 1]);
 	});
 
 	it("a built record a read's side holds names no read, so what it holds from another read still answers", () => {
@@ -606,12 +609,12 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(unnamed.read).toBeUndefined();
 
 		const source = 'fn f() {\n    let a = b; // x\n}\n';
-		const holder = letIn(engine.parse(source));
-		const [foreign] = letIn(engine.parse(source)).$trivia.trailing();
-		holder.$trivia.leading(foreign!);
+		const renamed = () => functionIn(source).item.$with.name(engine.build.identifier('g'));
+		const { item: holder } = functionIn(source);
+		writeTrivia(holder as object, { leading: [renamed()] } as never);
 		const views: Readonly<Record<NoReadRoute, unknown>> = {
-			'a built owner': functionIn(source).item.$with.name(engine.build.identifier('g')).body(),
-			"a side's record its holder's read did not leave": holder.$trivia.leading()[0]
+			'a built owner': renamed().body(),
+			"a side's record its holder's read did not leave": (holder.$trivia.leading()[0] as unknown as ReturnType<typeof renamed>).body()
 		};
 		expect(Object.keys(views)).toEqual([...NO_READ_ROUTES]);
 		for (const [route, view] of Object.entries(views)) {
@@ -721,26 +724,46 @@ describe('the read a native entry is given, in arena storage', async () => {
 		for (const view of [root, item]) expect(() => arenaOf(root).refuseStaleRoute(view)).toThrow(/released/);
 	}, 120_000);
 
-	it("keeps a read alive while a side holds a record of it, for as long as the side does", () => {
-		const body = Array.from({ length: 1200 }, (_, n) => `    let v${n} = w; // c${n}\n`).join('');
-		const donor = engine.parse(`fn donor() {\n${body}}\n`);
-		const lets = Array.from(donor.$query().$descendants.ofType(rust.kinds.LetDeclaration));
-		const [last] = lets.at(-1)!.$trivia.trailing();
-		const read = routeOf(donor).$link!.root.read!;
-		const at = routeOf(last).$at!;
-		const arena = arenaOf(donor);
-		expect(chunkOf(at, arena.format)).not.toBe(chunkOf(read[0], arena.format));
+	const farFromItsRead = () => {
+		const donor = engine.parse(Array.from({ length: 1200 }, (_, n) => `// c${n}\nfn v${n}() { w(); }\n`).join(''));
+		const last = donor.statements().at(-1)!;
+		if (!engine.is.functionItem(last)) throw new Error('expected a function');
 		const holder = letIn(engine.parse('fn f() {\n    let a = b;\n}\n'));
-		holder.$trivia.leading(last!);
+		const arena = arenaOf(donor);
+		const read = routeOf(donor).$link!.root.read!;
+		const answers = (view: unknown): (() => unknown) => {
+			const at = routeOf(view).$at!;
+			expect(chunkOf(at, arena.format)).not.toBe(chunkOf(read[0], arena.format));
+			return () => arena.tree.isEmpty(at, read);
+		};
+		return { donor, last, holder, answers };
+	};
+
+	it('keeps a read alive while a node a side holds has a record of it, for as long as the side does', () => {
+		const { donor, last, holder, answers } = farFromItsRead();
+		const empty = answers(last.body());
+		writeTrivia(holder as object, { leading: [last.$with.name(engine.build.identifier('z'))] } as never);
 		engine.release(donor);
 		expect(() => donor.statements()).toThrow(/released/);
-		const empty = (): unknown => arena.tree.isEmpty(at, read);
 		expect(empty()).toBe(false);
 		const [placed] = holder.$trivia.leading();
-		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;', '// c1199\n']);
-		expect(JSON.stringify((placed as unknown as { $snapshot(): unknown }).$snapshot())).toContain(' c1199');
+		expect(String((placed as unknown as typeof last).body())).toBe('{ w(); }');
 		holder.$trivia.leading(engine.build.lineComment(' own'));
 		expect(empty).toThrow(/released/);
 		expect(String(holder)).toBe('// own\nlet a = b;');
+	});
+
+	it("lets a read go whose comment a side holds: the side's is a copy, which reads as one a builder made", () => {
+		const { donor, last, holder, answers } = farFromItsRead();
+		const comment = last.$trivia.leading().find((entry) => typeof entry === 'object');
+		const empty = answers(comment);
+		holder.$trivia.leading(comment!);
+		engine.release(donor);
+		expect(empty).toThrow(/released/);
+		const [placed] = holder.$trivia.leading();
+		const built = engine.build.lineComment(' c1199');
+		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;', '// c1199\n']);
+		const reads = (entry: unknown): string[] => ['$snapshot', '$query'].filter((name) => typeof (entry as Record<string, unknown>)[name] === 'function');
+		expect([comment, placed, built].map(reads)).toEqual([['$snapshot', '$query'], [], []]);
 	});
 });

@@ -257,7 +257,7 @@ export class BuiltViewTable {
 		return { name, lines };
 	}
 
-	tableLines(): string[] {
+	tableLines(noFullForm: readonly number[]): string[] {
 		for (const [kindId, kind] of this.#required) {
 			if (!this.#withs.has(kindId)) throw new Error(`record views: a form builder writes ${kind} records, and ${kind} has no setters`);
 		}
@@ -267,6 +267,7 @@ export class BuiltViewTable {
 			`  withs: Object.freeze({${entries(this.#withs)} }),`,
 			`  words: Object.freeze({${entries(this.#widths)} }),`,
 			`  places: Object.freeze({${entries(this.#places)} } as const),`,
+			...(noFullForm.length === 0 ? [] : [`  noFullForm: Object.freeze([${noFullForm.join(', ')}]),`]),
 			`  leaves: Object.freeze({${entries(new Map([...this.#leaves].map(([kindId, { name }]) => [kindId, name])))} })`,
 			'});'
 		];

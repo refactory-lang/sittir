@@ -97,7 +97,8 @@ pub fn source_trailing_delimiter(source: Option<&crate::slot::NodeIdOrOwnedCoord
 /// The item at one end of a root's render, as the root's edge reads it: a
 /// coordinate into its source, framed by its sides (`SourceTable::framed_span`),
 /// bytes of a source (a root's inner entries read from its tree), a snapshot
-/// node's geometry, or an item that was rebuilt and gives the edge nothing.
+/// node's geometry, a root's inner entries as its edit copied them, or an
+/// item that was rebuilt and gives the edge nothing.
 /// A coordinate is borrowed from a node that holds one, or owned when it is
 /// decoded from a record.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -107,6 +108,9 @@ pub enum EdgeItem<'a> {
     Node(crate::types::NodeId),
     Bytes { node: crate::slot::NodeIdOrOwnedCoordinate, span: crate::types::Span },
     Snapshot(SnapshotEdge),
+    /// A root's inner entries, copied with the root by an edit: they lie in
+    /// no source, and the root's stamped flanks are the gaps beside them.
+    Stamped,
     Rebuilt,
 }
 
@@ -119,6 +123,7 @@ impl EdgeItem<'_> {
             EdgeItem::Node(id) => EdgeItem::Node(id),
             EdgeItem::Bytes { node, span } => EdgeItem::Bytes { node, span },
             EdgeItem::Snapshot(edge) => EdgeItem::Snapshot(edge),
+            EdgeItem::Stamped => EdgeItem::Stamped,
             EdgeItem::Rebuilt => EdgeItem::Rebuilt,
         }
     }
@@ -219,7 +224,8 @@ pub fn outermost<'a>(item: Option<EdgeItem<'a>>, inner: Option<EdgeItem<'a>>, si
 /// classified into the arm the edge site admits exactly as a
 /// list gap is. A snapshot root's are the gap kinds its read stamped
 /// (`flanks`, `NodeLayout::flanks`), resolved to the arm the site admits,
-/// while that end item is still a placed snapshot item.
+/// while that end item is still a placed snapshot item, and so are those of
+/// an edited root whose inner entries its edit copied.
 /// An edge item that was rebuilt, bytes that are not whitespace, unplaced
 /// trivia on that side, or no stamp leave that side unset for the options
 /// and the grammar default.
@@ -241,6 +247,10 @@ pub fn root_flanks(
                 Side::After => source.get(span.end as usize..),
             }
         };
+        let stamped = match side {
+            Side::Before => flanks.before,
+            Side::After => flanks.after,
+        };
         let arm = match item? {
             EdgeItem::Coord(coord) => {
                 let at = crate::slot::NodeIdOrCoordinate::from(&*coord);
@@ -253,12 +263,9 @@ pub fn root_flanks(
             EdgeItem::Bytes { node, span } => crate::classify::classify_whitespace(source_bytes(node.at(), span)?, allowed, table),
             EdgeItem::Snapshot(edge) => {
                 edge.outer(side)?;
-                let stamped = match side {
-                    Side::Before => flanks.before,
-                    Side::After => flanks.after,
-                };
                 crate::classify::classify_kind(stamped, allowed, table)
             }
+            EdgeItem::Stamped => crate::classify::classify_kind(stamped, allowed, table),
             EdgeItem::Rebuilt => return None,
         };
         arm.map(|arm| EdgeArm { arm, strength: None })

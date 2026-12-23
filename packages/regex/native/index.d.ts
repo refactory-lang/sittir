@@ -685,6 +685,13 @@ export declare const SIDE_FIELD_SPAN: number
 
 export declare const SIDE_FIELD_TRAILING: number
 
+/**
+ * r" The bits each of a root's two flanks takes in that field's
+ * r" word, the one before its first item below the one after its
+ * r" last (`layout_kinds::Flanks::word`).
+ */
+export declare const SIDE_FLANK_BITS: number
+
 export declare const SIDE_INNER: number
 
 /**

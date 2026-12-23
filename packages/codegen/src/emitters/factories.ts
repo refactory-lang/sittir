@@ -16,7 +16,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isNamelessCopy, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import type { InnerSideCtx } from '../compiler/model/trivia.ts';
+import { triviaWithoutFullForm, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
@@ -4430,7 +4430,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			const mapEntries = buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries);
 			lines.push(...emitFluentKindMap(mapEntries), '', ...emitFactoryMapConst(mapEntries), '');
 		}
-		if (module === 'records') lines.push(...this.#views.tableLines(), '');
+		if (module === 'records') lines.push(...this.#views.tableLines(triviaWithoutFullForm(this.#ctx.nodeMap)), '');
 		if (module === 'drafts') lines.push(...this.#draftKinds.lines(), '');
 		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'O', 'D', 'R', 'wordAt', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...this.#shared.names.map(importLocalName)]).join('\n');
 	}

@@ -1,6 +1,8 @@
 //! A snapshot root's read stamps its flanks: the gap kind from its start to
 //! where its first child's render begins and from where its last child's
 //! ends to its end, measured from geometry as the render once measured them.
+//! An arena read stamps those of a root whose inner side holds entries, from
+//! the source's bytes, as the snapshot of the same root does.
 
 use sittir_core::engine::Backing as _;
 use sittir_core::layout_kinds::{Flanks, LayoutKinds};
@@ -38,4 +40,35 @@ fn a_snapshot_root_with_no_items_stamps_the_gaps_around_its_inner_trivia() {
 #[test]
 fn a_snapshot_root_with_no_children_stamps_none() {
     assert_eq!(flanks_of(""), Flanks::default());
+}
+
+#[cfg(feature = "arena")]
+mod arena_read {
+    use super::{flanks_of, Flanks};
+    use sittir_core::arena::side::SideRecord;
+    use sittir_core::arena::{Address, ArenaRead};
+    use sittir_core::engine::Engine;
+
+    /// The flanks the side record of the root of an arena read of `source`
+    /// holds.
+    fn stamped(source: &str) -> Flanks {
+        let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+        let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a read").root.expect("a root");
+        let built = engine.written().built();
+        SideRecord::read(&*built, Address(built.words(root, 2).expect("a header")[1])).expect("a side record").flanks
+    }
+
+    #[test]
+    fn a_root_that_holds_comments_alone_stamps_the_gaps_its_snapshot_does() {
+        for source in ["// a", "\n// a\n", "\n\n/* a */\n\n", "  /* a */  ", "\t/* a */", "//! a\n\n//! b\n", "\r\n// a\r\n", "\n\n\n\n/* a */"] {
+            assert_eq!(stamped(source), flanks_of(source), "{source:?}");
+        }
+    }
+
+    #[test]
+    fn a_root_that_holds_an_item_stamps_none() {
+        for source in ["", "\n\nuse a;\n\n", "// a\nuse a;\n// b"] {
+            assert_eq!(stamped(source), Flanks::default(), "{source:?}");
+        }
+    }
 }

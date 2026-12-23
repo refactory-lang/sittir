@@ -215,6 +215,181 @@ describe.each(['object', 'arena'] as const)('the comments of a text between deli
 	});
 });
 
+describe('a comment of a read that is placed on another node or carried by an edit', () => {
+	const commentOf = (node: any): any => node.$trivia.leading().find((entry: unknown) => typeof entry === 'object');
+	const read = (comment: any): unknown => {
+		const content = comment.content?.();
+		const doc = content?.doc?.();
+		return [comment, content, doc].map((node) => (node === undefined ? undefined : [node.$type, String(node), node.$text?.()]));
+	};
+	const placed = (engine: any, comment: unknown): any => {
+		const host = engine.build.expressionStatement.withSemi(engine.build.identifier('y'));
+		host.$trivia.leading(comment);
+		return host;
+	};
+	const forms = ['// line', '//', '////', '/// outer', '///', '//! inner', '/* block */', '/**/', '/***/', '/** outer */', '/*! inner */', '/* two\n   lines */', '/** é 😀 */', '/// a\r', '/* a\r\nb */'];
+
+	describe.each(['object', 'arena'] as const)('in %s storage', (nodeStorage) => {
+		it.each(forms)('reads and prints as it did, after its read is released: %j', async (text) => {
+			using engine: any = await rust.createEngine({ nodeStorage });
+			const root = engine.parse(`fn a() {}\n${text}\nfn f() {}\n`);
+			const from = root.statements()[1];
+			const was = read(commentOf(from));
+			const made = [placed(engine, commentOf(from)), from.$with.name(engine.build.identifier('h'))];
+			const printed = made.map(String);
+			engine.release(root);
+			expect(printed[1]).toBe(`${text.replaceAll('\r', '')}\nfn h() {}`);
+			expect([made.map((node) => read(commentOf(node))), made.map(String)]).toEqual([[was, was], printed]);
+		});
+
+		it.each([
+			['/// doc', (build: any) => build.lineComment.docOuter(' doc\n')],
+			['//! doc', (build: any) => build.lineComment.docInner(' doc\n')],
+			['// line', (build: any) => build.lineComment.regular(' line')],
+			['/** doc */', (build: any) => build.blockComment.docOuter(' doc ')],
+			['/*! doc */', (build: any) => build.blockComment.docInner(' doc ')],
+			['/* block */', (build: any) => build.blockComment.regular(' block ')]
+		] as const)('reads and prints as the one a builder makes: %s', async (text, make) => {
+			using engine: any = await rust.createEngine({ nodeStorage });
+			const given = placed(engine, commentOf(engine.parse(`fn a() {}\n${text}\nfn f() {}\n`).statements()[1]));
+			const built = placed(engine, make(engine.build));
+			expect([String(given), read(commentOf(given))]).toEqual([String(built), read(commentOf(built))]);
+		});
+	});
+
+	describe('when a write of its own side gives it back beside a new one', () => {
+		const source = 'fn a() {}\n/// one\n// two\nfn /* three */ f(b: /* four */ T) {}\n';
+		const parsed = (engine: any): any => engine.parse(source).statements()[1];
+		const edited = (engine: any): any => parsed(engine).$with.body(engine.build.block({ statements: [] }));
+		const comments = (node: any): any[] => node.$trivia.leading().filter((entry: unknown) => typeof entry === 'object');
+		const nodes: readonly (readonly [string, (engine: any) => any, number])[] = [
+			['a parsed node', parsed, 2],
+			['an edited node', edited, 2],
+			['a leaf of a parsed node', (engine) => parsed(engine).name(), 1],
+			['a leaf of an edited node', (engine) => edited(engine).name(), 1],
+			['a type of an edited node', (engine) => edited(engine).parameters()[0].type(), 1]
+		];
+
+		describe.each(['object', 'arena'] as const)('in %s storage', (nodeStorage) => {
+			it.each(nodes)('stays the comment it was, on %s', async (_, make, held) => {
+				using engine: any = await rust.createEngine({ nodeStorage });
+				const node = make(engine);
+				const was = comments(node);
+				node.$trivia.leading(engine.build.blockComment(' new '), ...node.$trivia.leading());
+				const now = comments(node);
+				expect([was.length, now.map(String), now.slice(1).map((comment, n) => comment.$equals(was[n]))]).toEqual([held, ['/* new */', ...was.map(String)], was.map(() => true)]);
+			});
+
+			it.each(nodes.filter(([on]) => on.includes('parsed')))('is that comment again when a second write gives back what the first took away, on %s', async (_, make) => {
+				using engine: any = await rust.createEngine({ nodeStorage });
+				const node = make(engine);
+				const was = comments(node);
+				node.$trivia.leading(engine.build.blockComment(' new '));
+				node.$trivia.leading(...was);
+				expect(comments(node).map((comment, n) => comment.$equals(was[n]))).toEqual(was.map(() => true));
+			});
+		});
+
+		it('is not copied in arena storage: the new one is all the write adds', async () => {
+			using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
+			const live = (): number => engine.diagnostics.arenaMemory().live;
+			const node = edited(engine);
+			const given = node.$trivia.leading();
+			const before = live();
+			const added = engine.build.blockComment(' new ');
+			const made = live() - before;
+			node.$trivia.leading(added, ...given);
+			expect([made > 0, live() - before]).toEqual([true, made]);
+		});
+	});
+
+	it('is a record of its own at each place in arena storage, as the one a builder makes is', async () => {
+		using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
+		const live = (): number => engine.diagnostics.arenaMemory().live;
+		const given = commentOf(engine.parse('fn a() {}\n/// doc\nfn f() {}\n').statements()[1]);
+		const count = (comment: () => unknown): number => {
+			const before = live();
+			placed(engine, comment());
+			return live() - before;
+		};
+		expect(count(() => given)).toBe(count(() => engine.build.lineComment.docOuter(' doc')));
+		const [one, two] = [placed(engine, given), placed(engine, given)].map(commentOf);
+		expect([one.$equals(one), one.$equals(two), given.$equals(one)]).toEqual([true, false, false]);
+	});
+
+	it('keeps none of the source it was read from in arena storage', async () => {
+		using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
+		const bytes = (): number => engine.diagnostics.arenaMemory().chunks;
+		const root = engine.parse(`/* ${'x'.repeat(2 ** 20)} */\nfn a() {}\n/// doc\nfn f() {}\n`);
+		const host = placed(engine, commentOf(root.statements()[1]));
+		const held = bytes();
+		engine.release(root);
+		expect([String(host), held > 2 ** 20, bytes() < 2 ** 16]).toEqual(['/// doc\ny;', true, true]);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spaces and own comment are in none of its slots, in %s storage', (nodeStorage) => {
+	const directives = '#pragma  warning disable 414,3021 // why\n#line (1, 1) - (1, 3) 1 "a.cs"\n#region  a';
+	const file = (inside: string): string => `class A {\n  void M() {\n${inside}\n  }\n}\n`;
+	const bodyOf = (root: any): any => root.topLevelItems()[0].declarationListBody().body()[0].body();
+	const read = (node: any): unknown => node.$trivia.inner().filter((entry: unknown) => typeof entry === 'object').map((entry: any) => [entry.$type, String(entry), String(entry.content())]);
+
+	it('reads and prints as it did through an edit, an edit of that and on another node, after its read is released', async () => {
+		using engine: any = await csharp.createEngine({ nodeStorage });
+		const root = engine.parse(file(directives));
+		const body = bodyOf(root);
+		const was = read(body);
+		const edited = body.$with.statements();
+		const other = bodyOf(engine.parse(file('')));
+		other.$trivia.inner(...body.$trivia.inner());
+		const made = [edited, edited.$with.statements(), other];
+		engine.release(root);
+		const printed = `{\n${directives}\n}`;
+		expect([made.map(String), made.map(read)]).toEqual([[printed, printed, printed], [was, was, was]]);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('the blank start and the last line break of a document of comments alone in %s storage', (nodeStorage) => {
+	const edit = (root: any): any => root.$with.statements();
+	const documents = ['//! doc', '//! doc\n', '\n//! doc\n', '\n\n/* c */', ' /* c */ ', '//! a\n\n//! b\n'];
+
+	it.each(documents)('stay as the source has them through an edit, and an edit of that: %j', async (source) => {
+		using engine: any = await rust.createEngine({ nodeStorage });
+		const edited = edit(engine.parse(source));
+		expect([String(edited), String(edit(edited))]).toEqual([source, source]);
+	});
+
+	const source = '\n/* a */\n/* b */\n/* c */';
+	const picks: readonly (readonly [string, (own: readonly unknown[], engine: any) => readonly unknown[], string])[] = [
+		['all of them', (own) => own, source],
+		['all but the first', (own) => own.slice(1), '/* b */\n/* c */'],
+		['all but the last', (own) => own.slice(0, -1), '\n/* a */\n/* b */\n'],
+		['a new one too', (own, { build }) => [...own, build.blockComment(' d ')], '/* a */\n/* b */\n/* c */\n/* d */\n']
+	];
+
+	it.each(picks)('stay at an end whose comment is given back, unless a new one is given: %s', async (_, pick, printed) => {
+		using engine: any = await rust.createEngine({ nodeStorage });
+		const read = (): any => engine.parse(source);
+		const given = (document: any): any => document.$trivia.inner(...pick(document.$trivia.inner(), engine));
+		expect([given(read()), edit(given(read())), given(edit(read())), edit(given(edit(read())))].map(String)).toEqual([printed, printed, printed, printed]);
+	});
+
+	const inDraft = nodeStorage === 'arena' ? it.fails : it;
+	inDraft('stay at an end whose comment a draft gives back', async () => {
+		using engine: any = await rust.createEngine({ nodeStorage });
+		const given = picks.map(([, pick]) => withDraft(engine.parse(source), (draft: any) => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) })));
+		expect(given.map(String)).toEqual(picks.map(([, , printed]) => printed));
+	});
+
+	const elsewhere = nodeStorage === 'object' ? it.fails : it;
+	elsewhere("are the document's own, so a comment of it placed in another brings none", async () => {
+		using engine: any = await rust.createEngine({ nodeStorage });
+		const made = engine.build.sourceFile({ statements: [] });
+		made.$trivia.inner(...engine.parse('\n\n/* a */').$trivia.inner());
+		expect(String(made)).toBe('/* a */\n');
+	});
+});
+
 describe('the records an edit writes in arena storage', () => {
 	const leftBy = (engine: any, edit: () => object): number => {
 		const live = (): number => engine.diagnostics.arenaMemory().live;

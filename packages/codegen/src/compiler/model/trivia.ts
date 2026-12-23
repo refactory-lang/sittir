@@ -47,6 +47,16 @@ export function triviaKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	return kinds;
 }
 
+export function triviaWithoutFullForm(nodeMap: NodeMap): number[] {
+	return [...triviaKinds(nodeMap)]
+		.flatMap((kind) => {
+			const node = nodeMap.nodes.get(kind);
+			const nodeStorage = storageNodeOf(node);
+			return node?.kindId !== undefined && nodeStorage instanceof AbstractAssembledCompound && nodeStorage.fullForm === undefined ? [node.kindId] : [];
+		})
+		.sort((a, b) => a - b);
+}
+
 export function depthTriviaKinds(nodeMap: NodeMap): string[] {
 	if (whitespaceTriviaKinds(nodeMap).length === 0) return [];
 	const { indent, dedent } = depthMembersOf(nodeMap);

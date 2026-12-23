@@ -941,6 +941,11 @@ macro_rules! napi_engine {
             /// (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_FLANKS: u32 = $crate::arena::side::field::FLANKS;
+            /// The bits each of a root's two flanks takes in that field's
+            /// word, the one before its first item below the one after its
+            /// last (`layout_kinds::Flanks::word`).
+            #[::napi_derive::napi]
+            pub const SIDE_FLANK_BITS: u32 = $crate::layout_kinds::Flanks::BITS;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_SLOTS: u32 = $crate::arena::side::field::SLOTS;
             #[::napi_derive::napi]

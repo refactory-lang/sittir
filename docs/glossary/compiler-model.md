@@ -4336,6 +4336,10 @@ The single predicate for which kinds can be trivia entries: the kinds the gramma
 
 The depth members (`depthTriviaKinds`) are trivia kinds too: a layout run read from a parsed tree carries its excess indentation as indent and dedent entries.
 
+### `packages/codegen/src/compiler/model/trivia.ts::triviaWithoutFullForm`
+
+The kind ids of the trivia kinds with slots that have no full form (`fullForm`), so whose slots do not hold all of their text. A comment is one token, its content between the fixed texts it opens and closes with, so its parts spell it. C#'s preprocessor directives are several tokens, and the blanks between those and a comment behind them are in no slot. Emitted as `noFullForm` of the record builders' `builtViews`, and left out of a grammar that has none: the arena holds a parsed one where it copies any other entry of a side (`Arena::writeSide`).
+
 ### `packages/codegen/src/compiler/model/trivia.ts::namedExtras`
 
 Whether the grammar has trivia that isn't whitespace: an extra with a kind of its own (`ruleListParts` of `extras` names one), such as a comment or python's line continuation. Regex, whose only extra is a line-break pattern, has none. Emitted as `SurfaceKinds::named_extras`; the work that exists only for a placed entry (placing extras at parse, finding a list's edge item) runs only for a grammar where it is true, or a tree that holds an `ERROR`. It errs only toward true: a named extra the parser never produces costs the gated work and changes no answer.

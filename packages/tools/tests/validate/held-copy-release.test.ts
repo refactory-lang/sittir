@@ -16,7 +16,7 @@ afterAll(disposeNativeEngines);
 
 const accessorOf = await loadSlotAccessorOf('python');
 
-type Node = { readonly $type: number; statements(): Node; [Symbol.dispose](): void };
+type Node = { readonly $type: number; readonly $trivia: { leading(): Node[] }; statements(): Node; [Symbol.dispose](): void };
 type Engine = {
 	parse(source: string, options?: object): { statements(): Node[] } & { [Symbol.dispose]?(): void };
 	build: { module(input: object): Node; simpleStatements(input: object): Node; expressionStatement(input: unknown): Node; identifier(text: string): Node };
@@ -89,18 +89,20 @@ describe.each(['object', 'arena'] as const)('a held copy of a read node, built i
 });
 
 describe('a side of a built record naming a read record by its coordinate', () => {
-	it('holds the read record, so releasing the built record leaves it held', async () => {
+	it('copies the comment there, so releasing the built record leaves the read one held', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
-		const elements = engine.parse(SOURCE, { depth: Infinity }).statements()[0]!.statements();
-		const read = arenaRefOf(elements)!.at!;
+		const statement = engine.parse(`# c\n${SOURCE}`, { depth: Infinity }).statements()[0]!;
+		const comment = statement.$trivia.leading()[0]!;
+		const read = arenaRefOf(comment)!.at!;
 		const sided = () => {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: { writeSide(at: number, side: string, entries: readonly object[], read: undefined): void }; at: number };
-			arena.writeSide(at, 'leading', [{ $node: read, $type: elements.$type, $span: { start: 0, end: 11 } }], undefined);
+			arena.writeSide(at, 'leading', [{ $node: read, $type: comment.$type, $span: { start: 0, end: 3 } }], undefined);
 			return built;
 		};
-		expect(() => releaseRounds(engine, [sided, sided, () => engine.build.simpleStatements({ statements: elements })])).not.toThrow();
+		const texts = releaseRounds(engine, [sided, sided, () => engine.build.module({ statements: [statement] })]);
+		expect(texts).toEqual(['# c\na', '# c\na', `# c\n${SOURCE}`]);
 	});
 
 	it('leaves every count as it was when it refuses a released record after taking others', async () => {

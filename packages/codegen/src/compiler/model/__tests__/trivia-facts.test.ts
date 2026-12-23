@@ -4,7 +4,7 @@ import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
-import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
+import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, triviaWithoutFullForm, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
 import { assertWhitespaceAdmitted } from '../../assemble.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import type { NodeMap } from '../../types.ts';
@@ -25,7 +25,7 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	return nodeMap;
 }
 
-beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapOf)), 120_000);
+beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm', 'csharp'].map(nodeMapOf)), 120_000);
 
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
@@ -90,6 +90,15 @@ describe('trivia model facts', () => {
 			'comment_line',
 			'html_comment'
 		]);
+	});
+
+	it('names the extras whose slots do not hold all of their text: the directives of C#, and no comment', async () => {
+		const named = async (grammar: string): Promise<(string | undefined)[]> => {
+			const { nodes } = await nodeMapOf(grammar);
+			return triviaWithoutFullForm(await nodeMapOf(grammar)).map((id) => [...nodes.values()].find((node) => node.kindId === id)?.kind);
+		};
+		expect(await named('csharp')).toEqual(['region', 'endregion', 'line', 'pragma', 'nullable', 'error', 'warning', 'define', 'undef'].map((name) => `preproc_${name}`));
+		expect(await Promise.all(['rust', 'python', 'typescript', 'scm'].map(named))).toEqual([[], [], [], []]);
 	});
 
 	it('keeps the extras as the rule list the grammar declares', async () => {

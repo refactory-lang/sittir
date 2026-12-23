@@ -684,6 +684,19 @@ fn a_snapshot_root_with_no_items_resolves_its_flanks_around_its_inner_trivia() {
 }
 
 #[test]
+fn an_edited_root_resolves_its_stamped_flanks_around_the_inner_entries_its_edit_copied() {
+    let opts = ResolvedOptions::default();
+    let sources = Sources(HashMap::new());
+    let none: Vec<SlotValue<Spanned>> = Vec::new();
+    let edges = |inner: EdgeItem<'static>| {
+        let (first, last) = (outermost(none.first_item(&()), Some(inner.clone()), Side::Before), outermost(none.last_item(&()), Some(inner), Side::After));
+        root_flanks(first, last, flanks_of(LayoutKinds::NEWLINE, LayoutKinds::TIGHT), ADMITTED, ADMITTED, &FLANKS, &ctx(&opts, &sources))
+    };
+    assert_eq!(edges(EdgeItem::Stamped), Edges { before: Some(wire(3)), after: Some(wire(1)) });
+    assert_eq!(edges(EdgeItem::Rebuilt), Edges { before: None, after: None }, "an entry that was rebuilt takes no edge from the stamp");
+}
+
+#[test]
 fn the_outermost_end_of_a_root_is_its_inner_trivia_when_that_lies_beyond_its_end_item() {
     let item = spanned(at(2, 0, 2, 6), Bare, Bare);
     let inner = Some(EdgeItem::Snapshot(SnapshotEdge { span: at(1, 0, 3, 4), leading: Bare, trailing: Bare }));

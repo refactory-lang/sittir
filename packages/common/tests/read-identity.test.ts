@@ -6,6 +6,7 @@ import rust from '../../rust/src/index.ts';
 type ReadArena = {
 	readOf(at: number): number;
 	sourceOf(at: number): number;
+	parsed(at: number): boolean;
 	readSide(key: number, side: 'leading' | 'trailing' | 'inner'): readonly unknown[] | undefined;
 };
 
@@ -47,17 +48,17 @@ describe("a read's identity is its own side record, apart from its source entry"
 		expect(other.$render().toString()).toBe('fn f() {} @@ // other\nfn g() {}');
 	});
 
-	it("places a record of its own read as its parse placed it, and a record of another read of the same text as that record", async () => {
+	it("reads back a comment its parse left on a side as that read's node, and one of another read of the same text as a record of the side's own", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const one = rs.parse(SOURCE);
 		const other = rs.parse(SOURCE);
 		const arena = arenaOf(one);
 		const [own] = letOf(one).$trivia.trailing();
 		const [foreign] = letOf(other).$trivia.trailing();
-		letOf(one).$trivia.leading(own, foreign);
-		const [placed, kept] = arena.readSide(recordOf(letOf(one))!, 'leading')!;
-		expect(placed).toMatchObject({ $node: recordOf(own) });
-		expect(kept).toMatchObject({ $record: recordOf(foreign) });
-		expect(kept).not.toHaveProperty('$node');
+		letOf(one).$trivia.trailing(own, foreign);
+		const [left, placed] = arena.readSide(recordOf(letOf(one))!, 'trailing') as [object, { readonly $record: number }];
+		expect(left).toMatchObject({ $node: recordOf(own) });
+		expect(placed).not.toHaveProperty('$node');
+		expect([placed.$record === recordOf(foreign), arena.parsed(placed.$record)]).toEqual([false, false]);
 	});
 });

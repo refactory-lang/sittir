@@ -1372,8 +1372,8 @@ impl<'a> Hydration<'a> {
                 run.leave_named_out(self.tree.shape(kind), held_by_error);
                 run.number();
                 Self::end_apart(run, &mut self.starts, &mut self.apart, &mut *self.tree)?;
+                let from = self.placed.len();
                 let edges = if self.places {
-                    let from = self.placed.len();
                     run.placed(self.kinds, self.text, &mut self.placed);
                     if let Some(starts) = &mut self.starts {
                         starts.extend(self.placed[from..].iter().map(|placed| placed.within));
@@ -1387,9 +1387,12 @@ impl<'a> Hydration<'a> {
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
-                if parent.is_none() && self.read.is_some() {
+                let flanks = if parent.is_none() && self.read.is_some() {
                     self.tree.keep_starts(self.starts.take().map(sorted));
-                }
+                    inner_flanks(&self.placed[from..], draft.at, self.text)
+                } else {
+                    crate::layout_kinds::Flanks::default()
+                };
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {
                         if !run.writes(at) {
@@ -1399,7 +1402,7 @@ impl<'a> Hydration<'a> {
                 }
                 let entries = run.written_run();
                 let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error, self.named_kind));
-                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
+                let record = SideRecord { at, parent, held_by_error, node, flanks, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 at?
@@ -1414,6 +1417,20 @@ impl<'a> Hydration<'a> {
         }
         Ok(Hydrated::Record { kind, at: draft.at })
     }
+}
+
+/// The flanks of the root whose record is at `at`: the gap kind before the
+/// first inner entry of `placed`, those its walk placed in document order,
+/// and after the last, on each side where nothing but whitespace lies
+/// between it and the end of `text`. A root with no inner entry has none: its
+/// edges are read beside its items. An edit copies the entries out of the
+/// source and the stamp with them (`EdgeItem::Stamped`).
+fn inner_flanks(placed: &[Placed], at: Address, text: &[u8]) -> crate::layout_kinds::Flanks {
+    let mut inner = placed.iter().filter(|placed| placed.side == crate::trivia_table::TriviaSide::Inner && placed.site == super::NodeSite::Record(at)).map(|placed| placed.span);
+    let Some(first) = inner.next() else { return crate::layout_kinds::Flanks::default() };
+    let last = inner.next_back().unwrap_or(first);
+    let kind = |gap: Option<&[u8]>| gap.and_then(crate::classify::whitespace_kind).unwrap_or(crate::layout_kinds::LayoutKinds::NONE);
+    crate::layout_kinds::Flanks { before: kind(text.get(..first.start as usize)), after: kind(text.get(last.end as usize..)) }
 }
 
 /// `starts` in order, each once.

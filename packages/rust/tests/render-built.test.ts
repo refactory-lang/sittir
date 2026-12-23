@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { addressOf, cellFormatOf, nativeEngineOf } from '@sittir/common/engine';
-import { snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
+import { recordOf, snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
 import { sideEntryOf } from '../../common/src/built-arena.ts';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { coordinateIndex, coordinateOf, keyName, sitedLeaf } from '../../common/src/node-data.ts';
@@ -230,10 +230,11 @@ describe('a built arena rendered natively', () => {
 			expect(await rendered(recordEngine)).toEqual(objects);
 		});
 
-		it("reads back as its builder's node", async () => {
+		it("reads back as its builder's node where it was put first, and as a copy of it where it was put next", async () => {
 			const { statement, built, comment } = await holders(recordEngine);
 			expectGiven(statement.$trivia.trailing()[0]!, comment);
-			expectGiven(built.$trivia.trailing()[0]!, comment);
+			const copied = built.$trivia.trailing()[0] as typeof comment;
+			expect([copied.$type, String(copied), recordOf(copied) === recordOf(comment)]).toEqual([comment.$type, String(comment), false]);
 		});
 
 		it("refuses by name another engine's record, in a parsed and a built holder", async () => {

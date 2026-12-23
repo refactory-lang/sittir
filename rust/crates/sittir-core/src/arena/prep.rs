@@ -451,12 +451,17 @@ impl<'r, T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'stat
         crate::layout::snapshot_edge(self.span(prep), self.prepared(prep))
     }
 
+    /// An edited root's inner entries are copies and lie in no source: while
+    /// its side record stamps a gap beside them, the stamp answers for them.
     fn inner_item(&self, prep: &RecordPrep<'r, T>) -> Option<EdgeItem<'_>> {
-        crate::layout::inner_item(self.prepared(prep))
+        let item = crate::layout::inner_item(self.prepared(prep))?;
+        let stamped = item == EdgeItem::Rebuilt && self.span(prep).is_none() && !self.flanks(prep).is_none();
+        Some(if stamped { EdgeItem::Stamped } else { item })
     }
 
+    /// A parsed root reads its edges from its source, not from its stamp.
     fn flanks(&self, prep: &RecordPrep<'r, T>) -> crate::layout_kinds::Flanks {
-        if self.enveloped() {
+        if self.enveloped() || !matches!(self.at(prep), Ok(None)) {
             return crate::layout_kinds::Flanks::default();
         }
         self.key.side(prep).map_or_else(|_| crate::layout_kinds::Flanks::default(), |side| side.flanks)

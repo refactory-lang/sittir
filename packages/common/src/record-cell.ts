@@ -68,6 +68,7 @@ export interface RecordCodecConstants {
 	readonly SIDE_REPLACED_SLOT: number;
 	readonly SIDE_REPLACED_SITE_SHIFT: number;
 	readonly SIDE_FIELD_FLANKS: number;
+	readonly SIDE_FLANK_BITS: number;
 	readonly SIDE_FIELD_SLOTS: number;
 	readonly SIDE_WORDS_SLOT_ENTRY: number;
 	readonly SIDE_FIELD_PARENT: number;
@@ -182,6 +183,7 @@ export interface CellFormat {
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
+	readonly sideFlanks: { readonly bit: number; readonly kindBits: number };
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
 	readonly sideRun: SideRunFormat;
@@ -279,6 +281,7 @@ const CODEC_KEYS = [
 	'SIDE_REPLACED_SLOT',
 	'SIDE_REPLACED_SITE_SHIFT',
 	'SIDE_FIELD_FLANKS',
+	'SIDE_FLANK_BITS',
 	'SIDE_FIELD_SLOTS',
 	'SIDE_WORDS_SLOT_ENTRY',
 	'SIDE_FIELD_PARENT',
@@ -350,6 +353,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
+		sideFlanks: { bit: codec.SIDE_FIELD_FLANKS, kindBits: codec.SIDE_FLANK_BITS },
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
 		sideRun: {
@@ -635,6 +639,7 @@ export interface BuiltSide {
 	readonly sides: readonly number[] | undefined;
 	readonly delimiter: number | undefined;
 	readonly separator: number | undefined;
+	readonly flanks: number | undefined;
 	readonly slots: readonly number[] | undefined;
 }
 
@@ -649,6 +654,7 @@ export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: Ce
 	let sides: readonly number[] | undefined;
 	let delimiter: number | undefined;
 	let separator: number | undefined;
+	let flanks: number | undefined;
 	let next = at + 1;
 	for (const field of fixed) {
 		if ((mask & field.bit) === 0) continue;
@@ -656,12 +662,13 @@ export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: Ce
 		if (field.bit === format.sideSides.bit) sides = wordsFrom(words, next, length);
 		else if (field.bit === format.sideDelimiter) delimiter = words[next];
 		else if (field.bit === format.sideSeparatorKind) separator = words[next];
+		else if (field.bit === format.sideFlanks.bit) flanks = words[next];
 		next += length;
 	}
-	return { sides, delimiter, separator, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+	return { sides, delimiter, separator, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
 }
 
-export function builtSideWords({ sides, delimiter, separator, slots }: BuiltSide, format: CellFormat): number[] {
+export function builtSideWords({ sides, delimiter, separator, flanks, slots }: BuiltSide, format: CellFormat): number[] {
 	const words = [0];
 	const put = (bit: number, field: readonly number[]): void => {
 		words[0] = (words[0]! | bit) >>> 0;
@@ -670,6 +677,7 @@ export function builtSideWords({ sides, delimiter, separator, slots }: BuiltSide
 	if (sides !== undefined) put(format.sideSides.bit, sides);
 	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);
 	if (separator !== undefined) put(format.sideSeparatorKind, [separator]);
+	if (flanks !== undefined) put(format.sideFlanks.bit, [flanks]);
 	if (slots !== undefined) put(format.sideRun.slots.bit, slots);
 	return words;
 }

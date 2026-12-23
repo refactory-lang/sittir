@@ -32620,6 +32620,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		610: [[2, false, '_arguments']]
 	} as const),
+	noFullForm: Object.freeze([506, 507, 508, 509, 510, 511, 512, 513, 514]),
 	leaves: Object.freeze({
 		1: leafIdentifier,
 		165: leafCharacterLiteralContent,

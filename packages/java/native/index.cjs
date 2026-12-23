@@ -788,6 +788,7 @@ module.exports.SIDE_FIELD_SLOTS = nativeBinding.SIDE_FIELD_SLOTS
 module.exports.SIDE_FIELD_SOURCE = nativeBinding.SIDE_FIELD_SOURCE
 module.exports.SIDE_FIELD_SPAN = nativeBinding.SIDE_FIELD_SPAN
 module.exports.SIDE_FIELD_TRAILING = nativeBinding.SIDE_FIELD_TRAILING
+module.exports.SIDE_FLANK_BITS = nativeBinding.SIDE_FLANK_BITS
 module.exports.SIDE_INNER = nativeBinding.SIDE_INNER
 module.exports.SIDE_LEADING = nativeBinding.SIDE_LEADING
 module.exports.SIDE_REPLACED_SIDE_BITS = nativeBinding.SIDE_REPLACED_SIDE_BITS

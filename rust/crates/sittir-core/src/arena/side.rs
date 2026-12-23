@@ -842,7 +842,7 @@ pub struct SideRecord {
     pub delimiter: Option<Delimiter>,
     /// A list's chosen separator setting, a builder's preference.
     pub separator_kind: Option<KindId>,
-    /// A snapshot root's stamped flanks (`NodeLayout::flanks`).
+    /// A root's stamped flanks (`layout_kinds::Flanks`).
     pub flanks: crate::layout_kinds::Flanks,
     pub slots: Vec<SideSlot>,
     /// A parsed node's parent's record; none for a source's root.
