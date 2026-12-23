@@ -1180,13 +1180,8 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 		expect(text).toContain('default');
 		expect(engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()).toBe(text);
 	});
-	const slots: readonly (readonly [string, string, string])[] = [
-		['let a: A.b;\n', 'A', "NestedTypeIdentifier.qualifier: 'default' is a reserved word"],
-		['let a: A.b;\n', 'b', "NestedTypeIdentifier.name: 'default' is a reserved word"]
-	];
-
-	it.each(slots.flatMap(([source, name, message]) => forms.map(([form, stated]) => [source, name, form, message, stated] as const)))('is refused where %s states %s as %s, in both builds', async (source, name, _form, message, stated) => {
-		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+	const strictEngine = async () => createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+	const reservedAt = async (engine: Awaited<ReturnType<typeof strictEngine>>, name: string, stated: (word: string) => unknown) => {
 		const runtime = await portableRuntime(engine);
 		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
 		const reserve = (value: unknown): unknown =>
@@ -1195,9 +1190,20 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 				: isStructure(value)
 					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? stated('default') : reserve(member)]))
 					: value;
-		const changed = reserve(runtime.read(engine.parse(source))) as PortableStructure;
-		expect(() => runtime.build(changed)).toThrow(message);
-		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow(message);
+		const changed = reserve(runtime.read(engine.parse('let a: A.b;\n'))) as PortableStructure;
+		return [() => engine.render(runtime.build(changed) as never).toString(), () => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()];
+	};
+
+	it.each(forms)('is refused as the qualifier of a type, stated as %s, in both builds', async (_form, stated) => {
+		using engine = await strictEngine();
+		for (const build of await reservedAt(engine, 'A', stated)) expect(build).toThrow("NestedTypeIdentifier.qualifier: 'default' is a reserved word");
+	});
+
+	it.each(forms)('builds as the name after the dot of a type, stated as %s, in both builds', async (_form, stated) => {
+		const text = 'let a: A.default;\n';
+		using engine = await strictEngine();
+		for (const build of await reservedAt(engine, 'b', stated)) expect(build()).toBe(text);
+		expect(engine.parse(text, { errors: 'throw' }).$render()).toBe(text);
 	});
 });
 

@@ -49506,7 +49506,7 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'type.expression.binary.logical.and': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 451,
@@ -49583,119 +49583,12 @@ export const build: PortableBuildTable = {
 							absent: [],
 							required: ['types']
 						}
-					],
-					holders: [
-						[302, 'type'],
-						[303, 'type'],
-						[304, 'type'],
-						[308, 'types'],
-						[321, 'value'],
-						[327, 'type'],
-						[333, 'type'],
-						[334, 'type'],
-						[336, 'type'],
-						[338, 'type'],
-						[340, 'bounds'],
-						[341, 'checkType'],
-						[341, 'extendsType'],
-						[341, 'consequence'],
-						[341, 'alternative'],
-						[343, 'type'],
-						[350, 'indexType'],
-						[353, 'type'],
-						[361, 'type'],
-						[362, 'type'],
-						[364, 'indexType'],
-						[370, 'returnType'],
-						[378, 'items'],
-						[380, 'items'],
-						[393, 'bounds'],
-						[397, 'nameType'],
-						[449, 'types'],
-						[450, 'types']
-					]
-				},
-				{
-					kind: 452,
-					builder: 'andTypeExpression',
-					slots: [
-						{
-							name: 'types',
-							steps: [
-								{
-									key: 'types'
-								}
-							],
-							multiple: true,
-							minimum: 1,
-							list: true,
-							seats: [
-								{
-									at: [452, 'types'],
-									kinds: [
-										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 342, 348, 349, 350, 353, 354,
-										356, 365, 366, 367, 392, 397, 532
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 114,
-									tokens: {
-										any: 58,
-										boolean: 60,
-										const: 12,
-										never: 125,
-										number: 59,
-										object: 63,
-										string: 61,
-										symbol: 62,
-										this: 532,
-										'unique symbol': 123,
-										unknown: 124,
-										void: 39
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									},
-									many: true
-								},
-								{
-									at: [351, 'content'],
-									kinds: [
-										112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403,
-										425, 426
-									],
-									within: [
-										{
-											builder: 'literalType',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number',
-								float: 'literal.number',
-								bigint: 'literal.number',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['types']
-						}
 					]
 				}
 			]
 		},
 		'type.expression.binary.logical.or': {
-			root: false,
+			root: true,
 			arms: [
 				{
 					kind: 449,
@@ -49721,111 +49614,6 @@ export const build: PortableBuildTable = {
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 111,
-									tokens: {
-										any: 58,
-										boolean: 60,
-										const: 12,
-										never: 125,
-										number: 59,
-										object: 63,
-										string: 61,
-										symbol: 62,
-										this: 532,
-										'unique symbol': 123,
-										unknown: 124,
-										void: 39
-									},
-									pattern: {
-										source:
-											'^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`"\'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$',
-										flags: 'u'
-									},
-									many: true
-								},
-								{
-									at: [351, 'content'],
-									kinds: [
-										112, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 271, 275, 279, 280, 281, 402, 403,
-										425, 426
-									],
-									within: [
-										{
-											builder: 'literalType',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number',
-								float: 'literal.number',
-								bigint: 'literal.number',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					modifiers: {},
-					when: [
-						{
-							absent: [],
-							required: ['types']
-						}
-					],
-					holders: [
-						[302, 'type'],
-						[303, 'type'],
-						[304, 'type'],
-						[308, 'types'],
-						[321, 'value'],
-						[327, 'type'],
-						[333, 'type'],
-						[334, 'type'],
-						[336, 'type'],
-						[338, 'type'],
-						[340, 'bounds'],
-						[341, 'checkType'],
-						[341, 'extendsType'],
-						[341, 'consequence'],
-						[341, 'alternative'],
-						[343, 'type'],
-						[350, 'indexType'],
-						[353, 'type'],
-						[361, 'type'],
-						[362, 'type'],
-						[364, 'indexType'],
-						[370, 'returnType'],
-						[378, 'items'],
-						[380, 'items'],
-						[393, 'bounds'],
-						[397, 'nameType']
-					]
-				},
-				{
-					kind: 450,
-					builder: 'orTypeExpression',
-					slots: [
-						{
-							name: 'types',
-							steps: [
-								{
-									key: 'types'
-								}
-							],
-							multiple: true,
-							minimum: 1,
-							list: true,
-							seats: [
-								{
-									at: [450, 'types'],
-									kinds: [
-										1, 12, 39, 58, 59, 60, 61, 62, 63, 123, 124, 125, 315, 337, 339, 340, 342, 348, 349, 350, 353, 354,
-										356, 365, 366, 367, 369, 392, 397, 451, 532
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 112,
 									tokens: {
 										any: 58,
 										boolean: 60,

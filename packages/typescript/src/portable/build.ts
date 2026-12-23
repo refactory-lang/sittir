@@ -962,10 +962,10 @@ type type_declaration_type_parameter$Slots = {
 type type_declaration_type_parameter$393$Slots = {
 	readonly bounds: type_declaration_type_parameter$393_bounds$Item;
 };
-type type_expression_binary_logical_and$451$Slots = {
+type type_expression_binary_logical_and$Slots = {
 	readonly types: type_expression_binary_logical_and$451_types$Item;
 };
-type type_expression_binary_logical_or$449$Slots = {
+type type_expression_binary_logical_or$Slots = {
 	readonly types: type_expression_binary_logical_or$449_types$Item;
 };
 type type_expression_call_import$Slots = {
@@ -2878,22 +2878,16 @@ type attribute$283_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -6617,22 +6611,16 @@ type clause_implements$308_types$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -15017,22 +15005,16 @@ type declaration_member_signature_construct$363_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -15476,22 +15458,16 @@ type declaration_member_signature_index$364_indexType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -15938,22 +15914,16 @@ type declaration_member_signature_index$364_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -22122,22 +22092,16 @@ type declaration_parameter$324_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -23497,22 +23461,16 @@ type declaration_parameter$325_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -24869,22 +24827,16 @@ type declaration_parameter_private$324_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -26246,22 +26198,16 @@ type declaration_parameter_private$325_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -27620,22 +27566,16 @@ type declaration_parameter_protected$324_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -28999,22 +28939,16 @@ type declaration_parameter_protected$325_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -30371,22 +30305,16 @@ type declaration_parameter_public$324_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -31748,22 +31676,16 @@ type declaration_parameter_public$325_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -33029,22 +32951,16 @@ type declaration_parameter_receiver$496_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -33510,22 +33426,16 @@ type declaration_type_parameter$360_bounds$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -33950,22 +33860,16 @@ type declaration_type_parameter$360_default$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -34456,22 +34360,16 @@ type declaration_type_type_alias$321_value$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -34983,22 +34881,16 @@ type declaration_variable$439_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -36276,22 +36168,16 @@ type declaration_variable$440_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -36995,22 +36881,16 @@ type declaration_variable_pattern$439_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -40264,22 +40144,16 @@ type element_template_substitution$338_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -40731,22 +40605,16 @@ type element_tuple_member$331_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -41195,22 +41063,16 @@ type element_tuple_member_optional$332_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -100767,22 +100629,16 @@ type expression_call$422_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -103152,22 +103008,16 @@ type expression_call$424_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -104699,22 +104549,16 @@ type expression_call_construct$255_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -105410,22 +105254,16 @@ type expression_call_construct_bare$255_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -106980,22 +106818,16 @@ type expression_cast_assertion$303_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -108246,22 +108078,16 @@ type expression_cast_assertion_angle_bracket$302_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -110338,22 +110164,16 @@ type expression_cast_satisfies$304_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -115059,22 +114879,16 @@ type expression_instantiation$305_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -115564,22 +115378,16 @@ type expression_instantiation$347_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -117662,22 +117470,16 @@ type expression_parenthesized$417_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -155923,22 +155725,16 @@ type type_declaration_type_parameter$340_bounds$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -156383,22 +156179,16 @@ type type_declaration_type_parameter$393_bounds$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -156934,7 +156724,7 @@ type type_expression_binary_logical_and$451_types$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const type_expression_binary_logical_and$451_types = (value: type_expression_binary_logical_and$451$Slots['types']) => {
+const type_expression_binary_logical_and$451_types = (value: type_expression_binary_logical_and$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -157233,13 +157023,10 @@ type type_expression_binary_logical_or$449_types$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -157333,7 +157120,7 @@ type type_expression_binary_logical_or$449_types$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const type_expression_binary_logical_or$449_types = (value: type_expression_binary_logical_or$449$Slots['types']) => {
+const type_expression_binary_logical_or$449_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'any':
@@ -157704,22 +157491,16 @@ type type_expression_call_import$392_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -158771,22 +158552,16 @@ type type_expression_collection_tuple$366_elements$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -159221,22 +158996,16 @@ type type_expression_conditional$341_alternative$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -159653,22 +159422,16 @@ type type_expression_conditional$341_checkType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -160085,22 +159848,16 @@ type type_expression_conditional$341_consequence$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -160517,22 +160274,16 @@ type type_expression_conditional$341_extendsType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -160984,22 +160735,16 @@ type type_expression_instantiation$342_typeArguments$item$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -161418,22 +161163,16 @@ type type_expression_parenthesized$353_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -161850,22 +161589,16 @@ type type_expression_subscript$350_indexType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -163493,22 +163226,16 @@ type type_mapped$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -163925,22 +163652,16 @@ type type_mapped$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -164377,22 +164098,16 @@ type type_mapped_mutable$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -164809,22 +164524,16 @@ type type_mapped_mutable$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -165261,22 +164970,16 @@ type type_mapped_mutable_optional$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -165693,22 +165396,16 @@ type type_mapped_mutable_optional$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -166145,22 +165842,16 @@ type type_mapped_mutable_required$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -166577,22 +166268,16 @@ type type_mapped_mutable_required$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -167029,22 +166714,16 @@ type type_mapped_optional$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -167461,22 +167140,16 @@ type type_mapped_optional$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -167913,22 +167586,16 @@ type type_mapped_readonly$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -168345,22 +168012,16 @@ type type_mapped_readonly$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -168797,22 +168458,16 @@ type type_mapped_readonly_optional$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -169229,22 +168884,16 @@ type type_mapped_readonly_optional$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -169683,22 +169332,16 @@ type type_mapped_readonly_required$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -170115,22 +169758,16 @@ type type_mapped_readonly_required$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -170569,22 +170206,16 @@ type type_mapped_required$397_nameType$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -171001,22 +170632,16 @@ type type_mapped_required$397_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -171453,22 +171078,16 @@ type type_optional$333_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -171943,22 +171562,16 @@ type type_predicate$328_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -172491,22 +172104,16 @@ type type_predicate$343_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -172923,22 +172530,16 @@ type type_rest$334_type$Item =
 			type_declaration_type_parameter$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
-			type_expression_binary_logical_and$451$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.and'>, type_expression_binary_logical_and$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-			type_expression_binary_logical_and$451$Slots
+			type_expression_binary_logical_and$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.and']
-	| ArmInput<
-			BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
-			type_expression_binary_logical_or$449$Slots
-	  >
+	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.binary.logical.or'>, type_expression_binary_logical_or$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-			type_expression_binary_logical_or$449$Slots
+			type_expression_binary_logical_or$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.binary.logical.or']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
@@ -176301,7 +175902,7 @@ const type_declaration_type_parameter$393 = (
 const type_expression_binary_logical_and$451 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.binary.logical.and', 'and'>,
-		type_expression_binary_logical_and$451$Slots
+		type_expression_binary_logical_and$Slots
 	>
 ): Built$AndTypeExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['types']);
@@ -176317,7 +175918,7 @@ const type_expression_binary_logical_and$451 = (
 const type_expression_binary_logical_or$449 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'type.expression.binary.logical.or', 'or'>,
-		type_expression_binary_logical_or$449$Slots
+		type_expression_binary_logical_or$Slots
 	>
 ): Built$OrTypeExpression.Bound => {
 	const unroutedSlot = unroutedIn(input, ['types']);
@@ -177681,6 +177282,22 @@ const type_declaration_type_parameter = (
 ) => {
 	return type_declaration_type_parameter$340(input);
 };
+const type_expression_binary_logical_and = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.expression.binary.logical.and'>,
+		type_expression_binary_logical_and$Slots
+	>
+) => {
+	return type_expression_binary_logical_and$451(input);
+};
+const type_expression_binary_logical_or = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'type.expression.binary.logical.or'>,
+		type_expression_binary_logical_or$Slots
+	>
+) => {
+	return type_expression_binary_logical_or$449(input);
+};
 const type_expression_call_import = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 ) => {
@@ -178036,6 +177653,7 @@ export const portableBuild = {
 	type: {
 		declaration: { type_parameter: type_declaration_type_parameter },
 		expression: {
+			binary: { logical: { and: type_expression_binary_logical_and, or: type_expression_binary_logical_or } },
 			call: { import: type_expression_call_import },
 			collection: {
 				list: type_expression_collection_list,

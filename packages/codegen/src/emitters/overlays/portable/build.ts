@@ -1792,7 +1792,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	];
 	const foldOf = (arm: Arm): string | undefined => nodeOf(arm.kind)?.foldedInto?.kind;
 	const oneFoldAlike = (group: readonly Arm[]): boolean => group.every((arm) => foldOf(arm) !== undefined && foldOf(arm) === foldOf(group[0]!) && builtSlotNames(arm) === builtSlotNames(group[0]!));
-	const comparable = (arm: Arm, value: unknown): string => JSON.stringify(value ?? null, (key, held: unknown) => (key === 'at' && Array.isArray(held) && held[0] === arm.arm.kind ? ['self', held[1]] : held));
+	const comparable = (arm: Arm, value: unknown): string =>
+		JSON.stringify(value ?? null, (key, held: unknown) =>
+			key === 'at' && Array.isArray(held) && held[0] === arm.arm.kind ? ['self', held[1]] : key === 'wordSite' && typeof held === 'number' ? wordSites[held]!.words : held
+		);
 	const within = (inner: readonly number[] | undefined, outer: readonly number[] | undefined): boolean => (inner ?? []).every((id) => (outer ?? []).includes(id));
 	const seatTakes = (kept: Arm, held: PortableSeat, arm: Arm, seat: PortableSeat): boolean => {
 		const { kinds, refined, ...rest } = seat;
