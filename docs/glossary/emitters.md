@@ -7097,6 +7097,14 @@ The identifier-shaped words of a type text, those not following a `.`. It reads 
 
 The names a type expression refers to: a type identifier or a generic type's own name, the first segment of a qualified identifier, and the words of a verbatim type, over the whole expression.
 
+### `packages/codegen/src/emitters/type-expression.ts::qualifiersOf`
+
+The words of a type text that a `.` follows, those not themselves following one: the namespaces the text reaches into.
+
+### `packages/codegen/src/emitters/type-expression.ts::referencedQualifiers`
+
+The namespaces a type expression reaches into: the first segment of each qualified identifier, and the qualifiers of a verbatim type, over the whole expression. A type identifier is not one, so a type that shares its name with a namespace asks for no namespace import.
+
 ### `packages/codegen/src/emitters/type-expression.ts::printPropertyName`
 
 The text of a property name: an identifier as written, a string name in quotes, a computed name in brackets.
@@ -7169,13 +7177,17 @@ Writes a declaration, its line comments being any heading waiting and then its o
 
 The declarations written so far, in output order.
 
-### `packages/codegen/src/emitters/type-references.ts::referencedNames`
+### `packages/codegen/src/emitters/type-references.ts::References`
 
-The names a types module's declarations refer to: the type names of every member, heritage clause, constraint and alias, the words of the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from this set, so a name is imported exactly when a declaration names it.
+What a types module's declarations refer to: `names`, every type name they use, and `qualifiers`, the names they reach into with a `.`. The two are kept apart because a named import serves either use and a namespace import only the second.
+
+### `packages/codegen/src/emitters/type-references.ts::referencesOf`
+
+The references of a types module's declarations: every member, heritage clause, constraint and alias, the member text still held as text, and `TSKindId` for the reader of kind names. The module's imports are derived from these, so a name is imported exactly when a declaration uses it.
 
 ### `packages/codegen/src/emitters/type-references.ts::usedImports`
 
-The candidate imports of a types module cut to the names it uses: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes when its name is unused, and a re-export or an export star stays.
+The candidate imports of a types module cut to what it refers to: a named import keeps the specifiers whose local name is used and goes when none is, a namespace import goes unless its name qualifies a reference, and a re-export or an export star stays.
 
 ### `packages/codegen/src/emitters/pinned/type-expression.ts::typeNodeOf`
 

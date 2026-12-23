@@ -1,5 +1,5 @@
-export async function readStdin(): Promise<string> {
-	const chunks: Buffer[] = [];
-	for await (const chunk of process.stdin) chunks.push(chunk as Buffer);
-	return Buffer.concat(chunks).toString('utf-8');
+import { text } from 'node:stream/consumers';
+
+export function readStdin(input: NodeJS.ReadableStream = process.stdin): Promise<string> {
+	return text(input);
 }

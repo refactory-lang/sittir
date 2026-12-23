@@ -1,28 +1,34 @@
 import type { ModuleImport, NamespaceMember, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
-import { referencedTypeNames, wordsOf } from './type-expression.ts';
+import type { TypeExpression } from './inputs/type-expression.ts';
+import { qualifiersOf, referencedQualifiers, referencedTypeNames, wordsOf } from './type-expression.ts';
 
 type Declared = Exclude<TypesItem, ModuleImport> | NamespaceMember;
 
-export function referencedNames(items: readonly Declared[]): ReadonlySet<string> {
+export interface References {
+	readonly names: ReadonlySet<string>;
+	readonly qualifiers: ReadonlySet<string>;
+}
+
+export function referencesOf(items: readonly Declared[]): References {
+	const types: TypeExpression[] = [];
+	const texts: string[] = [];
 	const names = new Set<string>();
 	const visit = (item: Declared): void => {
 		switch (item.kind) {
 			case 'typeAlias':
-				referencedTypeNames(item.type).forEach((name) => names.add(name));
-				for (const parameter of item.typeParameters ?? []) if (parameter.constraint !== undefined) referencedTypeNames(parameter.constraint).forEach((name) => names.add(name));
+				types.push(item.type, ...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : [parameter.constraint])));
 				return;
 			case 'interface':
-				for (const type of item.extends ?? []) referencedTypeNames(type).forEach((name) => names.add(name));
-				for (const member of item.members) referencedTypeNames({ kind: 'objectType', members: [member] }).forEach((name) => names.add(name));
-				for (const text of item.verbatimMembers ?? []) wordsOf(text).forEach((name) => names.add(name));
+				types.push(...(item.extends ?? []), ...item.members.map((member): TypeExpression => ({ kind: 'objectType', members: [member] })));
+				texts.push(...(item.verbatimMembers ?? []));
 				return;
 			case 'namespace':
 				item.members.forEach(visit);
 				return;
 			case 'kindNameReader':
 				names.add('TSKindId');
-				for (const entry of item.cases) referencedTypeNames(kindRefType(entry.ref)).forEach((name) => names.add(name));
+				types.push(...item.cases.map((entry) => kindRefType(entry.ref)));
 				return;
 			case 'enum':
 			case 'lookupTable':
@@ -30,14 +36,15 @@ export function referencedNames(items: readonly Declared[]): ReadonlySet<string>
 		}
 	};
 	items.forEach(visit);
-	return names;
+	for (const name of [...types.flatMap(referencedTypeNames), ...texts.flatMap(wordsOf)]) names.add(name);
+	return { names, qualifiers: new Set([...types.flatMap(referencedQualifiers), ...texts.flatMap(qualifiersOf)]) };
 }
 
-export function usedImports(candidates: readonly ModuleImport[], used: ReadonlySet<string>): ModuleImport[] {
+export function usedImports(candidates: readonly ModuleImport[], used: References): ModuleImport[] {
 	return candidates.flatMap((candidate): ModuleImport[] => {
 		if (candidate.kind === 'exportStar' || (candidate.kind === 'import' && candidate.reexport === true)) return [candidate];
-		if (candidate.kind === 'namespaceImport') return used.has(candidate.name) ? [candidate] : [];
-		const [first, ...rest] = candidate.specifiers.filter((spec) => used.has(spec.local ?? spec.name));
+		if (candidate.kind === 'namespaceImport') return used.qualifiers.has(candidate.name) ? [candidate] : [];
+		const [first, ...rest] = candidate.specifiers.filter((spec) => used.names.has(spec.local ?? spec.name));
 		return first === undefined ? [] : [{ ...candidate, specifiers: [first, ...rest] as const }];
 	});
 }

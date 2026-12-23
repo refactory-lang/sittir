@@ -19,7 +19,7 @@ import { grammarTypeMapName } from './engine.ts';
 import type { KindsEmitInput } from './inputs/kinds.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { TypesLines, printItem, type DeclaredItem } from './type-items.ts';
-import { referencedNames, usedImports } from './type-references.ts';
+import { referencesOf, usedImports } from './type-references.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { EnumMemberItem, ImportSpecifierInput, InterfaceItem, KindNameCaseItem, NamespaceItem, NamespaceMember, TypeAliasItem } from './inputs/types.ts';
 import { arrayType, computedPropertyName, functionType, genericType, keyofType, lookupType, parenthesizedType, readonlyType, tupleType, intersectionType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, stringUnionType, typeIdentifier, unionType, uniqueTypes, verbatimType } from './type-expression.ts';
@@ -348,8 +348,8 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	}
 
 	const typeItems = lines.items();
-	const used = referencedNames(typeItems);
-	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName), ...narrowingNames])].filter((name) => used.has(name));
+	const used = referencesOf(typeItems);
+	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName), ...narrowingNames])].filter((name) => used.names.has(name));
 	const imports = usedImports(
 		[
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },
@@ -374,7 +374,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 }
 
 function internalModule(items: readonly DeclaredItem[], publicTypeNames: readonly string[]): TypesEmitInput {
-	const used = referencedNames(items);
+	const used = referencesOf(items);
 	const imports = usedImports(
 		[
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: vocabularySpecifiers },

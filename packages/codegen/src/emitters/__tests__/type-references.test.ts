@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { referencedNames, usedImports } from '../type-references.ts';
+import { referencesOf, usedImports } from '../type-references.ts';
 import { wordsOf } from '../type-expression.ts';
 import type { ModuleImport } from '../inputs/types.ts';
 
@@ -10,8 +10,8 @@ describe('the names a types module refers to', () => {
 	});
 
 	it('finds a name used only inside the member text of an interface', () => {
-		const names = referencedNames([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly rest: [...NonEmptyArray<string>];'] }]);
-		expect(names.has('NonEmptyArray')).toBe(true);
+		const used = referencesOf([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly rest: [...NonEmptyArray<string>];'] }]);
+		expect(used.names.has('NonEmptyArray')).toBe(true);
 	});
 
 	it('keeps the imports whose names are used, and every re-export and export star', () => {
@@ -23,12 +23,22 @@ describe('the names a types module refers to', () => {
 			{ kind: 'namespaceImport', source: './b.js', name: 'F$' },
 			{ kind: 'exportStar', source: './types.js' }
 		];
-		const kept = usedImports(candidates, new Set(['Used', 'T']));
+		const kept = usedImports(candidates, { names: new Set(['Used', 'T']), qualifiers: new Set(['T']) });
 		expect(kept).toEqual([
 			{ kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: [{ name: 'Used' }] },
 			candidates[2],
 			candidates[3],
 			candidates[5]
 		]);
+	});
+
+	it('keeps a namespace import for a qualified reference, and not for a type of the same name', () => {
+		const namespace: ModuleImport = { kind: 'namespaceImport', source: './types-internal.js', name: 'T' };
+		const bare = referencesOf([{ kind: 'typeAlias', name: 'Trivia', exported: true, type: { kind: 'typeIdentifier', name: 'T' } }]);
+		expect(usedImports([namespace], bare)).toEqual([]);
+		const qualified = referencesOf([{ kind: 'typeAlias', name: 'Trivia', exported: true, type: { kind: 'qualifiedIdentifier', qualifier: 'T', name: 'Comment' } }]);
+		expect(usedImports([namespace], qualified)).toEqual([namespace]);
+		const written = referencesOf([{ kind: 'interface', name: 'Surface', exported: true, members: [], verbatimMembers: ['readonly child: T.Comment;'] }]);
+		expect(usedImports([namespace], written)).toEqual([namespace]);
 	});
 });

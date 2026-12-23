@@ -120,6 +120,15 @@ const WORD = /(?<![.\w$])[A-Za-z_$][\w$]*/g;
 
 export const wordsOf = (text: string): string[] => text.replaceAll('...', ' ').match(WORD) ?? [];
 
+const QUALIFIER = /(?<![.\w$])[A-Za-z_$][\w$]*(?=\.)/g;
+
+export const qualifiersOf = (text: string): string[] => text.replaceAll('...', ' ').match(QUALIFIER) ?? [];
+
+export function referencedQualifiers(type: TypeExpression): string[] {
+	const own = type.kind === 'qualifiedIdentifier' ? [type.qualifier.split('.')[0]!] : type.kind === 'verbatimType' ? qualifiersOf(type.text) : [];
+	return [...own, ...childTypes(type).flatMap(referencedQualifiers)];
+}
+
 export function referencedTypeNames(type: TypeExpression): string[] {
 	const own = ((): string[] => {
 		switch (type.kind) {
