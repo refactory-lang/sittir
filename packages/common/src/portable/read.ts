@@ -2,7 +2,7 @@ import type { PortableBuildArm, PortableBuildTable, PortableContainer, PortableD
 import { nodeText } from '../node-data.ts';
 import { spelledMember } from '../spelled.ts';
 import { hasKind, type FlagHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
-import { decimalFrom, erred, floatFrom, integerFrom, joinedText, kept, type PortableCarried, type PortableCarry } from './project-values.ts';
+import { decimalFrom, erred, floatFrom, integerFrom, joinedText, kept, keptWhole, type PortableCarried, type PortableCarry } from './project-values.ts';
 import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, seatHolds, spelledValueOf, textBuilt, tokenText, armsHeld, respelledFlags, textIsOneOf } from './facts.ts';
 import { reachApart, setsOn } from '@sittir/model/portable-seats';
 import { anchored, slotItems } from '../query-holds.ts';
@@ -263,6 +263,12 @@ export function portableReader({ language, table, kindName, classify, factsOf, f
 	const read = (value: unknown, carried: PortableCarried | undefined, seats?: readonly PortableSeat[]): unknown => {
 		if (Array.isArray(value)) return value.map((item) => read(item, carried, seats));
 		if (!hasKind(value)) return readValue(value, carried, seats);
+		const container = enclosing.get(value);
+		if (container === undefined) return readNode(value, carried, seats);
+		const surroundings = (held.get(value) ?? []).map(({ slot, value: around }) => [slot.name, around] as const);
+		return keptWhole(container, value, surroundings, carried, (inner) => readNode(value, inner, seats));
+	};
+	const readNode = (value: Node, carried: PortableCarried | undefined, seats?: readonly PortableSeat[]): unknown => {
 		if (erred(value)) return kept(value, { reason: 'error' }, carried);
 		frames.push(new Map());
 		try {

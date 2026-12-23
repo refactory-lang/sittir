@@ -13,6 +13,7 @@ import {
 	isNode,
 	joinedText,
 	kept,
+	keptWhole,
 	keywordItems,
 	leafText,
 	lostIn,
@@ -40713,22 +40714,21 @@ const readContainer428 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_attributeItems = storedRead(node, nativeSlots[428]!.attributeItems!, 'attributeItems', '_attribute_item');
 	const held_attributes_0 = node_attributeItems;
 	return isNode(element) && kinds23(element.$type)
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat308, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat308, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const unwrap191_0 = (value: any): any => {
@@ -40831,22 +40831,21 @@ const readContainer427 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_attributeItem = storedRead(node, nativeSlots[427]!.attributeItem!, 'attributeItem', '_attribute_item');
 	const held_attributes_0 = node_attributeItem;
 	return isNode(element) && kinds7(element.$type)
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat309, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat309, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: spelledToken(
 					spelledToken(
 						spelledToken(
@@ -41008,22 +41007,21 @@ const readContainer440 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_attributeItem = storedRead(node, nativeSlots[440]!.attributeItem!, 'attributeItem', '_attribute_item');
 	const held_attributes_0 = node_attributeItem;
 	return isNode(element) && (element.$type === 230 || element.$type === 439)
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat310, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat310, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const unwrap179_0_0 = (value: any): any => {
@@ -41176,22 +41174,21 @@ const readContainer425 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_attributeItems = storedRead(node, nativeSlots[425]!.attributeItems!, 'attributeItems', '_attribute_item');
 	const held_attributes_0 = node_attributeItems;
 	return isNode(element) && element.$type === 202
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat311, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat311, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const readContainer426 = (node: any, carried: ((node: any, carry: any) => unknown) | undefined, mode: number): any => {
@@ -41207,22 +41204,21 @@ const readContainer426 = (node: any, carried: ((node: any, carry: any) => unknow
 	const node_attributeItems = storedRead(node, nativeSlots[426]!.attributeItems!, 'attributeItems', '_attribute_item');
 	const held_attributes_0 = node_attributeItems;
 	return isNode(element) && element.$type === 200
-		? erred(element)
-			? kept(element, { reason: 'error' }, carried)
-			: readNode(
-					element,
-					node,
+		? keptWhole(
+				node,
+				element,
+				[
 					[
-						[
-							'attributes',
-							presentValue(held_attributes_0) === undefined
-								? undefined
-								: slotValue(presentValue(held_attributes_0), seat312, true, true, false)
-						]
-					],
-					carried,
-					1
-				)
+						'attributes',
+						presentValue(held_attributes_0) === undefined
+							? undefined
+							: slotValue(presentValue(held_attributes_0), seat312, true, true, false)
+					]
+				],
+				carried,
+				(inner: any, surroundings: any) =>
+					erred(element) ? kept(element, { reason: 'error' }, inner) : readNode(element, node, surroundings, inner, 1)
+			)
 		: unclaimed(node, carried, mode === 2);
 };
 const unwrap189_0 = (value: any): any => {

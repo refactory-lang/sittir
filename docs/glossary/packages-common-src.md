@@ -1799,6 +1799,10 @@ The arms of one kind on one path that a node is read through, when some are pick
 
 The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
 
+### `packages/common/src/portable/facts.ts::respelledFlags`
+
+The flags that only respell a slot's text, one entry per kind and flag, as python's `privateName` writes `__m` for the name `m`. A path that declares such a flag reads the text without the spelling and sets the flag. A path that does not declare it reads the text whole, which loses nothing, so the node is not carried for it.
+
 ### `packages/common/src/portable/facts.ts::seatHolds`
 
 Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
@@ -2292,6 +2296,10 @@ Whether any of the nodes a read touched, lists flattened, is erred. A read that 
 ### `packages/common/src/portable/project-values.ts::kept`
 
 A node a read leaves as the node, with the reason it did, told to the carried callback when the caller gave one.
+
+### `packages/common/src/portable/project-values.ts::keptWhole`
+
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it.
 
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
