@@ -67,6 +67,7 @@ export type {
 	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
+import type { NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -528,6 +529,10 @@ type FieldInputType<T, K extends keyof FieldsOf<T>> = K extends keyof InputHints
  *  never reach it. */
 type LooseHintsOf<T> = T extends { readonly __looseHints__?: infer H } ? H : {};
 
+type WrapperLooseValue<T, K extends keyof FieldsOf<T>, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> =
+	| WrapperInput<T, K>
+	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never);
+
 /** @internal — from()-side field input: a from-hint ADDS accepted shapes to
  *  the config surface, it never removes them. The loose surface is a
  *  superset of the strict one by construction, so a hint that mentions only
@@ -548,8 +553,7 @@ type WidenLooseFieldValue<
 	NsMap,
 	Visited extends number[]
 > =
-	| WrapperInput<T, K>
-	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never)
+	| WrapperLooseValue<T, K, Scalars, Strings, Depth, NsMap, Visited>
 	| (K extends keyof LooseHintsOf<T>
 			?
 					| WidenSlotValue<LooseHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>
@@ -962,9 +966,9 @@ type TagEachArm<
 			? [Name] extends [never]
 				? Admit<U>
 				:
-						| ({ $type: Name } & ([LooseProjection<U, NsMap>] extends [never]
+						| ({ $type: Name } & ([LooseProjection<U, Scalars, Strings, NsMap>] extends [never]
 								? LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Visited>
-								: LooseProjection<U, NsMap>))
+								: LooseProjection<U, Scalars, Strings, NsMap>))
 						| Admit<U>
 			: Admit<U>
 		: U extends { readonly $type: infer K extends number }
@@ -990,13 +994,40 @@ type TagEachArm<
  * widening is the point (arrays, leaves, the tag emission) distribute.
  */
 
-type LooseProjection<T, NsMap> = T extends {
+type LooseProjection<T, Scalars, Strings, NsMap> = T extends {
 	readonly $type: infer K extends keyof NsMap;
 }
-	? NsMap[K] extends { LooseConfig: infer C }
-		? C
+	? NsMap[K] extends { LooseConfig: infer C; Node: infer N }
+		? [NarrowedKeys<T>] extends [never]
+			? C
+			: {
+					[P in keyof C]: P extends NarrowedKeys<T>
+						? NarrowedLooseValue<N, P, FieldAt<N, P>, ReadAt<N, P>, ReadAt<T, P>, Scalars, Strings, NsMap> | Extract<C[P], undefined>
+						: C[P];
+				}
 		: never
 	: never;
+
+type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
+	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
+	| WithRefusedWords<
+			WidenSlotValue<Exclude<Read, undefined> | InputOnlyIds<FieldInputType<N, K>, Wide>, Scalars, Strings, [0], NsMap>,
+			{
+				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
+				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
+			},
+			P
+	  >;
+
+type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
+
+type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
+
+type InputOnlyIds<Input, Wide> = Exclude<Extract<Input, number>, Wide>;
+
+type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
+
+type NarrowedOutTexts<Wide, Read, Strings> = Exclude<WidenStringKindId<Exclude<BareKindId<Wide>, Read>, Strings>, WidenStringKindId<BareKindId<Read>, Strings>>;
 
 /**
  * @internal — "if NsMap has a Loose projection for T, use `T | L`; else
@@ -1019,9 +1050,9 @@ type LooseOrConfigBag<
 	Depth extends number[],
 	NsMap,
 	Visited extends number[] = []
-> = [LooseProjection<T, NsMap>] extends [never]
+> = [LooseProjection<T, Scalars, Strings, NsMap>] extends [never]
 	? LooseConfigOf<T, Scalars, Strings, [...Depth, 0], NsMap, Visited> | Admit<T>
-	: LooseProjection<T, NsMap> | Admit<T>;
+	: LooseProjection<T, Scalars, Strings, NsMap> | Admit<T>;
 
 type WidenValue<
 	T,
