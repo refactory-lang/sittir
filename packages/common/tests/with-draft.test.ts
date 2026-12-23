@@ -853,27 +853,50 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 
 		it('reads a leaf given as a word by its text, as the ordinary builder does', () => {
-			const source = 'class A { int partial; } class B { }';
 			const program = (): any => {
-				const root = cs.parse(source);
+				const root = ts.parse('type;\nimport typeof { A } from "a";');
 				return placed(() => root);
 			};
+			const made = (word: unknown, clause: unknown, build: any): unknown => build.importStatement({ typeKeyword: word, fromClause: clause });
+			const { build } = ts as any;
+			const ordinary = made(build.identifier('type'), program().statements()[1].fromClause(), build);
+			const edited = edit(program(), (draft, build) => {
+				const word = draft.statements[0].expression;
+				expect(word.text).toBe('type');
+				draft.statements[1] = made(word, draft.statements[1].fromClause, build);
+			});
+			expect(String(edited.statements()[1])).toBe(String(ordinary));
+			expect(String(ordinary)).toBe('import type { A } from "a";');
+		});
+
+		it('refuses a node where a slot takes the kind id of an enum member, as the ordinary builder does', () => {
+			const refusal = 'ClassDeclaration.modifiers: an enum member is given by its kind id, never by a node ("partial")';
+			const root: any = cs.parse('class A { int partial; } class B { }');
 			const made = (word: unknown, body: unknown, build: any): unknown => build.classDeclaration({ modifiers: [word], name: 'C', declarationListBody: body });
 			const { build } = cs as any;
-			const ordinary = made(build.identifier('partial'), program().topLevelItems()[1].declarationListBody(), build);
-			const edited = edit(program(), (draft, build) => {
+			expect(() => made(build.identifier('partial'), root.topLevelItems()[1].declarationListBody(), build)).toThrow(refusal);
+			edit(root, (draft, build) => {
 				const { content } = draft.topLevelItems[0].declarationListBody.body[0].variableDeclaration.variableDeclarators[0];
-				expect(content.text).toBe('partial');
-				draft.topLevelItems[1] = made(content, draft.topLevelItems[1].declarationListBody, build);
+				for (const word of [content, build.identifier('partial')]) expect(() => made(word, draft.topLevelItems[1].declarationListBody, build)).toThrow(refusal);
 			});
-			expect(String(edited.topLevelItems()[1])).toBe(String(ordinary));
-			expect(edited.topLevelItems()[1].modifiers()).toEqual([csharp.kinds.PartialKeyword]);
+		});
+
+		it('takes a part that is a kind id where a slot takes the kind id of an enum member', () => {
+			const root = jv.parse('class A { static int x; }\nmodule m { requires a.b; }');
+			const edited = edit(placed(() => root), (draft, build) => {
+				const [part] = draft.toplevelStatements[0].body.classBodyDeclarations[0].modifiers.elements;
+				expect(part.$type).toBe(java.kinds.StaticKeyword);
+				const { body } = draft.toplevelStatements[1];
+				body[0] = build.requiresModuleDirective({ modifiers: [part], module: body[0].module });
+			});
+			expect(String(edited)).toContain('requires static a.b');
 		});
 
 		it('names a refused part or construction by its text, or by its kind where it has none', () => {
 			const node = read('fn f(a: A) { g(1); }');
 			edit(node, (draft, build) => {
 				for (const word of [draft.name, build.identifier('f')]) expect(() => build.identifier(word)).toThrow('identifier: text must be a string: "f"');
+				expect(() => (engine.build as any).identifier((engine.build as any).identifier('f'))).toThrow('identifier: text must be a string: "f"');
 				expect(() => build.identifier(draft.body)).toThrow('identifier: text must be a string: "block"');
 				expect(() => build.functionItem({ name: draft.parameters, body: build.block({}) })).toThrow('["parameter"]');
 			});

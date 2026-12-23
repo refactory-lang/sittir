@@ -639,7 +639,7 @@ The result holds no tree: the hold is removed from every node and trivia entry, 
 
 ### `packages/common/src/utils.ts::describeValue`
 
-A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), a part of a draft or a construction by its text or kind (`DraftSession::describe`), falling back to `String` (a node writes its text) when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
+A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), a part of a draft or a construction by its text or kind (`DraftSession::describe`), any other leaf by its text and any other node as `String` writes it, falling back to `String` when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
 
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
@@ -780,7 +780,7 @@ A strict builder's storage for one kind-enum or mixed value: absent stays absent
 
 ### `packages/common/src/runtime.ts::memberStorage`
 
-A loose builder's storage for a slot that holds only enum members: `kindIdStorage`, after refusing a string. The refusal names the slot (`where`, the owner and property) and quotes the spelling, so a caller who wrote `fragment: 'expr'` is told the member is given by its kind id; the check runs before any build, so the object and arena storages refuse alike. A list slot maps its items through it with `listStorage`.
+A loose builder's storage for a slot that holds only enum members: `kindIdStorage`, after refusing a string and a node. The refusal names the slot (`where`, the owner and property) and quotes the spelling or the node's text, so a caller who wrote `fragment: 'expr'` is told the member is given by its kind id; the check runs before any build, so the object and arena storages refuse alike. A part of a draft that stands for a kind id (its slot holds nodes too, so it reads as an object) is let through: it is placed as that kind id. A list slot maps its items through it with `listStorage`.
 
 ### `packages/common/src/utils.ts::storedElements`
 

@@ -93,6 +93,9 @@ export function kindIdStorage<T = unknown>(value: unknown): T {
 
 export function memberStorage<T = unknown>(value: unknown, where: string): T {
 	if (typeof value === 'string') throw new Error(`${where}: an enum member is given by its kind id, never by its spelling (${JSON.stringify(value)})`);
+	if (isRecord(value) && draftInScope()?.partOf(value)?.base.form !== 'unit') {
+		throw new Error(`${where}: an enum member is given by its kind id, never by a node (${describeValue(value)})`);
+	}
 	return kindIdStorage<T>(value);
 }
 
