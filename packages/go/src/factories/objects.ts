@@ -65,6 +65,8 @@ import {
 	listSeparatorOf,
 	applySetter,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -3194,16 +3196,18 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) })
-						: buildFieldDeclaration({ ...config, names: restItems(values) })
+						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, names: restItems(values) }))
+						: (checkEmptiedArm(node, handle, '_name'), buildFieldDeclaration({ ...config, names: restItems(values) }))
 				)
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, type: value })
-						: buildFieldDeclaration({ ...config, type: value })
+						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+							buildFieldDeclaration({ ...config, fieldDeclarationArm: undefined, type: value }))
+						: (checkEmptiedArm(node, handle, '_type'), buildFieldDeclaration({ ...config, type: value }))
 				)
 			);
 		case 'fieldDeclarationArm':
@@ -3221,7 +3225,8 @@ function buildFieldDeclaration$with(node: Held, setter: string, args: readonly u
 						rebuilt(node, handle, () =>
 							fillsSlot(value)
 								? buildFieldDeclaration({ ...config, names: undefined, type: undefined, fieldDeclarationArm: value })
-								: buildFieldDeclaration({ ...config, fieldDeclarationArm: value })
+								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+									buildFieldDeclaration({ ...config, fieldDeclarationArm: value }))
 						)
 					),
 				undefined,
@@ -6592,11 +6597,24 @@ function buildSliceExpression$with(node: Held, setter: string, args: readonly un
 			);
 		case 'end':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['end']>) =>
-				rebuilt(node, handle, () => buildSliceExpression({ ...config, end: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) || checkEmptiedArm(node, handle, '_end'), buildSliceExpression({ ...config, end: value })
+					)
+				)
 			);
 		case 'capacity':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['capacity']>) =>
-				rebuilt(node, handle, () => buildSliceExpression({ ...config, capacity: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						buildSliceExpression({ ...config, capacity: value })
+					)
+				)
 			);
 	}
 	throw new Error(`slice_expression has no $with.${setter}`);

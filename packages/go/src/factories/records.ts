@@ -39,6 +39,8 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -3554,8 +3556,14 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.Identifier>>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: undefined, names: restItems(values) })
-						: buildFieldDeclaration$patch(node, { ...config, names: restItems(values) })
+						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+							buildFieldDeclaration$patch(node, {
+								...config,
+								fieldDeclarationArm: undefined,
+								names: restItems(values)
+							}))
+						: (checkEmptiedArm(node, handle, '_name'),
+							buildFieldDeclaration$patch(node, { ...config, names: restItems(values) }))
 				)
 			);
 		}
@@ -3565,8 +3573,9 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 			return applySetter(args, (value: Admit<T.Type>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: undefined, type: value })
-						: buildFieldDeclaration$patch(node, { ...config, type: value })
+						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+							buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: undefined, type: value }))
+						: (checkEmptiedArm(node, handle, '_type'), buildFieldDeclaration$patch(node, { ...config, type: value }))
 				)
 			);
 		}
@@ -3592,7 +3601,8 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 										type: undefined,
 										fieldDeclarationArm: value
 									})
-								: buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: value })
+								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+									buildFieldDeclaration$patch(node, { ...config, fieldDeclarationArm: value }))
 						)
 					),
 				undefined,
@@ -7551,11 +7561,25 @@ function withSliceExpression(node: object, setter: string, args: readonly unknow
 			);
 		case 'end':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['end']>) =>
-				rebuilt(node, handle, () => buildSliceExpression$set(node, 'end', { end: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) || checkEmptiedArm(node, handle, '_end'),
+						buildSliceExpression$set(node, 'end', { end: value })
+					)
+				)
 			);
 		case 'capacity':
 			return applySetter(args, (value?: Admit<NonNullable<T.SliceExpression.Config>['capacity']>) =>
-				rebuilt(node, handle, () => buildSliceExpression$set(node, 'capacity', { capacity: value }))
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(value) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						buildSliceExpression$set(node, 'capacity', { capacity: value })
+					)
+				)
 			);
 	}
 	throw new Error(`slice_expression has no $with.${setter}`);

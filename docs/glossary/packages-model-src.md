@@ -10,6 +10,22 @@ Whether a choice's arms differ: some arm holds or needs a different set of keys 
 
 Whether a choice's arms require a slot: no node an arm admits with the slot filled is admitted by any arm once the slot is cleared. That holds unless some arm A holding the slot and some arm B, the same arm or another, have A's needs other than the slot within B's holds and B's needs within A's holds other than the slot; then A's node filled with both needs, cleared of the slot, is B's. A slot no arm holds is not required. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
 
+### `packages/model/src/arms.ts::armAdmits`
+
+Whether an arm admits a node that fills `filled`: the arm holds every filled slot, and every slot the arm needs is filled. The run-time arm check (`armMisfit`) and `armsLostBy` both ask it.
+
+### `packages/model/src/arms.ts::armsAfter`
+
+The slots a node fills once a setter has set one of them. Emptying a slot takes that slot away. Filling one keeps, of the others, only those some arm holding the slot also holds, so setting a slot of another arm gives that arm. Codegen's `armCrossingClears` reads it for the slots a setter clears, and the run-time `refuseLostArm` for the slots an edited node would fill, so both follow one rule.
+
+### `packages/model/src/arms.ts::armsLostBy`
+
+Whether setting a slot can take a node from an arm to no arm: `emptied` by a value that does not fill it, `filled` by one that does. It tries every set of slots an arm admits (`armsAfter`, `armAdmits`), so a setter that cannot lose the arm needs no check. `beside` is the one other slot that tells, where there is one: the node keeps an arm when it fills that slot, and only then. go's field declaration keeps an arm on `type` when `names` is filled.
+
+### `packages/model/src/arms.ts::ArmLoss`
+
+What `armsLostBy` answers: `emptied`, `filled` and, for a slot whose filling can lose the arm, `beside`.
+
 ### `packages/model/src/blank-arm.ts::BLANK_KIND_ID`
 
 The id the blank arm stores and crosses as: 0, which no parser kind holds. The builder, the wrap, the options table and the native slot enum all use it, and the render core's `KindId::BLANK` is the same number.

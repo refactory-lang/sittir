@@ -1,4 +1,6 @@
-import type { StructureRow } from '@sittir/types';
+import { armAdmits, armsAfter } from '@sittir/model/arms';
+import type { AnyUntypedNode, StructureRow } from '@sittir/types';
+import type { EngineHandle } from './engine-scope.ts';
 import { storedSlotRead } from './stored-slot.ts';
 
 type Arms = NonNullable<StructureRow['arms']>;
@@ -8,8 +10,7 @@ export function fillsSlot(value: unknown): boolean {
 }
 
 function armMisfit(filled: readonly string[], kind: string, arms: Arms): string | undefined {
-	const admits = ([holds, needs]: Arms[number]): boolean => filled.every((storage) => holds.some(([held]) => held === storage)) && needs.every((storage) => filled.includes(storage));
-	if (arms.some(admits)) return undefined;
+	if (arms.some(([holds, needs]) => armAdmits(filled, needs, (storage) => holds.some(([held]) => held === storage)))) return undefined;
 	const slots = new Map(arms.flatMap(([holds]) => holds));
 	const named = (keys: readonly string[]): string => keys.map((key) => `'${slots.get(key)}'`).join(', ');
 	const fills = filled.length === 0 ? `none of ${named([...slots.keys()])}` : named(filled);
@@ -24,10 +25,22 @@ export function checkArms(node: Readonly<Record<string, unknown>>, { kind, arms 
 	if (misfit !== undefined) throw new Error(misfit);
 }
 
-export function refuseLostArm(before: object, after: object, { kind, arms }: StructureRow): void {
-	if (arms === undefined) return;
+function refuseLostArm(node: object, handle: EngineHandle | undefined, slot: string, fills: boolean): void {
+	const row = handle?.structure?.[(node as AnyUntypedNode).$type as number];
+	if (row?.arms === undefined) return;
+	const { kind, arms } = row;
 	const slots = new Map(arms.flatMap(([holds]) => holds));
-	const misfitOf = (node: object): string | undefined => armMisfit([...slots].filter(([storage, accessor]) => fillsSlot(storedSlotRead(node, accessor, storage))).map(([storage]) => storage), kind, arms);
-	const misfit = misfitOf(after);
-	if (misfit !== undefined && misfitOf(before) === undefined) throw new Error(misfit);
+	const before = [...slots].filter(([storage, accessor]) => fillsSlot(storedSlotRead(node, accessor, storage))).map(([storage]) => storage);
+	if (armMisfit(before, kind, arms) !== undefined) return;
+	const after = armsAfter(arms.map(([holds, needs]) => [holds.map(([storage]) => storage), needs] as const), before, slot, fills);
+	const misfit = armMisfit([...slots.keys()].filter((storage) => after.includes(storage)), kind, arms);
+	if (misfit !== undefined) throw new Error(misfit);
+}
+
+export function checkEmptiedArm(node: object, handle: EngineHandle | undefined, slot: string): void {
+	refuseLostArm(node, handle, slot, false);
+}
+
+export function checkFilledArm(node: object, handle: EngineHandle | undefined, slot: string, accessor?: string, beside?: string): void {
+	if (accessor === undefined || beside === undefined || !fillsSlot(storedSlotRead(node, accessor, beside))) refuseLostArm(node, handle, slot, true);
 }

@@ -38,6 +38,8 @@ import {
 	RECEIVER,
 	applySetter,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	handleToString,
 	leafLiteral,
 	describeValue,
@@ -6743,7 +6745,8 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 						(value: Admit<T.AccessorList>) =>
 							fillsSlot(value)
 								? buildIndexerDeclaration$patch(node, { ...config, value: undefined, accessors: value })
-								: buildIndexerDeclaration$patch(node, { ...config, accessors: value })
+								: (checkEmptiedArm(node, handle, '_accessors'),
+									buildIndexerDeclaration$patch(node, { ...config, accessors: value }))
 					)
 				)
 			);
@@ -6765,7 +6768,8 @@ function withIndexerDeclaration(node: object, setter: string, args: readonly unk
 						rebuilt(node, handle, () =>
 							fillsSlot(value)
 								? buildIndexerDeclaration$patch(node, { ...config, accessors: undefined, value: value })
-								: buildIndexerDeclaration$patch(node, { ...config, value: value })
+								: (checkEmptiedArm(node, handle, '_value'),
+									buildIndexerDeclaration$patch(node, { ...config, value: value }))
 						)
 					),
 				undefined,
@@ -14151,8 +14155,10 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 					listSlotWith(
 						args,
 						{ kind: TSKindId.PositionalPatternClause as const, optional: true, make: buildPositionalPatternClause },
-						(value?: Admit<T.PositionalPatternClause>) =>
+						(value?: Admit<T.PositionalPatternClause>) => (
+							fillsSlot(value) || checkEmptiedArm(node, handle, '_positional_pattern_clause'),
 							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: value })
+						)
 					)
 				)
 			);
@@ -14167,8 +14173,10 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							make: buildPropertyPatternClause,
 							element: { make: buildSubpattern, wrapper: { kind: TSKindId.Subpattern, content: 'pattern' } }
 						},
-						(value?: Admit<T.PropertyPatternClause>) =>
+						(value?: Admit<T.PropertyPatternClause>) => (
+							fillsSlot(value) || checkEmptiedArm(node, handle, '_property_pattern_clause'),
 							buildRecursivePattern$set(node, 'propertyPatternClause', { propertyPatternClause: value })
+						)
 					)
 				)
 			);
@@ -18026,7 +18034,14 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (...values: Admit<(T.StringContent | T.EscapeSequence | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolated_string_contents',
+								'interpolationRegularStart',
+								'_interpolation_regular_start'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedVerbatimStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -18035,7 +18050,7 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolationStartQuote: undefined,
 								interpolationEndQuote: undefined,
 								interpolatedStringContents: restItems(values)
-							})
+							}))
 						: buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: restItems(values)
@@ -18049,7 +18064,14 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolated_verbatim_string_contents',
+								'interpolationVerbatimStart',
+								'_interpolation_verbatim_start'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedRawStringContents: undefined,
@@ -18058,7 +18080,7 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolationStartQuote: undefined,
 								interpolationEndQuote: undefined,
 								interpolatedVerbatimStringContents: restItems(values)
-							})
+							}))
 						: buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedVerbatimStringContents: restItems(values)
@@ -18072,14 +18094,21 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolated_raw_string_contents',
+								'interpolationRawStart',
+								'_interpolation_raw_start'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolatedRawStringContents: restItems(values)
-							})
+							}))
 						: buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedRawStringContents: restItems(values)
@@ -18103,7 +18132,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolationEndQuote: undefined,
 								interpolationRegularStart: value
 							})
-						: buildInterpolatedStringExpression$patch(node, { ...config, interpolationRegularStart: value })
+						: (checkEmptiedArm(node, handle, '_interpolation_regular_start'),
+							buildInterpolatedStringExpression$patch(node, { ...config, interpolationRegularStart: value }))
 				)
 			);
 		}
@@ -18123,7 +18153,8 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 								interpolationEndQuote: undefined,
 								interpolationVerbatimStart: value
 							})
-						: buildInterpolatedStringExpression$patch(node, { ...config, interpolationVerbatimStart: value })
+						: (checkEmptiedArm(node, handle, '_interpolation_verbatim_start'),
+							buildInterpolatedStringExpression$patch(node, { ...config, interpolationVerbatimStart: value }))
 				)
 			);
 		}
@@ -18133,15 +18164,23 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (value: Admit<T.InterpolationRawStart>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolation_raw_start',
+								'interpolationStartQuote',
+								'_interpolation_start_quote'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolationRawStart: value
-							})
-						: buildInterpolatedStringExpression$patch(node, { ...config, interpolationRawStart: value })
+							}))
+						: (checkEmptiedArm(node, handle, '_interpolation_raw_start'),
+							buildInterpolatedStringExpression$patch(node, { ...config, interpolationRawStart: value }))
 				)
 			);
 		}
@@ -18151,15 +18190,23 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (value: Admit<T.InterpolationStartQuote>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolation_start_quote',
+								'interpolationRawStart',
+								'_interpolation_raw_start'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolationStartQuote: value
-							})
-						: buildInterpolatedStringExpression$patch(node, { ...config, interpolationStartQuote: value })
+							}))
+						: (checkEmptiedArm(node, handle, '_interpolation_start_quote'),
+							buildInterpolatedStringExpression$patch(node, { ...config, interpolationStartQuote: value }))
 				)
 			);
 		}
@@ -18169,15 +18216,23 @@ function withInterpolatedStringExpression(node: object, setter: string, args: re
 			return applySetter(args, (value: Admit<T.InterpolationEndQuote>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildInterpolatedStringExpression$patch(node, {
+						? (checkFilledArm(
+								node,
+								handle,
+								'_interpolation_end_quote',
+								'interpolationRawStart',
+								'_interpolation_raw_start'
+							),
+							buildInterpolatedStringExpression$patch(node, {
 								...config,
 								interpolatedStringContents: undefined,
 								interpolatedVerbatimStringContents: undefined,
 								interpolationRegularStart: undefined,
 								interpolationVerbatimStart: undefined,
 								interpolationEndQuote: value
-							})
-						: buildInterpolatedStringExpression$patch(node, { ...config, interpolationEndQuote: value })
+							}))
+						: (checkEmptiedArm(node, handle, '_interpolation_end_quote'),
+							buildInterpolatedStringExpression$patch(node, { ...config, interpolationEndQuote: value }))
 				)
 			);
 		}
@@ -29973,7 +30028,8 @@ function withSubpatternArm(node: object, setter: string, args: readonly unknown[
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildSubpatternArm$patch(node, { ...config, identifier: undefined, expression: value })
-						: buildSubpatternArm$patch(node, { ...config, expression: value })
+						: (checkEmptiedArm(node, handle, '_expression'),
+							buildSubpatternArm$patch(node, { ...config, expression: value }))
 				)
 			);
 		}
@@ -29984,7 +30040,8 @@ function withSubpatternArm(node: object, setter: string, args: readonly unknown[
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildSubpatternArm$patch(node, { ...config, expression: undefined, identifier: value })
-						: buildSubpatternArm$patch(node, { ...config, identifier: value })
+						: (checkEmptiedArm(node, handle, '_identifier'),
+							buildSubpatternArm$patch(node, { ...config, identifier: value }))
 				)
 			);
 		}

@@ -3,6 +3,8 @@
 import {
 	restItems,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -2575,36 +2577,40 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.FieldDeclaration['_name']>[number]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(v))
-						? wrapFieldDeclaration(
+						? (checkFilledArm(node, handle, '_name', 'type', '_type'),
+							wrapFieldDeclaration(
 								{
 									...$edited(data),
 									_field_declaration_arm: undefined,
 									_name: admitSlot(handle, TSKindId.FieldDeclaration, 'names', restItems(v))
 								},
 								tree
-							)
-						: wrapFieldDeclaration(
+							))
+						: (checkEmptiedArm(node, handle, '_name'),
+							wrapFieldDeclaration(
 								{ ...$edited(data), _name: admitSlot(handle, TSKindId.FieldDeclaration, 'names', restItems(v)) },
 								tree
-							)
+							))
 				)
 			);
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.FieldDeclaration['_type']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? wrapFieldDeclaration(
+						? (checkFilledArm(node, handle, '_type', 'names', '_name'),
+							wrapFieldDeclaration(
 								{
 									...$edited(data),
 									_field_declaration_arm: undefined,
 									_type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v)
 								},
 								tree
-							)
-						: wrapFieldDeclaration(
+							))
+						: (checkEmptiedArm(node, handle, '_type'),
+							wrapFieldDeclaration(
 								{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclaration, 'type', v) },
 								tree
-							)
+							))
 				)
 			);
 		case 'fieldDeclarationArm':
@@ -2630,13 +2636,14 @@ function wrapFieldDeclaration$with(node: Held, setter: string, args: readonly un
 										},
 										tree
 									)
-								: wrapFieldDeclaration(
+								: (checkEmptiedArm(node, handle, '_field_declaration_arm'),
+									wrapFieldDeclaration(
 										{
 											...$edited(data),
 											_field_declaration_arm: admitSlot(handle, TSKindId.FieldDeclaration, 'fieldDeclarationArm', v)
 										},
 										tree
-									)
+									))
 						)
 					),
 				undefined,
@@ -5522,16 +5529,26 @@ function wrapSliceExpression$with(node: Held, setter: string, args: readonly unk
 			);
 		case 'end':
 			return applySetter(args, (v: NonNullable<T.SliceExpression['_end']>) =>
-				rebuilt(node, handle, () =>
-					wrapSliceExpression({ ...$edited(data), _end: admitSlot(handle, TSKindId.SliceExpression, 'end', v) }, tree)
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(v) || checkEmptiedArm(node, handle, '_end'),
+						wrapSliceExpression({ ...$edited(data), _end: admitSlot(handle, TSKindId.SliceExpression, 'end', v) }, tree)
+					)
 				)
 			);
 		case 'capacity':
 			return applySetter(args, (v: NonNullable<T.SliceExpression['_capacity']>) =>
-				rebuilt(node, handle, () =>
-					wrapSliceExpression(
-						{ ...$edited(data), _capacity: admitSlot(handle, TSKindId.SliceExpression, 'capacity', v) },
-						tree
+				rebuilt(
+					node,
+					handle,
+					() => (
+						fillsSlot(v) && checkFilledArm(node, handle, '_capacity', 'end', '_end'),
+						wrapSliceExpression(
+							{ ...$edited(data), _capacity: admitSlot(handle, TSKindId.SliceExpression, 'capacity', v) },
+							tree
+						)
 					)
 				)
 			);

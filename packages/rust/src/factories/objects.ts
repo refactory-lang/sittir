@@ -64,6 +64,7 @@ import {
 	objectHop,
 	applySetter,
 	fillsSlot,
+	checkEmptiedArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -17034,7 +17035,7 @@ function buildAttributeInput$with(node: Held, setter: string, args: readonly unk
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput({ ...config, arguments: undefined, value: value })
-						: buildAttributeInput({ ...config, value: value })
+						: (checkEmptiedArm(node, handle, '_value'), buildAttributeInput({ ...config, value: value }))
 				)
 			);
 		case 'arguments':
@@ -17042,7 +17043,7 @@ function buildAttributeInput$with(node: Held, setter: string, args: readonly unk
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildAttributeInput({ ...config, value: undefined, arguments: value })
-						: buildAttributeInput({ ...config, arguments: value })
+						: (checkEmptiedArm(node, handle, '_arguments'), buildAttributeInput({ ...config, arguments: value }))
 				)
 			);
 	}

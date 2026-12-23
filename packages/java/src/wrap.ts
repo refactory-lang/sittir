@@ -3,6 +3,8 @@
 import {
 	restItems,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	withOptions,
 	admitSlot,
 	markEdited as $edited,
@@ -525,36 +527,40 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.CastExpression['_type']>[number]>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(restItems(v))
-						? wrapCastExpression(
+						? (checkFilledArm(node, handle, '_type', 'value', '_value'),
+							wrapCastExpression(
 								{
 									...$edited(data),
 									_cast_expression_arm: undefined,
 									_type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v))
 								},
 								tree
-							)
-						: wrapCastExpression(
+							))
+						: (checkEmptiedArm(node, handle, '_type'),
+							wrapCastExpression(
 								{ ...$edited(data), _type: admitSlot(handle, TSKindId.CastExpression, 'types', restItems(v)) },
 								tree
-							)
+							))
 				)
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.CastExpression['_value']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? wrapCastExpression(
+						? (checkFilledArm(node, handle, '_value', 'types', '_type'),
+							wrapCastExpression(
 								{
 									...$edited(data),
 									_cast_expression_arm: undefined,
 									_value: admitSlot(handle, TSKindId.CastExpression, 'value', v)
 								},
 								tree
-							)
-						: wrapCastExpression(
+							))
+						: (checkEmptiedArm(node, handle, '_value'),
+							wrapCastExpression(
 								{ ...$edited(data), _value: admitSlot(handle, TSKindId.CastExpression, 'value', v) },
 								tree
-							)
+							))
 				)
 			);
 		case 'castExpressionArm':
@@ -570,13 +576,14 @@ function wrapCastExpression$with(node: Held, setter: string, args: readonly unkn
 								},
 								tree
 							)
-						: wrapCastExpression(
+						: (checkEmptiedArm(node, handle, '_cast_expression_arm'),
+							wrapCastExpression(
 								{
 									...$edited(data),
 									_cast_expression_arm: admitSlot(handle, TSKindId.CastExpression, 'castExpressionArm', v)
 								},
 								tree
-							)
+							))
 				)
 			);
 	}

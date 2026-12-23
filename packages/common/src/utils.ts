@@ -8,7 +8,6 @@ import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydra
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { refuseLostArm } from './arm-check.ts';
 import { hydrateWith, objectSlot, objectSlots, storedSlotRead, type WrapNode } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
@@ -21,7 +20,7 @@ import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, typ
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
-export { fillsSlot } from './arm-check.ts';
+export { checkEmptiedArm, checkFilledArm, fillsSlot } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
@@ -149,8 +148,6 @@ export function rebuilt<R>(source: object, handle: EngineHandle | undefined, bui
 	try {
 		const from = arenaRefOf(node);
 		const place = placeOf(node);
-		const row = handle?.structure?.[built.$type as number];
-		if (row !== undefined && built.$type === node.$type) refuseLostArm(node, built, row);
 		result = sourcedRecord(node, built, true, place);
 		carryParsed(node, result);
 		if (place !== undefined) carryPlace(node, result, place);

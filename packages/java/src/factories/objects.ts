@@ -58,6 +58,8 @@ import {
 	objectHop,
 	applySetter,
 	fillsSlot,
+	checkEmptiedArm,
+	checkFilledArm,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -851,16 +853,18 @@ function buildCastExpression$with(node: Held, setter: string, args: readonly unk
 				) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(values))
-							? buildCastExpression({ ...config, castExpressionArm: undefined, types: restItems(values) })
-							: buildCastExpression({ ...config, types: restItems(values) })
+							? (checkFilledArm(node, handle, '_type', 'value', '_value'),
+								buildCastExpression({ ...config, castExpressionArm: undefined, types: restItems(values) }))
+							: (checkEmptiedArm(node, handle, '_type'), buildCastExpression({ ...config, types: restItems(values) }))
 					)
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.CastExpression.Config>['value']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
-						? buildCastExpression({ ...config, castExpressionArm: undefined, value: value })
-						: buildCastExpression({ ...config, value: value })
+						? (checkFilledArm(node, handle, '_value', 'types', '_type'),
+							buildCastExpression({ ...config, castExpressionArm: undefined, value: value }))
+						: (checkEmptiedArm(node, handle, '_value'), buildCastExpression({ ...config, value: value }))
 				)
 			);
 		case 'castExpressionArm':
@@ -868,7 +872,8 @@ function buildCastExpression$with(node: Held, setter: string, args: readonly unk
 				rebuilt(node, handle, () =>
 					fillsSlot(value)
 						? buildCastExpression({ ...config, types: undefined, value: undefined, castExpressionArm: value })
-						: buildCastExpression({ ...config, castExpressionArm: value })
+						: (checkEmptiedArm(node, handle, '_cast_expression_arm'),
+							buildCastExpression({ ...config, castExpressionArm: value }))
 				)
 			);
 	}
