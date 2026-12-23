@@ -67,7 +67,7 @@ export type {
 	StepAnchor
 } from './portable.ts';
 import type { Admit, HoldsSource, WithRefusedWords } from './node-surface.ts';
-import type { NarrowedKeys, ReadAt } from './type-utils.ts';
+import type { ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
@@ -307,7 +307,7 @@ type MutableRest<A extends readonly unknown[]> = A extends readonly (infer E)[]
  * no second parameter and to that parameter's own type (options or
  * options-and-beyond) when F does.
  */
-export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? Opt : undefined;
+export type OptionsArg<F> = ArgsOf<F> extends readonly [unknown, (infer Opt)?, ...unknown[]] ? (unknown extends Opt ? undefined : Opt) : undefined;
 
 /**
  * ElementsOf<F> — the union of every positional argument type a factory
@@ -327,6 +327,32 @@ export type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> 
  * node are dropped.
  */
 export type ConfigObject<C> = C extends { readonly $type: number } ? never : C extends object ? C : never;
+/**
+ * What a form that leaves one slot takes: the slot's value. `C` is the form's config and `K` that slot. A builder of
+ * loose input takes the config too, as it does for a kind with one slot; its configs carry an optional `$type`.
+ */
+export type FormValue<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O ? (O extends unknown ? (K extends keyof O ? O[K] | FormWhole<O> : never) : never) : never;
+/**
+ * The arguments of a form that leaves one slot holding one kind: the slot's value, which may be left out when
+ * `Omittable`, or `Held`, the arguments of that kind's own builder.
+ */
+export type FormArgs<C, K extends PropertyKey, Held extends readonly unknown[], Omittable extends boolean> = C extends unknown
+	? (Omittable extends true ? [value?: FormValue<C, K>] : [value: FormValue<C, K>]) | Held
+	: never;
+/**
+ * The arguments of a form that leaves one list slot: its items, one array of them, and from a builder of loose input
+ * the config that holds them.
+ */
+export type FormItems<C, K extends PropertyKey> =
+	ConfigObject<C> extends infer O
+		? O extends unknown
+			? K extends keyof O
+				? Extract<O[K], readonly unknown[]> | [items: Extract<O[K], readonly unknown[]> | FormWhole<O>]
+				: never
+			: never
+		: never;
+type FormWhole<O> = '$type' extends keyof O ? O : never;
 /**
  * OmitLeadingOption<Args, K> — a positional builder's argument tuples with `K`
  * taken out of the options object a tuple leads with. A tuple whose options keep
@@ -1015,19 +1041,23 @@ type AlwaysReadKeys<T> = RequiredKeys<{ [P in NarrowedKeys<T> as undefined exten
 type NarrowedLooseValue<N, P extends PropertyKey, K extends keyof FieldsOf<N>, Wide, Read, Scalars, Strings, NsMap> =
 	| WrapperLooseValue<N, K, Scalars, Strings, [0], NsMap, []>
 	| WithRefusedWords<
-			WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>,
+			WithoutNarrowedOut<WidenSlotValue<Exclude<Read, undefined>, Scalars, Strings, [0], NsMap>, Exclude<Read, undefined>, NarrowedOutKinds<ItemOfRead<Wide>, ItemOfRead<Read>>>,
 			{
 				readonly __refusedWords__?: N extends { readonly __refusedWords__?: infer W } ? W : {};
-				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOf<Wide>, ItemOf<Read>, Strings> };
+				readonly __foldKeywords__?: N extends { readonly __foldKeywords__?: infer W } ? W : {};
+				readonly __shadowedTexts__?: { readonly [Q in P]: ShadowedAtSlot<N, Q> | NarrowedOutTexts<ItemOfRead<Wide>, ItemOfRead<Read>, Strings> };
 			},
-			P
+			P,
+			ItemOfRead<Read>
 	  >;
 
 type FieldAt<N, P> = { [K in keyof FieldsOf<N>]-?: [SlotKey<N, K & string>] extends [P] ? K : never }[keyof FieldsOf<N>];
 
-type ItemOf<Read> = Read extends readonly (infer Item)[] ? Item : Read;
-
 type ShadowedAtSlot<N, P extends PropertyKey> = N extends { readonly __shadowedTexts__?: { readonly [Q in P]: infer Texts } } ? Texts : never;
+
+type WithoutNarrowedOut<V, Read, Kinds> = [Kinds] extends [never] ? V : [Read] extends [readonly unknown[]] ? ExceptItemKinds<V, Kinds> : ExceptKinds<V, Kinds>;
+
+type NarrowedOutKinds<Wide, Read> = Exclude<KindsOf<Wide>, KindsOf<Read>>;
 
 type NarrowedOutTexts<Wide, Read, Strings> = Exclude<WidenStringKindId<Exclude<BareKindId<Wide>, Read>, Strings>, WidenStringKindId<BareKindId<Read>, Strings>>;
 
@@ -1160,8 +1190,24 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 	? never
 	:
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
-			| BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+			| ([NarrowedKindsOf<T>] extends [never]
+					? BareArms<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptKinds<BareArms<T, Scalars, Strings, Depth, NsMap, Visited>, NarrowedKindsOf<T>>)
 			| (IsSingleType<T> extends true ? LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited> : never);
+
+/** @internal — the kind ids of the nodes in `T`. */
+type KindsOf<T> = T extends { readonly $type: infer K } ? K : never;
+
+/** @internal — the kind ids of the members of `T` that are narrower than their kind. */
+type NarrowedKindsOf<T> = T extends { readonly $type: infer K } ? ([NarrowedKeys<T>] extends [never] ? never : K) : never;
+
+/** @internal — `V` without the nodes and tagged bags of the kinds `Kinds`. The resolver places a value by its `$type`
+ *  before it tries any bare slot, so a value of a kind the slot holds, but not in this form, never reaches another
+ *  kind's bare slot. An array goes to a list kind, whose own slot says what the items may be. */
+type ExceptKinds<V, Kinds> = Exclude<V, { readonly $type: Kinds }>;
+
+/** @internal — {@link ExceptKinds} for the input of a slot that holds a list: of each item, and of an item given alone. */
+type ExceptItemKinds<V, Kinds> = V extends readonly unknown[] ? { readonly [I in keyof V]: ExceptKinds<V[I], Kinds> } : ExceptKinds<V, Kinds>;
 
 /** @internal — {@link BareArm} for each member of a union. */
 type BareArms<
@@ -1196,17 +1242,21 @@ type WidenKindId<I, NsMap> = I extends keyof NsMap ? (NsMap[I] extends { readonl
 type WidenScalarKindId<I, Scalars> = I extends keyof Scalars ? Scalars[I] : never;
 type WidenStringKindId<I, Strings> = I extends keyof Strings ? Strings[I] : never;
 
-/** Widen a child slot type for the loose-config surface (applies WidenValue to arrays and single values). */
+/** Widen a child slot type for the loose-config surface: each member of a union on its own, without the kinds the slot holds
+ *  only in the narrower form of another member. */
 type WidenChildSlot<
 	T,
 	Scalars = {},
 	Strings = {},
 	Depth extends number[] = [],
 	NsMap = {},
-	Visited extends number[] = []
+	Visited extends number[] = [],
+	Narrowed = NarrowedKindsOf<T>
 > = T extends readonly unknown[]
 	? WidenArrayMembers<T, Scalars, Strings, Depth, NsMap, Visited>
-	: WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>;
+	: [Exclude<Narrowed, KindsOf<T>>] extends [never]
+		? WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>
+		: ExceptKinds<WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>, Exclude<Narrowed, KindsOf<T>>>;
 
 // ---------------------------------------------------------------------------
 // NodeNs<T> — single computed base per-kind namespace

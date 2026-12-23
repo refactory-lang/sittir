@@ -15,8 +15,7 @@ import type {
 	PlainBuilders,
 	RefuseUndeclared,
 	RefusingInput,
-	SupertypeSurface,
-	FoldRead,
+	FoldGiven,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -171,14 +170,28 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'import_spec_list_arm'
 ]);
 
+function _refuseMember(
+	v: unknown,
+	members: (() => readonly (readonly [string, number])[]) | undefined,
+	where: string | undefined
+): void {
+	const member = members?.().find(([text]) => text === v);
+	if (member !== undefined)
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id: kinds.${TSKindId[member[1]]}`);
+}
+
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
 	refused: ReadonlyMap<string, string>,
-	where: string | undefined
+	where: string | undefined,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
-	if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
+	if (reason !== undefined) {
+		_refuseMember(v, members, where);
+		throw new Error(`${where}: '${v}' ${reason}`);
+	}
 	return word(v);
 }
 
@@ -186,13 +199,17 @@ function _buildGuardedText(
 	v: string,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const entry = _leafRegistry[kind]!;
 	if (entry.values !== undefined && !entry.values.includes(v)) {
+		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
-	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
+	return refused === undefined || entry.word === undefined
+		? entry.factory(v)
+		: _wordAt(v, entry.word, refused, where, members);
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
@@ -225,7 +242,8 @@ function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const direct = kinds.includes(kind);
@@ -238,7 +256,7 @@ function _resolveBareText(
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
-			: _wordAt(v, entry.word, refused, where);
+			: _wordAt(v, entry.word, refused, where, members);
 	}
 	return undefined;
 }
@@ -528,7 +546,8 @@ function _resolveOne<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -556,10 +575,12 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
+		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
 		if (leaf !== undefined) return leaf as Admit<T>;
-		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+		if (branchKinds.length === 0 && leafKinds.length === 1)
+			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 		if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 			);
@@ -601,6 +622,7 @@ function _resolveOne<T>(
 		}
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 			);
@@ -617,6 +639,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+		_refuseMember(v, members, where);
 		throw new Error(
 			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 		);
@@ -630,11 +653,12 @@ function _resolveMany<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 }
 
 function _listElements(
@@ -670,7 +694,8 @@ function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
@@ -679,7 +704,7 @@ function _resolveOneLeaf<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined)
-		return _buildGuardedText(v, kind, refused, where) as Admit<T>;
+		return _buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined)
 		return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -1047,11 +1072,12 @@ function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where));
+	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where, members));
 }
 
 function _resolveManyBranch<T>(
@@ -2188,22 +2214,7 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
 	input: I & RefuseUndeclared<I, T.PointerType.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.PointerType,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.PointerType;
-			readonly type: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly type: infer X } ? X : I,
-				{},
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildPointerType>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.PointerType, 'type', true>, TSKindId.PointerType, T.FoldFacts>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);

@@ -4237,10 +4237,7 @@ The text-token rules enrich minted (`mintInlineTextTokens`): each is a visible r
 
 ### `packages/codegen/src/compiler/types.ts::NarrowedField`
 
-```text
-/** One field a refine form pins to a single literal: the enclosing field
- *  name and the chosen string value. */
-```
+One slot a refine form sets, as link reads it from a selection: what it selects (a literal, an arm by its index, or a text to match against the choice's strings and fixed-text arms) and where: the enclosing field's name, or, when no field encloses it, the id of the rule in the kind's own body that leads to the choice: the choice itself, or the symbol that names a hidden rule holding it. A choice in a hidden rule is one rule wherever it is named, so its own id would not tell two places apart.
 
 ### `packages/codegen/src/compiler/types.ts::LinkedRefineForm`
 
@@ -6163,9 +6160,8 @@ Records a `ConfigIssue` in link's sink as `groups-config-invalid` or `refine-con
  * read that stamp. Returns an array because a form may narrow multiple
  * selections (e.g. `opening` and `closing` simultaneously).
  *
- * @returns Array of `{ fieldName, literal }` tuples. `fieldName` is the
- *   enclosing field (when the selection targets a field-wrapped choice)
- *   and `literal` is the chosen string value. Entries whose selection
+ * @returns One `NarrowedField` per selection, placed by the enclosing
+ *   field, or by a rule id when it has none. Entries whose selection
  *   can't be resolved to a string (e.g. numeric selection into a
  *   non-string branch) are omitted — those forms still narrow the
  *   choice shape at parse time but don't qualify for auto-stamp.
@@ -7275,7 +7271,7 @@ Gives each fold's display the body of the first kind under it, reowned to the di
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
-Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it refuses a `merge` (`isMergeDisplay`) whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`), as `merge-shape-differs` (`mergeRefusal`). A copy fold, whose display is one of its kinds, is not checked there: where a copy holds other kinds of another fold than its source, the copy's narrowing read names them (`emitters/factories.ts::foldReadsUnder`), and the run-time check places them through it. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it stamps each display slot with the slots under it (`stampFoldedSlots`), and refuses a `merge` (`isMergeDisplay`) whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`), as `merge-shape-differs` (`mergeRefusal`). A copy fold, whose display is one of its kinds, is not checked there: where a copy holds other kinds of another fold than its source, the copy's narrowing read names them (`emitters/factories.ts::foldReadsUnder`), and the run-time check places them through it. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
 

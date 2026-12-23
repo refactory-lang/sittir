@@ -181,7 +181,11 @@ Two committed ratchets back the run (both only ever tighten):
   every such code is guarded and a cleared code stays cleared, and a code
   with any fatal (`fail`) row has ceiling 0 whatever the file says. A
   missing file means every ceiling is 0, which is the state today. The
-  file stores only positive ceilings. When a run reports a code below its
+  file stores only positive ceilings. A grammar outside the stable ones has
+  rows in the report and no ceiling: only its fatal codes are judged, so
+  `validate history` shows what moved and nothing else fails. CI's rows job
+  validates every grammar, and builds the bindings the napi build leaves
+  out. When a run reports a code below its
   ceiling, lower the ceiling in the same commit, or remove the entry once
   the code reaches 0. A grammar row that cannot proceed (`canProceed:
   false`) is never counted: regeneration stops on it unless the grammar's

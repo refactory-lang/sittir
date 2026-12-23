@@ -9,7 +9,7 @@ import type {
 	ScopedTypeIdentifier,
 	ScopedTypeIdentifierInExpressionPosition
 } from '../types-internal.js';
-import { literalValueIs, noFormBuildsError, partIs, spelledValueIs } from '@sittir/common/portable/utils';
+import { literalValueIs, noFormBuildsError, partIs, spelledValueIs, statesOnly } from '@sittir/common/portable/utils';
 import type { RustNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
 const isNode = (value: unknown): value is RustNode => isAnyNode(value);
@@ -771,7 +771,15 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -787,7 +795,13 @@ const clause_import_alias$227_name = (value: clause_import_alias$Slots['name']) 
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -859,7 +873,15 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -887,7 +909,13 @@ const clause_import_list$226_useClauses$item = (value: clause_import_list$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -939,7 +967,15 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -955,7 +991,13 @@ const clause_import_list_scoped$225_path = (value: clause_import_list_scoped$Slo
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -3799,7 +3841,43 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 			case 'usize':
 				return 70;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'u8') return 59;
+					if (value === 'i8') return 60;
+					if (value === 'u16') return 61;
+					if (value === 'i16') return 62;
+					if (value === 'u32') return 63;
+					if (value === 'i32') return 64;
+					if (value === 'u64') return 65;
+					if (value === 'i64') return 66;
+					if (value === 'u128') return 67;
+					if (value === 'i128') return 68;
+					if (value === 'isize') return 69;
+					if (value === 'usize') return 70;
+					if (value === 'f32') return 71;
+					if (value === 'f64') return 72;
+					if (value === 'bool') return 73;
+					if (value === 'str') return 74;
+					if (value === 'char') return 75;
+					return b.identifier(value);
+				}
+				if (value === 'u8') return 59;
+				if (value === 'i8') return 60;
+				if (value === 'u16') return 61;
+				if (value === 'i16') return 62;
+				if (value === 'u32') return 63;
+				if (value === 'i32') return 64;
+				if (value === 'u64') return 65;
+				if (value === 'i64') return 66;
+				if (value === 'u128') return 67;
+				if (value === 'i128') return 68;
+				if (value === 'isize') return 69;
+				if (value === 'usize') return 70;
+				if (value === 'f32') return 71;
+				if (value === 'f64') return 72;
+				if (value === 'bool') return 73;
+				if (value === 'str') return 74;
+				if (value === 'char') return 75;
 				return b.identifier(value);
 		}
 	}
@@ -3824,7 +3902,41 @@ const clause_where_predicate$211_left = (value: clause_where_predicate$Slots['le
 		case 'clause.bounds.higher_ranked':
 			return unbuilt('clause.where.predicate.left', value);
 		case 'identifier':
-			return identifier$1(value);
+			return statesOnly(value, 'u8')
+				? 59
+				: statesOnly(value, 'i8')
+					? 60
+					: statesOnly(value, 'u16')
+						? 61
+						: statesOnly(value, 'i16')
+							? 62
+							: statesOnly(value, 'u32')
+								? 63
+								: statesOnly(value, 'i32')
+									? 64
+									: statesOnly(value, 'u64')
+										? 65
+										: statesOnly(value, 'i64')
+											? 66
+											: statesOnly(value, 'u128')
+												? 67
+												: statesOnly(value, 'i128')
+													? 68
+													: statesOnly(value, 'isize')
+														? 69
+														: statesOnly(value, 'usize')
+															? 70
+															: statesOnly(value, 'f32')
+																? 71
+																: statesOnly(value, 'f64')
+																	? 72
+																	: statesOnly(value, 'bool')
+																		? 73
+																		: statesOnly(value, 'str')
+																			? 74
+																			: statesOnly(value, 'char')
+																				? 75
+																				: identifier$1(value);
 		case 'lifetime':
 		case 'identifier.lifetime':
 			return identifier_lifetime$238(value);
@@ -11901,8 +12013,109 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -11951,7 +12164,135 @@ const element_macro_token_repetition$188_tokens = (value: element_macro_token_re
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12449,8 +12790,109 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -12502,7 +12944,135 @@ const element_macro_token_repetition_pattern$185_tokenPatterns = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -12947,8 +13517,109 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -12997,7 +13668,135 @@ const element_macro_token_tree$408_tokens = (value: element_macro_token_tree$408
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13442,8 +14241,109 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -13492,7 +14392,135 @@ const element_macro_token_tree$409_tokens = (value: element_macro_token_tree$409
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -13937,8 +14965,109 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -13987,7 +15116,135 @@ const element_macro_token_tree$410_tokens = (value: element_macro_token_tree$410
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14432,8 +15689,109 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -14482,7 +15840,135 @@ const element_macro_token_tree_brace$410_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -14927,8 +16413,109 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -14977,7 +16564,135 @@ const element_macro_token_tree_bracket$409_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -15419,8 +17134,109 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -15466,7 +17282,135 @@ const element_macro_token_tree_delimited$411_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -15903,8 +17847,109 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -15950,7 +17995,135 @@ const element_macro_token_tree_delimited$412_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16387,8 +18560,109 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -16434,7 +18708,135 @@ const element_macro_token_tree_delimited$413_tokens = (value: element_macro_toke
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -16873,8 +19275,109 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -16920,7 +19423,135 @@ const element_macro_token_tree_delimited_brace$413_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17359,8 +19990,109 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -17406,7 +20138,135 @@ const element_macro_token_tree_delimited_bracket$412_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -17845,8 +20705,109 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -17892,7 +20853,135 @@ const element_macro_token_tree_delimited_paren$411_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.nonSpecialToken(literal_boolean_false$119(value));
@@ -18332,8 +21421,109 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -18382,7 +21572,135 @@ const element_macro_token_tree_paren$408_tokens = (value: element_macro_token_tr
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -18830,8 +22148,109 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -18883,7 +22302,135 @@ const element_macro_token_tree_pattern$405_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19331,8 +22878,109 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -19384,7 +23032,135 @@ const element_macro_token_tree_pattern$406_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -19832,8 +23608,109 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -19885,7 +23762,135 @@ const element_macro_token_tree_pattern$407_tokens = (value: element_macro_token_
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20335,8 +24340,109 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -20388,7 +24494,135 @@ const element_macro_token_tree_pattern_brace$407_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -20838,8 +25072,109 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -20891,7 +25226,135 @@ const element_macro_token_tree_pattern_bracket$406_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -21341,8 +25804,109 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 			case '||':
 				return b.nonSpecialToken(78);
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(58);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === 'u8') return b.nonSpecialToken(59);
+					if (value === 'i8') return b.nonSpecialToken(60);
+					if (value === 'u16') return b.nonSpecialToken(61);
+					if (value === 'i16') return b.nonSpecialToken(62);
+					if (value === 'u32') return b.nonSpecialToken(63);
+					if (value === 'i32') return b.nonSpecialToken(64);
+					if (value === 'u64') return b.nonSpecialToken(65);
+					if (value === 'i64') return b.nonSpecialToken(66);
+					if (value === 'u128') return b.nonSpecialToken(67);
+					if (value === 'i128') return b.nonSpecialToken(68);
+					if (value === 'isize') return b.nonSpecialToken(69);
+					if (value === 'usize') return b.nonSpecialToken(70);
+					if (value === 'f32') return b.nonSpecialToken(71);
+					if (value === 'f64') return b.nonSpecialToken(72);
+					if (value === 'bool') return b.nonSpecialToken(73);
+					if (value === 'str') return b.nonSpecialToken(74);
+					if (value === 'char') return b.nonSpecialToken(75);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(48);
+					if (value === 'async') return b.nonSpecialToken(113);
+					if (value === 'await') return b.nonSpecialToken(111);
+					if (value === 'break') return b.nonSpecialToken(108);
+					if (value === 'const') return b.nonSpecialToken(36);
+					if (value === 'continue') return b.nonSpecialToken(109);
+					if (value === 'default') return b.nonSpecialToken(51);
+					if (value === 'enum') return b.nonSpecialToken(34);
+					if (value === 'fn') return b.nonSpecialToken(39);
+					if (value === 'for') return b.nonSpecialToken(42);
+					if (value === 'gen') return b.nonSpecialToken(52);
+					if (value === 'if') return b.nonSpecialToken(102);
+					if (value === 'impl') return b.nonSpecialToken(56);
+					if (value === 'let') return b.nonSpecialToken(45);
+					if (value === 'loop') return b.nonSpecialToken(106);
+					if (value === 'match') return b.nonSpecialToken(104);
+					if (value === 'mod') return b.nonSpecialToken(138);
+					if (value === 'pub') return b.nonSpecialToken(139);
+					if (value === 'return') return b.nonSpecialToken(99);
+					if (value === 'static') return b.nonSpecialToken(132);
+					if (value === 'struct') return b.nonSpecialToken(140);
+					if (value === 'trait') return b.nonSpecialToken(41);
+					if (value === 'type') return b.nonSpecialToken(37);
+					if (value === 'union') return b.nonSpecialToken(33);
+					if (value === 'unsafe') return b.nonSpecialToken(112);
+					if (value === 'use') return b.nonSpecialToken(46);
+					if (value === 'where') return b.nonSpecialToken(40);
+					if (value === 'while') return b.nonSpecialToken(105);
 					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(58);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === 'u8') return b.nonSpecialToken(59);
+				if (value === 'i8') return b.nonSpecialToken(60);
+				if (value === 'u16') return b.nonSpecialToken(61);
+				if (value === 'i16') return b.nonSpecialToken(62);
+				if (value === 'u32') return b.nonSpecialToken(63);
+				if (value === 'i32') return b.nonSpecialToken(64);
+				if (value === 'u64') return b.nonSpecialToken(65);
+				if (value === 'i64') return b.nonSpecialToken(66);
+				if (value === 'u128') return b.nonSpecialToken(67);
+				if (value === 'i128') return b.nonSpecialToken(68);
+				if (value === 'isize') return b.nonSpecialToken(69);
+				if (value === 'usize') return b.nonSpecialToken(70);
+				if (value === 'f32') return b.nonSpecialToken(71);
+				if (value === 'f64') return b.nonSpecialToken(72);
+				if (value === 'bool') return b.nonSpecialToken(73);
+				if (value === 'str') return b.nonSpecialToken(74);
+				if (value === 'char') return b.nonSpecialToken(75);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(48);
+				if (value === 'async') return b.nonSpecialToken(113);
+				if (value === 'await') return b.nonSpecialToken(111);
+				if (value === 'break') return b.nonSpecialToken(108);
+				if (value === 'const') return b.nonSpecialToken(36);
+				if (value === 'continue') return b.nonSpecialToken(109);
+				if (value === 'default') return b.nonSpecialToken(51);
+				if (value === 'enum') return b.nonSpecialToken(34);
+				if (value === 'fn') return b.nonSpecialToken(39);
+				if (value === 'for') return b.nonSpecialToken(42);
+				if (value === 'gen') return b.nonSpecialToken(52);
+				if (value === 'if') return b.nonSpecialToken(102);
+				if (value === 'impl') return b.nonSpecialToken(56);
+				if (value === 'let') return b.nonSpecialToken(45);
+				if (value === 'loop') return b.nonSpecialToken(106);
+				if (value === 'match') return b.nonSpecialToken(104);
+				if (value === 'mod') return b.nonSpecialToken(138);
+				if (value === 'pub') return b.nonSpecialToken(139);
+				if (value === 'return') return b.nonSpecialToken(99);
+				if (value === 'static') return b.nonSpecialToken(132);
+				if (value === 'struct') return b.nonSpecialToken(140);
+				if (value === 'trait') return b.nonSpecialToken(41);
+				if (value === 'type') return b.nonSpecialToken(37);
+				if (value === 'union') return b.nonSpecialToken(33);
+				if (value === 'unsafe') return b.nonSpecialToken(112);
+				if (value === 'use') return b.nonSpecialToken(46);
+				if (value === 'where') return b.nonSpecialToken(40);
+				if (value === 'while') return b.nonSpecialToken(105);
 				return b.nonSpecialToken(b.identifier(value));
 		}
 	}
@@ -21394,7 +25958,135 @@ const element_macro_token_tree_pattern_paren$405_tokens = (
 		case 'identifier':
 			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
 			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
-			return b.nonSpecialToken(identifier$1(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 58
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, 'u8')
+									? 59
+									: statesOnly(value, 'i8')
+										? 60
+										: statesOnly(value, 'u16')
+											? 61
+											: statesOnly(value, 'i16')
+												? 62
+												: statesOnly(value, 'u32')
+													? 63
+													: statesOnly(value, 'i32')
+														? 64
+														: statesOnly(value, 'u64')
+															? 65
+															: statesOnly(value, 'i64')
+																? 66
+																: statesOnly(value, 'u128')
+																	? 67
+																	: statesOnly(value, 'i128')
+																		? 68
+																		: statesOnly(value, 'isize')
+																			? 69
+																			: statesOnly(value, 'usize')
+																				? 70
+																				: statesOnly(value, 'f32')
+																					? 71
+																					: statesOnly(value, 'f64')
+																						? 72
+																						: statesOnly(value, 'bool')
+																							? 73
+																							: statesOnly(value, 'str')
+																								? 74
+																								: statesOnly(value, 'char')
+																									? 75
+																									: statesOnly(value, '_')
+																										? 136
+																										: statesOnly(value, 'as')
+																											? 48
+																											: statesOnly(value, 'async')
+																												? 113
+																												: statesOnly(value, 'await')
+																													? 111
+																													: statesOnly(value, 'break')
+																														? 108
+																														: statesOnly(value, 'const')
+																															? 36
+																															: statesOnly(value, 'continue')
+																																? 109
+																																: statesOnly(value, 'default')
+																																	? 51
+																																	: statesOnly(value, 'enum')
+																																		? 34
+																																		: statesOnly(value, 'fn')
+																																			? 39
+																																			: statesOnly(value, 'for')
+																																				? 42
+																																				: statesOnly(value, 'gen')
+																																					? 52
+																																					: statesOnly(value, 'if')
+																																						? 102
+																																						: statesOnly(value, 'impl')
+																																							? 56
+																																							: statesOnly(value, 'let')
+																																								? 45
+																																								: statesOnly(value, 'loop')
+																																									? 106
+																																									: statesOnly(value, 'match')
+																																										? 104
+																																										: statesOnly(value, 'mod')
+																																											? 138
+																																											: statesOnly(value, 'pub')
+																																												? 139
+																																												: statesOnly(value, 'return')
+																																													? 99
+																																													: statesOnly(value, 'static')
+																																														? 132
+																																														: statesOnly(
+																																																	value,
+																																																	'struct'
+																																															  )
+																																															? 140
+																																															: statesOnly(
+																																																		value,
+																																																		'trait'
+																																																  )
+																																																? 41
+																																																: statesOnly(
+																																																			value,
+																																																			'type'
+																																																	  )
+																																																	? 37
+																																																	: statesOnly(
+																																																				value,
+																																																				'union'
+																																																		  )
+																																																		? 33
+																																																		: statesOnly(
+																																																					value,
+																																																					'unsafe'
+																																																			  )
+																																																			? 112
+																																																			: statesOnly(
+																																																						value,
+																																																						'use'
+																																																				  )
+																																																				? 46
+																																																				: statesOnly(
+																																																							value,
+																																																							'where'
+																																																					  )
+																																																					? 40
+																																																					: statesOnly(
+																																																								value,
+																																																								'while'
+																																																						  )
+																																																						? 105
+																																																						: identifier$1(
+																																																								value
+																																																							)
+			);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92660,7 +97352,11 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'super') return 129;
+					return b.identifier(value);
+				}
+				if (value === 'super') return 129;
 				return b.identifier(value);
 		}
 	}
@@ -92674,7 +97370,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	switch (value.$path) {
 		case 'identifier':
 			if (value.$value === 'super') return identifier$129(value);
-			return identifier$1(value);
+			return statesOnly(value, 'super') ? 129 : identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -92708,7 +97404,15 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -92724,7 +97428,13 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92793,7 +97503,15 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -92809,7 +97527,13 @@ const identifier_qualified$263_qualifier = (value: identifier_qualified$263$Slot
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -92881,7 +97605,15 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -92897,7 +97629,13 @@ const identifier_qualified$264_qualifier = (value: identifier_qualified$262_264$
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95298,7 +100036,15 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -95330,7 +100076,13 @@ const pattern_range$421_start = (value: pattern_range$Slots['start']) => {
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95494,7 +100246,15 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -95526,7 +100286,13 @@ const pattern_range_exclusive$419_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95690,7 +100456,15 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -95722,7 +100496,13 @@ const pattern_range_exclusive$420_end = (value: pattern_range_exclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -95886,7 +100666,15 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -95918,7 +100706,13 @@ const pattern_range_exclusive$420_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96082,7 +100876,15 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -96114,7 +100916,13 @@ const pattern_range_exclusive$421_start = (value: pattern_range_exclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96278,7 +101086,15 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -96310,7 +101126,13 @@ const pattern_range_inclusive$419_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96474,7 +101296,15 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -96506,7 +101336,13 @@ const pattern_range_inclusive$420_end = (value: pattern_range_inclusive$Slots['e
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96670,7 +101506,15 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -96702,7 +101546,13 @@ const pattern_range_inclusive$420_start = (value: pattern_range_inclusive$Slots[
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -96866,7 +101716,15 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -96898,7 +101756,13 @@ const pattern_range_inclusive_legacy$420_end = (value: pattern_range_inclusive_l
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -97062,7 +101926,15 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -97094,7 +101966,13 @@ const pattern_range_inclusive_legacy$420_start = (value: pattern_range_inclusive
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');
@@ -113857,7 +118735,15 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			case 'super':
 				return 129;
 			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'self') return 479;
+					if (value === 'super') return 129;
+					if (value === 'crate') return 130;
+					return b.identifier(value);
+				}
+				if (value === 'self') return 479;
+				if (value === 'super') return 129;
+				if (value === 'crate') return 130;
 				return b.identifier(value);
 		}
 	}
@@ -113885,7 +118771,13 @@ const statement_import$223_argument = (value: statement_import$Slots['argument']
 			if (value.$value === 'super') return identifier$129(value);
 			if (value.$value === 'crate') return identifier$130(value);
 			if (value.$value === 'self') return identifier$479(value);
-			return identifier$1(value);
+			return statesOnly(value, 'self')
+				? 479
+				: statesOnly(value, 'super')
+					? 129
+					: statesOnly(value, 'crate')
+						? 130
+						: identifier$1(value);
 		case 'metavariable':
 		case 'identifier.metavariable': {
 			if (value.attributes !== undefined) return unrouted('identifier.metavariable', 'attributes');

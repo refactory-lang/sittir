@@ -1,57 +1,25 @@
 import type { GrammarJson } from '@sittir/model/grammar-json';
-
 export const regexGrammarShape = {
 	name: 'regex',
 	rules: {
 		pattern: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'alternation'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'term'
-				}
+				{ type: 'SYMBOL', name: 'alternation' },
+				{ type: 'SYMBOL', name: 'term' }
 			]
 		},
 		alternation: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'SYMBOL',
-							name: 'term'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
+				{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'term' }, { type: 'BLANK' }] },
 				{
 					type: 'REPEAT1',
 					content: {
 						type: 'SEQ',
 						members: [
-							{
-								type: 'STRING',
-								value: '|'
-							},
-							{
-								type: 'CHOICE',
-								members: [
-									{
-										type: 'SYMBOL',
-										name: 'term'
-									},
-									{
-										type: 'BLANK'
-									}
-								]
-							}
+							{ type: 'STRING', value: '|' },
+							{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'term' }, { type: 'BLANK' }] }
 						]
 					}
 				}
@@ -65,78 +33,24 @@ export const regexGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'start_assertion'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'end_assertion'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'boundary_assertion'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'non_boundary_assertion'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'lookaround_assertion'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'pattern_character'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'character_class'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'posix_character_class'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'any_character'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'decimal_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'character_class_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: '_character_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'backreference_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'named_group_backreference'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'anonymous_capturing_group'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'named_capturing_group'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'non_capturing_group'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'inline_flags_group'
-							}
+							{ type: 'SYMBOL', name: 'start_assertion' },
+							{ type: 'SYMBOL', name: 'end_assertion' },
+							{ type: 'SYMBOL', name: 'boundary_assertion' },
+							{ type: 'SYMBOL', name: 'non_boundary_assertion' },
+							{ type: 'SYMBOL', name: 'lookaround_assertion' },
+							{ type: 'SYMBOL', name: 'pattern_character' },
+							{ type: 'SYMBOL', name: 'character_class' },
+							{ type: 'SYMBOL', name: 'posix_character_class' },
+							{ type: 'SYMBOL', name: 'any_character' },
+							{ type: 'SYMBOL', name: 'decimal_escape' },
+							{ type: 'SYMBOL', name: 'character_class_escape' },
+							{ type: 'SYMBOL', name: '_character_escape' },
+							{ type: 'SYMBOL', name: 'backreference_escape' },
+							{ type: 'SYMBOL', name: 'named_group_backreference' },
+							{ type: 'SYMBOL', name: 'anonymous_capturing_group' },
+							{ type: 'SYMBOL', name: 'named_capturing_group' },
+							{ type: 'SYMBOL', name: 'non_capturing_group' },
+							{ type: 'SYMBOL', name: 'inline_flags_group' }
 						]
 					},
 					{
@@ -145,216 +59,93 @@ export const regexGrammarShape = {
 							{
 								type: 'CHOICE',
 								members: [
-									{
-										type: 'SYMBOL',
-										name: 'zero_or_more'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'one_or_more'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'optional'
-									},
-									{
-										type: 'SYMBOL',
-										name: 'count_quantifier'
-									}
+									{ type: 'SYMBOL', name: 'zero_or_more' },
+									{ type: 'SYMBOL', name: 'one_or_more' },
+									{ type: 'SYMBOL', name: 'optional' },
+									{ type: 'SYMBOL', name: 'count_quantifier' }
 								]
 							},
-							{
-								type: 'BLANK'
-							}
+							{ type: 'BLANK' }
 						]
 					}
 				]
 			}
 		},
-		any_character: {
-			type: 'STRING',
-			value: '.'
-		},
-		start_assertion: {
-			type: 'STRING',
-			value: '^'
-		},
-		end_assertion: {
-			type: 'STRING',
-			value: '$'
-		},
-		boundary_assertion: {
-			type: 'STRING',
-			value: '\\b'
-		},
-		non_boundary_assertion: {
-			type: 'STRING',
-			value: '\\B'
-		},
+		any_character: { type: 'STRING', value: '.' },
+		start_assertion: { type: 'STRING', value: '^' },
+		end_assertion: { type: 'STRING', value: '$' },
+		boundary_assertion: { type: 'STRING', value: '\\b' },
+		non_boundary_assertion: { type: 'STRING', value: '\\B' },
 		lookaround_assertion: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: '_lookahead_assertion'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_lookbehind_assertion'
-				}
+				{ type: 'SYMBOL', name: '_lookahead_assertion' },
+				{ type: 'SYMBOL', name: '_lookbehind_assertion' }
 			]
 		},
 		_lookahead_assertion: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '(?'
-				},
+				{ type: 'STRING', value: '(?' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'STRING',
-							value: '!'
-						}
+						{ type: 'STRING', value: '=' },
+						{ type: 'STRING', value: '!' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'pattern'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'SYMBOL', name: 'pattern' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		_lookbehind_assertion: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '(?<'
-				},
+				{ type: 'STRING', value: '(?<' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '='
-						},
-						{
-							type: 'STRING',
-							value: '!'
-						}
+						{ type: 'STRING', value: '=' },
+						{ type: 'STRING', value: '!' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'pattern'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'SYMBOL', name: 'pattern' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
-		pattern_character: {
-			type: 'PATTERN',
-			value: '[^\\^\\$\\\\\\.\\*\\+\\?\\(\\)\\[\\]\\|\\r?\\n]'
-		},
+		pattern_character: { type: 'PATTERN', value: '[^\\^\\$\\\\\\.\\*\\+\\?\\(\\)\\[\\]\\|\\r?\\n]' },
 		character_class: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '['
-				},
+				{ type: 'STRING', value: '[' },
+				{ type: 'CHOICE', members: [{ type: 'STRING', value: '^' }, { type: 'BLANK' }] },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '^'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '-' }, named: true, value: 'class_character' },
+						{ type: 'BLANK' }
 					]
 				},
+				{ type: 'REPEAT', content: { type: 'SYMBOL', name: '_class_atom' } },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '-'
-							},
-							named: true,
-							value: 'class_character'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '-' }, named: true, value: 'class_character' },
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'REPEAT',
-					content: {
-						type: 'SYMBOL',
-						name: '_class_atom'
-					}
-				},
-				{
-					type: 'CHOICE',
-					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '-'
-							},
-							named: true,
-							value: 'class_character'
-						},
-						{
-							type: 'BLANK'
-						}
-					]
-				},
-				{
-					type: 'STRING',
-					value: ']'
-				}
+				{ type: 'STRING', value: ']' }
 			]
 		},
 		posix_character_class: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '[:'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'posix_class_name'
-				},
-				{
-					type: 'STRING',
-					value: ':]'
-				}
+				{ type: 'STRING', value: '[:' },
+				{ type: 'SYMBOL', name: 'posix_class_name' },
+				{ type: 'STRING', value: ':]' }
 			]
 		},
-		posix_class_name: {
-			type: 'PATTERN',
-			value: '[a-zA-Z]+'
-		},
+		posix_class_name: { type: 'PATTERN', value: '[a-zA-Z]+' },
 		class_range: {
 			type: 'PREC_RIGHT',
 			value: 0,
@@ -364,57 +155,20 @@ export const regexGrammarShape = {
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_character'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'character_class_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'control_escape'
-							},
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'STRING',
-									value: '-'
-								},
-								named: true,
-								value: 'class_character'
-							}
+							{ type: 'SYMBOL', name: 'class_character' },
+							{ type: 'SYMBOL', name: 'character_class_escape' },
+							{ type: 'SYMBOL', name: 'control_escape' },
+							{ type: 'ALIAS', content: { type: 'STRING', value: '-' }, named: true, value: 'class_character' }
 						]
 					},
-					{
-						type: 'STRING',
-						value: '-'
-					},
+					{ type: 'STRING', value: '-' },
 					{
 						type: 'CHOICE',
 						members: [
-							{
-								type: 'SYMBOL',
-								name: 'class_character'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'character_class_escape'
-							},
-							{
-								type: 'SYMBOL',
-								name: 'control_escape'
-							},
-							{
-								type: 'ALIAS',
-								content: {
-									type: 'STRING',
-									value: '-'
-								},
-								named: true,
-								value: 'class_character'
-							}
+							{ type: 'SYMBOL', name: 'class_character' },
+							{ type: 'SYMBOL', name: 'character_class_escape' },
+							{ type: 'SYMBOL', name: 'control_escape' },
+							{ type: 'ALIAS', content: { type: 'STRING', value: '-' }, named: true, value: 'class_character' }
 						]
 					}
 				]
@@ -423,56 +177,21 @@ export const regexGrammarShape = {
 		_class_atom: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'class_character'
-				},
-				{
-					type: 'ALIAS',
-					content: {
-						type: 'STRING',
-						value: '\\-'
-					},
-					named: true,
-					value: 'identity_escape'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'character_class_escape'
-				},
-				{
-					type: 'SYMBOL',
-					name: '_character_escape'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'posix_character_class'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'class_range'
-				}
+				{ type: 'SYMBOL', name: 'class_character' },
+				{ type: 'ALIAS', content: { type: 'STRING', value: '\\-' }, named: true, value: 'identity_escape' },
+				{ type: 'SYMBOL', name: 'character_class_escape' },
+				{ type: 'SYMBOL', name: '_character_escape' },
+				{ type: 'SYMBOL', name: 'posix_character_class' },
+				{ type: 'SYMBOL', name: 'class_range' }
 			]
 		},
-		class_character: {
-			type: 'PATTERN',
-			value: '[^\\\\\\]\\-]'
-		},
+		class_character: { type: 'PATTERN', value: '[^\\\\\\]\\-]' },
 		anonymous_capturing_group: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '('
-				},
-				{
-					type: 'SYMBOL',
-					name: 'pattern'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(' },
+				{ type: 'SYMBOL', name: 'pattern' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		named_capturing_group: {
@@ -481,93 +200,45 @@ export const regexGrammarShape = {
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'STRING',
-							value: '(?<'
-						},
-						{
-							type: 'STRING',
-							value: '(?P<'
-						}
+						{ type: 'STRING', value: '(?<' },
+						{ type: 'STRING', value: '(?P<' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'group_name'
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'pattern'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'SYMBOL', name: 'group_name' },
+				{ type: 'STRING', value: '>' },
+				{ type: 'SYMBOL', name: 'pattern' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		non_capturing_group: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '(?:'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'pattern'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(?:' },
+				{ type: 'SYMBOL', name: 'pattern' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
 		inline_flags_group: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '(?'
-				},
+				{ type: 'STRING', value: '(?' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'SYMBOL',
-							name: 'flags'
-						},
+						{ type: 'SYMBOL', name: 'flags' },
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'SYMBOL',
-									name: 'flags'
-								},
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'flags'
-								}
+								{ type: 'SYMBOL', name: 'flags' },
+								{ type: 'STRING', value: '-' },
+								{ type: 'SYMBOL', name: 'flags' }
 							]
 						},
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: '-'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'flags'
-								}
+								{ type: 'STRING', value: '-' },
+								{ type: 'SYMBOL', name: 'flags' }
 							]
 						}
 					]
@@ -578,53 +249,26 @@ export const regexGrammarShape = {
 						{
 							type: 'SEQ',
 							members: [
-								{
-									type: 'STRING',
-									value: ':'
-								},
-								{
-									type: 'SYMBOL',
-									name: 'pattern'
-								}
+								{ type: 'STRING', value: ':' },
+								{ type: 'SYMBOL', name: 'pattern' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: ')' }
 			]
 		},
-		flags: {
-			type: 'PATTERN',
-			value: '[a-zA-Z]+'
-		},
+		flags: { type: 'PATTERN', value: '[a-zA-Z]+' },
 		zero_or_more: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '*'
-				},
+				{ type: 'STRING', value: '*' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '?'
-							},
-							named: true,
-							value: 'lazy'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '?' }, named: true, value: 'lazy' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -632,25 +276,12 @@ export const regexGrammarShape = {
 		one_or_more: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '+'
-				},
+				{ type: 'STRING', value: '+' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '?'
-							},
-							named: true,
-							value: 'lazy'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '?' }, named: true, value: 'lazy' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -658,25 +289,12 @@ export const regexGrammarShape = {
 		optional: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '?'
-				},
+				{ type: 'STRING', value: '?' },
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '?'
-							},
-							named: true,
-							value: 'lazy'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '?' }, named: true, value: 'lazy' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -687,47 +305,25 @@ export const regexGrammarShape = {
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'STRING',
-							value: '{'
-						},
+						{ type: 'STRING', value: '{' },
 						{
 							type: 'CHOICE',
 							members: [
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'SYMBOL',
-											name: 'decimal_digits'
-										},
+										{ type: 'SYMBOL', name: 'decimal_digits' },
 										{
 											type: 'CHOICE',
 											members: [
 												{
 													type: 'SEQ',
 													members: [
-														{
-															type: 'STRING',
-															value: ','
-														},
-														{
-															type: 'CHOICE',
-															members: [
-																{
-																	type: 'SYMBOL',
-																	name: 'decimal_digits'
-																},
-																{
-																	type: 'BLANK'
-																}
-															]
-														}
+														{ type: 'STRING', value: ',' },
+														{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'decimal_digits' }, { type: 'BLANK' }] }
 													]
 												},
-												{
-													type: 'BLANK'
-												}
+												{ type: 'BLANK' }
 											]
 										}
 									]
@@ -735,39 +331,20 @@ export const regexGrammarShape = {
 								{
 									type: 'SEQ',
 									members: [
-										{
-											type: 'STRING',
-											value: ','
-										},
-										{
-											type: 'SYMBOL',
-											name: 'decimal_digits'
-										}
+										{ type: 'STRING', value: ',' },
+										{ type: 'SYMBOL', name: 'decimal_digits' }
 									]
 								}
 							]
 						},
-						{
-							type: 'STRING',
-							value: '}'
-						}
+						{ type: 'STRING', value: '}' }
 					]
 				},
 				{
 					type: 'CHOICE',
 					members: [
-						{
-							type: 'ALIAS',
-							content: {
-								type: 'STRING',
-								value: '?'
-							},
-							named: true,
-							value: 'lazy'
-						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'ALIAS', content: { type: 'STRING', value: '?' }, named: true, value: 'lazy' },
+						{ type: 'BLANK' }
 					]
 				}
 			]
@@ -775,90 +352,42 @@ export const regexGrammarShape = {
 		backreference_escape: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '\\k'
-				},
-				{
-					type: 'STRING',
-					value: '<'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'group_name'
-				},
-				{
-					type: 'STRING',
-					value: '>'
-				}
+				{ type: 'STRING', value: '\\k' },
+				{ type: 'STRING', value: '<' },
+				{ type: 'SYMBOL', name: 'group_name' },
+				{ type: 'STRING', value: '>' }
 			]
 		},
 		named_group_backreference: {
 			type: 'SEQ',
 			members: [
-				{
-					type: 'STRING',
-					value: '(?P='
-				},
-				{
-					type: 'SYMBOL',
-					name: 'group_name'
-				},
-				{
-					type: 'STRING',
-					value: ')'
-				}
+				{ type: 'STRING', value: '(?P=' },
+				{ type: 'SYMBOL', name: 'group_name' },
+				{ type: 'STRING', value: ')' }
 			]
 		},
-		decimal_escape: {
-			type: 'PATTERN',
-			value: '\\\\[1-9][0-9]*'
-		},
+		decimal_escape: { type: 'PATTERN', value: '\\\\[1-9][0-9]*' },
 		character_class_escape: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'PATTERN',
-					value: '\\\\[dDsSwW]'
-				},
+				{ type: 'PATTERN', value: '\\\\[dDsSwW]' },
 				{
 					type: 'SEQ',
 					members: [
-						{
-							type: 'PATTERN',
-							value: '\\\\[pP]'
-						},
-						{
-							type: 'STRING',
-							value: '{'
-						},
-						{
-							type: 'SYMBOL',
-							name: 'unicode_property_value_expression'
-						},
-						{
-							type: 'STRING',
-							value: '}'
-						}
+						{ type: 'PATTERN', value: '\\\\[pP]' },
+						{ type: 'STRING', value: '{' },
+						{ type: 'SYMBOL', name: 'unicode_property_value_expression' },
+						{ type: 'STRING', value: '}' }
 					]
 				},
-				{
-					type: 'SYMBOL',
-					name: 'unicode_character_escape'
-				}
+				{ type: 'SYMBOL', name: 'unicode_character_escape' }
 			]
 		},
 		unicode_character_escape: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'PATTERN',
-					value: '\\\\u[0-9a-fA-F]{4}'
-				},
-				{
-					type: 'PATTERN',
-					value: '\\\\u\\{[0-9a-fA-F]{1,6}\\}'
-				}
+				{ type: 'PATTERN', value: '\\\\u[0-9a-fA-F]{4}' },
+				{ type: 'PATTERN', value: '\\\\u\\{[0-9a-fA-F]{1,6}\\}' }
 			]
 		},
 		unicode_property_value_expression: {
@@ -872,97 +401,53 @@ export const regexGrammarShape = {
 							members: [
 								{
 									type: 'ALIAS',
-									content: {
-										type: 'SYMBOL',
-										name: 'unicode_property'
-									},
+									content: { type: 'SYMBOL', name: 'unicode_property' },
 									named: true,
 									value: 'unicode_property_name'
 								},
-								{
-									type: 'STRING',
-									value: '='
-								}
+								{ type: 'STRING', value: '=' }
 							]
 						},
-						{
-							type: 'BLANK'
-						}
+						{ type: 'BLANK' }
 					]
 				},
 				{
 					type: 'ALIAS',
-					content: {
-						type: 'SYMBOL',
-						name: 'unicode_property'
-					},
+					content: { type: 'SYMBOL', name: 'unicode_property' },
 					named: true,
 					value: 'unicode_property_value'
 				}
 			]
 		},
-		unicode_property: {
-			type: 'PATTERN',
-			value: '[a-zA-Z_0-9]+'
-		},
+		unicode_property: { type: 'PATTERN', value: '[a-zA-Z_0-9]+' },
 		_character_escape: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'SYMBOL',
-					name: 'control_escape'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'control_letter_escape'
-				},
-				{
-					type: 'SYMBOL',
-					name: 'identity_escape'
-				}
+				{ type: 'SYMBOL', name: 'control_escape' },
+				{ type: 'SYMBOL', name: 'control_letter_escape' },
+				{ type: 'SYMBOL', name: 'identity_escape' }
 			]
 		},
 		control_escape: {
 			type: 'CHOICE',
 			members: [
-				{
-					type: 'PATTERN',
-					value: '\\\\[bfnrtv0]'
-				},
-				{
-					type: 'PATTERN',
-					value: '\\\\x[0-9a-fA-F]{2}'
-				}
+				{ type: 'PATTERN', value: '\\\\[bfnrtv0]' },
+				{ type: 'PATTERN', value: '\\\\x[0-9a-fA-F]{2}' }
 			]
 		},
-		control_letter_escape: {
-			type: 'PATTERN',
-			value: '\\\\c[a-zA-Z]'
-		},
+		control_letter_escape: { type: 'PATTERN', value: '\\\\c[a-zA-Z]' },
 		identity_escape: {
 			type: 'TOKEN',
 			content: {
 				type: 'SEQ',
 				members: [
-					{
-						type: 'STRING',
-						value: '\\'
-					},
-					{
-						type: 'PATTERN',
-						value: '[^kdDsSpPwWbfnrtv0-9]'
-					}
+					{ type: 'STRING', value: '\\' },
+					{ type: 'PATTERN', value: '[^kdDsSpPwWbfnrtv0-9]' }
 				]
 			}
 		},
-		group_name: {
-			type: 'PATTERN',
-			value: '[A-Za-z_][A-Za-z0-9_]*'
-		},
-		decimal_digits: {
-			type: 'PATTERN',
-			value: '\\d+'
-		}
+		group_name: { type: 'PATTERN', value: '[A-Za-z_][A-Za-z0-9_]*' },
+		decimal_digits: { type: 'PATTERN', value: '\\d+' }
 	},
 	supertypes: []
 } as const satisfies GrammarJson;

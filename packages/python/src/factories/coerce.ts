@@ -17,9 +17,6 @@ import type {
 	RefusingInput,
 	CoercedSpelling,
 	WithSpelling,
-	SupertypeSurface,
-	FoldRead,
-	FoldHoistedRead,
 	FoldItems,
 	FoldGiven,
 	FoldBuilt
@@ -207,14 +204,28 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'escape_interpolation'
 ]);
 
+function _refuseMember(
+	v: unknown,
+	members: (() => readonly (readonly [string, number])[]) | undefined,
+	where: string | undefined
+): void {
+	const member = members?.().find(([text]) => text === v);
+	if (member !== undefined)
+		throw new Error(`${where}: '${member[0]}' is an enum member, given by its kind id: kinds.${TSKindId[member[1]]}`);
+}
+
 function _wordAt(
 	v: string,
 	word: (text: string) => AnyUntypedNode | number,
 	refused: ReadonlyMap<string, string>,
-	where: string | undefined
+	where: string | undefined,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const reason = refused.get(v);
-	if (reason !== undefined) throw new Error(`${where}: '${v}' ${reason}`);
+	if (reason !== undefined) {
+		_refuseMember(v, members, where);
+		throw new Error(`${where}: '${v}' ${reason}`);
+	}
 	return word(v);
 }
 
@@ -222,13 +233,17 @@ function _buildGuardedText(
 	v: string,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number {
 	const entry = _leafRegistry[kind]!;
 	if (entry.values !== undefined && !entry.values.includes(v)) {
+		_refuseMember(v, members, where);
 		throw new Error(`${JSON.stringify(v)} is not the text of ${kind}: expected one of ${JSON.stringify(entry.values)}`);
 	}
-	return refused === undefined || entry.word === undefined ? entry.factory(v) : _wordAt(v, entry.word, refused, where);
+	return refused === undefined || entry.word === undefined
+		? entry.factory(v)
+		: _wordAt(v, entry.word, refused, where, members);
 }
 
 const _TEXT_KINDS_BY_RANK: readonly string[] = [
@@ -282,7 +297,8 @@ function _resolveBareText(
 	v: string,
 	kinds: readonly string[],
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): AnyUntypedNode | number | undefined {
 	for (const kind of _TEXT_KINDS_BY_RANK) {
 		const direct = kinds.includes(kind);
@@ -295,7 +311,7 @@ function _resolveBareText(
 		if (envelope !== undefined && _isFromKind(envelope)) return _resolveByKind(envelope, v);
 		return refused === undefined || entry.word === undefined
 			? entry.factory(v)
-			: _wordAt(v, entry.word, refused, where);
+			: _wordAt(v, entry.word, refused, where, members);
 	}
 	return undefined;
 }
@@ -748,7 +764,8 @@ function _resolveOne<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	const kindId = isNodeValue(v) ? v.$type : typeof v === 'number' && _KIND_ID_STORED.has(v) ? v : undefined;
@@ -776,10 +793,12 @@ function _resolveOne<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string') {
-		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where);
+		const leaf = _resolveBareText(v, [...leafKinds, ...branchKinds], refused, where, members);
 		if (leaf !== undefined) return leaf as Admit<T>;
-		if (branchKinds.length === 0 && leafKinds.length === 1) return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where);
+		if (branchKinds.length === 0 && leafKinds.length === 1)
+			return _resolveOneLeaf<T>(v, leafKinds[0]!, refused, where, members);
 		if (branchKinds.length === 0 && leafKinds.length > 1 && leafKinds.every((k) => _AFFIXED_KINDS.has(k))) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string never picks among affixed leaves [${leafKinds.join(', ')}]; build one with its own factory`
 			);
@@ -821,6 +840,7 @@ function _resolveOne<T>(
 		}
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
+			_refuseMember(v, members, where);
 			throw new Error(
 				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
 			);
@@ -837,6 +857,7 @@ function _resolveOne<T>(
 	}
 	if (typeof v === 'string' && leafKinds.length + branchKinds.length > 0) {
 		const texts = _TEXT_KINDS_BY_RANK.filter((kind) => leafKinds.includes(kind) || branchKinds.includes(kind));
+		_refuseMember(v, members, where);
 		throw new Error(
 			`_resolveOne: ${JSON.stringify(v)} matches none of [${(texts.length > 0 ? texts : [...leafKinds, ...branchKinds]).join(', ')}]`
 		);
@@ -850,11 +871,12 @@ function _resolveMany<T>(
 	branchKinds: readonly string[],
 	defaultArm?: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where));
+	return arr.map((e) => _resolveOne<T>(e, leafKinds, branchKinds, defaultArm, refused, where, members));
 }
 
 function _listElements(
@@ -890,7 +912,8 @@ function _resolveOneLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): Admit<T> {
 	if (v === undefined || v === null) return v as Admit<T>;
 	if (isNodeValue(v)) return v as Admit<T>;
@@ -899,7 +922,7 @@ function _resolveOneLeaf<T>(
 		if (scalar !== undefined) return scalar as Admit<T>;
 	}
 	if (typeof v === 'string' && _leafRegistry[kind] !== undefined)
-		return _buildGuardedText(v, kind, refused, where) as Admit<T>;
+		return _buildGuardedText(v, kind, refused, where, members) as Admit<T>;
 	const tagged = _splitTag(v);
 	if (tagged !== undefined)
 		return _resolveByName(_fromOfTag(tagged.tag, [kind]), tagged.rest, undefined, refused, where) as Admit<T>;
@@ -1371,11 +1394,12 @@ function _resolveManyLeaf<T>(
 	v: _LooseFieldInput,
 	kind: string,
 	refused?: ReadonlyMap<string, string>,
-	where?: string
+	where?: string,
+	members?: () => readonly (readonly [string, number])[]
 ): readonly Admit<T>[] {
 	if (v === undefined || v === null) return [];
 	const arr: readonly _LooseFieldInput[] = Array.isArray(v) ? v : [v];
-	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where));
+	return arr.map((e) => _resolveOneLeaf<T>(e, kind, refused, where, members));
 }
 
 function _resolveManyBranch<T>(
@@ -2122,44 +2146,6 @@ const _S0: ReadonlyMap<string, string> = new Map([
 	['if', 'is a reserved word'],
 	['or', 'is a reserved word'],
 	['yield', 'is a reserved word']
-]);
-const _S1: ReadonlyMap<string, string> = new Map([
-	['False', 'is a reserved word'],
-	['await', 'is a reserved word'],
-	['else', 'is a reserved word'],
-	['import', 'is a reserved word'],
-	['pass', 'is a reserved word'],
-	['None', 'is a reserved word'],
-	['break', 'is a reserved word'],
-	['except', 'is a reserved word'],
-	['in', 'is a reserved word'],
-	['raise', 'is a reserved word'],
-	['True', 'is a reserved word'],
-	['class', 'is a reserved word'],
-	['finally', 'is a reserved word'],
-	['is', 'is a reserved word'],
-	['return', 'is a reserved word'],
-	['and', 'is a reserved word'],
-	['continue', 'is a reserved word'],
-	['for', 'is a reserved word'],
-	['lambda', 'is a reserved word'],
-	['try', 'is a reserved word'],
-	['as', 'is a reserved word'],
-	['def', 'is a reserved word'],
-	['from', 'is a reserved word'],
-	['nonlocal', 'is a reserved word'],
-	['while', 'is a reserved word'],
-	['assert', 'is a reserved word'],
-	['del', 'is a reserved word'],
-	['global', 'is a reserved word'],
-	['not', 'is a reserved word'],
-	['with', 'is a reserved word'],
-	['async', 'is a reserved word'],
-	['elif', 'is a reserved word'],
-	['if', 'is a reserved word'],
-	['or', 'is a reserved word'],
-	['yield', 'is a reserved word'],
-	['_', "is this slot's keyword"]
 ]);
 
 export function coerceToModule(): T.EmptyModule;
@@ -9208,15 +9194,7 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 
 export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
-): FoldBuilt<
-	FoldGiven<A, true>,
-	TSKindId.BareTuplePattern,
-	SupertypeSurface<
-		{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldItems<A, {}, T.Identifier, true> },
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildBareTuplePattern>
->;
+): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, false>, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function coerceToBareTuplePattern(
 	...input: T.BareTuplePattern.LooseArgs
 ): ReturnType<typeof F.buildBareTuplePattern> {
@@ -9256,7 +9234,7 @@ export function resolveRestPattern_pattern(
 					_K13,
 					_K56,
 					undefined,
-					_S1,
+					_S0,
 					'RestPattern.pattern'
 				)
 			),
@@ -9267,22 +9245,7 @@ export function resolveRestPattern_pattern(
 
 export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.RestPattern.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.RestPattern,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.RestPattern;
-			readonly pattern: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
-				{ readonly _: TSKindId.Underscore },
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildRestPattern>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.RestPattern, 'pattern'>, TSKindId.RestPattern, T.FoldFacts>;
 export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<typeof F.buildRestPattern> {
 	if (isNodeOfKind(input, TSKindId.RestPattern)) return input as unknown as ReturnType<typeof F.buildRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.RestPattern))
@@ -9302,7 +9265,7 @@ export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<type
 								_K13,
 								_K56,
 								undefined,
-								_S1,
+								_S0,
 								'RestPattern.pattern'
 							)
 					),
@@ -9323,7 +9286,7 @@ export function resolveMapRestPattern_pattern(
 					_K13,
 					_K56,
 					undefined,
-					_S1,
+					_S0,
 					'MapRestPattern.pattern'
 				)
 			),
@@ -9334,22 +9297,7 @@ export function resolveMapRestPattern_pattern(
 
 export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.MapRestPattern.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.MapRestPattern,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.MapRestPattern;
-			readonly pattern: () => FoldRead<
-				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
-				{ readonly _: TSKindId.Underscore },
-				T.Identifier
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildMapRestPattern>
->;
+): FoldBuilt<FoldGiven<I, TSKindId.MapRestPattern, 'pattern'>, TSKindId.MapRestPattern, T.FoldFacts>;
 export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnType<typeof F.buildMapRestPattern> {
 	if (isNodeOfKind(input, TSKindId.MapRestPattern)) return input as unknown as ReturnType<typeof F.buildMapRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapRestPattern))
@@ -9369,7 +9317,7 @@ export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnTyp
 								_K13,
 								_K56,
 								undefined,
-								_S1,
+								_S0,
 								'MapRestPattern.pattern'
 							)
 					),
@@ -9446,28 +9394,7 @@ export function resolveLambdaExpression_body(
 
 export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loose>(
 	input: I & RefuseUndeclared<I, T.LambdaExpression.Loose>
-): FoldBuilt<
-	I,
-	TSKindId.LambdaExpression,
-	SupertypeSurface<
-		{
-			readonly $type: TSKindId.LambdaExpression;
-			readonly parameters: () => FoldHoistedRead<
-				I extends { readonly parameters: infer X } ? X : undefined,
-				{},
-				never,
-				ReturnType<T.LambdaExpression['parameters']>
-			>;
-			readonly body: () => FoldRead<
-				I extends { readonly body: infer X } ? X : undefined,
-				{},
-				T.Identifier | T.IntegerDecimalImaginary | T.IntegerDecimalPlain
-			>;
-		},
-		T.BoundByKindId
-	>,
-	ReturnType<typeof F.buildLambdaExpression>
->;
+): FoldBuilt<I, TSKindId.LambdaExpression, T.FoldFacts>;
 export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
 	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;

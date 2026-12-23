@@ -9,4 +9,4 @@
 import { builderNamespace, type Ir } from './factories/overlays/ir.js';
 import * as builders from './factories/loose.js';
 
-export const ir: Ir<typeof builders> = builderNamespace(builders);
+export const ir: Ir<typeof builders> = builderNamespace(builders, true);

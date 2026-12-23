@@ -26,6 +26,7 @@ import type {
 } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/model/delimiter';
+import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { flagFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
 import { builtSlots, builtSteps, containerSlots, holds, portablePathHasFacts, readableEntries, takesTextValue, textBuilt } from '@sittir/common/engine';
@@ -51,8 +52,9 @@ import type { PatternDfa } from '@sittir/model/pattern-automaton';
 import { slotResolverKinds } from '../../../compiler/model/from.ts';
 import { interiorSlotGuards, collidesWithEarlier, interiorTextForm, type RoutedTextForm, numberSlotsSpellValue, readsEveryInteger, wholeTextPattern } from '../../interior.ts';
 import { DECIMAL_PARTS, kindNumberShape, numberSpelling, numericSlotShape, slotPattern, wholeTextShape, type NumberShape } from '../../../compiler/model/interior.ts';
-import { leafReDeclaration } from '../../factories.ts';
-import { fixedTextKinds } from '../../kind-discriminant.ts';
+import { leafReDeclaration, takenKeywordEntries, wordSiteOf } from '../../factories.ts';
+import { wordLeafKinds } from '../../../compiler/model/reserved-wordsets.ts';
+import { fixedTextKinds, kindDiscriminantExprForId } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf } from '../../shared.ts';
@@ -616,6 +618,31 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	const holes = new Map<string, readonly [holder: number, key: string]>();
 	const presenceDiagnostics = new Map<string, PickDiagnostic>();
 	const textChoices: Record<string, readonly string[]> = {};
+	const slotWords: Readonly<Record<string, string | number>>[] = [];
+	const wordSites: { readonly site: string; readonly words: number }[] = [];
+	const listIndex = new Map<string, number>();
+	const siteIndex = new Map<string, number>();
+	const wordKinds = new Set(wordLeafKinds(nodeMap));
+	const kindIdOfExpr = new Map(kindEntries.map((entry) => [kindDiscriminantExprForId(entry.id, kindEntries), entry.id] as const));
+	const interned = <T>(index: Map<string, number>, list: T[], key: string, value: () => T): number => {
+		const at = index.get(key) ?? list.push(value()) - 1;
+		index.set(key, at);
+		return at;
+	};
+	const wordSiteAt = (seat: Seat, leafKind: string): number | undefined => {
+		const refused = wordKinds.has(leafKind) ? wordSiteOf(seat.slot, nodeMap, kindEntries) : undefined;
+		if (refused === undefined) return undefined;
+		const words: Record<string, string | number> = Object.fromEntries(refused);
+		for (const { text, discriminant } of takenKeywordEntries(seat.slot, nodeMap, kindEntries)) {
+			const id = kindIdOfExpr.get(discriminant);
+			if (id !== undefined) words[text] = id;
+		}
+		const list = interned(listIndex, slotWords, asciiJson(words), () => words);
+		let named = seat.holder;
+		while (named.splitFrom !== undefined && isParserHiddenName(named.kind)) named = nodeMap.nodes.get(named.splitFrom)!;
+		const site = `${named.typeName}.${seat.slot.propertyName}`;
+		return interned(siteIndex, wordSites, `${site} ${list}`, () => ({ site, words: list }));
+	};
 	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
 		const [outer, ...rest] = seat.within;
 		const [entered] = seat.entered;
@@ -636,11 +663,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const guard = leaf === undefined ? interior?.regex : leaf.pattern;
 		if (interior?.values !== undefined) textChoices[`${seat.holder.kindId!} ${seat.key}`] = interior.values;
 		const contents = contentsOf(seat);
+		const wordSite = leaf === undefined ? undefined : wordSiteAt(seat, leaf.kind);
 		return {
 		at: [seat.holder.kindId!, seat.key],
 		kinds: sortedIds([...seat.kinds].flatMap((kind) => typeOf(kind) ?? [])),
 		...(seat.refined.size === 0 ? {} : { refined: sortedIds([...seat.refined].flatMap((kind) => typeOf(kind) ?? [])) }),
 		...(leaf === undefined ? {} : { leaf: leaf.leaf, texts: leaf.texts }),
+		...(wordSite === undefined ? {} : { wordSite }),
 		...(interior === undefined ? {} : { text: true as const }),
 		...(part === undefined ? {} : { part }),
 		...(tokens === undefined ? {} : { tokens }),
@@ -672,7 +701,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				})
 			);
 		});
-	const defaultLeaf = (slot: AssembledNonterminal, admitted: ReadonlySet<string>, valued = false): { readonly leaf: string; readonly texts: readonly number[]; readonly pattern?: RegExp } | undefined => {
+	const defaultLeaf = (slot: AssembledNonterminal, admitted: ReadonlySet<string>, valued = false): { readonly leaf: string; readonly kind: string; readonly texts: readonly number[]; readonly pattern?: RegExp } | undefined => {
 		const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 		const textLeavesOf = (kind: string): readonly string[] => {
 			const node = nodeOf(kind);
@@ -696,7 +725,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const texts = sortedIds([...new Set([plain[0]!, ...reached.filter((kind) => textLeavesOf(kind).includes(plain[0]!))])].flatMap((kind) => typeOf(kind) ?? []));
 		const node = nodeOf(plain[0]!);
 		const pattern = node === undefined ? undefined : leafReDeclaration(plain[0]!, node)?.regex;
-		return { leaf, texts, ...(pattern === undefined ? {} : { pattern }) };
+		return { leaf, kind: plain[0]!, texts, ...(pattern === undefined ? {} : { pattern }) };
 	};
 	const holdsOnlyForms = (kinds: readonly string[], forms: readonly string[]): boolean => {
 		const entered = new Set(concreteKinds(model, [...forms]).map(storageName));
@@ -1944,7 +1973,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		...(tokens.size === 0 ? {} : { tokens: Object.fromEntries([...tokens].sort(([a], [b]) => a - b)) }),
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
 		features,
-		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) })
+		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
+		...(wordSites.length === 0 ? {} : { wordSites, slotWords })
 	};
 	const takesValue = (path: string, arm: PortableBuildArm): boolean =>
 		takesTextValue(unstamped, arm) ||

@@ -1117,3 +1117,109 @@ describe.each(GRAMMARS)('the portable builds of %s, given a $value its path take
 		}
 	});
 });
+
+describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
+	const forms: readonly (readonly [string, (word: string) => unknown])[] = [
+		['text', (word) => word],
+		['an identifier structure', (word) => ({ $path: 'identifier', $value: word })]
+	];
+	it.each(forms)('builds an enum member named default, stated as %s, in both builds', async (_form, stated) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const read = runtime.read(engine.parse('enum E { a }\n'));
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'a' ? stated('default') : member)) as PortableStructure;
+		const text = engine.render(runtime.build(changed) as never).toString();
+		expect(text).toContain('default');
+		expect(engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString()).toBe(text);
+	});
+	const slots: readonly (readonly [string, string, string])[] = [
+		['let a: A.b;\n', 'A', "NestedTypeIdentifier.qualifier: 'default' is a reserved word"],
+		['let a: A.b;\n', 'b', "NestedTypeIdentifier.name: 'default' is a reserved word"]
+	];
+
+	it.each(slots.flatMap(([source, name, message]) => forms.map(([form, stated]) => [source, name, form, message, stated] as const)))('is refused where %s states %s as %s, in both builds', async (source, name, _form, message, stated) => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('typescript')) as object);
+		const reserve = (value: unknown): unknown =>
+			Array.isArray(value)
+				? value.map(reserve)
+				: isStructure(value)
+					? Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : member === name ? stated('default') : reserve(member)]))
+					: value;
+		const changed = reserve(runtime.read(engine.parse(source))) as PortableStructure;
+		expect(() => runtime.build(changed)).toThrow(message);
+		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow(message);
+	});
+});
+
+describe.each(STORAGES)('python: a reserved word as a name, in %s storage', (nodeStorage) => {
+	it.each(['text', 'an identifier structure'])('is refused by the slot it is stated in, as %s, in both builds', async (form) => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild('python')) as object);
+		const read = runtime.read(engine.parse('a = b.c\n'));
+		const word = form === 'text' ? 'class' : { $path: 'identifier', $value: 'class' };
+		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'b' ? word : member)) as PortableStructure;
+		expect(() => runtime.build(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+		expect(() => (functionAt(generated, changed.$path) as PathFunction)(changed)).toThrow("Attribute.object: 'class' is a reserved word");
+	});
+});
+
+describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", (nodeStorage) => {
+	const cases: readonly (readonly ['rust' | 'typescript' | 'python', string, string, string])[] = [
+		['rust', 'fn f() { zz(); }\n', 'self', 'self()'],
+		['rust', 'fn f<T>() where zz: Clone {}\n', 'u8', 'u8: Clone'],
+		['rust', 'fn f() { zz::b(); }\n', 'crate', 'crate::b()'],
+		['rust', 'fn f(x: zz) {}\n', 'u8', 'x: u8'],
+		['typescript', 'zz = 1;\n', 'undefined', 'undefined = 1'],
+		['typescript', 'let x: typeof zz.b;\n', 'this', 'typeof this.b'],
+		['python', 'match a:\n    case [*zz]:\n        pass\n', '_', '[*_]']
+	];
+
+	it.each(cases.flatMap(([grammar, source, word, written]) => [[grammar, source, word, written, 'text'] as const, [grammar, source, word, written, 'an identifier structure'] as const]))(
+		'%s builds %s with %s as %s, stated as %s, in both builds',
+		async (grammar, source, word, written, form) => {
+			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+			const runtime = await portableRuntime(engine);
+			const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+			const stated = form === 'text' ? word : { $path: 'identifier', $value: word };
+			const swap = (value: unknown): unknown =>
+				value === 'zz'
+					? stated
+					: Array.isArray(value)
+						? value.map(swap)
+						: isStructure(value)
+							? value.$value === 'zz'
+								? stated
+								: Object.fromEntries(Object.entries(value).map(([key, member]) => [key, key.startsWith('$') ? member : swap(member)]))
+							: value;
+			const changed = swap(runtime.read(engine.parse(source))) as PortableStructure;
+			expect(engine.render(runtime.build(changed) as never).toString()).toContain(written);
+			const built = outcomeOf(() => engine.render((functionAt(generated, changed.$path) as PathFunction)(changed) as never).toString());
+			if ('text' in built) expect(built.text).toContain(written);
+			else expect(built.error).toMatch(NOT_GENERATED);
+		}
+	);
+});
+
+describe.each(STORAGES)('a word a build reads before it places it, in %s storage', (nodeStorage) => {
+	const engineOf = async (grammar: 'python' | 'typescript') => createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
+	const buildsOf = async (engine: Awaited<ReturnType<typeof engineOf>>, grammar: 'python' | 'typescript', source: string, word: unknown) => {
+		const runtime = await portableRuntime(engine);
+		const generated = scopeBuilders(engine, (await generatedBuild(grammar)) as object);
+		const changed = JSON.parse(JSON.stringify(runtime.read(engine.parse(source))), (_key, member: unknown) => (member === 'zz' ? word : member)) as PortableStructure;
+		return [() => runtime.build(changed), () => (functionAt(generated, changed.$path) as PathFunction)(changed)];
+	};
+
+	it('refuses a slot a keyword structure does not have, in both builds', async () => {
+		using engine = await engineOf('typescript');
+		for (const run of await buildsOf(engine, 'typescript', 'zz = 1;\n', { $path: 'identifier', $value: 'undefined', unexpected: 'y' })) expect(run).toThrow('unexpected');
+	});
+
+	it('names the slot a reserved lambda body is stated in, in both builds', async () => {
+		using engine = await engineOf('python');
+		for (const run of await buildsOf(engine, 'python', 'lambda: zz\n', 'class')) expect(run).toThrow("Lambda.body: 'class' is a reserved word");
+	});
+});

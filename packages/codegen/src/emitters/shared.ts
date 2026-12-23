@@ -309,6 +309,11 @@ export function shadowedMemberTexts(field: AssembledNonterminal, nodeMap: NodeMa
 	return memberTexts.filter((text) => !branches.has(text) && !keywordTexts.includes(text) && !keywordRoutes.has(text));
 }
 
+export function shadowedTextIdPairs(field: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly (readonly [string, number])[] {
+	const shadowed = new Set(shadowedMemberTexts(field, nodeMap, kindEntries));
+	return kindEnumTextIdPairs(field, nodeMap, kindEntries).filter(([text]) => shadowed.has(text));
+}
+
 function routedShadowTexts(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], seen: ReadonlySet<string>): readonly string[] {
 	if (slot.bareRoutes.size === 0) return [];
 	const claimed = slotKeywordTexts(slot, nodeMap, kindEntries);
@@ -562,29 +567,37 @@ export function kindEnumTextEntries(
 			continue;
 		}
 		if (!isNodeRef(value)) continue;
-		const resolvedNode = nodeMap.nodes.get(storageKindOfRef(value.node));
-		const resolved = resolvedNode === undefined ? undefined : storageNodeOf(resolvedNode);
-		if (!resolved || resolved.modelType !== 'enum') continue;
-		for (const text of resolved.values) {
-			const rec = resolved.resolvedByText.get(text);
-			const discriminant =
-				rec !== undefined
-					? (kindDiscriminantExprForId(rec.id, kindEntries) ?? kindDiscriminantExpr(rec.kind, nodeMap, kindEntries))
-					: findKindEntryForLiteral(kindEntries, text) !== undefined
-						? kindDiscriminantExprForLiteral(text, kindEntries)
-						: hasCatalogEntry(kindEntries, resolved.kind)
-							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
-							: `kindIdFromName(${asciiJson(resolved.kind)})`;
-			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
-			byText.push({
-				text,
-				discriminant,
-				keyword: isKeywordKindIn(nodeMap, keywordKind),
-				...(keywordKind !== undefined && isLayoutArm(nodeMap, keywordKind, rec?.id) ? { layout: true as const } : {})
-			});
-		}
+		byText.push(...enumTextEntries(nodeMap.nodes.get(storageKindOfRef(value.node)), nodeMap, kindEntries));
 	}
 	return byText;
+}
+
+function enumTextEntries(node: AssembledNode | undefined, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): KindEnumTextEntry[] {
+	const resolved = node === undefined ? undefined : storageNodeOf(node);
+	if (resolved?.modelType !== 'enum') return [];
+	return resolved.values.map((text) => {
+		const rec = resolved.resolvedByText.get(text);
+		const discriminant =
+			rec !== undefined
+				? (kindDiscriminantExprForId(rec.id, kindEntries) ?? kindDiscriminantExpr(rec.kind, nodeMap, kindEntries))
+				: findKindEntryForLiteral(kindEntries, text) !== undefined
+					? kindDiscriminantExprForLiteral(text, kindEntries)
+					: hasCatalogEntry(kindEntries, resolved.kind)
+						? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
+						: `kindIdFromName(${asciiJson(resolved.kind)})`;
+		const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
+		return {
+			text,
+			discriminant,
+			keyword: isKeywordKindIn(nodeMap, keywordKind),
+			...(keywordKind !== undefined && isLayoutArm(nodeMap, keywordKind, rec?.id) ? { layout: true as const } : {})
+		};
+	});
+}
+
+export function storedLeafTextEntries(leaf: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly Pick<KindEnumTextEntry, 'text' | 'discriminant'>[] {
+	const storage = storageNodeOf(leaf);
+	return isFixedTextLeaf(storage) ? [{ text: storage.text, discriminant: kindDiscriminantExpr(leaf.kind, nodeMap, kindEntries) }] : enumTextEntries(leaf, nodeMap, kindEntries);
 }
 
 export function kindEnumSpelledEntries(

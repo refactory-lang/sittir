@@ -103,7 +103,7 @@ describe('a gap in an emitted module', () => {
 describe('an emit with no text and no gap', () => {
 	it('fails as a bug of the emitter, naming the module', async () => {
 		emitted.output = { diagnostics: [] };
-		const { emitGenerated } = await import('../../../generate.ts');
+		const { emitGenerated } = await import('../../../emit-generated.ts');
 		const request = { module: 'src/portable/build.ts' as const, input: PASS_STATEMENT };
 		await expect(emitGenerated('python', request)).rejects.toThrow('the emitter of src/portable/build.ts returned no text and reported no pinned gap');
 	}, 60_000);
