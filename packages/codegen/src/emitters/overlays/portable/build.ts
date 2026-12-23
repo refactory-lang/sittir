@@ -807,9 +807,29 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			const sharing = same.flatMap(({ path: other }) => (other !== undefined && other.length > i && prefix.every((at, j) => sameStep(at, other[j]!)) ? [other] : []));
 			return !sharing.some((other) => other.length === i + 1) && !holdsOnlyForms(guaranteed?.present(prefix) ?? admitted(slot), sharing.map((other) => other[i + 1]!.owner));
 		});
+	const storageKinds = (refs: readonly NodeRef[], seen = new Set<string>()): string[] =>
+		refs.flatMap((ref) => {
+			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfValue(ref);
+			const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
+			if (kind === undefined || node === undefined || seen.has(kind)) return [];
+			seen.add(kind);
+			const nodeStorage = storageNodeOf(node);
+			if (nodeStorage instanceof AssembledSupertype) return [kind, ...storageKinds(nodeStorage.subtypes, seen)];
+			if (node.kindId === undefined) return [kind, ...nodeStorage.slots.flatMap((slot) => storageKinds(slot.values, seen))];
+			return [kind];
+		});
+	const holderSlots = [...nodeMap.nodes.values()].flatMap((holder) =>
+		holder.kindId === undefined || isMergeDisplay(holder)
+			? []
+			: storageNodeOf(holder).slots.flatMap((slot) => {
+					const seat = finalSeatOf(slot);
+					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map(({ values }) => ({ holder, slot, kinds: new Set(storageKinds(values)) }));
+				})
+	);
 	const foldTakesOne = ({ holder, slot, kinds }: Seat): boolean =>
 		storageNodeOf(holder).slots.includes(slot) &&
 		(holder.foldedInto?.foldedKinds ?? []).some((form) => {
+			if (holderSlots.some(({ kinds: held }) => held.has(storageName(form.kind)) && !held.has(storageName(holder.kind)))) return false;
 			const shown = storageNodeOf(form).slots.find(({ name }) => name === slot.name);
 			if (shown === undefined || slotMinimum(shown) === 2) return false;
 			const [alone] = seatsOf(form, shown.propertyName, form.kind, shown, [], []);
@@ -1610,25 +1630,6 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 					steplessDiagnostics.set(`${path} ${kind}`, { code: 'portable-preset-stepless', path, kinds: [kind], holder: kind, ...(preset.text === undefined ? {} : { text: preset.text }) });
 
 	const diagnostics: PickDiagnostic[] = [...formDiagnostics, ...tokenDiagnostics.values(), ...presenceDiagnostics.values(), ...armlessDiagnostics, ...steplessDiagnostics.values()];
-	const storageKinds = (refs: readonly NodeRef[], seen = new Set<string>()): string[] =>
-		refs.flatMap((ref) => {
-			const kind = ref.node === undefined ? ref.parseKind?.name : storageKindOfValue(ref);
-			const node = kind === undefined ? undefined : nodeMap.nodes.get(kind);
-			if (kind === undefined || node === undefined || seen.has(kind)) return [];
-			seen.add(kind);
-			const nodeStorage = storageNodeOf(node);
-			if (nodeStorage instanceof AssembledSupertype) return [kind, ...storageKinds(nodeStorage.subtypes, seen)];
-			if (node.kindId === undefined) return [kind, ...nodeStorage.slots.flatMap((slot) => storageKinds(slot.values, seen))];
-			return [kind];
-		});
-	const holderSlots = [...nodeMap.nodes.values()].flatMap((holder) =>
-		holder.kindId === undefined || isMergeDisplay(holder)
-			? []
-			: storageNodeOf(holder).slots.flatMap((slot) => {
-					const seat = finalSeatOf(slot);
-					return (seat === undefined ? [slot] : [seat.rest, seat.last]).map(({ values }) => ({ holder, slot, kinds: new Set(storageKinds(values)) }));
-				})
-	);
 	const distinctSites = (sites: readonly (readonly [number, string])[]): readonly (readonly [number, string])[] => [...new Map(sites.map((site) => [site.join(' '), site])).values()];
 	const storageOf = (arm: Arm): string => storageName(arm.kind);
 	const variantOf = (arm: Arm): string => {

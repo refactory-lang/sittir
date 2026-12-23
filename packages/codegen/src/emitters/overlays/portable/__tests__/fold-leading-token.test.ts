@@ -77,6 +77,27 @@ describe('the arms of a fold', () => {
 		expect(path.arms.map(({ slots }) => slots.map(({ minimum }) => minimum))).toEqual([[2], [1]]);
 	});
 
+	it('keep the two items a form needs where the form that takes one builds at another holder', async () => {
+		const { path } = await unionBuild(
+			[
+				['many', listOf('$.word')],
+				['any', "seq(field('item', $.word), repeat(seq('|', field('item', $.word))))"]
+			],
+			ITEMS,
+			ITEM_CLAIMS,
+			['many', 'any'],
+			{
+				source: 'source: ($) => repeat(choice($.ha, $.hb))',
+				rules: () => ["ha: ($) => seq('a', field('child', $.union_many))", "hb: ($) => seq('b', field('child', $.union_any))"],
+				claims: []
+			}
+		);
+		expect(path.arms.map(({ holders, slots }) => [holders?.length, slots.map(({ minimum }) => minimum)])).toEqual([
+			[1, [2]],
+			[1, [1]]
+		]);
+	});
+
 	it('stay two at the root when the kinds their slots hold tell them apart', async () => {
 		const { path, undecided } = await unionBuild(
 			[

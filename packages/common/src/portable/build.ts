@@ -746,6 +746,8 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 		};
 		const fitsShape = (route: PortableSlotRoute, value: unknown): boolean =>
 			Array.isArray(value) ? value.length >= (route.minimum ?? 0) && listFits(route, value) : !route.multiple && seatsIn(route.seats.filter((seat) => seat.many !== true || route.list === false), value);
+		const tooFew = (route: PortableSlotRoute, value: unknown): boolean =>
+			Array.isArray(value) ? value.length < (route.minimum ?? 0) : route.minimum === 2 && !fitsShape(route, value);
 		const onlyItemFits = (route: PortableSlotRoute, value: unknown): boolean => {
 			if (!Array.isArray(value) || value.length !== 1) return false;
 			const [item] = value;
@@ -922,7 +924,7 @@ export function portableBuilder({ language, table, builders, kindName, readsAs }
 				const routes = all.filter((route) => (owner === undefined || owner.has(route)) && unmet(route).length === 0);
 				if (routes.length === 0 && owner !== undefined && emptyList(value)) continue;
 				if (routes.length === 0) refuseUnmet(structure.$path, name, all, unmet);
-				if (routes.every((route) => (Array.isArray(value) ? value.length : 1) < (route.minimum ?? 0))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
+				if (routes.every((route) => tooFew(route, value))) throw tooFewError(`portable build: ${structure.$path}: ${name}`, Math.min(...routes.map((route) => route.minimum!)));
 				const open = routes.flatMap((candidate) => {
 					const reach = descend(frame, candidate.steps.slice(0, -1), false);
 					return reach === undefined ? [] : [{ candidate, reached: reach.reached }];
