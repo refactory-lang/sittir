@@ -372,6 +372,20 @@ const KEYOF_OPERAND_WITNESSES = [
 	{ text: 'type A = keyof readonly B[];\n', form: ['keyof', { symbol: 'readonly_type' }], kind: 'index_type_query' },
 	{ text: 'type A<T> = T extends keyof infer U ? U : never;\n', form: ['keyof', { symbol: 'infer_type' }], kind: 'index_type_query' }
 ] as const;
+const TYPE_OPERANDS =
+	'TypeScript Type: an intersection member and a `keyof` or `readonly` operand is a type operator or higher (parseTypeOperatorOrHigher), and a union member an intersection or higher (parseIntersectionTypeOrHigher), so a union or an intersection inside one takes parentheses; a leading `|` or `&` there is refused (tsc TS1110)';
+const TYPE_OPERAND_WITNESSES = [
+	{ text: 'type A = B & | C;\n', form: [{ symbol: 'union_type' }], kind: 'primary_type', production: TYPE_OPERANDS },
+	{ text: 'type A = B & & C;\n', form: [{ symbol: 'intersection_type' }], kind: 'primary_type', production: TYPE_OPERANDS }
+] as const;
+const READONLY_OPERAND_WITNESSES = [
+	{ text: 'type A = readonly | B;\n', form: ['readonly', { symbol: 'union_type' }], kind: 'readonly_type', production: TYPE_OPERANDS },
+	{ text: 'type A = readonly () => B;\n', form: ['readonly', { symbol: 'function_type' }], kind: 'readonly_type', production: TYPE_OPERANDS }
+] as const;
+const TEMPLATE_TYPE_WITNESSES = [
+	{ text: 'type A = `${readonly B[]}`;\n', form: ['${', { symbol: 'readonly_type' }, '}'], kind: 'template_type' },
+	{ text: 'type A = `${() => B}`;\n', form: ['${', { symbol: 'function_type' }, '}'], kind: 'template_type' }
+] as const;
 const UNION_TYPES_GAP = [
 	{
 		text: 'type A = B | C | D;\n',
@@ -393,8 +407,8 @@ const INTERSECTION_TYPES_GAP = [
 
 type TypeListLevel = 'union' | 'intersection';
 
-function typeList($: Readonly<Record<string, SymbolRule<string>>>, operator: string, level: TypeListLevel) {
-	const type = field('type', $.type);
+function typeList(member: SymbolRule<string>, operator: string, level: TypeListLevel) {
+	const type = field('type', member);
 	const next = prec.left(level, seq(operator, type));
 	return choice(prec.right(level, seq(type, repeat1(next))), prec.right(level, seq(operator, type, repeat(next))));
 }
@@ -414,6 +428,8 @@ const IMPORT_CHAIN_RULES: ReadonlySet<string> = new Set([
 	'_type_query_call_expression_in_type_annotation',
 	'_type_query_call_expression'
 ]);
+
+const typeLayers = ($: Readonly<Record<string, SymbolRule<string>>>) => [$.type, $._union_type_member, $._intersection_type_member];
 
 const typeLevels = ($: Readonly<Record<string, SymbolRule<string>>>, entry: PrecedenceEntry): (string | PrecedenceEntry)[] => {
 	switch (rankedRule(entry)) {
@@ -898,7 +914,6 @@ export default grammar(enrich(base), wire({
 			{ '0/2': token.immediate('"'), '1/2': token.immediate("'") },
 			{ 0: variant('double'), 1: variant('single') }
 		],
-		template_type: { 1: field('type') },
 		template_substitution: { 1: field('expression') },
 
 		update_expression: {
@@ -955,7 +970,11 @@ export default grammar(enrich(base), wire({
 	precedences: ($, previous) => [
 		...(previous ?? [])
 			.filter((level) => !level.some((entry) => IMPORT_CHAIN_RULES.has(rankedRule(entry) ?? '')))
-			.map((level) => (level.some((entry) => rankedRule(entry) === 'union_type') ? level.flatMap((entry) => typeLevels($, entry)) : level)),
+			.map((level) =>
+				level.some((entry) => rankedRule(entry) === 'union_type')
+					? [...level.flatMap((entry) => typeLevels($, entry)), ...typeLayers($)]
+					: level.flatMap((entry) => (rankedRule(entry) === 'type' ? typeLayers($) : [entry]))
+			),
 		[$.union_type_prefix, $.union_type_list],
 		[$.intersection_type_prefix, $.intersection_type_list],
 		[$.for_initializer_let_const_kind, $.primary_expression]
@@ -991,9 +1010,11 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
-		index_type_query: reauthored('rejects-valid-syntax', KEYOF_OPERAND_WITNESSES, ($) => seq('keyof', field('type', choice($.primary_type, $.readonly_type, $.infer_type)))),
-		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => typeList($, '|', 'union')),
-		intersection_type: reauthored('semantic-gap', INTERSECTION_TYPES_GAP, ($) => typeList($, '&', 'intersection')),
+		index_type_query: reauthored('rejects-valid-syntax', KEYOF_OPERAND_WITNESSES, ($) => seq('keyof', field('type', $._intersection_type_member))),
+		readonly_type: reauthored('accepts-invalid-syntax', READONLY_OPERAND_WITNESSES, ($) => seq('readonly', field('type', $._intersection_type_member))),
+		template_type: reauthored('rejects-valid-syntax', TEMPLATE_TYPE_WITNESSES, ($) => seq('${', field('type', $.type), '}')),
+		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => typeList($._union_type_member, '|', 'union')),
+		intersection_type: reauthored('semantic-gap', INTERSECTION_TYPES_GAP, ($) => typeList($._intersection_type_member, '&', 'intersection')),
 		method_definition: reauthored('accepts-invalid-syntax', METHOD_DEFINITION_WITNESSES, ($, original) =>
 			accessorArms($, original, { override: 2, dropped: [3, 4], kind: 5, optional: 7, signature: 8 })
 		),
@@ -1092,15 +1113,15 @@ export default grammar(enrich(base), wire({
 		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
 		primary_type: reauthored(
 			[
-				['accepts-invalid-syntax', FLOW_TYPE_WITNESSES],
+				['accepts-invalid-syntax', [...FLOW_TYPE_WITNESSES, ...TYPE_OPERAND_WITNESSES]],
 				['semantic-gap', MAPPED_OBJECT_WITNESSES],
 				['rejects-valid-syntax', [...MAPPED_TEMPLATE_WITNESSES, ...IMPORT_TYPE_ACCEPTED]]
 			],
-			($, original) => choice(edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) }), $.mapped_type, $.import_type)
+			($, original) => choice(edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type'), match('union_type'), match('intersection_type'), match('conditional_type')) }), $.mapped_type, $.import_type)
 		),
-		type: reauthored('accepts-invalid-syntax', IMPORT_TYPE_REFUSED, ($, original) =>
-			edit(original, { '.': narrow.except(match('type_query_member_expression_in_type_annotation'), match('type_query_call_expression_in_type_annotation')) })
-		),
+		type: reauthored('accepts-invalid-syntax', IMPORT_TYPE_REFUSED, ($) => choice($.union_type, $._union_type_member, $.conditional_type, $.function_type, $.constructor_type)),
+		_union_type_member: vocabulary(($) => choice($.intersection_type, $._intersection_type_member)),
+		_intersection_type_member: vocabulary(($) => choice($.primary_type, $.readonly_type, $.infer_type)),
 		import_type_attributes: vocabulary(($) =>
 			seq('{', 'with', ':', '{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}', optional(field('trailing_comma', ',')), '}')
 		),

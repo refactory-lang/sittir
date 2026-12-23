@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "a0388f2ee6a6c33b72f4c76abade3bd70ff92a6d0775e6f4a9088f0069bbb209",
-		"wasm": "1560b9734b0397291e9b1cc4bdcca7984b59b65054cf2ccfe1cc8a659652c122"
+		"source": "466aac1a1eeacd88e7b0dddf9f58c7a8b580706b75292a63a3e765404dfa8192",
+		"wasm": "46dfe5e4ef6911c4d08e4450e5832dfaa395d66ec15ac9022095edab7e53afe3"
 	},
-	"inputs": "34ce01329ed32900ae7c96485ff57a75618428620a3bd06a081c3c3ae51a6623",
+	"inputs": "f94ef87988abc9104e5444a0a27a6ab23e8aa4bb71d724d82c3802d834c71771",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven"},
 		{"seam":"_expressions:members.1","next":"proven"},
@@ -95,10 +95,8 @@
 		{"seam":"binary_expression_default:members.3/members.1","previous":"proven"},
 		{"seam":"binary_expression_default:members.3/members.2","next":"proven"},
 		{"seam":"binary_expression_default:members.4/members.2","next":"proven"},
-		{"seam":"binary_expression_default:members.5/members.1","next":"proven"},
 		{"seam":"binary_expression_default:members.5/members.2","next":"proven"},
 		{"seam":"binary_expression_default:members.6/members.2","next":"proven"},
-		{"seam":"binary_expression_default:members.7/members.1","next":"proven"},
 		{"seam":"binary_expression_default:members.7/members.2","next":"proven"},
 		{"seam":"binary_expression_default:members.8/members.1","next":"proven"},
 		{"seam":"binary_expression_default:members.8/members.2","previous":"proven","next":"proven"},
@@ -155,16 +153,11 @@
 		{"seam":"import_type:members.6/members.0","next":"proven"},
 		{"seam":"index_signature:members.2/members.2","next":"proven"},
 		{"seam":"index_type_query:members.1","next":"proven"},
-		{"seam":"index_type_query:members.1/members.0","next":"proven"},
 		{"seam":"instantiation_expression:members.1","next":"proven"},
 		{"seam":"interface_declaration:members.4","next":"proven"},
-		{"seam":"intersection_type_list:members.1","next":"proven"},
-		{"seam":"intersection_type_list:members.1/content","next":"proven"},
-		{"seam":"intersection_type_list:members.1/content/members.1","previous":"proven","next":"proven"},
-		{"seam":"intersection_type_prefix:members.1","previous":"proven","next":"proven"},
-		{"seam":"intersection_type_prefix:members.2","next":"proven"},
-		{"seam":"intersection_type_prefix:members.2/content","next":"proven"},
-		{"seam":"intersection_type_prefix:members.2/content/members.1","previous":"proven","next":"proven"},
+		{"seam":"intersection_type_list:members.1/content/members.1","next":"proven"},
+		{"seam":"intersection_type_prefix:members.1","next":"proven"},
+		{"seam":"intersection_type_prefix:members.2/content/members.1","next":"proven"},
 		{"seam":"labeled_statement:members.2","next":"proven"},
 		{"seam":"lookup_type:members.2","next":"proven"},
 		{"seam":"mapped_type_type_parameter:members.2","next":"proven"},
@@ -213,7 +206,6 @@
 		{"seam":"switch_default:members.2/content","next":"proven"},
 		{"seam":"template_substitution:members.1","next":"proven"},
 		{"seam":"template_type:members.1","next":"proven"},
-		{"seam":"template_type:members.1/members.0","next":"proven"},
 		{"seam":"ternary_expression:members.1","next":"proven"},
 		{"seam":"ternary_expression:members.2","previous":"proven","next":"proven"},
 		{"seam":"ternary_expression:members.4","next":"proven"},
@@ -232,13 +224,9 @@
 		{"seam":"types:members.1/content/members.1","next":"proven"},
 		{"seam":"unary_expression:members.0","next":"proven"},
 		{"seam":"unary_expression:members.1","previous":"proven","next":"proven"},
-		{"seam":"union_type_list:members.1","next":"proven"},
-		{"seam":"union_type_list:members.1/content","next":"proven"},
-		{"seam":"union_type_list:members.1/content/members.1","previous":"proven","next":"proven"},
-		{"seam":"union_type_prefix:members.1","previous":"proven","next":"proven"},
-		{"seam":"union_type_prefix:members.2","next":"proven"},
-		{"seam":"union_type_prefix:members.2/content","next":"proven"},
-		{"seam":"union_type_prefix:members.2/content/members.1","previous":"proven","next":"proven"},
+		{"seam":"union_type_list:members.1/content/members.1","next":"proven"},
+		{"seam":"union_type_prefix:members.1","next":"proven"},
+		{"seam":"union_type_prefix:members.2/content/members.1","next":"proven"},
 		{"seam":"update_expression_prefix:members.1","next":"proven"},
 		{"seam":"while_statement:members.2","next":"proven"},
 		{"seam":"with_statement:members.2","next":"proven"},
@@ -249,7 +237,6 @@
 	],
 	"pairs": [
 		{"pair":"!=","proof":"proven"},
-		{"pair":"&&","proof":"proven"},
 		{"pair":"++","proof":"proven"},
 		{"pair":"--","proof":"proven"},
 		{"pair":"//","proof":"proven"},
@@ -258,8 +245,7 @@
 		{"pair":">=","proof":"proven"},
 		{"pair":">>","proof":"proven"},
 		{"pair":"?.","proof":"proven"},
-		{"pair":"{|","proof":"proven"},
-		{"pair":"||","proof":"proven"}
+		{"pair":"{|","proof":"proven"}
 	],
 	"joinsNextKinds": [
 		"_augmented_assignment_lhs",
@@ -270,6 +256,7 @@
 		"_formal_parameter",
 		"_get_accessor_signature",
 		"_initializer",
+		"_intersection_type_member",
 		"_lhs_expression",
 		"_mapped_type_name_type",
 		"_pair_import_attribute_elements",
@@ -279,10 +266,10 @@
 		"_pattern_0_set_accessor_signature",
 		"_ternary_qmark",
 		"_tuple_type_member",
+		"_union_type_member",
 		"abstract_method_signature",
 		"abstract_method_signature_getter",
 		"abstract_method_signature_plain",
-		"amp",
 		"arrow_function",
 		"as_expression",
 		"asserts",
@@ -349,7 +336,6 @@
 		"pair",
 		"pair_pattern",
 		"pattern",
-		"pipe",
 		"plus",
 		"primary_expression",
 		"primary_type",
@@ -400,7 +386,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,528,529,530,531],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[6,7,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,528,529,530,531],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

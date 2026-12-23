@@ -13,12 +13,16 @@ import type {
 	OptionalTupleParameter,
 	OptionalType,
 	RestType,
+	InferType,
+	ReadonlyType,
 	Identifier,
 	DefaultKeyword,
 	ParenthesizedExpression,
 	String,
 	Number,
 	Type,
+	PrimaryType,
+	IntersectionType,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -38,6 +42,10 @@ export type DestructuringPattern = ObjectPattern | ArrayPattern;
 export type PropertyName = Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
 
 export type TupleTypeMember = TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type;
+
+export type UnionTypeMember = IntersectionType | PrimaryType | ReadonlyType | InferType;
+
+export type IntersectionTypeMember = PrimaryType | ReadonlyType | InferType;
 
 export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
 
@@ -63,6 +71,14 @@ export namespace PropertyName {
 
 export namespace TupleTypeMember {
 	export type Kind = '_tuple_type_member';
+}
+
+export namespace UnionTypeMember {
+	export type Kind = '_union_type_member';
+}
+
+export namespace IntersectionTypeMember {
+	export type Kind = '_intersection_type_member';
 }
 
 export namespace ForBindingName {

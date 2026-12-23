@@ -6,7 +6,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type Pair$466 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
+export type Pair$468 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
 
 export interface TypeScriptMap extends V.GrammarMap {
 	readonly features: V.TypeScriptFeatures;
@@ -21113,10 +21113,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
 				| V.Read<TypeScriptMap, 'type.expression.conditional'>
+				| V.Read<TypeScriptMap, 'type.expression.function'>
+				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.keyof'>
+				| V.Read<TypeScriptMap, 'type.expression.unary.readonly'>
 				| V.Read<TypeScriptMap, 'type.expression.unary.typeof'>
 				| V.Text<TypeScriptMap, 'type.expression.unary.unique'>
 				| V.Read<TypeScriptMap, 'type.mapped'>
@@ -37204,15 +37207,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -37282,14 +37280,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
 				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -37440,13 +37434,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -38328,13 +38319,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.integer.octal'>
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -38402,13 +38390,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -38477,15 +38462,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.number.negative'>
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| V.Read<TypeScriptMap, 'type.declaration.type_parameter'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.and'>
-				| V.Read<TypeScriptMap, 'type.expression.binary.logical.or'>
 				| V.Read<TypeScriptMap, 'type.expression.call.import'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.list'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.object'>
 				| V.Read<TypeScriptMap, 'type.expression.collection.tuple'>
-				| V.Read<TypeScriptMap, 'type.expression.conditional'>
-				| V.Read<TypeScriptMap, 'type.expression.function'>
-				| V.Read<TypeScriptMap, 'type.expression.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.expression.instantiation'>
 				| V.Read<TypeScriptMap, 'type.expression.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.expression.subscript'>
@@ -41336,17 +41316,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.attributes': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
-					| SupertypeSurface<Pair$466, T.BoundByKindId>
-					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$468['$type'] }>
+					| SupertypeSurface<Pair$468, T.BoundByKindId>
+					| SupertypeSurface<Pair$468, T.ParsedByKindId>;
 			};
 		};
 		readonly 'clause.import.attributes.legacy': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
-					| SupertypeSurface<Pair$466, T.BoundByKindId>
-					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$468['$type'] }>
+					| SupertypeSurface<Pair$468, T.BoundByKindId>
+					| SupertypeSurface<Pair$468, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -59312,10 +59292,13 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.conditional': 'conditional';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.constructor': 'constructor';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
 				readonly 'type.expression.unary.keyof': 'keyof';
+				readonly 'type.expression.unary.readonly': 'unary.readonly';
 				readonly 'type.expression.unary.typeof': 'typeof';
 				readonly 'type.expression.unary.unique': 'unique';
 				readonly 'type.mapped': 'mapped';
@@ -59323,7 +59306,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.mapped.mutable.optional': 'mutable.optional';
 				readonly 'type.mapped.mutable.required': 'mutable.required';
 				readonly 'type.mapped.optional': 'mapped.optional';
-				readonly 'type.mapped.readonly': 'readonly';
+				readonly 'type.mapped.readonly': 'mapped.readonly';
 				readonly 'type.mapped.readonly.optional': 'readonly.optional';
 				readonly 'type.mapped.readonly.required': 'readonly.required';
 				readonly 'type.mapped.required': 'mapped.required';
@@ -73464,15 +73447,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
@@ -73523,14 +73501,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
 				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
@@ -73638,13 +73612,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.hex': 'integer.hex';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
@@ -74313,13 +74284,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.hex': 'integer.hex';
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
@@ -74368,13 +74336,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';
@@ -74424,15 +74389,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'literal.number.integer.octal': 'integer.octal';
 				readonly 'literal.number.negative': 'negative';
 				readonly 'type.declaration.type_parameter': 'type_parameter';
-				readonly 'type.expression.binary.logical.and': 'and';
-				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.call.import': 'import';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.object': 'collection.object';
 				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.conditional': 'conditional';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.constructor': 'constructor';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.parenthesized': 'parenthesized';
 				readonly 'type.expression.subscript': 'subscript';

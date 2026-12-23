@@ -9093,9 +9093,27 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "primary_type",
+          "name": "union_type",
           "annotations": {
-            "variant": "primary",
+            "variant": "union",
+            "variantOf": "type",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_union_type_member",
+          "annotations": {
+            "variant": "union_member",
+            "variantOf": "type",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "conditional_type",
+          "annotations": {
+            "variant": "conditional",
             "variantOf": "type",
             "definedBy": "enrich"
           }
@@ -9111,27 +9129,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "readonly_type",
-          "annotations": {
-            "variant": "readonly",
-            "variantOf": "type",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
           "name": "constructor_type",
           "annotations": {
             "variant": "constructor",
-            "variantOf": "type",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "infer_type",
-          "annotations": {
-            "variant": "infer",
             "variantOf": "type",
             "definedBy": "enrich"
           }
@@ -9527,36 +9527,9 @@
             },
             {
               "type": "SYMBOL",
-              "name": "conditional_type",
-              "annotations": {
-                "variant": "conditional",
-                "variantOf": "primary_type",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
               "name": "template_literal_type",
               "annotations": {
                 "variant": "template_literal",
-                "variantOf": "primary_type",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "intersection_type",
-              "annotations": {
-                "variant": "intersection",
-                "variantOf": "primary_type",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "union_type",
-              "annotations": {
-                "variant": "union",
                 "variantOf": "primary_type",
                 "definedBy": "enrich"
               }
@@ -9602,17 +9575,8 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "primary_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "infer_type"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "type"
           },
           "annotations": {
             "fieldSource": "override"
@@ -10158,21 +10122,8 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "primary_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "readonly_type"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "infer_type"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "_intersection_type_member"
           },
           "annotations": {
             "fieldSource": "override"
@@ -11326,10 +11277,10 @@
           "name": "type",
           "content": {
             "type": "SYMBOL",
-            "name": "type"
+            "name": "_intersection_type_member"
           },
           "annotations": {
-            "fieldSource": "enriched"
+            "fieldSource": "override"
           }
         }
       ]
@@ -12262,6 +12213,61 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "_union_type_member": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "intersection_type",
+          "annotations": {
+            "variant": "intersection",
+            "variantOf": "_union_type_member",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_intersection_type_member",
+          "annotations": {
+            "variant": "intersection",
+            "variantOf": "_union_type_member",
+            "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_intersection_type_member": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "primary_type",
+          "annotations": {
+            "variant": "primary",
+            "variantOf": "_intersection_type_member",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "readonly_type",
+          "annotations": {
+            "variant": "readonly",
+            "variantOf": "_intersection_type_member",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "infer_type",
+          "annotations": {
+            "variant": "infer",
+            "variantOf": "_intersection_type_member",
+            "definedBy": "enrich"
+          }
         }
       ]
     },
@@ -15871,10 +15877,6 @@
         "hoisted": true
       }
     },
-    "_kw_type": {
-      "type": "STRING",
-      "value": "type"
-    },
     "update_expression_postfix": {
       "type": "PREC_LEFT",
       "value": 0,
@@ -16397,6 +16399,10 @@
         "hoisted": true
       }
     },
+    "_kw_type": {
+      "type": "STRING",
+      "value": "type"
+    },
     "export_statement_default_from_star_from": {
       "type": "SEQ",
       "members": [
@@ -16860,7 +16866,7 @@
             "name": "types",
             "content": {
               "type": "SYMBOL",
-              "name": "type"
+              "name": "_union_type_member"
             },
             "annotations": {
               "fieldSource": "override"
@@ -16883,7 +16889,7 @@
                     "name": "types",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "type"
+                      "name": "_union_type_member"
                     },
                     "annotations": {
                       "fieldSource": "override"
@@ -16914,7 +16920,7 @@
             "name": "types",
             "content": {
               "type": "SYMBOL",
-              "name": "type"
+              "name": "_union_type_member"
             },
             "annotations": {
               "fieldSource": "override"
@@ -16937,7 +16943,7 @@
                     "name": "types",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "type"
+                      "name": "_union_type_member"
                     },
                     "annotations": {
                       "fieldSource": "override"
@@ -16964,7 +16970,7 @@
             "name": "types",
             "content": {
               "type": "SYMBOL",
-              "name": "type"
+              "name": "_intersection_type_member"
             },
             "annotations": {
               "fieldSource": "override"
@@ -16987,7 +16993,7 @@
                     "name": "types",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "type"
+                      "name": "_intersection_type_member"
                     },
                     "annotations": {
                       "fieldSource": "override"
@@ -17018,7 +17024,7 @@
             "name": "types",
             "content": {
               "type": "SYMBOL",
-              "name": "type"
+              "name": "_intersection_type_member"
             },
             "annotations": {
               "fieldSource": "override"
@@ -17041,7 +17047,7 @@
                     "name": "types",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "type"
+                      "name": "_intersection_type_member"
                     },
                     "annotations": {
                       "fieldSource": "override"
@@ -23518,6 +23524,18 @@
       {
         "type": "SYMBOL",
         "name": "type_predicate"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "type"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_union_type_member"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_intersection_type_member"
       }
     ],
     [
@@ -23597,6 +23615,14 @@
       },
       {
         "type": "SYMBOL",
+        "name": "_union_type_member"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_intersection_type_member"
+      },
+      {
+        "type": "SYMBOL",
         "name": "flow_maybe_type"
       }
     ],
@@ -23616,6 +23642,14 @@
       {
         "type": "SYMBOL",
         "name": "type"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_union_type_member"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_intersection_type_member"
       }
     ],
     [
@@ -23634,6 +23668,14 @@
       {
         "type": "SYMBOL",
         "name": "type"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_union_type_member"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_intersection_type_member"
       }
     ],
     [
@@ -23714,6 +23756,14 @@
       {
         "type": "SYMBOL",
         "name": "type"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_union_type_member"
+      },
+      {
+        "type": "SYMBOL",
+        "name": "_intersection_type_member"
       }
     ],
     [

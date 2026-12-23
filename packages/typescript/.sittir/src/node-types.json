@@ -1140,10 +1140,6 @@
         "named": true
       },
       {
-        "type": "conditional_type",
-        "named": true
-      },
-      {
         "type": "const",
         "named": false
       },
@@ -1161,10 +1157,6 @@
       },
       {
         "type": "index_type_query",
-        "named": true
-      },
-      {
-        "type": "intersection_type",
         "named": true
       },
       {
@@ -1209,10 +1201,6 @@
       },
       {
         "type": "type_query",
-        "named": true
-      },
-      {
-        "type": "union_type",
         "named": true
       }
     ]
@@ -1340,6 +1328,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "conditional_type",
+        "named": true
+      },
+      {
         "type": "constructor_type",
         "named": true
       },
@@ -1352,11 +1344,19 @@
         "named": true
       },
       {
+        "type": "intersection_type",
+        "named": true
+      },
+      {
         "type": "primary_type",
         "named": true
       },
       {
         "type": "readonly_type",
+        "named": true
+      },
+      {
+        "type": "union_type",
         "named": true
       }
     ]
@@ -1786,7 +1786,15 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "infer_type",
+            "named": true
+          },
+          {
+            "type": "primary_type",
+            "named": true
+          },
+          {
+            "type": "readonly_type",
             "named": true
           }
         ]
@@ -7243,7 +7251,19 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "infer_type",
+            "named": true
+          },
+          {
+            "type": "intersection_type",
+            "named": true
+          },
+          {
+            "type": "primary_type",
+            "named": true
+          },
+          {
+            "type": "readonly_type",
             "named": true
           }
         ]
@@ -7859,7 +7879,15 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "infer_type",
+            "named": true
+          },
+          {
+            "type": "primary_type",
+            "named": true
+          },
+          {
+            "type": "readonly_type",
             "named": true
           }
         ]
@@ -8577,11 +8605,7 @@
         "required": true,
         "types": [
           {
-            "type": "infer_type",
-            "named": true
-          },
-          {
-            "type": "primary_type",
+            "type": "type",
             "named": true
           }
         ]

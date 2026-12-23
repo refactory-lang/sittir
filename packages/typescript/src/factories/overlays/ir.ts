@@ -1661,10 +1661,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			nonNull: $at('buildNonNullExpression')
 		} as const),
 		type: Object.freeze({
-			function: $at('buildFunctionType'),
 			readonly: $at('buildReadonlyType'),
-			constructor: $at('buildConstructorType'),
-			infer: $at('buildInferType')
+			infer: $at('buildInferType'),
+			conditional: $at('buildConditionalType'),
+			function: $at('buildFunctionType'),
+			constructor: $at('buildConstructorType')
 		} as const),
 		primaryType: Object.freeze({
 			parenthesized: $at('buildParenthesizedType'),
@@ -1679,7 +1680,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			this: F.buildThisType,
 			literal: literalType,
 			lookup: $at('buildLookupType'),
-			conditional: $at('buildConditionalType'),
 			templateLiteral: $at('buildTemplateLiteralType'),
 			mapped: $at('buildMappedType'),
 			import: $at('buildImportType')

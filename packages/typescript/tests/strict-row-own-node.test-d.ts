@@ -17,13 +17,11 @@ import type * as T from '../src/types.ts';
 export type StrictRowsThatTakeTheirOwnNode = Expect<
 	SameKinds<
 		TakesOwnNode<T.TypeKeyOf, T.NamespaceMap, 'BuildArgs'>,
-		  'andTypeExpression'
-		| 'array'
+		  'array'
 		| 'arrayType'
 		| 'awaitExpression'
 		| 'indexTypeQuery'
 		| 'nonNullExpression'
-		| 'orTypeExpression'
 		| 'parenthesizedExpressionSequence'
 		| 'parenthesizedType'
 		| 'readonlyType'

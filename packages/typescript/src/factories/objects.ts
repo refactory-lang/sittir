@@ -10831,10 +10831,10 @@ export function objectConstructorType$with$type(this: WithMembers, ...args: unkn
 	return callSetter(this, 'type', args);
 }
 
-export function buildTemplateType<V extends Admit<T.PrimaryType | T.InferType>>(
+export function buildTemplateType<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TemplateType, 'type'>>
 ): T.TemplateType.Bound;
-export function buildTemplateType(value: Admit<T.PrimaryType | T.InferType>): T.TemplateType.Bound {
+export function buildTemplateType(value: Admit<T.Type>): T.TemplateType.Bound {
 	const _type = kindIdStorage<NonNullable<T.TemplateType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_type', { type: _type });
@@ -10864,7 +10864,7 @@ function buildTemplateType$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.InferType>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
 				rebuilt(node, handle, () => buildTemplateType(value))
 			);
 	}
@@ -13659,10 +13659,10 @@ export function objectTupleType$with$tupleTypeMembers(this: WithMembers, ...args
 	return callSetter(this, 'tupleTypeMembers', args);
 }
 
-export function buildReadonlyType<V extends Admit<T.Type>>(
+export function buildReadonlyType<V extends Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReadonlyType, 'type'>>
 ): T.ReadonlyType.Bound;
-export function buildReadonlyType(value: Admit<T.Type>): T.ReadonlyType.Bound {
+export function buildReadonlyType(value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>): T.ReadonlyType.Bound {
 	const _type = kindIdStorage<NonNullable<T.ReadonlyType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'readonly_type', { type: _type });
@@ -13692,7 +13692,7 @@ function buildReadonlyType$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildReadonlyType(value))
 			);
 	}
@@ -25515,22 +25515,32 @@ function buildInterfaceBodyFlow$with(node: Held, setter: string, args: readonly 
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
-export function buildOrTypeExpression<A extends NonEmptyArgs<Admit<T.Type>>>(
+export function buildOrTypeExpression<
+	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
+>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
 >;
-export function buildOrTypeExpression<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+export function buildOrTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
 export function buildOrTypeExpression(...args: unknown[]): T.OrTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
+	>;
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
-	const _types = rejectBareText(children, 'OrTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(
+		children,
+		'OrTypeExpression.types',
+		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const node = {
@@ -25559,8 +25569,10 @@ function buildOrTypeExpression$with(node: Held, setter: string, args: readonly u
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildOrTypeExpression(...restItems(vs)))
+			return applySetter(
+				args,
+				(...vs: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
+					rebuilt(node, handle, () => buildOrTypeExpression(...restItems(vs)))
 			);
 	}
 	throw new Error(`or_type_expression has no $with.${setter}`);
@@ -25572,22 +25584,24 @@ export function objectOrTypeExpression$with$types(this: WithMembers, ...args: un
 	return callSetter(this, 'types', args);
 }
 
-export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.Type>>>(
+export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
 >;
-export function buildAndTypeExpression<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+export function buildAndTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
 export function buildAndTypeExpression(...args: unknown[]): T.AndTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
-	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const node = {
@@ -25616,7 +25630,7 @@ function buildAndTypeExpression$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildAndTypeExpression(...restItems(vs)))
 			);
 	}

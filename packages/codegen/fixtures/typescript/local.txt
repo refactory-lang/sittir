@@ -450,6 +450,34 @@ type J = & K & L;
       (identifier)
       (identifier))))
 
+=========================================================
+Template literal types that hold a function or a readonly type
+=========================================================
+
+type A = `${() => B}`;
+type C = `x${readonly D[] | E}`;
+
+---
+
+(program
+  (type_alias_declaration
+    (identifier)
+    (template_literal_type
+      (template_type
+        (function_type
+          (formal_parameters)
+          (identifier)))))
+  (type_alias_declaration
+    (identifier)
+    (template_literal_type
+      (string_fragment)
+      (template_type
+        (or_type_expression
+          (readonly_type
+            (array_type
+              (identifier)))
+          (identifier))))))
+
 ===============================
 Ambient constant of object type
 ===============================

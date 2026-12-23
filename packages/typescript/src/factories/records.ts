@@ -13826,10 +13826,10 @@ function withConstructorType(node: object, setter: string, args: readonly unknow
 	throw new Error(`constructor_type has no $with.${setter}`);
 }
 
-export function buildTemplateType<V extends Admit<T.PrimaryType | T.InferType>>(
+export function buildTemplateType<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.TemplateType, 'type'>>
 ): T.TemplateType.Bound;
-export function buildTemplateType(value: Admit<T.PrimaryType | T.InferType>): T.TemplateType.Bound {
+export function buildTemplateType(value: Admit<T.Type>): T.TemplateType.Bound {
 	const _type = kindIdStorage<NonNullable<T.TemplateType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_type', { type: _type });
@@ -13843,7 +13843,7 @@ export function buildTemplateType(value: Admit<T.PrimaryType | T.InferType>): T.
 	});
 }
 
-function buildTemplateType$patch(source: object, value: Admit<T.PrimaryType | T.InferType>): T.TemplateType.Bound {
+function buildTemplateType$patch(source: object, value: Admit<T.Type>): T.TemplateType.Bound {
 	const _type = kindIdStorage<NonNullable<T.TemplateType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'template_type', { type: _type });
@@ -13860,7 +13860,7 @@ function withTemplateType(node: object, setter: string, args: readonly unknown[]
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.InferType>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
 				rebuilt(node, handle, () => buildTemplateType$patch(node, value))
 			);
 	}
@@ -17144,10 +17144,10 @@ function withTupleType(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`tuple_type has no $with.${setter}`);
 }
 
-export function buildReadonlyType<V extends Admit<T.Type>>(
+export function buildReadonlyType<V extends Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ReadonlyType, 'type'>>
 ): T.ReadonlyType.Bound;
-export function buildReadonlyType(value: Admit<T.Type>): T.ReadonlyType.Bound {
+export function buildReadonlyType(value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>): T.ReadonlyType.Bound {
 	const _type = kindIdStorage<NonNullable<T.ReadonlyType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'readonly_type', { type: _type });
@@ -17161,7 +17161,10 @@ export function buildReadonlyType(value: Admit<T.Type>): T.ReadonlyType.Bound {
 	});
 }
 
-function buildReadonlyType$patch(source: object, value: Admit<T.Type>): T.ReadonlyType.Bound {
+function buildReadonlyType$patch(
+	source: object,
+	value: Admit<T.PrimaryType | T.ReadonlyType | T.InferType>
+): T.ReadonlyType.Bound {
 	const _type = kindIdStorage<NonNullable<T.ReadonlyType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'readonly_type', { type: _type });
@@ -17178,7 +17181,7 @@ function withReadonlyType(node: object, setter: string, args: readonly unknown[]
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildReadonlyType$patch(node, value))
 			);
 	}
@@ -32839,22 +32842,32 @@ export function buildInterfaceBodyFlow(config?: T.InterfaceBody.Flow.Config): T.
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
 
-export function buildOrTypeExpression<A extends NonEmptyArgs<Admit<T.Type>>>(
+export function buildOrTypeExpression<
+	A extends NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>
+>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
 >;
-export function buildOrTypeExpression<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+export function buildOrTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.OrTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.OrTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
 export function buildOrTypeExpression(...args: unknown[]): T.OrTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
+	>;
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
-	const _types = rejectBareText(children, 'OrTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(
+		children,
+		'OrTypeExpression.types',
+		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32868,9 +32881,15 @@ export function buildOrTypeExpression(...args: unknown[]): T.OrTypeExpression.Bo
 }
 
 function buildOrTypeExpression$patch(source: object, ...args: unknown[]): T.OrTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<
+		Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>
+	>;
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, children);
-	const _types = rejectBareText(children, 'OrTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(
+		children,
+		'OrTypeExpression.types',
+		'a built IntersectionType / PrimaryType / ReadonlyType / InferType'
+	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32886,29 +32905,33 @@ function withOrTypeExpression(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
-				rebuilt(node, handle, () => buildOrTypeExpression$patch(node, ...restItems(vs)))
+			return applySetter(
+				args,
+				(...vs: NonEmptyArgs<Admit<T.IntersectionType | T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
+					rebuilt(node, handle, () => buildOrTypeExpression$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`or_type_expression has no $with.${setter}`);
 }
 
-export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.Type>>>(
+export function buildAndTypeExpression<A extends NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
 >;
-export function buildAndTypeExpression<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
+export function buildAndTypeExpression<
+	V extends ListItems<NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>>
+>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.AndTypeExpression, 'types'>>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.AndTypeExpression; readonly types: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
 export function buildAndTypeExpression(...args: unknown[]): T.AndTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
-	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32922,9 +32945,9 @@ export function buildAndTypeExpression(...args: unknown[]): T.AndTypeExpression.
 }
 
 function buildAndTypeExpression$patch(source: object, ...args: unknown[]): T.AndTypeExpression.Bound {
-	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.Type>>;
+	const children = restItems(args) as unknown as NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, children);
-	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built Type');
+	const _types = rejectBareText(children, 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
 	const arena = engineArenaOf(handle);
@@ -32940,7 +32963,7 @@ function withAndTypeExpression(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Type>>) =>
+			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>) =>
 				rebuilt(node, handle, () => buildAndTypeExpression$patch(node, ...restItems(vs)))
 			);
 	}
@@ -33659,79 +33682,79 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: withCatchClauseGroup,
 		383: withGetAccessorSignature,
 		386: withImportAttributeElements,
-		387: withImportTypeAttributes,
-		390: withImportType,
-		391: withMappedTypeTypeParameter,
-		393: withMappedTypeReadonlyToken,
-		394: withMappedTypeQuestionToken,
-		395: withMappedType,
-		398: withForBinding,
-		399: withObjectTypeContent,
-		400: withLiteralTypeNegativeNumber,
-		402: withBinaryExpressionIn,
-		403: withBinaryExpressionDefault,
-		406: withClassBodyMemberMethod,
-		407: withClassBodyMemberMethodSig,
-		408: withClassBodyMemberDeclaration,
-		409: withAmbientDeclarationGlobal,
-		410: withImportStatementClauseFrom,
-		411: withYieldExpressionDelegate,
-		413: withImportSpecifierName,
-		414: withImportSpecifierAs,
-		415: withParenthesizedExpressionTyped,
-		416: withParenthesizedExpressionSequence,
-		418: withExportStatementEqualsExport,
-		419: withExportStatementNamespaceExport,
-		420: withCallExpressionCall,
-		421: withCallExpressionTemplateCall,
-		422: withCallExpressionMember,
-		423: withStringDouble,
-		424: withStringSingle,
-		425: withUpdateExpressionPostfix,
-		426: withUpdateExpressionPrefix,
-		427: withArrowFunctionParameter,
-		428: withClassHeritageExtendsClause,
-		429: withImportClauseDefaultImport,
-		430: withExportStatementDefaultFrom,
-		431: withExportStatementDefaultDeclaration,
-		432: withExportStatementDefaultFromStarFrom,
-		433: withExportStatementDefaultFromNsFrom,
-		434: withExportStatementDefaultFromClauseFrom,
-		435: withExportStatementDefaultDeclarationDefaultKw,
-		436: withExportStatementDefaultDeclarationDefaultKwValue,
-		437: withVariableDeclaratorPlain,
-		438: withVariableDeclaratorDefinite,
-		441: withForDeclarationVarKind,
-		442: withForDeclarationLetConstKind,
-		443: withForDeclarationUsingKind,
-		444: withForInitializerLetConstKind,
-		445: withForInitializerVarKind,
-		446: withForInitializerUsingKind,
-		447: withOrTypeExpression,
-		449: withAndTypeExpression,
-		453: withSetterParameters,
-		454: withSetterParameter,
-		469: withMethodDefinitionPlain,
-		470: withMethodDefinitionGetter,
-		471: withMethodDefinitionSetter,
-		472: withMethodSignaturePlain,
-		473: withMethodSignatureGetter,
-		474: withMethodSignatureSetter,
-		475: withImportAliasEntityName,
-		476: withImportAliasExternalModuleReference,
-		477: withAbstractMethodSignaturePlain,
-		478: withAbstractMethodSignatureGetter,
-		479: withAbstractMethodSignatureSetter,
-		480: withPublicFieldDefinitionPlain,
-		481: withPublicFieldDefinitionAccessor,
-		482: withPublicFieldDefinitionAccessorDefinite,
-		483: withObjectProperties,
-		484: withObjectPatternProperties,
-		489: withConstructorDeclaration,
-		493: withReceiverParameterDeclaration,
-		495: withFormalParametersElementsReceiver,
-		496: withFormalParametersElementsReceiverGroup,
-		527: withInterfaceBody
+		389: withImportTypeAttributes,
+		392: withImportType,
+		393: withMappedTypeTypeParameter,
+		395: withMappedTypeReadonlyToken,
+		396: withMappedTypeQuestionToken,
+		397: withMappedType,
+		400: withForBinding,
+		401: withObjectTypeContent,
+		402: withLiteralTypeNegativeNumber,
+		404: withBinaryExpressionIn,
+		405: withBinaryExpressionDefault,
+		408: withClassBodyMemberMethod,
+		409: withClassBodyMemberMethodSig,
+		410: withClassBodyMemberDeclaration,
+		411: withAmbientDeclarationGlobal,
+		412: withImportStatementClauseFrom,
+		413: withYieldExpressionDelegate,
+		415: withImportSpecifierName,
+		416: withImportSpecifierAs,
+		417: withParenthesizedExpressionTyped,
+		418: withParenthesizedExpressionSequence,
+		420: withExportStatementEqualsExport,
+		421: withExportStatementNamespaceExport,
+		422: withCallExpressionCall,
+		423: withCallExpressionTemplateCall,
+		424: withCallExpressionMember,
+		425: withStringDouble,
+		426: withStringSingle,
+		427: withUpdateExpressionPostfix,
+		428: withUpdateExpressionPrefix,
+		429: withArrowFunctionParameter,
+		430: withClassHeritageExtendsClause,
+		431: withImportClauseDefaultImport,
+		432: withExportStatementDefaultFrom,
+		433: withExportStatementDefaultDeclaration,
+		434: withExportStatementDefaultFromStarFrom,
+		435: withExportStatementDefaultFromNsFrom,
+		436: withExportStatementDefaultFromClauseFrom,
+		437: withExportStatementDefaultDeclarationDefaultKw,
+		438: withExportStatementDefaultDeclarationDefaultKwValue,
+		439: withVariableDeclaratorPlain,
+		440: withVariableDeclaratorDefinite,
+		443: withForDeclarationVarKind,
+		444: withForDeclarationLetConstKind,
+		445: withForDeclarationUsingKind,
+		446: withForInitializerLetConstKind,
+		447: withForInitializerVarKind,
+		448: withForInitializerUsingKind,
+		449: withOrTypeExpression,
+		451: withAndTypeExpression,
+		455: withSetterParameters,
+		456: withSetterParameter,
+		471: withMethodDefinitionPlain,
+		472: withMethodDefinitionGetter,
+		473: withMethodDefinitionSetter,
+		474: withMethodSignaturePlain,
+		475: withMethodSignatureGetter,
+		476: withMethodSignatureSetter,
+		477: withImportAliasEntityName,
+		478: withImportAliasExternalModuleReference,
+		479: withAbstractMethodSignaturePlain,
+		480: withAbstractMethodSignatureGetter,
+		481: withAbstractMethodSignatureSetter,
+		482: withPublicFieldDefinitionPlain,
+		483: withPublicFieldDefinitionAccessor,
+		484: withPublicFieldDefinitionAccessorDefinite,
+		485: withObjectProperties,
+		486: withObjectPatternProperties,
+		491: withConstructorDeclaration,
+		495: withReceiverParameterDeclaration,
+		497: withFormalParametersElementsReceiver,
+		498: withFormalParametersElementsReceiverGroup,
+		529: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -33895,79 +33918,79 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: 4,
 		383: 3,
 		386: 3,
-		387: 4,
-		390: 6,
-		391: 4,
-		393: 3,
-		394: 3,
-		395: 9,
-		398: 3,
-		399: 3,
+		389: 4,
+		392: 6,
+		393: 4,
+		395: 3,
+		396: 3,
+		397: 9,
 		400: 3,
-		402: 4,
-		403: 5,
-		406: 5,
-		407: 4,
-		408: 4,
-		409: 3,
+		401: 3,
+		402: 3,
+		404: 4,
+		405: 5,
+		408: 5,
+		409: 4,
 		410: 4,
 		411: 3,
-		413: 4,
-		414: 5,
+		412: 4,
+		413: 3,
 		415: 4,
-		416: 3,
-		418: 4,
-		419: 4,
-		420: 5,
+		416: 5,
+		417: 4,
+		418: 3,
+		420: 4,
 		421: 4,
 		422: 5,
-		423: 3,
-		424: 3,
-		425: 4,
-		426: 4,
-		427: 3,
+		423: 4,
+		424: 5,
+		425: 3,
+		426: 3,
+		427: 4,
 		428: 4,
-		429: 4,
-		430: 5,
+		429: 3,
+		430: 4,
 		431: 4,
-		432: 3,
+		432: 5,
 		433: 4,
-		434: 4,
-		435: 3,
+		434: 3,
+		435: 4,
 		436: 4,
-		437: 5,
+		437: 3,
 		438: 4,
-		441: 3,
-		442: 5,
-		443: 5,
-		444: 4,
-		445: 3,
+		439: 5,
+		440: 4,
+		443: 3,
+		444: 5,
+		445: 5,
 		446: 4,
 		447: 3,
+		448: 4,
 		449: 3,
-		453: 4,
-		454: 7,
-		469: 9,
-		470: 7,
-		471: 7,
-		472: 8,
-		473: 6,
-		474: 6,
-		475: 5,
+		451: 3,
+		455: 4,
+		456: 7,
+		471: 9,
+		472: 7,
+		473: 7,
+		474: 8,
+		475: 6,
 		476: 6,
-		477: 8,
+		477: 5,
 		478: 6,
-		479: 6,
-		480: 9,
-		481: 8,
-		482: 7,
-		483: 3,
-		484: 3,
-		489: 5,
-		493: 7,
-		495: 4,
-		496: 3,
-		527: 5
+		479: 8,
+		480: 6,
+		481: 6,
+		482: 9,
+		483: 8,
+		484: 7,
+		485: 3,
+		486: 3,
+		491: 5,
+		495: 7,
+		497: 4,
+		498: 3,
+		529: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34131,29 +34154,27 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: 2,
 		383: 2,
 		386: 2,
-		387: 2,
-		390: 2,
-		391: 2,
+		389: 2,
+		392: 2,
 		393: 2,
-		394: 2,
 		395: 2,
-		398: 2,
-		399: 2,
+		396: 2,
+		397: 2,
 		400: 2,
+		401: 2,
 		402: 2,
-		403: 2,
-		406: 2,
-		407: 2,
+		404: 2,
+		405: 2,
 		408: 2,
 		409: 2,
 		410: 2,
 		411: 2,
-		413: 3,
-		414: 3,
-		415: 2,
-		416: 2,
+		412: 2,
+		413: 2,
+		415: 3,
+		416: 3,
+		417: 2,
 		418: 2,
-		419: 2,
 		420: 2,
 		421: 2,
 		422: 2,
@@ -34164,46 +34185,48 @@ export const builtViews: BuiltViews = Object.freeze({
 		427: 2,
 		428: 2,
 		429: 2,
-		430: 3,
+		430: 2,
 		431: 2,
-		432: 2,
+		432: 3,
 		433: 2,
 		434: 2,
 		435: 2,
 		436: 2,
 		437: 2,
 		438: 2,
-		441: 2,
-		442: 2,
-		443: 3,
+		439: 2,
+		440: 2,
+		443: 2,
 		444: 2,
-		445: 2,
-		446: 3,
+		445: 3,
+		446: 2,
 		447: 2,
+		448: 3,
 		449: 2,
-		453: 2,
-		454: 3,
-		469: 3,
-		470: 3,
+		451: 2,
+		455: 2,
+		456: 3,
 		471: 3,
 		472: 3,
 		473: 3,
 		474: 3,
-		475: 2,
+		475: 3,
 		476: 3,
-		477: 3,
+		477: 2,
 		478: 3,
 		479: 3,
 		480: 3,
 		481: 3,
 		482: 3,
-		483: 2,
-		484: 2,
-		489: 2,
-		493: 3,
-		495: 2,
-		496: 2,
-		527: 2
+		483: 3,
+		484: 3,
+		485: 2,
+		486: 2,
+		491: 2,
+		495: 3,
+		497: 2,
+		498: 2,
+		529: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -34746,23 +34769,23 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		387: [
+		389: [
 			[2, false, '_elements'],
 			[3, false, '_trailing_comma']
 		],
-		390: [
+		392: [
 			[2, false, '_source'],
 			[3, false, '_attributes'],
 			[4, false, '_qualifier'],
 			[5, false, '_type_arguments']
 		],
-		391: [
+		393: [
 			[2, false, '_name'],
 			[3, false, '_bounds']
 		],
-		393: [[2, false, '_sign']],
-		394: [[2, false, '_sign']],
-		395: [
+		395: [[2, false, '_sign']],
+		396: [[2, false, '_sign']],
+		397: [
 			[2, false, '_readonly_token'],
 			[3, false, '_type_parameter'],
 			[4, false, '_name_type'],
@@ -34771,154 +34794,154 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_terminator'],
 			[8, false, '_members']
 		],
-		398: [[2, false, '_name']],
-		399: [
+		400: [[2, false, '_name']],
+		401: [
 			[2, true, '_item'],
 			['side', true, true]
 		],
-		400: [[2, false, '_value']],
-		402: [
+		402: [[2, false, '_value']],
+		404: [
 			[2, false, '_left'],
 			[3, false, '_right']
 		],
-		403: [
+		405: [
 			[2, false, '_left'],
 			[3, false, '_operator'],
 			[4, false, '_right']
 		],
-		406: [
+		408: [
 			[2, true, '_decorator'],
 			[3, false, '_method_definition'],
 			[4, false, '_terminator']
 		],
-		407: [
+		409: [
 			[2, false, '_method_signature'],
 			[3, false, '_terminator']
 		],
-		408: [
+		410: [
 			[2, false, '_member'],
 			[3, false, '_terminator']
 		],
-		409: [[2, false, '_body']],
-		410: [
+		411: [[2, false, '_body']],
+		412: [
 			[2, false, '_import_clause'],
 			[3, false, '_source']
 		],
-		411: [[2, false, '_expression']],
-		413: [
+		413: [[2, false, '_expression']],
+		415: [
 			[2, 0, '_type_only'],
 			[3, false, '_name']
 		],
-		414: [
+		416: [
 			[2, 0, '_type_only'],
 			[3, false, '_export'],
 			[4, false, '_name']
 		],
-		415: [
+		417: [
 			[2, false, '_expression'],
 			[3, false, '_type']
 		],
-		416: [[2, false, '_sequence_expression']],
-		418: [
+		418: [[2, false, '_sequence_expression']],
+		420: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
 		],
-		419: [
+		421: [
 			[2, false, '_name'],
 			[3, false, '_terminator']
-		],
-		420: [
-			[2, false, '_callee'],
-			[3, false, '_type_arguments'],
-			[4, false, '_arguments']
-		],
-		421: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
 		],
 		422: [
 			[2, false, '_callee'],
 			[3, false, '_type_arguments'],
 			[4, false, '_arguments']
 		],
-		423: [[2, true, '_elements']],
-		424: [[2, true, '_elements']],
-		425: [
+		423: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		424: [
+			[2, false, '_callee'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
+		],
+		425: [[2, true, '_elements']],
+		426: [[2, true, '_elements']],
+		427: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		426: [
+		428: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		427: [[2, false, '_parameter']],
-		428: [
+		429: [[2, false, '_parameter']],
+		430: [
 			[2, false, '_extends_clause'],
 			[3, false, '_implements_clause']
 		],
-		429: [
+		431: [
 			[2, false, '_identifier'],
 			[3, false, '_import_clause_group']
 		],
-		430: [
+		432: [
 			[2, 0, '_type_only'],
 			[3, false, '_content'],
 			[4, false, '_terminator']
 		],
-		431: [
+		433: [
 			[2, true, '_attributes'],
 			[3, false, '_content']
 		],
-		432: [[2, false, '_source']],
-		433: [
+		434: [[2, false, '_source']],
+		435: [
 			[2, false, '_namespace_export'],
 			[3, false, '_source']
 		],
-		434: [
+		436: [
 			[2, false, '_export_clause'],
 			[3, false, '_source']
 		],
-		435: [[2, false, '_content']],
-		436: [
+		437: [[2, false, '_content']],
+		438: [
 			[2, false, '_value'],
 			[3, false, '_automatic_semicolon']
 		],
-		437: [
+		439: [
 			[2, false, '_name'],
 			[3, false, '_type'],
 			[4, false, '_value']
 		],
-		438: [
+		440: [
 			[2, false, '_name'],
 			[3, false, '_type']
 		],
-		441: [[2, false, '_declarators']],
-		442: [
-			[2, false, '_kind'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
-		443: [
-			[2, 0, '_async'],
-			[3, false, '_declarators'],
-			[4, false, '_terminator']
-		],
+		443: [[2, false, '_declarators']],
 		444: [
 			[2, false, '_kind'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		445: [
+			[2, 0, '_async'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
+		],
+		446: [
+			[2, false, '_kind'],
 			[3, true, '_declarators']
 		],
-		445: [[2, true, '_declarators']],
-		446: [
+		447: [[2, true, '_declarators']],
+		448: [
 			[2, 0, '_async'],
 			[3, true, '_declarators']
 		],
-		447: [[2, true, '_types']],
 		449: [[2, true, '_types']],
-		453: [
+		451: [[2, true, '_types']],
+		455: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		454: [
+		456: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -34926,7 +34949,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		469: [
+		471: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -34940,7 +34963,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		470: [
+		472: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -34948,7 +34971,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		471: [
+		473: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -34956,7 +34979,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		472: [
+		474: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -34969,32 +34992,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		473: [
+		475: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		474: [
+		476: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		475: [
+		477: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		476: [
+		478: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		477: [
+		479: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -35004,19 +35027,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		478: [
+		480: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		479: [
+		481: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		480: [
+		482: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -35029,7 +35052,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		481: [
+		483: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -35039,27 +35062,27 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		482: [
+		484: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		483: [
+		485: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		484: [
+		486: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		489: [
+		491: [
 			[2, false, '_accessibility_modifier'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		493: [
+		495: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -35067,12 +35090,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		495: [
+		497: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		496: [[2, false, '_elements']],
-		527: [
+		498: [[2, false, '_elements']],
+		529: [
 			[2, false, '_opening'],
 			[3, false, '_members'],
 			[4, false, '_closing']

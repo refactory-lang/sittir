@@ -173,7 +173,15 @@ const refused: ReadonlyArray<readonly [row: string, source: string]> = [
 	['D25', 'import type x = A.B;\n'],
 	['Y33', 'import a = B.default;\n'],
 	['Y33', 'import a = B.default.c;\n'],
-	['Y33', 'let a: default.x;\n']
+	['Y33', 'let a: default.x;\n'],
+	['type operands', 'type A = B & | C;\n'],
+	['type operands', 'type A = B | | C;\n'],
+	['type operands', 'type A = | | B;\n'],
+	['type operands', 'type A = B & & C;\n'],
+	['type operands', 'type A = & | B;\n'],
+	['type operands', 'type A = readonly | B;\n'],
+	['type operands', 'type A = B | () => C;\n'],
+	['type operands', 'type A = B & new () => C;\n']
 ];
 
 const refusedThoughValid: ReadonlyArray<readonly [row: string, source: string]> = [
@@ -212,6 +220,22 @@ const accepted: ReadonlyArray<readonly [row: string, source: string, path: strin
 	['Y25', 'type X = A extends B\n  ? {\n    a: C\n  }\n  : D;\n', 'type.expression.conditional', { checkType: 'A', extendsType: 'B', alternative: 'D' }],
 	['Y25', 'type X = A extends B ? { [K in T]: V } : C;\n', 'type.expression.conditional', { checkType: 'A', extendsType: 'B' }],
 	['Y25', 'type F = ({a}: {a: number}) => number;\n', 'file', {}],
+	...(
+		[
+			'type A = | B & C;\n',
+			'type A = B & (| C);\n',
+			'type A = B | (() => C);\n',
+			'type A = readonly B[] | C;\n',
+			'type A = B & C extends D ? E : F | G;\n',
+			'type A = () => B | C;\n',
+			'type A = `${B | C}`;\n',
+			'type A = `${readonly B[]}`;\n',
+			'type A = `${() => B}`;\n',
+			'type A = keyof B | C;\n',
+			'type A<T> = T extends infer U extends B | C ? U : D;\n',
+			'function f(x: any): x is A | B {}\n'
+		] as const
+	).map((source) => ['type operands', source, 'file', {}] as const),
 	['Y25', 'type T = A extends {a} ? {b}: C;\n', 'file', {}]
 ];
 

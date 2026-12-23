@@ -5202,9 +5202,11 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$type).toBe(TSKindId.OrTypeExpression);
 			expectBuiltNode(node);
 		});
-		it('render does not throw on minimal config', () => {
+		it('render produces non-empty string', () => {
 			const node = ir.orTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 
@@ -5214,9 +5216,11 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(node.$type).toBe(TSKindId.AndTypeExpression);
 			expectBuiltNode(node);
 		});
-		it('render does not throw on minimal config', () => {
+		it('render produces non-empty string', () => {
 			const node = ir.andTypeExpression({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(() => node.$render!()).not.toThrow();
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 });
