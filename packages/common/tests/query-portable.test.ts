@@ -4,6 +4,7 @@ import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
+import { portableRuntime } from '../src/engine-boundary.ts';
 import { portable } from '../src/portable/index.ts';
 
 type Node = { readonly $type: number; readonly $_layout: { readonly at: { readonly $span: { readonly start: number; readonly end: number } } }; $render(): string };
@@ -59,6 +60,30 @@ describe('ofType takes a portable kind', async () => {
 	});
 });
 
+describe('a guard and ofType read a python method without its decorators', async () => {
+	const py = await createEngine(python, { api: 'strict' });
+	const runtime = await portableRuntime(py);
+	const { member } = kinds.declaration;
+
+	it.each([
+		['@staticmethod', 'def m(a): pass', 'declaration.member.method.static', kinds.declaration.function, member.method],
+		['@classmethod', 'def m(cls): pass', 'declaration.member.method.class', kinds.declaration.function, member.method],
+		['@property', 'def m(self): pass', 'declaration.member.accessor.getter', member.method, member.accessor],
+		['@m.setter', 'def m(self, v): pass', 'declaration.member.accessor.setter', member.method, member.accessor]
+	])('%s: a read gives %3$s, and a guard and a query what the def alone says', (decorator, method, read, alone, decorated) => {
+		const text = `class A:\n    ${decorator}\n    ${method}\n`;
+		const file = runtime.read(py.parse(text)) as { readonly statements: readonly { readonly members: readonly { readonly $path: string }[] }[] };
+		expect(file.statements[0]!.members.map(({ $path }) => $path)).toEqual([read]);
+		const view = descendants(py, text);
+		const [node] = [...view.ofType(py.kinds.MethodDeclaration)];
+		expect([...view.ofType(alone)].map(kindOf)).toEqual([py.kinds.MethodDeclaration]);
+		expect([...view.ofType(decorated)]).toEqual([]);
+		const guardAt = (path: string): Guard => path.split('.').reduce<unknown>((at, segment) => (at as Record<string, unknown>)[segment], portable.is) as Guard;
+		expect(guardAt((alone as { readonly $path: string }).$path)(node)).toBe(true);
+		expect(guardAt(read)(node)).toBe(false);
+	});
+});
+
 describe('ofType takes a namespace as the guards do', async () => {
 	const ts = await createEngine(typescript);
 	const SOURCE = 'class A { x = 1; constructor() {} m() {} get g() { return 1; } static {} } class B {}';
@@ -110,7 +135,7 @@ describe('an alias reads as its target in a language that holds it', async () =>
 	it('reaches through an alias of a namespace that holds another alias', () => {
 		const number = first(descendants(py, 'x = 1\n').ofType(kinds.literal.number.integer));
 		expect(is.statement(number)).toBe(true);
-		expect(is.type(number)).toBe(false);
+		expect(is.type(number)).toBe(true);
 		const tsNumber = first(descendants(ts, 'x = 1;').ofType(kinds.literal.number));
 		expect(is.statement(tsNumber)).toBe(true);
 	});
@@ -160,15 +185,15 @@ describe('ofType selects an element by the kind it reads as', async () => {
 describe('ofType holds only for an element of the view\'s language, as the guards do', async () => {
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
-	const foreign = [...descendants(ts, 'var handle = open();\n')].find((item) => kindOf(item) === rs.kinds.FunctionItem);
-	const mapped = (): View => descendants(rs, 'fn f() {}').map(() => foreign);
+	const foreign = [...descendants(ts, 'if (a) {}\n')].find((item) => kindOf(item) === rs.kinds.FunctionSignatureItem);
+	const mapped = (): View => descendants(rs, 'trait T { fn f(); }').map(() => foreign);
 
 	it('rejects a node of another language whose kind id the view\'s kind would accept', () => {
-		expect(foreign, "no typescript node in the source has rust function_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
-		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: Guard } } };
-		expect([is.functionItem!(foreign), is.portable.declaration.function(foreign)]).toEqual([false, false]);
-		expect([...mapped().ofType(rs.kinds.FunctionItem)]).toEqual([]);
-		expect([...mapped().ofType(kinds.declaration.function)]).toEqual([]);
+		expect(foreign, "no typescript node in the source has rust function_signature_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
+		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: { signature: Guard } } } };
+		expect([is.functionSignatureItem!(foreign), is.portable.declaration.function.signature(foreign)]).toEqual([false, false]);
+		expect([...mapped().ofType(rs.kinds.FunctionSignatureItem)]).toEqual([]);
+		expect([...mapped().ofType(kinds.declaration.function.signature)]).toEqual([]);
 	});
 });
 

@@ -21,6 +21,7 @@
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (abstract_class_declaration (class_heritage (implements_clause type: (_) @implements)))
+(interface_declaration) @declaration.type.interface
 (interface_declaration (extends_type_clause type: (_) @extends)? body: (interface_body opening: "{" (object_type_content (_) @members)? closing: "}")) @declaration.type.interface
 (enum_declaration) @declaration.type.enum
 (enum_assignment) @declaration.member.enum_member
@@ -34,19 +35,23 @@
 (method_definition_plain (accessibility_modifier "private")) @declaration.member.method.private
 (method_definition_plain (accessibility_modifier "protected")) @declaration.member.method.protected
 (method_definition_plain (accessibility_modifier "public")) @declaration.member.method.public
-(method_definition_getter) @declaration.member.property.getter
+(method_definition_plain static: "static") @declaration.member.method.static
+(method_definition_plain (accessibility_modifier "private") static: "static") @declaration.member.method.static.private
+(method_definition_plain (accessibility_modifier "protected") static: "static") @declaration.member.method.static.protected
+(method_definition_plain (accessibility_modifier "public") static: "static") @declaration.member.method.static.public
+(method_definition_getter) @declaration.member.accessor.getter
 (method_definition_getter return_type: (_)? @type)
 (method_definition_getter name: (private_property_identifier) @name @privateName)
 (method_definition_getter name: (computed_property_name) @name @computed)
-(method_definition_getter (accessibility_modifier "private")) @declaration.member.property.getter.private
-(method_definition_getter (accessibility_modifier "protected")) @declaration.member.property.getter.protected
-(method_definition_getter (accessibility_modifier "public")) @declaration.member.property.getter.public
-(method_definition_setter) @declaration.member.property.setter
+(method_definition_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.private
+(method_definition_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.protected
+(method_definition_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.public
+(method_definition_setter) @declaration.member.accessor.setter
 (method_definition_setter name: (private_property_identifier) @name @privateName)
 (method_definition_setter name: (computed_property_name) @name @computed)
-(method_definition_setter (accessibility_modifier "private")) @declaration.member.property.setter.private
-(method_definition_setter (accessibility_modifier "protected")) @declaration.member.property.setter.protected
-(method_definition_setter (accessibility_modifier "public")) @declaration.member.property.setter.public
+(method_definition_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.private
+(method_definition_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.protected
+(method_definition_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.public
 (class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
@@ -59,19 +64,23 @@
 (method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.private
 (method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.protected
 (method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.public
-(method_signature_getter) @declaration.member.property.signature.getter
+(method_signature_plain static: "static") @declaration.member.method.signature.static
+(method_signature_plain (accessibility_modifier "private") static: "static") @declaration.member.method.signature.static.private
+(method_signature_plain (accessibility_modifier "protected") static: "static") @declaration.member.method.signature.static.protected
+(method_signature_plain (accessibility_modifier "public") static: "static") @declaration.member.method.signature.static.public
+(method_signature_getter) @declaration.member.accessor.getter.signature
 (method_signature_getter return_type: (_)? @type)
 (method_signature_getter name: (private_property_identifier) @name @privateName)
 (method_signature_getter name: (computed_property_name) @name @computed)
-(method_signature_getter (accessibility_modifier "private")) @declaration.member.property.signature.getter.private
-(method_signature_getter (accessibility_modifier "protected")) @declaration.member.property.signature.getter.protected
-(method_signature_getter (accessibility_modifier "public")) @declaration.member.property.signature.getter.public
-(method_signature_setter) @declaration.member.property.signature.setter
+(method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.private
+(method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.protected
+(method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.public
+(method_signature_setter) @declaration.member.accessor.setter.signature
 (method_signature_setter name: (private_property_identifier) @name @privateName)
 (method_signature_setter name: (computed_property_name) @name @computed)
-(method_signature_setter (accessibility_modifier "private")) @declaration.member.property.signature.setter.private
-(method_signature_setter (accessibility_modifier "protected")) @declaration.member.property.signature.setter.protected
-(method_signature_setter (accessibility_modifier "public")) @declaration.member.property.signature.setter.public
+(method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.private
+(method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.protected
+(method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.public
 (abstract_method_signature_plain) @declaration.member.method.signature.abstract
 (abstract_method_signature_plain accessor_kind: "*" @generator)
 (abstract_method_signature_plain name: (private_property_identifier) @name @privateName)
@@ -79,19 +88,19 @@
 (abstract_method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.abstract.private
 (abstract_method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.abstract.protected
 (abstract_method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.abstract.public
-(abstract_method_signature_getter) @declaration.member.property.signature.abstract.getter
+(abstract_method_signature_getter) @declaration.member.accessor.getter.signature.abstract
 (abstract_method_signature_getter return_type: (_)? @type)
 (abstract_method_signature_getter name: (private_property_identifier) @name @privateName)
 (abstract_method_signature_getter name: (computed_property_name) @name @computed)
-(abstract_method_signature_getter (accessibility_modifier "private")) @declaration.member.property.signature.abstract.getter.private
-(abstract_method_signature_getter (accessibility_modifier "protected")) @declaration.member.property.signature.abstract.getter.protected
-(abstract_method_signature_getter (accessibility_modifier "public")) @declaration.member.property.signature.abstract.getter.public
-(abstract_method_signature_setter) @declaration.member.property.signature.abstract.setter
+(abstract_method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.abstract.private
+(abstract_method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.abstract.protected
+(abstract_method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.abstract.public
+(abstract_method_signature_setter) @declaration.member.accessor.setter.signature.abstract
 (abstract_method_signature_setter name: (private_property_identifier) @name @privateName)
 (abstract_method_signature_setter name: (computed_property_name) @name @computed)
-(abstract_method_signature_setter (accessibility_modifier "private")) @declaration.member.property.signature.abstract.setter.private
-(abstract_method_signature_setter (accessibility_modifier "protected")) @declaration.member.property.signature.abstract.setter.protected
-(abstract_method_signature_setter (accessibility_modifier "public")) @declaration.member.property.signature.abstract.setter.public
+(abstract_method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.abstract.private
+(abstract_method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.abstract.protected
+(abstract_method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.abstract.public
 (property_signature) @declaration.member.field.signature
 (property_signature name: (private_property_identifier) @name @privateName)
 (property_signature name: (computed_property_name) @name @computed)
@@ -99,13 +108,20 @@
 (property_signature (accessibility_modifier "protected")) @declaration.member.field.signature.protected
 (property_signature (accessibility_modifier "public")) @declaration.member.field.signature.public
 (public_field_definition_plain) @declaration.member.field
-(public_field_definition_plain "?" @optional)
-(public_field_definition_plain "!" @definite)
+(public_field_definition_plain declare: _ @ambient)
+(public_field_definition_plain "?") @declaration.member.field.optional
+(public_field_definition_plain "!") @declaration.member.field.definite
 (public_field_definition_plain name: (private_property_identifier) @name @privateName)
 (public_field_definition_plain name: (computed_property_name) @name @computed)
 (public_field_definition_plain (accessibility_modifier "private")) @declaration.member.field.private
 (public_field_definition_plain (accessibility_modifier "protected")) @declaration.member.field.protected
 (public_field_definition_plain (accessibility_modifier "public")) @declaration.member.field.public
+(public_field_definition_plain (accessibility_modifier "private") "?") @declaration.member.field.optional.private
+(public_field_definition_plain (accessibility_modifier "protected") "?") @declaration.member.field.optional.protected
+(public_field_definition_plain (accessibility_modifier "public") "?") @declaration.member.field.optional.public
+(public_field_definition_plain (accessibility_modifier "private") "!") @declaration.member.field.definite.private
+(public_field_definition_plain (accessibility_modifier "protected") "!") @declaration.member.field.definite.protected
+(public_field_definition_plain (accessibility_modifier "public") "!") @declaration.member.field.definite.public
 (public_field_definition_accessor) @declaration.member.property
 (public_field_definition_accessor name: (private_property_identifier) @name @privateName)
 (public_field_definition_accessor name: (computed_property_name) @name @computed)
@@ -113,8 +129,14 @@
 (public_field_definition_accessor (accessibility_modifier "protected")) @declaration.member.property.protected
 (public_field_definition_accessor (accessibility_modifier "public")) @declaration.member.property.public
 (public_field_definition_accessor abstract: "abstract") @declaration.member.property.signature.abstract
+(public_field_definition_accessor_definite) @declaration.member.property.definite
+(public_field_definition_accessor_definite name: (private_property_identifier) @name @privateName)
+(public_field_definition_accessor_definite name: (computed_property_name) @name @computed)
+(public_field_definition_accessor_definite (accessibility_modifier "private")) @declaration.member.property.definite.private
+(public_field_definition_accessor_definite (accessibility_modifier "protected")) @declaration.member.property.definite.protected
+(public_field_definition_accessor_definite (accessibility_modifier "public")) @declaration.member.property.definite.public
 (class_body_member_declaration (_) @element)
-(class_body_member_method (decorator)* @decorators (_) @element)
+(class_body_member_method (decorator)* @attributes (_) @element)
 (class_body_member_method_sig (_) @element)
 (lexical_declaration) @declaration.variable
 (lexical_declaration kind: "const") @declaration.variable.constant
@@ -148,11 +170,12 @@
 (setter_parameter (accessibility_modifier "private")) @declaration.parameter.private
 (setter_parameter (accessibility_modifier "protected")) @declaration.parameter.protected
 (setter_parameter (accessibility_modifier "public")) @declaration.parameter.public
-(type_parameter value: (_)? @default) @declaration.type_parameter
+(type_parameter) @declaration.type_parameter
+(type_parameter default: (default_type (_) @default))
 (type_parameter constraint: (constraint type: (_) @bounds))
-(ambient_declaration) @declaration.ambient
-(ambient_declaration (_) @body)
-(ambient_declaration_module) @declaration.module_property
+(ambient_declaration "declare" @ambient (_) @element)
+(ambient_declaration_global) @declaration.module.global
+(ambient_declaration_global body: (statement_block statements: (_) @statements))
 (internal_module) @declaration.module
 (internal_module body: (statement_block statements: (_) @statements))
 (module) @declaration.module.external
@@ -163,11 +186,11 @@
 (call_signature) @declaration.member.signature.call
 (construct_signature) @declaration.member.signature.construct
 (index_signature) @declaration.member.signature.index
-(index_signature_mapped_type_clause) @declaration.member.signature.index.mapped
+(index_signature index_type: (_) @indexType)
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(abstract_method_signature_setter (setter_parameters parameter: (_) @parameters))
+(abstract_method_signature_setter (setter_parameters parameter: (_) @parameter))
 (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (construct_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -179,9 +202,9 @@
 (generator_function (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (generator_function_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (method_definition_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_definition_setter (setter_parameters parameter: (_) @parameters))
+(method_definition_setter (setter_parameters parameter: (_) @parameter))
 (method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_signature_setter (setter_parameters parameter: (_) @parameters))
+(method_signature_setter (setter_parameters parameter: (_) @parameter))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 ((construct_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a construct signature does not declare a receiver"))
@@ -250,22 +273,23 @@
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
-(import_statement type_keyword: "typeof") @statement.import.typeof
-(import_statement from_clause: (import_statement_clause_from source: (_) @source))
-(import_statement from_clause: (import_statement_clause_from (import_clause) @importClause))
+(import_statement import_attribute: (_) @attributes)
+(import_statement module_specifier: (import_statement_clause_from source: (_) @module))
+(import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
+(import_statement module_specifier: (string) @module)
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
 (export_statement_default_declaration (_declaration_without_using) @declaration)
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
+(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_after_default) @declaration))
 (export_statement_default_declaration (export_statement_default_declaration_default_kw (export_statement_default_declaration_default_kw_value value: (_) @value)))
 (export_statement_equals_export expression: (_) @value)
 (export_statement_default_from type: _ @typeOnly)
 (export_statement_default_from (export_statement_default_from_clause_from (export_clause) @exportClause))
 (export_statement_default_from (export_statement_default_from_ns_from (namespace_export) @exportClause))
-(export_statement_default_from (export_statement_default_from_clause_from source: (_) @source))
-(export_statement_default_from (export_statement_default_from_ns_from source: (_) @source))
-(export_statement_default_from (export_statement_default_from_star_from source: (_) @source))
+(export_statement_default_from (export_statement_default_from_clause_from source: (_) @module))
+(export_statement_default_from (export_statement_default_from_ns_from source: (_) @module))
+(export_statement_default_from (export_statement_default_from_star_from source: (_) @module))
 (expression_statement expression: (_) @element)
 (break_statement) @statement.break
 (continue_statement) @statement.continue
@@ -295,27 +319,30 @@
 (extends_type_clause) @clause.extends.type
 (implements_clause) @clause.implements
 (export_clause) @clause.export
-(import_clause) @clause.import.names
+(export_clause (export_specifiers item: (_) @specifiers))
+(import_clause) @declaration.import.clause
 (import_clause [(namespace_import) (named_imports)] @specifiers)
-(import_clause (import_clause_default_import (identifier) @default))
+(import_clause (import_clause_default_import (identifier) @name))
 (import_clause (import_clause_default_import (import_clause_group (_) @specifiers)))
-(import_require_clause) @clause.import.require
-(namespace_import) @clause.import.namespace
-(import_specifier) @clause.import.specifier
+(namespace_import) @declaration.import.namespace
+(import_specifier) @declaration.import.specifier
+(import_specifier_as name: (_) @export)
+(import_specifier_as alias: (_) @name)
 (import_specifier_name type_keyword: "type" @typeOnly)
-(import_specifier_name type_keyword: "typeof") @clause.import.specifier.typeof
 (import_specifier_as type_keyword: "type" @typeOnly)
-(import_specifier_as type_keyword: "typeof") @clause.import.specifier.typeof
-(import_attribute) @clause.import.attribute
-(import_alias) @statement.import.alias
+(import_attribute "with") @clause.import.attributes
+(import_attribute "assert") @clause.import.attributes.legacy
+(import_attribute (import_attribute_elements item: (_) @elements))
+(import_alias) @declaration.import.alias
+(import_alias_entity_name value: (_) @path)
+(import_alias_external_module_reference source: (_) @module)
+(import_alias_external_module_reference type_keyword: "type" @typeOnly)
 (namespace_export) @clause.export.namespace
+(namespace_export (_) @name)
 (export_specifier) @clause.export.specifier
 (export_specifier type_keyword: "type" @typeOnly)
-(export_specifier type_keyword: "typeof") @clause.export.specifier.typeof
-(mapped_type_clause) @clause.mapped_type
 ; type annotations are transparent wrappers: the annotated member takes the type
 ((constraint ["extends" ":"] @dropped) (#set! reason "the owning grammar rule determines the bounds introducer"))
-(default_type) @clause.default
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 ; none: every TypeScript argument is an expression or a spread element
@@ -330,10 +357,13 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression_call) @expression.call
+(call_expression_call function: (_) @callee)
+(call_expression_member function: (_) @callee)
+(call_expression_template_call function: (_) @callee)
 (call_expression_member "?." @optionalChain) @expression.call
-(call_expression_call function: (member_expression) @function) @expression.call.member
+(call_expression_call function: (member_expression) @callee) @expression.call.member
 (call_expression_template_call) @expression.call.template
-(new_expression constructor: (_)? @function) @expression.call.new
+(new_expression constructor: (_)? @callee) @expression.call.new
 (new_expression !arguments) @expression.call.new.bare
 (binary_expression) @expression.binary
 (binary_expression_default operator: "+") @expression.binary.arithmetic.add
@@ -417,6 +447,7 @@
 (parenthesized_expression (_) @expression) @expression.parenthesized
 (sequence_expression) @expression.sequence
 (object) @expression.collection.object
+(object (object_properties item: (_) @properties))
 (array) @expression.collection.array
 (as_expression) @expression.cast.assertion
 (as_expression type_annotation: (_) @type)
@@ -424,7 +455,6 @@
 (satisfies_expression type_annotation: (_) @type)
 (non_null_expression) @expression.cast.non_null
 (type_assertion) @expression.cast.assertion.angle_bracket
-(type_assertion (type_arguments (_) @type))
 (instantiation_expression) @expression.instantiation
 (instantiation_expression expression: (_) @function)
 (import) @expression.call.import
@@ -433,19 +463,19 @@
 (class (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
 (class (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (class (class_heritage (implements_clause type: (_) @implements)))
-(decorator_member_expression) @attribute.member
-(decorator_call_expression) @attribute.call
-(decorator_parenthesized_expression) @attribute.parenthesized
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
-(object_pattern) @pattern.object
-(object_assignment_pattern) @pattern.object.assignment
-(pair_pattern) @pattern.object.pair
+(object_pattern) @pattern.expression.collection.object
+(object_pattern (object_pattern_properties item: (_) @properties))
+(object_assignment_pattern) @pattern.expression.assignment
+(object_assignment_pattern left: (_) @name right: (_) @default)
+(pair_pattern) @pattern.element.pair
 (pair_pattern key: (computed_property_name) @key @computed)
-(array_pattern) @pattern.array
-(rest_pattern) @pattern.rest
+(array_pattern) @pattern.expression.collection.array
+(rest_pattern) @pattern.element.spread
 (rest_pattern (_) @pattern)
-(assignment_pattern) @pattern.assignment
+(assignment_pattern) @pattern.expression.assignment
+(assignment_pattern left: (_) @name right: (_) @default)
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (this_type) @type.receiver
@@ -455,45 +485,71 @@
 ((predefined_type) @type.primitive.boolean (#eq? @type.primitive.boolean "boolean"))
 ((predefined_type) @type.primitive.string (#eq? @type.primitive.string "string"))
 ((predefined_type) @type.primitive.symbol (#eq? @type.primitive.symbol "symbol"))
-((predefined_type) @type.primitive.symbol.unique (#match? @type.primitive.symbol.unique "^unique"))
+((predefined_type) @type.expression.unary.unique (#match? @type.expression.unary.unique "^unique"))
 ((predefined_type) @type.primitive.void (#eq? @type.primitive.void "void"))
 ((predefined_type) @type.primitive.unknown (#eq? @type.primitive.unknown "unknown"))
 ((predefined_type) @type.primitive.never (#eq? @type.primitive.never "never"))
 ((predefined_type) @type.primitive.object (#eq? @type.primitive.object "object"))
-(generic_type) @type.generic
-(union_type) @type.union
-(intersection_type) @type.intersection
-(array_type) @type.array
-(tuple_type) @type.tuple
-(function_type) @type.function
-(constructor_type) @type.function.constructor
+(generic_type) @type.expression.instantiation
+(generic_type name: (_) @type)
+(union_type_list) @type.expression.binary.logical.or
+(union_type_list type: (_) @types)
+(union_type_prefix) @type.expression.binary.logical.or
+(union_type_prefix type: (_) @types)
+(intersection_type_list) @type.expression.binary.logical.and
+(intersection_type_list type: (_) @types)
+(intersection_type_prefix) @type.expression.binary.logical.and
+(intersection_type_prefix type: (_) @types)
+(array_type) @type.expression.collection.list
+(tuple_type) @type.expression.collection.tuple
+(tuple_type (tuple_type_members item: (_) @elements))
+(function_type) @type.expression.function
+(constructor_type) @type.expression.function.constructor
 (constructor_type "abstract" @abstract)
-(object_type) @type.object
-(literal_type) @type.literal
-(literal_type (_) @value)
-(lookup_type) @type.lookup
-(conditional_type) @type.conditional
-(infer_type) @type.infer
-(type_query) @type.query
-((type_query_call_expression_in_type_annotation function: (import) arguments: (arguments . (string) .)) @type.import)
-(type_query_call_expression_in_type_annotation arguments: (arguments . (_) @source .))
-((type_query_call_expression arguments: (arguments . (string) .)) @type.import)
-(type_query_call_expression arguments: (arguments . (_) @source .))
+(object_type) @type.expression.collection.object
+(mapped_type !members) @type.mapped
+(mapped_type !members question_token: (mapped_type_question_token)) @type.mapped.optional
+(mapped_type !members question_token: (mapped_type_question_token sign: "-")) @type.mapped.required
+(mapped_type !members readonly_token: (mapped_type_readonly_token)) @type.mapped.readonly
+(mapped_type !members readonly_token: (mapped_type_readonly_token) question_token: (mapped_type_question_token)) @type.mapped.readonly.optional
+(mapped_type !members readonly_token: (mapped_type_readonly_token) question_token: (mapped_type_question_token sign: "-")) @type.mapped.readonly.required
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-")) @type.mapped.mutable
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-") question_token: (mapped_type_question_token)) @type.mapped.mutable.optional
+(mapped_type !members readonly_token: (mapped_type_readonly_token sign: "-") question_token: (mapped_type_question_token sign: "-")) @type.mapped.mutable.required
+((mapped_type readonly_token: (mapped_type_readonly_token) @dropped) (#set! reason "the path tells a mapped type's readonly modifier"))
+((mapped_type question_token: (mapped_type_question_token) @dropped) (#set! reason "the path tells a mapped type's optionality modifier"))
+(mapped_type type_parameter: (_) @typeParameter)
+(mapped_type name_type: (_) @nameType)
+(mapped_type type: (_ type: (_) @type))
+(mapped_type_type_parameter) @type.declaration.type_parameter
+(mapped_type_type_parameter type: (_) @bounds)
+(literal_type (_) @element)
+(lookup_type) @type.expression.subscript
+(conditional_type) @type.expression.conditional
+(conditional_type left: (_) @checkType right: (_) @extendsType)
+(infer_type) @type.declaration.type_parameter
+(infer_type type: (_) @bounds)
+(type_query) @type.expression.unary.typeof
+(import_type) @type.expression.call.import
+(import_type_attributes) @clause.import.attributes
+(import_type_attributes (import_attribute_elements item: (_) @elements))
+((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
 (type_query_member_expression ".") @identifier.qualified
 (type_query_member_expression object: (_) @qualifier property: (_) @name)
 (type_query_instantiation_expression function: [(identifier) (type_query_member_expression) (type_query_subscript_expression)]) @expression.instantiation
-(type_query_member_expression_in_type_annotation) @identifier.qualified
-(type_query_member_expression_in_type_annotation object: (_) @qualifier property: (_) @name)
 (type_predicate) @type.predicate
-(readonly_type) @type.readonly
+(type_predicate name: (_) @parameter)
+(readonly_type) @type.expression.unary.readonly
 (optional_type) @type.optional
 (rest_type) @type.rest
-(parenthesized_type) @type.parenthesized
+(parenthesized_type) @type.expression.parenthesized
 (template_literal_type) @type.template
-(index_type_query) @type.index_query
-(asserts) @type.predicate.asserts
-(existential_type) @type.existential
-(flow_maybe_type) @type.maybe
+(index_type_query) @type.expression.unary.keyof
+(asserts) @type.predicate
+(asserts "asserts" @asserts)
+(asserts (type_predicate name: (_) @parameter))
+(asserts (type_predicate type: (_) @type))
+(asserts [(identifier) (this)] @parameter)
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (string) @literal.string
@@ -541,7 +597,23 @@
 (accessibility_modifier "public") @modifier.visibility.public
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
-(decorator (_) @element)
+(decorator) @attribute
+(decorator expression: (identifier) @path)
+(decorator expression: (nested_identifier) @path)
+(decorator expression: (decorator_call_expression function: (_) @path))
+(decorator expression: (decorator_call_expression type_arguments: (_) @typeArguments))
+(decorator expression: (decorator_call_expression arguments: (arguments (_) @arguments)))
+(decorator expression: (decorator_parenthesized_expression expression: (_) @expression))
+(abstract_class_declaration decorator: (_) @attributes)
+(class decorator: (_) @attributes)
+(class_declaration decorator: (_) @attributes)
+(export_statement_default_declaration decorator: (_) @attributes)
+(optional_parameter decorator: (_) @attributes)
+(public_field_definition_accessor decorator: (_) @attributes)
+(public_field_definition_accessor_definite decorator: (_) @attributes)
+(public_field_definition_plain decorator: (_) @attributes)
+(required_parameter decorator: (_) @attributes)
+(setter_parameter decorator: (_) @attributes)
 
 ; ── comment ────────────────────────────────────────────────────────────────────
 (comment_block) @comment.block

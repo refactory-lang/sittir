@@ -13,17 +13,14 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 			parameters: ts.build.formalParameters(ts.build.formalParametersElements(ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("a")),
 				type: ts.build.typeAnnotation(ts.build.genericType({
-					name: ts.build.identifier("Array"),
+					type: ts.build.identifier("Array"),
 					typeArguments: ts.build.typeArguments(ts.build.identifier("T")),
 				})),
 			}), ts.build.requiredParameter({
 				name: ts.build.lhsExpression(ts.build.identifier("b")),
 				type: ts.build.typeAnnotation(ts.build.tupleType(ts.kinds.NumberKeyword, ts.kinds.StringKeyword)),
 			}))),
-			returnType: ts.build.typeAnnotation(ts.build.arrayType(ts.build.parenthesizedType(ts.build.unionType({
-				left: ts.kinds.NumberKeyword,
-				right: ts.kinds.StringKeyword,
-			})))),
+			returnType: ts.build.typeAnnotation(ts.build.arrayType(ts.build.parenthesizedType(ts.build.orTypeExpression(ts.kinds.NumberKeyword, ts.kinds.StringKeyword)))),
 			body: ts.build.statementBlock({
 				terminator: ts.kinds.AutomaticSemicolon,
 			}, ts.build.lexicalDeclaration({
@@ -111,12 +108,12 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 				})),
 			}), ts.build.throwStatement(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.newExpression({
-					function: ts.build.identifier("Error"),
+					callee: ts.build.identifier("Error"),
 					arguments: ts.build.arguments(ts.build.stringDouble(ts.build.unescapedDoubleStringFragment("x"))),
 				}),
 			})), ts.build.expressionStatement(ts.build.awaitExpression(ts.build.parenthesizedExpressionTyped({
 				expression: ts.build.callExpressionCall({
-					function: ts.build.identifier("foo"),
+					callee: ts.build.identifier("foo"),
 					arguments: ts.build.arguments(),
 				}),
 			}))), ts.build.expressionStatement(ts.build.unaryExpression({
@@ -125,7 +122,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					expression: ts.build.identifier("x"),
 				}),
 			})), ts.build.expressionStatement(ts.build.newExpression({
-				function: ts.build.parenthesizedExpressionTyped({
+				callee: ts.build.parenthesizedExpressionTyped({
 					expression: ts.build.identifier("Foo"),
 				}),
 				arguments: ts.build.arguments(),
@@ -242,10 +239,10 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					}),
 				})],
 			}), ts.build.expressionStatement(ts.build.callExpressionCall({
-				function: ts.build.subscriptExpression({
+				callee: ts.build.subscriptExpression({
 					object: ts.build.memberExpression({
 						object: ts.build.callExpressionCall({
-							function: ts.build.identifier("foo"),
+							callee: ts.build.identifier("foo"),
 							arguments: ts.build.arguments(ts.build.identifier("x")),
 						}),
 						operator: ts.kinds.Dot,

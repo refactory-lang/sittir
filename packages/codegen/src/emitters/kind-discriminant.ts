@@ -54,7 +54,7 @@ export function hasKindId(kind: string, kindEntries: readonly KindEnumEntry[]): 
 
 export function fixedTextKinds(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): (readonly [kind: string, text: string])[] {
 	return [...nodeMap.nodes].flatMap(([kind, node]) => {
-		const text = kindIdText(node);
+		const text = node.foldedInto === undefined ? kindIdText(node) : undefined;
 		return text !== undefined && hasKindId(kind, kindEntries) ? [[kind, text] as const] : [];
 	});
 }

@@ -44,7 +44,8 @@ export async function run(opts: GrammarDiagnosticsOptions): Promise<number> {
 }
 
 export async function diagnoseEvaluated(grammar: string, evaluated: RawGrammar, generatedIdTables: GeneratedIdTables): Promise<number> {
-	const diagnosis = await invoke('compile', 'diagnoseGrammar', { grammar, evaluated, generatedIdTables });
+	using upstreamParser = await invoke('compile', 'upstreamParserFor', await invoke('grammars', 'grammarPackage', grammar), evaluated);
+	const diagnosis = await invoke('compile', 'diagnoseGrammar', { grammar, evaluated, generatedIdTables, upstreamParser });
 	const { grammarDiagnostics, blocked } = await invoke('surfaceDiagnostics', 'surfaceDiagnosis', diagnosis);
 	process.stdout.write(formatGrammarDiagnostics(grammarDiagnostics) + '\n');
 	if (blocked.length === 0) return 0;

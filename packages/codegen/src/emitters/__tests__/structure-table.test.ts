@@ -60,16 +60,15 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
 			folds: [
-				['_target', 'for_in_clause.target', node('rest_pattern').kindId!, ['list_splat_pattern']],
-				['_target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']],
-				['_iterables', 'for_in_clause.iterables', node('rest_pattern').kindId!, ['list_splat_pattern']]
+				['_target', 'for_in_clause.target', node('spread_pattern').kindId!, ['list_splat_pattern']],
+				['_target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']]
 			],
 			config: ['async', 'target', 'iterables', 'trailingComma'],
 			lists: [['iterables', false, 'key']],
 			options: ['trailingComma']
 		});
 		expect(compoundStructureRow(node('complex_pattern') as never, nodeMap, kindEntries)).toMatchObject({
-			booleans: [['_sign', 'ComplexPattern.sign']],
+			booleans: [['_negative', 'ComplexPattern.negative']],
 			kindIds: [['_operator', 'ComplexPattern.operator', ids('plus', 'dash')]]
 		});
 		expect(compoundStructureRow(node('integer_hex_plain') as never, nodeMap, kindEntries)).toEqual({
@@ -106,11 +105,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		expect(listStructureRow(list as AssembledList, nodeMap, kindEntries)).toEqual({
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
-			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression', [node('expression').kindId!]]],
-			folds: [
-				['_elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']],
-				['_elements', 'expression_list.elements', node('rest_pattern').kindId!, ['list_splat_pattern']]
-			],
+			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [node('list_splat').kindId!, node('expression').kindId!]]],
+			folds: [['_elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']]],
 			lists: [['elements', false, 0]]
 		});
 	});

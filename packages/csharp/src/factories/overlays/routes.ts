@@ -13,11 +13,10 @@ import type {
 	ShadowedTextsAt
 } from '@sittir/types';
 import { formArgument, formConfig, isFormConfig, isGroupConfig, restItems } from '@sittir/common/utils';
-import type * as T from '../../types.js';
+import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
-
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
@@ -750,7 +749,9 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildSubpattern']>
 	) => ReturnType<Builders['buildSubpattern']>;
-	readonly subpattern: Builders['buildSubpattern'] & { readonly arm: Overlay.Routes<Builders>['subpattern$arm'] };
+	readonly subpattern: Builders['buildSubpattern'] & {
+		readonly arm: Overlay.Routes<Builders>['subpattern$arm'];
+	};
 	readonly variableDesignation$discard: (
 		options?: OptionsArg<Builders['buildVariableDesignation']>
 	) => ReturnType<Builders['buildVariableDesignation']>;
@@ -4778,6 +4779,7 @@ export const checkedStatement$checked =
 				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
 				: { block: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
+
 export const checkedStatement$unchecked =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4858,6 +4860,7 @@ export const gotoStatement$case =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const gotoStatement$default =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4907,6 +4910,7 @@ export const globalAttribute$attributes = <
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), attributes: _c(child)(...seat) }, options);
 	};
 };
+
 export const globalAttribute$assembly =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4922,6 +4926,7 @@ export const globalAttribute$assembly =
 				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
 				: { attributes: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
+
 export const globalAttribute$module =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4952,6 +4957,7 @@ export const attributeArgumentArm$colon =
 				: { name: value, operator: pins.operator },
 			options
 		);
+
 export const attributeArgumentArm$eq =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -4981,6 +4987,7 @@ export const attributeArgument$arm =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, attributeArgumentArm: _c(child)(inner) } as never, options as never);
 	};
+
 export const attributeArgument$arm$colon =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4993,6 +5000,7 @@ export const attributeArgument$arm$colon =
 			options as never
 		);
 	};
+
 export const attributeArgument$arm$eq =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5025,10 +5033,12 @@ export const recordDeclaration$class =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const recordDeclaration$struct =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const recordDeclaration$names =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5038,6 +5048,7 @@ export const recordDeclaration$names =
 		const { recordBase: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
 	};
+
 export const recordDeclaration$primaryConstructor =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5052,6 +5063,7 @@ export const recordDeclaration$primaryConstructor =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(inner) } as never, options as never);
 	};
+
 export const recordDeclaration$classnames =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5061,6 +5073,7 @@ export const recordDeclaration$classnames =
 		const { recordBase: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
 	};
+
 export const recordDeclaration$classprimaryConstructor =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5075,6 +5088,7 @@ export const recordDeclaration$classprimaryConstructor =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(inner) } as never, options as never);
 	};
+
 export const recordDeclaration$structnames =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5084,6 +5098,7 @@ export const recordDeclaration$structnames =
 		const { recordBase: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, recordBase: _c(child)(...seated) } as never, options as never);
 	};
+
 export const recordDeclaration$structprimaryConstructor =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5103,6 +5118,7 @@ export const typeParameter$in =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const typeParameter$out =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -5117,10 +5133,12 @@ export const conversionOperatorDeclaration$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
+
 export const conversionOperatorDeclaration$implicit =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const conversionOperatorDeclaration$explicit =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -5186,6 +5204,7 @@ export const constructorInitializer$base =
 				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
 				: { argumentList: formArgument(args, held, _c(child)), operator: pins.operator }
 		);
+
 export const constructorInitializer$this =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5223,6 +5242,7 @@ export const callingConvention$managed =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const callingConvention$arm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5242,6 +5262,7 @@ export const functionPointerParameter$ref =
 				: { type: value, operator: pins.operator },
 			options
 		);
+
 export const functionPointerParameter$out =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5256,6 +5277,7 @@ export const functionPointerParameter$out =
 				: { type: value, operator: pins.operator },
 			options
 		);
+
 export const functionPointerParameter$in =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5290,6 +5312,7 @@ export const postfixUnaryExpression$plusPlus =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const postfixUnaryExpression$dashDash =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5304,6 +5327,7 @@ export const postfixUnaryExpression$dashDash =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const postfixUnaryExpression$bang =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5333,6 +5357,7 @@ export const prefixUnaryExpression$plusPlus =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$dashDash =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5347,6 +5372,7 @@ export const prefixUnaryExpression$dashDash =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$plus =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5361,6 +5387,7 @@ export const prefixUnaryExpression$plus =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$dash =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5375,6 +5402,7 @@ export const prefixUnaryExpression$dash =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$bang =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5389,6 +5417,7 @@ export const prefixUnaryExpression$bang =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$tilde =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5403,6 +5432,7 @@ export const prefixUnaryExpression$tilde =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$amp =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5417,6 +5447,7 @@ export const prefixUnaryExpression$amp =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const prefixUnaryExpression$caret =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5436,6 +5467,7 @@ export const memberAccessExpression$dot =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const memberAccessExpression$dashGt =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -5445,18 +5477,22 @@ export const characterLiteral$content =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const characterLiteral$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const characterLiteral$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const characterLiteral$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const characterLiteral$arm4 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5476,6 +5512,7 @@ export const declarationPattern$discard =
 				: { type: value, variableDesignation: pins.variableDesignation },
 			options
 		);
+
 export const declarationPattern$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5493,6 +5530,7 @@ export const recursivePattern$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
+
 export const recursivePattern$discard =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -5500,6 +5538,7 @@ export const recursivePattern$discard =
 			{ ...formConfig(config, kind, pins), variableDesignation: pins.variableDesignation },
 			options
 		);
+
 export const recursivePattern$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5517,6 +5556,7 @@ export const varPattern$discard =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const varPattern$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5536,6 +5576,7 @@ export const parenthesizedPatternWithDesignation$discard =
 				: { pattern: value, variableDesignation: pins.variableDesignation },
 			options
 		);
+
 export const parenthesizedPatternWithDesignation$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5585,6 +5626,7 @@ export const variableDesignation$discard =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const variableDesignation$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5619,6 +5661,7 @@ export const conditionalAccessExpression$memberBindingExpression =
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
 	};
+
 export const conditionalAccessExpression$elementBindingExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5643,6 +5686,7 @@ export const checkedExpression$checked =
 				: { expression: value, operator: pins.operator },
 			options
 		);
+
 export const checkedExpression$unchecked =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5701,6 +5745,7 @@ export const collectionElement$expressionElement =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const collectionElement$spreadElement =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5730,6 +5775,7 @@ export const preprocLineArm1$arm1 =
 		const { integerLiteral: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
 	};
+
 export const preprocLineArm1$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5739,6 +5785,7 @@ export const preprocLineArm1$arm2 =
 		const { integerLiteral: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
 	};
+
 export const preprocLineArm1$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5763,6 +5810,7 @@ export const preprocLine$default =
 				: { preprocIfText2: value, content: pins.content },
 			options
 		);
+
 export const preprocLine$hidden =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5777,6 +5825,7 @@ export const preprocLine$hidden =
 				: { preprocIfText2: value, content: pins.content },
 			options
 		);
+
 export const preprocLine$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5791,6 +5840,7 @@ export const preprocLine$arm1 =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const preprocLine$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5813,18 +5863,21 @@ export const preprocLine$arm2 =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const preprocLine$arm1$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const preprocLine$arm1$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const preprocLine$arm1$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5845,6 +5898,7 @@ export const preprocPragmaArm1$disable =
 				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
 				: { elements: restItems(args), operator: pins.operator }
 		);
+
 export const preprocPragmaArm1$restore =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5873,6 +5927,7 @@ export const preprocPragma$arm1 =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const preprocPragma$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -5887,12 +5942,14 @@ export const preprocPragma$arm2 =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
+
 export const preprocPragma$arm1$disable =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
+
 export const preprocPragma$arm1$restore =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -5924,6 +5981,7 @@ export const ordering$ascending =
 				: { expression: value, direction: pins.direction },
 			options
 		);
+
 export const ordering$descending =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -5948,126 +6006,157 @@ export const globalStatement$block =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$break =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const globalStatement$checked =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$continue =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const globalStatement$do =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$empty =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const globalStatement$expression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$fixed =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$for =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$return =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$lock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$yield =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$throw =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$try =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$unsafe =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$using =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$foreach =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$goto =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$labeled =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$if =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$while =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$localDeclaration =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$localFunction =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$preprocIfInTopLevel =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$checked$checked =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$checked$unchecked =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$switch$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$switch$tuple =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$using$usingVariableDeclaration =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$foreach$initializerArm =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$goto$case =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$goto$default =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -6077,178 +6166,222 @@ export const constantPattern$binaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$defaultExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$interpolatedStringExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$parenthesizedExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$postfixUnaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$sizeofExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$tupleExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$typeofExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$memberAccessExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$nameInvocationPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$complexInvocationExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$castExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$null =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const constantPattern$character =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$real =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$verbatimString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$rawString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$postfixUnaryExpression$plusPlus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$postfixUnaryExpression$dashDash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$postfixUnaryExpression$bang =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$plusPlus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$dashDash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$plus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$dash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$bang =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$tilde =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$amp =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$prefixUnaryExpression$caret =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$memberAccessExpression$dot =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$memberAccessExpression$dashGt =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$character$content =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$character$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$character$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$character$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$character$arm4 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$integer$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$integer$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$integer$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$real$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$real$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$real$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const constantPattern$real$arm4 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -6263,6 +6396,7 @@ export const switchSectionArm1$constant =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$declaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6277,6 +6411,7 @@ export const switchSectionArm1$declaration =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$discard =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -6292,6 +6427,7 @@ export const switchSectionArm1$discard =
 				? { ...formConfig(args[0], kind, pins), pattern: pins.pattern }
 				: { whenClause: formArgument(args, held, _c(child)), pattern: pins.pattern }
 		);
+
 export const switchSectionArm1$recursive =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6312,6 +6448,7 @@ export const switchSectionArm1$recursive =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$var =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6321,6 +6458,7 @@ export const switchSectionArm1$var =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$negated =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6330,6 +6468,7 @@ export const switchSectionArm1$negated =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$parenthesizedWithDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6344,6 +6483,7 @@ export const switchSectionArm1$parenthesizedWithDesignation =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$parenthesized =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6353,6 +6493,7 @@ export const switchSectionArm1$parenthesized =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$relational =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6367,6 +6508,7 @@ export const switchSectionArm1$relational =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$or =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6381,6 +6523,7 @@ export const switchSectionArm1$or =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$and =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6395,6 +6538,7 @@ export const switchSectionArm1$and =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$list =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6409,6 +6553,7 @@ export const switchSectionArm1$list =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
+
 export const switchSectionArm1$type =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -6418,318 +6563,371 @@ export const switchSectionArm1$type =
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$binaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$defaultExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$interpolatedStringExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$parenthesizedExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$postfixUnaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$sizeofExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$tupleExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$typeofExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$memberAccessExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$nameInvocationPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$complexInvocationExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$castExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$null =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$integer =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$real =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$string =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$verbatimString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$rawString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$postfixUnaryExpression$plusPlus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$postfixUnaryExpression$dashDash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$postfixUnaryExpression$bang =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$plusPlus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$dashDash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$plus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$dash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$bang =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$tilde =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$amp =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$prefixUnaryExpression$caret =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$memberAccessExpression$dot =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$memberAccessExpression$dashGt =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character$content =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$character$arm4 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$integer$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$integer$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$integer$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$real$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$real$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$real$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$constant$real$arm4 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$declaration$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$declaration$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$recursive$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$recursive$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$var$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$var$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$parenthesizedWithDesignation$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { pattern: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -6741,266 +6939,332 @@ export const switchSectionArm2$switchSectionArm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$declaration =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$discard =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$recursive =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$var =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$negated =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$relational =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$or =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$and =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$list =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$type =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$binaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$defaultExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$interpolatedStringExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$parenthesizedExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$sizeofExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$tupleExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$typeofExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$memberAccessExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$nameInvocationPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$complexInvocationExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$castExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$null =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$real =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$verbatimString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$rawString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$postfixUnaryExpression$bang =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$plus =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$dash =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$bang =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$tilde =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$amp =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$prefixUnaryExpression$caret =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dot =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$memberAccessExpression$dashGt =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character$content =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$character$arm4 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$integer$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$integer$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$integer$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$real$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$real$arm2 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$real$arm3 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$constant$real$arm4 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$declaration$discard =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$declaration$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$recursive$discard =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$recursive$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$var$discard =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$var$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$discard =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const switchSectionArm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -7015,6 +7279,7 @@ export const switchSection$arm2 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(seated) } as never, options as never);
 	};
+
 export const switchSection$default =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -7028,6 +7293,7 @@ export const switchSection$default =
 				? { ...formConfig(args[0], kind, pins), switchSectionArm2: pins.switchSectionArm2 }
 				: { statements: restItems(args), switchSectionArm2: pins.switchSectionArm2 }
 		);
+
 export const switchSection$arm2$switchSectionArm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7037,6 +7303,7 @@ export const switchSection$arm2$switchSectionArm1 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7046,6 +7313,7 @@ export const switchSection$arm2$switchSectionArm1$constant =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$declaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7055,6 +7323,7 @@ export const switchSection$arm2$switchSectionArm1$declaration =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7064,6 +7333,7 @@ export const switchSection$arm2$switchSectionArm1$discard =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$recursive =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7073,6 +7343,7 @@ export const switchSection$arm2$switchSectionArm1$recursive =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$var =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7082,6 +7353,7 @@ export const switchSection$arm2$switchSectionArm1$var =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$negated =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7091,6 +7363,7 @@ export const switchSection$arm2$switchSectionArm1$negated =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7100,6 +7373,7 @@ export const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$parenthesized =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7109,6 +7383,7 @@ export const switchSection$arm2$switchSectionArm1$parenthesized =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$relational =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7118,6 +7393,7 @@ export const switchSection$arm2$switchSectionArm1$relational =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$or =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7127,6 +7403,7 @@ export const switchSection$arm2$switchSectionArm1$or =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$and =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7136,6 +7413,7 @@ export const switchSection$arm2$switchSectionArm1$and =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$list =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7145,6 +7423,7 @@ export const switchSection$arm2$switchSectionArm1$list =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$type =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7154,6 +7433,7 @@ export const switchSection$arm2$switchSectionArm1$type =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$binaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7163,6 +7443,7 @@ export const switchSection$arm2$switchSectionArm1$constant$binaryExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$defaultExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7172,6 +7453,7 @@ export const switchSection$arm2$switchSectionArm1$constant$defaultExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$interpolatedStringExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7181,6 +7463,7 @@ export const switchSection$arm2$switchSectionArm1$constant$interpolatedStringExp
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$parenthesizedExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7190,6 +7473,7 @@ export const switchSection$arm2$switchSectionArm1$constant$parenthesizedExpressi
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7199,6 +7483,7 @@ export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7208,6 +7493,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$sizeofExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7217,6 +7503,7 @@ export const switchSection$arm2$switchSectionArm1$constant$sizeofExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$tupleExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7226,6 +7513,7 @@ export const switchSection$arm2$switchSectionArm1$constant$tupleExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$typeofExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7235,6 +7523,7 @@ export const switchSection$arm2$switchSectionArm1$constant$typeofExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7244,6 +7533,7 @@ export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$nameInvocationPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7253,6 +7543,7 @@ export const switchSection$arm2$switchSectionArm1$constant$nameInvocationPattern
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$complexInvocationExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7262,6 +7553,7 @@ export const switchSection$arm2$switchSectionArm1$constant$complexInvocationExpr
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$castExpression =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7271,6 +7563,7 @@ export const switchSection$arm2$switchSectionArm1$constant$castExpression =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$null =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7280,6 +7573,7 @@ export const switchSection$arm2$switchSectionArm1$constant$null =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7289,6 +7583,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$integer =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7298,6 +7593,7 @@ export const switchSection$arm2$switchSectionArm1$constant$integer =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$real =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7307,6 +7603,7 @@ export const switchSection$arm2$switchSectionArm1$constant$real =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$string =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7316,6 +7613,7 @@ export const switchSection$arm2$switchSectionArm1$constant$string =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$verbatimString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7325,6 +7623,7 @@ export const switchSection$arm2$switchSectionArm1$constant$verbatimString =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$rawString =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7334,6 +7633,7 @@ export const switchSection$arm2$switchSectionArm1$constant$rawString =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$plusPlus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7343,6 +7643,7 @@ export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$dashDash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7352,6 +7653,7 @@ export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpression$bang =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7361,6 +7663,7 @@ export const switchSection$arm2$switchSectionArm1$constant$postfixUnaryExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plusPlus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7370,6 +7673,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dashDash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7379,6 +7683,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$plus =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7388,6 +7693,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$dash =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7397,6 +7703,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$bang =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7406,6 +7713,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$tilde =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7415,6 +7723,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$amp =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7424,6 +7733,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression$caret =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7433,6 +7743,7 @@ export const switchSection$arm2$switchSectionArm1$constant$prefixUnaryExpression
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dot =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7442,6 +7753,7 @@ export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpression$dashGt =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7451,6 +7763,7 @@ export const switchSection$arm2$switchSectionArm1$constant$memberAccessExpressio
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character$content =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7460,6 +7773,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character$content =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7469,6 +7783,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character$arm1 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7478,6 +7793,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character$arm2 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7487,6 +7803,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character$arm3 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$character$arm4 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7496,6 +7813,7 @@ export const switchSection$arm2$switchSectionArm1$constant$character$arm4 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$integer$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7505,6 +7823,7 @@ export const switchSection$arm2$switchSectionArm1$constant$integer$arm1 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$integer$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7514,6 +7833,7 @@ export const switchSection$arm2$switchSectionArm1$constant$integer$arm2 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$integer$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7523,6 +7843,7 @@ export const switchSection$arm2$switchSectionArm1$constant$integer$arm3 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$real$arm1 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7532,6 +7853,7 @@ export const switchSection$arm2$switchSectionArm1$constant$real$arm1 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$real$arm2 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7541,6 +7863,7 @@ export const switchSection$arm2$switchSectionArm1$constant$real$arm2 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$real$arm3 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7550,6 +7873,7 @@ export const switchSection$arm2$switchSectionArm1$constant$real$arm3 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$constant$real$arm4 =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7559,6 +7883,7 @@ export const switchSection$arm2$switchSectionArm1$constant$real$arm4 =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$declaration$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7568,6 +7893,7 @@ export const switchSection$arm2$switchSectionArm1$declaration$discard =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$declaration$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7577,6 +7903,7 @@ export const switchSection$arm2$switchSectionArm1$declaration$parenthesizedVaria
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$recursive$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7586,6 +7913,7 @@ export const switchSection$arm2$switchSectionArm1$recursive$discard =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7595,6 +7923,7 @@ export const switchSection$arm2$switchSectionArm1$recursive$parenthesizedVariabl
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$var$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7604,6 +7933,7 @@ export const switchSection$arm2$switchSectionArm1$var$discard =
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7613,6 +7943,7 @@ export const switchSection$arm2$switchSectionArm1$var$parenthesizedVariableDesig
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$discard =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -7622,6 +7953,7 @@ export const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$d
 		const { switchSectionArm2: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, switchSectionArm2: _c(child)(...seated) } as never, options as never);
 	};
+
 export const switchSection$arm2$switchSectionArm1$parenthesizedWithDesignation$parenthesizedVariableDesignation =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(

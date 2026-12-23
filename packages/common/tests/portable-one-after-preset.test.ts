@@ -17,11 +17,11 @@ const table: PortableBuildTable = {
 					when: [],
 					presets: [{ steps, text: 'self', builder: 'identifier' }],
 					slots: [{ name: 'parameter', steps: [steps[0]!, steps[1]!, { key: 'items', anchor: 'rest' }], multiple: false, seats: [{ at: [3, 'items'], kinds: [IDENTIFIER], leaf: 'identifier' }] }],
-					flags: {}
+					modifiers: {}
 				}
 			]
 		},
-		identifier: { root: true, arms: [{ kind: IDENTIFIER, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+		identifier: { root: true, arms: [{ kind: IDENTIFIER, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 	}
 };
 const built = portableBuilder({

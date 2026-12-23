@@ -2791,7 +2791,7 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "method",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -4373,10 +4373,13 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "path",
           "content": {
             "type": "SYMBOL",
             "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -4390,10 +4393,13 @@
         },
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "path",
           "content": {
             "type": "SYMBOL",
             "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -4457,7 +4463,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "key",
+          "name": "parameter",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -4470,6 +4476,9 @@
                 "name": "_reserved_identifier"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {

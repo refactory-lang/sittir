@@ -5,7 +5,6 @@ import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
-
 export {
 	buildSourceFile,
 	buildEmptyStatement,
@@ -34,7 +33,7 @@ export {
 	buildFunctionItem,
 	buildFunctionSignatureItem,
 	buildWhereClause,
-	buildWherePredicate,
+	buildImplItem,
 	buildTraitItem,
 	buildAssociatedType,
 	buildTraitBounds,
@@ -57,10 +56,8 @@ export {
 	buildExternModifier,
 	buildVisibilityModifier,
 	buildBracketedType,
-	buildQualifiedType,
 	buildLifetime,
 	buildArrayType,
-	buildForLifetimes,
 	buildTupleType,
 	buildUnitType,
 	buildGenericFunction,
@@ -150,16 +147,20 @@ export {
 	buildTypeParametersElements,
 	buildUseClauses,
 	buildParametersElements,
-	buildLifetimes,
-	buildTypes,
 	buildUseBoundsElements,
 	buildTypeArgumentsElements,
 	buildArgumentsElements,
 	buildFieldInitializerListElements,
-	buildTuplePatternElements,
 	buildPatterns,
 	buildStructPatternElements,
 	buildUseWildcardGroup,
+	buildOrPatternElements,
+	buildDynamicTypeElements,
+	buildAbstractTypeElements,
+	buildBoundedTypeElements,
+	buildParenthesizedType,
+	buildTupleTypeElements,
+	buildSliceType,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,
@@ -186,17 +187,15 @@ export {
 	buildReferenceExpressionBare,
 	buildImplItemPositiveClause,
 	buildImplItemNegativeClause,
-	buildImplItemBody,
-	buildImplItemSemi,
 	buildVisibilityModifierPubScopeInPath,
 	buildVisibilityModifierPubScope,
 	buildVisibilityModifierPub,
 	buildFunctionTypeTraitForm,
 	buildFunctionTypeFnForm,
+	buildWherePredicateLifetime,
+	buildWherePredicateTypeBound,
 	buildModItemExternal,
 	buildModItemInline,
-	buildOrPatternBinary,
-	buildOrPatternPrefix,
 	buildPointerTypeConst,
 	buildPointerTypeMut,
 	buildRangeExpressionBounded,
@@ -215,12 +214,6 @@ export {
 	buildBlockCommentDocOuter,
 	buildBlockCommentDocInner,
 	buildBlockCommentRegular,
-	buildTokenTreePatternParen,
-	buildTokenTreePatternBracket,
-	buildTokenTreePatternBrace,
-	buildTokenTreeParen,
-	buildTokenTreeBracket,
-	buildTokenTreeBrace,
 	buildDelimTokenTreeParen,
 	buildDelimTokenTreeBracket,
 	buildDelimTokenTreeBrace,
@@ -238,14 +231,19 @@ export {
 	buildAttributedFieldDeclaration,
 	buildAttributedEnumVariant,
 	buildAttributedParameter,
-	buildAttributedTypeParameter,
 	buildArgument,
 	buildAttributedOrderedField,
 	buildTypeArgument,
 	buildMatchBlockArms,
+	buildParenthesizedTraitBound,
 	buildWildcardPattern,
-	buildArrayExpressionSemi,
+	buildParenthesizedPattern,
+	buildOrPatternList,
+	buildOrPatternPrefix,
+	buildTuplePatternElements,
+	buildArrayExpressionRepeat,
 	buildArrayExpressionList,
+	buildAttributedTypeParameter,
 	buildFloatLiteral,
 	buildStringContent,
 	buildRawStringLiteralContent,
@@ -267,14 +265,19 @@ export {
 	buildAttributedParameterReceiver,
 	buildParametersElementsReceiver,
 	buildParametersElementsReceiverGroup,
+	buildParenTokenTreeMacro,
+	buildBracketTokenTreeMacro,
+	buildBraceTokenTreeMacro,
 	buildSelfModule,
 	buildQualifiedIdentifier,
 	buildCrateVisibilityModifier,
+	buildMacroType,
 	buildClosureParameter,
+	buildConstPattern,
+	buildMacroPattern,
 	buildMethodDeclaration,
 	buildSignatureMethodDeclaration
 } from './raw.js';
-
 export const rawStringLiteral$seated: Seat<
 	T.RawStringLiteral.BuildArgs,
 	ReturnType<typeof F.buildRawStringLiteral>
@@ -337,6 +340,36 @@ export const useWildcard$seated: Seat<
 	T.UseWildcard.BuildArgs,
 	ReturnType<typeof F.buildUseWildcard>
 > = K.useWildcard$flatten$useWildcardGroup(F.buildUseWildcard, F.buildUseWildcardGroup);
+
+export const boundedTypeElements$seated: Seat<
+	T.BoundedTypeElements.BuildArgs,
+	ReturnType<typeof F.buildBoundedTypeElements>
+> = K.boundedTypeElements$items(F.buildBoundedTypeElements, F.buildFunctionTypeTraitForm);
+
+export const boundedType$seated: Seat<
+	T.BoundedType.BuildArgs,
+	ReturnType<typeof F.buildBoundedType>
+> = K.boundedType$items(F.buildBoundedType, F.buildFunctionTypeTraitForm);
+
+export const abstractTypeElements$seated: Seat<
+	T.AbstractTypeElements.BuildArgs,
+	ReturnType<typeof F.buildAbstractTypeElements>
+> = K.abstractTypeElements$items(F.buildAbstractTypeElements, F.buildFunctionTypeTraitForm);
+
+export const abstractType$seated: Seat<
+	T.AbstractType.BuildArgs,
+	ReturnType<typeof F.buildAbstractType>
+> = K.abstractType$items(F.buildAbstractType, F.buildFunctionTypeTraitForm);
+
+export const dynamicTypeElements$seated: Seat<
+	T.DynamicTypeElements.BuildArgs,
+	ReturnType<typeof F.buildDynamicTypeElements>
+> = K.dynamicTypeElements$items(F.buildDynamicTypeElements, F.buildFunctionTypeTraitForm);
+
+export const dynamicType$seated: Seat<
+	T.DynamicType.BuildArgs,
+	ReturnType<typeof F.buildDynamicType>
+> = K.dynamicType$items(F.buildDynamicType, F.buildFunctionTypeTraitForm);
 
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.BuildArgs,

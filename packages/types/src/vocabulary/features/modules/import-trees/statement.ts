@@ -1,13 +1,17 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { SubKindOf, Under } from '../../../utils.ts';
+import type { Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
-	export namespace Import {
-		export interface Package<G extends GrammarMap, K extends Under<'statement.import.package'> = 'statement.import.package'> extends SubKindOf<V.Statement.Import<G, K>> {
-			// claimed by r
-			readonly $path: K;
-			readonly alias?: Slot<G, K, 'alias', V.Identifier.Any<G>>;
-			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		}
+	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
+		readonly argument?: Slot<
+			G,
+			K,
+			'argument',
+			| V.Identifier.Any<G>
+			| V.Declaration.Import.Specifier<G>
+			| V.Clause.Import.List.Any<G>
+			| V.Clause.Import.Wildcard<G>
+			| string
+		>;
 	}
 }

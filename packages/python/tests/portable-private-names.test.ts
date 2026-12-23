@@ -13,7 +13,7 @@ describe.each(['arena', 'object'] as const)('a private name under a path that de
 		const carries: unknown[] = [];
 		const file = runtime.read(engine.parse(source), (_node: unknown, carry: unknown) => carries.push(carry));
 		expect(carries).toEqual([]);
-		expect(file).toMatchObject({ statements: [{ members: [{ $path: 'declaration.member.property.getter', name: '__x' }] }] });
+		expect(file).toMatchObject({ statements: [{ members: [{ $path: 'declaration.member.accessor.getter', name: '__x' }] }] });
 		expect(String(engine.render(runtime.build(file as never) as never))).toBe(source);
 	});
 });

@@ -6,9 +6,9 @@ describe.each(['arena', 'object'] as const)('a list given an array as one of its
 	it('refuses it under a strict api with verifyStructure runtime', async () => {
 		using ts = await createEngine(typescript, { api: 'strict', nodeStorage, verifyStructure: 'runtime' });
 		const build = ts.build as unknown as Record<string, (...items: unknown[]) => unknown>;
-		const named = (build.existentialType as unknown);
+		const named = build.identifier!('A');
 		expect(() => build.implementsClause!(named, [named])).toThrow();
-		expect(String((build.implementsClause!(named, named) as { $render(): unknown }).$render())).toBe('implements *, *');
+		expect(String((build.implementsClause!(named, named) as { $render(): unknown }).$render())).toBe('implements A, A');
 	});
 
 	it('refuses a lone empty array as an empty item list under verifyStructure runtime', async () => {

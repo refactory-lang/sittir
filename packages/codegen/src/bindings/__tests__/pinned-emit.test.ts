@@ -12,10 +12,13 @@ const emitBuild = async (input: EmitInputs['src/portable/build.ts']) => {
 	return { text: text!, diagnostics: diagnostics.map(({ module: _module, ...diagnostic }) => diagnostic) };
 };
 
-const imported = async (module: string): Promise<Record<string, unknown>> => {
+const PROXY_BUILDERS = 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n';
+
+const imported = async (module: string, builders: string = PROXY_BUILDERS): Promise<Record<string, unknown>> => {
 	const dir = mkdtempSync(join(tmpdir(), 'portable-module-'));
-	writeFileSync(join(dir, 'builders.js'), 'export const ir = new Proxy({}, { get: (_, name) => (...args) => ({ [name]: args.length === 1 ? args[0] : args }) });\n');
+	writeFileSync(join(dir, 'builders.js'), builders);
 	writeFileSync(join(dir, 'nodes.js'), 'export const isNode = () => false;\n');
+	writeFileSync(join(dir, 'utils.ts'), `export * from ${JSON.stringify(join(import.meta.dirname, '../../../../common/src/portable/utils.ts'))};\n`);
 	writeFileSync(join(dir, 'build.ts'), module);
 	return ((await import(join(dir, 'build.ts'))) as { readonly portableBuild: Record<string, unknown> }).portableBuild;
 };
@@ -29,7 +32,7 @@ describe('the pinned child emits a portable build module', () => {
 			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { passStatement: 'nullary' },
-				paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } }
+				paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } }
 			},
 			slots: {},
 			viewed: [],
@@ -37,7 +40,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -62,7 +65,7 @@ describe('the pinned child emits a portable build module', () => {
 			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { andType: 'spread' },
-				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] } }
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
 			},
 			slots: {},
 			viewed: [],
@@ -70,7 +73,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -91,7 +94,7 @@ describe('the pinned child emits a portable build module', () => {
 			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { andType: 'spread' },
-				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] }, 'type.member': { root: true, arms: [{ kind: 10, builder: 'andType', when: [], slots: [], presets: [], flags: {} }] } }
+				paths: { 'type.intersection': { root: true, arms: [{ kind: 9, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] }, 'type.member': { root: true, arms: [{ kind: 10, builder: 'andType', when: [], slots: [], presets: [], modifiers: {} }] } }
 			},
 			slots: {},
 			viewed: [],
@@ -99,7 +102,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -121,12 +124,12 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { passStatement: 'nullary', breakStatement: 'nullary' },
 				paths: {
-					'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] },
+					'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] },
 					'statement.jump': {
 						root: true,
 						arms: [
-							{ kind: 2, builder: 'breakStatement', when: [{ flag: 'loud', set: true }], slots: [], presets: [], flags: {} },
-							{ kind: 3, seated: 'config', when: [], slots: [], presets: [], flags: {} }
+							{ kind: 2, builder: 'breakStatement', when: [{ modifier: 'loud', set: true }], slots: [], presets: [], modifiers: {} },
+							{ kind: 3, seated: 'config', when: [], slots: [], presets: [], modifiers: {} }
 						]
 					}
 				}
@@ -137,7 +140,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -166,7 +169,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [{ absent: ['label'], required: [] }],
 								slots: [{ name: 'expression', steps: [{ key: 'expression' }], multiple: false, seats: [{ at: [1, 'expression'], kinds: [7] }] }],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							},
 							{
 								kind: 2,
@@ -174,11 +177,11 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [{ name: 'label', steps: [{ key: 'label', builder: 'other' }, { key: 'name' }], multiple: false, seats: [{ at: [8, 'name'], kinds: [7] }] }],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					},
-					'expression.await': { root: false, arms: [{ kind: 9, builder: 'other', when: [], slots: [], presets: [], flags: {} }] }
+					'expression.await': { root: false, arms: [{ kind: 9, builder: 'other', when: [], slots: [], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: {
@@ -192,7 +195,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -210,7 +213,7 @@ describe('the pinned child emits a portable build module', () => {
 			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { lineContinuation: 'config' },
-				paths: { 'element.continuation': { root: true, arms: [{ kind: 2, builder: 'lineContinuation', when: [], slots: [], presets: [{ steps: [{ key: 'text' }], text: "\\'" }], flags: {} }] } }
+				paths: { 'element.continuation': { root: true, arms: [{ kind: 2, builder: 'lineContinuation', when: [], slots: [], presets: [{ steps: [{ key: 'text' }], text: "\\'" }], modifiers: {} }] } }
 			},
 			slots: {},
 			viewed: [],
@@ -218,7 +221,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -239,7 +242,7 @@ describe('the pinned child emits a portable build module', () => {
 				paths: {
 					'literal.string.interpolated': {
 						root: true,
-						arms: [{ kind: 3, builder: 'string', when: [], slots: [], presets: [{ steps: [{ key: 'stringStart', flatten: true }, { key: 'prefix', optional: true }], text: 'f' }], flags: {} }]
+						arms: [{ kind: 3, builder: 'string', when: [], slots: [], presets: [{ steps: [{ key: 'stringStart', flatten: true }, { key: 'prefix', optional: true }], text: 'f' }], modifiers: {} }]
 					}
 				}
 			},
@@ -249,7 +252,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -277,7 +280,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [],
 								presets: [{ steps: [{ key: 'child', builder: 'holder', mounted: { call: 'child', key: 'choice' } }, { key: 'flat', flatten: true }, { key: 'value' }], builder: 'leaf', text: 'abc' }],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -289,7 +292,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -316,7 +319,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [],
 								presets: [{ steps: [{ key: 'items', builder: 'holder', many: true }, { key: 'flat', flatten: true }, { key: 'value' }], builder: 'leaf', text: 'abc' }],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -328,7 +331,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -349,7 +352,7 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { array: 'spread' },
 				paths: {
-					'expression.collection.list': { root: true, arms: [{ kind: 1, builder: 'array', when: [], slots: [{ name: 'elements', steps: [{ key: 'elements' }], multiple: true, seats: [{ at: [1, 'elements'], kinds: [7, 9] }] }], presets: [], flags: {} }] }
+					'expression.collection.list': { root: true, arms: [{ kind: 1, builder: 'array', when: [], slots: [{ name: 'elements', steps: [{ key: 'elements' }], multiple: true, seats: [{ at: [1, 'elements'], kinds: [7, 9] }] }], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: { 'expression.collection.list': { elements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] } } },
@@ -358,7 +361,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes,
 			decided: {},
@@ -397,7 +400,7 @@ describe('the pinned child emits a portable build module', () => {
 									{ name: 'label', steps: [{ key: 'label' }], multiple: false, list: false, seats: [{ at: [1, 'label'], kinds: [8, 9], tokens: { a: 8, b: 9 } }] }
 								],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -414,7 +417,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -458,7 +461,7 @@ describe('the pinned child emits a portable build module', () => {
 									}
 								],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -475,7 +478,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -512,7 +515,7 @@ describe('the pinned child emits a portable build module', () => {
 									{ name: 'tag', steps: [{ key: 'tag', optional: true }], multiple: false, seats: [{ at: [5, 'tag'], kinds: [9] }] }
 								],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -532,7 +535,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -558,7 +561,7 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { tokenBinding: 'config' },
 				paths: {
-					'element.macro.token_binding': {
+					'macro.group': {
 						root: true,
 						arms: [
 							{
@@ -567,27 +570,27 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [{ name: 'fragment', steps: [{ key: 'fragment' }], multiple: false, seats: [{ at: [3, 'fragment'], kinds: [11, 12], tokens: { block: 11, expr: 12 } }] }],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
 				}
 			},
-			slots: { 'element.macro.token_binding': { fragment: { paths: ['element.macro.fragment'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
+			slots: { 'macro.group': { fragment: { paths: ['identifier'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: [],
-			textPaths: ['element.macro.fragment'],
+			textPaths: ['identifier'],
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("type element_macro_token_binding$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'element.macro.fragment'>;");
-		expect(text).toContain('const element_macro_token_binding$3_fragment = (value: element_macro_token_binding$3_fragment$Item) =>');
+		expect(text).toContain("type macro_group$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'identifier'>;");
+		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
 		expect(text).toContain("import type { PathInput, Text } from '@sittir/types/vocabulary';");
 	}, 60_000);
 
@@ -604,8 +607,8 @@ describe('the pinned child emits a portable build module', () => {
 						root: true,
 						builds: { integer: 5, bigint: 6 },
 						arms: [
-							{ kind: 5, builder: 'numberDecimal', scalar: 'integer', when: [], slots: [], presets: [], flags: {} },
-							{ kind: 6, builder: 'numberBigint', scalar: 'bigint', numeric: ['content'], when: [], slots: [], presets: [], flags: {} }
+							{ kind: 5, builder: 'numberDecimal', scalar: 'integer', when: [], slots: [], presets: [], modifiers: {} },
+							{ kind: 6, builder: 'numberBigint', scalar: 'bigint', numeric: ['content'], when: [], slots: [], presets: [], modifiers: {} }
 						]
 					}
 				}
@@ -616,7 +619,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -644,7 +647,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -654,7 +657,7 @@ describe('the pinned child emits a portable build module', () => {
 	it('writes a base prefix into its own slot beside the digits', async () => {
 		const { text } = await emittedNumber({
 			builders: { binary: 'config' },
-			paths: { 'literal.number.integer': { root: true, builds: { integer: 4 }, arms: [{ kind: 4, builder: 'binary', scalar: 'integer', numeric: ['prefix', 'content'], digits: { base: 2, affix: '0b' }, when: [], slots: [], presets: [], flags: {} }] } }
+			paths: { 'literal.number.integer': { root: true, builds: { integer: 4 }, arms: [{ kind: 4, builder: 'binary', scalar: 'integer', numeric: ['prefix', 'content'], digits: { base: 2, affix: '0b' }, when: [], slots: [], presets: [], modifiers: {} }] } }
 		});
 		expect(text).toContain("return b.binary({ prefix: '0b', content: input.$value });");
 	}, 60_000);
@@ -662,7 +665,7 @@ describe('the pinned child emits a portable build module', () => {
 	it('builds nothing through a number arm no slot spells', async () => {
 		const { text } = await emittedNumber({
 			builders: { float: 'config' },
-			paths: { 'literal.number.float': { root: true, arms: [{ kind: 4, builder: 'float', scalar: 'float', numeric: [], when: [], slots: [], presets: [], flags: {} }] } }
+			paths: { 'literal.number.float': { root: true, arms: [{ kind: 4, builder: 'float', scalar: 'float', numeric: [], when: [], slots: [], presets: [], modifiers: {} }] } }
 		});
 		expect(text).not.toContain('b.float(');
 		expect(text).toContain('export const portableBuild = {};');
@@ -670,7 +673,7 @@ describe('the pinned child emits a portable build module', () => {
 
 	it('narrows text to the fixed choices of a direct builder\'s seat, and refuses any other', async () => {
 		const route = { name: 'content', steps: [{ key: 'content' }], multiple: false, seats: [{ at: [4, 'content'], kinds: [], text: true }] };
-		const table = { builders: { escape: 'direct' }, paths: { 'literal.character': { root: true, arms: [{ kind: 4, builder: 'escape', when: [], slots: [route], presets: [], flags: {} }] } } };
+		const table = { builders: { escape: 'direct' }, paths: { 'literal.character': { root: true, arms: [{ kind: 4, builder: 'escape', when: [], slots: [route], presets: [], modifiers: {} }] } } };
 		const slots = { 'literal.character': { content: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] } } };
 		const { text } = await emitBuild({
 			grammar: 'typescript',
@@ -684,7 +687,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -722,12 +725,12 @@ describe('the pinned child emits a portable build module', () => {
 									}
 								],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					},
-					'literal.number.integer': { root: true, builds: { integer: 5 }, arms: [{ kind: 5, builder: 'integer', scalar: 'integer', when: [], slots: [], presets: [], flags: {} }] },
-					'literal.number.float': { root: true, builds: { float: 6 }, arms: [{ kind: 6, builder: 'float', scalar: 'float', when: [], slots: [], presets: [], flags: {} }] }
+					'literal.number.integer': { root: true, builds: { integer: 5 }, arms: [{ kind: 5, builder: 'integer', scalar: 'integer', when: [], slots: [], presets: [], modifiers: {} }] },
+					'literal.number.float': { root: true, builds: { float: 6 }, arms: [{ kind: 6, builder: 'float', scalar: 'float', when: [], slots: [], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: {
@@ -740,7 +743,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -775,7 +778,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [{ name: 'operator', steps: [{ key: 'operator' }], multiple: false, seats: [{ at: [1, 'operator'], kinds: [7] }] }],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -787,7 +790,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -812,7 +815,7 @@ describe('the pinned child emits a portable build module', () => {
 					'literal.number.float': {
 						root: true,
 						builds: { float: 7 },
-						arms: [{ kind: 7, builder: 'numberFloatPoint', scalar: 'float', numeric: { integer: 'integer', fraction: 'fraction' }, when: [], slots: [], presets: [], flags: {} }]
+						arms: [{ kind: 7, builder: 'numberFloatPoint', scalar: 'float', numeric: { integer: 'integer', fraction: 'fraction' }, when: [], slots: [], presets: [], modifiers: {} }]
 					},
 					'literal.number.float.scientific': {
 						root: true,
@@ -827,7 +830,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -839,7 +842,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -855,26 +858,27 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain('const unspelled = (owner: string, value: number | bigint): never => {');
 	}, 60_000);
 
+	const emitted = (narrowings: Readonly<Record<number, string>>) =>
+		emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], modifiers: {} }] } } },
+			slots: {},
+			viewed: ['statement.empty'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings
+		});
+
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
-		const emitted = (narrowings: Readonly<Record<number, string>>) =>
-			emitBuild({
-				grammar: 'python',
-				node: 'PythonNode',
-				map: 'PythonMap',
-				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
-				table: { builders: { passStatement: 'nullary' }, paths: { 'statement.empty': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } } },
-				slots: {},
-				viewed: ['statement.empty'],
-				textPaths: [],
-				textInputs: [],
-				textValues: [],
-				textKinds: [],
-				flags: {},
-				facts: {},
-				holes: [],
-				decided: {},
-				narrowings
-			});
 		const narrowed = await emitted({ 1: 'PassNarrowing' });
 		expect(narrowed.diagnostics).toEqual([]);
 		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@sittir/types';");
@@ -904,7 +908,7 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -916,7 +920,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -939,8 +943,8 @@ describe('the pinned child emits a portable build module', () => {
 				table: {
 					builders: { call: 'config', argumentList: 'config', argumentListElements: 'elements', generatorExpression: 'nullary' },
 					paths: {
-						'expression.call': { root: true, arms: [{ kind: 1, builder: 'call', when: [], slots: [{ name: 'arguments', steps: [{ key: 'arguments' }], multiple: false, seats }], presets: [], flags: {} }] },
-						'expression.generator': { root: false, arms: [{ kind: 2, builder: 'generatorExpression', when: [], slots: [], presets: [], flags: {} }] }
+						'expression.call': { root: true, arms: [{ kind: 1, builder: 'call', when: [], slots: [{ name: 'arguments', steps: [{ key: 'arguments' }], multiple: false, seats }], presets: [], modifiers: {} }] },
+						'expression.generator': { root: false, arms: [{ kind: 2, builder: 'generatorExpression', when: [], slots: [], presets: [], modifiers: {} }] }
 					}
 				},
 				slots: { 'expression.call': { arguments: { paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
@@ -949,7 +953,7 @@ describe('the pinned child emits a portable build module', () => {
 				textInputs: [],
 				textValues: [],
 				textKinds: [],
-				flags: {},
+				modifiers: {},
 				facts: {},
 				holes: [],
 				decided: {},
@@ -979,14 +983,14 @@ describe('the pinned child emits a portable build module', () => {
 			node: 'PythonNode',
 			map: 'PythonMap',
 			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
-			table: { builders: { stringFragment: 'text' }, paths: { 'literal.string.text': { root: true, arms: [{ kind: 1, builder: 'stringFragment', when: [], slots: [], presets: [], flags: {} }] } } },
+			table: { builders: { stringFragment: 'text' }, paths: { 'literal.string.text': { root: true, arms: [{ kind: 1, builder: 'stringFragment', when: [], slots: [], presets: [], modifiers: {} }] } } },
 			slots: {},
 			viewed: [],
 			textPaths: [],
 			textInputs: ['literal.string.text'],
 			textValues,
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 				decided: {},
@@ -1008,9 +1012,9 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', dottedName: 'nullary' },
 				paths: {
-					'declaration.function': { root: true, arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [7, 8] }] }], presets: [], flags: {} }] },
-					'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], flags: {} }] },
-					'identifier.qualified': { root: false, arms: [{ kind: 8, builder: 'dottedName', when: [], slots: [], presets: [], flags: {} }] }
+					'declaration.function': { root: true, arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [7, 8] }] }], presets: [], modifiers: {} }] },
+					'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], modifiers: {} }] },
+					'identifier.qualified': { root: false, arms: [{ kind: 8, builder: 'dottedName', when: [], slots: [], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: { 'declaration.function': { body: { paths: [...viewed], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
@@ -1019,7 +1023,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			narrowings: {},
@@ -1044,9 +1048,9 @@ describe('the pinned child emits a portable build module', () => {
 			paths: {
 				'declaration.function': {
 					root: true,
-					arms: [{ kind: 1, builder: 'functionDefinition', when: [{ empty: ['decorators'] }], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [7] }] }], presets: [], flags: {} }]
+					arms: [{ kind: 1, builder: 'functionDefinition', when: [{ empty: ['decorators'] }], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [7] }] }], presets: [], modifiers: {} }]
 				},
-				'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], flags: {} }] }
+				'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], modifiers: {} }] }
 			}
 		},
 		slots: { 'declaration.function': { body: exact(false), doc: exact(true), decorators: exact(true), returnType: exact(true) } },
@@ -1055,7 +1059,7 @@ describe('the pinned child emits a portable build module', () => {
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
-		flags: {},
+		modifiers: {},
 		facts: {},
 		holes: [],
 		narrowings: {},
@@ -1091,11 +1095,11 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', suiteBlock: 'forwarded', expressionStatement: 'direct', string: 'nullary', typeParams: 'forwarded', typeParamsItems: 'elements', typeVar: 'nullary', formalParameters: 'forwarded', formalParametersElements: 'elements', requiredParameter: 'nullary' },
 				paths: {
-					'declaration.function': { root: true, arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots, owners, presets: [], flags: {} }] },
-					'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], flags: {} }] },
-					'literal.string': { root: false, arms: [{ kind: 5, builder: 'string', when: [], slots: [], presets: [], flags: {} }] },
-					'declaration.type_parameter': { root: false, arms: [{ kind: 6, builder: 'typeVar', when: [], slots: [], presets: [], flags: {} }] },
-					'declaration.parameter': { root: false, arms: [{ kind: 8, builder: 'requiredParameter', when: [], slots: [], presets: [], flags: {} }] }
+					'declaration.function': { root: true, arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots, owners, presets: [], modifiers: {} }] },
+					'statement.block': { root: false, arms: [{ kind: 7, builder: 'block', when: [], slots: [], presets: [], modifiers: {} }] },
+					'literal.string': { root: false, arms: [{ kind: 5, builder: 'string', when: [], slots: [], presets: [], modifiers: {} }] },
+					'declaration.type_parameter': { root: false, arms: [{ kind: 6, builder: 'typeVar', when: [], slots: [], presets: [], modifiers: {} }] },
+					'declaration.parameter': { root: false, arms: [{ kind: 8, builder: 'requiredParameter', when: [], slots: [], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: {
@@ -1111,7 +1115,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			narrowings: {},
@@ -1147,6 +1151,43 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text).toContain("throw new Error('declaration.function: no form of arm 1 takes the slots it states together');");
 	}, 60_000);
 
+	it.each([
+		[1, 'one element'],
+		[2, 'two elements']
+	] as const)('hands a list that needs %i to its builder as a list of that many, and refuses one shorter, naming what it needs', async (minimum, needed) => {
+		const set = { paths: ['literal.one'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] };
+		const { text, diagnostics } = await emitBuild({
+			grammar: 'python',
+			node: 'PythonNode',
+			map: 'PythonMap',
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: './utils.ts', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+			table: {
+				builders: { either: 'spread', one: 'nullary' },
+				paths: {
+					'pattern.either': { root: true, arms: [{ kind: 1, builder: 'either', when: [], slots: [{ name: 'patterns', steps: [{ key: 'patterns' }], multiple: true, minimum, list: true, seats: [{ at: [1, 'patterns'], kinds: [20], many: true }] }], presets: [], modifiers: {} }] },
+					'literal.one': { root: false, arms: [{ kind: 20, builder: 'one', when: [], slots: [], presets: [], modifiers: {} }] }
+				}
+			},
+			slots: { 'pattern.either': { patterns: set } },
+			viewed: ['literal.one'],
+			textPaths: [],
+			textInputs: [],
+			textValues: [],
+			textKinds: [],
+			modifiers: {},
+			facts: {},
+			holes: [],
+			decided: {},
+			narrowings: {}
+		});
+		expect(diagnostics).toEqual([]);
+		expect(text).toContain(`atLeast('pattern.either.patterns', ${minimum}, `);
+		const { pattern } = (await imported(text)) as unknown as { readonly pattern: { readonly either: (input: object) => unknown } };
+		const holding = (count: number) => () => pattern.either({ $path: 'pattern.either', patterns: Array.from({ length: count }, () => ({ $path: 'literal.one' })) });
+		expect(holding(minimum - 1)).toThrow(`pattern.either.patterns requires at least ${needed}`);
+		expect(holding(minimum)).not.toThrow();
+	}, 60_000);
+
 	it("builds a slot reached in several steps through each step's builder as its seat's containers, and leaves out an optional first step whose list is empty", async () => {
 		const parameters: PortableSlotRoute = {
 			name: 'parameters',
@@ -1176,7 +1217,7 @@ describe('the pinned child emits a portable build module', () => {
 
 	const heldBuild = (owner: PortableBuildArm, held: readonly PortableBuildArm[], ownerSlots: readonly string[]) => {
 		const set = (paths: readonly string[]) => ({ paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
-		const leaf = (kind: number, builder: string): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], flags: {} });
+		const leaf = (kind: number, builder: string): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], modifiers: {} });
 		return emitBuild({
 			grammar: 'python',
 			node: 'PythonNode',
@@ -1197,7 +1238,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			narrowings: {},
@@ -1211,7 +1252,7 @@ describe('the pinned child emits a portable build module', () => {
 		holders: [[1, holder]],
 		slots: [{ name: 'item', steps: [{ key: 'item' }], multiple: false, seats: [{ at: [kind, 'item'], kinds: [item] }] }],
 		presets: [],
-		flags: {}
+		modifiers: {}
 	});
 	const ownerArm = (slots: readonly (readonly [name: string, kinds: readonly number[]])[]): PortableBuildArm => ({
 		kind: 1,
@@ -1219,7 +1260,7 @@ describe('the pinned child emits a portable build module', () => {
 		when: [],
 		slots: slots.map(([name, kinds]) => ({ name, steps: [{ key: name }], multiple: false, seats: [{ at: [1, name], kinds: [...kinds] }] })),
 		presets: [],
-		flags: {}
+		modifiers: {}
 	});
 	const aliasIn = (text: string, name: string): string => text.match(new RegExp(`type ${name.replace(/\$/g, '\\$')} =[^;]*;`))?.[0] ?? '';
 	const ownerOf = async (text: string) => ((await imported(text)) as { readonly declaration: { readonly owner: (input: object) => unknown } }).declaration.owner;
@@ -1287,7 +1328,7 @@ describe('the pinned child emits a portable build module', () => {
 				builders: { execStatement: 'config', identifier: 'text' },
 				branches: { execStatement: { keys: ['globals', 'locals'], needed: ['globals'], options: [] } },
 				paths: {
-					'statement.exec': { root: true, arms: [{ kind: 1, builder: 'execStatement', when: [], slots: [slot('code', false), slot('globals', true), slot('locals', true)], presets: [], flags: {} }] }
+					'statement.exec': { root: true, arms: [{ kind: 1, builder: 'execStatement', when: [], slots: [slot('code', false), slot('globals', true), slot('locals', true)], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: { 'statement.exec': { code: set(false), globals: set(true), locals: set(true) } },
@@ -1296,7 +1337,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1324,19 +1365,19 @@ describe('the pinned child emits a portable build module', () => {
 				paths: {
 					'declaration.function': {
 						root: true,
-						arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [308, 185] }] }], presets: [], flags: {} }]
+						arms: [{ kind: 1, builder: 'functionDefinition', when: [], slots: [{ name: 'body', steps: [{ key: 'body' }], multiple: false, seats: [{ at: [1, 'body'], kinds: [308, 185] }] }], presets: [], modifiers: {} }]
 					},
 					'statement.block': {
 						root: false,
 						arms: [
-							{ kind: 308, builder: 'suiteInline', when: [{ variant: '_suite', value: 308 }], slots: [statements([{ at: [308, 'statements'], kinds: [5], tokens: { pass: 5 } }])], presets: [], flags: {} },
+							{ kind: 308, builder: 'suiteInline', when: [{ variant: '_suite', value: 308 }], slots: [statements([{ at: [308, 'statements'], kinds: [5], tokens: { pass: 5 } }])], presets: [], modifiers: {} },
 							{
 								kind: 185,
 								builder: 'block',
 								when: [{ variant: '_suite', value: 185, default: true }],
 								slots: [statements([{ at: [185, 'statements'], kinds: [5, 6], tokens: { pass: 5 }, leaf: 'identifier', pattern: { source: '^[a-z]+$', flags: 'u' } }])],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					}
@@ -1348,7 +1389,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1362,7 +1403,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(body(['pass', 'x'])).toEqual({ functionDefinition: { body: { block: { statements: [5, { identifier: 'x' }] } } } });
 	}, 60_000);
 
-	it('places an arm whose seats set flags on it in the seat that sets the flags the input states, and builds it without them, as the interpreter does', async () => {
+	it('places an arm whose seats set modifiers on it in the seat that sets the modifiers the input states, and builds it without them, as the interpreter does', async () => {
 		const set = (paths: readonly string[], string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false, narrowed: [] });
 		const statements: PortableSlotRoute = {
 			name: 'statements',
@@ -1371,7 +1412,7 @@ describe('the pinned child emits a portable build module', () => {
 			list: true,
 			seats: [
 				{ at: [313, 'statements'], kinds: [259] },
-				{ at: [394, 'expression'], kinds: [259], refined: [259], within: [{ builder: 'expressionStatement', key: 'expression', through: ['content'], sets: { kind: 394, flags: ['terminated'], elements: [259] } }] }
+				{ at: [394, 'expression'], kinds: [259], refined: [259], within: [{ builder: 'expressionStatement', key: 'expression', through: ['content'], sets: { kind: 394, modifiers: ['terminated'], elements: [259] } }] }
 			]
 		};
 		const { text, diagnostics } = await emitBuild({
@@ -1382,10 +1423,10 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { block: 'config', expressionStatement: 'config', macroInvocation: 'config', identifier: 'text' },
 				paths: {
-					'statement.block': { root: true, arms: [{ kind: 313, builder: 'block', when: [], slots: [statements], presets: [], flags: {} }] },
+					'statement.block': { root: true, arms: [{ kind: 313, builder: 'block', when: [], slots: [statements], presets: [], modifiers: {} }] },
 					'expression.call.macro': {
 						root: true,
-						arms: [{ kind: 259, builder: 'macroInvocation', when: [], slots: [{ name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [259, 'name'], kinds: [1], leaf: 'identifier' }] }], presets: [], flags: {} }]
+						arms: [{ kind: 259, builder: 'macroInvocation', when: [], slots: [{ name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [259, 'name'], kinds: [1], leaf: 'identifier' }] }], presets: [], modifiers: {} }]
 					}
 				}
 			},
@@ -1395,7 +1436,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: { 'expression.call.macro': ['terminated'] },
+			modifiers: { 'expression.call.macro': ['terminated'] },
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1406,7 +1447,7 @@ describe('the pinned child emits a portable build module', () => {
 			readonly statement: { readonly block: (input: object) => unknown };
 			readonly expression: { readonly call: { readonly macro: (input: object) => unknown } };
 		};
-		const macro = (flags?: readonly string[]) => ({ $path: 'expression.call.macro', name: 'foo', ...(flags === undefined ? {} : { $flags: flags }) });
+		const macro = (flags?: readonly string[]) => ({ $path: 'expression.call.macro', name: 'foo', ...(flags === undefined ? {} : { $modifiers: flags }) });
 		const invocation = { macroInvocation: { name: { identifier: 'foo' } } };
 		expect(statement.block({ $path: 'statement.block', statements: [macro(['terminated']), macro()] })).toEqual({ block: { statements: [{ expressionStatement: { expression: invocation } }, invocation] } });
 		expect(expression.call.macro(macro(['terminated']))).toEqual({ expressionStatement: { expression: invocation } });
@@ -1416,7 +1457,7 @@ describe('the pinned child emits a portable build module', () => {
 	it("picks an arm by the kinds a slot builds, sends a path the arm's kinds test excludes to another arm, and reports no unplaced arm for that path", async () => {
 		const set = (paths: readonly string[]) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
 		const expression = (kind: number, kinds: readonly number[]): PortableSlotRoute => ({ name: 'expression', steps: [{ key: 'expression' }], multiple: false, list: false, seats: [{ at: [kind, 'expression'], kinds }] });
-		const nullary = (kind: number, builder: string) => ({ root: true, arms: [{ kind, builder, when: [], slots: [], presets: [], flags: {} }] });
+		const nullary = (kind: number, builder: string) => ({ root: true, arms: [{ kind, builder, when: [], slots: [], presets: [], modifiers: {} }] });
 		const { text, diagnostics } = await emitBuild({
 			grammar: 'typescript',
 			node: 'TypescriptNode',
@@ -1428,8 +1469,8 @@ describe('the pinned child emits a portable build module', () => {
 					'expression.parenthesized': {
 						root: true,
 						arms: [
-							{ kind: 417, builder: 'parenthesizedSequence', when: [{ slot: 'expression', kinds: [272] }], slots: [expression(417, [272])], presets: [], flags: {} },
-							{ kind: 416, builder: 'parenthesizedExpression', when: [], slots: [expression(416, [5, 272])], presets: [], flags: {} }
+							{ kind: 417, builder: 'parenthesizedSequence', when: [{ slot: 'expression', kinds: [272] }], slots: [expression(417, [272])], presets: [], modifiers: {} },
+							{ kind: 416, builder: 'parenthesizedExpression', when: [], slots: [expression(416, [5, 272])], presets: [], modifiers: {} }
 						]
 					},
 					'expression.sequence': nullary(272, 'sequenceExpression'),
@@ -1442,7 +1483,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1468,14 +1509,14 @@ describe('the pinned child emits a portable build module', () => {
 				paths: {
 					'expression.unary': {
 						root: true,
-						arms: [{ kind: 10, builder: 'unaryExpression', when: [], slots: [{ name: 'operand', steps: [{ key: 'operand' }], multiple: false, list: false, seats: [{ at: [10, 'operand'], kinds: [20, 21] }] }], presets: [], flags: {} }]
+						arms: [{ kind: 10, builder: 'unaryExpression', when: [], slots: [{ name: 'operand', steps: [{ key: 'operand' }], multiple: false, list: false, seats: [{ at: [10, 'operand'], kinds: [20, 21] }] }], presets: [], modifiers: {} }]
 					},
 					'literal.number': {
 						root: true,
 						builds: { integer: 20, float: 21 },
 						arms: [
-							{ kind: 20, builder: 'intLiteral', scalar: 'integer', when: [valued], slots: [], presets: [], flags: {} },
-							{ kind: 21, builder: 'floatLiteral', scalar: 'float', when: [valued], slots: [], presets: [], flags: {} }
+							{ kind: 20, builder: 'intLiteral', scalar: 'integer', when: [valued], slots: [], presets: [], modifiers: {} },
+							{ kind: 21, builder: 'floatLiteral', scalar: 'float', when: [valued], slots: [], presets: [], modifiers: {} }
 						]
 					}
 				}
@@ -1486,7 +1527,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1516,10 +1557,10 @@ describe('the pinned child emits a portable build module', () => {
 				paths: {
 					'declaration.parameter': {
 						root: true,
-						arms: [{ kind: 30, builder: 'parameterDeclaration', when: [], slots: [{ name: 'type', steps: [{ key: 'type' }], multiple: false, list: false, seats: [{ at: [30, 'type'], kinds: [40, 41] }] }], presets: [], flags: {} }]
+						arms: [{ kind: 30, builder: 'parameterDeclaration', when: [], slots: [{ name: 'type', steps: [{ key: 'type' }], multiple: false, list: false, seats: [{ at: [30, 'type'], kinds: [40, 41] }] }], presets: [], modifiers: {} }]
 					},
-					'identifier.qualified': { root: true, arms: [{ kind: 40, builder: 'qualifiedType', when: [], slots: [], presets: [], flags: {} }] },
-					'type.primitive.boolean': { root: false, arms: [{ kind: 41, builder: 'typeIdentifier', when: [], slots: [], presets: [], flags: {} }] }
+					'identifier.qualified': { root: true, arms: [{ kind: 40, builder: 'qualifiedType', when: [], slots: [], presets: [], modifiers: {} }] },
+					'type.primitive.boolean': { root: false, arms: [{ kind: 41, builder: 'typeIdentifier', when: [], slots: [], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: { 'declaration.parameter': { type: { paths: ['identifier.qualified', 'type.primitive.boolean'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
@@ -1528,7 +1569,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: ['type.primitive.boolean'],
-			flags: {},
+			modifiers: {},
 			facts: {},
 			holes: [],
 			decided: {},
@@ -1546,7 +1587,7 @@ describe('the pinned child emits a portable build module', () => {
 			name: 'decorators',
 			steps: [{ key: 'decorators' }],
 			multiple: true,
-			nonEmpty: true,
+			minimum: 1,
 			list: true,
 			seats: [
 				{ at: [320, 'decorators'], kinds: [], many: true },
@@ -1556,14 +1597,14 @@ describe('the pinned child emits a portable build module', () => {
 		const decorated: PortableContainer = { builder: 'decoratedDefinition', key: 'definition', slots: [decorators] };
 		const override: PortableSpelledFact = {
 			name: 'override',
-			flag: 'override',
+			modifier: 'override',
 			slot: 'decorators',
 			spellings: [
 				{ item: { $path: 'identifier', $value: 'override' }, text: ['override'] },
 				{ item: { $path: 'expression.member', object: 'typing', property: 'override' }, text: ['typing.override'] }
 			]
 		};
-		const method = (facts: readonly PortableSpelledFact[], slots: readonly PortableSlotRoute[] = []) => [{ kind: 361, builder: 'functionDefinition', when: [], slots, presets: [], flags: {}, facts }];
+		const method = (facts: readonly PortableSpelledFact[], slots: readonly PortableSlotRoute[] = []) => [{ kind: 361, builder: 'functionDefinition', when: [], slots, presets: [], modifiers: {}, facts }];
 		const set = (paths: readonly string[], optional = true, string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional, narrowed: [] });
 		const { text: module, diagnostics } = await emitBuild({
 			grammar: 'python',
@@ -1573,7 +1614,7 @@ describe('the pinned child emits a portable build module', () => {
 			table: {
 				builders: { functionDefinition: 'config', decoratedDefinition: 'config', decorator: 'config', identifier: 'text', attribute: 'config', block: 'config' },
 				paths: {
-					'declaration.method': { root: true, arms: method([{ name: 'static', flag: 'static', slot: 'decorators', spellings: [{ item: { $path: 'identifier', $value: 'staticmethod' }, text: ['staticmethod'] }] }, override]) },
+					'declaration.method': { root: true, arms: method([{ name: 'static', modifier: 'static', slot: 'decorators', spellings: [{ item: { $path: 'identifier', $value: 'staticmethod' }, text: ['staticmethod'] }] }, override]) },
 					'declaration.property.getter': { root: true, arms: method([{ name: 'getter', slot: 'decorators', spellings: [{ item: { $path: 'identifier', $value: 'property' }, text: ['property'] }] }, override]) },
 					'declaration.property.setter': {
 						root: true,
@@ -1588,12 +1629,12 @@ describe('the pinned child emits a portable build module', () => {
 								when: [],
 								slots: [{ name: 'statements', steps: [{ key: 'statements' }], multiple: true, seats: [{ at: [318, 'statements'], kinds: [361] }, { at: [320, 'definition'], kinds: [361], within: [decorated] }] }],
 								presets: [],
-								flags: {}
+								modifiers: {}
 							}
 						]
 					},
-					identifier: { root: true, arms: [{ kind: 1, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] },
-					'expression.member': { root: true, arms: [{ kind: 2, builder: 'attribute', when: [], slots: [text('object'), text('property')], presets: [], flags: {} }] }
+					identifier: { root: true, arms: [{ kind: 1, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] },
+					'expression.member': { root: true, arms: [{ kind: 2, builder: 'attribute', when: [], slots: [text('object'), text('property')], presets: [], modifiers: {} }] }
 				}
 			},
 			slots: {
@@ -1608,7 +1649,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: ['identifier'],
 			textKinds: [],
-			flags: {},
+			modifiers: {},
 			facts: { 'declaration.method': ['override', 'static'], 'declaration.property.getter': ['getter', 'override'], 'declaration.property.setter': ['setter'] },
 			holes: [],
 			decided: {},
@@ -1625,19 +1666,19 @@ describe('the pinned child emits a portable build module', () => {
 		const bare = { functionDefinition: {} };
 		const { method: built, property } = portableBuild.declaration;
 		expect(built({ $path: 'declaration.method' })).toEqual(bare);
-		expect(built({ $path: 'declaration.method', $flags: ['static'] })).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator(name('staticmethod'))] } });
+		expect(built({ $path: 'declaration.method', $modifiers: ['static'] })).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator(name('staticmethod'))] } });
 		expect(built({ $path: 'declaration.method', decorators: ['cache'] })).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator(name('cache'))] } });
 		expect(property.getter({ $path: 'declaration.property.getter' })).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator(name('property'))] } });
 		expect(
-			property.getter({ $path: 'declaration.property.getter', $flags: ['override'], $at: { getter: { index: 1 }, override: { index: 0, spelling: 'typing.override' } } })
+			property.getter({ $path: 'declaration.property.getter', $modifiers: ['override'], $at: { getter: { index: 1 }, override: { index: 0, spelling: 'typing.override' } } })
 		).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator({ attribute: { object: name('typing'), property: name('override') } }), decorator(name('property'))] } });
 		expect(
-			built({ $path: 'declaration.method', $flags: ['override', 'static'], decorators: ['cache'], $at: { static: { index: 2 }, override: { index: 0, spelling: 'override' } } })
+			built({ $path: 'declaration.method', $modifiers: ['override', 'static'], decorators: ['cache'], $at: { static: { index: 2 }, override: { index: 0, spelling: 'override' } } })
 		).toEqual({ decoratedDefinition: { definition: bare, decorators: [decorator(name('override')), decorator(name('cache')), decorator(name('staticmethod'))] } });
 		expect(property.setter({ $path: 'declaration.property.setter', name: 'x' })).toEqual({
 			decoratedDefinition: { definition: { functionDefinition: { name: name('x') } }, decorators: [decorator({ attribute: { object: name('x'), property: name('setter') } })] }
 		});
-		expect(() => built({ $path: 'declaration.method', $flags: ['override'], $at: { override: { index: 0, spelling: 'overrides' } } })).toThrow('declaration.method.override has no spelling "overrides"');
+		expect(() => built({ $path: 'declaration.method', $modifiers: ['override'], $at: { override: { index: 0, spelling: 'overrides' } } })).toThrow('declaration.method.override has no spelling "overrides"');
 		expect(property.setter({ $path: 'declaration.property.setter', name: 'x', $at: { setter: { index: 0, spelling: 'x.setter' } } })).toEqual(property.setter({ $path: 'declaration.property.setter', name: 'x' }));
 		expect(() => property.setter({ $path: 'declaration.property.setter', name: 'x', $at: { setter: { index: 0, spelling: 'x.getter' } } })).toThrow('declaration.property.setter.setter has no spelling "x.getter"');
 		expect(() => built({ $path: 'declaration.method', $at: { override: { index: 0 } } })).toThrow('declaration.method: $at names override, which it does not set');
@@ -1652,7 +1693,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 	const seat = (holder: number, key: string, kinds: readonly number[]): PortableSeat => ({ at: [holder, key], kinds });
 	const word = (holder: number, key: string): PortableSeat => ({ ...seat(holder, key, [1]), leaf: 'identifier', texts: [1] });
 	const route = (name: string, steps: readonly PortableSlotStep[], seats: readonly PortableSeat[], more: Partial<PortableSlotRoute> = {}): PortableSlotRoute => ({ name, steps, multiple: false, seats, ...more });
-	const arm = (kind: number, builder: string, slots: readonly PortableSlotRoute[], more: Partial<PortableBuildArm> = {}): PortableBuildArm => ({ kind, builder, when: [], slots, presets: [], flags: {}, ...more });
+	const arm = (kind: number, builder: string, slots: readonly PortableSlotRoute[], more: Partial<PortableBuildArm> = {}): PortableBuildArm => ({ kind, builder, when: [], slots, presets: [], modifiers: {}, ...more });
 	const exact = (paths: readonly string[], optional = false) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional, narrowed: [] });
 	const CALL = 10;
 	const MEMBER = 20;
@@ -1690,7 +1731,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		flags: {},
+		modifiers: {},
 		facts: {},
 		holes: [],
 		decided: {},
@@ -1713,7 +1754,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 
 describe('the generated build of arms picked by the texts of a slot', () => {
 	const name: PortableSlotRoute = { name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [1, 'name'], kinds: [2], leaf: 'identifier' }] };
-	const arm = (builder: string, when: PortableBuildArm['when']): PortableBuildArm => ({ kind: 1, builder, when, slots: [name], presets: [], flags: {} });
+	const arm = (builder: string, when: PortableBuildArm['when']): PortableBuildArm => ({ kind: 1, builder, when, slots: [name], presets: [], modifiers: {} });
 	const exact = { paths: ['identifier'], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] };
 	const input: EmitInputs['src/portable/build.ts'] = {
 		grammar: 'g',
@@ -1724,7 +1765,7 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 			builders: { special: 'config', method: 'config', identifier: 'text' },
 			paths: {
 				'declaration.method': { root: true, arms: [arm('special', [{ slot: 'name', texts: ['init', 'new'] }]), arm('method', [])] },
-				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 			}
 		},
 		slots: { 'declaration.method': { name: exact } },
@@ -1733,7 +1774,7 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		flags: {},
+		modifiers: {},
 		facts: {},
 		holes: [],
 		decided: {},
@@ -1762,8 +1803,8 @@ describe('the generated build of a route to the items after a first one', () => 
 		table: {
 			builders: { method: 'config', parameters: 'forwarded', parametersElements: 'elements', identifier: 'text' },
 			paths: {
-				'declaration.method': { root: true, arms: [{ kind: 1, builder: 'method', when: [], slots: [parameters], presets: [{ steps, text: 'self', builder: 'identifier' }], flags: {} }] },
-				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+				'declaration.method': { root: true, arms: [{ kind: 1, builder: 'method', when: [], slots: [parameters], presets: [{ steps, text: 'self', builder: 'identifier' }], modifiers: {} }] },
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 			}
 		},
 		slots: { 'declaration.method': { parameters: exact } },
@@ -1772,7 +1813,7 @@ describe('the generated build of a route to the items after a first one', () => 
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		flags: {},
+		modifiers: {},
 		facts: {},
 		holes: [],
 		decided: {},
@@ -1796,7 +1837,7 @@ describe('the generated build of a route to the items after a first one', () => 
 	}, 60_000);
 
 	it('refuses no items where the slot requires one, though the preset first item fills the list', async () => {
-		const build = await method({ name: 'parameters', steps: rest, multiple: true, list: true, nonEmpty: true, seats: [item] });
+		const build = await method({ name: 'parameters', steps: rest, multiple: true, list: true, minimum: 1, seats: [item] });
 		expect(build(['x'])).toEqual(built('self', 'x'));
 		expect(() => build([])).toThrow(/parameters/);
 	}, 60_000);
@@ -1815,7 +1856,7 @@ describe('the generated build of a slot spelled from holes', () => {
 	const generics: PortableSlotRoute = { name: 'generics', steps: [{ key: 'generics', optional: true }], multiple: false, list: true, seats: [item] };
 	const hidden = { slot: 'name', pattern: '__${string}', holes: ['name'], match: '^__(?<name>.+)$' };
 	const dunder = { slot: 'name', pattern: '__${string}__', holes: ['stem'], match: '^__(?<stem>.*)__$' };
-	const arm = (more: Partial<PortableBuildArm>): PortableBuildArm => ({ kind: 1, builder: 'method', when: [], slots: [name, generics], presets: [], flags: {}, ...more });
+	const arm = (more: Partial<PortableBuildArm>): PortableBuildArm => ({ kind: 1, builder: 'method', when: [], slots: [name, generics], presets: [], modifiers: {}, ...more });
 	const exact = { paths: ['identifier'], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] };
 	const input: EmitInputs['src/portable/build.ts'] = {
 		grammar: 'g',
@@ -1825,9 +1866,9 @@ describe('the generated build of a slot spelled from holes', () => {
 		table: {
 			builders: { method: 'config', generics: 'elements', identifier: 'text' },
 			paths: {
-				'declaration.method': { root: true, arms: [arm({ flags: { hidden: { presets: [], template: hidden } } })] },
+				'declaration.method': { root: true, arms: [arm({ modifiers: { hidden: { presets: [], template: hidden } } })] },
 				'declaration.special': { root: true, arms: [arm({ template: dunder })] },
-				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 			}
 		},
 		slots: { 'declaration.method': { name: exact, generics: exact }, 'declaration.special': { name: exact, generics: exact } },
@@ -1836,7 +1877,7 @@ describe('the generated build of a slot spelled from holes', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
-		flags: { 'declaration.method': ['hidden'] },
+		modifiers: { 'declaration.method': ['hidden'] },
 		facts: {},
 		holes: [],
 		decided: {},
@@ -1851,7 +1892,7 @@ describe('the generated build of a slot spelled from holes', () => {
 
 	it("spells the slot a flag's template names, and refuses a text that already reads as the flag", async () => {
 		const { method } = await paths();
-		expect(method({ name: 'a', $flags: ['hidden'], generics: ['T'] })).toEqual({ method: { name: { identifier: '__a' }, generics: { generics: { identifier: 'T' } } } });
+		expect(method({ name: 'a', $modifiers: ['hidden'], generics: ['T'] })).toEqual({ method: { name: { identifier: '__a' }, generics: { generics: { identifier: 'T' } } } });
 		expect(method({ name: 'a' })).toEqual({ method: { name: { identifier: 'a' }, generics: undefined } });
 		expect(() => method({ name: '__a' })).toThrow(/reads as hidden/);
 	}, 60_000);
@@ -1861,5 +1902,75 @@ describe('the generated build of a slot spelled from holes', () => {
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
 		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+});
+
+describe('the generated build of a form built through the container that sets its modifier', () => {
+	const [FILE, AMBIENT, GLOBAL, BINDING] = [1, 2, 3, 4] as const;
+	const form = (kind: number, builder: string, more: Partial<PortableBuildArm> = {}): PortableBuildArm => ({ kind, builder, when: [], slots: [], presets: [], modifiers: {}, ...more });
+	const statements: PortableSlotRoute = {
+		name: 'statements',
+		steps: [{ key: 'statements' }],
+		multiple: true,
+		list: true,
+		seats: [
+			{ at: [FILE, 'statements'], kinds: [BINDING], many: true },
+			{ at: [AMBIENT, 'content'], kinds: [BINDING, GLOBAL], within: [{ builder: 'ambient', key: 'content', sets: { kind: AMBIENT, modifiers: ['ambient'] } }] },
+			{ at: [AMBIENT, 'content'], kinds: [BINDING, GLOBAL], within: [{ builder: 'ambient', key: 'content', kind: AMBIENT, sets: { kind: AMBIENT, modifiers: ['ambient'] } }] }
+		]
+	};
+	const input: EmitInputs['src/portable/build.ts'] = {
+		grammar: 'g',
+		map: 'GMap',
+		node: 'GNode',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { file: 'spread', ambient: 'direct', 'ambient.global': 'nullary', binding: 'nullary' },
+			paths: {
+				file: { root: true, arms: [form(FILE, 'file', { slots: [statements] })] },
+				'declaration.module.global': { root: true, arms: [form(GLOBAL, 'ambient.global', { mounted: { call: 'child', key: 'content', holder: AMBIENT } })] },
+				'declaration.variable': { root: true, arms: [form(BINDING, 'binding')] }
+			}
+		},
+		slots: { file: { statements: { paths: ['declaration.module.global', 'declaration.variable'], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] } } },
+		viewed: ['file', 'declaration.module.global', 'declaration.variable'],
+		textPaths: [],
+		textInputs: [],
+		textValues: [],
+		textKinds: [],
+		modifiers: { 'declaration.module.global': ['ambient'], 'declaration.variable': ['ambient'] },
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	};
+	const builders = `export const ir = {
+		file: (...statements) => ({ file: statements }),
+		ambient: Object.assign((content) => ({ ambient: content }), { global: () => ({ ambient: 'global' }) }),
+		binding: () => 'binding'
+	};
+`;
+
+	it('is built once, and refused without the modifier, on its own and in a list', async () => {
+		const { text, diagnostics } = await emitBuild(input);
+		expect(diagnostics).toEqual([]);
+		const { file, declaration } = (await imported(text, builders)) as unknown as {
+			readonly file: (input: object) => unknown;
+			readonly declaration: { readonly variable: (input: object) => unknown; readonly module: { readonly global: (input: object) => unknown } };
+		};
+		const [global, variable] = [{ $path: 'declaration.module.global' }, { $path: 'declaration.variable' }];
+		const ambient = { $modifiers: ['ambient'] };
+		const inFile = (...items: readonly object[]) => file({ $path: 'file', statements: items });
+		expect(declaration.module.global({ ...global, ...ambient })).toEqual({ ambient: 'global' });
+		expect(inFile({ ...global, ...ambient }, { ...variable, ...ambient }, variable)).toEqual({ file: [{ ambient: 'global' }, { ambient: 'binding' }, 'binding'] });
+		expect([declaration.variable(variable), declaration.variable({ ...variable, ...ambient })]).toEqual(['binding', { ambient: 'binding' }]);
+		const needsAmbient = /declaration\.module\.global needs ambient in its \$modifiers/;
+		expect(() => declaration.module.global(global)).toThrow(needsAmbient);
+		expect(() => inFile(global)).toThrow(needsAmbient);
+	}, 60_000);
+
+	it('tests the modifier once for containers that differ only in what they read', async () => {
+		const { text } = await emitBuild(input);
+		expect(text.match(/return b\.ambient\(declaration_variable\$4\(withoutFlags\(input, \['ambient'\]\)\)\)/g)).toHaveLength(1);
 	}, 60_000);
 });

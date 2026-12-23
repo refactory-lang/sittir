@@ -114,7 +114,7 @@ export function codeKit(t: B) {
 			body
 		});
 	const listOf = (value: Operand) => paren(binary(value, '??', t.array()));
-	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$flags')), 'includes'), str(flag));
+	const flagged = (value: Primary, flag: string) => call(dot(listOf(dot(value, '$modifiers')), 'includes'), str(flag));
 	const shaped = (property: string, type: TypeNode, optional = false) =>
 		t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: property, ...(optional ? { optional } : {}), type: t.typeAnnotation(type) })], closing: '}' });
 	const raise = (message: Expression) => t.throwStatement(t.newExpression({ function: 'Error', arguments: t.arguments(message) }));
@@ -124,7 +124,7 @@ export function codeKit(t: B) {
 	const doc = (...lines: string[]) => t.comment.block(docText(lines));
 	const specifier = (name: string) => t.importSpecifier.name({ name });
 	const typeSpecifier = (name: string) => t.importSpecifier.name({ typeKeyword: 'type', name });
-	const renamed = (name: string, alias: string) => t.importSpecifier.as({ name, alias });
+	const renamed = (name: string, alias: string, typeOnly?: boolean) => t.importSpecifier.as({ ...(typeOnly === true ? { typeKeyword: 'type' as const } : {}), name, alias });
 	const clause = (specifiers: readonly (Built<B['importSpecifier']['name']> | Built<B['importSpecifier']['as']>)[]) => {
 		const [first, ...rest] = specifiers;
 		return t.importClause(t.namedImports(first!, ...rest));

@@ -3,7 +3,6 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	buildProgram,
 	buildEscapeSequence,
@@ -41,7 +40,6 @@ export {
 	buildIndent,
 	buildDedent
 } from './raw.js';
-
 export const grouping$seated: Seat<
 	T.Grouping.BuildArgs,
 	ReturnType<typeof F.buildGrouping>

@@ -19,8 +19,10 @@ import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
-import { emitGenerated, emitMessage } from './emit-generated.ts';
 import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
+import type { TypesEmitInput } from './emitters/inputs/types.ts';
+import type { OverlayModulePath } from './emitters/overlays/builder-namespace.ts';
+import { emitGenerated, emitMessage } from './emit-generated.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './emitters/engine.ts';
 import { rootKindIds } from './emitters/wrap.ts';
@@ -233,7 +235,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: code === 'portable-narrowing-intersected'
 									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so ${kinds.length === 1 ? 'no node of it fits every one, and it goes in as a structure only' : `it takes only what every one admits: ${kinds.slice(1).join(' | ')}`}`
 								: code === 'portable-presence-unflagged'
-									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
+									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a modifier builds a presence slot, so claim it as a modifier`
 								: code === 'portable-wrapper-seats-differ'
 									? `${path}.${slot}: a built ${kinds[0]} has no one place, since its seats leave two chains once it is dropped, or an arm admits it though it can hold a kind the arm refuses`
 								: code === 'portable-preset-stepless'
@@ -281,6 +283,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			moduleText('src/is.ts', 'is.ts', emitted.is),
 			moduleText('src/utils.ts', 'utils.ts', emitted.utils)
 		]);
+		const overlayModules = await Promise.all(
+			(Object.entries(emitted.overlayModules) as [OverlayModulePath, TypesEmitInput][]).map(async ([path, input]) => [path, await moduleText(`src/${path}`, path, input)] as const)
+		);
 
 		const result: GeneratedFiles = {
 			renderEngine,
@@ -294,11 +299,11 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesDispatch: emitted.factoriesDispatch,
-			builderNamespaceFiles: emitted.builderNamespaceFiles,
+			builderNamespaceFiles: Object.fromEntries(overlayModules),
 			wrap: emitted.wrap,
 			utils,
 			reparseHosts,
-			from: emitted.from,
+			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', emitted.from),
 			consts,
 			options,
 			index,

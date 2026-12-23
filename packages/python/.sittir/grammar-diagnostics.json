@@ -4,18 +4,6 @@
     "grammar": "python",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
-    "ownerKind": "list_splat_pattern",
-    "message": "rules: 'list_splat_pattern' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
-    "canProceed": false,
-    "details": {
-      "cause": "alias-shape"
-    }
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "rule-reauthored-without-cause",
-    "severity": "error",
     "ownerKind": "print_statement",
     "message": "rules: 'print_statement' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
@@ -40,41 +28,37 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between as_pattern, except_clause_exception_as on ':' resolved by AddConflict (default)",
+    "message": "conflict between binary_operator, union_type on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "as_pattern",
-          "except_clause_exception_as"
+          "binary_operator",
+          "union_type"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "as_pattern"
+          "binary_operator"
         ],
         [
-          "except_clause_exception_as",
-          "except_clause_exception",
-          "except_clause"
+          "union_type"
         ]
       ],
       "conflict": {
         "symbolSequence": [
-          "'try'",
+          "pattern",
           "':'",
-          "suite_inline",
-          "'except'",
-          "expression",
-          "'as'",
-          "expression"
+          "primary_expression",
+          "'|'",
+          "primary_expression"
         ],
         "lookahead": "':'",
         "interpretations": [
-          "as_pattern",
-          "except_clause_exception_as"
+          "union_type_repeat1",
+          "binary_operator"
         ]
       }
     }
@@ -119,6 +103,45 @@
         "interpretations": [
           "except_clause_exception_as",
           "except_clause_exception_list"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between expression, _expression_without_named on ',' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "expression",
+          "_expression_without_named"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "expression"
+        ],
+        [
+          "_expression_without_named",
+          "expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'with'",
+          "'('",
+          "primary_expression"
+        ],
+        "lookahead": "','",
+        "interpretations": [
+          "expression",
+          "_expression_without_named"
         ]
       }
     }
@@ -202,7 +225,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between list_splat_pattern, primary_expression on '.' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between list_splat_pattern, primary_expression on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -226,7 +249,7 @@
           "'*'",
           "'match'"
         ],
-        "lookahead": "'.'",
+        "lookahead": "','",
         "interpretations": [
           "primary_expression",
           "list_splat_pattern"
@@ -275,44 +298,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between named_expression, as_pattern on 'as' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "named_expression",
-          "as_pattern"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "named_expression"
-        ],
-        [
-          "as_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_named_expression_lhs",
-          "':='",
-          "expression"
-        ],
-        "lookahead": "'as'",
-        "interpretations": [
-          "as_pattern",
-          "named_expression"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "python",
     "message": "conflict between pattern, primary_expression on ',' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -349,7 +334,83 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between primary_expression, print_statement_plain on '*' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_expression, _pattern_without_splat on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_pattern_without_splat"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_pattern_without_splat",
+          "pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'('",
+          "'match'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "primary_expression",
+          "_pattern_without_splat"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, generic_type on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "generic_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "generic_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "pattern",
+          "':'",
+          "'type'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "primary_expression",
+          "generic_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, print_statement_plain on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -373,7 +434,7 @@
         "symbolSequence": [
           "'print'"
         ],
-        "lookahead": "'*'",
+        "lookahead": "'('",
         "interpretations": [
           "primary_expression",
           "print_statement_plain"
@@ -420,53 +481,6 @@
   },
   {
     "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "python",
-    "message": "conflict between with_item, _tuple_elements on ',' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "with_item",
-          "_tuple_elements"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "with_item"
-        ],
-        [
-          "_tuple_elements"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'with'",
-          "'('",
-          "expression"
-        ],
-        "lookahead": "','",
-        "interpretations": [
-          "with_item",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements",
-          "_tuple_elements"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "python",
@@ -476,6 +490,20 @@
       "symbols": [
         "with_item",
         "_collection_elements"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "python",
+    "message": "upstream declares the conflict named_expression, as_pattern, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "named_expression",
+        "as_pattern"
       ]
     }
   },
@@ -498,17 +526,36 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "python",
-    "ownerKind": "list_splat_pattern",
-    "message": "the authored 'list_splat_pattern' changes its dynamic precedence from [] upstream to [-1]",
+    "ownerKind": "generic_type",
+    "message": "the authored 'generic_type' changes its dynamic precedence from [] upstream to [1]",
     "canProceed": true,
     "details": {
-      "rule": "list_splat_pattern",
+      "rule": "generic_type",
       "upstream": [],
       "landed": [
-        -1
+        1
       ],
       "landedIn": [
-        "list_splat_pattern"
+        "generic_type"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
+    "ownerKind": "union_type",
+    "message": "the authored 'union_type' changes its dynamic precedence from [] upstream to [1]",
+    "canProceed": true,
+    "details": {
+      "rule": "union_type",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "union_type"
       ]
     }
   },
@@ -579,22 +626,11 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "as_pattern",
-    "slotName": "value",
-    "message": "argument.named.value: as_pattern is seated here and at 109 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "key_value_pattern",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.map.elements: key_value_pattern is seated here, and no claim or container reads it, so a read of it carries the node"
+    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -603,7 +639,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.list.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -612,16 +648,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.tuple.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-narrowing-intersected",
-    "severity": "info",
-    "canProceed": true,
-    "slotName": "elements",
-    "message": "pattern.tuple.bare.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -829,7 +856,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.member: a preset at function that is not one keyword or text"
+    "message": "expression.call.member: a preset at callee that is not one keyword or text"
   },
   {
     "scope": "grammar",
@@ -869,7 +896,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.bytes.raw: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.bytes.raw: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -877,7 +904,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.bytes.raw.multiline: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.bytes.raw.multiline: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -925,7 +952,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.raw: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.raw: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -933,7 +960,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.raw.multiline: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.raw.multiline: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -957,7 +984,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.print: flag trailingComma spells a delimiter of a list in a slot or an unset preset"
+    "message": "statement.print: modifier suppressNewline spells a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",
@@ -965,6 +992,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
+    "message": "type.expression.instantiation.nullable: a preset at typeParameter.types.items that is not one keyword or text"
   }
 ]

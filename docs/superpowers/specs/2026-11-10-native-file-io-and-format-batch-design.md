@@ -100,7 +100,7 @@ Earlier rulings this design keeps:
 | `parse` returns a JSON string, which JavaScript parses | `parse` returns a plain object: the tree id, the tree's options layer, and the error regions |
 | `descendants` and `planHolds` take JSON strings | one typed `QueryPlan` with numeric operations and addresses, compiled once while resident in a bounded per-engine cache |
 | arena `save` brings the text into JavaScript | the native writer |
-| `read`, `write` and `create` are unbuilt | native, as above |
+| `read`, `write` and `create` use native I/O | Keep the same file API |
 
 On live arena roots, including those from `read(path)`, native code evaluates the declarative query up to the first opaque JavaScript callback. Only the routes needed by the consumer (including original slot and list positions), direct slot values or terminal results cross. Candidates rejected by that prefix and source buffers stay native. An explicit callback can ask for a node's text under the usual rules. An evicted handle cannot alias a new plan, and disposal releases the cache.
 
@@ -117,10 +117,28 @@ A test lists every napi function that takes or returns a string, JSON string or 
 
 An unlisted crossing fails. An entry that no longer exists fails too. The list only shrinks except when replacing the legacy query JSON calls with tested query inputs and results. Track each surviving legacy call by name until its replacement lands.
 
+### Text ownership at the native boundary (2026-12-22)
+
+Use the same rules for both storage modes and both Node and Bun. A path selects input and output. It confers no identity on a root, declaration or project.
+
+| Operation | What crosses | Who owns the bytes |
+| --- | --- | --- |
+| `parse(source)` | The supplied string | JavaScript already has the string. The parser sees UTF-8. |
+| `read(path)` | Path in, opaque snapshot handle, then the usual parse metadata | Rust validates and holds UTF-8. An ordinary parse consumes the snapshot. An interceptor can retain the snapshot to inspect it after `next()`. |
+| `$text()` on a file-backed leaf | A string for the span, with limited read-ahead for repeated arena lookups | Rust checks byte offsets and character boundaries. A returned string holds no borrowed arena memory. |
+| `write`, `create` and root save | Path and write result | The native writer consumes the render unless a hook or diff explicitly requests text. |
+| `toString()`, `$render()` and other requested output | A JavaScript string | A completed, independently owned allocation can pass to the runtime. Borrowed text always copies. |
+
+A file read keeps the complete source in Rust. If a hook calls `call.source()`, subsequent span reads reuse that string. Otherwise the first three arena lookups request exact spans. Later lookups can share one window per source of up to 4 KiB or one quarter of the file, whichever is smaller. A longer span is requested exactly. Read-ahead stops at a UTF-8 character boundary and never changes the bounds a caller requested. Freeing the source chunk clears the window.
+
+A final owned ASCII buffer of at least 4 KiB is eligible for Node-API's external Latin-1 string operation. The threshold is an implementation choice. UTF-8 coincides with Latin-1 only for ASCII. Decode other output as UTF-8 and copy short strings. A host can copy immediately, retain the buffer until collection, or refuse external storage. In the first two cases the host calls the finalizer exactly once. On refusal the caller retains ownership and copies. Before publishing a pointer, the addon pins the module so the finalizer survives worker exit and shrinks buffers with at least 25% spare capacity relative to their length. The finalizer owns only the output allocation and can run after the engine has been disposed. It never needs a live engine, tree, TextRef, or arena. A substring retained by the runtime can therefore keep at most that output allocation alive.
+
+This contract also applies when the storage behind a TextRef changes. A reader asks for a byte span while the entry is live. It never exports a shared source buffer. The public file API needs no runtime-specific types.
+
 ### What still crosses, by design
 
 - `toString()`, `$render()` and `print()`, which exist to return text.
-- `$text()`, one leaf's text from a native `text(span)` call.
+- `$text()` returns one leaf’s text. Nearby reads may share the bounded window described above.
 - `$snapshot()`, which returns plain data. It is refused in arena storage until the snapshot rule is unified.
 - Trivia sides read and written through `$trivia`.
 - The source handed to `parse(source)`.

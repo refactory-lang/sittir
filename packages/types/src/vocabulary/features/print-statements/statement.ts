@@ -23,6 +23,6 @@ export namespace Statement {
 			| V.Literal.Any<G>
 			| V.Pattern.Any<G>
 		>;
-		readonly trailingComma?: Flag;
+		readonly suppressNewline?: Flag;
 	}
 }

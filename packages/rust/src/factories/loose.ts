@@ -6,7 +6,6 @@ import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
-
 export {
 	coerceToSourceFile as buildSourceFile,
 	coerceToEmptyStatement as buildEmptyStatement,
@@ -35,7 +34,7 @@ export {
 	coerceToFunctionItem as buildFunctionItem,
 	coerceToFunctionSignatureItem as buildFunctionSignatureItem,
 	coerceToWhereClause as buildWhereClause,
-	coerceToWherePredicate as buildWherePredicate,
+	coerceToImplItem as buildImplItem,
 	coerceToTraitItem as buildTraitItem,
 	coerceToAssociatedType as buildAssociatedType,
 	coerceToTraitBounds as buildTraitBounds,
@@ -58,10 +57,8 @@ export {
 	coerceToExternModifier as buildExternModifier,
 	coerceToVisibilityModifier as buildVisibilityModifier,
 	coerceToBracketedType as buildBracketedType,
-	coerceToQualifiedType as buildQualifiedType,
 	coerceToLifetime as buildLifetime,
 	coerceToArrayType as buildArrayType,
-	coerceToForLifetimes as buildForLifetimes,
 	coerceToTupleType as buildTupleType,
 	coerceToUnitType as buildUnitType,
 	coerceToGenericFunction as buildGenericFunction,
@@ -151,16 +148,20 @@ export {
 	coerceToTypeParametersElements as buildTypeParametersElements,
 	coerceToUseClauses as buildUseClauses,
 	coerceToParametersElements as buildParametersElements,
-	coerceToLifetimes as buildLifetimes,
-	coerceToTypes as buildTypes,
 	coerceToUseBoundsElements as buildUseBoundsElements,
 	coerceToTypeArgumentsElements as buildTypeArgumentsElements,
 	coerceToArgumentsElements as buildArgumentsElements,
 	coerceToFieldInitializerListElements as buildFieldInitializerListElements,
-	coerceToTuplePatternElements as buildTuplePatternElements,
 	coerceToPatterns as buildPatterns,
 	coerceToStructPatternElements as buildStructPatternElements,
 	coerceToUseWildcardGroup as buildUseWildcardGroup,
+	coerceToOrPatternElements as buildOrPatternElements,
+	coerceToDynamicTypeElements as buildDynamicTypeElements,
+	coerceToAbstractTypeElements as buildAbstractTypeElements,
+	coerceToBoundedTypeElements as buildBoundedTypeElements,
+	coerceToParenthesizedType as buildParenthesizedType,
+	coerceToTupleTypeElements as buildTupleTypeElements,
+	coerceToSliceType as buildSliceType,
 	coerceToAttributedElement as buildAttributedElement,
 	coerceToArrayExpressionListElements as buildArrayExpressionListElements,
 	coerceToTupleExpressionElements as buildTupleExpressionElements,
@@ -187,17 +188,15 @@ export {
 	coerceToReferenceExpressionBare as buildReferenceExpressionBare,
 	coerceToImplItemPositiveClause as buildImplItemPositiveClause,
 	coerceToImplItemNegativeClause as buildImplItemNegativeClause,
-	coerceToImplItemBody as buildImplItemBody,
-	coerceToImplItemSemi as buildImplItemSemi,
 	coerceToVisibilityModifierPubScopeInPath as buildVisibilityModifierPubScopeInPath,
 	coerceToVisibilityModifierPubScope as buildVisibilityModifierPubScope,
 	coerceToVisibilityModifierPub as buildVisibilityModifierPub,
 	coerceToFunctionTypeTraitForm as buildFunctionTypeTraitForm,
 	coerceToFunctionTypeFnForm as buildFunctionTypeFnForm,
+	coerceToWherePredicateLifetime as buildWherePredicateLifetime,
+	coerceToWherePredicateTypeBound as buildWherePredicateTypeBound,
 	coerceToModItemExternal as buildModItemExternal,
 	coerceToModItemInline as buildModItemInline,
-	coerceToOrPatternBinary as buildOrPatternBinary,
-	coerceToOrPatternPrefix as buildOrPatternPrefix,
 	coerceToPointerTypeConst as buildPointerTypeConst,
 	coerceToPointerTypeMut as buildPointerTypeMut,
 	coerceToRangeExpressionBounded as buildRangeExpressionBounded,
@@ -216,12 +215,6 @@ export {
 	coerceToBlockCommentDocOuter as buildBlockCommentDocOuter,
 	coerceToBlockCommentDocInner as buildBlockCommentDocInner,
 	coerceToBlockCommentRegular as buildBlockCommentRegular,
-	coerceToTokenTreePatternParen as buildTokenTreePatternParen,
-	coerceToTokenTreePatternBracket as buildTokenTreePatternBracket,
-	coerceToTokenTreePatternBrace as buildTokenTreePatternBrace,
-	coerceToTokenTreeParen as buildTokenTreeParen,
-	coerceToTokenTreeBracket as buildTokenTreeBracket,
-	coerceToTokenTreeBrace as buildTokenTreeBrace,
 	coerceToDelimTokenTreeParen as buildDelimTokenTreeParen,
 	coerceToDelimTokenTreeBracket as buildDelimTokenTreeBracket,
 	coerceToDelimTokenTreeBrace as buildDelimTokenTreeBrace,
@@ -239,14 +232,19 @@ export {
 	coerceToAttributedFieldDeclaration as buildAttributedFieldDeclaration,
 	coerceToAttributedEnumVariant as buildAttributedEnumVariant,
 	coerceToAttributedParameter as buildAttributedParameter,
-	coerceToAttributedTypeParameter as buildAttributedTypeParameter,
 	coerceToArgument as buildArgument,
 	coerceToAttributedOrderedField as buildAttributedOrderedField,
 	coerceToTypeArgument as buildTypeArgument,
 	coerceToMatchBlockArms as buildMatchBlockArms,
+	coerceToParenthesizedTraitBound as buildParenthesizedTraitBound,
 	coerceToWildcardPattern as buildWildcardPattern,
-	coerceToArrayExpressionSemi as buildArrayExpressionSemi,
+	coerceToParenthesizedPattern as buildParenthesizedPattern,
+	coerceToOrPatternList as buildOrPatternList,
+	coerceToOrPatternPrefix as buildOrPatternPrefix,
+	coerceToTuplePatternElements as buildTuplePatternElements,
+	coerceToArrayExpressionRepeat as buildArrayExpressionRepeat,
 	coerceToArrayExpressionList as buildArrayExpressionList,
+	coerceToAttributedTypeParameter as buildAttributedTypeParameter,
 	coerceToFloatLiteral as buildFloatLiteral,
 	coerceToStringContent as buildStringContent,
 	coerceToRawStringLiteralContent as buildRawStringLiteralContent,
@@ -268,14 +266,19 @@ export {
 	coerceToAttributedParameterReceiver as buildAttributedParameterReceiver,
 	coerceToParametersElementsReceiver as buildParametersElementsReceiver,
 	coerceToParametersElementsReceiverGroup as buildParametersElementsReceiverGroup,
+	coerceToParenTokenTreeMacro as buildParenTokenTreeMacro,
+	coerceToBracketTokenTreeMacro as buildBracketTokenTreeMacro,
+	coerceToBraceTokenTreeMacro as buildBraceTokenTreeMacro,
 	coerceToSelfModule as buildSelfModule,
 	coerceToQualifiedIdentifier as buildQualifiedIdentifier,
 	coerceToCrateVisibilityModifier as buildCrateVisibilityModifier,
+	coerceToMacroType as buildMacroType,
 	coerceToClosureParameter as buildClosureParameter,
+	coerceToConstPattern as buildConstPattern,
+	coerceToMacroPattern as buildMacroPattern,
 	coerceToMethodDeclaration as buildMethodDeclaration,
 	coerceToSignatureMethodDeclaration as buildSignatureMethodDeclaration
 } from './coerce.js';
-
 export const rawStringLiteral$seated: Seat<
 	T.RawStringLiteral.LooseArgs,
 	ReturnType<typeof C.coerceToRawStringLiteral>
@@ -351,6 +354,36 @@ export const useWildcard$seated: Seat<
 	T.UseWildcard.LooseArgs,
 	ReturnType<typeof C.coerceToUseWildcard>
 > = K.useWildcard$flatten$useWildcardGroup(C.coerceToUseWildcard, C.coerceToUseWildcardGroup);
+
+export const boundedTypeElements$seated: Seat<
+	T.BoundedTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToBoundedTypeElements>
+> = K.boundedTypeElements$items(C.coerceToBoundedTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const boundedType$seated: Seat<
+	T.BoundedType.LooseArgs,
+	ReturnType<typeof C.coerceToBoundedType>
+> = K.boundedType$items(C.coerceToBoundedType, C.coerceToFunctionTypeTraitForm);
+
+export const abstractTypeElements$seated: Seat<
+	T.AbstractTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToAbstractTypeElements>
+> = K.abstractTypeElements$items(C.coerceToAbstractTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const abstractType$seated: Seat<
+	T.AbstractType.LooseArgs,
+	ReturnType<typeof C.coerceToAbstractType>
+> = K.abstractType$items(C.coerceToAbstractType, C.coerceToFunctionTypeTraitForm);
+
+export const dynamicTypeElements$seated: Seat<
+	T.DynamicTypeElements.LooseArgs,
+	ReturnType<typeof C.coerceToDynamicTypeElements>
+> = K.dynamicTypeElements$items(C.coerceToDynamicTypeElements, C.coerceToFunctionTypeTraitForm);
+
+export const dynamicType$seated: Seat<
+	T.DynamicType.LooseArgs,
+	ReturnType<typeof C.coerceToDynamicType>
+> = K.dynamicType$items(C.coerceToDynamicType, C.coerceToFunctionTypeTraitForm);
 
 export const typeArgumentsElements$seated: Seat<
 	T.TypeArgumentsElements.LooseArgs,

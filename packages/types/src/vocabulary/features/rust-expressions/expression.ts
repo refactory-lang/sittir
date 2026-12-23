@@ -10,11 +10,11 @@ export namespace Expression {
 	export type Match<G extends GrammarMap> = V.Statement.Match<G>;
 	export type Return<G extends GrammarMap> = V.Statement.Return<G>;
 	export namespace Call {
-		export interface Qualified<G extends GrammarMap, K extends Under<'expression.call.qualified'> = 'expression.call.qualified'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'function'> {
+		export interface Qualified<G extends GrammarMap, K extends Under<'expression.call.qualified'> = 'expression.call.qualified'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'callee'> {
 			// claimed by r
 			readonly $path: K;
 			readonly arguments: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
-			readonly function: Slot<G, K, 'function', V.Expression.Any<G> | string>;
+			readonly callee: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 		}
 	}
 	export namespace Collection {

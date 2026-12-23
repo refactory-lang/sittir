@@ -31,15 +31,15 @@ export function outline(source: string) {
 /**
  * Query: `$descendants` walks every structural node under a node, at any
  * depth. `ofType` and `where` run in the native walk, so only the calls whose
- * `function` slot reads `callee` are hydrated.
+ * `callee` slot reads `name` are hydrated.
  */
-export function callsTo(source: string, callee: string) {
+export function callsTo(source: string, name: string) {
 	return Array.from(
 		py
 			.parse(source)
 			.$query()
 			.$descendants.ofType(kinds.Call)
-			.where((call) => call.function.eq(callee))
+			.where((call) => call.callee.eq(name))
 	);
 }
 

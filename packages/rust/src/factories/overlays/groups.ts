@@ -2,9 +2,7 @@
 import type * as F from '../raw.js';
 import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
-
 export type { Routes };
-
 export interface Groups<Builders extends AnyBuilders> {
 	readonly statement: {
 		readonly expression: Overlay.Routes<Builders>['expressionStatement'];
@@ -31,9 +29,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly static: Builders['buildStaticItem'];
 	};
 	readonly type: {
-		readonly abstract: Builders['buildAbstractType'];
+		readonly abstract: Overlay.Routes<Builders>['abstractType'];
 		readonly reference: Builders['buildReferenceType'];
-		readonly metavariable: typeof F.buildMetavariable;
 		readonly pointer: Overlay.Routes<Builders>['pointerType'];
 		readonly generic: Builders['buildGenericType'];
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
@@ -42,11 +39,12 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly array: Builders['buildArrayType'];
 		readonly function: Overlay.Routes<Builders>['functionType'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly macroInvocation: Builders['buildMacroInvocation'];
+		readonly macro: Builders['buildMacroType'];
 		readonly never: typeof F.buildNeverType;
-		readonly dynamic: Builders['buildDynamicType'];
-		readonly bounded: Builders['buildBoundedType'];
-		readonly removedTraitBound: Builders['buildRemovedTraitBound'];
+		readonly dynamic: Overlay.Routes<Builders>['dynamicType'];
+		readonly bounded: Overlay.Routes<Builders>['boundedType'];
+		readonly slice: Builders['buildSliceType'];
+		readonly parenthesized: Builders['buildParenthesizedType'];
 	};
 	readonly expression: {
 		readonly unary: Builders['buildUnaryExpression'];
@@ -72,7 +70,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly break: Builders['buildBreakExpression'];
 		readonly continue: Builders['buildContinueExpression'];
 		readonly index: Builders['buildIndexExpression'];
-		readonly metavariable: typeof F.buildMetavariable;
 		readonly closure: Overlay.Routes<Builders>['closureExpression'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly struct: Builders['buildStructExpression'];
@@ -89,7 +86,9 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly constBlock: Builders['buildConstBlock'];
 		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 	};
-	readonly pattern: { readonly or: Overlay.Routes<Builders>['orPattern'] };
+	readonly pattern: {
+		readonly or: Overlay.Routes<Builders>['orPattern'];
+	};
 	readonly literal: {
 		readonly string: Builders['buildStringLiteral'];
 		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
@@ -105,7 +104,9 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly float: typeof F.buildFloatLiteral;
 		readonly negative: Builders['buildNegativeLiteral'];
 	};
-	readonly patternNoTopAlt: { readonly range: Overlay.Routes<Builders>['rangePattern'] };
+	readonly patternNoTopAlt: {
+		readonly range: Overlay.Routes<Builders>['rangePattern'];
+	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;
 		readonly space: typeof F.buildSpace;

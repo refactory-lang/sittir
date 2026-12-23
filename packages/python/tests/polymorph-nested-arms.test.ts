@@ -22,7 +22,6 @@ describe('a polymorph parent nested in a polymorph parent', () => {
 			'primary',
 			'conditional',
 			'named',
-			'as',
 			'expressionList'
 		]);
 	});

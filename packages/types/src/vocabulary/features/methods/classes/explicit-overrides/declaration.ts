@@ -24,6 +24,14 @@ export namespace Declaration {
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
 	}
 	export namespace Member {
+		export namespace Accessor {
+			export interface Getter<G extends GrammarMap, K extends Under<'declaration.member.accessor.getter'> = 'declaration.member.accessor.getter'> {
+				readonly override?: Flag;
+			}
+			export interface Setter<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter'> = 'declaration.member.accessor.setter'> {
+				readonly override?: Flag;
+			}
+		}
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
 			readonly override?: Flag;
 		}

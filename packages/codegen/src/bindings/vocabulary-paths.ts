@@ -5,13 +5,13 @@ import { join } from 'node:path';
 import { PACKAGES_DIR } from '../grammars.ts';
 import { VOCABULARY_DIR } from './facts.ts';
 import { snake } from './names.ts';
-import { byCodepoint, declaredFlags, readVocabulary, type Vocabulary } from './vocabulary.ts';
+import { byCodepoint, declaredModifiers, readVocabulary, type Vocabulary } from './vocabulary.ts';
 
 export const VOCABULARY_PATHS_FILE = join(PACKAGES_DIR, 'common', 'src', 'portable', 'vocabulary-paths.ts');
 
-export function vocabularyFlagPaths(vocabulary: Vocabulary): readonly (readonly [path: string, segment: string, flag: string])[] {
+export function vocabularyModifierPaths(vocabulary: Vocabulary): readonly (readonly [path: string, segment: string, flag: string])[] {
 	return [...vocabulary.kinds.keys()]
-		.flatMap((path) => declaredFlags(vocabulary, path).map((name) => [path, snake(name), name] as const))
+		.flatMap((path) => declaredModifiers(vocabulary, path).map((name) => [path, snake(name), name] as const))
 		.sort(([a, f], [b, g]) => byCodepoint(`${a}.${f}`, `${b}.${g}`));
 }
 
@@ -38,8 +38,8 @@ export function emitVocabularyPaths(vocabulary: Vocabulary): string {
 		[...vocabulary.kinds].flatMap(([path, kind]) => (kind.feature === undefined ? [] : [[path, kind.feature] as const])).sort(([a], [b]) => byCodepoint(a, b)).map(([path, feature]) => `\t${singleQuotedLiteral(path)}: ${singleQuotedLiteral(feature)}`).join(',\n'),
 		'});',
 		'',
-		'export const vocabularyFlags = /* @__PURE__ */ Object.freeze([',
-		vocabularyFlagPaths(vocabulary).map(([path, segment, flag]) => `\t[${singleQuotedLiteral(path)}, ${singleQuotedLiteral(segment)}, ${singleQuotedLiteral(flag)}]`).join(',\n'),
+		'export const vocabularyModifiers = /* @__PURE__ */ Object.freeze([',
+		vocabularyModifierPaths(vocabulary).map(([path, segment, flag]) => `\t[${singleQuotedLiteral(path)}, ${singleQuotedLiteral(segment)}, ${singleQuotedLiteral(flag)}]`).join(',\n'),
 		'] as const);',
 		''
 	].join('\n');

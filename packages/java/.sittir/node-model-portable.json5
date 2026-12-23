@@ -83,13 +83,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "path",
           "route": "slot",
-          "slot": "name",
+          "slot": "path",
           "path": [
             {
               "owner": "annotation",
-              "slot": "name"
+              "slot": "path"
             }
           ]
         },
@@ -264,10 +264,10 @@
       }
     },
     "array_type": {
-      "vocab": "type.array",
+      "vocab": "type.expression.collection.list",
       "read": [
         {
-          "vocab": "type.array",
+          "vocab": "type.expression.collection.list",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1654,7 +1654,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -2261,6 +2261,43 @@
       "slots": []
     },
     "element_value_array_initializer": {
+      "vocab": "expression.collection.list",
+      "read": [
+        {
+          "vocab": "expression.collection.list",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "elements",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "element_values",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "element_values",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "element_value_array_initializer",
+              "slot": "element_values"
+            },
+            {
+              "owner": "element_values",
+              "slot": "item"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "element_values",
         "kinds": [
@@ -2269,6 +2306,42 @@
         "terminals": [],
         "list": false
       }
+    },
+    "element_value_pair": {
+      "vocab": "argument.named",
+      "read": [
+        {
+          "vocab": "argument.named",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "parameter",
+          "route": "slot",
+          "slot": "parameter",
+          "path": [
+            {
+              "owner": "element_value_pair",
+              "slot": "parameter"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "route": "slot",
+          "slot": "value",
+          "path": [
+            {
+              "owner": "element_value_pair",
+              "slot": "value"
+            }
+          ]
+        }
+      ]
     },
     "element_values": {
       "container": {
@@ -2914,7 +2987,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         },
         {
           "name": "readonly",
@@ -2938,7 +3011,7 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -3109,10 +3182,10 @@
       }
     },
     "generic_type": {
-      "vocab": "type.generic",
+      "vocab": "type.expression.instantiation",
       "read": [
         {
-          "vocab": "type.generic",
+          "vocab": "type.expression.instantiation",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -3121,7 +3194,7 @@
       ],
       "slots": [
         {
-          "name": "content",
+          "name": "type",
           "route": "slot",
           "slot": "content",
           "path": [
@@ -3287,7 +3360,7 @@
               "slot": "static"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -3658,13 +3731,13 @@
       ],
       "slots": [
         {
-          "name": "name",
+          "name": "path",
           "route": "slot",
-          "slot": "name",
+          "slot": "path",
           "path": [
             {
               "owner": "marker_annotation",
-              "slot": "name"
+              "slot": "path"
             }
           ]
         }
@@ -3698,6 +3771,374 @@
                   "slots": {
                     "304": 8
                   }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "259": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.method.static",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  259
+                ],
+                "slots": {
+                  "304": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "304": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "static",
+                "slots": {
+                  "259": 0
                 }
               }
             }
@@ -3970,7 +4411,7 @@
           ]
         },
         {
-          "name": "static",
+          "name": "final",
           "route": "presence",
           "via": [
             {
@@ -3980,7 +4421,7 @@
               "anchor": null
             }
           ],
-          "token": "static",
+          "token": "final",
           "path": [
             {
               "owner": "method_declaration",
@@ -3991,7 +4432,55 @@
               "slot": "elements"
             }
           ],
-          "flag": true
+          "modifier": true
+        },
+        {
+          "name": "synchronized",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "synchronized",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "modifiers"
+            },
+            {
+              "owner": "modifiers",
+              "slot": "elements"
+            }
+          ],
+          "modifier": true
+        },
+        {
+          "name": "strictfp",
+          "route": "presence",
+          "via": [
+            {
+              "field": null,
+              "kind": "modifiers",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": "strictfp",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "modifiers"
+            },
+            {
+              "owner": "modifiers",
+              "slot": "elements"
+            }
+          ],
+          "modifier": true
         }
       ]
     },
@@ -4029,7 +4518,7 @@
       ],
       "slots": [
         {
-          "name": "function",
+          "name": "callee",
           "route": "slot",
           "slot": "content",
           "path": [
@@ -4148,13 +4637,13 @@
           ]
         },
         {
-          "name": "name",
+          "name": "method",
           "route": "slot",
-          "slot": "name",
+          "slot": "method",
           "path": [
             {
               "owner": "method_reference",
-              "slot": "name"
+              "slot": "method"
             }
           ]
         }
@@ -4275,7 +4764,7 @@
               "slot": "reflective"
             }
           ],
-          "flag": true
+          "modifier": true
         }
       ]
     },
@@ -4725,10 +5214,10 @@
       }
     },
     "record_pattern_component": {
-      "vocab": "pattern.struct.field",
+      "vocab": "pattern.element.struct.field",
       "read": [
         {
-          "vocab": "pattern.struct.field",
+          "vocab": "pattern.element.struct.field",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6140,33 +6629,33 @@
     "levels": [
       {
         "depth": 1,
-        "paths": 12,
+        "paths": 13,
         "kinds": 6,
         "refinements": 0
       },
       {
         "depth": 2,
         "paths": 56,
-        "kinds": 53,
+        "kinds": 52,
         "refinements": 6
       },
       {
         "depth": 3,
-        "paths": 53,
-        "kinds": 63,
+        "paths": 55,
+        "kinds": 64,
         "refinements": 26
       },
       {
         "depth": 4,
-        "paths": 53,
-        "kinds": 17,
-        "refinements": 21
+        "paths": 56,
+        "kinds": 19,
+        "refinements": 22
       },
       {
         "depth": 5,
-        "paths": 1,
+        "paths": 4,
         "kinds": 1,
-        "refinements": 1
+        "refinements": 4
       }
     ]
   }

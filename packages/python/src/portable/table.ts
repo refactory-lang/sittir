@@ -24,11 +24,14 @@ export const build: PortableBuildTable = {
 		caseAsPattern: 'config',
 		caseClause: 'config',
 		caseListPattern: 'forwarded',
+		caseParenthesizedPattern: 'forwarded',
 		casePattern: 'direct',
 		caseTuplePattern: 'forwarded',
+		caseTuplePatternElements: 'elements',
 		chevron: 'direct',
 		classDefinition: 'config',
 		classPattern: 'config',
+		classPatternArguments: 'elements',
 		collectionElements: 'elements',
 		comment: 'direct',
 		comparisonOperator: 'config',
@@ -115,7 +118,7 @@ export const build: PortableBuildTable = {
 		listPattern: 'forwarded',
 		listPatternCasePatterns: 'elements',
 		listSplat: 'direct',
-		mapRestPattern: 'direct',
+		mapSpreadPattern: 'direct',
 		matchBlock: 'spread',
 		matchStatement: 'config',
 		memberType: 'config',
@@ -123,6 +126,7 @@ export const build: PortableBuildTable = {
 		module: 'spread',
 		namedExpression: 'config',
 		names: 'elements',
+		namespaceImportDeclaration: 'config',
 		nonlocalStatement: 'spread',
 		notOperator: 'direct',
 		pair: 'config',
@@ -130,6 +134,7 @@ export const build: PortableBuildTable = {
 		parametersElements: 'elements',
 		parenthesizedExpression: 'direct',
 		parenthesizedListSplat: 'direct',
+		parenthesizedPattern: 'direct',
 		patterns: 'elements',
 		printArguments: 'elements',
 		printChevronArguments: 'elements',
@@ -138,7 +143,6 @@ export const build: PortableBuildTable = {
 		printStatementPlain: 'forwarded',
 		raiseStatement: 'config',
 		relativeImport: 'config',
-		restPattern: 'direct',
 		returnStatement: 'direct',
 		set: 'forwarded',
 		setComprehension: 'config',
@@ -148,10 +152,10 @@ export const build: PortableBuildTable = {
 		simpleStatementsElements: 'elements',
 		slice: 'config',
 		splatType: 'direct',
+		spreadPattern: 'direct',
 		string: 'config',
 		stringContent: 'spread',
 		stringFragment: 'text',
-		subjects: 'elements',
 		subscript: 'config',
 		subscripts: 'elements',
 		suiteBlock: 'forwarded',
@@ -176,8 +180,8 @@ export const build: PortableBuildTable = {
 		typedParameter: 'config',
 		types: 'elements',
 		unaryOperator: 'config',
-		unionPattern: 'config',
-		unionType: 'config',
+		unionPattern: 'spread',
+		unionType: 'spread',
 		whileStatement: 'config',
 		withClauseBare: 'elements',
 		withClauseParen: 'forwarded',
@@ -203,6 +207,11 @@ export const build: PortableBuildTable = {
 		string: ['quote']
 	},
 	branches: {
+		execStatement: {
+			keys: ['globals', 'locals'],
+			needed: ['globals'],
+			options: []
+		},
 		floatLeadingPoint: {
 			keys: ['exponentSign', 'exponent'],
 			needed: ['exponent'],
@@ -219,25 +228,25 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 237,
+					kind: 236,
 					builder: 'keywordArgument',
 					slots: [
 						{
-							name: 'name',
+							name: 'parameter',
 							steps: [
 								{
-									key: 'name'
+									key: 'parameter'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [237, 'name'],
+									at: [236, 'parameter'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 53,
+									wordSite: 55,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -256,15 +265,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [237, 'value'],
+									at: [236, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 54,
+									wordSite: 56,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -281,11 +290,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'value']
+							required: ['parameter', 'value']
 						}
 					],
 					valueless: true
@@ -311,7 +320,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [161, 'pattern'],
-									kinds: [281]
+									kinds: [280]
 								},
 								{
 									at: [188, 'content'],
@@ -327,10 +336,10 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
@@ -369,15 +378,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [250, 'condition'],
+									at: [249, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 45,
+									wordSite: 46,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -398,7 +407,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -420,7 +429,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -441,7 +450,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -460,9 +469,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -502,7 +511,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -513,9 +522,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -561,7 +570,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -570,15 +579,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -595,7 +604,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -610,9 +619,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -643,7 +652,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -687,7 +696,7 @@ export const build: PortableBuildTable = {
 											seats: 'config'
 										}
 									},
-									kinds: [297]
+									kinds: [296]
 								},
 								{
 									key: 'value'
@@ -696,15 +705,15 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [297, 'value'],
+									at: [296, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 42,
+									wordSite: 43,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -745,7 +754,7 @@ export const build: PortableBuildTable = {
 											seats: 'config'
 										}
 									},
-									kinds: [297]
+									kinds: [296]
 								},
 								{
 									key: 'alias',
@@ -756,15 +765,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [297, 'alias'],
+									at: [296, 'alias'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 43,
+									wordSite: 44,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -801,19 +810,19 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [299, 'content'],
-									kinds: [297]
+									at: [298, 'content'],
+									kinds: [296]
 								},
 								{
-									at: [298, 'values'],
+									at: [297, 'values'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 44,
+									wordSite: 45,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -831,13 +840,13 @@ export const build: PortableBuildTable = {
 													seats: 'spread'
 												}
 											},
-											kind: 298
+											kind: 297
 										}
 									],
 									many: true
 								}
 							],
-							reads: [298],
+							reads: [297],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -852,7 +861,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -874,7 +883,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -895,7 +904,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -914,9 +923,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -956,7 +965,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -967,9 +976,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -1015,7 +1024,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -1024,15 +1033,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -1049,7 +1058,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -1064,9 +1073,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1101,7 +1110,7 @@ export const build: PortableBuildTable = {
 						[2, 3]
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						group: {
 							presets: [
 								{
@@ -1121,13 +1130,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['group']
+			modifiers: ['group']
 		},
 		'clause.comprehension.for': {
 			root: true,
 			arms: [
 				{
-					kind: 249,
+					kind: 248,
 					builder: 'forInClause',
 					slots: [
 						{
@@ -1141,11 +1150,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [249, 'target'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [248, 'target'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 49,
+									wordSite: 50,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1161,19 +1170,19 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [249, 'iterables'],
+									at: [248, 'iterables'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 50,
+									wordSite: 51,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1191,7 +1200,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -1230,13 +1239,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['trailingComma', 'async']
+			modifiers: ['trailingComma', 'async']
 		},
 		'clause.comprehension.if': {
 			root: true,
 			arms: [
 				{
-					kind: 250,
+					kind: 249,
 					builder: 'ifClause',
 					slots: [
 						{
@@ -1250,15 +1259,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [250, 'condition'],
+									at: [249, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 45,
+									wordSite: 46,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -1275,70 +1284,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['condition']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'clause.import.alias': {
-			root: true,
-			arms: [
-				{
-					kind: 142,
-					builder: 'aliasedImport',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [142, 'name'],
-									kinds: [187]
-								}
-							]
-						},
-						{
-							name: 'rename',
-							steps: [
-								{
-									key: 'rename'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [142, 'rename'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 51,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'rename']
 						}
 					],
 					valueless: true
@@ -1353,10 +1303,10 @@ export const build: PortableBuildTable = {
 					builder: 'relativeImport',
 					slots: [
 						{
-							name: 'name',
+							name: 'module',
 							steps: [
 								{
-									key: 'name',
+									key: 'module',
 									optional: true
 								}
 							],
@@ -1364,7 +1314,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [138, 'name'],
+									at: [138, 'module'],
 									kinds: [187]
 								}
 							]
@@ -1392,7 +1342,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1410,7 +1360,7 @@ export const build: PortableBuildTable = {
 					kind: 143,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -1424,7 +1374,7 @@ export const build: PortableBuildTable = {
 					builder: 'comment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -1458,7 +1408,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 303,
+					kind: 302,
 					builder: 'assignmentEq',
 					slots: [
 						{
@@ -1472,8 +1422,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [303, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [302, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 16,
@@ -1495,11 +1445,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [303, 'value'],
+									at: [302, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 221, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244,
-										245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 220, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1529,7 +1479,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['type'],
@@ -1539,7 +1489,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				},
 				{
-					kind: 304,
+					kind: 303,
 					builder: 'assignmentType',
 					slots: [
 						{
@@ -1553,8 +1503,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [304, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [303, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 20,
@@ -1577,15 +1527,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [304, 'type'],
+									at: [303, 'type'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1621,7 +1571,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['value'],
@@ -1631,7 +1581,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				},
 				{
-					kind: 305,
+					kind: 304,
 					builder: 'assignmentTyped',
 					slots: [
 						{
@@ -1645,8 +1595,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [305, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [304, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 18,
@@ -1669,15 +1619,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [305, 'type'],
+									at: [304, 'type'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1713,11 +1663,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [305, 'value'],
+									at: [304, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1747,7 +1697,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -1761,6 +1711,481 @@ export const build: PortableBuildTable = {
 		'declaration.function': {
 			root: true,
 			arms: [
+				{
+					kind: 327,
+					builder: 'constructorDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [327, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [327, 'parameters'],
+									kinds: []
+								},
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'parameters',
+											key: 'elements',
+											optional: true
+										},
+										{
+											builder: 'parametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [327, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							spelled: 'name',
+							value: '__init__'
+						},
+						{
+							absent: [],
+							required: ['parameters']
+						}
+					],
+					holders: [
+						[329, 'statements'],
+						[331, 'definition']
+					],
+					valueless: true
+				},
 				{
 					kind: 170,
 					builder: 'functionDefinition',
@@ -1804,8 +2229,8 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -1836,14 +2261,14 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 3,
 									tokens: {
-										'*': 264,
-										'/': 263
+										'*': 263,
+										'/': 262
 									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
@@ -1881,11 +2306,11 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1916,7 +2341,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -1938,7 +2363,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -1959,7 +2384,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -1978,9 +2403,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2020,7 +2445,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -2031,9 +2456,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -2078,7 +2503,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -2115,9 +2540,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2128,7 +2553,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							reads: [253],
+							reads: [252],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -2145,7 +2570,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -2154,15 +2579,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -2179,7 +2604,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -2194,9 +2619,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2227,7 +2652,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -2250,422 +2675,9 @@ export const build: PortableBuildTable = {
 						}
 					],
 					valueless: true
-				}
-			],
-			flags: ['async']
-		},
-		'declaration.member.constructor': {
-			root: true,
-			arms: [
+				},
 				{
-					kind: 317,
-					builder: 'constructorDeclaration',
-					slots: [
-						{
-							name: 'typeParameters',
-							steps: [
-								{
-									key: 'typeParameters',
-									stored: '_type_parameters',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [317, 'typeParameters'],
-									kinds: []
-								},
-								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
-									within: [
-										{
-											builder: 'typeParams',
-											key: 'items'
-										},
-										{
-											builder: 'typeParamsItems',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters',
-									stored: '_parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [317, 'parameters'],
-									kinds: []
-								},
-								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									tokens: {
-										'*': 264,
-										'/': 263
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'parameters',
-											key: 'elements',
-											optional: true
-										},
-										{
-											builder: 'parametersElements',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'returnType',
-							steps: [
-								{
-									key: 'returnType',
-									stored: '_return_type',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [317, 'returnType'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [310],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block'
-								},
-								{
-									key: 'statements',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 1,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															wordSite: 0,
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [309, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 1,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {
-						async: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'async',
-											optional: true
-										}
-									],
-									kind: 73,
-									presence: true
-								}
-							]
-						}
-					},
-					when: [
-						{
-							absent: [],
-							required: ['parameters']
-						}
-					],
-					valueless: true
-				}
-			],
-			flags: ['async']
-		},
-		'declaration.member.method': {
-			root: true,
-			arms: [
-				{
-					kind: 359,
+					kind: 373,
 					builder: 'methodDeclaration',
 					slots: [
 						{
@@ -2679,7 +2691,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'name'],
+									at: [373, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -2703,12 +2715,12 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [359, 'typeParameters'],
+									at: [373, 'typeParameters'],
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -2735,18 +2747,18 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [359, 'parameters'],
+									at: [373, 'parameters'],
 									kinds: []
 								},
 								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 3,
 									tokens: {
-										'*': 264,
-										'/': 263
+										'*': 263,
+										'/': 262
 									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
@@ -2780,15 +2792,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'returnType'],
+									at: [373, 'returnType'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2819,7 +2831,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -2841,7 +2853,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -2862,7 +2874,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -2881,9 +2893,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2923,7 +2935,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -2934,9 +2946,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -2981,7 +2993,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -3018,9 +3030,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -3031,7 +3043,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							reads: [253],
+							reads: [252],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -3048,7 +3060,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -3057,15 +3069,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -3082,7 +3094,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -3097,9 +3109,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -3130,7 +3142,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -3144,73 +3156,46 @@ export const build: PortableBuildTable = {
 									presence: true
 								}
 							]
-						},
-						privateName: {
-							presets: [],
-							template: {
-								slot: 'name',
-								pattern: '__${string}',
-								holes: ['name'],
-								match: '^__(?<name>.*[^_]_?)$'
-							}
 						}
 					},
-					facts: [
-						{
-							name: 'static',
-							flag: 'static',
-							slot: 'decorators',
-							spellings: [
-								{
-									item: {
-										$path: 'identifier',
-										$value: 'staticmethod'
-									},
-									text: ['staticmethod']
-								}
-							]
-						},
-						{
-							name: 'override',
-							flag: 'override',
-							slot: 'decorators',
-							spellings: [
-								{
-									item: {
-										$path: 'identifier',
-										$value: 'override'
-									},
-									text: ['override']
-								},
-								{
-									item: {
-										$path: 'expression.member',
-										object: 'typing',
-										property: 'override'
-									},
-									text: ['typing.override']
-								}
-							]
-						}
-					],
 					when: [
 						{
 							absent: [],
 							required: ['name', 'parameters']
 						}
 					],
+					holders: [
+						[329, 'statements'],
+						[331, 'definition']
+					],
 					valueless: true
 				}
 			],
-			flags: ['default', 'static', 'async', 'privateName', 'override']
+			modifiers: ['async']
 		},
-		'declaration.member.method.special': {
+		'declaration.import.namespace': {
 			root: true,
 			arms: [
 				{
-					kind: 359,
-					builder: 'methodDeclaration',
+					kind: 311,
+					builder: 'namespaceImportDeclaration',
 					slots: [
+						{
+							name: 'module',
+							steps: [
+								{
+									key: 'module'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [311, 'module'],
+									kinds: [187]
+								}
+							]
+						},
 						{
 							name: 'name',
 							steps: [
@@ -3222,533 +3207,95 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'name'],
+									at: [311, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 7,
+									wordSite: 53,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									}
 								}
 							]
-						},
-						{
-							name: 'typeParameters',
-							steps: [
-								{
-									key: 'typeParameters',
-									stored: '_type_parameters',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [359, 'typeParameters'],
-									kinds: []
-								},
-								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
-									within: [
-										{
-											builder: 'typeParams',
-											key: 'items'
-										},
-										{
-											builder: 'typeParamsItems',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters',
-									stored: '_parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [359, 'parameters'],
-									kinds: []
-								},
-								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									tokens: {
-										'*': 264,
-										'/': 263
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'parameters',
-											key: 'elements',
-											optional: true
-										},
-										{
-											builder: 'parametersElements',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'returnType',
-							steps: [
-								{
-									key: 'returnType',
-									stored: '_return_type',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [359, 'returnType'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [310],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block'
-								},
-								{
-									key: 'statements',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [185, 'statements'],
-									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
-									many: true
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 1,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatements',
-											key: 'statements'
-										},
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [183, 'definition'],
-									kinds: [170, 179],
-									within: [
-										{
-											builder: 'decoratedDefinition',
-											key: 'definition',
-											slots: [
-												{
-													name: 'decorators',
-													steps: [
-														{
-															key: 'decorators'
-														}
-													],
-													multiple: true,
-													nonEmpty: true,
-													list: true,
-													seats: [
-														{
-															at: [183, 'decorators'],
-															kinds: [],
-															many: true
-														},
-														{
-															at: [184, 'expression'],
-															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-															],
-															leaf: 'identifier',
-															texts: [1],
-															wordSite: 0,
-															pattern: {
-																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-																flags: 'u'
-															},
-															within: [
-																{
-																	builder: 'decorator',
-																	key: 'expression'
-																}
-															]
-														}
-													],
-													takers: {
-														integer: 'literal.number.integer',
-														float: 'literal.number.float',
-														bigint: 'literal.number.integer.big',
-														true: 'literal.boolean.true',
-														false: 'literal.boolean.false'
-													}
-												}
-											]
-										}
-									]
-								}
-							],
-							anchored: 'doc',
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'doc',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteBlock',
-									kinds: [310],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'block',
-									stored: '_block',
-									builder: 'block'
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatements',
-									optional: true,
-									many: true,
-									kinds: [135],
-									anchor: 'first'
-								},
-								{
-									key: 'statements',
-									builder: 'simpleStatementsElements'
-								},
-								{
-									key: 'items',
-									builder: 'expressionStatement',
-									many: true,
-									kinds: [147],
-									anchor: 'first'
-								},
-								{
-									key: 'content'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 1,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							reads: [253],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					readOnly: [
-						{
-							name: 'statements',
-							steps: [
-								{
-									key: 'body',
-									builder: 'suiteInline',
-									kinds: [309],
-									empty: 'suiteEmpty'
-								},
-								{
-									key: 'statements',
-									stored: '_statements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [309, 'statements'],
-									kinds: []
-								},
-								{
-									at: [265, 'items'],
-									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
-									tokens: {
-										break: 154,
-										continue: 155,
-										pass: 153
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [144, 'content'],
-									kinds: [287, 288],
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'printStatement',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [147, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 1,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'simpleStatementsElements',
-											key: 'items'
-										},
-										{
-											builder: 'expressionStatement',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
 						}
 					],
 					presets: [],
-					flags: {
-						async: {
-							presets: [
-								{
-									steps: [
-										{
-											key: 'async',
-											optional: true
-										}
-									],
-									kind: 73,
-									presence: true
-								}
-							]
-						}
-					},
-					template: {
-						slot: 'name',
-						pattern: '__${string}__',
-						holes: ['stem'],
-						match: '^__(?<stem>.*)__$'
-					},
-					facts: [
-						{
-							name: 'static',
-							flag: 'static',
-							slot: 'decorators',
-							spellings: [
-								{
-									item: {
-										$path: 'identifier',
-										$value: 'staticmethod'
-									},
-									text: ['staticmethod']
-								}
-							]
-						},
-						{
-							name: 'override',
-							flag: 'override',
-							slot: 'decorators',
-							spellings: [
-								{
-									item: {
-										$path: 'identifier',
-										$value: 'override'
-									},
-									text: ['override']
-								},
-								{
-									item: {
-										$path: 'expression.member',
-										object: 'typing',
-										property: 'override'
-									},
-									text: ['typing.override']
-								}
-							]
-						}
-					],
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'parameters']
+							required: ['module', 'name']
 						}
 					],
 					valueless: true
 				}
-			],
-			flags: ['default', 'static', 'async', 'privateName', 'override']
+			]
 		},
-		'declaration.member.property.getter': {
+		'declaration.import.specifier': {
 			root: true,
 			arms: [
 				{
-					kind: 359,
+					kind: 142,
+					builder: 'aliasedImport',
+					slots: [
+						{
+							name: 'export',
+							steps: [
+								{
+									key: 'export'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [142, 'export'],
+									kinds: [187]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [142, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 52,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['export', 'name']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'declaration.member.accessor.getter': {
+			root: true,
+			arms: [
+				{
+					kind: 373,
 					builder: 'methodDeclaration',
 					slots: [
 						{
@@ -3762,7 +3309,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'name'],
+									at: [373, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -3787,12 +3334,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [359, 'typeParameters'],
+									at: [373, 'typeParameters'],
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -3820,15 +3367,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'returnType'],
+									at: [373, 'returnType'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -3859,7 +3406,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -3881,7 +3428,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -3902,7 +3449,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -3921,9 +3468,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -3963,7 +3510,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -3974,9 +3521,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -4021,7 +3568,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -4058,9 +3605,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4071,7 +3618,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							reads: [253],
+							reads: [252],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -4088,7 +3635,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -4097,15 +3644,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -4122,7 +3669,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -4137,9 +3684,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4191,7 +3738,7 @@ export const build: PortableBuildTable = {
 							builder: 'identifier'
 						}
 					],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -4223,7 +3770,7 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -4253,13 +3800,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['override']
+			modifiers: ['override']
 		},
-		'declaration.member.property.setter': {
+		'declaration.member.accessor.setter': {
 			root: true,
 			arms: [
 				{
-					kind: 359,
+					kind: 373,
 					builder: 'methodDeclaration',
 					slots: [
 						{
@@ -4273,7 +3820,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'name'],
+									at: [373, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -4298,12 +3845,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [359, 'typeParameters'],
+									at: [373, 'typeParameters'],
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -4311,50 +3858,6 @@ export const build: PortableBuildTable = {
 										},
 										{
 											builder: 'typeParamsItems',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters',
-									stored: '_parameters'
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [359, 'parameters'],
-									kinds: []
-								},
-								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									tokens: {
-										'*': 264,
-										'/': 263
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'parameters',
-											key: 'elements',
-											optional: true
-										},
-										{
-											builder: 'parametersElements',
 											key: 'items'
 										}
 									],
@@ -4375,15 +3878,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [359, 'returnType'],
+									at: [373, 'returnType'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4414,7 +3917,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -4436,7 +3939,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -4457,7 +3960,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -4476,9 +3979,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4518,7 +4021,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -4529,9 +4032,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -4576,7 +4079,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -4613,9 +4116,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4626,7 +4129,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							reads: [253],
+							reads: [252],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -4634,6 +4137,44 @@ export const build: PortableBuildTable = {
 								true: 'literal.boolean.true',
 								false: 'literal.boolean.false'
 							}
+						},
+						{
+							name: 'parameter',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements'
+								},
+								{
+									key: 'items',
+									anchor: 'rest'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
 						}
 					],
 					readOnly: [
@@ -4643,7 +4184,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -4652,15 +4193,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -4677,7 +4218,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -4692,9 +4233,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4724,8 +4265,29 @@ export const build: PortableBuildTable = {
 							}
 						}
 					],
-					presets: [],
-					flags: {
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							text: 'self',
+							builder: 'identifier'
+						}
+					],
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -4760,7 +4322,1588 @@ export const build: PortableBuildTable = {
 						},
 						{
 							name: 'override',
-							flag: 'override',
+							modifier: 'override',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'override'
+									},
+									text: ['override']
+								},
+								{
+									item: {
+										$path: 'expression.member',
+										object: 'typing',
+										property: 'override'
+									},
+									text: ['typing.override']
+								}
+							]
+						}
+					],
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameter']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['override']
+		},
+		'declaration.member.constructor': {
+			root: true,
+			arms: [
+				{
+					kind: 327,
+					builder: 'constructorDeclaration',
+					slots: [
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [327, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [327, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements'
+								},
+								{
+									key: 'items',
+									anchor: 'rest'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							text: 'self',
+							builder: 'identifier'
+						}
+					],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					when: [
+						{
+							absent: [],
+							required: ['parameters']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['async']
+		},
+		'declaration.member.method': {
+			root: true,
+			arms: [
+				{
+					kind: 373,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 7,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [373, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items',
+									anchor: 'rest'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							text: 'self',
+							builder: 'identifier'
+						}
+					],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						},
+						privateName: {
+							presets: [],
+							template: {
+								slot: 'name',
+								pattern: '__${string}',
+								holes: ['name'],
+								match: '^__(?<name>.*[^_]_?)$'
+							}
+						}
+					},
+					facts: [
+						{
+							name: 'override',
+							modifier: 'override',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'override'
+									},
+									text: ['override']
+								},
+								{
+									item: {
+										$path: 'expression.member',
+										object: 'typing',
+										property: 'override'
+									},
+									text: ['typing.override']
+								}
+							]
+						}
+					],
+					when: [
+						{
+							absent: [],
+							required: ['name']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'async', 'privateName', 'override']
+		},
+		'declaration.member.method.class': {
+			root: true,
+			arms: [
+				{
+					kind: 373,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 7,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [373, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements'
+								},
+								{
+									key: 'items',
+									anchor: 'rest'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							text: 'cls',
+							builder: 'identifier'
+						}
+					],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					facts: [
+						{
+							name: 'class',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'classmethod'
+									},
+									text: ['classmethod']
+								}
+							]
+						},
+						{
+							name: 'override',
+							modifier: 'override',
 							slot: 'decorators',
 							spellings: [
 								{
@@ -4790,14 +5933,14 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['override']
+			modifiers: ['default', 'async', 'privateName', 'override']
 		},
-		'declaration.parameter.defaulted': {
+		'declaration.member.method.special': {
 			root: true,
 			arms: [
 				{
-					kind: 204,
-					builder: 'defaultParameter',
+					kind: 373,
+					builder: 'methodDeclaration',
 					slots: [
 						{
 							name: 'name',
@@ -4810,11 +5953,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [204, 'name'],
-									kinds: [1, 202],
+									at: [373, 'name'],
+									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 9,
+									wordSite: 7,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -4823,29 +5966,432 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'default',
+							name: 'typeParameters',
 							steps: [
 								{
-									key: 'default'
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [373, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [373, 'parameters'],
+									kinds: []
+								},
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'parameters',
+											key: 'elements',
+											optional: true
+										},
+										{
+											builder: 'parametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [204, 'default'],
+									at: [373, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 10,
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
 								}
 							],
 							takers: {
@@ -4858,22 +6404,1128 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					facts: [
+						{
+							name: 'override',
+							modifier: 'override',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'override'
+									},
+									text: ['override']
+								},
+								{
+									item: {
+										$path: 'expression.member',
+										object: 'typing',
+										property: 'override'
+									},
+									text: ['typing.override']
+								}
+							]
+						}
+					],
+					when: [
+						{
+							slot: 'name',
+							texts: ['__class_getitem__', '__init_subclass__', '__new__']
+						},
+						{
+							absent: [],
+							required: ['name', 'parameters']
+						}
+					],
+					valueless: true
+				},
+				{
+					kind: 373,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 7,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [373, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements'
+								},
+								{
+									key: 'items',
+									anchor: 'rest'
+								}
+							],
+							multiple: true,
+							list: true,
+							seats: [
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters',
+									builder: 'parameters'
+								},
+								{
+									key: 'elements',
+									stored: '_elements',
+									builder: 'parametersElements',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							text: 'self',
+							builder: 'identifier'
+						}
+					],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					facts: [
+						{
+							name: 'override',
+							modifier: 'override',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'override'
+									},
+									text: ['override']
+								},
+								{
+									item: {
+										$path: 'expression.member',
+										object: 'typing',
+										property: 'override'
+									},
+									text: ['typing.override']
+								}
+							]
+						}
+					],
 					when: [
 						{
 							absent: [],
-							required: ['default', 'name']
+							required: ['name', 'parameters']
 						}
 					],
 					valueless: true
 				}
-			]
+			],
+			modifiers: ['default', 'async', 'privateName', 'override']
 		},
-		'declaration.parameter.typed': {
+		'declaration.member.method.static': {
 			root: true,
 			arms: [
 				{
-					kind: 230,
+					kind: 373,
+					builder: 'methodDeclaration',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 7,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'typeParameters',
+							steps: [
+								{
+									key: 'typeParameters',
+									stored: '_type_parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [373, 'typeParameters'],
+									kinds: []
+								},
+								{
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
+									within: [
+										{
+											builder: 'typeParams',
+											key: 'items'
+										},
+										{
+											builder: 'typeParamsItems',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									stored: '_parameters'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [373, 'parameters'],
+									kinds: []
+								},
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'parameters',
+											key: 'elements',
+											optional: true
+										},
+										{
+											builder: 'parametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'returnType',
+							steps: [
+								{
+									key: 'returnType',
+									stored: '_return_type',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [373, 'returnType'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [185, 'statements'],
+									kinds: [134, 156, 159, 162, 163, 164, 167, 170, 179],
+									many: true
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatements',
+											key: 'statements'
+										},
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [183, 'definition'],
+									kinds: [170, 179],
+									within: [
+										{
+											builder: 'decoratedDefinition',
+											key: 'definition',
+											slots: [
+												{
+													name: 'decorators',
+													steps: [
+														{
+															key: 'decorators'
+														}
+													],
+													multiple: true,
+													minimum: 1,
+													list: true,
+													seats: [
+														{
+															at: [183, 'decorators'],
+															kinds: [],
+															many: true
+														},
+														{
+															at: [184, 'expression'],
+															kinds: [
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+															],
+															leaf: 'identifier',
+															texts: [1],
+															wordSite: 0,
+															pattern: {
+																source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+																flags: 'u'
+															},
+															within: [
+																{
+																	builder: 'decorator',
+																	key: 'expression'
+																}
+															]
+														}
+													],
+													takers: {
+														integer: 'literal.number.integer',
+														float: 'literal.number.float',
+														bigint: 'literal.number.integer.big',
+														true: 'literal.boolean.true',
+														false: 'literal.boolean.false'
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							anchored: 'doc',
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'doc',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteBlock',
+									kinds: [309],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'block',
+									stored: '_block',
+									builder: 'block'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatements',
+									optional: true,
+									many: true,
+									kinds: [135],
+									anchor: 'first'
+								},
+								{
+									key: 'statements',
+									builder: 'simpleStatementsElements'
+								},
+								{
+									key: 'items',
+									builder: 'expressionStatement',
+									many: true,
+									kinds: [147],
+									anchor: 'first'
+								},
+								{
+									key: 'content'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							reads: [252],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					readOnly: [
+						{
+							name: 'statements',
+							steps: [
+								{
+									key: 'body',
+									builder: 'suiteInline',
+									kinds: [308],
+									empty: 'suiteEmpty'
+								},
+								{
+									key: 'statements',
+									stored: '_statements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [308, 'statements'],
+									kinds: []
+								},
+								{
+									at: [264, 'items'],
+									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
+									tokens: {
+										break: 154,
+										continue: 155,
+										pass: 153
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										}
+									],
+									many: true
+								},
+								{
+									at: [144, 'content'],
+									kinds: [285, 286],
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'printStatement',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [147, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 1,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'simpleStatementsElements',
+											key: 'items'
+										},
+										{
+											builder: 'expressionStatement',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {
+						async: {
+							presets: [
+								{
+									steps: [
+										{
+											key: 'async',
+											optional: true
+										}
+									],
+									kind: 73,
+									presence: true
+								}
+							]
+						}
+					},
+					facts: [
+						{
+							name: 'static',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'staticmethod'
+									},
+									text: ['staticmethod']
+								}
+							]
+						},
+						{
+							name: 'override',
+							modifier: 'override',
+							slot: 'decorators',
+							spellings: [
+								{
+									item: {
+										$path: 'identifier',
+										$value: 'override'
+									},
+									text: ['override']
+								},
+								{
+									item: {
+										$path: 'expression.member',
+										object: 'typing',
+										property: 'override'
+									},
+									text: ['typing.override']
+								}
+							]
+						}
+					],
+					when: [
+						{
+							absent: [],
+							required: ['name', 'parameters']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['default', 'async', 'privateName', 'override']
+		},
+		'declaration.parameter': {
+			root: true,
+			arms: [
+				{
+					kind: 229,
 					builder: 'typedParameter',
 					slots: [
 						{
@@ -4887,8 +7539,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [230, 'name'],
-									kinds: [1, 206, 207],
+									at: [229, 'name'],
+									kinds: [1, 205, 206],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 8,
@@ -4911,15 +7563,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [230, 'type'],
+									at: [229, 'type'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4946,22 +7598,89 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
-							absent: [],
+							absent: ['default'],
 							required: ['name', 'type']
 						}
 					],
 					valueless: true
-				}
-			]
-		},
-		'declaration.parameter.typed_default': {
-			root: true,
-			arms: [
+				},
 				{
-					kind: 205,
+					kind: 203,
+					builder: 'defaultParameter',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [203, 'name'],
+									kinds: [1, 201],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 9,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'default',
+							steps: [
+								{
+									key: 'default'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [203, 'default'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 10,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: ['type'],
+							required: ['default', 'name']
+						}
+					],
+					valueless: true
+				},
+				{
+					kind: 204,
 					builder: 'typedDefaultParameter',
 					slots: [
 						{
@@ -4975,7 +7694,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [205, 'name'],
+									at: [204, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -4999,15 +7718,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [205, 'type'],
+									at: [204, 'type'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5043,11 +7762,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [205, 'default'],
+									at: [204, 'default'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5068,7 +7787,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5125,8 +7844,8 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -5157,11 +7876,11 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [269, 'items'],
+									at: [267, 'items'],
 									kinds: [
 										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181,
-										206, 208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244,
-										245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5198,7 +7917,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlockClassDeclaration',
-									kinds: [320],
+									kinds: [330],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -5215,12 +7934,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [319, 'statements'],
-									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 359],
+									at: [329, 'statements'],
+									kinds: [156, 159, 162, 163, 164, 167, 179, 327, 373],
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -5241,7 +7960,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -5260,9 +7979,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5287,8 +8006,8 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [321, 'definition'],
-									kinds: [179, 317, 359],
+									at: [331, 'definition'],
+									kinds: [179, 327, 373],
 									within: [
 										{
 											builder: 'decoratedDefinitionClassDeclaration',
@@ -5302,20 +8021,20 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
-															at: [321, 'decorators'],
+															at: [331, 'decorators'],
 															kinds: [],
 															many: true
 														},
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -5360,7 +8079,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlockClassDeclaration',
-									kinds: [320],
+									kinds: [330],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -5397,9 +8116,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5410,7 +8129,7 @@ export const build: PortableBuildTable = {
 									}
 								}
 							],
-							reads: [253],
+							reads: [252],
 							takers: {
 								integer: 'literal.number.integer',
 								float: 'literal.number.float',
@@ -5427,7 +8146,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -5436,15 +8155,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -5461,7 +8180,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -5476,9 +8195,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5509,7 +8228,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5567,8 +8286,8 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [279, 'items'],
-									kinds: [276, 314, 315, 316],
+									at: [278, 'items'],
+									kinds: [275, 321, 322, 323],
 									within: [
 										{
 											builder: 'typeParams',
@@ -5599,11 +8318,11 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5630,7 +8349,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5645,7 +8364,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 314,
+					kind: 321,
 					builder: 'typeParamTypeVar',
 					slots: [
 						{
@@ -5659,7 +8378,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [314, 'name'],
+									at: [321, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -5684,15 +8403,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [314, 'bounds'],
+									at: [321, 'bounds'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5719,7 +8438,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5729,13 +8448,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['const']
+			modifiers: ['const']
 		},
 		'declaration.type_parameter.parameters': {
 			root: true,
 			arms: [
 				{
-					kind: 316,
+					kind: 323,
 					builder: 'typeParamParamSpec',
 					slots: [
 						{
@@ -5749,7 +8468,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [316, 'name'],
+									at: [323, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -5763,7 +8482,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5778,7 +8497,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 315,
+					kind: 322,
 					builder: 'typeParamTypeVarTuple',
 					slots: [
 						{
@@ -5792,7 +8511,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [315, 'name'],
+									at: [322, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
@@ -5806,7 +8525,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -5821,7 +8540,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 303,
+					kind: 302,
 					builder: 'assignmentEq',
 					slots: [
 						{
@@ -5835,8 +8554,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [303, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [302, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 16,
@@ -5858,11 +8577,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [303, 'value'],
+									at: [302, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 221, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244,
-										245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 220, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5883,7 +8602,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: ['type'],
@@ -5893,7 +8612,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				},
 				{
-					kind: 304,
+					kind: 303,
 					builder: 'assignmentType',
 					slots: [
 						{
@@ -5907,11 +8626,94 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [304, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [303, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 20,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type',
+									stored: '_type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [303, 'type'],
+									kinds: []
+								},
+								{
+									at: [230, 'content'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 4,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'type',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: ['value'],
+							required: ['name', 'type']
+						}
+					],
+					valueless: true
+				},
+				{
+					kind: 304,
+					builder: 'assignmentTyped',
+					slots: [
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [304, 'name'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 18,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -5935,94 +8737,11 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: ['value'],
-							required: ['name', 'type']
-						}
-					],
-					valueless: true
-				},
-				{
-					kind: 305,
-					builder: 'assignmentTyped',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [305, 'name'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 18,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'type',
-									stored: '_type'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [305, 'type'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -6058,11 +8777,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [305, 'value'],
+									at: [304, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -6083,7 +8802,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6118,13 +8837,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6150,7 +8869,7 @@ export const build: PortableBuildTable = {
 							kind: 115
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6181,13 +8900,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6213,7 +8932,7 @@ export const build: PortableBuildTable = {
 							kind: 118
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6244,13 +8963,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6276,7 +8995,7 @@ export const build: PortableBuildTable = {
 							kind: 117
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6307,13 +9026,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6339,7 +9058,7 @@ export const build: PortableBuildTable = {
 							kind: 113
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6370,13 +9089,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6402,7 +9121,7 @@ export const build: PortableBuildTable = {
 							kind: 114
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6433,13 +9152,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6465,7 +9184,7 @@ export const build: PortableBuildTable = {
 							kind: 116
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6496,13 +9215,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6528,7 +9247,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6559,13 +9278,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6591,7 +9310,7 @@ export const build: PortableBuildTable = {
 							kind: 60
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6622,13 +9341,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6651,10 +9370,10 @@ export const build: PortableBuildTable = {
 									key: 'operators'
 								}
 							],
-							kind: 217
+							kind: 216
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6685,13 +9404,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6717,7 +9436,7 @@ export const build: PortableBuildTable = {
 							kind: 25
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6748,13 +9467,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6777,10 +9496,10 @@ export const build: PortableBuildTable = {
 									key: 'operators'
 								}
 							],
-							kind: 216
+							kind: 215
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6795,7 +9514,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 242,
+					kind: 241,
 					builder: 'pair',
 					slots: [
 						{
@@ -6809,15 +9528,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [242, 'key'],
+									at: [241, 'key'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 55,
+									wordSite: 57,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6843,15 +9562,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [242, 'value'],
+									at: [241, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 56,
+									wordSite: 58,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6868,7 +9587,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -6899,13 +9618,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [169, 'value'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 207, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
+										260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 46,
+									wordSite: 47,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6913,8 +9632,8 @@ export const build: PortableBuildTable = {
 								}
 							],
 							reads: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 212, 213, 214,
-								215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 262
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 211, 212, 213, 214, 217,
+								218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 261
 							],
 							takers: {
 								integer: 'literal.number.integer',
@@ -6930,7 +9649,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'value',
 									builder: 'asPattern',
-									kinds: [208]
+									kinds: [207]
 								},
 								{
 									key: 'expression'
@@ -6940,15 +9659,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [208, 'expression'],
+									at: [207, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 47,
+									wordSite: 48,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -6970,7 +9689,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'value',
 									builder: 'asPattern',
-									kinds: [208]
+									kinds: [207]
 								},
 								{
 									key: 'alias'
@@ -6980,19 +9699,19 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [208, 'alias'],
+									at: [207, 'alias'],
 									kinds: []
 								},
 								{
-									at: [357, 'content'],
+									at: [371, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 48,
+									wordSite: 49,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7016,7 +9735,7 @@ export const build: PortableBuildTable = {
 					],
 					owners: [[0], [1, 2]],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7047,13 +9766,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [173, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 57,
+									wordSite: 59,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7070,7 +9789,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7101,13 +9820,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [174, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 58,
+									wordSite: 60,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7124,7 +9843,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7160,7 +9879,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7193,7 +9912,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 70,
+									wordSite: 72,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7214,13 +9933,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [148, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 71,
+									wordSite: 73,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7237,7 +9956,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7256,7 +9975,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7270,11 +9989,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7293,15 +10012,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7327,7 +10046,7 @@ export const build: PortableBuildTable = {
 							kind: 76
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7342,7 +10061,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7356,11 +10075,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7379,15 +10098,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7413,7 +10132,7 @@ export const build: PortableBuildTable = {
 							kind: 86
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7428,7 +10147,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7442,11 +10161,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7465,15 +10184,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7499,7 +10218,7 @@ export const build: PortableBuildTable = {
 							kind: 88
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7514,7 +10233,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7528,11 +10247,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7551,15 +10270,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7585,7 +10304,7 @@ export const build: PortableBuildTable = {
 							kind: 87
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7600,7 +10319,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7614,11 +10333,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7637,15 +10356,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7671,7 +10390,7 @@ export const build: PortableBuildTable = {
 							kind: 79
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7686,7 +10405,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7700,11 +10419,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7723,15 +10442,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7757,7 +10476,7 @@ export const build: PortableBuildTable = {
 							kind: 83
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7772,7 +10491,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7786,11 +10505,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7809,15 +10528,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7843,7 +10562,7 @@ export const build: PortableBuildTable = {
 							kind: 81
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7858,7 +10577,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7872,11 +10591,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7895,15 +10614,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7929,7 +10648,7 @@ export const build: PortableBuildTable = {
 							kind: 80
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -7944,7 +10663,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -7958,11 +10677,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -7981,15 +10700,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8015,7 +10734,7 @@ export const build: PortableBuildTable = {
 							kind: 82
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8030,7 +10749,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -8044,11 +10763,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8067,15 +10786,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8101,7 +10820,7 @@ export const build: PortableBuildTable = {
 							kind: 78
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8116,7 +10835,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -8130,11 +10849,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8153,15 +10872,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8187,7 +10906,7 @@ export const build: PortableBuildTable = {
 							kind: 85
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8202,7 +10921,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -8216,11 +10935,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8239,15 +10958,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8273,7 +10992,7 @@ export const build: PortableBuildTable = {
 							kind: 84
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8288,7 +11007,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 222,
+					kind: 221,
 					builder: 'augmentedAssignment',
 					slots: [
 						{
@@ -8302,11 +11021,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'left'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									at: [221, 'left'],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 68,
+									wordSite: 70,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8325,15 +11044,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [222, 'right'],
+									at: [221, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 69,
+									wordSite: 71,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8359,7 +11078,7 @@ export const build: PortableBuildTable = {
 							kind: 77
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8374,7 +11093,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 262,
+					kind: 261,
 					builder: 'await',
 					slots: [
 						{
@@ -8388,15 +11107,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [262, 'expression'],
+									at: [261, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 83,
+									wordSite: 85,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8413,7 +11132,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8432,7 +11151,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8446,15 +11165,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8480,15 +11199,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8514,7 +11233,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8529,7 +11248,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8543,15 +11262,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8577,15 +11296,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8611,7 +11330,7 @@ export const build: PortableBuildTable = {
 							kind: 53
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8626,7 +11345,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8640,15 +11359,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8674,15 +11393,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8708,7 +11427,7 @@ export const build: PortableBuildTable = {
 							kind: 35
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8723,7 +11442,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8737,15 +11456,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8771,15 +11490,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8805,7 +11524,7 @@ export const build: PortableBuildTable = {
 							kind: 55
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8820,7 +11539,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8834,15 +11553,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8868,15 +11587,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8902,7 +11621,7 @@ export const build: PortableBuildTable = {
 							kind: 54
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -8917,7 +11636,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -8931,15 +11650,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8965,15 +11684,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -8999,7 +11718,7 @@ export const build: PortableBuildTable = {
 							kind: 8
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9014,7 +11733,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -9028,15 +11747,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9062,15 +11781,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9096,7 +11815,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9111,7 +11830,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -9125,15 +11844,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9159,15 +11878,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9193,7 +11912,7 @@ export const build: PortableBuildTable = {
 							kind: 56
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9208,7 +11927,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -9222,15 +11941,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9256,15 +11975,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9290,7 +12009,7 @@ export const build: PortableBuildTable = {
 							kind: 45
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9305,7 +12024,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -9319,15 +12038,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9353,15 +12072,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9387,7 +12106,7 @@ export const build: PortableBuildTable = {
 							kind: 57
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9402,7 +12121,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9416,15 +12135,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9447,11 +12166,11 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [218, 'comparators'],
+									at: [217, 'comparators'],
 									kinds: [312],
 									many: true
 								}
@@ -9459,7 +12178,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9474,7 +12193,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9488,15 +12207,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9529,13 +12248,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9565,7 +12284,7 @@ export const build: PortableBuildTable = {
 							kind: 115
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9580,7 +12299,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9594,15 +12313,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9635,13 +12354,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9671,7 +12390,7 @@ export const build: PortableBuildTable = {
 							kind: 118
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9686,7 +12405,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9700,15 +12419,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9741,13 +12460,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9777,7 +12496,7 @@ export const build: PortableBuildTable = {
 							kind: 117
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9792,7 +12511,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9806,15 +12525,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9847,13 +12566,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9883,7 +12602,7 @@ export const build: PortableBuildTable = {
 							kind: 113
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -9898,7 +12617,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -9912,15 +12631,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9953,13 +12672,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -9989,7 +12708,7 @@ export const build: PortableBuildTable = {
 							kind: 114
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10004,7 +12723,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -10018,15 +12737,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10059,13 +12778,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10095,7 +12814,7 @@ export const build: PortableBuildTable = {
 							kind: 116
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10110,7 +12829,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -10124,15 +12843,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10165,13 +12884,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10201,7 +12920,7 @@ export const build: PortableBuildTable = {
 							kind: 119
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10216,7 +12935,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -10230,15 +12949,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10271,13 +12990,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10307,7 +13026,7 @@ export const build: PortableBuildTable = {
 							kind: 60
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10322,7 +13041,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 218,
+					kind: 217,
 					builder: 'comparisonOperator',
 					slots: [
 						{
@@ -10336,15 +13055,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [218, 'left'],
+									at: [217, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 64,
+									wordSite: 66,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10377,520 +13096,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [312, 'primaryExpression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 65,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'comparators',
-									many: true
-								},
-								{
-									key: 'operators'
-								}
-							],
-							kind: 217
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.binary.logical': {
-			root: false,
-			arms: []
-		},
-		'expression.binary.logical.and': {
-			root: true,
-			arms: [
-				{
-					kind: 213,
-					builder: 'booleanOperator',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [213, 'left'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 62,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [213, 'right'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 63,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'operator'
-								}
-							],
-							kind: 51
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.binary.logical.or': {
-			root: true,
-			arms: [
-				{
-					kind: 213,
-					builder: 'booleanOperator',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [213, 'left'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 62,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [213, 'right'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 63,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'operator'
-								}
-							],
-							kind: 52
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.binary.matrix_multiply': {
-			root: true,
-			arms: [
-				{
-					kind: 214,
-					builder: 'binaryOperator',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [214, 'left'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 60,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [214, 'right'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 61,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'operator'
-								}
-							],
-							kind: 44
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.binary.membership.in': {
-			root: true,
-			arms: [
-				{
-					kind: 218,
-					builder: 'comparisonOperator',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [218, 'left'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 64,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'comparators',
-									many: true,
-									anchor: 'only'
-								},
-								{
-									key: 'primaryExpression'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [312, 'primaryExpression'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 65,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [
-						{
-							steps: [
-								{
-									key: 'comparators',
-									many: true
-								},
-								{
-									key: 'operators'
-								}
-							],
-							kind: 25
-						}
-					],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.binary.membership.not_in': {
-			root: true,
-			arms: [
-				{
-					kind: 218,
-					builder: 'comparisonOperator',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [218, 'left'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 64,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'comparators',
-									many: true,
-									anchor: 'only'
-								},
-								{
-									key: 'primaryExpression'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [312, 'primaryExpression'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 65,
+									wordSite: 67,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10920,7 +13132,514 @@ export const build: PortableBuildTable = {
 							kind: 216
 						}
 					],
-					flags: {},
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['left', 'right']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.binary.logical': {
+			root: false,
+			arms: []
+		},
+		'expression.binary.logical.and': {
+			root: true,
+			arms: [
+				{
+					kind: 212,
+					builder: 'booleanOperator',
+					slots: [
+						{
+							name: 'left',
+							steps: [
+								{
+									key: 'left'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [212, 'left'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 64,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'right',
+							steps: [
+								{
+									key: 'right'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [212, 'right'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 65,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator'
+								}
+							],
+							kind: 51
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['left', 'right']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.binary.logical.or': {
+			root: true,
+			arms: [
+				{
+					kind: 212,
+					builder: 'booleanOperator',
+					slots: [
+						{
+							name: 'left',
+							steps: [
+								{
+									key: 'left'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [212, 'left'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 64,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'right',
+							steps: [
+								{
+									key: 'right'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [212, 'right'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 65,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator'
+								}
+							],
+							kind: 52
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['left', 'right']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.binary.matrix_multiply': {
+			root: true,
+			arms: [
+				{
+					kind: 213,
+					builder: 'binaryOperator',
+					slots: [
+						{
+							name: 'left',
+							steps: [
+								{
+									key: 'left'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [213, 'left'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 62,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'right',
+							steps: [
+								{
+									key: 'right'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [213, 'right'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 63,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'operator'
+								}
+							],
+							kind: 44
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['left', 'right']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.binary.membership.in': {
+			root: true,
+			arms: [
+				{
+					kind: 217,
+					builder: 'comparisonOperator',
+					slots: [
+						{
+							name: 'left',
+							steps: [
+								{
+									key: 'left'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [217, 'left'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 66,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'right',
+							steps: [
+								{
+									key: 'comparators',
+									many: true,
+									anchor: 'only'
+								},
+								{
+									key: 'primaryExpression'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [312, 'primaryExpression'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 67,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'comparators',
+									many: true
+								},
+								{
+									key: 'operators'
+								}
+							],
+							kind: 25
+						}
+					],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['left', 'right']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.binary.membership.not_in': {
+			root: true,
+			arms: [
+				{
+					kind: 217,
+					builder: 'comparisonOperator',
+					slots: [
+						{
+							name: 'left',
+							steps: [
+								{
+									key: 'left'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [217, 'left'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 66,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'right',
+							steps: [
+								{
+									key: 'comparators',
+									many: true,
+									anchor: 'only'
+								},
+								{
+									key: 'primaryExpression'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [312, 'primaryExpression'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 67,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [
+						{
+							steps: [
+								{
+									key: 'comparators',
+									many: true
+								},
+								{
+									key: 'operators'
+								}
+							],
+							kind: 215
+						}
+					],
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -10935,7 +13654,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -10949,15 +13668,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -10983,15 +13702,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11017,7 +13736,7 @@ export const build: PortableBuildTable = {
 							kind: 58
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11032,7 +13751,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 214,
+					kind: 213,
 					builder: 'binaryOperator',
 					slots: [
 						{
@@ -11046,15 +13765,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'left'],
+									at: [213, 'left'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 60,
+									wordSite: 62,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11080,15 +13799,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [214, 'right'],
+									at: [213, 'right'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 61,
+									wordSite: 63,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11114,7 +13833,7 @@ export const build: PortableBuildTable = {
 							kind: 9
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -11129,28 +13848,28 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 229,
+					kind: 228,
 					builder: 'call',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [229, 'function'],
+									at: [228, 'callee'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 214, 215, 227,
-										229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 213, 214, 226, 228,
+										237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 59,
+									wordSite: 61,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11175,15 +13894,15 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [229, 'arguments'],
-									kinds: [246]
+									at: [228, 'arguments'],
+									kinds: [245]
 								},
 								{
-									at: [269, 'items'],
+									at: [267, 'items'],
 									kinds: [
 										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181,
-										206, 208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244,
-										245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11216,11 +13935,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					],
 					valueless: true
@@ -11231,22 +13950,22 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 229,
+					kind: 228,
 					builder: 'call',
 					slots: [
 						{
-							name: 'function',
+							name: 'callee',
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [229, 'function'],
-									kinds: [211, 226]
+									at: [228, 'callee'],
+									kinds: [210, 225]
 								}
 							]
 						},
@@ -11260,15 +13979,15 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [229, 'arguments'],
-									kinds: [246]
+									at: [228, 'arguments'],
+									kinds: [245]
 								},
 								{
-									at: [269, 'items'],
+									at: [267, 'items'],
 									kinds: [
 										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 174, 181,
-										206, 208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 237, 238, 239, 240, 241, 243, 244,
-										245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										209, 210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 236, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11304,17 +14023,17 @@ export const build: PortableBuildTable = {
 						{
 							steps: [
 								{
-									key: 'function'
+									key: 'callee'
 								}
 							],
 							builder: 'attribute'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['arguments', 'function']
+							required: ['arguments', 'callee']
 						}
 					],
 					valueless: true
@@ -11325,7 +14044,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 238,
+					kind: 237,
 					builder: 'list',
 					slots: [
 						{
@@ -11341,19 +14060,19 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [238, 'elements'],
+									at: [237, 'elements'],
 									kinds: []
 								},
 								{
-									at: [248, 'items'],
+									at: [247, 'items'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 206,
-										208, 210, 211, 212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 209,
+										210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 92,
+									wordSite: 94,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11377,7 +14096,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -11387,119 +14106,8 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 241,
-					builder: 'dictionary',
-					slots: [
-						{
-							name: 'elements',
-							steps: [
-								{
-									key: 'elements',
-									stored: '_elements',
-									optional: true
-								}
-							],
-							multiple: false,
-							list: true,
-							seats: [
-								{
-									at: [241, 'elements'],
-									kinds: []
-								},
-								{
-									at: [273, 'items'],
-									kinds: [174, 242],
-									within: [
-										{
-											builder: 'dictionaryElements',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [],
-					valueless: true
-				}
-			]
-		},
-		'expression.collection.set': {
-			root: true,
-			arms: [
-				{
-					kind: 239,
-					builder: 'set',
-					slots: [
-						{
-							name: 'elements',
-							steps: [
-								{
-									key: 'elements',
-									stored: '_elements'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [239, 'elements'],
-									kinds: []
-								},
-								{
-									at: [248, 'items'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 206,
-										208, 210, 211, 212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 92,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'collectionElements',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['elements']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.collection.tuple': {
-			root: true,
-			arms: [
-				{
 					kind: 240,
-					builder: 'tuple',
+					builder: 'dictionary',
 					slots: [
 						{
 							name: 'elements',
@@ -11518,15 +14126,126 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [282, 'items'],
+									at: [271, 'items'],
+									kinds: [174, 241],
+									within: [
+										{
+											builder: 'dictionaryElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [],
+					valueless: true
+				}
+			]
+		},
+		'expression.collection.set': {
+			root: true,
+			arms: [
+				{
+					kind: 238,
+					builder: 'set',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'elements',
+									stored: '_elements'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [238, 'elements'],
+									kinds: []
+								},
+								{
+									at: [247, 'items'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 206,
-										208, 210, 211, 212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 209,
+										210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 93,
+									wordSite: 94,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'collectionElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['elements']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.collection.tuple': {
+			root: true,
+			arms: [
+				{
+					kind: 239,
+					builder: 'tuple',
+					slots: [
+						{
+							name: 'elements',
+							steps: [
+								{
+									key: 'elements',
+									stored: '_elements',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [239, 'elements'],
+									kinds: []
+								},
+								{
+									at: [281, 'items'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 181, 209,
+										210, 211, 212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 95,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11550,7 +14269,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -11560,76 +14279,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 266,
-					builder: 'subjects',
-					slots: [
-						{
-							name: 'elements',
-							steps: [
-								{
-									key: 'elements'
-								}
-							],
-							multiple: true,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [266, 'elements'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 29,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									many: true
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {
-						trailingComma: {
-							presets: [],
-							delimiter: 2
-						}
-					},
-					sole: {
-						slot: 'elements',
-						delimiter: 2
-					},
-					when: [
-						{
-							slot: 'elements',
-							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-								260, 261, 262, 291, 292, 293, 294, 295
-							]
-						},
-						{
-							absent: [],
-							required: ['elements']
-						}
-					],
-					holders: [[159, 'subject']],
-					valueless: true
-				},
-				{
-					kind: 306,
+					kind: 305,
 					builder: 'expressionStatement.tuple',
 					mounted: {
 						call: 'child',
@@ -11645,15 +14295,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [306, 'elements'],
+									at: [305, 'elements'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11675,7 +14325,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11689,9 +14339,9 @@ export const build: PortableBuildTable = {
 						{
 							slot: 'elements',
 							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-								260, 261, 262, 291, 292, 293, 294, 295
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210, 211,
+								212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
+								260, 261, 290, 291, 292, 293, 294
 							]
 						},
 						{
@@ -11714,19 +14364,19 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
 									at: [186, 'elements'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 94,
+									wordSite: 96,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11744,7 +14394,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11754,9 +14404,9 @@ export const build: PortableBuildTable = {
 						{
 							slot: 'elements',
 							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-								260, 261, 262, 291, 292, 293, 294, 295
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210, 211,
+								212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
+								260, 261, 290, 291, 292, 293, 294
 							]
 						},
 						{
@@ -11767,7 +14417,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				},
 				{
-					kind: 272,
+					kind: 270,
 					builder: 'subscripts',
 					slots: [
 						{
@@ -11778,19 +14428,19 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [272, 'elements'],
+									at: [270, 'elements'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 227, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+										251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 78,
+									wordSite: 80,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -11808,7 +14458,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -11822,9 +14472,9 @@ export const build: PortableBuildTable = {
 						{
 							slot: 'elements',
 							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-								253, 260, 261, 262, 291, 292, 293, 294, 295
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210, 211,
+								212, 213, 214, 217, 218, 225, 226, 227, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+								259, 260, 261, 290, 291, 292, 293, 294
 							]
 						},
 						{
@@ -11832,17 +14482,17 @@ export const build: PortableBuildTable = {
 							required: ['elements']
 						}
 					],
-					holders: [[227, 'index']],
+					holders: [[226, 'index']],
 					valueless: true
 				}
 			],
-			flags: ['trailingComma']
+			modifiers: ['trailingComma']
 		},
 		'expression.comprehension.generator': {
 			root: true,
 			arms: [
 				{
-					kind: 246,
+					kind: 245,
 					builder: 'generatorExpression',
 					slots: [
 						{
@@ -11856,11 +14506,94 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [246, 'body'],
+									at: [245, 'body'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 92,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'clauses',
+							steps: [
+								{
+									key: 'clauses',
+									stored: '_clauses'
+								}
+							],
+							multiple: false,
+							minimum: 1,
+							list: true,
+							seats: [
+								{
+									at: [245, 'clauses'],
+									kinds: []
+								},
+								{
+									at: [289, 'contents'],
+									kinds: [248, 249],
+									within: [
+										{
+											builder: 'comprehensionClauses',
+											key: 'contents'
+										}
+									],
+									many: true
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['body', 'clauses']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'expression.comprehension.list': {
+			root: true,
+			arms: [
+				{
+					kind: 242,
+					builder: 'listComprehension',
+					slots: [
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [242, 'body'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11888,16 +14621,16 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [246, 'clauses'],
+									at: [242, 'clauses'],
 									kinds: []
 								},
 								{
-									at: [290, 'contents'],
-									kinds: [249, 250],
+									at: [289, 'contents'],
+									kinds: [248, 249],
 									within: [
 										{
 											builder: 'comprehensionClauses',
@@ -11910,90 +14643,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['body', 'clauses']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'expression.comprehension.list': {
-			root: true,
-			arms: [
-				{
-					kind: 243,
-					builder: 'listComprehension',
-					slots: [
-						{
-							name: 'body',
-							steps: [
-								{
-									key: 'body'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [243, 'body'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 88,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'clauses',
-							steps: [
-								{
-									key: 'clauses',
-									stored: '_clauses'
-								}
-							],
-							multiple: false,
-							nonEmpty: true,
-							list: true,
-							seats: [
-								{
-									at: [243, 'clauses'],
-									kinds: []
-								},
-								{
-									at: [290, 'contents'],
-									kinds: [249, 250],
-									within: [
-										{
-											builder: 'comprehensionClauses',
-											key: 'contents'
-										}
-									],
-									many: true
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12008,7 +14658,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 244,
+					kind: 243,
 					builder: 'dictionaryComprehension',
 					slots: [
 						{
@@ -12022,8 +14672,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [244, 'body'],
-									kinds: [242]
+									at: [243, 'body'],
+									kinds: [174, 241]
 								}
 							]
 						},
@@ -12036,16 +14686,16 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [244, 'clauses'],
+									at: [243, 'clauses'],
 									kinds: []
 								},
 								{
-									at: [290, 'contents'],
-									kinds: [249, 250],
+									at: [289, 'contents'],
+									kinds: [248, 249],
 									within: [
 										{
 											builder: 'comprehensionClauses',
@@ -12058,7 +14708,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12073,7 +14723,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 245,
+					kind: 244,
 					builder: 'setComprehension',
 					slots: [
 						{
@@ -12087,15 +14737,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [245, 'body'],
+									at: [244, 'body'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 89,
+									wordSite: 91,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12119,16 +14769,16 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [245, 'clauses'],
+									at: [244, 'clauses'],
 									kinds: []
 								},
 								{
-									at: [290, 'contents'],
-									kinds: [249, 250],
+									at: [289, 'contents'],
+									kinds: [248, 249],
 									within: [
 										{
 											builder: 'comprehensionClauses',
@@ -12141,7 +14791,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12156,7 +14806,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 251,
+					kind: 250,
 					builder: 'conditionalExpression',
 					slots: [
 						{
@@ -12170,15 +14820,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [251, 'consequence'],
+									at: [250, 'consequence'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 72,
+									wordSite: 74,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12204,15 +14854,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [251, 'condition'],
+									at: [250, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 73,
+									wordSite: 75,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12238,15 +14888,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [251, 'alternative'],
+									at: [250, 'alternative'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 74,
+									wordSite: 76,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12263,7 +14913,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12278,7 +14928,7 @@ export const build: PortableBuildTable = {
 			root: false,
 			arms: [
 				{
-					kind: 255,
+					kind: 254,
 					builder: 'interpolation',
 					slots: [
 						{
@@ -12292,15 +14942,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [255, 'expression'],
+									at: [254, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 86,
+									wordSite: 88,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12316,10 +14966,10 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'typeConversion',
+							name: 'conversion',
 							steps: [
 								{
-									key: 'typeConversion',
+									key: 'conversion',
 									optional: true
 								}
 							],
@@ -12327,7 +14977,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [255, 'typeConversion'],
+									at: [254, 'conversion'],
 									kinds: [66],
 									leaf: 'typeConversion',
 									texts: [66],
@@ -12339,10 +14989,10 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'formatSpecifier',
+							name: 'formatSpec',
 							steps: [
 								{
-									key: 'formatSpecifier',
+									key: 'formatSpec',
 									optional: true
 								}
 							],
@@ -12350,14 +15000,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [255, 'formatSpecifier'],
-									kinds: [259]
+									at: [254, 'formatSpec'],
+									kinds: [258]
 								}
 							]
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						debug: {
 							presets: [
 								{
@@ -12380,11 +15030,11 @@ export const build: PortableBuildTable = {
 							required: ['expression']
 						}
 					],
-					holders: [[253, 'contents']],
+					holders: [[252, 'contents']],
 					valueless: true
 				},
 				{
-					kind: 358,
+					kind: 372,
 					builder: 'formatExpression',
 					slots: [
 						{
@@ -12398,15 +15048,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [358, 'expression'],
+									at: [372, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 223, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 222, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 87,
+									wordSite: 89,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12422,10 +15072,10 @@ export const build: PortableBuildTable = {
 							}
 						},
 						{
-							name: 'typeConversion',
+							name: 'conversion',
 							steps: [
 								{
-									key: 'typeConversion',
+									key: 'conversion',
 									optional: true
 								}
 							],
@@ -12433,7 +15083,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [358, 'typeConversion'],
+									at: [372, 'conversion'],
 									kinds: [66],
 									leaf: 'typeConversion',
 									texts: [66],
@@ -12445,10 +15095,10 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'formatSpecifier',
+							name: 'formatSpec',
 							steps: [
 								{
-									key: 'formatSpecifier',
+									key: 'formatSpec',
 									optional: true
 								}
 							],
@@ -12456,14 +15106,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [358, 'formatSpecifier'],
-									kinds: [259]
+									at: [372, 'formatSpec'],
+									kinds: [258]
 								}
 							]
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						debug: {
 							presets: [
 								{
@@ -12486,11 +15136,11 @@ export const build: PortableBuildTable = {
 							required: ['expression']
 						}
 					],
-					holders: [[259, 'elements']],
+					holders: [[258, 'elements']],
 					valueless: true
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.interpolation.conversion': {
 			root: true,
@@ -12500,7 +15150,7 @@ export const build: PortableBuildTable = {
 					builder: 'typeConversion',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12509,13 +15159,13 @@ export const build: PortableBuildTable = {
 					]
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.interpolation.format': {
 			root: true,
 			arms: [
 				{
-					kind: 259,
+					kind: 258,
 					builder: 'formatSpecifier',
 					slots: [
 						{
@@ -12530,12 +15180,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [259, 'elements'],
-									kinds: [65, 358],
+									at: [258, 'elements'],
+									kinds: [65, 372],
 									leaf: 'formatSpecifierText',
 									texts: [65],
 									pattern: {
-										source: '^(?:(?:[^{}\\n]+))$',
+										source: '^(?:(?:[^{}]+))$',
 										flags: 'u'
 									},
 									many: true
@@ -12544,16 +15194,115 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
 			],
-			flags: ['debug']
+			modifiers: ['debug']
 		},
 		'expression.lambda': {
 			root: true,
 			arms: [
+				{
+					kind: 218,
+					builder: 'lambdaExpression',
+					slots: [
+						{
+							name: 'parameters',
+							steps: [
+								{
+									key: 'parameters',
+									optional: true
+								}
+							],
+							multiple: false,
+							seats: [
+								{
+									at: [218, 'parameters'],
+									kinds: []
+								},
+								{
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 3,
+									tokens: {
+										'*': 263,
+										'/': 262
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									within: [
+										{
+											builder: 'lambdaParameters',
+											key: 'parametersElements'
+										},
+										{
+											builder: 'parametersElements',
+											key: 'items'
+										}
+									],
+									many: true
+								}
+							]
+						},
+						{
+							name: 'body',
+							steps: [
+								{
+									key: 'body'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [218, 'body'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 84,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							slot: 'body',
+							kinds: [
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211, 212,
+								213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259, 260,
+								261, 290, 291, 292, 293, 294
+							]
+						},
+						{
+							absent: [],
+							required: ['body']
+						}
+					],
+					valueless: true
+				},
 				{
 					kind: 219,
 					builder: 'lambdaExpression',
@@ -12573,14 +15322,14 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
+									at: [197, 'items'],
+									kinds: [1, 199, 201, 203, 204, 205, 206, 229, 262, 263],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 3,
 									tokens: {
-										'*': 264,
-										'/': 263
+										'*': 263,
+										'/': 262
 									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
@@ -12613,13 +15362,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [219, 'body'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 82,
+									wordSite: 54,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12636,113 +15385,14 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'body',
 							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-								260, 261, 262, 291, 292, 293, 294, 295
-							]
-						},
-						{
-							absent: [],
-							required: ['body']
-						}
-					],
-					valueless: true
-				},
-				{
-					kind: 220,
-					builder: 'lambdaExpression',
-					slots: [
-						{
-							name: 'parameters',
-							steps: [
-								{
-									key: 'parameters',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [220, 'parameters'],
-									kinds: []
-								},
-								{
-									at: [198, 'items'],
-									kinds: [1, 200, 202, 204, 205, 206, 207, 230, 263, 264],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 3,
-									tokens: {
-										'*': 264,
-										'/': 263
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'lambdaParameters',
-											key: 'parametersElements'
-										},
-										{
-											builder: 'parametersElements',
-											key: 'items'
-										}
-									],
-									many: true
-								}
-							]
-						},
-						{
-							name: 'body',
-							steps: [
-								{
-									key: 'body'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [220, 'body'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 52,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							slot: 'body',
-							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 220, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252,
-								253, 260, 261, 262, 291, 292, 293, 294, 295
+								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211, 212,
+								213, 214, 217, 218, 219, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252, 259,
+								260, 261, 290, 291, 292, 293, 294
 							]
 						},
 						{
@@ -12751,8 +15401,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[220, 'body'],
-						[249, 'iterables']
+						[219, 'body'],
+						[248, 'iterables']
 					],
 					valueless: true
 				}
@@ -12762,7 +15412,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 226,
+					kind: 225,
 					builder: 'attribute',
 					slots: [
 						{
@@ -12776,15 +15426,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [226, 'object'],
+									at: [225, 'object'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 75,
+									wordSite: 77,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12810,11 +15460,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [226, 'property'],
+									at: [225, 'property'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 76,
+									wordSite: 78,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12824,7 +15474,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						privateName: {
 							presets: [],
 							template: {
@@ -12844,13 +15494,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['privateName']
+			modifiers: ['privateName']
 		},
 		'expression.parenthesized': {
 			root: true,
 			arms: [
 				{
-					kind: 247,
+					kind: 246,
 					builder: 'parenthesizedExpression',
 					slots: [
 						{
@@ -12864,15 +15514,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [247, 'expression'],
+									at: [246, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 91,
+									wordSite: 93,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12889,7 +15539,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -12904,7 +15554,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 228,
+					kind: 227,
 					builder: 'slice',
 					slots: [
 						{
@@ -12919,15 +15569,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [228, 'start'],
+									at: [227, 'start'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 79,
+									wordSite: 81,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12954,15 +15604,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [228, 'stop'],
+									at: [227, 'stop'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 80,
+									wordSite: 82,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -12989,19 +15639,19 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [228, 'step'],
+									at: [227, 'step'],
 									kinds: []
 								},
 								{
-									at: [274, 'expression'],
+									at: [272, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 81,
+									wordSite: 83,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13025,7 +15675,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -13035,7 +15685,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 227,
+					kind: 226,
 					builder: 'subscript',
 					slots: [
 						{
@@ -13049,15 +15699,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [227, 'object'],
+									at: [226, 'object'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 77,
+									wordSite: 79,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13084,20 +15734,20 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [227, 'index'],
-									kinds: [272],
-									refined: [272]
+									at: [226, 'index'],
+									kinds: [270],
+									refined: [270]
 								},
 								{
-									at: [272, 'elements'],
+									at: [270, 'elements'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 228, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 173, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 227, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250,
+										251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 78,
+									wordSite: 80,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13120,7 +15770,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13139,7 +15789,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 215,
+					kind: 214,
 					builder: 'unaryOperator',
 					slots: [
 						{
@@ -13153,15 +15803,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [215, 'argument'],
+									at: [214, 'argument'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 66,
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13187,7 +15837,7 @@ export const build: PortableBuildTable = {
 							kind: 59
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13202,7 +15852,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 215,
+					kind: 214,
 					builder: 'unaryOperator',
 					slots: [
 						{
@@ -13216,15 +15866,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [215, 'argument'],
+									at: [214, 'argument'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 66,
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13250,7 +15900,7 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13265,7 +15915,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 212,
+					kind: 211,
 					builder: 'notOperator',
 					slots: [
 						{
@@ -13279,15 +15929,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [212, 'argument'],
+									at: [211, 'argument'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 67,
+									wordSite: 69,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13304,7 +15954,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13319,7 +15969,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 215,
+					kind: 214,
 					builder: 'unaryOperator',
 					slots: [
 						{
@@ -13333,15 +15983,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [215, 'argument'],
+									at: [214, 'argument'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 206, 211, 214, 215,
-										226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 252, 253, 260, 261, 262, 291, 292, 293,
-										294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291, 292, 293,
+										294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 66,
+									wordSite: 68,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13367,7 +16017,7 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13382,7 +16032,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 225,
+					kind: 224,
 					builder: 'yield',
 					slots: [
 						{
@@ -13397,15 +16047,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [225, 'content'],
+									at: [224, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 85,
+									wordSite: 87,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13422,7 +16072,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -13432,7 +16082,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 225,
+					kind: 224,
 					builder: 'yield',
 					slots: [
 						{
@@ -13457,13 +16107,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [313, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 84,
+									wordSite: 86,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13494,7 +16144,7 @@ export const build: PortableBuildTable = {
 							]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13529,7 +16179,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -13550,7 +16200,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -13569,9 +16219,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -13611,7 +16261,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -13622,9 +16272,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -13664,7 +16314,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -13678,7 +16328,7 @@ export const build: PortableBuildTable = {
 					builder: 'identifier',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -13727,7 +16377,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 107,
+									wordSite: 111,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13737,7 +16387,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'qualifier',
@@ -13749,69 +16399,40 @@ export const build: PortableBuildTable = {
 						}
 					],
 					holders: [
-						[138, 'name'],
-						[140, 'moduleName'],
+						[138, 'module'],
+						[140, 'module'],
 						[141, 'names'],
-						[142, 'name'],
+						[142, 'export'],
 						[187, 'qualifier'],
 						[189, 'content'],
-						[191, 'left'],
-						[191, 'right'],
-						[193, 'key'],
+						[191, 'patterns'],
 						[194, 'pattern'],
-						[196, 'type'],
-						[360, 'names']
+						[195, 'type'],
+						[311, 'module'],
+						[319, 'qualifier'],
+						[326, 'names']
 					],
 					valueless: true
 				},
 				{
-					kind: 236,
-					builder: 'memberType',
+					kind: 319,
+					builder: 'dottedName',
 					slots: [
 						{
 							name: 'qualifier',
 							steps: [
 								{
-									key: 'qualifier',
-									stored: '_qualifier'
+									key: 'qualifier'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [236, 'qualifier'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
+									at: [319, 'qualifier'],
+									kinds: [187]
 								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
+							]
 						},
 						{
 							name: 'name',
@@ -13824,11 +16445,11 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [236, 'name'],
+									at: [319, 'name'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 105,
+									wordSite: 111,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -13838,22 +16459,85 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'qualifier',
-							kinds: [
-								1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210, 211,
-								212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245,
-								246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-							]
+							kinds: [187]
 						},
 						{
 							absent: [],
 							required: ['name', 'qualifier']
 						}
 					],
-					holders: [[231, 'content']],
+					holders: [
+						[193, 'key'],
+						[318, 'content']
+					],
+					valueless: true
+				},
+				{
+					kind: 235,
+					builder: 'memberType',
+					slots: [
+						{
+							name: 'qualifier',
+							steps: [
+								{
+									key: 'qualifier'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [235, 'qualifier'],
+									kinds: [232, 235]
+								}
+							]
+						},
+						{
+							name: 'name',
+							steps: [
+								{
+									key: 'name'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [235, 'name'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 109,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							slot: 'qualifier',
+							kinds: [232, 235]
+						},
+						{
+							absent: [],
+							required: ['name', 'qualifier']
+						}
+					],
+					holders: [
+						[230, 'content'],
+						[231, 'type'],
+						[233, 'types'],
+						[235, 'qualifier']
+					],
 					valueless: true
 				}
 			]
@@ -13868,7 +16552,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13883,7 +16567,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: []
 				}
 			]
@@ -13896,7 +16580,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -13910,7 +16594,7 @@ export const build: PortableBuildTable = {
 					literal: {},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -13953,7 +16637,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -14006,7 +16690,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -14059,7 +16743,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'float',
 					when: [
 						{
@@ -14087,7 +16771,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14115,7 +16799,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -14144,7 +16828,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -14173,7 +16857,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -14202,7 +16886,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -14222,7 +16906,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'bigint',
 					when: [
 						{
@@ -14251,7 +16935,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14280,7 +16964,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14304,7 +16988,7 @@ export const build: PortableBuildTable = {
 					builder: 'integerDecimal.imaginary',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14327,7 +17011,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14347,7 +17031,7 @@ export const build: PortableBuildTable = {
 					},
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					scalar: 'integer',
 					when: [
 						{
@@ -14366,7 +17050,7 @@ export const build: PortableBuildTable = {
 			root: false,
 			arms: [
 				{
-					kind: 296,
+					kind: 295,
 					builder: 'simplePattern.negative',
 					mounted: {
 						call: 'child',
@@ -14385,8 +17069,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [296, 'value'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [295, 'value'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -14397,7 +17081,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14406,13 +17090,55 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[189, 'content'],
-						[191, 'left'],
-						[191, 'right']
+						[191, 'patterns']
 					],
 					valueless: true
 				},
 				{
-					kind: 296,
+					kind: 295,
+					builder: 'keyValuePattern.negative',
+					mounted: {
+						call: 'keyed',
+						key: 'key',
+						seats: 'direct',
+						holder: 193
+					},
+					slots: [
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [295, 'value'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['value']
+						}
+					],
+					holders: [[193, 'key']],
+					valueless: true
+				},
+				{
+					kind: 295,
 					builder: 'keywordPattern.negative',
 					mounted: {
 						call: 'keyed',
@@ -14432,8 +17158,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [296, 'value'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [295, 'value'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -14444,7 +17170,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14460,7 +17186,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -14475,15 +17201,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -14497,7 +17223,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -14507,7 +17233,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -14522,15 +17248,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -14558,7 +17284,7 @@ export const build: PortableBuildTable = {
 							text: 'b'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -14568,7 +17294,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -14583,15 +17309,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -14632,7 +17358,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -14642,7 +17368,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [],
 					presets: [
@@ -14660,7 +17386,7 @@ export const build: PortableBuildTable = {
 							text: 'rb'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14672,17 +17398,17 @@ export const build: PortableBuildTable = {
 						multiple: true,
 						seats: [
 							{
-								at: [253, 'contents'],
-								kinds: [255],
+								at: [252, 'contents'],
+								kinds: [254],
 								many: true
 							},
 							{
-								at: [254, 'elements'],
-								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+								at: [253, 'elements'],
+								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 								leaf: 'stringFragment',
 								texts: [125],
 								tokens: {
-									'\\': 258
+									'\\': 257
 								},
 								pattern: {
 									source: '^(?:(?:[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]+))$',
@@ -14706,7 +17432,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [],
 					presets: [
@@ -14737,7 +17463,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14749,17 +17475,17 @@ export const build: PortableBuildTable = {
 						multiple: true,
 						seats: [
 							{
-								at: [253, 'contents'],
-								kinds: [255],
+								at: [252, 'contents'],
+								kinds: [254],
 								many: true
 							},
 							{
-								at: [254, 'elements'],
-								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+								at: [253, 'elements'],
+								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 								leaf: 'stringFragment',
 								texts: [125],
 								tokens: {
-									'\\': 258
+									'\\': 257
 								},
 								pattern: {
 									source: '^(?:(?:[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]+))$',
@@ -14783,7 +17509,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 252,
+					kind: 251,
 					builder: 'concatenatedString',
 					slots: [
 						{
@@ -14794,19 +17520,19 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [252, 'strings'],
-									kinds: [253],
+									at: [251, 'strings'],
+									kinds: [252],
 									many: true
 								}
 							]
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -14825,7 +17551,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceSimple',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14863,7 +17589,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceHex',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14900,7 +17626,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceLineBreak',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14937,7 +17663,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceNamed',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -14974,7 +17700,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceOctal',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15011,7 +17737,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceUnicodeFixed',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15048,7 +17774,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeSequenceUnicodeWide',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15085,7 +17811,7 @@ export const build: PortableBuildTable = {
 					builder: 'escapeInterpolation',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -15099,7 +17825,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15114,15 +17840,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15150,7 +17876,7 @@ export const build: PortableBuildTable = {
 							text: 'f'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15160,7 +17886,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15175,15 +17901,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15211,7 +17937,7 @@ export const build: PortableBuildTable = {
 							text: 't'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15221,7 +17947,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15236,15 +17962,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15285,7 +18011,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15295,7 +18021,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15310,15 +18036,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15346,7 +18072,7 @@ export const build: PortableBuildTable = {
 							text: 'rt'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15356,7 +18082,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15371,15 +18097,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15420,7 +18146,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15430,7 +18156,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15445,15 +18171,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15494,7 +18220,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15504,7 +18230,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15519,15 +18245,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15555,7 +18281,7 @@ export const build: PortableBuildTable = {
 							text: 'rf'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15565,7 +18291,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15580,15 +18306,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15629,7 +18355,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15639,7 +18365,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15654,15 +18380,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15690,7 +18416,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -15700,7 +18426,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [],
 					presets: [
@@ -15718,7 +18444,7 @@ export const build: PortableBuildTable = {
 							text: 'r'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15730,17 +18456,17 @@ export const build: PortableBuildTable = {
 						multiple: true,
 						seats: [
 							{
-								at: [253, 'contents'],
-								kinds: [255],
+								at: [252, 'contents'],
+								kinds: [254],
 								many: true
 							},
 							{
-								at: [254, 'elements'],
-								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+								at: [253, 'elements'],
+								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 								leaf: 'stringFragment',
 								texts: [125],
 								tokens: {
-									'\\': 258
+									'\\': 257
 								},
 								pattern: {
 									source: '^(?:(?:[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]+))$',
@@ -15764,7 +18490,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [],
 					presets: [
@@ -15795,7 +18521,7 @@ export const build: PortableBuildTable = {
 							among: ['"""', "'''"]
 						}
 					],
-					flags: {},
+					modifiers: {},
 					content: {
 						name: '$value',
 						steps: [
@@ -15807,17 +18533,17 @@ export const build: PortableBuildTable = {
 						multiple: true,
 						seats: [
 							{
-								at: [253, 'contents'],
-								kinds: [255],
+								at: [252, 'contents'],
+								kinds: [254],
 								many: true
 							},
 							{
-								at: [254, 'elements'],
-								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+								at: [253, 'elements'],
+								kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 								leaf: 'stringFragment',
 								texts: [125],
 								tokens: {
-									'\\': 258
+									'\\': 257
 								},
 								pattern: {
 									source: '^(?:(?:[\\x09-\\x0D\\x20\\x00-\\x08\\x0E-\\x1F\\x21-\\u{10FFFF}]+))$',
@@ -15845,7 +18571,7 @@ export const build: PortableBuildTable = {
 					builder: 'stringFragment',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -15859,7 +18585,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 253,
+					kind: 252,
 					builder: 'string',
 					slots: [
 						{
@@ -15874,15 +18600,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [253, 'contents'],
-									kinds: [255],
+									at: [252, 'contents'],
+									kinds: [254],
 									many: true
 								},
 								{
-									at: [254, 'elements'],
-									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 257, 258],
+									at: [253, 'elements'],
+									kinds: [104, 105, 106, 107, 108, 109, 110, 125, 126, 256, 257],
 									tokens: {
-										'\\': 258
+										'\\': 257
 									},
 									within: [
 										{
@@ -15910,13 +18636,13 @@ export const build: PortableBuildTable = {
 							text: 'u'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
 			]
 		},
-		'pattern.as': {
+		'pattern.declaration.variable': {
 			root: true,
 			arms: [
 				{
@@ -15952,10 +18678,10 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
@@ -15992,7 +18718,7 @@ export const build: PortableBuildTable = {
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 103,
+									wordSite: 106,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16002,7 +18728,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16013,16 +18739,373 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.complex': {
-			root: false,
-			arms: [],
-			flags: ['sign']
-		},
-		'pattern.complex.add': {
+		'pattern.element.pair': {
 			root: true,
 			arms: [
 				{
-					kind: 197,
+					kind: 193,
+					builder: 'keyValuePattern',
+					slots: [
+						{
+							name: 'key',
+							steps: [
+								{
+									key: 'key'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [193, 'key'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 196, 251, 252, 259, 260,
+										290, 291, 292, 293, 294, 295, 319
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'value',
+							steps: [
+								{
+									key: 'value',
+									stored: '_value'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [193, 'value'],
+									kinds: []
+								},
+								{
+									at: [188, 'content'],
+									kinds: [190, 194],
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
+									],
+									tokens: {
+										_: 287
+									},
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										},
+										{
+											builder: 'simplePattern',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['key', 'value']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'pattern.element.spread': {
+			root: false,
+			arms: [
+				{
+					kind: 205,
+					builder: 'spreadPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [205, 'pattern'],
+									kinds: [1, 225, 226],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 101,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					holders: [
+						[162, 'target'],
+						[197, 'items'],
+						[198, 'items'],
+						[221, 'left'],
+						[222, 'elements'],
+						[229, 'name'],
+						[248, 'target'],
+						[279, 'items'],
+						[302, 'name'],
+						[303, 'name'],
+						[304, 'name']
+					],
+					valueless: true
+				},
+				{
+					kind: 300,
+					builder: 'spreadPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [300, 'pattern'],
+									kinds: [1, 89],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 103,
+									tokens: {
+										_: 89
+									},
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					holders: [
+						[268, 'items'],
+						[280, 'elements'],
+						[282, 'items']
+					],
+					valueless: true
+				}
+			]
+		},
+		'pattern.element.spread.map': {
+			root: true,
+			arms: [
+				{
+					kind: 206,
+					builder: 'mapSpreadPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [206, 'pattern'],
+									kinds: [1, 225, 226],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 102,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					valueless: true
+				},
+				{
+					kind: 301,
+					builder: 'mapSpreadPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [301, 'pattern'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 104,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					holders: [[269, 'items']],
+					valueless: true
+				}
+			]
+		},
+		'pattern.element.struct.field': {
+			root: true,
+			arms: [
+				{
+					kind: 194,
+					builder: 'keywordPattern',
+					slots: [
+						{
+							name: 'member',
+							steps: [
+								{
+									key: 'member'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [194, 'member'],
+									kinds: [1],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 105,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						},
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [194, 'pattern'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
+									],
+									tokens: {
+										_: 287
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['member', 'pattern']
+						}
+					],
+					valueless: true
+				}
+			],
+			modifiers: ['byReference', 'mutable']
+		},
+		'pattern.expression.binary.arithmetic': {
+			root: false,
+			arms: [],
+			modifiers: ['negative']
+		},
+		'pattern.expression.binary.arithmetic.add': {
+			root: true,
+			arms: [
+				{
+					kind: 196,
 					builder: 'complexPattern',
 					slots: [
 						{
@@ -16036,8 +19119,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [197, 'real'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [196, 'real'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -16057,8 +19140,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [197, 'imaginary'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [196, 'imaginary'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -16078,13 +19161,13 @@ export const build: PortableBuildTable = {
 							kind: 48
 						}
 					],
-					flags: {
-						sign: {
+					modifiers: {
+						negative: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'sign',
+											key: 'negative',
 											optional: true
 										}
 									],
@@ -16103,13 +19186,13 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['sign']
+			modifiers: ['negative']
 		},
-		'pattern.complex.subtract': {
+		'pattern.expression.binary.arithmetic.subtract': {
 			root: true,
 			arms: [
 				{
-					kind: 197,
+					kind: 196,
 					builder: 'complexPattern',
 					slots: [
 						{
@@ -16123,8 +19206,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [197, 'real'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [196, 'real'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -16144,8 +19227,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [197, 'imaginary'],
-									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 260, 261, 291, 292, 293, 294, 295]
+									at: [196, 'imaginary'],
+									kinds: [90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 259, 260, 290, 291, 292, 293, 294]
 								}
 							],
 							takers: {
@@ -16165,13 +19248,13 @@ export const build: PortableBuildTable = {
 							kind: 49
 						}
 					],
-					flags: {
-						sign: {
+					modifiers: {
+						negative: {
 							presets: [
 								{
 									steps: [
 										{
-											key: 'sign',
+											key: 'negative',
 											optional: true
 										}
 									],
@@ -16190,13 +19273,64 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['sign']
+			modifiers: ['negative']
+		},
+		'pattern.expression.binary.logical.or': {
+			root: true,
+			arms: [
+				{
+					kind: 191,
+					builder: 'unionPattern',
+					slots: [
+						{
+							name: 'patterns',
+							steps: [
+								{
+									key: 'patterns'
+								}
+							],
+							multiple: true,
+							minimum: 2,
+							list: true,
+							seats: [
+								{
+									at: [191, 'patterns'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
+									],
+									tokens: {
+										_: 287
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['patterns']
+						}
+					],
+					valueless: true
+				}
+			]
 		},
 		'pattern.expression.call.construct': {
 			root: true,
 			arms: [
 				{
-					kind: 196,
+					kind: 195,
 					builder: 'classPattern',
 					slots: [
 						{
@@ -16210,7 +19344,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [196, 'type'],
+									at: [195, 'type'],
 									kinds: [187]
 								}
 							]
@@ -16221,7 +19355,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'arguments',
 									stored: '_arguments',
-									builder: 'listPatternCasePatterns',
+									builder: 'classPatternArguments',
 									optional: true
 								},
 								{
@@ -16232,7 +19366,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [270, 'items'],
+									at: [288, 'items'],
 									kinds: [],
 									many: true
 								},
@@ -16251,10 +19385,10 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
@@ -16271,7 +19405,7 @@ export const build: PortableBuildTable = {
 							],
 							reads: [
 								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 195, 196,
-								197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+								251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 							],
 							takers: {
 								integer: 'literal.number.integer',
@@ -16287,7 +19421,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'arguments',
 									stored: '_arguments',
-									builder: 'listPatternCasePatterns',
+									builder: 'classPatternArguments',
 									optional: true
 								},
 								{
@@ -16298,7 +19432,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [270, 'items'],
+									at: [288, 'items'],
 									kinds: [],
 									many: true
 								},
@@ -16318,7 +19452,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -16329,11 +19463,11 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'pattern.list': {
+		'pattern.expression.collection.list': {
 			root: false,
 			arms: [
 				{
-					kind: 203,
+					kind: 202,
 					builder: 'listPattern',
 					slots: [
 						{
@@ -16349,15 +19483,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [203, 'elements'],
+									at: [202, 'elements'],
 									kinds: []
 								},
 								{
-									at: [199, 'items'],
-									kinds: [1, 201, 202, 203, 206, 226, 227],
+									at: [198, 'items'],
+									kinds: [1, 200, 201, 202, 205, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 97,
+									wordSite: 100,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -16374,28 +19508,29 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
-							kinds: [1, 201, 202, 203, 206, 226, 227]
+							kinds: [1, 200, 201, 202, 205, 225, 226, 325]
 						}
 					],
 					holders: [
 						[162, 'target'],
-						[199, 'items'],
-						[222, 'left'],
-						[223, 'elements'],
-						[249, 'target'],
-						[280, 'items'],
+						[198, 'items'],
+						[221, 'left'],
+						[222, 'elements'],
+						[248, 'target'],
+						[279, 'items'],
+						[302, 'name'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name']
+						[325, 'pattern']
 					],
 					valueless: true
 				},
 				{
-					kind: 284,
+					kind: 315,
 					builder: 'caseListPattern',
 					slots: [
 						{
@@ -16411,12 +19546,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [284, 'elements'],
+									at: [315, 'elements'],
 									kinds: []
 								},
 								{
-									at: [270, 'items'],
-									kinds: [],
+									at: [268, 'items'],
+									kinds: [300],
 									within: [
 										{
 											builder: 'listPatternCasePatterns',
@@ -16443,10 +19578,10 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
@@ -16474,28 +19609,26 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
 							kinds: [
 								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 194, 195,
-								196, 197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+								196, 251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 300, 315, 316, 317
 							]
 						}
 					],
 					holders: [
 						[189, 'content'],
-						[191, 'left'],
-						[191, 'right'],
-						[193, 'key'],
+						[191, 'patterns'],
 						[194, 'pattern']
 					],
 					valueless: true
 				}
 			]
 		},
-		'pattern.map': {
+		'pattern.expression.collection.map': {
 			root: true,
 			arms: [
 				{
@@ -16519,8 +19652,8 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [271, 'items'],
-									kinds: [193, 195, 301, 302],
+									at: [269, 'items'],
+									kinds: [193],
 									within: [
 										{
 											builder: 'dictPatternElements',
@@ -16528,445 +19661,34 @@ export const build: PortableBuildTable = {
 										}
 									],
 									many: true
+								},
+								{
+									at: [269, 'items'],
+									kinds: [193, 301],
+									within: [
+										{
+											builder: 'dictPatternElements',
+											key: 'items'
+										}
+									],
+									many: true,
+									final: true
 								}
 							]
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
 			]
 		},
-		'pattern.or': {
-			root: true,
-			arms: [
-				{
-					kind: 191,
-					builder: 'unionPattern',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [191, 'left'],
-									kinds: [
-										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
-									],
-									tokens: {
-										_: 289
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [191, 'right'],
-									kinds: [
-										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
-									],
-									tokens: {
-										_: 289
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'pattern.rest': {
+		'pattern.expression.collection.tuple': {
 			root: false,
 			arms: [
 				{
-					kind: 206,
-					builder: 'restPattern',
-					slots: [
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [206, 'pattern'],
-									kinds: [1, 226, 227],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 98,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['pattern']
-						}
-					],
-					holders: [
-						[145, 'expression'],
-						[146, 'condition'],
-						[146, 'message'],
-						[147, 'content'],
-						[148, 'right'],
-						[150, 'expressions'],
-						[151, 'expressions'],
-						[152, 'expressions'],
-						[152, 'cause'],
-						[156, 'condition'],
-						[157, 'condition'],
-						[162, 'target'],
-						[162, 'iterable'],
-						[163, 'condition'],
-						[169, 'value'],
-						[173, 'expression'],
-						[174, 'expression'],
-						[177, 'inClauses'],
-						[184, 'expression'],
-						[186, 'elements'],
-						[198, 'items'],
-						[199, 'items'],
-						[204, 'default'],
-						[205, 'default'],
-						[208, 'expression'],
-						[212, 'argument'],
-						[213, 'left'],
-						[213, 'right'],
-						[214, 'left'],
-						[214, 'right'],
-						[215, 'argument'],
-						[218, 'left'],
-						[219, 'body'],
-						[220, 'body'],
-						[222, 'left'],
-						[222, 'right'],
-						[223, 'elements'],
-						[225, 'content'],
-						[226, 'object'],
-						[227, 'object'],
-						[228, 'start'],
-						[228, 'stop'],
-						[229, 'function'],
-						[230, 'name'],
-						[231, 'content'],
-						[237, 'value'],
-						[242, 'key'],
-						[242, 'value'],
-						[243, 'body'],
-						[245, 'body'],
-						[246, 'body'],
-						[247, 'expression'],
-						[248, 'items'],
-						[249, 'target'],
-						[249, 'iterables'],
-						[250, 'condition'],
-						[251, 'consequence'],
-						[251, 'condition'],
-						[251, 'alternative'],
-						[255, 'expression'],
-						[262, 'expression'],
-						[266, 'elements'],
-						[269, 'items'],
-						[272, 'elements'],
-						[274, 'expression'],
-						[280, 'items'],
-						[282, 'items'],
-						[285, 'items'],
-						[286, 'items'],
-						[297, 'value'],
-						[297, 'alias'],
-						[298, 'values'],
-						[303, 'name'],
-						[303, 'value'],
-						[304, 'name'],
-						[305, 'name'],
-						[305, 'value'],
-						[306, 'elements'],
-						[312, 'primaryExpression'],
-						[313, 'expression'],
-						[357, 'content'],
-						[358, 'expression']
-					],
-					valueless: true
-				},
-				{
-					kind: 301,
-					builder: 'restPattern',
-					slots: [
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [301, 'pattern'],
-									kinds: [1, 89],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 100,
-									tokens: {
-										_: 89
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['pattern']
-						}
-					],
-					holders: [
-						[189, 'content'],
-						[191, 'left'],
-						[191, 'right'],
-						[193, 'key'],
-						[194, 'pattern'],
-						[271, 'items']
-					],
-					valueless: true
-				}
-			]
-		},
-		'pattern.rest.map': {
-			root: false,
-			arms: [
-				{
-					kind: 207,
-					builder: 'mapRestPattern',
-					slots: [
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [207, 'pattern'],
-									kinds: [1, 226, 227],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 99,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['pattern']
-						}
-					],
-					holders: [
-						[198, 'items'],
-						[230, 'name']
-					],
-					valueless: true
-				},
-				{
-					kind: 302,
-					builder: 'mapRestPattern',
-					slots: [
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [302, 'pattern'],
-									kinds: [1, 89],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 101,
-									tokens: {
-										_: 89
-									},
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['pattern']
-						}
-					],
-					holders: [
-						[189, 'content'],
-						[191, 'left'],
-						[191, 'right'],
-						[193, 'key'],
-						[194, 'pattern'],
-						[271, 'items']
-					],
-					valueless: true
-				}
-			]
-		},
-		'pattern.struct.field': {
-			root: true,
-			arms: [
-				{
-					kind: 194,
-					builder: 'keywordPattern',
-					slots: [
-						{
-							name: 'name',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [194, 'name'],
-									kinds: [1],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 102,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									}
-								}
-							]
-						},
-						{
-							name: 'pattern',
-							steps: [
-								{
-									key: 'pattern'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [194, 'pattern'],
-									kinds: [
-										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
-									],
-									tokens: {
-										_: 289
-									}
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['name', 'pattern']
-						}
-					],
-					valueless: true
-				}
-			],
-			flags: ['byReference', 'mutable']
-		},
-		'pattern.tuple': {
-			root: false,
-			arms: [
-				{
-					kind: 202,
+					kind: 201,
 					builder: 'tuplePattern',
 					slots: [
 						{
@@ -16982,15 +19704,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [202, 'elements'],
+									at: [201, 'elements'],
 									kinds: []
 								},
 								{
-									at: [280, 'items'],
-									kinds: [1, 201, 202, 203, 206, 226, 227],
+									at: [279, 'items'],
+									kinds: [1, 200, 201, 202, 205, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 95,
+									wordSite: 97,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17007,30 +19729,31 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
-							kinds: [1, 201, 202, 203, 206, 226, 227]
+							kinds: [1, 200, 201, 202, 205, 225, 226, 325]
 						}
 					],
 					holders: [
 						[162, 'target'],
+						[197, 'items'],
 						[198, 'items'],
-						[199, 'items'],
-						[204, 'name'],
-						[222, 'left'],
-						[223, 'elements'],
-						[249, 'target'],
-						[280, 'items'],
+						[203, 'name'],
+						[221, 'left'],
+						[222, 'elements'],
+						[248, 'target'],
+						[279, 'items'],
+						[302, 'name'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name']
+						[325, 'pattern']
 					],
 					valueless: true
 				},
 				{
-					kind: 283,
+					kind: 316,
 					builder: 'caseTuplePattern',
 					slots: [
 						{
@@ -17046,15 +19769,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [283, 'elements'],
+									at: [316, 'elements'],
 									kinds: []
 								},
 								{
-									at: [270, 'items'],
-									kinds: [],
+									at: [282, 'items'],
+									kinds: [300],
 									within: [
 										{
-											builder: 'listPatternCasePatterns',
+											builder: 'caseTuplePatternElements',
 											key: 'items'
 										}
 									],
@@ -17065,7 +19788,7 @@ export const build: PortableBuildTable = {
 									kinds: [190, 194],
 									within: [
 										{
-											builder: 'listPatternCasePatterns',
+											builder: 'caseTuplePatternElements',
 											key: 'items'
 										},
 										{
@@ -17078,14 +19801,14 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
-											builder: 'listPatternCasePatterns',
+											builder: 'caseTuplePatternElements',
 											key: 'items'
 										},
 										{
@@ -17109,32 +19832,30 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							slot: 'elements',
 							kinds: [
 								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 194, 195,
-								196, 197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+								196, 251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 300, 315, 316, 317
 							]
 						}
 					],
 					holders: [
 						[189, 'content'],
-						[191, 'left'],
-						[191, 'right'],
-						[193, 'key'],
+						[191, 'patterns'],
 						[194, 'pattern']
 					],
 					valueless: true
 				}
 			]
 		},
-		'pattern.tuple.bare': {
+		'pattern.expression.collection.tuple.bare': {
 			root: false,
 			arms: [
 				{
-					kind: 223,
+					kind: 222,
 					builder: 'bareTuplePattern',
 					slots: [
 						{
@@ -17145,15 +19866,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [223, 'elements'],
-									kinds: [1, 201, 202, 203, 206, 226, 227],
+									at: [222, 'elements'],
+									kinds: [1, 200, 201, 202, 205, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 96,
+									wordSite: 99,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -17164,7 +19885,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -17173,7 +19894,7 @@ export const build: PortableBuildTable = {
 					when: [
 						{
 							slot: 'elements',
-							kinds: [1, 201, 202, 203, 206, 226, 227]
+							kinds: [1, 200, 201, 202, 205, 225, 226, 325]
 						},
 						{
 							absent: [],
@@ -17182,21 +19903,21 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[162, 'target'],
-						[222, 'left'],
-						[222, 'right'],
-						[249, 'target'],
-						[255, 'expression'],
+						[221, 'left'],
+						[221, 'right'],
+						[248, 'target'],
+						[254, 'expression'],
+						[302, 'name'],
+						[302, 'value'],
 						[303, 'name'],
-						[303, 'value'],
 						[304, 'name'],
-						[305, 'name'],
-						[305, 'value'],
-						[358, 'expression']
+						[304, 'value'],
+						[372, 'expression']
 					],
 					valueless: true
 				},
 				{
-					kind: 281,
+					kind: 280,
 					builder: 'bareTuplePattern',
 					slots: [
 						{
@@ -17207,12 +19928,12 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [281, 'elements'],
-									kinds: [],
+									at: [280, 'elements'],
+									kinds: [300],
 									many: true
 								},
 								{
@@ -17229,10 +19950,10 @@ export const build: PortableBuildTable = {
 									at: [189, 'content'],
 									kinds: [
 										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
 									],
 									tokens: {
-										_: 289
+										_: 287
 									},
 									within: [
 										{
@@ -17256,7 +19977,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						trailingComma: {
 							presets: [],
 							delimiter: 2
@@ -17267,7 +19988,7 @@ export const build: PortableBuildTable = {
 							slot: 'elements',
 							kinds: [
 								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 194, 195,
-								196, 197, 252, 253, 260, 261, 283, 284, 289, 291, 292, 293, 294, 295, 296, 301, 302
+								196, 251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 300, 315, 316, 317
 							]
 						},
 						{
@@ -17279,16 +20000,156 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['trailingComma']
+			modifiers: ['trailingComma']
+		},
+		'pattern.expression.parenthesized': {
+			root: false,
+			arms: [
+				{
+					kind: 325,
+					builder: 'parenthesizedPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [325, 'pattern'],
+									kinds: [1, 201, 202, 225, 226, 325],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 98,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							slot: 'pattern',
+							kinds: [1, 201, 202, 225, 226, 325]
+						},
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					holders: [
+						[162, 'target'],
+						[198, 'items'],
+						[221, 'left'],
+						[222, 'elements'],
+						[248, 'target'],
+						[279, 'items'],
+						[302, 'name'],
+						[303, 'name'],
+						[304, 'name'],
+						[325, 'pattern']
+					],
+					valueless: true
+				},
+				{
+					kind: 317,
+					builder: 'caseParenthesizedPattern',
+					slots: [
+						{
+							name: 'pattern',
+							steps: [
+								{
+									key: 'pattern',
+									stored: '_pattern'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [317, 'pattern'],
+									kinds: []
+								},
+								{
+									at: [188, 'content'],
+									kinds: [190, 194],
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
+									],
+									tokens: {
+										_: 287
+									},
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										},
+										{
+											builder: 'simplePattern',
+											key: 'content'
+										}
+									]
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							slot: 'pattern',
+							kinds: [
+								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 194, 195,
+								196, 251, 252, 259, 260, 287, 290, 291, 292, 293, 294, 295, 315, 316, 317
+							]
+						},
+						{
+							absent: [],
+							required: ['pattern']
+						}
+					],
+					holders: [
+						[189, 'content'],
+						[191, 'patterns'],
+						[194, 'pattern']
+					],
+					valueless: true
+				}
+			]
 		},
 		'pattern.wildcard': {
 			root: true,
 			arms: [
 				{
-					kind: 289,
+					kind: 287,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -17314,9 +20175,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [146, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17349,9 +20210,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [146, 'message'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17372,7 +20233,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -17387,15 +20248,15 @@ export const build: PortableBuildTable = {
 			root: false,
 			arms: [
 				{
-					kind: 311,
+					kind: 310,
 					builder: 'suiteEmpty',
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
-							value: 311
+							value: 310
 						},
 						{
 							empty: ['statements']
@@ -17414,8 +20275,8 @@ export const build: PortableBuildTable = {
 						[167, 'body'],
 						[170, 'body'],
 						[179, 'body'],
-						[317, 'body'],
-						[359, 'body']
+						[327, 'body'],
+						[373, 'body']
 					],
 					valueless: true
 				},
@@ -17440,7 +20301,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -17461,7 +20322,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -17480,9 +20341,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17522,7 +20383,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -17533,9 +20394,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -17575,7 +20436,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
@@ -17583,11 +20444,11 @@ export const build: PortableBuildTable = {
 							default: true
 						}
 					],
-					holders: [[310, 'block']],
+					holders: [[309, 'block']],
 					valueless: true
 				},
 				{
-					kind: 319,
+					kind: 329,
 					builder: 'blockClassDeclaration',
 					slots: [
 						{
@@ -17602,12 +20463,12 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [319, 'statements'],
-									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 359],
+									at: [329, 'statements'],
+									kinds: [156, 159, 162, 163, 164, 167, 179, 327, 373],
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -17628,7 +20489,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -17647,9 +20508,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17674,8 +20535,8 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [321, 'definition'],
-									kinds: [179, 317, 359],
+									at: [331, 'definition'],
+									kinds: [179, 327, 373],
 									within: [
 										{
 											builder: 'decoratedDefinitionClassDeclaration',
@@ -17689,20 +20550,20 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
-															at: [321, 'decorators'],
+															at: [331, 'decorators'],
 															kinds: [],
 															many: true
 														},
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -17742,18 +20603,18 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
-							value: 319
+							value: 329
 						}
 					],
-					holders: [[320, 'blockClassDeclaration']],
+					holders: [[330, 'blockClassDeclaration']],
 					valueless: true
 				},
 				{
-					kind: 309,
+					kind: 308,
 					builder: 'suiteInline',
 					slots: [
 						{
@@ -17765,15 +20626,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -17790,7 +20651,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -17805,9 +20666,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17838,11 +20699,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							variant: '_suite',
-							value: 309
+							value: 308
 						},
 						{
 							absent: [],
@@ -17862,8 +20723,8 @@ export const build: PortableBuildTable = {
 						[167, 'body'],
 						[170, 'body'],
 						[179, 'body'],
-						[317, 'body'],
-						[359, 'body']
+						[327, 'body'],
+						[373, 'body']
 					],
 					valueless: true
 				}
@@ -17876,7 +20737,7 @@ export const build: PortableBuildTable = {
 					kind: 154,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -17889,7 +20750,7 @@ export const build: PortableBuildTable = {
 					kind: 155,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -17903,7 +20764,7 @@ export const build: PortableBuildTable = {
 					builder: 'deleteStatement',
 					slots: [
 						{
-							name: 'expressions',
+							name: 'targets',
 							steps: [
 								{
 									key: 'expressions'
@@ -17915,9 +20776,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [151, 'expressions'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17938,11 +20799,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['expressions']
+							required: ['targets']
 						}
 					],
 					valueless: true
@@ -17956,7 +20817,7 @@ export const build: PortableBuildTable = {
 					kind: 153,
 					slots: [],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -17981,7 +20842,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [177, 'code'],
-									kinds: [1, 253],
+									kinds: [1, 252],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 39,
@@ -17993,22 +20854,22 @@ export const build: PortableBuildTable = {
 							]
 						},
 						{
-							name: 'inClauses',
+							name: 'globals',
 							steps: [
 								{
-									key: 'inClauses',
+									key: 'globals',
 									optional: true
 								}
 							],
-							multiple: true,
-							list: true,
+							multiple: false,
+							list: false,
 							seats: [
 								{
-									at: [177, 'inClauses'],
+									at: [177, 'globals'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18016,8 +20877,42 @@ export const build: PortableBuildTable = {
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
-									},
-									many: true
+									}
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'locals',
+							steps: [
+								{
+									key: 'locals',
+									optional: true
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [177, 'locals'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 41,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
 								}
 							],
 							takers: {
@@ -18030,7 +20925,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -18056,7 +20951,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -18075,7 +20970,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -18106,9 +21001,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [156, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18144,7 +21039,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [158, 'body'],
-									kinds: [309, 311],
+									kinds: [308, 310],
 									within: [
 										{
 											builder: 'elseClause',
@@ -18154,7 +21049,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [310, 'block'],
+									at: [309, 'block'],
 									kinds: [185],
 									within: [
 										{
@@ -18177,7 +21072,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'consequence',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18199,7 +21094,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18220,7 +21115,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -18239,9 +21134,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18281,7 +21176,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -18292,9 +21187,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -18344,7 +21239,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18366,7 +21261,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18387,7 +21282,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -18406,9 +21301,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18448,7 +21343,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -18459,9 +21354,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -18507,7 +21402,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'consequence',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18516,15 +21411,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18541,7 +21436,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -18556,9 +21451,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18599,7 +21494,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18611,11 +21506,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18632,7 +21527,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -18647,9 +21542,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18684,7 +21579,7 @@ export const build: PortableBuildTable = {
 						[0, 2, 3]
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -18710,13 +21605,13 @@ export const build: PortableBuildTable = {
 								{
 									at: [157, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 41,
+									wordSite: 42,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -18748,7 +21643,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [158, 'body'],
-									kinds: [309, 311],
+									kinds: [308, 310],
 									within: [
 										{
 											builder: 'elseClause',
@@ -18758,7 +21653,7 @@ export const build: PortableBuildTable = {
 									]
 								},
 								{
-									at: [310, 'block'],
+									at: [309, 'block'],
 									kinds: [185],
 									within: [
 										{
@@ -18781,7 +21676,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'consequence',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18803,7 +21698,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18824,7 +21719,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -18843,9 +21738,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18885,7 +21780,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -18896,9 +21791,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -18948,7 +21843,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -18970,7 +21865,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -18991,7 +21886,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -19010,9 +21905,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19052,7 +21947,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -19063,9 +21958,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -19111,7 +22006,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'consequence',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -19120,15 +22015,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -19145,7 +22040,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -19160,9 +22055,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19203,7 +22098,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -19215,11 +22110,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -19236,7 +22131,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -19251,9 +22146,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19288,7 +22183,7 @@ export const build: PortableBuildTable = {
 						[0, 2, 3]
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19319,7 +22214,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -19327,8 +22222,8 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [360, 'names'],
-									kinds: [142, 187],
+									at: [326, 'names'],
+									kinds: [187, 311],
 									within: [
 										{
 											builder: 'names',
@@ -19341,7 +22236,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19360,17 +22255,17 @@ export const build: PortableBuildTable = {
 					builder: 'importFromStatement',
 					slots: [
 						{
-							name: 'moduleName',
+							name: 'module',
 							steps: [
 								{
-									key: 'moduleName'
+									key: 'module'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [140, 'moduleName'],
+									at: [140, 'module'],
 									kinds: [138, 187]
 								}
 							]
@@ -19383,7 +22278,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -19428,11 +22323,11 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['moduleName', 'names']
+							required: ['module', 'names']
 						}
 					],
 					valueless: true
@@ -19454,7 +22349,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -19495,7 +22390,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -19525,7 +22420,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [162, 'target'],
-									kinds: [1, 201, 202, 203, 206, 223, 226, 227],
+									kinds: [1, 200, 201, 202, 205, 222, 225, 226, 325],
 									leaf: 'identifier',
 									texts: [1],
 									wordSite: 23,
@@ -19549,9 +22444,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [162, 'iterable'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19576,7 +22471,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -19598,7 +22493,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -19619,7 +22514,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -19638,9 +22533,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19680,7 +22575,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -19691,9 +22586,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -19743,7 +22638,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -19765,7 +22660,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -19786,7 +22681,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -19805,9 +22700,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19847,7 +22742,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -19858,9 +22753,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -19906,7 +22801,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -19915,15 +22810,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -19940,7 +22835,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -19955,9 +22850,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19998,7 +22893,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -20010,11 +22905,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -20031,7 +22926,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -20046,9 +22941,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20079,7 +22974,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -20104,7 +22999,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'statement.loop.while': {
 			root: true,
@@ -20126,9 +23021,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [163, 'condition'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20153,7 +23048,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -20175,7 +23070,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -20196,7 +23091,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -20215,9 +23110,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20257,7 +23152,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -20268,9 +23163,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -20320,7 +23215,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -20342,7 +23237,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -20363,7 +23258,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -20382,9 +23277,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20424,7 +23319,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -20435,9 +23330,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -20483,7 +23378,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -20492,15 +23387,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -20517,7 +23412,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -20532,9 +23427,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20575,7 +23470,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -20587,11 +23482,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -20608,7 +23503,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -20623,9 +23518,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20656,7 +23551,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20678,8 +23573,7 @@ export const build: PortableBuildTable = {
 							name: 'subject',
 							steps: [
 								{
-									key: 'subject',
-									stored: '_subject'
+									key: 'subject'
 								}
 							],
 							multiple: false,
@@ -20687,15 +23581,10 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [159, 'subject'],
-									kinds: [266],
-									refined: [266]
-								},
-								{
-									at: [266, 'elements'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20703,13 +23592,7 @@ export const build: PortableBuildTable = {
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'subjects',
-											key: 'elements'
-										}
-									]
+									}
 								}
 							],
 							takers: {
@@ -20751,7 +23634,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20777,7 +23660,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: true,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -20796,7 +23679,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -20811,7 +23694,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 288,
+					kind: 286,
 					builder: 'printStatementPlain',
 					slots: [
 						{
@@ -20823,19 +23706,19 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [288, 'arguments'],
+									at: [286, 'arguments'],
 									kinds: []
 								},
 								{
-									at: [285, 'items'],
+									at: [283, 'items'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20863,8 +23746,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						trailingComma: {
+					modifiers: {
+						suppressNewline: {
 							presets: [],
 							delimiter: 2,
 							list: [
@@ -20884,7 +23767,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				},
 				{
-					kind: 287,
+					kind: 285,
 					builder: 'printStatementChevron',
 					slots: [
 						{
@@ -20900,15 +23783,15 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [287, 'arguments'],
+									at: [285, 'arguments'],
 									kinds: []
 								},
 								{
-									at: [286, 'items'],
+									at: [284, 'items'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20952,9 +23835,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [145, 'expression'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20975,8 +23858,8 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
-						trailingComma: {
+					modifiers: {
+						suppressNewline: {
 							presets: [],
 							delimiter: 2,
 							list: [
@@ -20997,7 +23880,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['trailingComma']
+			modifiers: ['suppressNewline']
 		},
 		'statement.resource': {
 			root: true,
@@ -21014,7 +23897,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -21022,7 +23905,7 @@ export const build: PortableBuildTable = {
 									kinds: [168]
 								},
 								{
-									at: [307, 'items'],
+									at: [306, 'items'],
 									kinds: [169],
 									within: [
 										{
@@ -21033,7 +23916,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [267, 'items'],
+									at: [265, 'items'],
 									kinds: [169],
 									within: [
 										{
@@ -21055,7 +23938,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -21077,7 +23960,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -21098,7 +23981,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -21117,9 +24000,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21159,7 +24042,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -21170,9 +24053,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -21218,7 +24101,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -21227,15 +24110,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -21252,7 +24135,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -21267,9 +24150,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21300,7 +24183,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {
+					modifiers: {
 						async: {
 							presets: [
 								{
@@ -21325,7 +24208,7 @@ export const build: PortableBuildTable = {
 					valueless: true
 				}
 			],
-			flags: ['async']
+			modifiers: ['async']
 		},
 		'statement.return': {
 			root: true,
@@ -21348,9 +24231,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [150, 'expressions'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21371,7 +24254,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -21398,9 +24281,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [152, 'expressions'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 206, 208,
-										210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247,
-										251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 186, 209, 210,
+										211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251,
+										252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21433,9 +24316,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [152, 'cause'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251,
-										252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246, 250, 251, 252,
+										259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21456,7 +24339,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -21499,7 +24382,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -21521,7 +24404,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -21542,7 +24425,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -21561,9 +24444,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21603,7 +24486,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -21614,9 +24497,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -21666,7 +24549,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -21688,7 +24571,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -21709,7 +24592,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -21728,9 +24611,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21770,7 +24653,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -21781,9 +24664,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -21827,7 +24710,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteBlock',
-									kinds: [310],
+									kinds: [309],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -21849,7 +24732,7 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -21870,7 +24753,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatements',
@@ -21889,9 +24772,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21931,7 +24814,7 @@ export const build: PortableBuildTable = {
 														}
 													],
 													multiple: true,
-													nonEmpty: true,
+													minimum: 1,
 													list: true,
 													seats: [
 														{
@@ -21942,9 +24825,9 @@ export const build: PortableBuildTable = {
 														{
 															at: [184, 'expression'],
 															kinds: [
-																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206,
-																208, 210, 211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 238, 239, 240, 241, 243,
-																244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+																1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209,
+																210, 211, 212, 213, 214, 217, 218, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244,
+																245, 246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 															],
 															leaf: 'identifier',
 															texts: [1],
@@ -21996,7 +24879,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -22008,11 +24891,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -22029,7 +24912,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -22044,9 +24927,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22087,7 +24970,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -22099,11 +24982,11 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -22120,7 +25003,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -22135,9 +25018,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22172,7 +25055,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'body',
 									builder: 'suiteInline',
-									kinds: [309],
+									kinds: [308],
 									empty: 'suiteEmpty'
 								},
 								{
@@ -22181,15 +25064,15 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
-									at: [309, 'statements'],
+									at: [308, 'statements'],
 									kinds: []
 								},
 								{
-									at: [265, 'items'],
+									at: [264, 'items'],
 									kinds: [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178],
 									tokens: {
 										break: 154,
@@ -22206,7 +25089,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [144, 'content'],
-									kinds: [287, 288],
+									kinds: [285, 286],
 									within: [
 										{
 											builder: 'simpleStatementsElements',
@@ -22221,9 +25104,9 @@ export const build: PortableBuildTable = {
 								{
 									at: [147, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 221, 222, 225, 226, 227, 229, 238, 239, 240, 241, 243, 244, 245,
-										246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295, 303, 304, 305, 306
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 209, 210, 211,
+										212, 213, 214, 217, 218, 220, 221, 224, 225, 226, 228, 237, 238, 239, 240, 242, 243, 244, 245, 246,
+										250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294, 302, 303, 304, 305
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22254,7 +25137,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [],
 					valueless: true
 				}
@@ -22264,7 +25147,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 235,
+					kind: 234,
 					builder: 'constrainedType',
 					slots: [
 						{
@@ -22279,15 +25162,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [235, 'baseType'],
+									at: [234, 'baseType'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22324,15 +25207,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [235, 'constraint'],
+									at: [234, 'constraint'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22359,7 +25242,7 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22370,29 +25253,85 @@ export const build: PortableBuildTable = {
 				}
 			]
 		},
-		'type.generic': {
+		'type.expression.binary.logical.or': {
 			root: true,
 			arms: [
 				{
 					kind: 233,
+					builder: 'unionType',
+					slots: [
+						{
+							name: 'types',
+							steps: [
+								{
+									key: 'types'
+								}
+							],
+							multiple: true,
+							minimum: 2,
+							list: true,
+							seats: [
+								{
+									at: [233, 'types'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 232, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291,
+										292, 293, 294
+									],
+									leaf: 'identifier',
+									texts: [1],
+									wordSite: 108,
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									},
+									many: true
+								}
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						}
+					],
+					presets: [],
+					modifiers: {},
+					when: [
+						{
+							absent: [],
+							required: ['types']
+						}
+					],
+					valueless: true
+				}
+			]
+		},
+		'type.expression.instantiation': {
+			root: true,
+			arms: [
+				{
+					kind: 232,
 					builder: 'genericType',
 					slots: [
 						{
-							name: 'name',
+							name: 'type',
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							multiple: false,
 							list: false,
 							seats: [
 								{
-									at: [233, 'name'],
+									at: [232, 'type'],
 									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 104,
+									wordSite: 107,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
@@ -22414,7 +25353,7 @@ export const build: PortableBuildTable = {
 								}
 							],
 							multiple: false,
-							nonEmpty: true,
+							minimum: 1,
 							list: true,
 							seats: [
 								{
@@ -22422,7 +25361,7 @@ export const build: PortableBuildTable = {
 									kinds: []
 								},
 								{
-									at: [268, 'items'],
+									at: [266, 'items'],
 									kinds: [],
 									within: [
 										{
@@ -22433,11 +25372,11 @@ export const build: PortableBuildTable = {
 									many: true
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22468,22 +25407,22 @@ export const build: PortableBuildTable = {
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
-							required: ['name', 'typeArguments']
+							required: ['type', 'typeArguments']
 						}
 					],
 					valueless: true
 				}
 			]
 		},
-		'type.nullable': {
+		'type.expression.instantiation.nullable': {
 			root: true,
 			arms: [
 				{
-					kind: 233,
+					kind: 232,
 					builder: 'genericType',
 					slots: [
 						{
@@ -22507,15 +25446,15 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [268, 'items'],
+									at: [266, 'items'],
 									kinds: []
 								},
 								{
-									at: [231, 'content'],
+									at: [230, 'content'],
 									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 210, 211, 212,
+										213, 214, 217, 218, 225, 226, 228, 231, 232, 233, 234, 235, 237, 238, 239, 240, 242, 243, 244, 245,
+										246, 250, 251, 252, 259, 260, 261, 290, 291, 292, 293, 294
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22563,14 +25502,14 @@ export const build: PortableBuildTable = {
 						{
 							steps: [
 								{
-									key: 'name'
+									key: 'type'
 								}
 							],
 							text: 'Optional',
 							builder: 'identifier'
 						}
 					],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
@@ -22585,7 +25524,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 232,
+					kind: 231,
 					builder: 'splatType',
 					slots: [
 						{
@@ -22599,135 +25538,36 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [232, 'type'],
-									kinds: [1, 233],
+									at: [231, 'type'],
+									kinds: [
+										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 210, 213, 214, 225,
+										226, 228, 232, 235, 237, 238, 239, 240, 242, 243, 244, 245, 246, 251, 252, 259, 260, 261, 290, 291,
+										292, 293, 294
+									],
 									leaf: 'identifier',
 									texts: [1],
-									wordSite: 106,
+									wordSite: 110,
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'
 									}
 								}
-							]
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
 						}
 					],
 					presets: [],
-					flags: {},
+					modifiers: {},
 					when: [
 						{
 							absent: [],
 							required: ['type']
-						}
-					],
-					valueless: true
-				}
-			]
-		},
-		'type.union': {
-			root: true,
-			arms: [
-				{
-					kind: 234,
-					builder: 'unionType',
-					slots: [
-						{
-							name: 'left',
-							steps: [
-								{
-									key: 'left',
-									stored: '_left'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [234, 'left'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						},
-						{
-							name: 'right',
-							steps: [
-								{
-									key: 'right',
-									stored: '_right'
-								}
-							],
-							multiple: false,
-							list: false,
-							seats: [
-								{
-									at: [234, 'right'],
-									kinds: []
-								},
-								{
-									at: [231, 'content'],
-									kinds: [
-										1, 63, 68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 148, 206, 208, 210,
-										211, 212, 213, 214, 215, 218, 219, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243,
-										244, 245, 246, 247, 251, 252, 253, 260, 261, 262, 291, 292, 293, 294, 295
-									],
-									leaf: 'identifier',
-									texts: [1],
-									wordSite: 4,
-									pattern: {
-										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
-										flags: 'u'
-									},
-									within: [
-										{
-											builder: 'type',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['left', 'right']
 						}
 					],
 					valueless: true
@@ -22754,7 +25594,7 @@ export const build: PortableBuildTable = {
 	tokens: {
 		'124': [],
 		'127': [],
-		'253': ['stringStart', 'stringEnd']
+		'252': ['stringStart', 'stringEnd']
 	},
 	delimiters: {
 		'124': {
@@ -22829,9 +25669,7 @@ export const build: PortableBuildTable = {
 		'Constants',
 		'ConstrainedTypeParameters',
 		'Coroutines',
-		'Decorators',
 		'DefaultArguments',
-		'DefaultParameterForms',
 		'Destructuring',
 		'EllipsisLiteral',
 		'Encapsulation',
@@ -22843,7 +25681,6 @@ export const build: PortableBuildTable = {
 		'ForEachTargets',
 		'FormatStrings',
 		'FromImports',
-		'FunctionDecorators',
 		'Generators',
 		'Generic',
 		'GenericClasses',
@@ -22852,6 +25689,7 @@ export const build: PortableBuildTable = {
 		'IfAlternative',
 		'ImplicitConcatenation',
 		'ImportAliases',
+		'ImportLists',
 		'KeyValuePairs',
 		'LeadingPointFloats',
 		'LiteralFacets',
@@ -22864,6 +25702,8 @@ export const build: PortableBuildTable = {
 		'MultilineStrings',
 		'MultipleInheritance',
 		'NamedArguments',
+		'NamedImports',
+		'NamespaceImports',
 		'NestedTypes',
 		'NullableTypes',
 		'ObjectOriented',
@@ -22901,10 +25741,12 @@ export const build: PortableBuildTable = {
 		'WildcardPatterns'
 	],
 	folds: {
+		'187': [319],
+		'189': [318],
+		'205': [300],
 		'206': [301],
-		'207': [302],
-		'219': [220],
-		'223': [281]
+		'218': [219],
+		'222': [280]
 	},
 	wordSites: [
 		{
@@ -23024,7 +25866,7 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'Subjects.elements',
+			site: 'MatchStatement.subject',
 			words: 0
 		},
 		{
@@ -23068,7 +25910,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'ExecStatement.inClauses',
+			site: 'ExecStatement.globals',
+			words: 0
+		},
+		{
+			site: 'ExecStatement.locals',
 			words: 0
 		},
 		{
@@ -23112,7 +25958,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'AliasedImport.rename',
+			site: 'AliasedImport.name',
+			words: 0
+		},
+		{
+			site: 'NamespaceImportDeclaration.name',
 			words: 0
 		},
 		{
@@ -23120,7 +25970,7 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'KeywordArgument.name',
+			site: 'KeywordArgument.parameter',
 			words: 0
 		},
 		{
@@ -23144,7 +25994,7 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'Call.function',
+			site: 'Call.callee',
 			words: 0
 		},
 		{
@@ -23292,6 +26142,10 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
+			site: 'ParenthesizedPattern.pattern',
+			words: 0
+		},
+		{
 			site: 'PatternList.elements',
 			words: 0
 		},
@@ -23313,10 +26167,10 @@ export const build: PortableBuildTable = {
 		},
 		{
 			site: 'SplatPatternDictionary.pattern',
-			words: 1
+			words: 2
 		},
 		{
-			site: 'KeywordPattern.name',
+			site: 'KeywordPattern.member',
 			words: 0
 		},
 		{
@@ -23324,7 +26178,11 @@ export const build: PortableBuildTable = {
 			words: 0
 		},
 		{
-			site: 'GenericType.name',
+			site: 'GenericType.type',
+			words: 0
+		},
+		{
+			site: 'UnionType.types',
 			words: 0
 		},
 		{
@@ -23415,6 +26273,44 @@ export const build: PortableBuildTable = {
 			or: 'is a reserved word',
 			yield: 'is a reserved word',
 			_: 89
+		},
+		{
+			False: 'is a reserved word',
+			await: 'is a reserved word',
+			else: 'is a reserved word',
+			import: 'is a reserved word',
+			pass: 'is a reserved word',
+			None: 'is a reserved word',
+			break: 'is a reserved word',
+			except: 'is a reserved word',
+			in: 'is a reserved word',
+			raise: 'is a reserved word',
+			True: 'is a reserved word',
+			class: 'is a reserved word',
+			finally: 'is a reserved word',
+			is: 'is a reserved word',
+			return: 'is a reserved word',
+			and: 'is a reserved word',
+			continue: 'is a reserved word',
+			for: 'is a reserved word',
+			lambda: 'is a reserved word',
+			try: 'is a reserved word',
+			as: 'is a reserved word',
+			def: 'is a reserved word',
+			from: 'is a reserved word',
+			nonlocal: 'is a reserved word',
+			while: 'is a reserved word',
+			assert: 'is a reserved word',
+			del: 'is a reserved word',
+			global: 'is a reserved word',
+			not: 'is a reserved word',
+			with: 'is a reserved word',
+			async: 'is a reserved word',
+			elif: 'is a reserved word',
+			if: 'is a reserved word',
+			or: 'is a reserved word',
+			yield: 'is a reserved word',
+			_: 'is a reserved word'
 		}
 	]
 };

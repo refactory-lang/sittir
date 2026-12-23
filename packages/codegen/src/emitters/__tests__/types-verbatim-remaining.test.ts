@@ -1,12 +1,17 @@
+import { FromEmitter } from '../from.ts';
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import type { PropertyName, TypeExpression } from '../inputs/type-expression.ts';
-import type { InterfaceItem, NamespaceMember, TypesItem } from '../inputs/types.ts';
+import type { InterfaceItem, NamespaceMember, TypesEmitInput, TypesItem } from '../inputs/types.ts';
+import { signatureTypes } from '../type-references.ts';
+import { builderNamespaceFiles } from '../overlays/builder-namespace.ts';
+import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
+import { verbatimValueTexts } from '../value-expression.ts';
 import { emitTypesModules } from '../types.ts';
-import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType } from '../type-expression.ts';
+import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType, verbatimTypeTexts } from '../type-expression.ts';
 
-const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm'];
+const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
 
 const SURFACE_MAIN_TYPE_SITES = [
 	'$type/member',
@@ -50,6 +55,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'arrayType':
 			return locations(type.element, top, context);
 		case 'restType':
+		case 'tupleParameter':
 		case 'readonlyType':
 		case 'parenthesizedType':
 		case 'keyofType':
@@ -62,6 +68,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'typeIdentifier':
 		case 'qualifiedIdentifier':
 		case 'literalType':
+		case 'typeofType':
 			return [];
 	}
 }
@@ -93,7 +100,7 @@ function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 
 	});
 }
 
-const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader']);
+const ITEM_KINDS: ReadonlySet<string> = new Set(['import', 'namespaceImport', 'exportStar', 'typeAlias', 'interface', 'enum', 'namespace', 'lookupTable', 'kindNameReader', 'builderNamespace', 'exportTypes', 'exportFrom', 'constant', 'text', 'function']);
 
 describe('the types module input', async () => {
 	const grammars = ['rust', 'typescript'];
@@ -169,3 +176,100 @@ describe('the verbatim type walker', () => {
 		expect(verbatimSites([interfaceOf([{ name: '__slotHints__', type: objectType([{ name: 'a', type: genericType('SlotHint', arrayType(verbatimType('X'))) }]) }])])).toEqual(['__slotHints__/SlotHint#0']);
 	});
 });
+
+const OVERLAY_TEXT_SITES = ['routes Routes/member', 'ir builderNamespace/value', 'routes text combinators', 'loose text seated builders', 'strict text seated builders'];
+
+function overlayTextSites(modules: Readonly<Record<string, TypesEmitInput>>): string[] {
+	return Object.entries(modules).flatMap(([path, input]) => {
+		const module = path.replace('factories/overlays/', '').replace('factories/', '').replace('.ts', '');
+		return input.items.flatMap((item) => {
+			if (item.kind === 'interface') return item.members.some((member) => verbatimTypeTexts(member.type).length > 0) ? [`${module} ${item.name}/member`] : [];
+			if (item.kind === 'builderNamespace') return item.decls.some((decl) => verbatimValueTexts(decl.value).length > 0) ? [`${module} ${item.name}/value`] : [];
+			if (item.kind === 'text') return [`${module} text ${item.site}`];
+			return [];
+		});
+	});
+}
+
+describe('the overlay module inputs', async () => {
+	const emittedOverlays = await Promise.all(
+		['rust', 'typescript'].map(async (grammar) => {
+			const { nodeMap } = await emitReadyModel(grammar);
+			return builderNamespaceFiles({ nodeMap, wires: collectPolymorphWires(nodeMap) }).modules;
+		})
+	);
+
+	it('carries text only in the sub-builder function types, the verbatim values of the locals and the combinator bodies', () => {
+		const all = new Set<string>();
+		for (const modules of emittedOverlays) {
+			const found = overlayTextSites(modules);
+			expect(found.filter((site) => !OVERLAY_TEXT_SITES.includes(site))).toEqual([]);
+			found.forEach((site) => all.add(site));
+		}
+		expect([...all].sort()).toEqual([...OVERLAY_TEXT_SITES].sort());
+	});
+
+	it('opens each module with its imports and holds no item that is source text', () => {
+		for (const modules of emittedOverlays) {
+			for (const input of Object.values(modules)) {
+				expect(input.items.filter((item) => !ITEM_KINDS.has(item.kind))).toEqual([]);
+				expect(input.items[0]!.kind).toMatch(/import|namespaceImport/);
+			}
+		}
+	});
+}, FULL_PIPELINE_TIMEOUT);
+
+const COERCE_TEXT_SITES = ['_fromOptionedRows value', '_leafRegistry value', 'text coercer text'];
+
+function coerceTextSites(input: TypesEmitInput): string[] {
+	return input.items.flatMap((item) => {
+		if (item.kind === 'text') return [`text ${item.site}`];
+		if (item.kind === 'constant') return [...(verbatimTypeTexts(item.type).length > 0 ? [`${item.name} type`] : []), ...(verbatimValueTexts(item.value).length > 0 ? [`${item.name} value`] : [])];
+		if (item.kind === 'interface') return item.members.some((member) => verbatimTypeTexts(member.type).length > 0) ? [`${item.name} member`] : [];
+		return [];
+	});
+}
+
+function coercerLeaves(input: TypesEmitInput): [writer: string, leaves: number][] {
+	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
+}
+
+const COERCER_VERBATIM_LEAVES = { branch: 0, 'field resolver': 0, keyword: 0, 'leaf text': 0, 'rest param': 0 };
+
+describe('the coercer module input', async () => {
+	const inputs = await Promise.all(
+		['rust', 'typescript'].map(async (grammar) => {
+			const { nodeMap, generatedIdTables } = await emitReadyModel(grammar);
+			const emitter = new FromEmitter({ grammar, nodeMap, generatedIdTables });
+			for (const [kind, node] of nodeMap.nodes) emitter.dispatchNode(kind, node);
+			return emitter.finalize();
+		})
+	);
+
+	it('carries text only at the sites that still write it', () => {
+		const all = new Set<string>();
+		for (const input of inputs) {
+			const found = coerceTextSites(input);
+			expect(found.filter((site) => !COERCE_TEXT_SITES.includes(site))).toEqual([]);
+			found.forEach((site) => all.add(site));
+		}
+		expect([...all].sort()).toEqual([...COERCE_TEXT_SITES].sort());
+	});
+
+	it('holds each field resolver as an item', () => {
+		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
+		expect(text.match(/^export function \w+\(value: T\.\w+\.LooseConfig\[.*$/gm) ?? []).toEqual([]);
+	});
+
+	it('leaves only fold coercers, whose result is still text, as text', () => {
+		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
+		const signatures = text.match(/^export function coerce\w+[<(].*$/gm) ?? [];
+		expect(signatures.filter((line) => !/FoldBuilt<|\): ReturnType<typeof F\.\w+> \{$|unknown\[\]|\(\.\.\.input: T\./.test(line)).slice(0, 8)).toEqual([]);
+	});
+
+	it('holds each coercer signature as an item, with no type text from any helper', () => {
+		const leaves: Record<string, number> = {};
+		for (const [writer, count] of inputs.flatMap(coercerLeaves)) leaves[writer] = (leaves[writer] ?? 0) + count;
+		expect(leaves).toEqual(COERCER_VERBATIM_LEAVES);
+	});
+}, FULL_PIPELINE_TIMEOUT);

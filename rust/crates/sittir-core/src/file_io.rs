@@ -55,9 +55,14 @@ impl fmt::Display for FileError {
 impl std::error::Error for FileError {}
 
 /// The text of the file at `path`, refused when it can't be read or isn't
-/// valid UTF-8.
+/// valid UTF-8. Check the target before opening it so a FIFO with no
+/// writer does not block the caller.
 pub fn read_source(path: &Path) -> Result<String, FileError> {
-    let bytes = fs::read(path).map_err(|cause| FileError::Read { path: path.to_owned(), cause })?;
+    let refused = |cause| FileError::Read { path: path.to_owned(), cause };
+    if !fs::metadata(path).map_err(refused)?.is_file() {
+        return Err(refused(io::Error::other("it is not a regular file")));
+    }
+    let bytes = fs::read(path).map_err(refused)?;
     String::from_utf8(bytes).map_err(|error| FileError::Encoding { path: path.to_owned(), byte: error.utf8_error().valid_up_to() })
 }
 
@@ -484,6 +489,27 @@ mod tests {
             assert_eq!(fs::read_to_string(&path).unwrap(), "fn a() {}\n");
         }
         assert_eq!(entries(&dir).len(), 2);
+    }
+
+    #[test]
+    fn a_source_must_be_a_regular_file() {
+        let dir = directory("read-special");
+        let check = |path: &Path| {
+            let error = read_source(path).unwrap_err();
+            assert!(matches!(error, FileError::Read { .. }), "{error:?}");
+            assert!(error.to_string().contains("not a regular file"), "{error}");
+            assert!(error.to_string().contains(&path.display().to_string()), "{error}");
+        };
+        check(&dir);
+        #[cfg(unix)]
+        {
+            let pipe = dir.join("pipe");
+            assert!(std::process::Command::new("mkfifo").arg(&pipe).status().unwrap().success());
+            check(&pipe);
+            let link = dir.join("link");
+            std::os::unix::fs::symlink(pipe, &link).unwrap();
+            check(&link);
+        }
     }
 
     #[test]

@@ -2,9 +2,7 @@
 import type * as F from '../raw.js';
 import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
-
 export type { Routes };
-
 export interface Groups<Builders extends AnyBuilders> {
 	readonly expression: {
 		readonly as: Builders['buildAsExpression'];
@@ -47,12 +45,11 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly nonNull: Builders['buildNonNullExpression'];
 	};
 	readonly type: {
-		readonly function: Builders['buildFunctionType'];
 		readonly readonly: Builders['buildReadonlyType'];
-		readonly constructor: Builders['buildConstructorType'];
 		readonly infer: Builders['buildInferType'];
-		readonly queryMemberExpressionInAnnotation: Builders['buildTypeQueryMemberExpressionInTypeAnnotation'];
-		readonly queryCallExpressionInAnnotation: Builders['buildTypeQueryCallExpressionInTypeAnnotation'];
+		readonly conditional: Builders['buildConditionalType'];
+		readonly function: Builders['buildFunctionType'];
+		readonly constructor: Builders['buildConstructorType'];
 	};
 	readonly primaryType: {
 		readonly parenthesized: Builders['buildParenthesizedType'];
@@ -62,17 +59,20 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly object: Overlay.Routes<Builders>['objectType'];
 		readonly array: Builders['buildArrayType'];
 		readonly tuple: Builders['buildTupleType'];
-		readonly flowMaybe: Builders['buildFlowMaybeType'];
 		readonly query: Builders['buildTypeQuery'];
 		readonly indexQuery: Builders['buildIndexTypeQuery'];
 		readonly this: typeof F.buildThisType;
-		readonly existential: typeof F.buildExistentialType;
 		readonly literal: Overlay.Routes<Builders>['literalType'];
 		readonly lookup: Builders['buildLookupType'];
-		readonly conditional: Builders['buildConditionalType'];
 		readonly templateLiteral: Builders['buildTemplateLiteralType'];
-		readonly intersection: Builders['buildIntersectionType'];
-		readonly union: Builders['buildUnionType'];
+		readonly mapped: Builders['buildMappedType'];
+		readonly import: Builders['buildImportType'];
+	};
+	readonly unionType: {
+		readonly orExpression: Builders['buildOrTypeExpression'];
+	};
+	readonly intersectionType: {
+		readonly andExpression: Builders['buildAndTypeExpression'];
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;

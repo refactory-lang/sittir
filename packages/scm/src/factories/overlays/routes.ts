@@ -5,11 +5,12 @@ import { formConfig, isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
-
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
-	readonly stringContent: Builders['buildStringContent'] & { readonly escapeSequence: typeof F.buildEscapeSequence };
+	readonly stringContent: Builders['buildStringContent'] & {
+		readonly escapeSequence: typeof F.buildEscapeSequence;
+	};
 	readonly grouping: Builders['grouping$seated'];
 	readonly namedNodeGroupChildren: Builders['namedNodeGroupChildren$seated'];
 	readonly namedNodeGroupAnchoredLast: Builders['namedNodeGroupAnchoredLast$seated'];
@@ -219,6 +220,7 @@ export const namedNodePlain$underscore =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), name: pins.name }, options);
+
 export const namedNodePlain$children =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -233,6 +235,7 @@ export const namedNodePlain$children =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const namedNodePlain$anchoredLast =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -247,6 +250,7 @@ export const namedNodePlain$anchoredLast =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const namedNodePlain$underscorechildren =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -261,6 +265,7 @@ export const namedNodePlain$underscorechildren =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const namedNodePlain$underscoreanchoredLast =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -290,6 +295,7 @@ export const namedNodeSupertyped$children =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, namedNodeGroup: _c(child)(inner) } as never, options as never);
 	};
+
 export const namedNodeSupertyped$anchoredLast =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(

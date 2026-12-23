@@ -8,7 +8,6 @@ export interface Statement<G extends GrammarMap, K extends Under<'statement'> = 
 export interface StatementSynonyms {
 	readonly empty: 'pass';
 	readonly import: 'use';
-	readonly package: 'crate';
 	readonly resource: 'using';
 	readonly throw: 'raise';
 }

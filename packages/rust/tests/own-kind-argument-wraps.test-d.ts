@@ -8,7 +8,7 @@
  */
 
 import { ir } from '../src/ir.ts';
-import type { AwaitExpression, TuplePattern, TokenTreeParen, Arguments } from '../src/types.ts';
+import type { AwaitExpression, TuplePattern, ParenTokenTreeMacro, Arguments } from '../src/types.ts';
 
 export function ownKindArguments(): void {
 	const x = ir.identifier('x');
@@ -24,6 +24,6 @@ export function ownKindArguments(): void {
 
 	[awaited] satisfies AwaitExpression.LooseArgs;
 	[pattern] satisfies TuplePattern.LooseArgs;
-	[tree] satisfies TokenTreeParen.LooseArgs;
+	[tree] satisfies ParenTokenTreeMacro.LooseArgs;
 	[args] satisfies Arguments.LooseArgs;
 }

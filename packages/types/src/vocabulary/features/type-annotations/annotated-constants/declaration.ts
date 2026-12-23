@@ -7,7 +7,6 @@ export namespace Declaration {
 			G,
 			K,
 			'type',
-			| V.Clause.Bounds.Removed<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
 			| V.Type.AnyWithExpression<G>

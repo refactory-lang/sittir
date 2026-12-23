@@ -56,6 +56,33 @@ describe("a copy shown as its source's display", () => {
 	});
 });
 
+describe('a copy shown as its source, where a merge gives both another name', () => {
+	it("is a form of its source and reads its source's claim", async () => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: [
+				'source: ($) => repeat(choice($.holder, $.inner, $.outer))',
+				"holder: ($) => seq('h', field('path', $.inner))",
+				"inner: ($) => seq(field('left', choice($.word, $.number)), '.', field('right', $.word))",
+				"outer: ($) => seq(field('left', $.number), '.', field('right', $.word))",
+				'word: () => /[a-z]+/',
+				'number: () => /[0-9]+/'
+			].join(', ')
+		};
+		const raw = await evaluateTempGrammar(
+			upstream,
+			"rules: { holder: ($) => seq('h', field('path', alias(edit(copy.base('inner', { name: '_inner_word' }), { 'left:': $.word }), $.inner))) }",
+			{ bindings: "edits: { inner: { '.': merge('dotted', ['inner', 'outer']) } }" }
+		);
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+		const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw);
+		const routes = resolveRoutes({ grammar: 'g', bindings: await readBindings('(inner) @identifier.qualified'), model, textTokens: new Set(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY });
+		expect(model.get('_inner_word')).toMatchObject({ splitFrom: 'inner', shownAs: ['inner'] });
+		expect(formsOf(model, 'inner')).toContain('_inner_word');
+		expect(new Set((routes.readEntries.get('_inner_word') ?? []).map((entry) => entry.vocab))).toEqual(new Set(['identifier.qualified']));
+	});
+});
+
 describe('a copy with no display of its own', () => {
 	it('is recorded hidden and is a form of its source', async () => {
 		const upstream = {

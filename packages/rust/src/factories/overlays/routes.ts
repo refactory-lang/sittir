@@ -11,11 +11,10 @@ import type {
 	ShadowedTextsAt
 } from '@sittir/types';
 import { formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
-import type * as T from '../../types.js';
+import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
-
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
@@ -100,23 +99,53 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildAttribute']>
 	) => ReturnType<Builders['buildAttribute']>;
-	readonly attribute: Builders['buildAttribute'] & { readonly input: Overlay.Routes<Builders>['attribute$input'] };
+	readonly attribute: Builders['buildAttribute'] & {
+		readonly input: Overlay.Routes<Builders>['attribute$input'];
+	};
 	readonly enumVariantListElements: Builders['enumVariantListElements$seated'];
 	readonly enumVariantList: Builders['enumVariantList$seated'];
 	readonly fieldDeclarationListElements: Builders['fieldDeclarationListElements$seated'];
 	readonly fieldDeclarationList: Builders['fieldDeclarationList$seated'];
 	readonly orderedFieldDeclarationListElements: Builders['orderedFieldDeclarationListElements$seated'];
 	readonly orderedFieldDeclarationList: Builders['orderedFieldDeclarationList$seated'];
+	readonly implItem$positiveClause: <
+		const V extends OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildImplItem']>
+	) => ReturnType<Builders['buildImplItem']>;
+	readonly implItem$negativeClause: <
+		const V extends OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+		}
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Builders['buildImplItem']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+				}
+			>,
+		options?: OptionsArg<Builders['buildImplItem']>
+	) => ReturnType<Builders['buildImplItem']>;
+	readonly implItem: Builders['buildImplItem'] & {
+		readonly positiveClause: Overlay.Routes<Builders>['implItem$positiveClause'];
+		readonly negativeClause: Overlay.Routes<Builders>['implItem$negativeClause'];
+	};
 	readonly typeParametersElements: Builders['typeParametersElements$seated'];
 	readonly typeParameters: Builders['typeParameters$seated'];
 	readonly useWildcard: Builders['useWildcard$seated'];
 	readonly visibilityModifierPubScopeInPath$self: (
 		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
 	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
-	readonly visibilityModifierPubScopeInPath$metavariable: Seat<
-		ArgsOf<typeof F.buildMetavariable>,
-		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
-	>;
 	readonly visibilityModifierPubScopeInPath$super: (
 		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
 	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
@@ -133,7 +162,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPubScopeInPath: {
 		readonly self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'];
-		readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable'];
 		readonly super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'];
 		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'];
 		readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$identifier'];
@@ -154,10 +182,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPubScope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPubScope>
-	>;
-	readonly visibilityModifierPubScope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$super: Seat<
@@ -182,7 +206,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$crate'];
 		readonly inPath: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
 			readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
-			readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
 			readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
 			readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
 			readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
@@ -209,7 +232,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<
 			Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
@@ -220,10 +242,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPub$scope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPub>
-	>;
-	readonly visibilityModifierPub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$super: Seat<
@@ -249,7 +267,6 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
 			readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -272,7 +289,6 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
 				readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 					readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 					readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 					readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 					readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -298,7 +314,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<
 			Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -309,10 +324,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifier$pub$scope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifier>
-	>;
-	readonly visibilityModifier$pub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$super: Seat<
@@ -340,7 +351,6 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$crate'];
 				readonly inPath: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath'] & {
 					readonly self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$metavariable'];
 					readonly super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'];
 					readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'];
 					readonly identifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$identifier'];
@@ -349,6 +359,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			};
 		};
 	};
+	readonly boundedTypeElements: Builders['boundedTypeElements$seated'];
+	readonly boundedType: Builders['boundedType$seated'];
+	readonly abstractTypeElements: Builders['abstractTypeElements$seated'];
+	readonly abstractType: Builders['abstractType$seated'];
+	readonly dynamicTypeElements: Builders['dynamicTypeElements$seated'];
+	readonly dynamicType: Builders['dynamicType$seated'];
 	readonly typeArgumentsElements: Builders['typeArgumentsElements$seated'];
 	readonly typeArguments: Builders['typeArguments$seated'];
 	readonly argumentsElements: Builders['argumentsElements$seated'];
@@ -396,70 +412,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly regular: Overlay.Routes<Builders>['blockComment$regular'];
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
-	readonly implItemBody$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemBody']>
-	) => ReturnType<Builders['buildImplItemBody']>;
-	readonly implItemBody$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemBody']>
-	) => ReturnType<Builders['buildImplItemBody']>;
-	readonly implItemBody: Builders['buildImplItemBody'] & {
-		readonly positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'];
-	};
-	readonly implItemSemi$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemSemi']>
-	) => ReturnType<Builders['buildImplItemSemi']>;
-	readonly implItemSemi$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildImplItemSemi']>
-	) => ReturnType<Builders['buildImplItemSemi']>;
-	readonly implItemSemi: Builders['buildImplItemSemi'] & {
-		readonly positiveClause: Overlay.Routes<Builders>['implItemSemi$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Builders>['implItemSemi$negativeClause'];
-	};
 	readonly rangeExpressionBounded$exclusive: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
 	>(
@@ -535,15 +487,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bracket: Overlay.Routes<Builders>['macroDefinitionBracket'];
 		readonly brace: Overlay.Routes<Builders>['macroDefinitionBrace'];
 	};
-	readonly tokenTreePattern: Builders['buildTokenTreePatternParen'] & {
-		readonly paren: Builders['buildTokenTreePatternParen'];
-		readonly bracket: Builders['buildTokenTreePatternBracket'];
-		readonly brace: Builders['buildTokenTreePatternBrace'];
+	readonly tokenTreePattern: Builders['buildParenTokenTreeMacro'] & {
+		readonly paren: Builders['buildParenTokenTreeMacro'];
+		readonly bracket: Builders['buildBracketTokenTreeMacro'];
+		readonly brace: Builders['buildBraceTokenTreeMacro'];
 	};
-	readonly tokenTree: Builders['buildTokenTreeParen'] & {
-		readonly paren: Builders['buildTokenTreeParen'];
-		readonly bracket: Builders['buildTokenTreeBracket'];
-		readonly brace: Builders['buildTokenTreeBrace'];
+	readonly tokenTree: Builders['buildParenTokenTreeMacro'] & {
+		readonly paren: Builders['buildParenTokenTreeMacro'];
+		readonly bracket: Builders['buildBracketTokenTreeMacro'];
+		readonly brace: Builders['buildBraceTokenTreeMacro'];
 	};
 	readonly modItem: {
 		readonly external: Builders['buildModItemExternal'];
@@ -558,9 +510,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly tuple: Builders['buildStructItemTuple'];
 		readonly unit: Builders['buildStructItemUnit'];
 	};
-	readonly implItem: {
-		readonly body: Overlay.Routes<Builders>['implItemBody'];
-		readonly semi: Overlay.Routes<Builders>['implItemSemi'];
+	readonly wherePredicate: Builders['buildWherePredicateTypeBound'] & {
+		readonly lifetime: Builders['buildWherePredicateLifetime'];
+		readonly typeBound: Builders['buildWherePredicateTypeBound'];
 	};
 	readonly functionType: {
 		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
@@ -588,7 +540,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bare: Builders['buildReferenceExpressionBare'];
 	};
 	readonly arrayExpression: Builders['buildArrayExpressionList'] & {
-		readonly semi: Builders['buildArrayExpressionSemi'];
+		readonly repeat: Builders['buildArrayExpressionRepeat'];
 		readonly list: Builders['buildArrayExpressionList'];
 	};
 	readonly matchArm: {
@@ -609,7 +561,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly upperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	};
 	readonly orPattern: {
-		readonly binary: Builders['buildOrPatternBinary'];
+		readonly list: Builders['buildOrPatternList'];
 		readonly prefix: Builders['buildOrPatternPrefix'];
 	};
 	readonly integerLiteral: Builders['buildIntegerLiteralDecimal'] & {
@@ -772,46 +724,57 @@ export const expressionStatement$withSemi =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$unsafeBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$asyncBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$genBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$tryBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$block =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$ifExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$matchExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$whileExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$loopExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$forExpression =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const expressionStatement$constBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -829,6 +792,7 @@ export const rawStringLiteral$flatten$rawStringLiteralStart =
 		}
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringLiteralStart: _c(child)(inner['prefix']) }, options);
 	};
+
 export const rawStringLiteral$flatten$rawStringLiteralEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
@@ -934,6 +898,20 @@ export const orderedFieldDeclarationList$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
+export const implItem$positiveClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
+	};
+
+export const implItem$negativeClause =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
+	};
+
 export const typeParametersElements$items = <
 	PF extends (...args: never[]) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -969,22 +947,22 @@ export const visibilityModifierPubScopeInPath$self =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
-export const visibilityModifierPubScopeInPath$metavariable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScopeInPath$super =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifierPubScopeInPath$crate =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifierPubScopeInPath$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScopeInPath$scopedIdentifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -994,38 +972,42 @@ export const visibilityModifierPubScope$self =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifierPubScope$super =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifierPubScope$crate =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifierPubScope$inPath =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScope$inPath$self =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifierPubScope$inPath$metavariable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScope$inPath$super =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScope$inPath$crate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScope$inPath$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPubScope$inPath$scopedIdentifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -1035,42 +1017,47 @@ export const visibilityModifierPub$scope =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$self =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$super =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$crate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath$self =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifierPub$scope$inPath$metavariable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath$super =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath$crate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifierPub$scope$inPath$scopedIdentifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -1080,54 +1067,124 @@ export const visibilityModifier$crate =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const visibilityModifier$pub =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$self =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$super =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$crate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath$self =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifier$pub$scope$inPath$metavariable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath$super =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath$crate =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const visibilityModifier$pub$scope$inPath$scopedIdentifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const boundedTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const boundedType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const abstractTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const abstractType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const dynamicTypeElements$items = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
+
+export const dynamicType$items = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => {
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['trait', 'parameters', 'returnType']);
+	return (...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+};
 
 export const typeArgumentsElements$items = <
 	PF extends (...args: never[]) => unknown,
@@ -1218,14 +1275,17 @@ export const lineComment$extraSlashes =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const lineComment$docOuter =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const lineComment$docInner =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const lineComment$regular =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -1235,10 +1295,12 @@ export const blockComment$docOuter =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const blockComment$docInner =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const blockComment$regular =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -1256,52 +1318,16 @@ export const parametersElements$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const implItemBody$positiveClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
-	};
-export const implItemBody$negativeClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
-	};
-
-export const implItemSemi$positiveClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
-	};
-export const implItemSemi$negativeClause =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
-	};
-
 export const rangeExpressionBounded$exclusive =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const rangeExpressionBounded$inclusive =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const rangeExpressionBounded$legacy =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -1388,6 +1414,7 @@ export const rangePatternUpperBounded$$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);
+
 export const rangePatternUpperBounded$exclusive =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -1402,6 +1429,7 @@ export const rangePatternUpperBounded$exclusive =
 				: { end: value, operator: pins.operator },
 			options
 		);
+
 export const rangePatternUpperBounded$inclusive =
 	<PF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -1421,10 +1449,12 @@ export const rangePatternBounded$exclusive =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const rangePatternBounded$inclusive =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const rangePatternBounded$legacy =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -1457,6 +1487,7 @@ export const parametersElementsReceiver$flatten$receiver =
 		}
 		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, receiver: _c(child)(inner) } : rest, options);
 	};
+
 export const parametersElementsReceiver$parametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,
 	CF extends (...args: never[]) => unknown
@@ -1480,66 +1511,82 @@ export const nonSpecialToken$string =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$rawString =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$char =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$integer =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$float =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$identifier =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$mutableSpecifier =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const nonSpecialToken$self =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const nonSpecialToken$super =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const nonSpecialToken$crate =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
 export const nonSpecialToken$char$escaped =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$char$plain =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$char$empty =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$integer$decimal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$integer$hex =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$integer$binary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const nonSpecialToken$integer$octal =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>

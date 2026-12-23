@@ -363,7 +363,7 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 	};
 	const ruleNames = new Set(Object.keys(upstreamRules));
 	const form = ['*', { symbol: 'generic_type' }];
-	const declared = (witness: { form: readonly (string | { symbol: string })[]; read?: string }): Record<string, RuleCauseDeclaration> => ({
+	const declared = (witness: { form: readonly (string | { symbol: string })[]; read?: string; nodeText?: string }): Record<string, RuleCauseDeclaration> => ({
 		splat_type: {
 			kind: 'reauthored',
 			causes: [{ cause: 'misreads-valid-syntax', witnesses: [{ text: 'x: tuple[*tuple[int]]', kind: 'splat_type', ...witness } as never] }]
@@ -379,11 +379,35 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
 	});
 
-	it('is a mismatch when the witness names no read, its own kind, or a rule upstream does not declare', () => {
+	it('is silent when the witness names a kind upstream shows only by an alias', () => {
+		const aliased = { ...upstreamRules, subscript: seq({ type: 'ALIAS', content: str('i32'), named: true, value: 'primitive_type' }, str(']')) };
+		const read = (name: string) => diagnose({ ruleCauses: declared({ form, read: name }), enriched: enriched({ ruleNames }), upstreamRules: aliased });
+		expect(read('primitive_type')).toEqual([]);
+		expect(codesOf(read('primitive'))).toEqual(['rule-cause-mismatch:splat_type']);
+	});
+
+	it('is silent when the witness names the text of the node instead, as a misread that nests one kind the other way round does', () => {
+		expect(check({ form, nodeText: '*tuple[int]' })).toEqual([]);
+	});
+
+	it('is a mismatch when the witness names both a read and a node, or a node its text does not hold at one place', () => {
+		for (const [witness, message] of [
+			[{ form, read: 'subscript', nodeText: '*tuple[int]' }, 'names both a kind upstream reads it as and the text of a node'],
+			[{ form, nodeText: '*list[int]' }, "holds no '*list[int]'"],
+			[{ form, nodeText: '' }, "holds no ''"],
+			[{ form, nodeText: 'tuple' }, "holds 'tuple' at more than one place"]
+		] as const) {
+			const ds = check(witness);
+			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);
+			expect(ds[0]!.message).toContain(message);
+		}
+	});
+
+	it('is a mismatch when the witness names no read, its own kind, or a kind upstream does not show', () => {
 		for (const [read, message] of [
 			[undefined, 'names no kind upstream reads it as'],
 			['splat_type', "names 'splat_type', the witness kind"],
-			['absent', "upstream declares no rule 'absent'"]
+			['absent', "upstream shows no kind 'absent'"]
 		] as const) {
 			const ds = check(read === undefined ? { form } : { form, read });
 			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);

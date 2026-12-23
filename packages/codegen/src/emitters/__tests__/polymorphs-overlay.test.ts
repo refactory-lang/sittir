@@ -19,7 +19,7 @@ import { builtTypeSurfaceOf } from '../factories.ts';
 import { seatedRowsOf } from '../overlays/polymorphs.ts';
 import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
-import { listRestParamType } from '../shared.ts';
+import { itemsTypeOf, listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { stampConfigFacts, storageNodeOf } from '../../compiler/model/node-map.ts';
 
@@ -197,32 +197,32 @@ describe('the builder namespace wiring', () => {
 		const { nodeMap } = polymorphNodeMap();
 		const { wiring, combinators } = emitBuilderNamespace(nodeMap);
 
-		expect(wiring).toContain("import * as F from '../raw.js';");
-		expect(wiring).toContain("import * as K from './routes.js';");
-		expect(combinators).toContain("import type * as Overlay from './groups.js';");
-		expect(combinators).toContain("readonly doc: Overlay.Routes<Builders>['comment$doc'];");
+		expect(wiring).toContain('import * as F from "../raw.js";');
+		expect(wiring).toContain('import * as K from "./routes.js";');
+		expect(combinators).toContain('import type * as Overlay from "./groups.js";');
+		expect(combinators).toContain("readonly doc: Overlay.Routes<Builders>[\"comment$doc\"];");
 		expect(wiring).toContain('export function builderNamespace<Builders extends AnyBuilders>($builders: Builders, $loose: boolean): Ir<Builders> {');
 
 		expect(combinators).toContain(
 			'export const comment$doc = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>'
 		);
-		expect(wiring).toContain("const comment$doc: Overlay.Routes<Builders>['comment$doc'] = K.comment$doc(F.buildComment, $at('buildCommentDoc'));");
+		expect(wiring).toContain("const comment$doc: Overlay.Routes<Builders>[\"comment$doc\"] = K.comment$doc(F.buildComment, $at('buildCommentDoc'));");
 		expect(wiring).toContain(
-			"const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(Object.assign(delegate($at('buildComment')), { doc: comment$doc, plain: comment$plain } as const));"
+			"const comment: Overlay.Routes<Builders>[\"comment\"] = Object.freeze(Object.assign(delegate($at('buildComment')), { doc: comment$doc, plain: comment$plain } as const));"
 		);
 
 		expect(combinators).toContain('export const logic$and = <PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>');
-		expect(wiring).toContain("const logic$and: Overlay.Routes<Builders>['logic$and'] = K.logic$and($at('buildLogic'), TSKindId.Logic, { op: TSKindId.AndKeyword });");
-		expect(wiring).toContain("const logic$or: Overlay.Routes<Builders>['logic$or'] = K.logic$or($at('buildLogic'), TSKindId.Logic, { op: TSKindId.OrKeyword });");
+		expect(wiring).toContain("const logic$and: Overlay.Routes<Builders>[\"logic$and\"] = K.logic$and($at('buildLogic'), TSKindId.Logic, { op: TSKindId.AndKeyword });");
+		expect(wiring).toContain("const logic$or: Overlay.Routes<Builders>[\"logic$or\"] = K.logic$or($at('buildLogic'), TSKindId.Logic, { op: TSKindId.OrKeyword });");
 
-		expect(wiring).toContain("const annotated$plus: Overlay.Routes<Builders>['annotated$plus'] = K.annotated$plus($at('buildAnnotated'), TSKindId.Annotated, { mark: TSKindId.PlusKeyword }, $loose);");
+		expect(wiring).toContain("const annotated$plus: Overlay.Routes<Builders>[\"annotated$plus\"] = K.annotated$plus($at('buildAnnotated'), TSKindId.Annotated, { mark: TSKindId.PlusKeyword }, $loose);");
 	});
 
 	it('seats a keyword arm\'s stored text instead of asking the caller for the keyword child', () => {
 		const { wiring, combinators } = emitBuilderNamespace(parameterlessArmNodeMap().nodeMap);
 
 		expect(combinators).toContain('content: pins.content');
-		expect(wiring).toContain("const pair$kwSelf: Overlay.Routes<Builders>['pair$kwSelf'] = K.pair$kwSelf($at('buildPair'), TSKindId.Pair, { content: TSKindId.KwSelf }, $loose);");
+		expect(wiring).toContain("const pair$kwSelf: Overlay.Routes<Builders>[\"pair$kwSelf\"] = K.pair$kwSelf($at('buildPair'), TSKindId.Pair, { content: TSKindId.KwSelf }, $loose);");
 		expect(combinators).not.toContain('_c(child)');
 	});
 
@@ -272,7 +272,7 @@ describe('a single hoisted group flattens onto its parent', () => {
 		expect(buildArgs).toContain(`WithoutGroup<`);
 		expect(buildArgs).toContain(`, ${groupKeys}> | (OmitEach<NonNullable<`);
 		expect(buildArgs).toContain(`, '${seatKey}'> & { readonly ${seatKey}?: never } & (T.ClauseGroup.BuildArgs[0] | NoneOf<${groupKeys}>))`);
-		expect(wiring).toContain("const clause: Overlay.Routes<Builders>['clause'] = $at('clause$seated');");
+		expect(wiring).toContain("const clause: Overlay.Routes<Builders>[\"clause\"] = $at('clause$seated');");
 	});
 });
 
@@ -310,13 +310,13 @@ describe('a repeated hoisted group seats as an array of its configs', () => {
 		expect(strict).toContain(
 			'export const comparison$seated: Seat<T.Comparison.BuildArgs, ReturnType<typeof F.buildComparison>> = K.comparison$comparators(F.buildComparison, F.buildComparisonComparator);'
 		);
-		expect(wiring).toContain("const comparison: Overlay.Routes<Builders>['comparison'] = $at('comparison$seated');");
+		expect(wiring).toContain("const comparison: Overlay.Routes<Builders>[\"comparison\"] = $at('comparison$seated');");
 		expect(seatedRows({ nodeMap, generatedIdTables }, 'comparison').buildArgs).toContain('{ comparators: ReadonlyArray<T.ComparisonComparator.BuildArgs[0]');
 	});
 });
 
 describe('a repeated hoisted group on a spread-shaped parent seats through the rest parameters', () => {
-	it('maps each rest argument through the group builder when it is a config', () => {
+	it("maps each rest argument through the group builder when it is a config, on the parent and on an owner that forwards to it", () => {
 		const { nodeMap } = assembledNodeMap({
 			root: { type: SEQ, members: [{ type: STRING, value: 'u' }, { type: SYMBOL, name: 'union' }] },
 			union: {
@@ -346,7 +346,8 @@ describe('a repeated hoisted group on a spread-shaped parent seats through the r
 		});
 		const { combinators } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain('export const union$patterns =');
-		expect(combinators).toContain('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))');
+		expect(combinators).toContain('export const root$patterns =');
+		expect(combinators.split('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))')).toHaveLength(3);
 	});
 });
 
@@ -460,24 +461,24 @@ function typeChecks(lines: readonly string[]): void {
 
 describe('a list takes its rest parameter by cardinality and options', () => {
 	it('requires an element from a non-empty list, as its items or one array of them, and puts the options object first', () => {
-		expect(listRestParamType(1, 'E', undefined)).toBe('[...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>]');
-		expect(listRestParamType(1, 'E', 'O')).toBe(
+		expect(listRestParamType(itemsTypeOf(1, 'E'), undefined)).toBe('[...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(1, 'E'), 'O')).toBe(
 			'[...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [elements: ListItems<NonEmptyArgs<E>>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]'
 		);
 	});
 
 	it('takes two or more items from a list whose rule needs two', () => {
-		expect(listRestParamType(2, 'E', undefined)).toBe('[...elements: TwoOrMoreArgs<E>] | [elements: ListItems<TwoOrMoreArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(2, 'E'), undefined)).toBe('[...elements: TwoOrMoreArgs<E>] | [elements: ListItems<TwoOrMoreArgs<E>>]');
 	});
 
 	it('lets an empty-capable list take nothing, or only its options', () => {
-		expect(listRestParamType(0, 'E', undefined)).toBe('[...elements: E[]] | [elements: ListItems<E[]>]');
-		expect(listRestParamType(0, 'E', 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]] | [elements: ListItems<E[]>] | [options: ListOptions<O>, elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), undefined)).toBe('[...elements: E[]] | [elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), 'O')).toBe('[...elements: E[]] | [options: ListOptions<O>, ...elements: E[]] | [elements: ListItems<E[]>] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('puts required options first with no elements-only form', () => {
-		expect(listRestParamType(1, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]');
-		expect(listRestParamType(0, 'E', 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]] | [options: ListOptions<O>, elements: ListItems<E[]>]');
+		expect(listRestParamType(itemsTypeOf(1, 'E'), 'O', true)).toBe('[options: ListOptions<O>, ...elements: NonEmptyArgs<E>] | [options: ListOptions<O>, elements: ListItems<NonEmptyArgs<E>>]');
+		expect(listRestParamType(itemsTypeOf(0, 'E'), 'O', true)).toBe('[options: ListOptions<O>, ...elements: E[]] | [options: ListOptions<O>, elements: ListItems<E[]>]');
 	});
 
 	it('rejects an elements-only call at the type level when the options are required', () => {
@@ -490,7 +491,7 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 		];
 		for (const nonEmpty of [true, false]) {
 			const fn = nonEmpty ? 'nonEmpty' : 'emptyCapable';
-			lines.push(`declare function ${fn}(...input: ${listRestParamType(nonEmpty ? 1 : 0, 'E', 'O', true)}): void;`);
+			lines.push(`declare function ${fn}(...input: ${listRestParamType(itemsTypeOf(nonEmpty ? 1 : 0, 'E'), 'O', true)}): void;`);
 			lines.push('// @ts-expect-error a required-separator list has no elements-only call');
 			lines.push(`${fn}(element);`);
 			lines.push('// @ts-expect-error a required-separator list has no elements-only call');
@@ -542,8 +543,8 @@ describe('a keyword literal arm named by its text', () => {
 			}
 		);
 		const { wiring } = emitBuilderNamespace(nodeMap);
-		expect(wiring).toContain("const junction$and: Overlay.Routes<Builders>['junction$and'] = K.junction$and($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.AndKeyword });");
-		expect(wiring).toContain("const junction$or: Overlay.Routes<Builders>['junction$or'] = K.junction$or($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.OrKeyword });");
+		expect(wiring).toContain("const junction$and: Overlay.Routes<Builders>[\"junction$and\"] = K.junction$and($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.AndKeyword });");
+		expect(wiring).toContain("const junction$or: Overlay.Routes<Builders>[\"junction$or\"] = K.junction$or($at('buildJunction'), TSKindId.Junction, { operator: TSKindId.OrKeyword });");
 	});
 
 	it('reports a keyword arm whose text names a node arm of the same owner as ambiguous', () => {
@@ -598,7 +599,7 @@ describe('an option route of a positional builder takes the builder\'s own argum
 	it('passes its children through after the routed option', () => {
 		const { wiring, combinators } = emitBuilderNamespace(positionalOptionNodeMap(false).nodeMap);
 		expect(combinators).toContain('(...children: readonly unknown[]): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ operator: value }, ...children);');
-		expect(wiring).toContain("readonly decl$end: Seat<OmitLeadingOption<ArgsOf<Builders['buildDecl']>, 'operator'>, ReturnType<Builders['buildDecl']>>;");
+		expect(wiring).toContain("readonly decl$end: Seat<OmitLeadingOption<ArgsOf<Builders[\"buildDecl\"]>, 'operator'>, ReturnType<Builders[\"buildDecl\"]>>;");
 	});
 
 	it('splits the options the caller leads with and merges the routed option into them', () => {
@@ -606,6 +607,6 @@ describe('an option route of a positional builder takes the builder\'s own argum
 		expect(combinators).toContain('Object.keys(args[0] as object).every((k) => ["kind"].includes(k));');
 		expect(combinators).toContain('return _s<ReturnType<PF>>(parent)(_m(options, { operator: value }), ...children);');
 		expect(combinators).not.toContain('({ operator: value }, ...children)');
-		expect(wiring).toContain("readonly decl$stop: Seat<OmitLeadingOption<ArgsOf<Builders['buildDecl']>, 'operator'>, ReturnType<Builders['buildDecl']>>;");
+		expect(wiring).toContain("readonly decl$stop: Seat<OmitLeadingOption<ArgsOf<Builders[\"buildDecl\"]>, 'operator'>, ReturnType<Builders[\"buildDecl\"]>>;");
 	});
 });

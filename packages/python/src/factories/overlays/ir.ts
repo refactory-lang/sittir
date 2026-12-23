@@ -5,7 +5,6 @@ import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
 import type { AnyBuilders } from './routes.js';
-
 export interface Ir<Builders extends AnyBuilders> {
 	readonly module: Builders['buildModule'];
 	readonly simpleStatements: Builders['buildSimpleStatements'];
@@ -27,7 +26,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly ifStatement: Builders['buildIfStatement'];
 	readonly elifClause: Builders['buildElifClause'];
 	readonly elseClause: Builders['buildElseClause'];
-	readonly matchStatement: Overlay.Routes<Builders>['matchStatement'];
+	readonly matchStatement: Builders['buildMatchStatement'];
 	readonly matchBlock: Builders['buildMatchBlock'];
 	readonly caseClause: Builders['buildCaseClause'];
 	readonly forStatement: Builders['buildForStatement'];
@@ -44,7 +43,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly dictionarySplat: Builders['buildDictionarySplat'];
 	readonly globalStatement: Builders['buildGlobalStatement'];
 	readonly nonlocalStatement: Builders['buildNonlocalStatement'];
-	readonly execStatement: Builders['buildExecStatement'];
+	readonly execStatement: Overlay.Routes<Builders>['execStatement'];
 	readonly typeAliasStatement: Builders['buildTypeAliasStatement'];
 	readonly classDefinition: Builders['buildClassDefinition'];
 	readonly typeParameter: Builders['buildTypeParameter'];
@@ -62,7 +61,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly dictPattern: Builders['buildDictPattern'];
 	readonly keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'];
 	readonly keywordPattern: Overlay.Routes<Builders>['keywordPattern'];
-	readonly classPattern: Overlay.Routes<Builders>['classPattern'];
+	readonly classPattern: Builders['buildClassPattern'];
 	readonly complexPattern: Builders['buildComplexPattern'];
 	readonly parametersElements: Builders['buildParametersElements'];
 	readonly patterns: Builders['buildPatterns'];
@@ -111,7 +110,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly formatSpecifier: Builders['buildFormatSpecifier'];
 	readonly await: Builders['buildAwait'];
 	readonly simpleStatementsElements: Builders['buildSimpleStatementsElements'];
-	readonly subjects: Builders['buildSubjects'];
 	readonly withClauseWithItems: Builders['buildWithClauseWithItems'];
 	readonly types: Builders['buildTypes'];
 	readonly argumentListElements: Builders['buildArgumentListElements'];
@@ -123,12 +121,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParamsItems: Builders['buildTypeParamsItems'];
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly tupleElements: Builders['buildTupleElements'];
-	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
-	readonly caseListPattern: Builders['buildCaseListPattern'];
+	readonly caseTuplePatternElements: Builders['buildCaseTuplePatternElements'];
 	readonly printArguments: Builders['buildPrintArguments'];
 	readonly printChevronArguments: Builders['buildPrintChevronArguments'];
 	readonly printStatementChevron: Builders['buildPrintStatementChevron'];
 	readonly printStatementPlain: Builders['buildPrintStatementPlain'];
+	readonly classPatternArguments: Builders['buildClassPatternArguments'];
 	readonly comprehensionClauses: Builders['buildComprehensionClauses'];
 	readonly integerHexLong: Builders['buildIntegerHexLong'];
 	readonly integerHexPlain: Builders['buildIntegerHexPlain'];
@@ -150,17 +148,22 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly suiteInline: Builders['buildSuiteInline'];
 	readonly suiteBlock: Builders['buildSuiteBlock'];
 	readonly suiteEmpty: Builders['buildSuiteEmpty'];
+	readonly namespaceImportDeclaration: Builders['buildNamespaceImportDeclaration'];
+	readonly caseListPattern: Builders['buildCaseListPattern'];
+	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
+	readonly caseParenthesizedPattern: Builders['buildCaseParenthesizedPattern'];
 	readonly typeParamTypeVar: Builders['buildTypeParamTypeVar'];
 	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
 	readonly typeParamParamSpec: Builders['buildTypeParamParamSpec'];
+	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
+	readonly names: Builders['buildNames'];
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly blockClassDeclaration: Builders['buildBlockClassDeclaration'];
 	readonly suiteBlockClassDeclaration: Builders['buildSuiteBlockClassDeclaration'];
 	readonly decoratedDefinitionClassDeclaration: Builders['buildDecoratedDefinitionClassDeclaration'];
-	readonly names: Builders['buildNames'];
 	readonly bareTuplePattern: Builders['buildBareTuplePattern'];
-	readonly restPattern: Builders['buildRestPattern'];
-	readonly mapRestPattern: Builders['buildMapRestPattern'];
+	readonly spreadPattern: Builders['buildSpreadPattern'];
+	readonly mapSpreadPattern: Builders['buildMapSpreadPattern'];
 	readonly lambdaExpression: Builders['buildLambdaExpression'];
 	readonly formatExpression: Builders['buildFormatExpression'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
@@ -267,7 +270,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const namedExpression: Overlay.Routes<Builders>['namedExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedExpression')), { identifier: namedExpression$identifier } as const)
 	);
-	const matchStatement: Overlay.Routes<Builders>['matchStatement'] = $at('matchStatement$seated');
 	const exceptClauseException$as: Overlay.Routes<Builders>['exceptClauseException$as'] = K.exceptClauseException$as(
 		F.buildExceptClauseException,
 		$at('buildExceptClauseExceptionAs')
@@ -298,7 +300,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
-	const classPattern: Overlay.Routes<Builders>['classPattern'] = $at('classPattern$seated');
+	const execStatement: Overlay.Routes<Builders>['execStatement'] = $at('execStatement$seated');
 	const floatPoint: Overlay.Routes<Builders>['floatPoint'] = $at('floatPoint$seated');
 	const floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'] = $at('floatLeadingPoint$seated');
 	const slice: Overlay.Routes<Builders>['slice'] = $at('slice$seated');
@@ -311,7 +313,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		function: $at('buildFunctionDefinition'),
 		class: $at('buildClassDefinition'),
 		decorated: $at('buildDecoratedDefinition'),
-		match: matchStatement
+		match: $at('buildMatchStatement')
 	} as const);
 	const withClause: Overlay.Routes<Builders>['withClause'] = Object.freeze(
 		Object.assign(delegate($at('buildWithClauseBare')), {
@@ -327,27 +329,28 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const splatPattern: Overlay.Routes<Builders>['splatPattern'] = Object.freeze({
-		list: $at('buildRestPattern'),
-		dictionary: $at('buildMapRestPattern')
+		list: $at('buildSpreadPattern'),
+		dictionary: $at('buildMapSpreadPattern')
 	} as const);
 	const parameter: Overlay.Routes<Builders>['parameter'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		typed: $at('buildTypedParameter'),
 		default: $at('buildDefaultParameter'),
 		typedDefault: $at('buildTypedDefaultParameter'),
-		listSplat: $at('buildRestPattern'),
+		listSplat: $at('buildSpreadPattern'),
 		tuple: $at('buildTuplePattern'),
 		keywordSeparator: F.buildKeywordSeparator,
 		positionalSeparator: F.buildPositionalSeparator,
-		dictionarySplat: $at('buildMapRestPattern')
+		dictionarySplat: $at('buildMapSpreadPattern')
 	} as const);
 	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		subscript: subscript,
 		attribute: $at('buildAttribute'),
-		listSplat: $at('buildRestPattern'),
+		listSplat: $at('buildSpreadPattern'),
 		tuple: $at('buildTuplePattern'),
-		list: $at('buildListPattern')
+		list: $at('buildListPattern'),
+		parenthesized: $at('buildParenthesizedPattern')
 	} as const);
 	const assignment: Overlay.Routes<Builders>['assignment'] = Object.freeze({
 		eq: $at('buildAssignmentEq'),
@@ -412,15 +415,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const keywordPattern$classPattern: Overlay.Routes<Builders>['keywordPattern$classPattern'] =
-		K.keywordPattern$classPattern($at('buildKeywordPattern'), classPattern);
-	const keywordPattern$list: Overlay.Routes<Builders>['keywordPattern$list'] = K.keywordPattern$list(
-		$at('buildKeywordPattern'),
-		$at('buildRestPattern')
-	);
-	const keywordPattern$dictionary: Overlay.Routes<Builders>['keywordPattern$dictionary'] = K.keywordPattern$dictionary(
-		$at('buildKeywordPattern'),
-		$at('buildMapRestPattern')
-	);
+		K.keywordPattern$classPattern($at('buildKeywordPattern'), $at('buildClassPattern'));
 	const keywordPattern$unionPattern: Overlay.Routes<Builders>['keywordPattern$unionPattern'] =
 		K.keywordPattern$unionPattern($at('buildKeywordPattern'), $at('buildUnionPattern'));
 	const keywordPattern$caseListPattern: Overlay.Routes<Builders>['keywordPattern$caseListPattern'] =
@@ -498,6 +493,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			{ pattern: TSKindId.WildcardPattern },
 			$loose
 		);
+	const keywordPattern$caseParenthesizedPattern: Overlay.Routes<Builders>['keywordPattern$caseParenthesizedPattern'] =
+		K.keywordPattern$caseParenthesizedPattern($at('buildKeywordPattern'), $at('buildCaseParenthesizedPattern'));
 	const keywordPattern$hex$long: Overlay.Routes<Builders>['keywordPattern$hex$long'] = K.keywordPattern$hex$long(
 		$at('buildKeywordPattern'),
 		integerHex.long
@@ -529,8 +526,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keywordPattern: Overlay.Routes<Builders>['keywordPattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeywordPattern')), {
 			classPattern: keywordPattern$classPattern,
-			list: keywordPattern$list,
-			dictionary: keywordPattern$dictionary,
 			unionPattern: keywordPattern$unionPattern,
 			caseListPattern: keywordPattern$caseListPattern,
 			caseTuplePattern: keywordPattern$caseTuplePattern,
@@ -574,19 +569,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negative: keywordPattern$negative,
 			complexPattern: keywordPattern$complexPattern,
 			dottedName: keywordPattern$dottedName,
-			wildcardPattern: keywordPattern$wildcardPattern
+			wildcardPattern: keywordPattern$wildcardPattern,
+			caseParenthesizedPattern: keywordPattern$caseParenthesizedPattern
 		} as const)
 	);
 	const simplePattern$classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'] =
-		K.simplePattern$classPattern(F.buildSimplePattern, classPattern);
-	const simplePattern$list: Overlay.Routes<Builders>['simplePattern$list'] = K.simplePattern$list(
-		F.buildSimplePattern,
-		$at('buildRestPattern')
-	);
-	const simplePattern$dictionary: Overlay.Routes<Builders>['simplePattern$dictionary'] = K.simplePattern$dictionary(
-		F.buildSimplePattern,
-		$at('buildMapRestPattern')
-	);
+		K.simplePattern$classPattern(F.buildSimplePattern, $at('buildClassPattern'));
 	const simplePattern$unionPattern: Overlay.Routes<Builders>['simplePattern$unionPattern'] =
 		K.simplePattern$unionPattern(F.buildSimplePattern, $at('buildUnionPattern'));
 	const simplePattern$caseListPattern: Overlay.Routes<Builders>['simplePattern$caseListPattern'] =
@@ -657,6 +645,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const simplePattern$wildcardPattern: Overlay.Routes<Builders>['simplePattern$wildcardPattern'] =
 		K.simplePattern$wildcardPattern($at('buildSimplePattern'), TSKindId.WildcardPattern);
+	const simplePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['simplePattern$caseParenthesizedPattern'] =
+		K.simplePattern$caseParenthesizedPattern(F.buildSimplePattern, $at('buildCaseParenthesizedPattern'));
 	const simplePattern$hex$long: Overlay.Routes<Builders>['simplePattern$hex$long'] = K.simplePattern$hex$long(
 		F.buildSimplePattern,
 		integerHex.long
@@ -692,8 +682,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const simplePattern: Overlay.Routes<Builders>['simplePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildSimplePattern')), {
 			classPattern: simplePattern$classPattern,
-			list: simplePattern$list,
-			dictionary: simplePattern$dictionary,
 			unionPattern: simplePattern$unionPattern,
 			caseListPattern: simplePattern$caseListPattern,
 			caseTuplePattern: simplePattern$caseTuplePattern,
@@ -737,7 +725,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			negative: simplePattern$negative,
 			complexPattern: simplePattern$complexPattern,
 			dottedName: simplePattern$dottedName,
-			wildcardPattern: simplePattern$wildcardPattern
+			wildcardPattern: simplePattern$wildcardPattern,
+			caseParenthesizedPattern: simplePattern$caseParenthesizedPattern
 		} as const)
 	);
 	const casePattern$caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'] = K.casePattern$caseAsPattern(
@@ -752,10 +741,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const casePattern$keywordPattern$classPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$classPattern'] =
 		K.casePattern$keywordPattern$classPattern(F.buildCasePattern, keywordPattern.classPattern);
-	const casePattern$keywordPattern$list: Overlay.Routes<Builders>['casePattern$keywordPattern$list'] =
-		K.casePattern$keywordPattern$list(F.buildCasePattern, keywordPattern.list);
-	const casePattern$keywordPattern$dictionary: Overlay.Routes<Builders>['casePattern$keywordPattern$dictionary'] =
-		K.casePattern$keywordPattern$dictionary(F.buildCasePattern, keywordPattern.dictionary);
 	const casePattern$keywordPattern$unionPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$unionPattern'] =
 		K.casePattern$keywordPattern$unionPattern(F.buildCasePattern, keywordPattern.unionPattern);
 	const casePattern$keywordPattern$caseListPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseListPattern'] =
@@ -798,6 +783,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$keywordPattern$dottedName(F.buildCasePattern, keywordPattern.dottedName);
 	const casePattern$keywordPattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$wildcardPattern'] =
 		K.casePattern$keywordPattern$wildcardPattern(F.buildCasePattern, keywordPattern.wildcardPattern);
+	const casePattern$keywordPattern$caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseParenthesizedPattern'] =
+		K.casePattern$keywordPattern$caseParenthesizedPattern(F.buildCasePattern, keywordPattern.caseParenthesizedPattern);
 	const casePattern$keywordPattern$hex$long: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$long'] =
 		K.casePattern$keywordPattern$hex$long(F.buildCasePattern, keywordPattern.hex.long);
 	const casePattern$keywordPattern$hex$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$plain'] =
@@ -822,10 +809,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$keywordPattern$decimal$plain(F.buildCasePattern, keywordPattern.decimal.plain);
 	const casePattern$simplePattern$classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'] =
 		K.casePattern$simplePattern$classPattern(F.buildCasePattern, simplePattern.classPattern);
-	const casePattern$simplePattern$list: Overlay.Routes<Builders>['casePattern$simplePattern$list'] =
-		K.casePattern$simplePattern$list(F.buildCasePattern, simplePattern.list);
-	const casePattern$simplePattern$dictionary: Overlay.Routes<Builders>['casePattern$simplePattern$dictionary'] =
-		K.casePattern$simplePattern$dictionary(F.buildCasePattern, simplePattern.dictionary);
 	const casePattern$simplePattern$unionPattern: Overlay.Routes<Builders>['casePattern$simplePattern$unionPattern'] =
 		K.casePattern$simplePattern$unionPattern(F.buildCasePattern, simplePattern.unionPattern);
 	const casePattern$simplePattern$caseListPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseListPattern'] =
@@ -868,6 +851,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$simplePattern$dottedName(F.buildCasePattern, simplePattern.dottedName);
 	const casePattern$simplePattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$simplePattern$wildcardPattern'] =
 		K.casePattern$simplePattern$wildcardPattern(F.buildCasePattern, simplePattern.wildcardPattern);
+	const casePattern$simplePattern$caseParenthesizedPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseParenthesizedPattern'] =
+		K.casePattern$simplePattern$caseParenthesizedPattern(F.buildCasePattern, simplePattern.caseParenthesizedPattern);
 	const casePattern$simplePattern$hex$long: Overlay.Routes<Builders>['casePattern$simplePattern$hex$long'] =
 		K.casePattern$simplePattern$hex$long(F.buildCasePattern, simplePattern.hex.long);
 	const casePattern$simplePattern$hex$plain: Overlay.Routes<Builders>['casePattern$simplePattern$hex$plain'] =
@@ -896,8 +881,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			keywordPattern: Object.freeze(
 				Object.assign(casePattern$keywordPattern, {
 					classPattern: casePattern$keywordPattern$classPattern,
-					list: casePattern$keywordPattern$list,
-					dictionary: casePattern$keywordPattern$dictionary,
 					unionPattern: casePattern$keywordPattern$unionPattern,
 					caseListPattern: casePattern$keywordPattern$caseListPattern,
 					caseTuplePattern: casePattern$keywordPattern$caseTuplePattern,
@@ -944,14 +927,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					negative: casePattern$keywordPattern$negative,
 					complexPattern: casePattern$keywordPattern$complexPattern,
 					dottedName: casePattern$keywordPattern$dottedName,
-					wildcardPattern: casePattern$keywordPattern$wildcardPattern
+					wildcardPattern: casePattern$keywordPattern$wildcardPattern,
+					caseParenthesizedPattern: casePattern$keywordPattern$caseParenthesizedPattern
 				} as const)
 			),
 			simplePattern: Object.freeze(
 				Object.assign(casePattern$simplePattern, {
 					classPattern: casePattern$simplePattern$classPattern,
-					list: casePattern$simplePattern$list,
-					dictionary: casePattern$simplePattern$dictionary,
 					unionPattern: casePattern$simplePattern$unionPattern,
 					caseListPattern: casePattern$simplePattern$caseListPattern,
 					caseTuplePattern: casePattern$simplePattern$caseTuplePattern,
@@ -998,27 +980,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					negative: casePattern$simplePattern$negative,
 					complexPattern: casePattern$simplePattern$complexPattern,
 					dottedName: casePattern$simplePattern$dottedName,
-					wildcardPattern: casePattern$simplePattern$wildcardPattern
+					wildcardPattern: casePattern$simplePattern$wildcardPattern,
+					caseParenthesizedPattern: casePattern$simplePattern$caseParenthesizedPattern
 				} as const)
 			)
 		} as const)
 	);
-	const keyValuePattern$classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'] =
-		K.keyValuePattern$classPattern($at('buildKeyValuePattern'), classPattern);
-	const keyValuePattern$list: Overlay.Routes<Builders>['keyValuePattern$list'] = K.keyValuePattern$list(
-		$at('buildKeyValuePattern'),
-		$at('buildRestPattern')
-	);
-	const keyValuePattern$dictionary: Overlay.Routes<Builders>['keyValuePattern$dictionary'] =
-		K.keyValuePattern$dictionary($at('buildKeyValuePattern'), $at('buildMapRestPattern'));
-	const keyValuePattern$unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'] =
-		K.keyValuePattern$unionPattern($at('buildKeyValuePattern'), $at('buildUnionPattern'));
-	const keyValuePattern$caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'] =
-		K.keyValuePattern$caseListPattern($at('buildKeyValuePattern'), $at('buildCaseListPattern'));
-	const keyValuePattern$caseTuplePattern: Overlay.Routes<Builders>['keyValuePattern$caseTuplePattern'] =
-		K.keyValuePattern$caseTuplePattern($at('buildKeyValuePattern'), $at('buildCaseTuplePattern'));
-	const keyValuePattern$dictPattern: Overlay.Routes<Builders>['keyValuePattern$dictPattern'] =
-		K.keyValuePattern$dictPattern($at('buildKeyValuePattern'), $at('buildDictPattern'));
 	const keyValuePattern$string: Overlay.Routes<Builders>['keyValuePattern$string'] = K.keyValuePattern$string(
 		$at('buildKeyValuePattern'),
 		string
@@ -1083,15 +1050,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$complexPattern($at('buildKeyValuePattern'), $at('buildComplexPattern'));
 	const keyValuePattern$dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'] =
 		K.keyValuePattern$dottedName($at('buildKeyValuePattern'), $at('buildDottedName'));
-	const keyValuePattern$wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'] =
-		K.keyValuePattern$wildcardPattern(
-			$at('buildKeyValuePattern'),
-			$at('buildCasePattern'),
-			TSKindId.CasePattern,
-			TSKindId.KeyValuePattern,
-			{ key: TSKindId.WildcardPattern },
-			$loose
-		);
 	const keyValuePattern$hex$long: Overlay.Routes<Builders>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
 		$at('buildKeyValuePattern'),
 		integerHex.long
@@ -1120,13 +1078,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.keyValuePattern$decimal$plain($at('buildKeyValuePattern'), $at('buildIntegerDecimalPlain'));
 	const keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeyValuePattern')), {
-			classPattern: keyValuePattern$classPattern,
-			list: keyValuePattern$list,
-			dictionary: keyValuePattern$dictionary,
-			unionPattern: keyValuePattern$unionPattern,
-			caseListPattern: keyValuePattern$caseListPattern,
-			caseTuplePattern: keyValuePattern$caseTuplePattern,
-			dictPattern: keyValuePattern$dictPattern,
 			string: keyValuePattern$string,
 			concatenatedString: keyValuePattern$concatenatedString,
 			true: keyValuePattern$true,
@@ -1168,8 +1119,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			scientific: keyValuePattern$scientific,
 			negative: keyValuePattern$negative,
 			complexPattern: keyValuePattern$complexPattern,
-			dottedName: keyValuePattern$dottedName,
-			wildcardPattern: keyValuePattern$wildcardPattern
+			dottedName: keyValuePattern$dottedName
 		} as const)
 	);
 	const integer: Overlay.Routes<Builders>['integer'] = Object.freeze(
@@ -1205,8 +1155,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuple: $at('buildTuple'),
 		parenthesized: $at('buildParenthesizedExpression'),
 		generator: $at('buildGeneratorExpression'),
-		ellipsis: F.buildEllipsis,
-		listSplat: $at('buildRestPattern')
+		ellipsis: F.buildEllipsis
 	} as const);
 	const yieldFromClause$comparison: Overlay.Routes<Builders>['yieldFromClause$comparison'] =
 		K.yieldFromClause$comparison(F.buildYieldFromClause, comparisonOperator);
@@ -1227,10 +1176,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const yieldFromClause$named: Overlay.Routes<Builders>['yieldFromClause$named'] = K.yieldFromClause$named(
 		F.buildYieldFromClause,
 		$at('buildNamedExpression')
-	);
-	const yieldFromClause$as: Overlay.Routes<Builders>['yieldFromClause$as'] = K.yieldFromClause$as(
-		F.buildYieldFromClause,
-		$at('buildAsPattern')
 	);
 	const yieldFromClause$primary$await: Overlay.Routes<Builders>['yieldFromClause$primary$await'] =
 		K.yieldFromClause$primary$await(F.buildYieldFromClause, primaryExpression.await);
@@ -1275,8 +1220,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yieldFromClause$primary$parenthesized(F.buildYieldFromClause, primaryExpression.parenthesized);
 	const yieldFromClause$primary$generator: Overlay.Routes<Builders>['yieldFromClause$primary$generator'] =
 		K.yieldFromClause$primary$generator(F.buildYieldFromClause, primaryExpression.generator);
-	const yieldFromClause$primary$listSplat: Overlay.Routes<Builders>['yieldFromClause$primary$listSplat'] =
-		K.yieldFromClause$primary$listSplat(F.buildYieldFromClause, primaryExpression.listSplat);
 	const yieldFromClause$named$identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'] =
 		K.yieldFromClause$named$identifier(F.buildYieldFromClause, namedExpression.identifier);
 	const yieldFromClause: Overlay.Routes<Builders>['yieldFromClause'] = Object.freeze({
@@ -1304,14 +1247,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			setComprehension: yieldFromClause$primary$setComprehension,
 			tuple: yieldFromClause$primary$tuple,
 			parenthesized: yieldFromClause$primary$parenthesized,
-			generator: yieldFromClause$primary$generator,
-			listSplat: yieldFromClause$primary$listSplat
+			generator: yieldFromClause$primary$generator
 		} as const),
 		conditional: yieldFromClause$conditional,
 		named: Object.freeze(
 			Object.assign(yieldFromClause$named, { identifier: yieldFromClause$named$identifier } as const)
-		),
-		as: yieldFromClause$as
+		)
 	} as const);
 	const yield_$fromClause: Overlay.Routes<Builders>['yield_$fromClause'] = K.yield_$fromClause(
 		F.buildYield,
@@ -1338,7 +1279,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildYield,
 		$at('buildNamedExpression')
 	);
-	const yield_$as: Overlay.Routes<Builders>['yield_$as'] = K.yield_$as(F.buildYield, $at('buildAsPattern'));
 	const yield_$expressionList: Overlay.Routes<Builders>['yield_$expressionList'] = K.yield_$expressionList(
 		F.buildYield,
 		$at('buildExpressionList')
@@ -1362,10 +1302,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const yield_$fromClause$named: Overlay.Routes<Builders>['yield_$fromClause$named'] = K.yield_$fromClause$named(
 		F.buildYield,
 		yieldFromClause.named
-	);
-	const yield_$fromClause$as: Overlay.Routes<Builders>['yield_$fromClause$as'] = K.yield_$fromClause$as(
-		F.buildYield,
-		yieldFromClause.as
 	);
 	const yield_$fromClause$primary$await: Overlay.Routes<Builders>['yield_$fromClause$primary$await'] =
 		K.yield_$fromClause$primary$await(F.buildYield, yieldFromClause.primary.await);
@@ -1407,8 +1343,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.yield_$fromClause$primary$parenthesized(F.buildYield, yieldFromClause.primary.parenthesized);
 	const yield_$fromClause$primary$generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'] =
 		K.yield_$fromClause$primary$generator(F.buildYield, yieldFromClause.primary.generator);
-	const yield_$fromClause$primary$listSplat: Overlay.Routes<Builders>['yield_$fromClause$primary$listSplat'] =
-		K.yield_$fromClause$primary$listSplat(F.buildYield, yieldFromClause.primary.listSplat);
 	const yield_$fromClause$named$identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'] =
 		K.yield_$fromClause$named$identifier(F.buildYield, yieldFromClause.named.identifier);
 	const yield_$primary$await: Overlay.Routes<Builders>['yield_$primary$await'] = K.yield_$primary$await(
@@ -1481,10 +1415,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildYield,
 		primaryExpression.generator
 	);
-	const yield_$primary$listSplat: Overlay.Routes<Builders>['yield_$primary$listSplat'] = K.yield_$primary$listSplat(
-		F.buildYield,
-		primaryExpression.listSplat
-	);
 	const yield_$named$identifier: Overlay.Routes<Builders>['yield_$named$identifier'] = K.yield_$named$identifier(
 		F.buildYield,
 		namedExpression.identifier
@@ -1517,14 +1447,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						setComprehension: yield_$fromClause$primary$setComprehension,
 						tuple: yield_$fromClause$primary$tuple,
 						parenthesized: yield_$fromClause$primary$parenthesized,
-						generator: yield_$fromClause$primary$generator,
-						listSplat: yield_$fromClause$primary$listSplat
+						generator: yield_$fromClause$primary$generator
 					} as const),
 					conditional: yield_$fromClause$conditional,
 					named: Object.freeze(
 						Object.assign(yield_$fromClause$named, { identifier: yield_$fromClause$named$identifier } as const)
-					),
-					as: yield_$fromClause$as
+					)
 				} as const)
 			),
 			comparison: yield_$comparison,
@@ -1551,12 +1479,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: yield_$primary$setComprehension,
 				tuple: yield_$primary$tuple,
 				parenthesized: yield_$primary$parenthesized,
-				generator: yield_$primary$generator,
-				listSplat: yield_$primary$listSplat
+				generator: yield_$primary$generator
 			} as const),
 			conditional: yield_$conditional,
 			named: Object.freeze(Object.assign(yield_$named, { identifier: yield_$named$identifier } as const)),
-			as: yield_$as,
 			expressionList: yield_$expressionList
 		} as const)
 	);
@@ -1575,10 +1501,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const expressionStatement$named: Overlay.Routes<Builders>['expressionStatement$named'] = K.expressionStatement$named(
 		F.buildExpressionStatement,
 		$at('buildNamedExpression')
-	);
-	const expressionStatement$as: Overlay.Routes<Builders>['expressionStatement$as'] = K.expressionStatement$as(
-		F.buildExpressionStatement,
-		$at('buildAsPattern')
 	);
 	const expressionStatement$tuple: Overlay.Routes<Builders>['expressionStatement$tuple'] = K.expressionStatement$tuple(
 		F.buildExpressionStatement,
@@ -1645,8 +1567,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$primary$parenthesized(F.buildExpressionStatement, primaryExpression.parenthesized);
 	const expressionStatement$primary$generator: Overlay.Routes<Builders>['expressionStatement$primary$generator'] =
 		K.expressionStatement$primary$generator(F.buildExpressionStatement, primaryExpression.generator);
-	const expressionStatement$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$primary$listSplat'] =
-		K.expressionStatement$primary$listSplat(F.buildExpressionStatement, primaryExpression.listSplat);
 	const expressionStatement$named$identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'] =
 		K.expressionStatement$named$identifier(F.buildExpressionStatement, namedExpression.identifier);
 	const expressionStatement$yield$fromClause: Overlay.Routes<Builders>['expressionStatement$yield$fromClause'] =
@@ -1663,8 +1583,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$conditional(F.buildExpressionStatement, yield_.conditional);
 	const expressionStatement$yield$named: Overlay.Routes<Builders>['expressionStatement$yield$named'] =
 		K.expressionStatement$yield$named(F.buildExpressionStatement, yield_.named);
-	const expressionStatement$yield$as: Overlay.Routes<Builders>['expressionStatement$yield$as'] =
-		K.expressionStatement$yield$as(F.buildExpressionStatement, yield_.as);
 	const expressionStatement$yield$expressionList: Overlay.Routes<Builders>['expressionStatement$yield$expressionList'] =
 		K.expressionStatement$yield$expressionList(F.buildExpressionStatement, yield_.expressionList);
 	const expressionStatement$yield$fromClause$comparison: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$comparison'] =
@@ -1679,8 +1597,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$fromClause$conditional(F.buildExpressionStatement, yield_.fromClause.conditional);
 	const expressionStatement$yield$fromClause$named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'] =
 		K.expressionStatement$yield$fromClause$named(F.buildExpressionStatement, yield_.fromClause.named);
-	const expressionStatement$yield$fromClause$as: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$as'] =
-		K.expressionStatement$yield$fromClause$as(F.buildExpressionStatement, yield_.fromClause.as);
 	const expressionStatement$yield$fromClause$primary$await: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$await'] =
 		K.expressionStatement$yield$fromClause$primary$await(F.buildExpressionStatement, yield_.fromClause.primary.await);
 	const expressionStatement$yield$fromClause$primary$binary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$binary'] =
@@ -1754,11 +1670,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.generator
 		);
-	const expressionStatement$yield$fromClause$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$listSplat'] =
-		K.expressionStatement$yield$fromClause$primary$listSplat(
-			F.buildExpressionStatement,
-			yield_.fromClause.primary.listSplat
-		);
 	const expressionStatement$yield$fromClause$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named$identifier'] =
 		K.expressionStatement$yield$fromClause$named$identifier(
 			F.buildExpressionStatement,
@@ -1810,8 +1721,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$yield$primary$parenthesized(F.buildExpressionStatement, yield_.primary.parenthesized);
 	const expressionStatement$yield$primary$generator: Overlay.Routes<Builders>['expressionStatement$yield$primary$generator'] =
 		K.expressionStatement$yield$primary$generator(F.buildExpressionStatement, yield_.primary.generator);
-	const expressionStatement$yield$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$yield$primary$listSplat'] =
-		K.expressionStatement$yield$primary$listSplat(F.buildExpressionStatement, yield_.primary.listSplat);
 	const expressionStatement$yield$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$named$identifier'] =
 		K.expressionStatement$yield$named$identifier(F.buildExpressionStatement, yield_.named.identifier);
 	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
@@ -1840,14 +1749,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: expressionStatement$primary$setComprehension,
 				tuple: expressionStatement$primary$tuple,
 				parenthesized: expressionStatement$primary$parenthesized,
-				generator: expressionStatement$primary$generator,
-				listSplat: expressionStatement$primary$listSplat
+				generator: expressionStatement$primary$generator
 			} as const),
 			conditional: expressionStatement$conditional,
 			named: Object.freeze(
 				Object.assign(expressionStatement$named, { identifier: expressionStatement$named$identifier } as const)
 			),
-			as: expressionStatement$as,
 			tuple: expressionStatement$tuple,
 			eq: expressionStatement$eq,
 			type: expressionStatement$type,
@@ -1881,16 +1788,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 								setComprehension: expressionStatement$yield$fromClause$primary$setComprehension,
 								tuple: expressionStatement$yield$fromClause$primary$tuple,
 								parenthesized: expressionStatement$yield$fromClause$primary$parenthesized,
-								generator: expressionStatement$yield$fromClause$primary$generator,
-								listSplat: expressionStatement$yield$fromClause$primary$listSplat
+								generator: expressionStatement$yield$fromClause$primary$generator
 							} as const),
 							conditional: expressionStatement$yield$fromClause$conditional,
 							named: Object.freeze(
 								Object.assign(expressionStatement$yield$fromClause$named, {
 									identifier: expressionStatement$yield$fromClause$named$identifier
 								} as const)
-							),
-							as: expressionStatement$yield$fromClause$as
+							)
 						} as const)
 					),
 					comparison: expressionStatement$yield$comparison,
@@ -1917,8 +1822,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 						setComprehension: expressionStatement$yield$primary$setComprehension,
 						tuple: expressionStatement$yield$primary$tuple,
 						parenthesized: expressionStatement$yield$primary$parenthesized,
-						generator: expressionStatement$yield$primary$generator,
-						listSplat: expressionStatement$yield$primary$listSplat
+						generator: expressionStatement$yield$primary$generator
 					} as const),
 					conditional: expressionStatement$yield$conditional,
 					named: Object.freeze(
@@ -1926,7 +1830,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 							identifier: expressionStatement$yield$named$identifier
 						} as const)
 					),
-					as: expressionStatement$yield$as,
 					expressionList: expressionStatement$yield$expressionList
 				} as const)
 			)
@@ -1951,10 +1854,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const returnStatement$named: Overlay.Routes<Builders>['returnStatement$named'] = K.returnStatement$named(
 		F.buildReturnStatement,
 		$at('buildNamedExpression')
-	);
-	const returnStatement$as: Overlay.Routes<Builders>['returnStatement$as'] = K.returnStatement$as(
-		F.buildReturnStatement,
-		$at('buildAsPattern')
 	);
 	const returnStatement$expressionList: Overlay.Routes<Builders>['returnStatement$expressionList'] =
 		K.returnStatement$expressionList(F.buildReturnStatement, $at('buildExpressionList'));
@@ -2001,8 +1900,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.returnStatement$primary$parenthesized(F.buildReturnStatement, primaryExpression.parenthesized);
 	const returnStatement$primary$generator: Overlay.Routes<Builders>['returnStatement$primary$generator'] =
 		K.returnStatement$primary$generator(F.buildReturnStatement, primaryExpression.generator);
-	const returnStatement$primary$listSplat: Overlay.Routes<Builders>['returnStatement$primary$listSplat'] =
-		K.returnStatement$primary$listSplat(F.buildReturnStatement, primaryExpression.listSplat);
 	const returnStatement$named$identifier: Overlay.Routes<Builders>['returnStatement$named$identifier'] =
 		K.returnStatement$named$identifier(F.buildReturnStatement, namedExpression.identifier);
 	const returnStatement: Overlay.Routes<Builders>['returnStatement'] = Object.freeze(
@@ -2031,14 +1928,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: returnStatement$primary$setComprehension,
 				tuple: returnStatement$primary$tuple,
 				parenthesized: returnStatement$primary$parenthesized,
-				generator: returnStatement$primary$generator,
-				listSplat: returnStatement$primary$listSplat
+				generator: returnStatement$primary$generator
 			} as const),
 			conditional: returnStatement$conditional,
 			named: Object.freeze(
 				Object.assign(returnStatement$named, { identifier: returnStatement$named$identifier } as const)
 			),
-			as: returnStatement$as,
 			expressionList: returnStatement$expressionList
 		} as const)
 	);
@@ -2061,10 +1956,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const deleteStatement$named: Overlay.Routes<Builders>['deleteStatement$named'] = K.deleteStatement$named(
 		F.buildDeleteStatement,
 		$at('buildNamedExpression')
-	);
-	const deleteStatement$as: Overlay.Routes<Builders>['deleteStatement$as'] = K.deleteStatement$as(
-		F.buildDeleteStatement,
-		$at('buildAsPattern')
 	);
 	const deleteStatement$expressionList: Overlay.Routes<Builders>['deleteStatement$expressionList'] =
 		K.deleteStatement$expressionList(F.buildDeleteStatement, $at('buildExpressionList'));
@@ -2111,8 +2002,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.deleteStatement$primary$parenthesized(F.buildDeleteStatement, primaryExpression.parenthesized);
 	const deleteStatement$primary$generator: Overlay.Routes<Builders>['deleteStatement$primary$generator'] =
 		K.deleteStatement$primary$generator(F.buildDeleteStatement, primaryExpression.generator);
-	const deleteStatement$primary$listSplat: Overlay.Routes<Builders>['deleteStatement$primary$listSplat'] =
-		K.deleteStatement$primary$listSplat(F.buildDeleteStatement, primaryExpression.listSplat);
 	const deleteStatement$named$identifier: Overlay.Routes<Builders>['deleteStatement$named$identifier'] =
 		K.deleteStatement$named$identifier(F.buildDeleteStatement, namedExpression.identifier);
 	const deleteStatement: Overlay.Routes<Builders>['deleteStatement'] = Object.freeze(
@@ -2141,14 +2030,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: deleteStatement$primary$setComprehension,
 				tuple: deleteStatement$primary$tuple,
 				parenthesized: deleteStatement$primary$parenthesized,
-				generator: deleteStatement$primary$generator,
-				listSplat: deleteStatement$primary$listSplat
+				generator: deleteStatement$primary$generator
 			} as const),
 			conditional: deleteStatement$conditional,
 			named: Object.freeze(
 				Object.assign(deleteStatement$named, { identifier: deleteStatement$named$identifier } as const)
 			),
-			as: deleteStatement$as,
 			expressionList: deleteStatement$expressionList
 		} as const)
 	);
@@ -2173,10 +2060,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const raiseStatement$named: Overlay.Routes<Builders>['raiseStatement$named'] = K.raiseStatement$named(
 		$at('buildRaiseStatement'),
 		$at('buildNamedExpression')
-	);
-	const raiseStatement$as: Overlay.Routes<Builders>['raiseStatement$as'] = K.raiseStatement$as(
-		$at('buildRaiseStatement'),
-		$at('buildAsPattern')
 	);
 	const raiseStatement$expressionList: Overlay.Routes<Builders>['raiseStatement$expressionList'] =
 		K.raiseStatement$expressionList($at('buildRaiseStatement'), $at('buildExpressionList'));
@@ -2223,8 +2106,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.raiseStatement$primary$parenthesized($at('buildRaiseStatement'), primaryExpression.parenthesized);
 	const raiseStatement$primary$generator: Overlay.Routes<Builders>['raiseStatement$primary$generator'] =
 		K.raiseStatement$primary$generator($at('buildRaiseStatement'), primaryExpression.generator);
-	const raiseStatement$primary$listSplat: Overlay.Routes<Builders>['raiseStatement$primary$listSplat'] =
-		K.raiseStatement$primary$listSplat($at('buildRaiseStatement'), primaryExpression.listSplat);
 	const raiseStatement$named$identifier: Overlay.Routes<Builders>['raiseStatement$named$identifier'] =
 		K.raiseStatement$named$identifier($at('buildRaiseStatement'), namedExpression.identifier);
 	const raiseStatement: Overlay.Routes<Builders>['raiseStatement'] = Object.freeze(
@@ -2253,14 +2134,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: raiseStatement$primary$setComprehension,
 				tuple: raiseStatement$primary$tuple,
 				parenthesized: raiseStatement$primary$parenthesized,
-				generator: raiseStatement$primary$generator,
-				listSplat: raiseStatement$primary$listSplat
+				generator: raiseStatement$primary$generator
 			} as const),
 			conditional: raiseStatement$conditional,
 			named: Object.freeze(
 				Object.assign(raiseStatement$named, { identifier: raiseStatement$named$identifier } as const)
 			),
-			as: raiseStatement$as,
 			expressionList: raiseStatement$expressionList
 		} as const)
 	);
@@ -2279,7 +2158,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildConditionalExpression')
 	);
 	const type$named: Overlay.Routes<Builders>['type$named'] = K.type$named(F.buildType, $at('buildNamedExpression'));
-	const type$as: Overlay.Routes<Builders>['type$as'] = K.type$as(F.buildType, $at('buildAsPattern'));
 	const type$splatType: Overlay.Routes<Builders>['type$splatType'] = K.type$splatType(
 		F.buildType,
 		$at('buildSplatType')
@@ -2370,10 +2248,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildType,
 		primaryExpression.generator
 	);
-	const type$primary$listSplat: Overlay.Routes<Builders>['type$primary$listSplat'] = K.type$primary$listSplat(
-		F.buildType,
-		primaryExpression.listSplat
-	);
 	const type$named$identifier: Overlay.Routes<Builders>['type$named$identifier'] = K.type$named$identifier(
 		F.buildType,
 		namedExpression.identifier
@@ -2404,12 +2278,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				setComprehension: type$primary$setComprehension,
 				tuple: type$primary$tuple,
 				parenthesized: type$primary$parenthesized,
-				generator: type$primary$generator,
-				listSplat: type$primary$listSplat
+				generator: type$primary$generator
 			} as const),
 			conditional: type$conditional,
 			named: Object.freeze(Object.assign(type$named, { identifier: type$named$identifier } as const)),
-			as: type$as,
 			splatType: type$splatType,
 			genericType: type$genericType,
 			unionType: type$unionType,
@@ -2432,7 +2304,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		continue: F.buildContinueStatement,
 		global: $at('buildGlobalStatement'),
 		nonlocal: $at('buildNonlocalStatement'),
-		exec: $at('buildExecStatement'),
+		exec: execStatement,
 		typeAlias: $at('buildTypeAliasStatement')
 	} as const);
 	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
@@ -2442,8 +2314,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		lambda: $at('buildLambdaExpression'),
 		primary: primaryExpression,
 		conditional: $at('buildConditionalExpression'),
-		named: namedExpression,
-		as: $at('buildAsPattern')
+		named: namedExpression
 	} as const);
 	return Object.freeze({
 		module: $at('buildModule'),
@@ -2466,7 +2337,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		ifStatement: $at('buildIfStatement'),
 		elifClause: $at('buildElifClause'),
 		elseClause: $at('buildElseClause'),
-		matchStatement: matchStatement,
+		matchStatement: $at('buildMatchStatement'),
 		matchBlock: $at('buildMatchBlock'),
 		caseClause: $at('buildCaseClause'),
 		forStatement: $at('buildForStatement'),
@@ -2483,7 +2354,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictionarySplat: $at('buildDictionarySplat'),
 		globalStatement: $at('buildGlobalStatement'),
 		nonlocalStatement: $at('buildNonlocalStatement'),
-		execStatement: $at('buildExecStatement'),
+		execStatement: execStatement,
 		typeAliasStatement: $at('buildTypeAliasStatement'),
 		classDefinition: $at('buildClassDefinition'),
 		typeParameter: $at('buildTypeParameter'),
@@ -2501,7 +2372,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictPattern: $at('buildDictPattern'),
 		keyValuePattern: keyValuePattern,
 		keywordPattern: keywordPattern,
-		classPattern: classPattern,
+		classPattern: $at('buildClassPattern'),
 		complexPattern: $at('buildComplexPattern'),
 		parametersElements: $at('buildParametersElements'),
 		patterns: $at('buildPatterns'),
@@ -2550,7 +2421,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		formatSpecifier: $at('buildFormatSpecifier'),
 		await: $at('buildAwait'),
 		simpleStatementsElements: $at('buildSimpleStatementsElements'),
-		subjects: $at('buildSubjects'),
 		withClauseWithItems: $at('buildWithClauseWithItems'),
 		types: $at('buildTypes'),
 		argumentListElements: $at('buildArgumentListElements'),
@@ -2562,12 +2432,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParamsItems: $at('buildTypeParamsItems'),
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		tupleElements: $at('buildTupleElements'),
-		caseTuplePattern: $at('buildCaseTuplePattern'),
-		caseListPattern: $at('buildCaseListPattern'),
+		caseTuplePatternElements: $at('buildCaseTuplePatternElements'),
 		printArguments: $at('buildPrintArguments'),
 		printChevronArguments: $at('buildPrintChevronArguments'),
 		printStatementChevron: $at('buildPrintStatementChevron'),
 		printStatementPlain: $at('buildPrintStatementPlain'),
+		classPatternArguments: $at('buildClassPatternArguments'),
 		comprehensionClauses: $at('buildComprehensionClauses'),
 		integerHexLong: $at('buildIntegerHexLong'),
 		integerHexPlain: $at('buildIntegerHexPlain'),
@@ -2589,17 +2459,22 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		suiteInline: $at('buildSuiteInline'),
 		suiteBlock: $at('buildSuiteBlock'),
 		suiteEmpty: $at('buildSuiteEmpty'),
+		namespaceImportDeclaration: $at('buildNamespaceImportDeclaration'),
+		caseListPattern: $at('buildCaseListPattern'),
+		caseTuplePattern: $at('buildCaseTuplePattern'),
+		caseParenthesizedPattern: $at('buildCaseParenthesizedPattern'),
 		typeParamTypeVar: $at('buildTypeParamTypeVar'),
 		typeParamTypeVarTuple: $at('buildTypeParamTypeVarTuple'),
 		typeParamParamSpec: $at('buildTypeParamParamSpec'),
+		parenthesizedPattern: $at('buildParenthesizedPattern'),
+		names: $at('buildNames'),
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		blockClassDeclaration: $at('buildBlockClassDeclaration'),
 		suiteBlockClassDeclaration: $at('buildSuiteBlockClassDeclaration'),
 		decoratedDefinitionClassDeclaration: $at('buildDecoratedDefinitionClassDeclaration'),
-		names: $at('buildNames'),
 		bareTuplePattern: $at('buildBareTuplePattern'),
-		restPattern: $at('buildRestPattern'),
-		mapRestPattern: $at('buildMapRestPattern'),
+		spreadPattern: $at('buildSpreadPattern'),
+		mapSpreadPattern: $at('buildMapSpreadPattern'),
 		lambdaExpression: $at('buildLambdaExpression'),
 		formatExpression: $at('buildFormatExpression'),
 		methodDeclaration: $at('buildMethodDeclaration'),
@@ -2659,7 +2534,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			function: $at('buildFunctionDefinition'),
 			class: $at('buildClassDefinition'),
 			decorated: $at('buildDecoratedDefinition'),
-			match: matchStatement
+			match: $at('buildMatchStatement')
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

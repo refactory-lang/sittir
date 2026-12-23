@@ -1233,17 +1233,17 @@ describe('link — the linked rules keep the variant labels assembly derives its
 					{ type: STRING, value: '[' },
 					{
 						type: CHOICE,
-						members: [arm('array_expression_semi', '_semi_body', 'semi'), arm('array_expression_list', '_list_body', 'list')]
+						members: [arm('array_expression_repeat', '_repeat_body', 'repeat'), arm('array_expression_list', '_list_body', 'list')]
 					},
 					{ type: STRING, value: ']' }
 				]
 			} as unknown as Rule<'evaluate'>,
-			_semi_body: { type: STRING, value: ';' } as Rule<'evaluate'>,
+			_repeat_body: { type: STRING, value: ';' } as Rule<'evaluate'>,
 			_list_body: { type: STRING, value: ',' } as Rule<'evaluate'>
 		});
 		const linked = linkPredicted(raw);
 		expect(deriveVariantChildren(linked.rules as never).get('array_expression')).toEqual([
-			{ kind: 'array_expression_semi', name: 'semi', definedBy: 'override' },
+			{ kind: 'array_expression_repeat', name: 'repeat', definedBy: 'override' },
 			{ kind: 'array_expression_list', name: 'list', definedBy: 'override' }
 		]);
 	});

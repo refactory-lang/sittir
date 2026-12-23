@@ -49,8 +49,8 @@
 ((field_declaration name: (identifier) @_n) @declaration.member.field.private (#match? @_n "^[a-z_]"))
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(import_spec) @clause.import
-(import_spec name: (identifier)) @clause.import.alias
+(import_spec) @declaration.import.namespace
+(import_spec path: (_) @module)
 (import_spec name: (dot)) @clause.import.wildcard
 (expression_case) @clause.case.switch
 (type_case) @clause.case.switch
@@ -80,6 +80,7 @@
 
 ; ── expression ─────────────────────────────────────────────────────────────────
 (call_expression) @expression.call
+(call_expression (call_expression_arm2 function: (_) @callee))
 (call_expression (call_expression_arm2 function: (selector_expression))) @expression.call.member
 (call_expression (call_expression_arm2 type_arguments: (_) @typeArguments))
 (selector_expression) @expression.member
@@ -143,14 +144,14 @@
 (blank_identifier) @pattern.wildcard
 
 ; ── type ───────────────────────────────────────────────────────────────────────
-(pointer_type) @type.pointer
-(array_type) @type.array
-(slice_type) @type.array
-(implicit_length_array_type) @type.array
-(function_type) @type.function
-(generic_type) @type.generic
-(struct_type) @type.object
-(parenthesized_type) @type.parenthesized
+(pointer_type) @type.expression.reference
+(array_type) @type.expression.collection.list.sized
+(slice_type) @type.expression.collection.list
+(implicit_length_array_type) @type.expression.collection.list
+(function_type) @type.expression.function
+(generic_type) @type.expression.instantiation
+(struct_type) @type.expression.collection.object
+(parenthesized_type) @type.expression.parenthesized
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (int_literal) @literal.number.integer

@@ -7,10 +7,4 @@ export namespace Clause {
 			// t only
 		}
 	}
-	export namespace Import {
-		export interface Specifier<G extends GrammarMap, K extends Under<'clause.import.specifier'> = 'clause.import.specifier'> {
-			readonly typeOnly?: Flag;
-			// t only
-		}
-	}
 }

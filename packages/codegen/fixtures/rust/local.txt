@@ -8,7 +8,8 @@ fn main() {}
 --------------------------------------------------------------------------------
 
 (source_file
-  (block_comment)
+  (block_comment
+    (block_comment_regular))
   (function_item
     (identifier)
     (parameters)
@@ -28,7 +29,7 @@ impl Foo {
 --------------------------------------------------------------------------------
 
 (source_file
-  (impl_item_body
+  (impl_item
     (identifier)
     (extension_declaration_body
       (method_declaration
@@ -45,3 +46,50 @@ impl Foo {
                   (identifier)
                   (identifier))
                 (arguments)))))))))
+
+================================================================================
+Trait impls of a bounded type parameter
+================================================================================
+
+impl<K: Debug + Ord> Debug for OccupiedError<K> {}
+impl<K: Debug + Ord> Display for OccupiedError<K> {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)
+            (trait_bounds
+              (identifier)
+              (identifier))))))
+    (impl_item_positive_clause
+      (identifier))
+    (generic_type
+      (identifier)
+      (type_arguments
+        (type_arguments_elements
+          (type_argument
+            (identifier)))))
+    (extension_declaration_body))
+  (impl_item
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)
+            (trait_bounds
+              (identifier)
+              (identifier))))))
+    (impl_item_positive_clause
+      (identifier))
+    (generic_type
+      (identifier)
+      (type_arguments
+        (type_arguments_elements
+          (type_argument
+            (identifier)))))
+    (extension_declaration_body)))

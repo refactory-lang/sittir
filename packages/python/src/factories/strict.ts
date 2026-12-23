@@ -3,7 +3,6 @@ import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
 import type * as T from '../types.js';
-
 export {
 	buildModule,
 	buildSimpleStatements,
@@ -124,7 +123,6 @@ export {
 	buildPositionalSeparator,
 	buildKeywordSeparator,
 	buildSimpleStatementsElements,
-	buildSubjects,
 	buildWithClauseWithItems,
 	buildTypes,
 	buildArgumentListElements,
@@ -137,13 +135,13 @@ export {
 	buildTypeParamsItems,
 	buildTuplePatternElements,
 	buildTupleElements,
-	buildCaseTuplePattern,
-	buildCaseListPattern,
+	buildCaseTuplePatternElements,
 	buildPrintArguments,
 	buildPrintChevronArguments,
 	buildPrintStatementChevron,
 	buildPrintStatementPlain,
 	buildWildcardPattern,
+	buildClassPatternArguments,
 	buildComprehensionClauses,
 	buildIntegerHexLong,
 	buildIntegerHexPlain,
@@ -181,11 +179,17 @@ export {
 	buildSuiteInline,
 	buildSuiteBlock,
 	buildSuiteEmpty,
+	buildNamespaceImportDeclaration,
 	buildComparisonOperatorComparator,
 	buildYieldFromClause,
+	buildCaseListPattern,
+	buildCaseTuplePattern,
+	buildCaseParenthesizedPattern,
 	buildTypeParamTypeVar,
 	buildTypeParamTypeVarTuple,
 	buildTypeParamParamSpec,
+	buildParenthesizedPattern,
+	buildNames,
 	buildStringFragment,
 	buildEscapeInterpolation,
 	buildIndent,
@@ -200,16 +204,14 @@ export {
 	buildBlockClassDeclaration,
 	buildSuiteBlockClassDeclaration,
 	buildDecoratedDefinitionClassDeclaration,
-	buildNames,
 	buildBareTuplePattern,
-	buildRestPattern,
-	buildMapRestPattern,
+	buildSpreadPattern,
+	buildMapSpreadPattern,
 	buildAsPatternTarget,
 	buildLambdaExpression,
 	buildFormatExpression,
 	buildMethodDeclaration
 } from './raw.js';
-
 export const string$seated: Seat<T.String.BuildArgs, ReturnType<typeof F.buildString>> = K.string$flatten$stringEnd(
 	K.string$flatten$stringStart(F.buildString, F.buildStringStart),
 	F.buildStringEnd
@@ -225,15 +227,14 @@ export const comparisonOperator$seated: Seat<
 	ReturnType<typeof F.buildComparisonOperator>
 > = K.comparisonOperator$comparators(F.buildComparisonOperator, F.buildComparisonOperatorComparator);
 
-export const matchStatement$seated: Seat<
-	T.MatchStatement.BuildArgs,
-	ReturnType<typeof F.buildMatchStatement>
-> = K.matchStatement$subject(F.buildMatchStatement, F.buildSubjects);
-
-export const classPattern$seated: Seat<
-	T.ClassPattern.BuildArgs,
-	ReturnType<typeof F.buildClassPattern>
-> = K.classPattern$arguments(F.buildClassPattern, F.buildListPatternCasePatterns);
+export const execStatement$seated: Seat<
+	T.ExecStatement.BuildArgs,
+	ReturnType<typeof F.buildExecStatement>,
+	false,
+	undefined,
+	{},
+	'globals'
+> = K.execStatement$branch(F.buildExecStatement);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.BuildArgs,

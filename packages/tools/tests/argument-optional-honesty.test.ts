@@ -17,6 +17,7 @@ const unbuildable = async (grammar: string): Promise<{ covered: number; failures
 		const nodeStorage = storageNodeOf(node);
 		if (
 			node.rawFactoryName === undefined ||
+			node.foldedInto !== undefined ||
 			!(nodeStorage instanceof AbstractAssembledCompound) ||
 			nodeStorage.configSlots.length === 0
 		)
