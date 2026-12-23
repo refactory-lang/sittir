@@ -30,9 +30,9 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list ite
 
 	it('keeps the comment of a field and of an argument put back in their lists', () => {
 		const fields = first(rs.parse('struct S(pub u8 /* c */, T);\n').$query().$descendants.ofType(rs.kinds.OrderedFieldDeclarationList).at(0));
-		expect(fields.$with.elements([...fields.elements()]).$render()).toBe('(pub u8 /* c */, T)');
+		expect(fields.$with.elements([...fields.elements()!]).$render()).toBe('(pub u8 /* c */, T)');
 		const args = first(rs.parse('fn f() { g(true /* c */); }\n').$query().$descendants.ofType(rs.kinds.Arguments).at(0));
-		expect(args.$with.elements([...args.elements()]).$render()).toBe('(true /* c */)');
+		expect(args.$with.elements([...args.elements()!]).$render()).toBe('(true /* c */)');
 	});
 
 	it.each([

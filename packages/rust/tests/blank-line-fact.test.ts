@@ -44,7 +44,7 @@ describe.each(['object', 'arena'] as const)('a rebuilt list writes one blank lin
 	])('where the source has it, before or after a comment beside the comma, in %j', async (source, expected) => {
 		using engine = await createEngine(rust, { nodeStorage });
 		const [args] = engine.parse(source).$query().$descendants.ofType(rust.kinds.Arguments);
-		expect(args!.$with.elements([...args!.elements()]).$render()).toBe(`(${expected})`);
+		expect(args!.$with.elements([...args!.elements()!]).$render()).toBe(`(${expected})`);
 	});
 
 	it('and none after an item and its trailing comment once the item is last', async () => {
