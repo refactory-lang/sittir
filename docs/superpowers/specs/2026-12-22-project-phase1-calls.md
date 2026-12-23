@@ -165,7 +165,7 @@ interface Unresolved {
 	readonly reason: Reason;
 	readonly name: string;
 	readonly at: Node;
-	readonly candidates: readonly Binding[]; // for 'ambiguous' and 'inaccessible'
+	readonly candidates: readonly Binding[]; // the bindings it could be, where some are known
 	readonly module?: string; // for 'missing-context'
 	readonly cause?: Node; // for 'dynamic', 'member' and 'parse-error'
 }
@@ -191,6 +191,8 @@ interface Unresolved {
 | `unclassified` | sits where the grammar's bindings give it no role, which is a gap to fix | |
 
 `undeclared` is never given where one of the others could apply, so it's safe to read as "this name is free".
+
+`candidates` keeps an uncertain use findable. The `w` in `println!("{}", w)` has the parameter `w` as its candidate, so `project.unresolved().filter(({ candidates }) => candidates.includes(w))` lists every use that a rename of that parameter can't prove.
 
 ## Rules for the less obvious cases
 
