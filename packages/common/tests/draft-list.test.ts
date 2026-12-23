@@ -154,6 +154,7 @@ describe("a draft's list", () => {
 		expect(() => Object.assign(draft, { other: 1 })).toThrow(TypeError);
 		expect(() => Object.defineProperty(draft, '0', { value: 1 })).toThrow(TypeError);
 		expect(() => draft.push({ id: 1 }, undefined as never)).toThrow('no item');
+		expect(() => (draft as unknown as { move(from: number, to: number): void }).move(0, 1)).toThrow(TypeError);
 		expect([draft.length, seen.changes]).toEqual([4, 0]);
 	});
 

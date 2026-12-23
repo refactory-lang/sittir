@@ -168,7 +168,7 @@ The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-w
 
 ### `packages/codegen/src/emitters/pinned/guards.ts::emitIs`
 
-Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them (a guard `_at` builds reads its slot through `seatHolds`, which answers for a part of a draft too), `guardsWith` with its kind, form and supertype constants, and `export const is`.
+Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them (a guard `_at` builds reads its slot through `slotHolds`, which answers for a part of a draft too), `guardsWith` with its kind, form and supertype constants, and `export const is`.
 
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 

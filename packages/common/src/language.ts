@@ -18,9 +18,9 @@ export const holdsKinds: KindTest = (value, kinds) => {
 	return kind !== undefined && kinds.has(kind);
 };
 
-export function seatHolds(value: object, seat: string, holds: (held: unknown) => boolean, stored?: string): boolean {
-	if (isPart(value)) return holds((value as unknown as Readonly<Record<string, unknown>>)[seat]) || (stored !== undefined && holds(value.$engine().held(value, seat)));
-	return holds((value as Readonly<Record<string, () => unknown>>)[seat]!()) || (stored !== undefined && holds(storedSlotRead(value, seat, stored, false)));
+export function slotHolds(value: object, slot: string, holds: (held: unknown) => boolean, stored?: string): boolean {
+	if (isPart(value)) return holds((value as unknown as Readonly<Record<string, unknown>>)[slot]) || (stored !== undefined && holds(value.$engine().held(value, slot)));
+	return holds((value as Readonly<Record<string, () => unknown>>)[slot]!()) || (stored !== undefined && holds(storedSlotRead(value, slot, stored, false)));
 }
 
 const kindTests = new WeakMap<object, KindTest>();

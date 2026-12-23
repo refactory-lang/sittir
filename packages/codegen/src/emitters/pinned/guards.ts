@@ -193,7 +193,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 									binary(
 										call(id('host'), id('v')),
 										'&&',
-										call(id('seatHolds'), t.asExpression({ expression: id('v'), type: 'object' }), id('seat'), id('inner'), id('stored'))
+										call(id('slotHolds'), t.asExpression({ expression: id('v'), type: 'object' }), id('seat'), id('inner'), id('stored'))
 									)
 								),
 								'||',
@@ -242,7 +242,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string): EmitBuilt 
 	const imports = [
 		imported('./kinds.js', specifier('TSKindId')),
 		imported('@sittir/common/language', specifier('holdsKinds'), typeSpecifier('KindTest')),
-		...(input.seats ? [values('@sittir/common/language', 'seatHolds')] : []),
+		...(input.seats ? [values('@sittir/common/language', 'slotHolds')] : []),
 		types('./types.js', 'NamespaceMap'),
 		...(input.narrowImport ? [types('@sittir/types', 'NarrowTo')] : [])
 	];

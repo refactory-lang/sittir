@@ -6,10 +6,11 @@ import python, { type PythonAPI } from '../../python/src/index.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript, { type TypescriptAPI } from '../../typescript/src/index.ts';
 import { ObjectNode, RecordNode } from '../src/stored-node.ts';
+import { Arena } from '../src/built-arena.ts';
 import { openDraft } from '../src/create-engine.ts';
 import { Delimiter } from '../src/delimiter.ts';
 import { DraftSession } from '../src/draft.ts';
-import { seatHolds } from '../src/language.ts';
+import { slotHolds } from '../src/language.ts';
 import { DraftEdit, updateDraft, withDraft } from '../src/with-draft.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -115,7 +116,9 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('ignores what the callback returns', () => {
 			expect(text(edit(fn(), (draft) => (draft.name = 'bar')))).toBe('fn bar(a: A, b: B, c: C) {}');
+			expect(text(edit(fn(), (draft, build) => draft.parameters.push(x(build))))).toBe('fn foo(a: A, b: B, c: C, x: X) {}');
 			expect(text(edit(fn(), (draft) => draft.parameters.splice(0, 2)))).toBe('fn foo(c: C) {}');
+			expect(text(edit(fn(), (draft) => draft.parameters.sort((p: any, q: any) => (p.name.text < q.name.text ? 1 : -1))))).toBe('fn foo(c: C, b: B, a: A) {}');
 			expect(text(edit(fn(), (draft) => ((draft.name = 'bar'), engine.build.identifier('z'))))).toBe('fn bar(a: A, b: B, c: C) {}');
 		});
 
@@ -155,6 +158,16 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(ordinary)).toBe('o: O');
 		});
 
+		it('leaves a draft node and its other place as they are when it gives one place up', () => {
+			const edited = edit(fn(), (draft, build) => {
+				const made = x(build);
+				draft.parameters = [made, made];
+				draft.parameters.shift().name = 'gone';
+				draft.parameters.push(made);
+			});
+			expect(text(edited)).toBe('fn foo(x: X, x: X) {}');
+		});
+
 		it('sets, clears and refuses to clear a slot', () => {
 			const typed = edit(fn(), (draft, build) => void (draft.returnType = build.identifier('R')));
 			expect(text(typed)).toBe('fn foo(a: A, b: B, c: C) -> R {}');
@@ -168,6 +181,11 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(node)).toBe('fn bar(a: A, b: B, c: C) {}');
 			expect(seen).toEqual(['bar']);
 			expect(() => edit(node, (draft) => void (draft.name = 'not a name'))).toThrow(/identifier/);
+			const refused: Callback = (draft) => {
+				expect(() => void (draft.name = 'not a name')).toThrow(/identifier/);
+				expect(draft.name.text).toBe('bar');
+			};
+			expect(edit(node, refused)).toBe(node);
 			expect(() => edit(node, (draft) => void (draft.returnType = 'R'))).toThrow("function_item.returnType takes no text; pass what the callback's build returns");
 		});
 
@@ -290,6 +308,37 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 	});
 
+	it('adds a parameter, and changes the order of two, whose types are keywords', () => {
+		const node = (): any => read('fn foo(a: i32, b: i32) {}');
+		expect(text(edit(node(), (d, build) => d.parameters.push(build.parameter({ name: 'count', type: build.identifier('Count') }))))).toBe('fn foo(a: i32, b: i32, count: Count) {}');
+		expect(text(edit(node(), (d) => d.parameters.unshift(...d.parameters.splice(1, 1))))).toBe('fn foo(b: i32, a: i32) {}');
+	});
+
+	it('changes one of two places that hold the same node', () => {
+		const { build } = engine as any;
+		const item = build.parameter({ name: 'p', type: 'P' });
+		expect(text(edit(build.functionItem({ name: 'f', parameters: [item, item] }), (draft) => void (draft.parameters[1].name = 'z')))).toBe('fn f(p: P, z: P) {}');
+	});
+
+	it('keeps what a slot took last, over writes that were refused, repeated and cleared, and nothing of them when the callback throws', () => {
+		const [node, donor] = [read('fn f() -> R {}'), read('fn d() -> D {}')];
+		const write = (draft: any, build: any): void => {
+			draft.returnType = donor.returnType();
+			draft.returnType = undefined;
+			draft.returnType = build.identifier('Q');
+			expect(() => void (draft.returnType = 'S')).toThrow('function_item.returnType takes no text');
+		};
+		const stopped: Callback = (draft, build) => {
+			write(draft, build);
+			draft.body = donor.body();
+			throw new Error('stop');
+		};
+		expect(() => edit(node, stopped)).toThrow('stop');
+		expect([text(node), text(donor)]).toEqual(['fn f() -> R {}', 'fn d() -> D {}']);
+		expect(text(edit(node, write))).toBe('fn f() -> Q {}');
+		expect(text(donor)).toBe('fn d() -> D {}');
+	});
+
 	it('empties a list that may be empty with its wrapper, and refuses one that may not', () => {
 		expect(text(edit(read('fn foo<T>(a: A) {}'), (draft) => void ((draft.parameters.length = 0), draft.typeParameters.pop())))).toBe('fn foo() {}');
 		const bounded = read('impl<T> X where T: A + B {}', (impl) => impl.whereClause()[0]);
@@ -372,6 +421,23 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const removed = staged((xs) => xs.splice(1, 1));
 			expect([removed.items, removed.views]).toEqual([[1], 0]);
 			expect(names(removed.edited)).toEqual(original.filter((name) => name !== 'a1'));
+		});
+
+		it.runIf(nodeStorage === 'arena')('writes the list once, at the length it ends with', () => {
+			const operations: readonly (readonly [operation: Callback, length: number])[] = [
+				[(xs, build) => Array.from({ length: 8 }, (_, at) => (xs[at * 800] = x(build))), COUNT],
+				[(xs, build) => (xs.unshift(x(build)), xs.splice(10, 3), xs.reverse()), COUNT - 2]
+			];
+			for (const [operation, length] of operations) {
+				const node = read(source);
+				const runs = vi.spyOn(Arena.prototype, 'run');
+				try {
+					edit(node, (draft, build) => operation(draft.parameters, build));
+					expect(runs.mock.calls.map(([cells]) => cells).filter((cells) => cells > 1)).toEqual([length]);
+				} finally {
+					vi.restoreAllMocks();
+				}
+			}
 		});
 	});
 
@@ -467,8 +533,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('reads a slot of a part that is a list as of any other', () => {
 			asked((d) => {
-				expect(seatHolds(d.parameters, 'delimiter', (held) => held === d.parameters.delimiter)).toBe(true);
-				expect(seatHolds(d.parameters, 'delimiter', () => false, '_delimiter')).toBe(false);
+				expect(slotHolds(d.parameters, 'delimiter', (held) => held === d.parameters.delimiter)).toBe(true);
+				expect(slotHolds(d.parameters, 'delimiter', () => false, '_delimiter')).toBe(false);
 			});
 		});
 
@@ -654,6 +720,23 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				draft.parameters.push(first);
 			});
 			expect(text(edited)).toBe('fn foo(b: B, /* moved */ a: A /* z */) {}');
+		});
+
+		it('of an item taken out, changed and put back, in this list or another like it', () => {
+			const puts: readonly (readonly [put: (draft: any, build: any, item: any) => unknown, expected: string])[] = [
+				[(draft, _build, item) => draft.parameters.push(item), 'fn foo(b: B, /* a */ a: Z /* z */) { fn inner(c: C) {} }'],
+				[(draft, build, item) => (draft.parameters.unshift(x(build)), draft.parameters.splice(1, 0, item)), 'fn foo(x: X, /* a */ a: Z /* z */, b: B) { fn inner(c: C) {} }'],
+				[(draft, _build, item) => draft.body.statements[0].parameters.push(item), 'fn foo(b: B) { fn inner(c: C, /* a */ a: Z /* z */) {} }'],
+				[() => undefined, 'fn foo(b: B) { fn inner(c: C) {} }']
+			];
+			for (const [put, expected] of puts) {
+				const edited = edit(read('fn foo(/* a */ a: A /* z */, b: B) { fn inner(c: C) {} }'), (draft, build) => {
+					const [item] = draft.parameters.splice(0, 1);
+					item.type = build.identifier('Z');
+					put(draft, build, item);
+				});
+				expect(text(edited).replace(/\s+/g, ' ')).toBe(expected);
+			}
 		});
 
 		it('refuses a side no node has, entries that are no array, and an inner side of a node that is not empty', () => {

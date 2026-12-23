@@ -1117,9 +1117,9 @@ The test a guard and a query's `ofType` make of a value: whether it is of one of
 
 The kind test with no language check: whether the value's kind (`kindOf`) is in the set. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
 
-### `packages/common/src/language.ts::seatHolds`
+### `packages/common/src/language.ts::slotHolds`
 
-Whether a slot holds what the guard of a form asks for (`holds`), for a guard that tells a form by what a slot holds (`is.expressionStatement.withSemi`). It asks `holds` of what the accessor `seat` gives, and where that accessor goes on through a wrapper, of the slot's own value under the key `stored` too (`storedSlotRead`). The generated `_at` calls it once the guard of the holder's kind has held.
+Whether a slot holds what the guard of a form asks for (`holds`), for a guard that tells a form by what a slot holds (`is.expressionStatement.withSemi`). It asks `holds` of what the accessor `slot` gives, and where that accessor goes on through a wrapper, of the slot's own value under the key `stored` too (`storedSlotRead`). The generated `_at` calls it once the guard of the holder's kind has held.
 
 A part of a draft has a property where a node has an accessor, so its answer follows what the callback has changed so far; the slot's own value comes from the edit (`PartEdit`).
 
@@ -3021,7 +3021,7 @@ Refuses a part something asks for its engine, which an ordinary builder, setter,
 
 ### `packages/common/src/with-draft.ts::DraftEdit::held`
 
-What a slot of a part itself holds, where the part's property goes on through a wrapper: the counterpart of `storedSlotRead` for a guard that asks a part (`seatHolds`).
+What a slot of a part itself holds, where the part's property goes on through a wrapper: the counterpart of `storedSlotRead` for a guard that asks a part (`slotHolds`).
 
 ### `packages/common/src/with-draft.ts::DraftEdit::textOf`
 
