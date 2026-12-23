@@ -1,10 +1,10 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature } from './inputs/type-expression.ts';
-import type { InterfaceItem, KindNameReaderItem, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
+import type { ImportItem, InterfaceItem, KindNameReaderItem, ModuleImport, LookupTableItem, NamespaceItem, NamespaceMember, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
 import { printPropertyName, printTypeExpression } from './type-expression.ts';
 
-export type DeclaredItem = Exclude<TypesItem, { readonly kind: 'verbatim' }>;
+export type DeclaredItem = Exclude<TypesItem, ModuleImport>;
 
 const commentOf = (item: DeclaredItem): string => (item.comment ?? []).map((line) => `// ${line}\n`).join('');
 
@@ -64,10 +64,20 @@ function printKindNameReader(item: KindNameReaderItem): string {
 	return `export function ${item.name}(kindName: string): ${['TSKindId', ...item.nameless.map(String)].join(' | ')} {\n  switch (kindName) {\n${cases}    ${UNKNOWN_KIND}\n  }\n}`;
 }
 
+const printImport = (item: ImportItem): string => {
+	const names = item.specifiers.map((spec) => (spec.local === undefined ? spec.name : `${spec.name} as ${spec.local}`)).join(', ');
+	const specifierList = `{ ${names} } from ${asciiJson(item.source)};`;
+	return `import ${item.typeOnly ? 'type ' : ''}${specifierList}${item.reexport === true ? `\nexport ${specifierList}` : ''}`;
+};
+
 export function printItem(item: TypesItem): string {
 	switch (item.kind) {
-		case 'verbatim':
-			return item.text;
+		case 'import':
+			return printImport(item);
+		case 'namespaceImport':
+			return `import type * as ${item.name} from ${asciiJson(item.source)};`;
+		case 'exportStar':
+			return `export type * from ${asciiJson(item.source)};`;
 		case 'typeAlias':
 			return `${commentOf(item)}${docOf(item)}${printAlias(item)}`;
 		case 'interface':
@@ -84,20 +94,11 @@ export function printItem(item: TypesItem): string {
 }
 
 export class TypesLines {
-	readonly #entries: (string | DeclaredItem)[] = [];
+	readonly #entries: DeclaredItem[] = [];
 	#headings: string[] = [];
 
 	heading(text: string): void {
 		this.#headings.push(text);
-	}
-
-	push(...lines: string[]): void {
-		if (lines.every((line) => line === '')) {
-			this.#entries.push(...lines);
-			return;
-		}
-		this.#entries.push(...this.#headings.map((heading) => `// ${heading}`), ...lines);
-		this.#headings = [];
 	}
 
 	item(item: DeclaredItem): void {
@@ -106,26 +107,7 @@ export class TypesLines {
 		this.#headings = [];
 	}
 
-	text(): string {
-		return this.#entries.map((entry) => (typeof entry === 'string' ? entry : printItem(entry))).join('\n');
-	}
-
-	items(): TypesItem[] {
-		const items: TypesItem[] = [];
-		let run: string[] = [];
-		const flush = (): void => {
-			if (run.length > 0) items.push({ kind: 'verbatim', text: run.join('\n') });
-			run = [];
-		};
-		for (const entry of this.#entries) {
-			if (typeof entry === 'string') {
-				run.push(entry);
-				continue;
-			}
-			flush();
-			items.push(entry);
-		}
-		flush();
-		return items;
+	items(): DeclaredItem[] {
+		return [...this.#entries];
 	}
 }
