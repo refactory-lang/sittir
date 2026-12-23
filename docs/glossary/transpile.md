@@ -91,9 +91,17 @@ Builds `TOOLCHAIN_PROBE_GRAMMAR` to wasm in a temporary directory, with the CLI'
 
 Does nothing when `wasmToolchainInstalled`. Otherwise throws naming the executable when a toolchain named by its variable lacks it, without installing: the CLI never installs into a directory it was pointed at, so installing cannot help. Otherwise installs the cached toolchains when a version file is missing (`install`, by default `installWasmToolchain`), then throws naming each version file still missing. Whatever is about to fingerprint for a write calls it first, before `treeSitterToolchainIdentity` is read: `sourceFingerprint`, `ensureUpstreamWasm`, and `regenerateGrammars` in the tools, once per run. Verification never calls it.
 
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::grammarRuntime`
+
+The runtime tree-sitter starts to evaluate `grammar.js`: the one `TREE_SITTER_JS_RUNTIME` names, otherwise the host this process runs on, `node` or `bun`. The host is given by its bare name, which tree-sitter looks up on `PATH`: it also takes a path, but it chooses how to call a runtime by its name, and a path to Bun fails. Both runtimes evaluate a grammar to the same `grammar.json`, so the choice is not part of any fingerprint.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::treeSitterEnv`
+
+The environment of every tree-sitter run: this process's own, with `TREE_SITTER_JS_RUNTIME` set to `grammarRuntime`.
+
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::runTreeSitterCli`
 
-Runs the tree-sitter CLI with `args` in `cwd` under the current Node binary, with the given stdio, in the parent's environment. It and `runTreeSitterCliCapturing` are the only ways to run the CLI; both resolve it through `treeSitterCliPath`. Which layer a run builds is the `grammar.js` in `cwd` (`scratch-entry.ts::withScratchEntry` makes one for layer 1), never a variable of the environment.
+Runs the tree-sitter CLI with `args` in `cwd` under the current runtime's binary, with the given stdio, in the parent's environment plus the runtime that evaluates the grammar (`treeSitterEnv`). It and `runTreeSitterCliCapturing` are the only ways to run the CLI; both resolve it through `treeSitterCliPath`. Which layer a run builds is the `grammar.js` in `cwd` (`scratch-entry.ts::withScratchEntry` makes one for layer 1), never a variable of the environment.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::syncExternalScanner`
 
@@ -593,21 +601,37 @@ The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the pa
 
 The grammar's `.sittir/upstream.wasm`, fresh when its bytes are the ones `upstream.json` records (`UpstreamRecord.wasm`). It does not compare the record's key with upstream's current inputs: computing the key runs tree-sitter, which is `ensureUpstreamWasm`'s work in the regen. Its readers are `ensureUpstreamWasm`, which rebuilds a stale file, and the loader (`compiler/generated-metadata.ts::upstreamLanguageOf`), which refuses one.
 
-### `packages/codegen/src/transpile/tree-sitter-cli.ts::NODE_FLOOR`
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::RuntimeFloors`
 
-The oldest Node that runs a grammar entry, read from `engines.node` in codegen's `package.json`: the first release that strips TypeScript types by default.
+One text for each runtime sittir runs on, Node and Bun.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::RUNTIME_FLOORS`
+
+The oldest Node and the oldest Bun, read from `engines` in codegen's `package.json`. Node's is the first release that strips TypeScript types by default. Bun's is the oldest version sittir is tested on.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::GRAMMAR_NEEDS`
+
+Why a version below the floor is refused, for `grammarFloorViolation`'s message.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::versionParts`
 
-Numeric parts of a Node version or an `engines` floor, with a leading `v` or `>=` dropped.
+Numeric parts of a runtime's version or an `engines` floor, with a leading `v` or `>=` dropped.
 
-### `packages/codegen/src/transpile/tree-sitter-cli.ts::nodeFloorViolation`
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::meetsFloor`
 
-The message for a Node version below the floor, or `undefined` when it meets it. Takes the version as a string, so the refusal is tested without spawning an old Node.
+Whether a version is at or above a floor, compared part by part as numbers.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::grammarFloorViolation`
+
+The message for a version of the runtime that evaluates the grammar when it is below its floor, or `undefined` when it meets it or has none. The runtime is a name on `PATH` or a path, as `TREE_SITTER_JS_RUNTIME` gives it. Takes the version as a string, so the refusal is tested without spawning an old runtime.
+
+### `packages/codegen/src/transpile/tree-sitter-cli.ts::assertBunFloor`
+
+Refuses a process that runs on a Bun below the floor, and asks nothing of one on Node. The CLI calls it before every command and the compiler before it builds, because an older Bun does not fail by itself: it ignores a build option it does not know and reports success.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::assertGrammarRuntimeFloor`
 
-Throws `nodeFloorViolation`'s message for the `node` on `PATH`, which is what tree-sitter spawns to load `grammar.js`. Checked before a regen generates, because an older Node would otherwise fail inside the grammar with a syntax error.
+Throws `grammarFloorViolation`'s message for the `node` or `bun` on `PATH`, whichever tree-sitter spawns to load `grammar.js` (`grammarRuntime`), or for the one a path names. `native` is tree-sitter's own engine and is no executable to ask. The `bun` on `PATH` can be older than the one running this process, so it is asked for its own version. Checked before a regen generates, because an older Node would otherwise fail inside the grammar with a syntax error.
 
 ### `packages/codegen/src/transpile/source-parser.ts::buildSourceParser`
 

@@ -10,6 +10,9 @@ import { bootstrapCommand } from './commands/bootstrap.ts';
 /** Build the fully-registered sittir program WITHOUT parsing argv. */
 export function buildProgram(): Command {
 	const program = new Command().name('sittir').description('Unified sittir command-line surface');
+	if (process.versions.bun !== undefined) {
+		program.hook('preAction', async () => (await import('@sittir/codegen')).assertBunFloor());
+	}
 	gen.register(program);
 	bootstrapCommand.register(program);
 	registerValidate(program);

@@ -1,6 +1,6 @@
-import { stripTypeScriptTypes } from 'node:module';
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { beforeAll, describe as suite, expect, it } from 'vitest';
+import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { emitted, typeProbe } from '../../__tests__/helpers/emitted-package.ts';
 import type { EmitAllResult } from '../emit.ts';
 import { configFieldOr, isNodeOfKind, isNodeValue, isWrapperConfig } from '@sittir/common/utils';
@@ -134,7 +134,7 @@ function emittedFunction(text: string, name: string): string {
 	const start = text.indexOf(`export function ${name}(`);
 	if (start < 0) throw new Error(`no ${name} in the emitted output`);
 	const end = text.indexOf('\n}\n', start) + 2;
-	return stripTypeScriptTypes(text.slice(start, end)).replace(/^export /m, '');
+	return stripTypes(text.slice(start, end)).replace(/^export /m, '');
 }
 
 type Recorded = { readonly builder: string; readonly args: readonly unknown[] };

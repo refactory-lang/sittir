@@ -174,7 +174,7 @@ describe('a process that loads two grammar bindings', () => {
 		const folder = (grammar: GrammarName) => realpathSync.native(nativeBindingDir(grammar));
 		expect(folders('engine')).toEqual([folder(first)]);
 		expect(folders('std')).toEqual([folder(first)]);
-		expect(folders('addon')).toEqual([folder(first), folder(second)]);
+		expect(folders('addon').sort()).toEqual([folder(first), folder(second)].sort());
 		expect(mapped.find((entry) => entry.kind === 'engine')?.stamp).toBe(engineStampOf(join(nativeBindingDir(first), ENGINE)));
 	});
 });

@@ -2325,6 +2325,14 @@ The loader's file name. It is CommonJS (`.cjs`) because the grammar package is a
 
 The targets a release ships a binary for. One list feeds the crate manifest's `napi.targets` and the release pack check, so a target cannot be declared in one and forgotten in the other.
 
+### `packages/model/src/grammars.ts::NODE_ENGINES`
+
+The oldest Node every package declares in `engines.node`, the generated and bootstrapped manifests included.
+
+### `packages/model/src/grammars.ts::BUN_ENGINES`
+
+The oldest Bun every package declares in `engines.bun`, beside `NODE_ENGINES`: the oldest version sittir is tested on.
+
 ### `packages/model/src/grammars.ts::grammarTypePrefix`
 
 The prefix generated TypeScript type names take from a grammar's name: its first letter capitalized (`rust` → `Rust`, `typescript` → `Typescript`), as in `RustNode`, `RustAPI` and the upstream tree-sitter config's `camelcase`. Unlike `grammarDisplayName` it reads no manifest, so every type name stays stable whatever display name a package declares.

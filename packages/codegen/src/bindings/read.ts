@@ -52,6 +52,7 @@ interface PendingRead {
 interface PinnedReader {
 	readonly child: ChildProcessByStdio<Socket, Socket, Socket>;
 	readonly pending: Map<number, PendingRead>;
+	held: boolean;
 	next: number;
 	stderr: string;
 }
@@ -72,11 +73,16 @@ let reader: PinnedReader | undefined;
 
 let memo: PinnedMemo | undefined;
 
+type Holdable = Pick<Socket, 'ref' | 'unref'>;
+
 function hold(running: PinnedReader): void {
 	const busy = running.pending.size > 0;
-	for (const handle of [running.child, running.child.stdin, running.child.stdout, running.child.stderr]) {
-		if (busy) handle.ref();
-		else handle.unref();
+	if (busy === running.held) return;
+	running.held = busy;
+	const { child } = running;
+	for (const handle of [child, child.stdin, child.stdout, child.stderr] as Partial<Holdable>[]) {
+		if (busy) handle.ref?.();
+		else handle.unref?.();
 	}
 }
 
@@ -90,16 +96,15 @@ function settle(running: PinnedReader, reply: PinnedReaderReply): void {
 	else waiting.resolve(reply.value);
 }
 
+const childFlags = (): string[] =>
+	process.versions.bun === undefined ? ['--import', pathToFileURL(requireFromHere.resolve('tsx')).href] : ['--tsconfig-override', CHILD_TSCONFIG];
+
 function startReader(): PinnedReader {
-	const child = spawn(
-		process.execPath,
-		['--import', pathToFileURL(requireFromHere.resolve('tsx')).href, CHILD_ENTRY],
-		{
-			stdio: 'pipe',
-			env: { ...process.env, TSX_TSCONFIG_PATH: CHILD_TSCONFIG }
-		}
-	) as ChildProcessByStdio<Socket, Socket, Socket>;
-	const running: PinnedReader = { child, pending: new Map(), next: 0, stderr: '' };
+	const child = spawn(process.execPath, [...childFlags(), CHILD_ENTRY], {
+		stdio: 'pipe',
+		env: { ...process.env, TSX_TSCONFIG_PATH: CHILD_TSCONFIG }
+	}) as ChildProcessByStdio<Socket, Socket, Socket>;
+	const running: PinnedReader = { child, pending: new Map(), held: true, next: 0, stderr: '' };
 	child.stderr.setEncoding('utf8').on('data', (chunk: string) => {
 		running.stderr += chunk;
 	});

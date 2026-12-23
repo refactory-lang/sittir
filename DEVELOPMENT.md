@@ -43,6 +43,26 @@ pnpm build                    # full workspace build
 pnpm exec tsx packages/cli/src/cli.ts bootstrap  # build the pinned reader and write scratchpad/pinned-types/tsconfig.json; once per fresh clone, before validate:native
 ```
 
+## Running on Bun
+
+Node is what CI and releases run on. The runtime, the CLI, the generator and the
+test suites also run on Bun 1.5 or later, from the same install and the same
+native bindings; pnpm stays the package manager. `engines.bun` in `package.json`
+declares that version, and the CLI refuses an older one.
+
+```bash
+bun packages/cli/src/cli.ts gen --grammar rust --all --output packages/rust/src
+bun node_modules/vitest/vitest.mjs run packages/rust   # `pnpm exec vitest` runs on Node
+```
+
+On Bun, tree-sitter evaluates grammars with the `bun` on `PATH`; set
+`TREE_SITTER_JS_RUNTIME=node` to have it use Node. Either writes the same
+`grammar.json`, and either host generates the same files. Scripts that start
+`tsx` through pnpm, `regen:all` among them, still run their children on Node.
+Tests of V8's own behaviour (hidden classes, live object counts) are skipped, and
+`tool paired-refs` needs Node: Bun reports neither garbage collections nor
+processor times.
+
 ## Documentation gates
 
 Two acceptance tests keep the documentation honest, and both run under `pnpm test`:

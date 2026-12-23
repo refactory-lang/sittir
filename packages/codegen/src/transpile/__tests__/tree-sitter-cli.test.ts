@@ -2,21 +2,59 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ensureWasmToolchain, nodeFloorViolation, wasmToolchainInstalled, treeSitterCacheDir, treeSitterCliVersion, treeSitterToolchainIdentity } from '../tree-sitter-cli.ts';
+import { assertBunFloor, ensureWasmToolchain, grammarFloorViolation, grammarRuntime, wasmToolchainInstalled, treeSitterCacheDir, treeSitterCliVersion, treeSitterToolchainIdentity } from '../tree-sitter-cli.ts';
 
-describe('nodeFloorViolation', () => {
-	it('reads its floor from the codegen package engines', () => {
-		expect(nodeFloorViolation('v24.11.9')).toContain('>=24.12.0');
+describe('grammarFloorViolation', () => {
+	it('reads its floors from the codegen package engines', () => {
+		expect(grammarFloorViolation('node', 'v24.11.9')).toContain('>=24.12.0');
+		expect(grammarFloorViolation('bun', '1.4.5')).toBe('tree-sitter runs grammar.sittir.ts with the `bun` on PATH, which is 1.4.5; sittir needs bun >=1.5.0');
+		expect(grammarFloorViolation('bun', '1.5.0')).toBeUndefined();
+	});
+
+	it('knows a runtime named by its path, and has no floor for one it does not know', () => {
+		expect(grammarFloorViolation('/opt/old/node', 'v20.0.0', '>=24.12.0')).toBe(
+			'tree-sitter runs grammar.sittir.ts with /opt/old/node, which is v20.0.0; stripping its TypeScript types needs node >=24.12.0'
+		);
+		expect(grammarFloorViolation('deno', '1.0.0')).toBeUndefined();
 	});
 
 	it.each(['v20.19.0', 'v22.20.0', 'v24.0.0', 'v24.11.9'])('refuses %s below 24.12', (version) => {
-		expect(nodeFloorViolation(version, '>=24.12.0')).toBe(
+		expect(grammarFloorViolation('node', version, '>=24.12.0')).toBe(
 			`tree-sitter runs grammar.sittir.ts with the \`node\` on PATH, which is ${version}; stripping its TypeScript types needs node >=24.12.0`
 		);
 	});
 
 	it.each(['v24.12.0', 'v24.22.2', 'v26.10.0'])('accepts %s', (version) => {
-		expect(nodeFloorViolation(version, '>=24.12.0')).toBeUndefined();
+		expect(grammarFloorViolation('node', version, '>=24.12.0')).toBeUndefined();
+	});
+});
+
+describe('assertBunFloor', () => {
+	it.each(['1.4.5', '1.4.99', '0.9.0'])('refuses bun %s', (version) => {
+		expect(() => assertBunFloor(version)).toThrow(`sittir needs bun >=1.5.0, and this is bun ${version}`);
+	});
+
+	it.each(['1.5.0', '1.5.1', '1.10.0', '2.0.0'])('accepts bun %s', (version) => {
+		expect(() => assertBunFloor(version)).not.toThrow();
+	});
+
+	it('asks nothing of a process on Node', () => {
+		expect(() => assertBunFloor(({ node: '24.12.0' } as NodeJS.ProcessVersions).bun)).not.toThrow();
+	});
+});
+
+describe('grammarRuntime', () => {
+	const node = { ...process.versions, bun: undefined } as unknown as NodeJS.ProcessVersions;
+	const bun = { ...process.versions, bun: '1.5.0' } as NodeJS.ProcessVersions;
+
+	it('is the host this process runs on', () => {
+		expect(grammarRuntime({}, node)).toBe('node');
+		expect(grammarRuntime({}, bun)).toBe('bun');
+	});
+
+	it('is the one TREE_SITTER_JS_RUNTIME names, when it names one', () => {
+		expect(grammarRuntime({ TREE_SITTER_JS_RUNTIME: 'node' }, bun)).toBe('node');
+		expect(grammarRuntime({ TREE_SITTER_JS_RUNTIME: '' }, bun)).toBe('bun');
 	});
 });
 

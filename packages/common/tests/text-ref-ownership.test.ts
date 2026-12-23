@@ -9,7 +9,7 @@ import { functionItemOf, identifierOf } from './fixtures/function-item.mts';
 
 const NAME = 'a_rather_long_identifier_name';
 
-function kept(kase: 'first-ascii' | 'first-two-byte' | 'placed-after-release'): number {
+function kept(kase: 'first-ascii' | 'first-two-byte' | 'first-short' | 'first-two-letters' | 'placed-after-release'): number {
 	const fixture = fileURLToPath(new URL('./fixtures/text-ref-retention.mts', import.meta.url));
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture, kase], {
 		cwd: fileURLToPath(new URL('../../rust', import.meta.url)),
@@ -22,6 +22,10 @@ function kept(kase: 'first-ascii' | 'first-two-byte' | 'placed-after-release'): 
 describe('a text kept past its read', () => {
 	it('is a copy at its first ask when 13 characters or more, so it keeps none of its source', () => {
 		expect({ ascii: kept('first-ascii'), twoByte: kept('first-two-byte') }).toEqual({ ascii: expect.closeTo(0, 0), twoByte: expect.closeTo(0, 0) });
+	}, 120_000);
+
+	it('keeps none of its source when it is short', () => {
+		expect({ three: kept('first-short'), two: kept('first-two-letters') }).toEqual({ three: expect.closeTo(0, 0), two: expect.closeTo(0, 0) });
 	}, 120_000);
 
 	it("resolves for a leaf read after its root's release, and pins only its bytes", () => {

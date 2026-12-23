@@ -138,6 +138,12 @@ describe('nativeLoadFailure', () => {
 		);
 	});
 
+	it('gives a refusal of the engine itself where there is no file to look for, as in a compiled executable', () => {
+		const refusal = new Error('sittir: /tmp/sittir-0-abc can be written by other users, so nothing is loaded from it');
+		const message = nativeLoadFailure(spec(nativeDir('index.cjs')), refusal, { platform: 'linux', arch: 'x64', libc: 'gnu' });
+		expect(message).toBe('@sittir/rust: /tmp/sittir-0-abc can be written by other users, so nothing is loaded from it');
+	});
+
 	it('gives the load error when the binary is there and will not load', () => {
 		const dir = nativeDir('sittir-rust.darwin-arm64.node', 'libsittir_engine.dylib');
 		const dlopen = new Error(`dlopen(${dir}/sittir-rust.darwin-arm64.node, 0x0001): mis-aligned LINKEDIT string pool`);

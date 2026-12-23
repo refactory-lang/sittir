@@ -567,9 +567,21 @@ The result holds no tree: the hold is removed from every node and trivia entry, 
 
 A value as the text of a refusal message: a string as itself, anything else as JSON (a bigint as `<n>n`), falling back to `String` (a node writes its text) when it cannot be serialised, and to the object's tag when that throws, as a built node with no engine does, so a refusal message never throws itself. Generated pattern guards use it so a node or object that reached a text slot prints as what it was, not `[object Object]`.
 
+### `packages/common/src/native-binding.ts::ENGINE_REFUSAL`
+
+How every message sittir itself writes about a native library begins, in the engine and in a compiled executable's loader. The load-failure report tells them from the dynamic loader's by it.
+
+### `packages/common/src/native-binding.ts::BinaryHome`
+
+Where a host's binary was found: its directory, and how a message names it.
+
+### `packages/common/src/native-binding.ts::nativeBinaryHome`
+
+The one lookup of a host's binary, shared by the load-failure report and by `sittir compile`, so the command embeds the file the package's loader would have opened.
+
 ### `packages/common/src/native-binding.ts::nativeLoadFailure`
 
-A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
+A grammar package holds one binary per platform and napi's loader picks the host's. When that fails the loader's own error is a list of every candidate it tried, which says nothing a consumer can act on, so the generated `backend.ts` asks here instead. Where neither the binding directory nor an installed package holds the binary, an error sittir wrote itself (`ENGINE_REFUSAL`) is reported as it is: a compiled executable has no binary to find, and its loader has already said what went wrong. Otherwise two cases are told apart by reading the binding directory, not the error text: the host's binary is absent (the package was not built for this platform — the message names the file and lists the platforms that are there), or it is present and the dynamic loader refused it (the message carries that reason, taken from the first error in the cause chain that names the file). Directory contents decide the case because the loader reports both the same way. Before either, the loader's environment is checked: with `NAPI_RS_NATIVE_LIBRARY_PATH` or `NAPI_RS_FORCE_WASI` set the generated loader never tries the packaged binary, so the message names the override and carries the loader's innermost error instead of describing a lookup that did not happen.
 
 ### `packages/common/src/native-binding.ts::platformSuffix`
 
@@ -1461,7 +1473,11 @@ The `SourceText` of the source entry `source`, the one a parse recorded or a new
 
 ### `packages/common/src/built-arena.ts::Arena::spanText`
 
-The text `span` covers in `source`, cut from its one string through its table. A text of 13 or more characters is a copy: V8 keeps a slice that long as a reference into its parent string, so a kept slice would hold the whole source for as long as the text lives, past its read's release, and a shorter one V8 copies itself. Every answer cut from a pool entry's string is cut here, so none keeps its source. Refuses a span not within the source, and, when it makes the string, a source whose chunk was freed (`#wholeText`). It tests nothing of the holder's lifetime: both callers have, `readText` through `liveWords` and a parsed leaf's text through its release check (`parsedLeaf`). Its first call on a source makes the source's string, and, when the source is not ASCII, its table, which only a slice needs: a whole text (`textOf`), which every built text is, never builds one. Every later call only cuts.
+The text `span` covers in `source`, cut from its one string through its table. Its slice is copied (`detached`), so a kept text holds none of its source past its read's release. Every answer cut from a pool entry's string is cut here, so none keeps its source. Refuses a span not within the source, and, when it makes the string, a source whose chunk was freed (`#wholeText`). It tests nothing of the holder's lifetime: both callers have, `readText` through `liveWords` and a parsed leaf's text through its release check (`parsedLeaf`). Its first call on a source makes the source's string, and, when the source is not ASCII, its table, which only a slice needs: a whole text (`textOf`), which every built text is, never builds one. Every later call only cuts.
+
+### `packages/common/src/built-arena.ts::detached`
+
+A slice's own copy. A JavaScript engine keeps a long enough slice as a reference into its parent string, so a kept slice would hold the whole source; a shorter one it copies itself. V8 (Node) references its parent from 13 characters and JavaScriptCore (Bun) from 2, unless both are ASCII, so the threshold is the host's. The copy is cut from a new string that starts with a space. V8 writes that string out when it is cut. JavaScriptCore keeps the concatenation unwritten, and a slice of it still refers to the source, until something reads its characters: the search for the space does, and because its answer is where the cut starts, an optimizing compiler can't drop it.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::onFreed`
 

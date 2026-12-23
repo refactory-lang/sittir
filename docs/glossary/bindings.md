@@ -1001,13 +1001,21 @@ One run sent to the child: the id its reply carries, the mode and the mode's inp
 
 The child's answer to one request, by its id: the read's value, the lines of a `BindingsSyntaxError`, or another failure's stack.
 
+### `packages/codegen/src/bindings/read.ts::childFlags`
+
+The flags that make the running host load the child's TypeScript with `tsconfig.pinned.json`, which maps no `@sittir/*` name to source. Node loads it through `tsx`, which takes the config from `TSX_TSCONFIG_PATH`. Bun runs TypeScript itself and ignores that variable; without its own flag it would apply the nearest `tsconfig.json`, and the pinned build would load the `src` of the packages it imports beside their `dist`.
+
 ### `packages/codegen/src/bindings/read.ts::startReader`
 
 Starts the child and routes its marked stdout lines to the reads waiting on them (`settle`). The child's stdio is piped, so its streams are sockets; the cast to `ChildProcessByStdio<Socket, Socket, Socket>` exposes their `ref`/`unref`, which `hold` needs. When the child fails or exits, every waiting read is rejected with what it wrote to stderr, and the next read starts a new child.
 
+### `packages/codegen/src/bindings/read.ts::Holdable`
+
+What can keep the process open or be left out of what does: a child process or one of its streams.
+
 ### `packages/codegen/src/bindings/read.ts::hold`
 
-Keeps the child and its streams referenced while a read is waiting and unreferenced while none is, so an idle reader never holds the process open and a waiting read always does.
+Keeps the child and its streams referenced while a read is waiting and unreferenced while none is, so an idle reader never holds the process open and a waiting read always does. It acts only when that changes, from the held state a new child starts in, because Bun counts the references to a child's stdout and stderr where Node sets or clears one. The calls are optional because the child's stdin has neither on Bun, where it does not hold the process open.
 
 ### `packages/codegen/src/bindings/read.ts::settle`
 
@@ -1055,7 +1063,7 @@ A request waiting on its reply: its mode, which a failure names, and the promise
 
 ### `packages/codegen/src/bindings/read.ts::PinnedReader`
 
-The running child: the process, the requests waiting by id, the next id, and the stderr it has written, which a failure reports.
+The running child: the process, the requests waiting by id, whether it holds the process open (`hold`), the next id, and the stderr it has written, which a failure reports.
 
 ### `packages/codegen/src/bindings/read.ts::requireFromHere`
 
