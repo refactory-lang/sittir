@@ -5953,13 +5953,7 @@ The supertype expansion `from.ts` documents under the same name, shared so the f
 
 ### `packages/codegen/src/compiler/model/slot-kinds.ts::slotKindNames`
 
-```text
-/**
- * Extract the node kind names from a slot's `values` array.
- * Returns the name string for each NodeRef entry (resolved or unresolved).
- * Terminal values are excluded — they're not kinds.
- */
-```
+The kinds a slot stores, each once, in the order its values name them. A value that is a fixed text is no kind and gives nothing. Two values that store one kind count once: where a slot holds two copies of one list, each shown as that list, both store the list, so the slot has one kind and its builder forwards to that kind's builder (`shared.ts::forwardedTargetKind`).
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::classifyValueStorage`
 
@@ -7440,9 +7434,13 @@ Whether `rule` is an optional trailing separator: an optional member that writes
 
 A wrapper chain as a slot that holds copies reads through it: the same wrappers, each with the slot of the kind the place before it holds (`heldSlotOf`). A copy of a kind reads through its source's accessors, so its reads follow its source's chain and only the slots narrow. A place that holds a copy of a type whose own list is a copy held to one item reads one item there, through the accessor that reads any number elsewhere. A slot that holds no copy gives the chain back with the slots it has.
 
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotsOf`
+
+The slots named as `inner` on what `holder` holds, one for each different copy, each with the kinds and the count that copy admits; `inner` itself, alone, where any value holds the whole kind. The types a slot takes read a list from here, one list type for each copy, so a slot holding a copy of one word and a copy of any numbers takes neither two words nor a mix.
+
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldSlotOf`
 
-The slot named as `inner` is on the kind `holder` holds (`node-map.ts::foldedKindOf`): `inner` itself where any value holds the whole kind, a copy's own slot where every value holds that copy, and the values of all of them where they hold different copies, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first. A slot's loose input reads the items of the list it holds from here too (`emitters/types.ts::wrapChildrenListHint`).
+`heldSlotsOf` as one slot, for what a slot reads as: where the holder holds different copies, the values of all of them, each read with the widest count of any (`node-map.ts::dedupeValues`), whichever copy comes first.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::heldListItems`
 
@@ -8087,6 +8085,10 @@ directly; it is not a compound child to construct.
 // ---------------------------------------------------------------------------
 ```
 
+### `packages/codegen/src/compiler/model/factories.ts::constructorHolderOf`
+
+The kind `constructorTargetKind` reaches, with the slot that holds it. The slot is found by taking each step of the forwarding chain through what the slot before it holds (`wrapper-chain.ts::heldSlotOf`), so where a slot holds a copy of a wrapper whose list is narrowed, the holder is the copy's own slot and the list's items are read as the copy holds them.
+
 ### `packages/codegen/src/compiler/model/factories.ts::constructorTargetKind`
 
 ```text
@@ -8179,6 +8181,10 @@ Which slot a field-carrying factory's arguments come from, read from the model a
 ### `packages/codegen/src/compiler/model/factories.ts::takesDirectParam`
 
 Whether the factory takes one value of its own: one spread child that is not a list, or a direct slot. It is the question `constructorTargetKind` asks before following a forward, and answers it without printing a type.
+
+### `packages/codegen/src/compiler/model/factories.ts::forwardedDirectKind`
+
+The kind a builder that takes one value of its own hands its arguments to (`forwardedTargetKind`), or `null` where it takes a config or items, or forwards nothing. `constructorTargetKind` follows it from kind to kind, and the emitter's `constructorKindsOf` follows it through the copies each slot holds.
 
 ### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWires::bundledKinds`
 
@@ -8401,7 +8407,7 @@ The slot a bare value fills in a kind: the slot its bare input names, else the c
 
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
-Stamps every slot's bare routes once, at the end of the surface pass; each slot derives them on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
+Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm. A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 

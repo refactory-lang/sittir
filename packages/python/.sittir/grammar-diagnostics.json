@@ -645,22 +645,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.special: a template-spelled slot (name)"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "element.comparator.comparison.equal: arm 312 builds through its holder"
   },
   {
@@ -853,14 +837,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.member: flag privateName spells text, a delimiter of a list in a slot or an unset preset"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.slice: a flattened container at expression"
   },
   {
@@ -981,7 +957,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.print: flag trailingComma spells text, a delimiter of a list in a slot or an unset preset"
+    "message": "statement.print: flag trailingComma spells a delimiter of a list in a slot or an unset preset"
   },
   {
     "scope": "grammar",

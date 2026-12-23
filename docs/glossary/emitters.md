@@ -6603,7 +6603,8 @@ The one place that decides which slot a kind's coercer guards, and so what every
 
 ```text
 /**
- * Whether any hop of `kind`'s forwarding chain crosses an OPTIONAL slot —
+ * Whether any hop of a node's forwarding chain, taken through what each slot
+ * holds (`forwardedKindsOf`), crosses an OPTIONAL slot —
  * the hop target's surface alone loses that fact, so a form constructor
  * consuming the chain's final surface must re-apply it (and guard the
  * forward call: the target's own overloads need not accept undefined for
@@ -9054,7 +9055,7 @@ A node with registered slots takes an options argument. It trails a direct value
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedConstruction`
 
-The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`T.<Target>.BuildArgs`) because the types module does not see the factories. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists.
+The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`heldArgumentsType`) because the types module does not see the factories. Where the slot holds copies that narrow the target (`kindsHeldAs`), the parameter lists are each copy's in turn, and the builder that runs is still the target's. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists.
 
 A node with registered slots does not offer a spread target's own forms (`restForwardTarget`): its options argument trails its value, so it cannot also take the target's items, and its loose builder takes no spread either (`listSpreadTarget`). It still forwards, so it still builds from no argument when its target can be empty.
 
@@ -9068,15 +9069,16 @@ Reads a `RowParam` off a kind's factory surface: the row types as `paramsToTuple
 
 ### `packages/codegen/src/emitters/factories.ts::fieldCarryingBuiltTypeSurface`
 
-The construction surface of a field-carrying kind, from its factory surface: the `$with` setters, and the `BuildArgs` / `LooseArgs` tuples from the surface's row parameters. The `BuildArgs` of a kind whose strict builder forwards to its child's constructor is the union of that builder's overloads (`forwardedConstruction`): the child itself, the child's config, the child's content, or the child's elements, each typed by the child's strict types. An own-text leaf (`ownTextLeaf`) has one row for both, `ownTextArgs`, and takes at most two arguments. A kind with a `listSpreadTarget` unions its tuples with the target's own (`… | T.<Target>.BuildArgs`), by name, so the spread form is the list's derivation rather than a copy; its `maxArgs` is then unbounded.
+The construction surface of a field-carrying kind, from its factory surface: the `$with` setters, and the `BuildArgs` / `LooseArgs` tuples from the surface's row parameters. The `BuildArgs` of a kind whose strict builder forwards to its child's constructor is the union of that builder's overloads (`forwardedConstruction`): the child itself, the child's config, the child's content, or the child's elements, each typed by the child's strict types. An own-text leaf (`ownTextLeaf`) has one row for both, `ownTextArgs`, and takes at most two arguments. A kind with a `listSpreadTarget` unions its tuples with the target's own as its slot holds it (`heldArgumentsType`): `… | T.<Target>.BuildArgs` by name, or the rows of the copies that narrow the target; its `maxArgs` is then unbounded.
 
 A repeat-slot spread kind also accepts a single readonly array on its loose surface. This row uses the same loose element types and cardinality as its spread parameters. Leading options apply to both the spread and array forms.
 
 ### `packages/codegen/src/emitters/factories.ts::constructorSurface`
 
 ```text
-/** The parameters a form constructor declares for `kind` and how it
- *  forwards them — the target factory's own surface. An enum-of-literals
+/** The parameters a form constructor declares for `target` and how it
+ *  forwards them — the target factory's own surface. `from` is the kind the
+ *  chain to `target` starts at, which says whether a hop is optional. An enum-of-literals
  *  target takes `value: <member-id union>` (`enumMemberDiscriminant`):
  *  there is no enum factory to forward text to.
  *
@@ -9200,7 +9202,7 @@ A compound target whose builder takes leading options declares both forms as `pa
 
 ### `packages/codegen/src/emitters/factories.ts::listBuiltTypeSurface`
 
-The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the list's own `Loose` (the list itself or its config, which the coercer unwraps), or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
+The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are every argument list the list's public call takes, spelled once here by `listRestParamType`; the coercer takes the `LooseArgs` row by name. The forms are the elements alone, and the options bag first when the list has options. An element is the list's own element type, on the loose row also the list's own loose type (`looseNodeOf`: the list itself or its config, which the coercer unwraps), or, when the list seats a hoisted group (`emittedElementsSeats`), that group's config (`T.<Group>.BuildArgs[0]` / `.LooseArgs[0]`), by name. A kind that forwards to the list unions these rows into its own (`fieldCarryingBuiltTypeSurface`), so an owner's row takes whatever its list's row takes without a second spelling.
 
 
 ### `packages/codegen/src/emitters/factories.ts::builtTypeSurfaceOf`
@@ -12587,11 +12589,11 @@ The options a separated list's factory takes, each with the expression a list ow
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotTargets`
 
-The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
+The slots of a node that hold a list: each single-valued slot whose one kind builds from items (`buildsFromItems`) and has a raw factory, or whose wrapper chain leads to such a kind (`hoistedListKind`). Each is paired with that kind, the slot that holds it, the wrappers around it, and whether a wrapper above it is optional (`empty`). A chain whose items are already wrapped in a list further up is not a target.
 
 ### `packages/codegen/src/emitters/factories.ts::listSlotHints`
 
-The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the kind's `BuildArgs`, adding `| []` when the empty call is allowed), which gives the slot's setter the kind's builder arguments.
+The facts of each slot `listSlotTargets` names: the slot's accessor name, the kind its setter builds, the slot that holds that kind (`holder`: the slot itself, or the last one on its wrapper chain above the list), and whether the empty call is allowed. `slotHintMembers` stamps them as `$listSlots` (`ListSlotHint` over the arguments `heldArgumentsType` gives for the kind in `holder`, adding `| []` when the empty call is allowed), so the slot's setter takes the kind's builder arguments, narrowed where the slot holds a copy that narrows the list.
 
 ### `packages/codegen/src/emitters/factories.ts::ListViewFacts`
 
@@ -14438,6 +14440,10 @@ The name of the type parameter a refusing parameter infers its value as: `A` for
 
 Writes one kind under a fold where a supertype copy includes it (`narrowedTypeText`). The types and factories emitters pass `types.ts::foldMemberTypeText` bound to their kind table, fold narrowings and prefix, so the supertype copy and a slot holding the copy directly write the same narrowing.
 
+### `packages/codegen/src/emitters/shared.ts::LIST_ROW_TYPES`
+
+The `@sittir/types` names a list's argument rows are written with. Every generated module that can hold such a row (the types, the factories and the loose coercers) lists them among its imports, and `pruneUnusedImports` drops the ones a grammar doesn't use.
+
 ### `packages/codegen/src/emitters/shared.ts::itemsTypeOf`
 
 The items type of a list's rest parameter for its minimum item count: `TwoOrMoreArgs<E>` for a list whose rule needs two items, `NonEmptyArgs<E>` for a never-empty list, else `E[]`. The one-array form wraps the same type in `ListItems`.
@@ -14449,6 +14455,10 @@ The items type of a repeated slot's rest parameter: `itemsTypeOf` by the slot's 
 ### `packages/codegen/src/emitters/shared.ts::listRows`
 
 Spells a list's argument tuples from its item forms, the rest form and the one-array form. It gives each form alone and then each led by the options, or only the options-led forms when the options are required. `listRestParamType` passes it both forms, so a row, the builder's overloads and the setter's arguments all come from one list.
+
+### `packages/codegen/src/emitters/shared.ts::optionsTypeOf`
+
+The name of a kind's options type, `T.<Kind>.Options`. A kind folded into another is built by that kind's builder and has no namespace, so it names that kind's.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 
@@ -14520,7 +14530,7 @@ Type-checks a probe with tsrs and returns its diagnostics, through `tsrsDiagnost
 
 ### `packages/codegen/src/emitters/factories.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the wrappers around that kind and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the one kind among the chain's last slot's kinds that does, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind, the wrappers around it and whether a wrapper slot above the list is optional (`empty`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when two of the last slot's kinds build from items: the items would build either, and no grammar fact picks one, so the slot takes a node.
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsAt`
 
@@ -14705,6 +14715,38 @@ The slot a kind's builder fills with its items and the option keys the builder t
 ### `packages/codegen/src/emitters/factories.ts::leadingOptionsSet`
 
 A setter body that takes the options a builder takes before its items. When the arguments lead with an options object for `keys` (a plain object, neither an array nor a node, every key one of `keys`), the items after it are set and the options applied over the result with `withOptions`, so an option not given keeps the list's own; otherwise the items are set as given. `set` renders the body for an items expression and `param` names the rest parameter. With no keys it is `set` of all the arguments. The test is written inline, by the function that writes a builder's own (`leadingOptionsSplit`), so a setter and its builder split the same arguments alike with no call.
+
+### `packages/codegen/src/emitters/factories.ts::heldArgumentsType`
+
+The arguments a builder or a setter takes for the kind a slot holds, on the strict (`BuildArgs`) or the loose (`LooseArgs`) row. Where the slot holds the whole kind, that is the kind's own row by name (`T.<Kind>.BuildArgs`). Where it holds only copies that narrow the kind, it is the row each copy's own surface gives (`builtTypeSurfaceOf`), joined: a list held to one item takes one item, and a list held with fewer kinds takes those kinds. A copy has no namespace of its own, so its row is written out.
+
+Every place that offers a held kind's arguments reads this one: a list setter (`slotHintMembers`), the strict and loose rows of a builder that takes its list's items (`fieldCarryingBuiltTypeSurface`), a forwarded row with no constructor surface (`forwardedConstruction`), and the coercer's spread overload.
+
+### `packages/codegen/src/emitters/factories.ts::heldArgumentsText`
+
+`heldArgumentsType` printed, for the rows and signatures that are written as text.
+
+### `packages/codegen/src/emitters/factories.ts::heldNodeCast`
+
+The cast a coercer puts on a node it built with the kind's own coercer before handing it to the strict builder, where the slot holds only copies that narrow the kind. The coercer's result is typed as the whole kind and the strict builder takes only the narrowed one; the coercer's declared arguments are what keep the value inside it. Empty where the slot holds the whole kind.
+
+### `packages/codegen/src/emitters/factories.ts::kindsHeldAs`
+
+The nodes whose arguments stand for a kind in one slot: the copies the slot holds, where it holds nothing but copies that narrow the kind (`foldPositionsOf`), and otherwise the kind itself.
+
+The builder that runs is always the kind's own, so a copy stands in only where that builder takes items or forwards its arguments, and only where the copy's builder would have the same shape (`classifyFactoryShape`). A copy left with a single kind in its one slot would forward to that kind on its own; the kind's builder does not, so such a slot takes the kind's arguments. Those admit more than the slot holds, and the structure check refuses the rest at run time.
+
+### `packages/codegen/src/emitters/factories.ts::constructorKindsOf`
+
+The nodes at the end of a forwarding chain, whose constructors give the arguments: `constructorTargetKind` with each step taken through what the slot holds (`kindsHeldAs`), so a copy further down the chain keeps its narrowing.
+
+### `packages/codegen/src/emitters/factories.ts::looseNodeOf`
+
+The loose type of a node passed whole: the kind's `T.<Kind>.Loose`, or for a kind folded into another, which has no namespace, the loose form of its narrowed type (`foldMemberTypeText`).
+
+### `packages/codegen/src/emitters/factories.ts::forwardedKindsOf`
+
+The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind` as its one slot holds it (`kindsHeldAs`). Empty when it forwards nothing.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
