@@ -4,13 +4,15 @@ import type {
 	ArgsOf,
 	ConfigObject,
 	FoldRead,
+	FormArgs,
+	FormValue,
 	OmitEach,
 	OptionsArg,
 	RefuseUndeclared,
 	Seat,
 	SupertypeSurface
 } from '@sittir/types';
-import { isGroupConfig } from '@sittir/common/utils';
+import { formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as T from '../../types.js';
 import type * as Overlay from './groups.js';
@@ -33,9 +35,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesizedImportList: Overlay.Routes<Builders>['futureImportStatement$parenthesizedImportList'];
 	};
 	readonly importFromStatement$wildcardImport: <
-		const V extends OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>>,
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>>,
 		options?: OptionsArg<Builders['buildImportFromStatement']>
 	) => ReturnType<Builders['buildImportFromStatement']>;
 	readonly importFromStatement$importList: <
@@ -351,16 +354,25 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
-	readonly keywordPattern$true: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+	readonly keywordPattern$true: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
-	readonly keywordPattern$false: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+	readonly keywordPattern$false: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
-	readonly keywordPattern$none: <const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+	readonly keywordPattern$none: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>
+	>(
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$hex: <
@@ -508,9 +520,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$wildcardPattern: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>>,
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'>, 'member'>>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern$caseParenthesizedPattern: <
@@ -1852,18 +1865,33 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildKeyValuePattern']>
 	) => ReturnType<Builders['buildKeyValuePattern']>;
-	readonly keyValuePattern$true: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Builders['buildKeyValuePattern']>
-	) => ReturnType<Builders['buildKeyValuePattern']>;
-	readonly keyValuePattern$false: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Builders['buildKeyValuePattern']>
-	) => ReturnType<Builders['buildKeyValuePattern']>;
-	readonly keyValuePattern$none: <const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>>,
-		options?: OptionsArg<Builders['buildKeyValuePattern']>
-	) => ReturnType<Builders['buildKeyValuePattern']>;
+	readonly keyValuePattern$true: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>,
+			'value',
+			ArgsOf<Builders['buildCasePattern']>,
+			false
+		>,
+		ReturnType<Builders['buildKeyValuePattern']>
+	>;
+	readonly keyValuePattern$false: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>,
+			'value',
+			ArgsOf<Builders['buildCasePattern']>,
+			false
+		>,
+		ReturnType<Builders['buildKeyValuePattern']>
+	>;
+	readonly keyValuePattern$none: Seat<
+		FormArgs<
+			OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'>,
+			'value',
+			ArgsOf<Builders['buildCasePattern']>,
+			false
+		>,
+		ReturnType<Builders['buildKeyValuePattern']>
+	>;
 	readonly keyValuePattern$hex: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
 			key: ArgsOf<Overlay.Routes<Builders>['integerHex']>;
@@ -3914,9 +3942,19 @@ export const futureImportStatement$parenthesizedImportList =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const importFromStatement$wildcardImport =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, content: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'module', kind, pins)
+				? { ...formConfig(value, kind, pins), content: pins.content }
+				: { module: value, content: pins.content },
+			options
+		);
 export const importFromStatement$importList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -4149,17 +4187,47 @@ export const keywordPattern$concatenatedString =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(...seated) } as never, options as never);
 	};
 export const keywordPattern$true =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'pattern'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, pattern: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'member', kind, pins)
+				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
+				: { member: value, pattern: pins.pattern },
+			options
+		);
 export const keywordPattern$false =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'pattern'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, pattern: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'member', kind, pins)
+				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
+				: { member: value, pattern: pins.pattern },
+			options
+		);
 export const keywordPattern$none =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'pattern'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, pattern: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'member', kind, pins)
+				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
+				: { member: value, pattern: pins.pattern },
+			options
+		);
 export const keywordPattern$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
@@ -4287,9 +4355,19 @@ export const keywordPattern$dottedName =
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
 	};
 export const keywordPattern$wildcardPattern =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'pattern'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, pattern: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'member', kind, pins)
+				? { ...formConfig(value, kind, pins), pattern: pins.pattern }
+				: { member: value, pattern: pins.pattern },
+			options
+		);
 export const keywordPattern$caseParenthesizedPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -4896,17 +4974,50 @@ export const keyValuePattern$concatenatedString =
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(...seated) } as never, options as never);
 	};
 export const keyValuePattern$true =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, key: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
+		);
 export const keyValuePattern$false =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, key: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
+		);
 export const keyValuePattern$none =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, key: value } as never, options as never);
+	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
+		parent: PF,
+		child: CF,
+		held: number,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(...args: readonly unknown[]): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			args.length === 1 && loose && isFormConfig(args[0], 'value', kind, pins)
+				? { ...formConfig(args[0], kind, pins), key: pins.key }
+				: { value: formArgument(args, held, _c(child)), key: pins.key }
+		);
 export const keyValuePattern$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {

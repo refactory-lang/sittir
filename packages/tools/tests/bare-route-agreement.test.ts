@@ -10,7 +10,7 @@ interface Agreement {
 	readonly refused: readonly string[];
 }
 
-const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none/;
+const EXPECTED_REFUSAL = /reserved word|picks no arm|matches none|is an enum member, given by its kind id/;
 
 const loadGrammar = (grammar: string, file: string): Promise<any> => import(/* @vite-ignore */ pathToFileURL(resolvePath(import.meta.dirname, '..', '..', grammar, 'src', file)).href);
 
@@ -77,8 +77,8 @@ async function agreementOf(grammar: string): Promise<Agreement> {
 
 const REFUSED: Readonly<Record<string, readonly string[]>> = {
 	rust: [
-		'closure_parameters.parameters "true": ClosureParameter.content: \'true\' is a reserved word',
-		'closure_parameters.parameters "false": ClosureParameter.content: \'false\' is a reserved word'
+		'closure_parameters.parameters "true": ClosureParameter.content: \'true\' is an enum member, given by its kind id: kinds.TrueKeyword',
+		'closure_parameters.parameters "false": ClosureParameter.content: \'false\' is an enum member, given by its kind id: kinds.FalseKeyword'
 	],
 	csharp: [],
 	typescript: [],

@@ -10,9 +10,11 @@ import type {
 	ListOptions,
 	NonEmptyArgs,
 	TwoOrMoreArgs,
+	ConfigOf,
 	NonEmptyArray,
 	NumericConfig,
 	NumericLiteral,
+	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
 	SupertypeSurface,
@@ -23281,15 +23283,28 @@ function withPointerTypeMut(node: object, setter: string, args: readonly unknown
 }
 
 export function buildRangeExpressionBounded<
-	StartSlot extends T.RangeExpressionBounded.Config['start'],
-	EndSlot extends T.RangeExpressionBounded.Config['end']
+	StartSlot extends ConfigOf<T.RangeExpressionBounded>['start'],
+	EndSlot extends ConfigOf<T.RangeExpressionBounded>['end']
 >(
-	config: RefusingConfig<T.RangeExpressionBounded.Config, { start: StartSlot; end: EndSlot }, T.RangeExpressionBounded>
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>,
+		{ start: StartSlot; end: EndSlot },
+		T.RangeExpressionBounded
+	>
 ): T.RangeExpressionBounded.Bound;
-export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Config): T.RangeExpressionBounded.Bound {
+export function buildRangeExpressionBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>
+): T.RangeExpressionBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangeExpressionBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangeExpressionBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangeExpressionBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangeExpressionBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -23308,11 +23323,17 @@ export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Con
 
 function buildRangeExpressionBounded$patch(
 	source: object,
-	config: T.RangeExpressionBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionBounded>
 ): T.RangeExpressionBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangeExpressionBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangeExpressionBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangeExpressionBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangeExpressionBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -23331,18 +23352,16 @@ function buildRangeExpressionBounded$patch(
 function buildRangeExpressionBounded$set(
 	source: object,
 	...[slot, input]:
-		| ['start', Partial<T.RangeExpressionBounded.Config>]
-		| ['operator', Partial<T.RangeExpressionBounded.Config>]
-		| ['end', Partial<T.RangeExpressionBounded.Config>]
+		| ['start', Partial<ConfigOf<T.RangeExpressionBounded>>]
+		| ['end', Partial<ConfigOf<T.RangeExpressionBounded>>]
 ): T.RangeExpressionBounded.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'start':
-			case 'operator':
 			case 'end':
 				return buildRangeExpressionBounded$patch(source, {
-					...(inputs.config as T.RangeExpressionBounded.Config),
+					...(inputs.config as ConfigOf<T.RangeExpressionBounded>),
 					...input
 				});
 		}
@@ -23358,18 +23377,6 @@ function buildRangeExpressionBounded$set(
 				0,
 				'start',
 				_start
-			) as unknown as T.RangeExpressionBounded.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.RangeExpressionBounded['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.RangeExpressionBounded as const,
-				'range_expression_bounded',
-				1,
-				'operator',
-				_operator
 			) as unknown as T.RangeExpressionBounded.Bound;
 		}
 		case 'end': {
@@ -23390,15 +23397,11 @@ function withRangeExpressionBounded(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'start':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['start']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangeExpressionBounded>>['start']>) =>
 				rebuilt(node, handle, () => buildRangeExpressionBounded$set(node, 'start', { start: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangeExpressionBounded$set(node, 'operator', { operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangeExpressionBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangeExpressionBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangeExpressionBounded$set(node, 'end', { end: value }))
 			);
 	}
@@ -25370,14 +25373,25 @@ function withMacroDefinitionBrace(node: object, setter: string, args: readonly u
 	throw new Error(`macro_definition_brace has no $with.${setter}`);
 }
 
-export function buildRangePatternUpperBounded<EndSlot extends T.RangePatternUpperBounded.Config['end']>(
-	config: RefusingConfig<T.RangePatternUpperBounded.Config, { end: EndSlot }, T.RangePatternUpperBounded>
+export function buildRangePatternUpperBounded<EndSlot extends ConfigOf<T.RangePatternUpperBounded>['end']>(
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>,
+		{ end: EndSlot },
+		T.RangePatternUpperBounded
+	>
 ): T.RangePatternUpperBounded.Bound;
 export function buildRangePatternUpperBounded(
-	config: T.RangePatternUpperBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>
 ): T.RangePatternUpperBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [config]);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
+	const _pinned: Partial<ConfigOf<T.RangePatternUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'range_pattern_upper_bounded', { operator: _operator, end: _end });
@@ -25394,10 +25408,16 @@ export function buildRangePatternUpperBounded(
 
 function buildRangePatternUpperBounded$patch(
 	source: object,
-	config: T.RangePatternUpperBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternUpperBounded>
 ): T.RangePatternUpperBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternUpperBounded, [config]);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
+	const _pinned: Partial<ConfigOf<T.RangePatternUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'range_pattern_upper_bounded', { operator: _operator, end: _end });
@@ -25413,34 +25433,19 @@ function buildRangePatternUpperBounded$patch(
 }
 function buildRangePatternUpperBounded$set(
 	source: object,
-	...[slot, input]:
-		| ['operator', Partial<T.RangePatternUpperBounded.Config>]
-		| ['end', Partial<T.RangePatternUpperBounded.Config>]
+	...[slot, input]: ['end', Partial<ConfigOf<T.RangePatternUpperBounded>>]
 ): T.RangePatternUpperBounded.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'operator':
 			case 'end':
 				return buildRangePatternUpperBounded$patch(source, {
-					...(inputs.config as T.RangePatternUpperBounded.Config),
+					...(inputs.config as ConfigOf<T.RangePatternUpperBounded>),
 					...input
 				});
 		}
 	}
 	switch (slot) {
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.RangePatternUpperBounded as const,
-				'range_pattern_upper_bounded',
-				0,
-				'operator',
-				_operator
-			) as unknown as T.RangePatternUpperBounded.Bound;
-		}
 		case 'end': {
 			const config = input;
 			const _end = kindIdStorage<NonNullable<T.RangePatternUpperBounded['_end']>>(config.end);
@@ -25458,12 +25463,8 @@ function buildRangePatternUpperBounded$set(
 function withRangePatternUpperBounded(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternUpperBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangePatternUpperBounded$set(node, 'operator', { operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternUpperBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternUpperBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangePatternUpperBounded$set(node, 'end', { end: value }))
 			);
 	}
@@ -25471,15 +25472,28 @@ function withRangePatternUpperBounded(node: object, setter: string, args: readon
 }
 
 export function buildRangePatternBounded<
-	StartSlot extends T.RangePatternBounded.Config['start'],
-	EndSlot extends T.RangePatternBounded.Config['end']
+	StartSlot extends ConfigOf<T.RangePatternBounded>['start'],
+	EndSlot extends ConfigOf<T.RangePatternBounded>['end']
 >(
-	config: RefusingConfig<T.RangePatternBounded.Config, { start: StartSlot; end: EndSlot }, T.RangePatternBounded>
+	config: RefusingConfig<
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>,
+		{ start: StartSlot; end: EndSlot },
+		T.RangePatternBounded
+	>
 ): T.RangePatternBounded.Bound;
-export function buildRangePatternBounded(config: T.RangePatternBounded.Config): T.RangePatternBounded.Bound {
+export function buildRangePatternBounded(
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>
+): T.RangePatternBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangePatternBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -25498,11 +25512,17 @@ export function buildRangePatternBounded(config: T.RangePatternBounded.Config): 
 
 function buildRangePatternBounded$patch(
 	source: object,
-	config: T.RangePatternBounded.Config
+	config:
+		| (OmitEach<ConfigOf<T.RangePatternBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangePatternBounded>
 ): T.RangePatternBounded.Bound {
 	currentHandle()?.admit?.(TSKindId.RangePatternBounded, [config]);
+	const _pinned: Partial<ConfigOf<T.RangePatternBounded>> = config;
 	const _start = kindIdStorage<NonNullable<T.RangePatternBounded['_start']>>(config.start);
-	const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(_pinned.operator);
 	const _end = kindIdStorage<NonNullable<T.RangePatternBounded['_end']>>(config.end);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -25521,17 +25541,18 @@ function buildRangePatternBounded$patch(
 function buildRangePatternBounded$set(
 	source: object,
 	...[slot, input]:
-		| ['start', Partial<T.RangePatternBounded.Config>]
-		| ['operator', Partial<T.RangePatternBounded.Config>]
-		| ['end', Partial<T.RangePatternBounded.Config>]
+		| ['start', Partial<ConfigOf<T.RangePatternBounded>>]
+		| ['end', Partial<ConfigOf<T.RangePatternBounded>>]
 ): T.RangePatternBounded.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'start':
-			case 'operator':
 			case 'end':
-				return buildRangePatternBounded$patch(source, { ...(inputs.config as T.RangePatternBounded.Config), ...input });
+				return buildRangePatternBounded$patch(source, {
+					...(inputs.config as ConfigOf<T.RangePatternBounded>),
+					...input
+				});
 		}
 	}
 	switch (slot) {
@@ -25545,18 +25566,6 @@ function buildRangePatternBounded$set(
 				0,
 				'start',
 				_start
-			) as unknown as T.RangePatternBounded.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.RangePatternBounded['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.RangePatternBounded as const,
-				'range_pattern_bounded',
-				1,
-				'operator',
-				_operator
 			) as unknown as T.RangePatternBounded.Bound;
 		}
 		case 'end': {
@@ -25577,15 +25586,11 @@ function withRangePatternBounded(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'start':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['start']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternBounded>>['start']>) =>
 				rebuilt(node, handle, () => buildRangePatternBounded$set(node, 'start', { start: value }))
 			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildRangePatternBounded$set(node, 'operator', { operator: value }))
-			);
 		case 'end':
-			return applySetter(args, (value: Admit<NonNullable<T.RangePatternBounded.Config>['end']>) =>
+			return applySetter(args, (value: Admit<NonNullable<ConfigOf<T.RangePatternBounded>>['end']>) =>
 				rebuilt(node, handle, () => buildRangePatternBounded$set(node, 'end', { end: value }))
 			);
 	}

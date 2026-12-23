@@ -24453,7 +24453,7 @@ export namespace MemberExpression {
 			readonly $snapshot: () => Snapshot<T.MemberExpression['$type']>;
 		}
 		export type BuildArgs = [config: T.MemberExpression.Dot.Config];
-		export type LooseArgs = [config: T.MemberExpression.Dot.Config];
+		export type LooseArgs = [config: OmitEach<T.MemberExpression.Loose, 'operator'>];
 	}
 	export namespace Optional {
 		export type Config = Omit<ConfigFor<TSKindId.MemberExpression>, 'operator'>;
@@ -24475,7 +24475,7 @@ export namespace MemberExpression {
 			readonly $snapshot: () => Snapshot<T.MemberExpression['$type']>;
 		}
 		export type BuildArgs = [config: T.MemberExpression.Optional.Config];
-		export type LooseArgs = [config: T.MemberExpression.Optional.Config];
+		export type LooseArgs = [config: OmitEach<T.MemberExpression.Loose, 'operator'>];
 	}
 	/** Default form: 'dot' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.MemberExpression>, 'operator'> & {
@@ -26518,8 +26518,14 @@ export namespace ObjectType {
 			>;
 			readonly $snapshot: () => Snapshot<T.ObjectType['$type']>;
 		}
-		export type BuildArgs = [config?: T.ObjectType.Curly.Config];
-		export type LooseArgs = [config?: T.ObjectType.Curly.Config];
+		export type BuildArgs = [value?: T.ObjectType.Curly.Config['members']] | T.ObjectTypeContent.BuildArgs;
+		export type LooseArgs =
+			| [
+					value?:
+						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>['members']
+						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>
+			  ]
+			| T.ObjectTypeContent.LooseArgs;
 	}
 	export namespace Flow {
 		export type Config = Omit<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'>;
@@ -26539,8 +26545,14 @@ export namespace ObjectType {
 			>;
 			readonly $snapshot: () => Snapshot<T.ObjectType['$type']>;
 		}
-		export type BuildArgs = [config?: T.ObjectType.Flow.Config];
-		export type LooseArgs = [config?: T.ObjectType.Flow.Config];
+		export type BuildArgs = [value?: T.ObjectType.Flow.Config['members']] | T.ObjectTypeContent.BuildArgs;
+		export type LooseArgs =
+			| [
+					value?:
+						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>['members']
+						| OmitEach<T.ObjectType.LooseConfig, 'opening' | 'closing'>
+			  ]
+			| T.ObjectTypeContent.LooseArgs;
 	}
 	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.ObjectType>, 'opening' | 'closing'> & {
@@ -26576,15 +26588,12 @@ export namespace ObjectType {
 				readonly closing?: never;
 		  })
 		| LooseConfigFor<TSKindId.ObjectType>;
-	export type BuildArgs = [
-		config:
-			| (OmitEach<ConfigOf<T.ObjectType>, 'opening' | 'closing'> & {
-					readonly opening?: never;
-					readonly closing?: never;
-			  })
-			| ConfigOf<T.ObjectType>
-	];
-	export type LooseArgs = [config: T.ObjectType.Loose];
+	export type BuildArgs =
+		| [value?: ConfigOf<T.ObjectType>['members'] | ConfigOf<T.ObjectType>]
+		| T.ObjectTypeContent.BuildArgs;
+	export type LooseArgs =
+		| [value?: T.ObjectType.LooseConfig['members'] | T.ObjectType.Loose]
+		| T.ObjectTypeContent.LooseArgs;
 	export type Kind = TSKindId.ObjectType;
 }
 
@@ -30555,8 +30564,14 @@ export namespace InterfaceBody {
 			>;
 			readonly $snapshot: () => Snapshot<T.InterfaceBody['$type']>;
 		}
-		export type BuildArgs = [config?: T.InterfaceBody.Curly.Config];
-		export type LooseArgs = [config?: T.InterfaceBody.Curly.Config];
+		export type BuildArgs = [value?: T.InterfaceBody.Curly.Config['members']] | T.ObjectTypeContent.BuildArgs;
+		export type LooseArgs =
+			| [
+					value?:
+						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>['members']
+						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>
+			  ]
+			| T.ObjectTypeContent.LooseArgs;
 	}
 	export namespace Flow {
 		export type Config = Omit<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'>;
@@ -30576,8 +30591,14 @@ export namespace InterfaceBody {
 			>;
 			readonly $snapshot: () => Snapshot<T.InterfaceBody['$type']>;
 		}
-		export type BuildArgs = [config?: T.InterfaceBody.Flow.Config];
-		export type LooseArgs = [config?: T.InterfaceBody.Flow.Config];
+		export type BuildArgs = [value?: T.InterfaceBody.Flow.Config['members']] | T.ObjectTypeContent.BuildArgs;
+		export type LooseArgs =
+			| [
+					value?:
+						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>['members']
+						| OmitEach<T.InterfaceBody.LooseConfig, 'opening' | 'closing'>
+			  ]
+			| T.ObjectTypeContent.LooseArgs;
 	}
 	/** Default form: 'curly' (declared). */ export type Config =
 		| (OmitEach<ConfigFor<TSKindId.InterfaceBody>, 'opening' | 'closing'> & {
@@ -30613,15 +30634,12 @@ export namespace InterfaceBody {
 				readonly closing?: never;
 		  })
 		| LooseConfigFor<TSKindId.InterfaceBody>;
-	export type BuildArgs = [
-		config:
-			| (OmitEach<ConfigOf<T.InterfaceBody>, 'opening' | 'closing'> & {
-					readonly opening?: never;
-					readonly closing?: never;
-			  })
-			| ConfigOf<T.InterfaceBody>
-	];
-	export type LooseArgs = [config: T.InterfaceBody.Loose];
+	export type BuildArgs =
+		| [value?: ConfigOf<T.InterfaceBody>['members'] | ConfigOf<T.InterfaceBody>]
+		| T.ObjectTypeContent.BuildArgs;
+	export type LooseArgs =
+		| [value?: T.InterfaceBody.LooseConfig['members'] | T.InterfaceBody.Loose]
+		| T.ObjectTypeContent.LooseArgs;
 	export type Kind = TSKindId.InterfaceBody;
 }
 

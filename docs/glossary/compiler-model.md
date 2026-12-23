@@ -6618,6 +6618,10 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
  *  class is the surface — no derived "user slot" filtering. */
 ```
 
+### `packages/codegen/src/compiler/model/shared.ts::soleSlotOf`
+
+The one slot of a compound, or `undefined` when it has none, several, or is no compound.
+
 ### `packages/codegen/src/compiler/model/shared.ts::classifyFactoryShape`
 
 ```text
@@ -6648,6 +6652,14 @@ Registered slots do not enter the shape either: a sole repeated slot is
 parameter must come last, those slots' options argument leads the children
 (`leadingOptionsOf`), as a list's options do, so there is one rule for where
 options go: after a direct value or a config, before spread items.
+
+### `packages/codegen/src/compiler/model/shared.ts::ConfigFactoryShape`
+
+The shapes a builder of config slots can have: `spread`, `config`, `forwarded` or `direct`, each as `classifyFactoryShape` defines it.
+
+### `packages/codegen/src/compiler/model/shared.ts::configFactoryShape`
+
+The shape of a builder that takes the given config slots of a kind. `classifyFactoryShape` asks it with all of a compound's config slots and `formArgumentsOf` with the ones a form leaves, so a kind and a form that leave the same slot are called the same way.
 
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::KindEnumEntry::member`
 
@@ -7203,6 +7215,10 @@ reaches. A value arm never does.
  *  a claimant several levels deep still names the full chain instead of
  *  just its first hop. */
 ```
+
+### `packages/codegen/src/compiler/model/sub-factories.ts::tokenFormOf`
+
+The form a route named after a token is, or `undefined` for any other route. A route is one when the kind builds from a config and the token is not its only slot; an option route on a builder that takes its value or items by position keeps that builder's own arguments instead. A token a declared form sets has no such route, so a form has one name.
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::emittedElementsSeats`
 
@@ -8220,6 +8236,42 @@ Whether the factory takes one value of its own: one spread child that is not a l
 
 The kind a builder that takes one value of its own hands its arguments to (`forwardedTargetKind`), or `null` where it takes a config or items, or forwards nothing. `constructorTargetKind` follows it from kind to kind, and the emitter's `constructorKindsOf` follows it through the copies each slot holds.
 
+### `packages/codegen/src/compiler/model/factories.ts::FormArguments`
+
+What a form takes, by the slots it leaves: a `config`; the items of its one list slot (`spread`); the value of its one slot (`direct`); or that value or the arguments of the builder of the one kind it holds (`forwarded`, with that kind as `target`).
+
+### `packages/codegen/src/compiler/model/factories.ts::formArgumentsOf`
+
+The arguments of a form that leaves the given slots. It asks `configFactoryShape`, the classification a kind with those slots has, so a form that leaves one slot is called as a kind with that one slot is. A kind that takes options cannot hand on another builder's arguments, since the options would follow them, so there a forwarded slot is a direct value. It is one too when the held kind has a config key of the slot's own name: an object with that key could then be either config, and only the held node, or its config with a `$type`, says which. A form that leaves only a list on a kind that takes options is refused (`form-items-beside-options`): items and options have no typed order there.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::SlotPin`
+
+One slot a form sets, with the stored value it sets it to.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::BuilderForm`
+
+A form of a kind's builder: its name, the slots it sets (`pins`) and the config slots it leaves to the caller (`residual`). Both a form declared with `refine()` and one named after a token (`tokenFormOf`) are this.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::declaredFormsOf`
+
+The forms a kind declares with `refine()`, with each selection resolved to the slot and the stored value it sets. A choice in a field names its slot by the field; a choice in no field names it by the id of the rule that leads to it, which the slot keeps in `sourceRuleIds`, so such a choice needs no field and the grammar stays as it is. A selection whose slot or value the model does not have is refused as `refine-config-invalid`.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::defaultFormOf`
+
+The declared form a bare builder takes when the caller gives none of the slots it sets, or `undefined` when the kind declares no default. A default that sets nothing is refused.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::pinnedPropertiesOf`
+
+The config keys of the slots a form sets, in slot order.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::defaultSoleSlotOf`
+
+The one slot a kind's default form leaves, when it leaves one that is taken as a value, items or a forwarded kind; `undefined` otherwise. A kind that has it gets a seated bare builder that takes the slot's value beside its config.
+
+### `packages/codegen/src/compiler/model/refine-forms.ts::formDefinedProperties`
+
+The config keys any declared form of a kind sets. The node has no `$with` setter for them, because a change of form is a new build.
+
 ### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWires::bundledKinds`
 
 ```text
@@ -8233,6 +8285,14 @@ The elements seats a forwarding owner takes from its list (`forwardedSeatsOf`): 
 An owner with a registered slot is not a list spread target (`listSpreadTarget`), so it has none.
 
 The owner's raw builder does not refuse a seat config: it is not exported from the package, and the public `build.<owner>` is this entry.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWireSet::forms`
+
+The kind's declared forms (`declaredFormsOf`), absent when it has none.
+
+### `packages/codegen/src/compiler/model/polymorphs.ts::PolymorphWireSet::defaultSlot`
+
+The one slot the kind's default form leaves (`defaultSoleSlotOf`); its presence gives the kind a seated bare builder.
 
 ### `packages/codegen/src/compiler/model/surface.ts::elementSeatsOf`
 
@@ -8478,4 +8538,3 @@ The source of a copy folded into the display that shows its source, stamped by `
 ### `packages/codegen/src/compiler/model/node-map.ts::DisplayRef`
 
 The facts `displayRefOf` gives a reference that is shown as a display: the display's name, the kind id stored there, and the source of a copy held at a fold's display.
-

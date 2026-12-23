@@ -3,13 +3,14 @@ import type * as F from '../raw.js';
 import type {
 	ArgsOf,
 	ConfigObject,
+	FormValue,
 	OmitEach,
 	OptionsArg,
 	RefuseUndeclared,
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { isGroupConfig } from '@sittir/common/utils';
+import { formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
 import type * as T from '../../types.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -410,49 +411,74 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly regular: Overlay.Routes<Builders>['blockComment$regular'];
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
+	readonly rangeExpressionBounded$exclusive: <
+		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
+	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	readonly rangeExpressionBounded$inclusive: <
+		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
+	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	readonly rangeExpressionBounded$legacy: <
+		const V extends OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangeExpressionBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangeExpressionBounded']>
+	) => ReturnType<Builders['buildRangeExpressionBounded']>;
+	readonly rangeExpressionBounded: Builders['buildRangeExpressionBounded'] & {
+		readonly exclusive: Overlay.Routes<Builders>['rangeExpressionBounded$exclusive'];
+		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionBounded$inclusive'];
+		readonly legacy: Overlay.Routes<Builders>['rangeExpressionBounded$legacy'];
+	};
 	readonly matchArmWithComma: Builders['matchArmWithComma$seated'];
 	readonly matchArmBlockEnding: Builders['matchArmBlockEnding$seated'];
 	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
 	readonly macroDefinitionBracket: Builders['macroDefinitionBracket$seated'];
 	readonly macroDefinitionBrace: Builders['macroDefinitionBrace$seated'];
-	readonly rangePatternUpperBounded$dotDotEq: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>
+	readonly rangePatternUpperBounded$exclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>>,
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>>,
 		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
 	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
-	readonly rangePatternUpperBounded$dotDot: <
-		const V extends OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>
+	readonly rangePatternUpperBounded$inclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>>,
+		value: V &
+			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>, 'end'>>,
 		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
 	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
-	readonly rangePatternUpperBounded: Builders['buildRangePatternUpperBounded'] & {
-		readonly dotDotEq: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDotEq'];
-		readonly dotDot: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDot'];
+	readonly rangePatternUpperBounded: Builders['rangePatternUpperBounded$seated'] & {
+		readonly exclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$exclusive'];
+		readonly inclusive: Overlay.Routes<Builders>['rangePatternUpperBounded$inclusive'];
 	};
-	readonly rangePatternBounded$dotDotDot: <
+	readonly rangePatternBounded$exclusive: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => ReturnType<Builders['buildRangePatternBounded']>;
-	readonly rangePatternBounded$dotDotEq: <
+	readonly rangePatternBounded$inclusive: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => ReturnType<Builders['buildRangePatternBounded']>;
-	readonly rangePatternBounded$dotDot: <
+	readonly rangePatternBounded$legacy: <
 		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
 		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
 		options?: OptionsArg<Builders['buildRangePatternBounded']>
 	) => ReturnType<Builders['buildRangePatternBounded']>;
 	readonly rangePatternBounded: Builders['buildRangePatternBounded'] & {
-		readonly dotDotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDotDot'];
-		readonly dotDotEq: Overlay.Routes<Builders>['rangePatternBounded$dotDotEq'];
-		readonly dotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDot'];
+		readonly exclusive: Overlay.Routes<Builders>['rangePatternBounded$exclusive'];
+		readonly inclusive: Overlay.Routes<Builders>['rangePatternBounded$inclusive'];
+		readonly legacy: Overlay.Routes<Builders>['rangePatternBounded$legacy'];
 	};
 	readonly parametersElementsReceiver: Builders['parametersElementsReceiver$seated'];
 	readonly macroDefinition: Overlay.Routes<Builders>['macroDefinitionParen'] & {
@@ -505,7 +531,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly brace: Builders['buildDelimTokenTreeBrace'];
 	};
 	readonly rangeExpression: {
-		readonly bounded: Builders['buildRangeExpressionBounded'];
+		readonly bounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 		readonly lowerBounded: Builders['buildRangeExpressionLowerBounded'];
 		readonly upperBounded: Builders['buildRangeExpressionUpperBounded'];
 		readonly unbounded: Builders['buildRangeExpressionUnbounded'];
@@ -1245,6 +1271,19 @@ export const parametersElements$items = <
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
+export const rangeExpressionBounded$exclusive =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const rangeExpressionBounded$inclusive =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const rangeExpressionBounded$legacy =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
 export const matchArmWithComma$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
@@ -1322,27 +1361,51 @@ export const macroDefinitionBrace$macroRules = <
 	};
 };
 
-export const rangePatternUpperBounded$dotDotEq =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
-export const rangePatternUpperBounded$dotDot =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
+export const rangePatternUpperBounded$$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(isFormConfig(value, 'end', kind, pins, ['operator']) ? value : { end: value }, options);
+export const rangePatternUpperBounded$exclusive =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
+export const rangePatternUpperBounded$inclusive =
+	<PF extends (...args: never[]) => unknown>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
 
-export const rangePatternBounded$dotDotDot =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
-export const rangePatternBounded$dotDotEq =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
-export const rangePatternBounded$dotDot =
-	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
+export const rangePatternBounded$exclusive =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const rangePatternBounded$inclusive =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const rangePatternBounded$legacy =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
 
 export const parametersElementsReceiverGroup$items = <
 	PF extends (...args: never[]) => unknown,

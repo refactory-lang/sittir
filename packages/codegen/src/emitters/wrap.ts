@@ -12,7 +12,7 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { withHoists, groupSeatMembers, groupSeatReaders, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaInnerImports, triviaPositionsOf, listReadLines, listReadPostlude, listSelfViewParts, nodeMemberParts, ownerViewParts, receivedMembers, seatedSetters, triviaSides, type HeldLocal, type SetterEntry, type TriviaPositions } from './node-members.ts';
 import { DELIMITER_IMPORT, collectAliasTargetToSourceMap, isMultiple, finalSeatOf, slotListTypeOf, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, spelledReadExpr, spelledReadImports } from './shared.ts';
 import { isSlotBearingCompound } from '../compiler/model/shared.ts';
-import { formDefinedProperties } from './refine-emit.ts';
+import { formDefinedProperties } from '../compiler/model/refine-forms.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { setAcrossArms, itemsOptionsOf, leadingOptionsSet, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, loneItemDelimiter, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
@@ -628,7 +628,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			.filter((setter) => setter.rest)
 			.map((setter) => setter.name)
 	);
-	const formDefined = formDefinedProperties(nodeMap, node.kind);
+	const formDefined = formDefinedProperties(node, nodeMap);
 	const branch = coOptionalBranchOfNode(node);
 	if (node.kindEntry === undefined) return [];
 	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));

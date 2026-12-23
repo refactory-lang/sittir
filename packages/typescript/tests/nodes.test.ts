@@ -275,14 +275,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_attribute sub-factories', () => {
 		it('with builds the parent', () => {
-			const node = ir.importAttribute.with({});
+			const node = ir.importAttribute.with();
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.WithKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('assert builds the parent', () => {
-			const node = ir.importAttribute.assert({});
+			const node = ir.importAttribute.assert();
 			expect(node.$type).toBe(TSKindId.ImportAttribute);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.AssertKeyword);
@@ -1218,6 +1218,29 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('member_expression sub-factories', () => {
+		it('dot builds the parent', () => {
+			const node = ir.memberExpression.dot({
+				object: TSKindId.Import as never,
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MemberExpression);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Dot);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('optional builds the parent', () => {
+			const node = ir.memberExpression.optional({
+				object: TSKindId.Import as never,
+				property: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.MemberExpression);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.OptionalChain);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -2795,6 +2818,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.objectType({ opening: '{', closing: '}' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('object_type sub-factories', () => {
+		it('curly builds the parent', () => {
+			const node = ir.objectType.curly();
+			expect(node.$type).toBe(TSKindId.ObjectType);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('flow builds the parent', () => {
+			const node = ir.objectType.flow();
+			expect(node.$type).toBe(TSKindId.ObjectType);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -4503,7 +4547,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('defaultKw.value.automaticSemicolon builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.value.automaticSemicolon({
-				content: [{ value: TSKindId.Undefined as never }]
+				content: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
@@ -4511,7 +4555,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('defaultKw.value.semi builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.defaultKw.value.semi({
-				content: [{ value: TSKindId.Undefined as never }]
+				content: [TSKindId.Undefined as never]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefaultKw);
@@ -5187,6 +5231,27 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.interfaceBody({ opening: '{', closing: '}' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('interface_body sub-factories', () => {
+		it('curly builds the parent', () => {
+			const node = ir.interfaceBody.curly();
+			expect(node.$type).toBe(TSKindId.InterfaceBody);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('flow builds the parent', () => {
+			const node = ir.interfaceBody.flow();
+			expect(node.$type).toBe(TSKindId.InterfaceBody);
+			const opening = (node as any).opening();
+			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
+			const closing = (node as any).closing();
+			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

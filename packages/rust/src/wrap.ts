@@ -14733,7 +14733,6 @@ export function wrapRangeExpressionBounded(
 	};
 	node.$with = {
 		start: O.objectRangeExpressionBounded$with$start,
-		operator: O.objectRangeExpressionBounded$with$operator,
 		end: O.objectRangeExpressionBounded$with$end,
 		[RECEIVER]: node
 	};
@@ -14750,15 +14749,6 @@ function wrapRangeExpressionBounded$with(node: Held, setter: string, args: reado
 				rebuilt(node, handle, () =>
 					wrapRangeExpressionBounded(
 						{ ...$edited(data), _start: admitSlot(handle, TSKindId.RangeExpressionBounded, 'start', v) },
-						tree
-					)
-				)
-			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.RangeExpressionBounded['_operator']>) =>
-				rebuilt(node, handle, () =>
-					wrapRangeExpressionBounded(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.RangeExpressionBounded, 'operator', v) },
 						tree
 					)
 				)
@@ -16185,11 +16175,7 @@ export function wrapRangePatternUpperBounded(
 		[WITH]: wrapRangePatternUpperBounded$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		operator: O.objectRangePatternUpperBounded$with$operator,
-		end: O.objectRangePatternUpperBounded$with$end,
-		[RECEIVER]: node
-	};
+	node.$with = { end: O.objectRangePatternUpperBounded$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.RangePatternUpperBounded.Parsed;
 }
@@ -16198,15 +16184,6 @@ function wrapRangePatternUpperBounded$with(node: Held, setter: string, args: rea
 	const data = node[INPUT] as T.RangePatternUpperBounded;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.RangePatternUpperBounded['_operator']>) =>
-				rebuilt(node, handle, () =>
-					wrapRangePatternUpperBounded(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.RangePatternUpperBounded, 'operator', v) },
-						tree
-					)
-				)
-			);
 		case 'end':
 			return applySetter(args, (v: NonNullable<T.RangePatternUpperBounded['_end']>) =>
 				rebuilt(node, handle, () =>
@@ -16247,7 +16224,6 @@ export function wrapRangePatternBounded(data: T.RangePatternBounded, tree: TreeH
 	};
 	node.$with = {
 		start: O.objectRangePatternBounded$with$start,
-		operator: O.objectRangePatternBounded$with$operator,
 		end: O.objectRangePatternBounded$with$end,
 		[RECEIVER]: node
 	};
@@ -16264,15 +16240,6 @@ function wrapRangePatternBounded$with(node: Held, setter: string, args: readonly
 				rebuilt(node, handle, () =>
 					wrapRangePatternBounded(
 						{ ...$edited(data), _start: admitSlot(handle, TSKindId.RangePatternBounded, 'start', v) },
-						tree
-					)
-				)
-			);
-		case 'operator':
-			return applySetter(args, (v: NonNullable<T.RangePatternBounded['_operator']>) =>
-				rebuilt(node, handle, () =>
-					wrapRangePatternBounded(
-						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.RangePatternBounded, 'operator', v) },
 						tree
 					)
 				)
@@ -27823,7 +27790,7 @@ function viewRangeExpressionBounded(data: RecordPosition, tree: TreeHandle): T.R
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: $with$start, operator: $with$operator, end: $with$end, [RECEIVER]: node };
+	node.$with = { start: $with$start, end: $with$end, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RangeExpressionBounded.Parsed;
 }
@@ -28561,7 +28528,7 @@ function viewRangePatternUpperBounded(data: RecordPosition, tree: TreeHandle): T
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operator: $with$operator, end: $with$end, [RECEIVER]: node };
+	node.$with = { end: $with$end, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RangePatternUpperBounded.Parsed;
 }
@@ -28601,7 +28568,7 @@ function viewRangePatternBounded(data: RecordPosition, tree: TreeHandle): T.Rang
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: $with$start, operator: $with$operator, end: $with$end, [RECEIVER]: node };
+	node.$with = { start: $with$start, end: $with$end, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.RangePatternBounded.Parsed;
 }
