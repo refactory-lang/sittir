@@ -2419,6 +2419,7 @@ function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string
 	const view = listViewPlanOf(node, nodeMap, kindEntries);
 	const check = spec === undefined ? undefined : delimitedCheck(node, storage.slots, spec, 'node', (slot) => `node.${slot.propertyName}!()`);
 	const name = draftNameOf(node, table, nodeMap, kindEntries);
+	const lone = storage instanceof AssembledList && storage.singleElementNeedsTrailing && settings.some(([option]) => option === 'delimiter');
 	return [
 		...(many.length === 0 ? [] : [`many: ${asciiJson([...new Set(many)])}`]),
 		...(units.length === 0 ? [] : [`units: ${asciiJson([...new Set(units)])}`]),
@@ -2428,7 +2429,7 @@ function draftKindFacts(node: AssembledNode, table: DraftKindTable, spec: string
 		...(branch === undefined ? [] : [`branch: { slots: ${asciiJson([...branch.keys, ...branch.options])}, required: ${asciiJson(branch.required)} }`]),
 		...(settings.length === 0 ? [] : [`settings: ${asciiJson(settings)}`]),
 		...(properties.length === 0 ? [] : [`properties: { ${properties.join(', ')} }`]),
-		...(view === undefined ? [] : [`list: { items: ${asciiJson(view.owner?.accessor ?? view.elements)}${view.wrapper === undefined || view.owner !== undefined ? '' : `, wrapper: ${view.wrapper}`} }`]),
+		...(view === undefined ? [] : [`list: { items: ${asciiJson(view.owner?.accessor ?? view.elements)}${view.wrapper === undefined || view.owner !== undefined ? '' : `, wrapper: ${view.wrapper}`}${lone ? ', singleElementNeedsTrailing: true' : ''} }`]),
 		...(name === undefined ? [] : [name]),
 		...(check === undefined ? [] : [`check: (node, handle) => ${check}`])
 	];

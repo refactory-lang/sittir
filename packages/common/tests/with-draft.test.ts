@@ -426,6 +426,38 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		expect(reversed.replace(/\s+/g, ' ')).toBe('enum E { B, A, }');
 	});
 
+	it('reads and sets the trailing choice of a list, on the list and through the node that holds it', () => {
+		const source = 'fn foo(a: A, b: B,) {}';
+		const seen: unknown[] = [];
+		const none = (list: any): void => {
+			seen.push(list.delimiter);
+			list.delimiter = Delimiter.None;
+			seen.push(list.delimiter);
+		};
+		expect(text(edit(read(source), (draft) => none(draft.parameters)))).toBe('fn foo(a: A, b: B) {}');
+		expect(text(edit(read(source, (fn) => fn.parameters()), none))).toBe('a: A, b: B');
+		expect(seen).toEqual([Delimiter.Trailing, Delimiter.None, Delimiter.Trailing, Delimiter.None]);
+		edit(read('fn foo(a: A) {}'), (draft) => void seen.push(draft.parameters.delimiter));
+		expect(seen.at(-1)).toBe(Delimiter.None);
+	});
+
+	it('keeps no choice against a trailing separator on a list left with one item that always spells it, and refuses one set there', () => {
+		const pairs = {
+			built: () => (py as any).build.bareTuplePattern({ delimiter: Delimiter.None }, 'a', 'b'),
+			read: () => readIn(py, 'a, b = c\n', (statement) => statement.statements()[0].content().name())
+		};
+		for (const [origin, pair] of Object.entries(pairs)) {
+			const one = edit(pair(), (draft) => void draft.pop());
+			expect(String(py.render(one)), origin).toBe('a,');
+			expect(one.delimiter, origin).toBeUndefined();
+			const none = (draft: any): void => {
+				draft.pop();
+				draft.delimiter = Delimiter.None;
+			};
+			expect(() => edit(pair(), none), origin).toThrow('one element always spells its trailing separator, so its delimiter is never None');
+		}
+	});
+
 	it('takes the only item of a list that requires one out and back in', () => {
 		const bounded = read('impl<T> X where T: A {}', (impl) => impl.whereClause()[0]);
 		expect(text(edit(bounded, (draft) => void draft.bounds.push(draft.bounds.pop())))).toBe('T: A');

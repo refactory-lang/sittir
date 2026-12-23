@@ -8,7 +8,10 @@
 // does so throughout. A list taken apart and put back one item at a time is
 // the list it was, a comment set on a slot's child is the one the child's own
 // `$trivia` sets, and no edit changes the node it is of. The direct comment
-// comes last: it goes on the child the node and its copy share.
+// comes last: it goes on the child the node and its copy share. A list's
+// trailing choice is compared where it has two items or more: where one item
+// always spells its separator, the direct setter of a node read into object
+// storage takes a choice against it that every builder refuses.
 //
 // `BROKEN_SETTERS` names the slots whose direct setter makes a node of no form
 // of its kind: it clears a filled arm for an empty list of another, leaves a
@@ -102,9 +105,9 @@ class Edits {
 
 	#compare(view: View, name: string, set: Call, at: string): void {
 		const accessor = view[name];
-		if (typeof accessor !== 'function' || accessor.length !== 0) return;
+		if (typeof accessor === 'function' ? accessor.length !== 0 : name !== 'delimiter' || items(view)!.length < 2) return;
 		const slot = `${this.#kindName(view.$type) ?? view.$type}.${name}`;
-		const own = (accessor as () => unknown).call(view);
+		const own = typeof accessor === 'function' ? (accessor as () => unknown).call(view) : accessor;
 		const list = items(own);
 		if (list === undefined ? isNode(own) : list.some((item) => isNode(item))) this.#holdNodes.add(slot);
 		const seen = this.#seen.get(slot) ?? 0;

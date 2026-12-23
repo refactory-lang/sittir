@@ -13252,7 +13252,7 @@ How a draft turns a string assigned to `name` into a word: through the one word 
 
 ### `packages/codegen/src/emitters/factories.ts::draftKindFacts`
 
-What a draft needs to edit a node of a kind, beside its `build`: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the names above, the list view, and the check a delimited kind runs on its finished node. A fact is written only where the kind has it.
+What a draft needs to edit a node of a kind, beside its `build`: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the names above, the list view and whether its one item always spells a trailing separator, and the check a delimited kind runs on its finished node. A fact is written only where the kind has it.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
 

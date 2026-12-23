@@ -3,6 +3,7 @@ import { BLANK_KIND_ID } from './blank-arm.ts';
 import type { Arena } from './built-arena.ts';
 import { arenaRefOf } from './built-ref.ts';
 import { openDraft, type OpenDraft } from './create-engine.ts';
+import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftKind, DraftProperty, DraftStep, DraftSteps } from './draft-kinds.ts';
 import { draftArray, DraftList, UNREAD } from './draft-list.ts';
@@ -568,7 +569,8 @@ export class DraftEdit {
 		if (setting !== undefined) {
 			if (base.form === 'slots') return base.slots[setting];
 			const { node } = storedOf(base);
-			return (node as unknown as Readonly<Record<string, (() => unknown) | undefined>>)[slot]?.call(node);
+			const member = (node as unknown as Readonly<Record<string, unknown>>)[slot];
+			return typeof member === 'function' ? (member as () => unknown).call(node) : member;
 		}
 		const row = this.#row(kind, slot);
 		const value = base.form === 'slots' ? base.slots[row[3]] : storedOf(base).slot(row);
@@ -779,6 +781,7 @@ export class DraftEdit {
 				}
 				changes.set(slot, made === EMPTIED ? undefined : made);
 			}
+			if (changes.size > 0) this.#settleTrailing(item, changes);
 			const made = this.#written(item, changes);
 			this.#placeLeafSides(item, made);
 			this.#placeUnitSides(item, made, [...given, ...changes.keys()]);
@@ -786,6 +789,13 @@ export class DraftEdit {
 		} finally {
 			this.#making.delete(edited);
 		}
+	}
+
+	#settleTrailing(item: DraftItem, changes: Map<string, unknown>): void {
+		const { list } = this.#kindOf(item.kind) ?? {};
+		if (list?.singleElementNeedsTrailing !== true || this.#cell(item, 'delimiter') !== Delimiter.None || (this.#cell(item, list.items) as DraftList).length !== 1) return;
+		if (item.written.has('delimiter')) throw new TypeError(`${this.#kindName(item.kind)}: one element always spells its trailing separator, so its delimiter is never None`);
+		changes.set('delimiter', undefined);
 	}
 
 	#readParts(item: DraftItem): readonly string[] {

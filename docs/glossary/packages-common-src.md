@@ -2887,7 +2887,7 @@ Where a public name lives when it is not the stored slot of that name. `via`: th
 
 ### `packages/common/src/draft-kinds.ts::DraftKind`
 
-What a draft needs to edit a node of one kind. `build` builds it from stored slots. `many`, `units`, `texts` and `counts` name the slots that repeat, that hold a node and may store it as its kind id, that hold text, and that hold a count of at least one; the last two are passed to `build` with every edit, since a builder refuses them absent. `crosses` lists the slots of other arms a filled slot clears, `branch` the slots of an optional branch with those that must be there for it to be, `settings` a list's options with their storage keys. `list` says the kind is read as an array of the items in one slot, whose bare wrappers are not shown. `name` makes a word from a string. `check` is the check of a finished node a staged one cannot run.
+What a draft needs to edit a node of one kind. `build` builds it from stored slots. `many`, `units`, `texts` and `counts` name the slots that repeat, that hold a node and may store it as its kind id, that hold text, and that hold a count of at least one; the last two are passed to `build` with every edit, since a builder refuses them absent. `crosses` lists the slots of other arms a filled slot clears, `branch` the slots of an optional branch with those that must be there for it to be, `settings` a list's options with their storage keys. `list` says the kind is read as an array of the items in one slot, whose bare wrappers are not shown, and whether one item always spells its trailing separator. `name` makes a word from a string. `check` is the check of a finished node a staged one cannot run.
 
 ### `packages/common/src/draft-kinds.ts::DraftKinds`
 
@@ -2925,7 +2925,7 @@ A kind id in a slot that can hold a node is shown as an object with `$type` and 
 
 A part given to the callback's own `build` is placed as that part. Its comments, its layout and every edit come along, those made after the call too, and it can stand in several places. While one of those builders runs, the view answers as a node (`isGiven`), so the builder checks, coerces and wraps it as it does an ordinary one, and the construction is made from the item. A part given with an option set stays that part as well: its item points at the part under the option, reads through it, and is put together with it only when the result is made. Anything else that asks a view for its engine is refused (`refuse`).
 
-A list of a draft is an array and may be a node as well. Builders and assignments take it whole where that kind of list goes, with its comments and list options, and as its items everywhere else. A list that must hold an item and holds none is no node, so it counts as an empty array.
+A list of a draft is an array and may be a node as well. Builders and assignments take it whole where that kind of list goes, with its comments and list options, and as its items everywhere else. A list that must hold an item and holds none is no node, so it counts as an empty array. A list keeps its trailing choice when its items change. Where one item always spells its trailing separator, a list left with one drops a choice against it, which its text could not show, and refuses that choice when the callback made it, as a builder does.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::constructor`
 

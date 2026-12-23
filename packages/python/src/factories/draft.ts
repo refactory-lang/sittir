@@ -2774,7 +2774,7 @@ export const draftKinds: DraftKinds = {
 		many: ['elements'],
 		units: ['elements'],
 		settings: [['delimiter', '_delimiter']],
-		list: { items: 'elements' }
+		list: { items: 'elements', singleElementNeedsTrailing: true }
 	},
 	[TSKindId.DottedName]: {
 		build: (slots) => R.buildDottedName({ qualifier: slots._qualifier, name: slots._name } as never),
@@ -3189,7 +3189,7 @@ export const draftKinds: DraftKinds = {
 			),
 		many: ['items'],
 		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
+		list: { items: 'items', singleElementNeedsTrailing: true }
 	},
 	[TSKindId.TupleElements]: {
 		build: (slots, options) =>
@@ -3197,7 +3197,7 @@ export const draftKinds: DraftKinds = {
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
+		list: { items: 'items', singleElementNeedsTrailing: true }
 	},
 	[TSKindId.CaseTuplePattern]: {
 		build: (slots) => R.buildCaseTuplePattern(slots._elements as never),
@@ -3549,7 +3549,7 @@ export const draftKinds: DraftKinds = {
 			),
 		many: ['elements'],
 		settings: [['delimiter', '_delimiter']],
-		list: { items: 'elements' }
+		list: { items: 'elements', singleElementNeedsTrailing: true }
 	},
 	[TSKindId.RestPattern]: { build: (slots) => R.buildRestPattern(slots._pattern as never), units: ['pattern'] },
 	[TSKindId.MapRestPattern]: { build: (slots) => R.buildMapRestPattern(slots._pattern as never), units: ['pattern'] },

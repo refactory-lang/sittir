@@ -4331,7 +4331,7 @@ export const draftKinds: DraftKinds = {
 		many: ['items'],
 		units: ['items'],
 		settings: [['delimiter', '_delimiter']],
-		list: { items: 'items' }
+		list: { items: 'items', singleElementNeedsTrailing: true }
 	},
 	[TSKindId.IntegerLiteralDecimal]: {
 		build: (slots) => R.buildIntegerLiteralDecimal({ content: slots._content, suffix: slots._suffix } as never),

@@ -20,7 +20,7 @@ export interface DraftKind {
 	readonly branch?: { readonly slots: readonly string[]; readonly required: readonly string[] };
 	readonly properties?: Readonly<Record<string, DraftProperty>>;
 	readonly settings?: readonly (readonly [option: string, storageKey: string])[];
-	readonly list?: { readonly items: string; readonly wrapper?: ListViewWrapper };
+	readonly list?: { readonly items: string; readonly wrapper?: ListViewWrapper; readonly singleElementNeedsTrailing?: true };
 	readonly name?: (text: string) => unknown;
 	readonly check?: (node: Readonly<Record<string, () => unknown>>, handle: EngineHandle) => void;
 }
