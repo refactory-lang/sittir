@@ -1497,7 +1497,7 @@ function emitResolveOneHelper(lines: string[], resolvesScalars: boolean): void {
 	lines.push('    if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;');
 	lines.push('    if (typeof v === "string" && candidates.length > 0) {');
 	lines.push(
-		'      throw new Error(`_resolveOne: a bare string picks no arm among [${branchKinds.join(", ")}]; declare the arm (defaultArm()) or name it explicitly`);'
+		'      throw new Error(`_resolveOne: a bare string picks no arm among [${branchKinds.join(", ")}]; declare the arm (arm.default) or name it explicitly`);'
 	);
 	lines.push('    }');
 	lines.push('  }');

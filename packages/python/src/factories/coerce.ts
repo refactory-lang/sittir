@@ -820,7 +820,7 @@ function _resolveOne<T>(
 		if (target !== undefined && _isFromKind(target)) return _resolveByKind(target, v) as Admit<T>;
 		if (typeof v === 'string' && candidates.length > 0) {
 			throw new Error(
-				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (defaultArm()) or name it explicitly`
+				`_resolveOne: a bare string picks no arm among [${branchKinds.join(', ')}]; declare the arm (arm.default) or name it explicitly`
 			);
 		}
 	}
@@ -5024,7 +5024,7 @@ export function resolveCall_function(value: T.Call.LooseConfig['function']): Adm
 }
 
 export function resolveCall_arguments(value: T.Call.LooseConfig['arguments']): Admit<T.Call['_arguments']> {
-	return _resolveOne<T.GeneratorExpression | T.ArgumentList>(value, _K0, _K30);
+	return _resolveOne<T.GeneratorExpression | T.ArgumentList>(value, _K0, _K30, 'argument_list');
 }
 
 export function coerceToCall<const I extends T.Call.Loose>(

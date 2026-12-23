@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
+import type * as T from '../src/types.ts';
 
 const STORAGES = ['object', 'arena'] as const;
 const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeStorage, engine: await sharedEngine(() => createEngine(python, { nodeStorage })) })));
@@ -26,5 +27,22 @@ describe.each(engines)('an array where a suite goes ($nodeStorage storage)', ({ 
 
 	it('is refused as text, as it was', () => {
 		expect(() => build.whileStatement({ condition: 'x', body: 'break' as never })).toThrow('picks no arm');
+	});
+});
+
+describe.each(engines)("an array where a call's arguments go ($nodeStorage storage)", ({ engine }) => {
+	const { build, kinds } = engine;
+
+	it('is the argument list of its items', () => {
+		for (const given of [[], ['a'], ['a', 'b']]) {
+			const call = build.call({ function: 'f', arguments: given });
+			expect(call.arguments().$type).toBe(kinds.ArgumentList);
+			expect(String(call)).toBe(`f(${given.join(', ')})`);
+		}
+	});
+
+	it('leaves a generator expression what it is', () => {
+		const call = engine.parse('f(a for a in b)\n').$query().$descendants.find((node) => typeof node === 'object' && python.is.call(node)) as T.Call.Parsed;
+		expect(String(build.call({ function: 'g', arguments: call.arguments() }))).toBe('g(a for a in b)');
 	});
 });
