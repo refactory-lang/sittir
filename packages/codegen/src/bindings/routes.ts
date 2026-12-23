@@ -29,7 +29,8 @@ const stepOf = (owner: string, slot: string, anchor: Anchor | null): SlotStep =>
 export type ChildTest =
 	| { readonly subject: CaptureSite; readonly kinds: readonly string[] }
 	| { readonly subject: CaptureSite; readonly excludes: readonly string[] }
-	| { readonly subject: CaptureSite; readonly text: string };
+	| { readonly subject: CaptureSite; readonly text: string }
+	| { readonly subject: CaptureSite; readonly exactly: number; readonly held: readonly string[] };
 
 export interface ReadEntry {
 	readonly kind: string;
@@ -607,7 +608,7 @@ function siblingTestsAt(model: SlotModel, kind: string, holder: string, fact: { 
 		if (!slot.multiple) never(`${shared.length} of its children sit in ${holder}'s slot ${slot.name}, which holds one node`);
 		if (shared.length === 2 && shared[0]!.selector.anchor === 'first' && shared[1]!.selector.after?.anchor === 'first') {
 			const { anchor } = shared[1]!.selector;
-			if (anchor === 'last' || anchor === 'only') never(`an item of ${holder}'s slot ${slot.name} follows a tested first item and must also be last, and no read test counts exactly two items`);
+			if (anchor === 'last' || anchor === 'only') tests.push({ subject: site(slot, null), exactly: shared.length, held: concreteKinds(model, slot.kinds) });
 			continue;
 		}
 		const held = concreteKinds(model, slot.kinds);
@@ -649,6 +650,14 @@ function childTestsOf(model: SlotModel, kind: string, fact: ChildFact, facts: re
 }
 
 const claimChildTests = (model: SlotModel, kind: string, claim: ClaimFact): ChildTest[] => claim.children.flatMap((child) => childTestsOf(model, kind, child, claim.children));
+
+function admittedChildTests(input: GrammarInput, kind: string, claim: ClaimFact): ChildTest[] {
+	return claimChildTests(input.model, kind, claim).flatMap((test): ChildTest[] => {
+		if (!('exactly' in test)) return [test];
+		const markers = test.held.filter((held) => input.bindings.unclaimed.some((unclaimed) => unclaimed.kind === held));
+		return markers.length === 0 ? [test] : [test, { subject: test.subject, excludes: markers }];
+	});
+}
 
 const atOrUnder = (path: string, other: string): boolean => path === other || path.startsWith(`${other}.`);
 
@@ -699,7 +708,7 @@ function guardedByBase(input: GrammarInput, kind: string, entries: readonly Read
 		if (added.length === 0) return entry;
 		const claim = { ...entry.claim, predicates: [...entry.claim.predicates, ...added] };
 		const held = new Set(entry.children.map((child) => JSON.stringify(child)));
-		return { ...entry, guards: { predicates: added, children: claimChildTests(input.model, kind, claim).filter((child) => !held.has(JSON.stringify(child))) } };
+		return { ...entry, guards: { predicates: added, children: admittedChildTests(input, kind, claim).filter((child) => !held.has(JSON.stringify(child))) } };
 	});
 }
 
@@ -904,6 +913,7 @@ export function guaranteedBy(
 	for (const child of entry.children)
 		if (child.subject.up === 0)
 			reach(child.subject.down, entry.kind, [], 0, (key, selector, final) => {
+				if ('exactly' in child) return;
 				if (!('excludes' in child)) {
 					const kinds = one.get(key) ?? one.set(key, new Set<string>()).get(key)!;
 					for (const kind of final && 'kinds' in child ? child.kinds : selector.kind === null ? [] : [selector.kind]) kinds.add(kind);
@@ -1901,7 +1911,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						pins: pinsOf(input.model, kind, claim, slotNamesOf(kind)),
 						absent: absentSlotsOf(input.model, kind, claim),
 						present: [],
-						children: [...claimChildTests(input.model, kind, claim), ...elementExclusionsOf(input, kind, claim)],
+						children: [...admittedChildTests(input, kind, claim), ...elementExclusionsOf(input, kind, claim)],
 						template: claim.template,
 						slots: [],
 						...(separatedBy(input.model, kind, claim) ? { separated: true as const } : {}),

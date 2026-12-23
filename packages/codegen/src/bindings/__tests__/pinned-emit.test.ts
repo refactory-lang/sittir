@@ -1748,3 +1748,118 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 		for (const given of ['len', { $path: 'identifier', $value: 'len' }]) expect(declaration.method({ $path: 'declaration.method', name: given })).toHaveProperty('method');
 	}, 60_000);
 });
+
+describe('the generated build of a route to the items after a first one', () => {
+	const steps: readonly PortableSlotStep[] = [{ key: 'parameters', builder: 'parameters' }, { key: 'elements', builder: 'parametersElements', optional: true }, { key: 'items' }];
+	const rest: readonly PortableSlotStep[] = [steps[0]!, steps[1]!, { key: 'items', anchor: 'rest' }];
+	const item: PortableSeat = { at: [3, 'items'], kinds: [2], leaf: 'identifier', texts: [2] };
+	const exact = { paths: ['identifier'], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] };
+	const input = (parameters: PortableSlotRoute): EmitInputs['src/portable/build.ts'] => ({
+		grammar: 'g',
+		map: 'GMap',
+		node: 'GNode',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { method: 'config', parameters: 'forwarded', parametersElements: 'elements', identifier: 'text' },
+			paths: {
+				'declaration.method': { root: true, arms: [{ kind: 1, builder: 'method', when: [], slots: [parameters], presets: [{ steps, text: 'self', builder: 'identifier' }], flags: {} }] },
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+			}
+		},
+		slots: { 'declaration.method': { parameters: exact } },
+		viewed: ['declaration.method', 'identifier'],
+		textPaths: ['identifier'],
+		textInputs: [],
+		textValues: ['identifier'],
+		textKinds: [],
+		flags: {},
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	});
+	const method = async (parameters: PortableSlotRoute): Promise<(given: unknown) => unknown> => {
+		const { text, diagnostics } = await emitBuild(input(parameters));
+		expect(diagnostics).toEqual([]);
+		const { declaration } = (await imported(text)) as { readonly declaration: { readonly method: (input: object) => unknown } };
+		return (given) => declaration.method({ $path: 'declaration.method', parameters: given });
+	};
+	const built = (...names: readonly string[]) => {
+		const items = names.map((name) => ({ identifier: name }));
+		return { method: { parameters: { parameters: { parametersElements: items.length === 1 ? items[0] : items } } } };
+	};
+
+	it('puts the preset first item before every item given, and alone when none are', async () => {
+		const build = await method({ name: 'parameters', steps: rest, multiple: true, list: true, seats: [item] });
+		expect(build(['x', 'y'])).toEqual(built('self', 'x', 'y'));
+		expect(build([])).toEqual(built('self'));
+	}, 60_000);
+
+	it('refuses no items where the slot requires one, though the preset first item fills the list', async () => {
+		const build = await method({ name: 'parameters', steps: rest, multiple: true, list: true, nonEmpty: true, seats: [item] });
+		expect(build(['x'])).toEqual(built('self', 'x'));
+		expect(() => build([])).toThrow(/parameters/);
+	}, 60_000);
+
+	it('takes exactly one item where the route holds one', async () => {
+		const build = await method({ name: 'parameters', steps: rest, multiple: false, seats: [item] });
+		expect(build('x')).toEqual(built('self', 'x'));
+		expect(() => build(undefined)).toThrow(/parameters/);
+		expect(() => build(['x', 'y'])).toThrow(/parameters/);
+	}, 60_000);
+});
+
+describe('the generated build of a slot spelled from holes', () => {
+	const item: PortableSeat = { at: [3, 'items'], kinds: [2], leaf: 'identifier', texts: [2], within: [{ builder: 'generics', key: 'items' }], many: true };
+	const name: PortableSlotRoute = { name: 'name', steps: [{ key: 'name' }], multiple: false, seats: [{ at: [1, 'name'], kinds: [2], leaf: 'identifier' }] };
+	const generics: PortableSlotRoute = { name: 'generics', steps: [{ key: 'generics', optional: true }], multiple: false, list: true, seats: [item] };
+	const hidden = { slot: 'name', pattern: '__${string}', holes: ['name'], match: '^__(?<name>.+)$' };
+	const dunder = { slot: 'name', pattern: '__${string}__', holes: ['stem'], match: '^__(?<stem>.*)__$' };
+	const arm = (more: Partial<PortableBuildArm>): PortableBuildArm => ({ kind: 1, builder: 'method', when: [], slots: [name, generics], presets: [], flags: {}, ...more });
+	const exact = { paths: ['identifier'], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] };
+	const input: EmitInputs['src/portable/build.ts'] = {
+		grammar: 'g',
+		map: 'GMap',
+		node: 'GNode',
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
+		table: {
+			builders: { method: 'config', generics: 'elements', identifier: 'text' },
+			paths: {
+				'declaration.method': { root: true, arms: [arm({ flags: { hidden: { presets: [], template: hidden } } })] },
+				'declaration.special': { root: true, arms: [arm({ template: dunder })] },
+				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], flags: {} }] }
+			}
+		},
+		slots: { 'declaration.method': { name: exact, generics: exact }, 'declaration.special': { name: exact, generics: exact } },
+		viewed: ['declaration.method', 'declaration.special', 'identifier'],
+		textPaths: ['identifier'],
+		textInputs: [],
+		textValues: ['identifier'],
+		textKinds: [],
+		flags: { 'declaration.method': ['hidden'] },
+		facts: {},
+		holes: [],
+		decided: {},
+		narrowings: {}
+	};
+	const paths = async (): Promise<Record<'method' | 'special', (given: object) => unknown>> => {
+		const { text, diagnostics } = await emitBuild(input);
+		expect(diagnostics).toEqual([]);
+		const { declaration } = (await imported(text)) as { readonly declaration: Record<'method' | 'special', (input: object) => unknown> };
+		return { method: (given) => declaration.method({ $path: 'declaration.method', ...given }), special: (given) => declaration.special({ $path: 'declaration.special', ...given }) };
+	};
+
+	it("spells the slot a flag's template names, and refuses a text that already reads as the flag", async () => {
+		const { method } = await paths();
+		expect(method({ name: 'a', $flags: ['hidden'], generics: ['T'] })).toEqual({ method: { name: { identifier: '__a' }, generics: { generics: { identifier: 'T' } } } });
+		expect(method({ name: 'a' })).toEqual({ method: { name: { identifier: 'a' }, generics: undefined } });
+		expect(() => method({ name: '__a' })).toThrow(/reads as hidden/);
+	}, 60_000);
+
+	it('takes a spelled slot stated whole, beside its holes, and refuses a text the template does not spell', async () => {
+		const { special } = await paths();
+		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
+		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
+		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+});
