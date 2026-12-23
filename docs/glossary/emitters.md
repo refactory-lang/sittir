@@ -11014,6 +11014,8 @@ of every ref the emitters wrote into it).
 
 Orders the overlay's chunks so each const is declared before any chunk that reads it. Each chunk is keyed by the node kind it provides, and a chunk waits until every kind in its `uses` that another chunk provides has been placed. Among ready chunks the original order wins, so chunks with no such dependency keep the order the overlay built them in. A sub-factory set that routes an arm through a flattened parent's const is placed after that const, and a flattened parent after the nested parents it names.
 
+When no pending chunk is ready, the ones left read each other in a cycle. No order of const declarations serves that, and a generated module in any order would throw on import, so the emitter raises `overlay-dependency-cycle` with the kinds still waiting. A cycle comes from the grammar: usually a hidden rule split into its arms inside a supertype, which makes that supertype a flattened parent of a kind that is itself wired through it. Keeping the arms behind one hidden rule removes it.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::renderArm`
 
 Renders an arm entry and its nested children as one object literal and its type, the arm's pair through `bundleExpr` under its dotted route path: `name: bundle(…)` for a leaf arm, `name: { ...bundle(…), child: … }` when it has children. A namespace arm (no pair) contributes only its children. Each rendered pair records its path's arity in `PolymorphWires.routes`, which a later arm referencing the route reads through `routeArity`.
