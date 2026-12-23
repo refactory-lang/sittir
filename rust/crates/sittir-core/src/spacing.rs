@@ -1344,8 +1344,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             && self.flushed_template.is_none_or(|set| set.has(LayoutKinds::SPACE))
     }
 
-    /// The text just written closes a leaf: layout after it must be a kind
-    /// its trailing edge takes.
+    /// The text just written closes a leaf, an empty one too: layout after it
+    /// must be a kind its trailing edge takes.
     fn end_leaf(&mut self) {
         let trailing = self.leaf_trailing.take().unwrap_or(LayoutKinds::ALL);
         self.leaf_lexed = false;
@@ -1787,6 +1787,8 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.write_chunk(s);
         if !s.is_empty() {
             self.own_gap = false;
+        }
+        if !s.is_empty() || self.leaf_trailing.is_some() {
             self.end_leaf();
         }
         Ok(())
@@ -2818,6 +2820,21 @@ mod sink_tests {
                 w.text("b").unwrap();
             }),
             "let s = a;\nb"
+        );
+    }
+
+    #[test]
+    fn an_empty_leaf_ends_with_its_own_text() {
+        use crate::layout_kinds::LayoutKinds as K;
+        assert_eq!(
+            run(|w| {
+                w.text("//").unwrap();
+                w.leaf_edges(K::TIGHT, K::TIGHT);
+                w.text("").unwrap();
+                w.text("fn").unwrap();
+                w.text("f").unwrap();
+            }),
+            "//fn f"
         );
     }
 
