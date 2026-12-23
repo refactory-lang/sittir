@@ -647,7 +647,7 @@ The stored layout of a node's list slots (`NodeLayout.slots`), which applies to 
 
 ### `packages/common/src/node-data.ts::layoutOf`
 
-A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment a read placed is a coordinate that holds its tree, so the data is good while that tree lives.
+A node's comments and layout as data: its own sides (`sidesOf`), its units' (`unitSidesOf`) and its list slots' stored layout (`slotsOf`), each only where it has any. A parsed node whose tree is in object storage gives all three in one native call (`TreeHandle.nodeLayout`), where each reader would make its own. It is what a copy of a node must be given to print as the node does, since a copy looks nothing up on the node it came from. A snapshot takes them from here, and so does a tool that copies a node into plain data. A comment a read placed is a coordinate that holds its tree, so the data is good while that tree lives.
 
 ### `packages/common/src/node-data.ts::setSlotLayouts`
 
@@ -729,9 +729,7 @@ In arena storage the whole call is one `Arena.scope`, so an edit that is refused
 
 ### `packages/common/src/utils.ts::carryStoredSides`
 
-Object storage's half of `rebuilt`: writes on the edited node, as its own data, every side the node it came from has (`presentSides`), its units' sides at the items they moved to (`realignedUnits`), its list slots' layout (`slotsOf`), the comments of each leaf it kept (`carryLeafSides`) and what each new list or wrapper takes from the one it replaced (`carryRebuiltSlot`).
-
-A parsed node keeps these facts in its tree, and each is one native call, so it reads the node's slots once and asks only for what they can have. Units and flags have sides only where a slot holds one, a list slot has a layout only where it holds items, and a node with a child that has width has an inner side only in a tree with parse errors (`TreeHandle.errors`).
+Object storage's half of `rebuilt`: writes on the edited node, as its own data, every side the node it came from has, its units' sides at the items they moved to (`realignedUnits`) and its list slots' layout, all from one read of that node (`storedLayoutOf`). The comments of each leaf it kept follow (`carryLeafSides`), and what each new list or wrapper takes from the one it replaced (`carryRebuiltSlot`).
 
 ### `packages/common/src/utils.ts::triviaSide`
 
@@ -1039,7 +1037,7 @@ The entries of one side of a node, the one source of a node's sides for the `$tr
 
 ### `packages/common/src/node-data.ts::sidesOf`
 
-Every non-empty side of a node (`sideOf`), as a `NodeTrivia`; `undefined` when it has none. With `sides`, only those are asked for. A detached crossing carries these as data, and the tools read a node's sides through it.
+Every non-empty side of a node (`sideOf`), as a `NodeTrivia`; `undefined` when it has none. A detached crossing carries these as data, and the tools read a node's sides through it.
 
 ### `packages/common/src/node-data.ts::tableAt`
 
@@ -1083,15 +1081,11 @@ Whether a value has a text member in either form, a node's `$text()` method or n
 
 ### `packages/common/src/node-data.ts::writtenSides`
 
-The sides a node holds itself: a placed arena leaf's from its site's rows, refused as `sideEntries` refuses them; a built record's from its arena's table, and any other node's from its data. A side the node says nothing about is left out, and a parsed object-storage node, whose sides its tree keeps, answers only what its data holds. `presentSides` answers for those too.
+The sides a node holds itself: a placed arena leaf's from its site's rows, refused as `sideEntries` refuses them; a built record's from its arena's table, and any other node's from its data. A side the node says nothing about is left out, and a parsed object-storage node, whose sides its tree keeps, answers only what its data holds. `sidesOf` answers for those too.
 
-### `packages/common/src/node-data.ts::presentSides`
+### `packages/common/src/node-data.ts::storedLayoutOf`
 
-The sides a node made from this one is given: a parsed node's or a built record's non-empty ones (`sidesOf`), of `sides` when given, and any other node's as the object it holds, an empty side among them.
-
-### `packages/common/src/node-data.ts::hasWidth`
-
-Whether a node covers any byte of its source, judged by its coordinate; a node with none counts as covering some. A parsed node with such a child has no inner side but for an `ERROR`.
+What a node made from this one in object storage is given: a parsed node's or a built record's comments and layout (`layoutOf`), and any other node's as the object it holds, a side it states to be empty among them.
 
 ### `packages/common/src/node-data.ts::sideEntries`
 
@@ -1423,6 +1417,10 @@ The words of the `TextRef` chunk an address lies in, a read's or a builder's, an
 
 A read's identity as JavaScript carries it: `[at, allocation]`, the address of the read's directory (its own side record) and the allocation identity `ArenaChunks::number` minted for the chunk that holds it (`ParsedRecords.allocation`). `Arena::parse` makes one per parse, its root's `RouteRoot` holds it, and a view reaches it through its route (`Arena::readOfView`). A native node-key entry given one refuses it once its allocation identity is no longer current or its directory was released, and refuses a name it did not write. A name never derives it.
 
+### `packages/common/src/read.ts::NodeLayoutWire`
+
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides and its list slots' stored layouts, each part and each side present only when it holds something. It holds what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for the three costs less than three. An arena tree has no such call: its sides are words JavaScript reads itself.
+
 ### `packages/common/src/engine.ts::nativeArenaRecords`
 
 What the built arena of a language engine that reads trees as records is made with (`ArenaRecords`), kept beside the engine rather than on its public interface, which a types-only package declares. `createEngine` reads it when it gives the engine its record builders (`useRecordConstruction`).
@@ -1506,6 +1504,10 @@ An arena's descendant walk. Its batch also answers the route from the walk's sta
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPlanHolds`
 
 Whether each node addressed satisfies a `where` plan, all of them nodes of the one read given. A plan answers booleans, so nothing it finds inside a node carries a route.
+
+### `packages/common/src/engine.ts::NativeEngineLike::nodeLayout`
+
+Bound as `TreeHandle.nodeLayout` of a tree in object storage, which gives each entry it answers the tree it is read through (`readOwnEntries`, `readOwnUnits`). Native only puts together what `triviaSide`, `unitSides` and `slotLayouts` answer, through one set of lookups, so the four can't differ.
 
 ### `packages/common/src/built-arena.ts::Arena::node`
 

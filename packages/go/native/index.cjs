@@ -750,6 +750,7 @@ module.exports.NODE_ID_ITEM_BITS = nativeBinding.NODE_ID_ITEM_BITS
 module.exports.NODE_ID_WORD_BITS = nativeBinding.NODE_ID_WORD_BITS
 module.exports.NODE_KIND_MASK = nativeBinding.NODE_KIND_MASK
 module.exports.NODE_RECORD = nativeBinding.NODE_RECORD
+module.exports.nodeLayout = nativeBinding.nodeLayout
 module.exports.parseRecords = nativeBinding.parseRecords
 module.exports.planHolds = nativeBinding.planHolds
 module.exports.read = nativeBinding.read

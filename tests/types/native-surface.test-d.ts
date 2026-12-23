@@ -27,7 +27,7 @@ type Wire<R> = R extends readonly unknown[]
 			? Uint32Array
 			: R extends ArrayBufferView
 				? R
-				: object extends R
+				: Equal<R, object> extends true
 					? R
 					: R extends object
 						? { -readonly [K in keyof R]: K extends 'side' ? (Equal<R[K], TriviaSideName> extends true ? string : Wire<R[K]>) : Wire<R[K]> }
@@ -135,6 +135,8 @@ expectTypeOf<ReturnsExactly<() => RustKindId | null, () => RustKindId | null, Ru
 expectTypeOf<Drift<CounterAsKindId, RustKindId>['returns']>().toEqualTypeOf<'treeMemory'>();
 expectTypeOf<Drift<MixedKindIds<'slotSeparator'>, RustKindId>['returns']>().toEqualTypeOf<'slotSeparator'>();
 expectTypeOf<ReturnsExactly<() => [number, object][], () => readonly (readonly [number, object])[]>>().toEqualTypeOf<true>();
+expectTypeOf<ReturnsExactly<() => { trivia?: { leading?: WireNode[] } }, () => { readonly trivia?: { readonly leading?: readonly WireNode<ReadOutput>[] } }>>().toEqualTypeOf<true>();
+expectTypeOf<ReturnsExactly<() => { trivia?: { leading?: number[] } }, () => { readonly trivia?: { readonly leading?: readonly WireNode<ReadOutput>[] } }>>().toEqualTypeOf<false>();
 expectTypeOf<ReturnsExactly<() => [number, object][], () => readonly (readonly [object, number])[]>>().toEqualTypeOf<false>();
 expectTypeOf<ReturnsExactly<() => [...number[], object], () => WireNode[]>>().toEqualTypeOf<false>();
 

@@ -435,6 +435,9 @@ export function slotsOf(node: object): readonly unknown[] | undefined {
 }
 
 export function layoutOf(node: object): Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'> {
+	const index = indexOf(node);
+	const read = index === undefined ? undefined : treeOf(node)?.nodeLayout?.(index);
+	if (read !== undefined) return read as Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'>;
 	const [slots, trivia, units] = [slotsOf(node), sidesOf(node), unitSidesOf(node)];
 	return {
 		...(slots !== undefined && slots.length > 0 && { slots }),
@@ -615,13 +618,8 @@ export function sideEntries(node: object, side: TriviaSideName, built?: ArenaRef
 	return stored === undefined ? NO_SIDE : { entries: stored, tree: undefined };
 }
 
-export function presentSides(node: object, sides: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
-	return tableAt(node) === undefined && sitedLeaf(node) === undefined ? triviaOf(node) : sidesOf(node, sides);
-}
-
-export function hasWidth(node: object): boolean {
-	const span = coordinateOf(node)?.$span;
-	return span === undefined || span.end > span.start;
+export function storedLayoutOf(node: object): Pick<NodeDataLayout, 'trivia' | 'units' | 'slots'> {
+	return indexOf(node) === undefined ? ((node as { readonly $_layout?: NodeDataLayout }).$_layout ?? {}) : layoutOf(node);
 }
 
 export function sitedLeaf(node: object): (LeafHandle & { readonly $site: NonNullable<LeafHandle['$site']> }) | undefined {
@@ -636,20 +634,20 @@ function siteSide(leaf: LeafHandle & { readonly $site: NonNullable<LeafHandle['$
 	return arena.leafSide(holder!, word!, item!, side, leaf.$link ?? null);
 }
 
-function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined, asked: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
+function sidesWhere(read: (side: TriviaSideName) => readonly unknown[] | undefined): NodeTrivia | undefined {
 	const sides: { -readonly [S in TriviaSideName]?: readonly TriviaEntry[] } = {};
-	for (const side of asked) {
+	for (const side of TRIVIA_SIDES) {
 		const entries = read(side);
 		if (entries !== undefined) sides[side] = entries as TriviaEntry[];
 	}
 	return Object.keys(sides).length === 0 ? undefined : sides;
 }
 
-export function sidesOf(node: object, sides: readonly TriviaSideName[] = TRIVIA_SIDES): NodeTrivia | undefined {
+export function sidesOf(node: object): NodeTrivia | undefined {
 	return sidesWhere((side) => {
 		const entries = sideOf(node, side);
 		return entries.length > 0 ? entries : undefined;
-	}, sides);
+	});
 }
 
 export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | undefined {

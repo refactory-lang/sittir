@@ -15,13 +15,13 @@ import type {
 	UnitSidesWire,
 	WireNode
 } from '@sittir/types';
-import { decodeIndex, decodeTree, readObject, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
+import { decodeIndex, decodeTree, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, readOwnEntries, readOwnUnits, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
-import type { TriviaSides } from './trivia.ts';
+import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
 import { nodeStorageOf } from './engine-scope.ts';
@@ -180,6 +180,14 @@ export interface NativeEngineLike<TNode = unknown> {
 	 */
 	slotLayouts(treeId: number, index: number): SlotLayoutWire[];
 	/**
+	 * What {@link triviaSide}, {@link unitSides} and {@link slotLayouts} answer for the node at
+	 * descendant `index` of tree `treeId`, in one call: each part and side only when it holds
+	 * something.
+	 *
+	 * @throws as {@link triviaSide} does.
+	 */
+	nodeLayout(treeId: number, index: number): NodeLayoutWire<ReadOutput>;
+	/**
 	 * The separator the list at descendant `index` of tree `treeId` writes between its items, as a
 	 * grammar id: the one its source spells where its slot stores one, else the one the read-time
 	 * options render; `null` for a node that is no list.
@@ -337,6 +345,7 @@ const TREE_FUNCTIONS = [
 	'unitSides',
 	'writeUnitSides',
 	'slotLayouts',
+	'nodeLayout',
 	'slotSeparator',
 	'isEmpty',
 	'text',
@@ -694,6 +703,14 @@ export function createNativeEngine<
 				unitSides: (index) => readOwnUnits(tree, engine.unitSides(parsed.treeId, index), liveToken),
 				writeUnitSides: (index, _read, units) => engine.writeUnitSides(parsed.treeId, index, units),
 				slotLayouts: (index) => engine.slotLayouts(parsed.treeId, index),
+				nodeLayout: (index) => {
+					const { trivia, units, slots } = engine.nodeLayout(parsed.treeId, index);
+					return {
+						...(slots !== undefined && { slots }),
+						...(trivia !== undefined && { trivia: mapTriviaEntries(trivia, (entries) => readOwnEntries(tree, entries, liveToken)) }),
+						...(units !== undefined && { units: readOwnUnits(tree, units, liveToken) })
+					};
+				},
 				slotSeparator: (index) => engine.slotSeparator(parsed.treeId, index) ?? undefined,
 				isEmpty: (index) => engine.isEmpty(parsed.treeId, index),
 				query: queryOver(engine.descendants, engine.planHolds)

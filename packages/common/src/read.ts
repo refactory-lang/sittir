@@ -3,12 +3,20 @@ import type { CellFormat, CellSite } from './record-cell.ts';
 import type { ByteSpan, ErrorRegion, NodeCoordinate, SlotLayoutWire, UnitSidesWire, WireNode } from '@sittir/types';
 import type { TreeQuery } from './query.ts';
 import type { TreeToken } from './tree-token.ts';
+import type { TriviaSides } from './trivia.ts';
 
 /** A side of a node that holds trivia: before its first token, after its last, or, for a node with no named child, between its own tokens. */
 export type TriviaSideName = 'leading' | 'trailing' | 'inner';
 
 /** A read's identity: the address of its directory, the read's own side record, with the allocation identity of the chunk that holds it. */
 export type ReadIdentity = readonly [at: number, allocation: number];
+
+/** A parsed node's sides, its units' sides and its list slots' stored layouts, each part and side only when it holds something. */
+export interface NodeLayoutWire<Node extends object = object> {
+	readonly trivia?: TriviaSides<WireNode<Node>>;
+	readonly units?: readonly UnitSidesWire<Node>[];
+	readonly slots?: readonly SlotLayoutWire[];
+}
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */
 export interface TreeHandle {
@@ -33,6 +41,8 @@ export interface TreeHandle {
 	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[]): void;
 	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
 	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
+	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, in one call. Only a tree in object storage has it. */
+	nodeLayout?(index: number): NodeLayoutWire;
 	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
 	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;
 	/** Whether the node at descendant `index`, reached through `read`, is empty: no child of it has width. */

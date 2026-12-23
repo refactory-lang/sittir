@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, standsForReplaced, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, hasWidth, isStorageKey, isUnitItem, joinedUnits, PLAIN_KINDS, presentSides, realignedUnits, refuseReleasedCoordinate, setSlotLayouts, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, slotsOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, joinedUnits, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setSlotLayouts, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, slotsOf, sourceHandleOf, placeOf, storedLayoutOf, tableAt, textOf, toNodeData, triviaOf, writtenSides } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, admitEngines } from './engine-scope.ts';
@@ -171,37 +171,20 @@ function rebuiltNode<R>(source: object, handle: EngineHandle | undefined, build:
 
 type StoredSlots = Record<string, unknown>;
 
-const EDGE_SIDES = ['leading', 'trailing'] as const;
-
 function carryStoredSides(node: AnyUntypedNode, result: object, facts: TriviaFacts | undefined): void {
 	const [from, to] = [node as unknown as StoredSlots, result as StoredSlots];
-	let filled = false;
-	let units = false;
-	let lists = false;
 	for (const key of Object.keys(from)) {
 		if (!isStorageKey(key)) continue;
 		const held = from[key];
-		if (isUnitItem(held)) units = true;
 		if (typeof held !== 'object' || held === null) continue;
-		if (Array.isArray(held)) {
-			if (held.length > 0) units = lists = true;
-			filled ||= held.some((item) => typeof item === 'object' && item !== null && hasWidth(item));
-		} else filled ||= hasWidth(held);
 		carryLeafSides(from, to, key);
 		if (facts !== undefined) carryRebuiltSlot(held, to[key], facts);
 	}
-	const edges = filled && triviaOf(node)?.inner === undefined && !treeOf(node)?.errors?.length;
-	const trivia = presentSides(node, edges ? EDGE_SIDES : TRIVIA_SIDES);
-	if (trivia !== undefined) writeTrivia(result, trivia);
-	carryUnitSides(node, result, units);
-	const slots = lists ? slotsOf(node) : undefined;
-	if (slots !== undefined && slots.length > 0) setSlotLayouts(result, slots);
-}
-
-function carryUnitSides(node: object, result: object, holdsUnits: boolean): void {
-	const units = holdsUnits ? unitSidesOf(node) : undefined;
-	if (units !== undefined && units.length > 0) setUnitSides(result, realignedUnits(units, node, result));
+	const { trivia, units, slots } = storedLayoutOf(node);
+	if (trivia !== undefined) writeTrivia(result, trivia as NodeTrivia);
+	if (units !== undefined && units.length > 0) setUnitSides(result, realignedUnits(units as readonly UnitSidesWire[], node, result));
 	else if (heldUnitSides(result) !== undefined) setUnitSides(result, []);
+	if (slots !== undefined && slots.length > 0) setSlotLayouts(result, slots);
 }
 
 export function isEmptyNode(node: AnyUntypedNode): boolean {
@@ -434,11 +417,9 @@ function replacesSameKind(held: unknown, fresh: unknown): boolean {
 }
 
 function giveSides(held: object, fresh: object): void {
-	const trivia = presentSides(held);
-	if (trivia !== undefined) setTriviaOf(fresh, { ...trivia, ...triviaOf(fresh) });
-	const units = unitSidesOf(held);
-	if (units !== undefined && units.length > 0) setUnitSides(fresh, joinedUnits([...realignedUnits(units, hydrateStored(held) as object, fresh), ...(heldUnitSides(fresh) ?? [])]));
-	const slots = slotsOf(held);
+	const { trivia, units, slots } = storedLayoutOf(held);
+	if (trivia !== undefined) setTriviaOf(fresh, { ...(trivia as NodeTrivia), ...triviaOf(fresh) });
+	if (units !== undefined && units.length > 0) setUnitSides(fresh, joinedUnits([...realignedUnits(units as readonly UnitSidesWire[], hydrateStored(held) as object, fresh), ...(heldUnitSides(fresh) ?? [])]));
 	if (slots !== undefined && slots.length > 0 && slotsOf(fresh) === undefined) setSlotLayouts(fresh, slots);
 }
 

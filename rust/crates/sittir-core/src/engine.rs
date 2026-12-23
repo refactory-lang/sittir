@@ -612,10 +612,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// as its bare kind (`read::units_of`, `ReadCtx::inline_units`), found
     /// through the tree's navigation.
     fn unit_sides(&self, index: crate::types::NodeIndex) -> Vec<crate::layout::UnitSides<G::Trivia>> {
-        let seating = self.seating();
-        let routed = seating.routed(index);
-        let Some(routed) = routed.as_ref() else { return Vec::new() };
-        crate::read::units_of(routed, &seating.ctx().inline_units().units_only())
+        self.seating().unit_sides(index)
     }
 
     /// The `ERROR` holding the node at `index`, read as the bytes its
@@ -1994,6 +1991,21 @@ impl<G: EngineGrammar> ParsedTree<G> {
 
 
 impl<G: EngineGrammar> ParsedTree<G> {
+    /// The layout of the node at `index` that a node rebuilt from it takes
+    /// over: each side with entries (`trivia_side`), its units' sides
+    /// (`unit_sides`) and its list slots' stored layouts (`slot_layouts`),
+    /// found through one set of lookups.
+    pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
+        let seating = self.seating();
+        let side = |side| seating.lookups.borrow_mut().side_entries(index, side, false);
+        crate::layout::NodeLayout {
+            trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), side(TriviaSide::Inner)]),
+            units: seating.unit_sides(index),
+            slots: crate::read::SideLookup::slots(&seating, index),
+            ..crate::layout::NodeLayout::default()
+        }
+    }
+
     /// Replace `side` of the node at `index` with `entries`, holding the
     /// built records among them (`TriviaStore::hold`) and releasing those the
     /// side held, and mark the tree grown: its rows count in its native
@@ -2872,6 +2884,13 @@ impl<'t, G: EngineGrammar, B: Backing<G>> Seating<'t, G, B> {
         tree.routed(&mut lookups.nodes, index)
     }
 
+    /// What `Backing::unit_sides` answers, found through these lookups.
+    fn unit_sides(&self, index: NodeIndex) -> Vec<crate::layout::UnitSides<G::Trivia>> {
+        let routed = self.routed(index);
+        let Some(routed) = routed.as_ref() else { return Vec::new() };
+        crate::read::units_of(routed, &self.ctx().inline_units().units_only())
+    }
+
     /// `f` of the lookups' own navigation.
     fn navigated<R>(&self, f: impl FnOnce(&mut dyn Nodes<'t>) -> R) -> R {
         f(&mut self.lookups.borrow_mut().nodes)
@@ -2912,16 +2931,16 @@ impl<G: EngineGrammar, B: Backing<G>> crate::read::SideLookup for Seating<'_, G,
     }
 }
 
+/// The leading, trailing and inner `sides` as a node's trivia, each side only
+/// when it holds an entry; `None` when none does.
+fn trivia_of<T: crate::trivia::TriviaItem>(sides: [Vec<SideEntry<T>>; 3]) -> Option<crate::trivia::NodeTrivia<T>> {
+    let [leading, trailing, inner] = sides.map(|entries| (!entries.is_empty()).then(|| entries.into_iter().map(SideEntry::into_entry).collect()));
+    (leading.is_some() || trailing.is_some() || inner.is_some()).then_some(crate::trivia::NodeTrivia { leading, trailing, inner })
+}
+
 /// The frames of `levels` that hold any side, outermost first.
 fn framed<T: crate::trivia::TriviaItem>(levels: impl IntoIterator<Item = [Vec<SideEntry<T>>; 3]>) -> Vec<Box<dyn crate::trivia::FramedTrivia>> {
-    levels
-        .into_iter()
-        .filter_map(|[leading, trailing, inner]| {
-            let side = |entries: Vec<SideEntry<T>>| (!entries.is_empty()).then(|| entries.into_iter().map(SideEntry::into_entry).collect());
-            let trivia = crate::trivia::NodeTrivia { leading: side(leading), trailing: side(trailing), inner: side(inner) };
-            (trivia.leading.is_some() || trivia.trailing.is_some() || trivia.inner.is_some()).then(|| Box::new(trivia) as Box<dyn crate::trivia::FramedTrivia>)
-        })
-        .collect()
+    levels.into_iter().filter_map(trivia_of).map(|trivia| Box::new(trivia) as Box<dyn crate::trivia::FramedTrivia>).collect()
 }
 
 /// The frames of `levels`, the first the node's own (`framed`).

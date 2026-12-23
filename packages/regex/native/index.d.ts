@@ -478,6 +478,14 @@ export declare const NODE_RECORD: number
 export type NodeIndex = number
 
 /**
+ * What `triviaSide`, `unitSides` and `slotLayouts` answer for the
+ * node at `index` of the live tree `treeId`, in one call: `{ trivia?,
+ * units?, slots? }`, each field and each side only when it holds
+ * something. Refuses as `triviaSide` does.
+ */
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[] }
+
+/**
  * r" Parse `source` with `engine` and keep no tree: the read
  * r" leaves the source's text and every node's record in the
  * r" engine's built arena (`Engine::parse_records`), adopting the

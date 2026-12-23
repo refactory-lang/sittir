@@ -456,6 +456,15 @@ macro_rules! napi_engine {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.slot_layouts(index)))
         }
 
+        /// What `triviaSide`, `unitSides` and `slotLayouts` answer for the
+        /// node at `index` of the live tree `treeId`, in one call: `{ trivia?,
+        /// units?, slots? }`, each field and each side only when it holds
+        /// something. Refuses as `triviaSide` does.
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[] }")]
+        pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
+            with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
+        }
+
         /// The separator the list at `index` of the live tree `treeId`
         /// writes between its items, as a grammar id: the one its source
         /// spells where the slot stores one, else the one the read-time
